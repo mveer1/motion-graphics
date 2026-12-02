@@ -39,6 +39,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from pipeline.hostlock import heavy_lock  # noqa: E402  Chromium is a heavy job: one at a time on 8 GB
+from pipeline.projects import resolve_project  # noqa: E402
 
 try:
     from playwright.sync_api import sync_playwright
@@ -285,16 +286,8 @@ def google_font_css(family: str) -> Optional[str]:
 def resolve_entries(target: str, formats: Optional[List[str]]) -> Tuple[Path, Optional[Path], List[Dict[str, Any]]]:
     """Returns (src_dir, project_dir or None, entries[{id, file, width, height, safe, studio}])."""
     p = Path(target)
-    pdir = REPO_ROOT / "projects" / target
-    if not (pdir.is_dir() or (p.is_dir() and (p / "src").is_dir())):
-        try:
-            sys.path.insert(0, str(REPO_ROOT / "scripts"))
-            studio = importlib.import_module("studio")
-            pdir = studio.project_dir(target)
-        except SystemExit:
-            pass
-    if pdir.is_dir() or (p.is_dir() and (p / "src").is_dir()):
-        pdir = pdir if pdir.is_dir() else p.resolve()
+    pdir = resolve_project(target, REPO_ROOT / "projects") if not p.is_file() else None
+    if pdir is not None and (pdir.is_dir() and (pdir / "src").is_dir()):
         src = pdir / "src"
         if (pdir / "project.json").exists():
             studio = importlib.import_module("studio")

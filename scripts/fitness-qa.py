@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """fitness-qa.py: automated render diagnostics for a finished fitness film or clip. Objective checks only: they can fail a render, they can never pass its teaching.
 
-    .venv/bin/python scripts/fitness-qa.py out/lab-3d-review/1-curl-3d.mp4 [more.mp4 ...] [--fps 30] [--expect-audio] [--period 2.9]
+    .venv/bin/python scripts/fitness-qa.py out/fitness/lab-3d-review/1-curl-3d.mp4 [more.mp4 ...] [--fps 30] [--expect-audio] [--period 2.9]
             [--cuts N] [--allow-hold 1.5] [--json qa/fitness-render-qa/] [--loudness -16]
 
 What it measures (ffmpeg + numpy; no browser):

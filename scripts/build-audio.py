@@ -32,6 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from pipeline import narration  # noqa: E402
+from pipeline.projects import resolve_project  # noqa: E402
 
 SAMPLE_RATE = 24000
 SMART_SKILL_SCRIPTS = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "kokoro-smart-tts-skill" / "scripts"
@@ -51,10 +52,10 @@ def delegate_to_py312() -> None:
 
 def resolve_project_dir(target_str: str) -> Path:
     repo_root = Path(__file__).resolve().parent.parent
+    found = resolve_project(target_str, repo_root / "projects")
+    if found is not None:
+        return found.resolve()
     candidate = Path(target_str)
-
-    if (repo_root / "projects" / target_str).is_dir():
-        return (repo_root / "projects" / target_str).resolve()
     if candidate.is_dir():
         return candidate.resolve()
     if (repo_root / target_str).is_dir():

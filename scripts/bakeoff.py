@@ -39,6 +39,7 @@ sys.path.insert(0, str(ROOT / "src" / "pipeline"))
 import archetypes as arch  # noqa: E402
 import colorscience as cs  # noqa: E402
 import profiles as pf  # noqa: E402
+from projects import resolve_project  # noqa: E402
 
 RUNTIME = ROOT / "src" / "studio"
 PROJECTS = ROOT / "projects"
@@ -57,14 +58,9 @@ def write_json(p: Path, d: Any) -> None:
 
 
 def project_dir(s: str) -> Path:
-    p = Path(s)
-    if p.is_dir():
-        return p
-    if (PROJECTS / s).is_dir():
-        return PROJECTS / s
-    hits = [d for d in PROJECTS.glob(f"*/{s}") if d.is_dir()]
-    if len(hits) == 1:
-        return hits[0]
+    found = resolve_project(s, PROJECTS, allow_group=True)
+    if found is not None:
+        return found
     sys.exit(f"error: project {s!r} not found")
 
 

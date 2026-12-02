@@ -38,9 +38,22 @@ Each skill is loaded by name through the Skill tool. The "Owner" column shows wh
 | Skill | Owner | Use it for |
 |---|---|---|
 | `voice-director` | project | Kokoro voice personas, narration pacing, silence buffers and phonetic respellings (`src/pipeline/tts.py`). |
+| `voice-studio-use` | project | Local VoiceStudio FastAPI server (`127.0.0.1:3900`) parameter guide, engine/model pinning, markup, glossaries, ASR, tools, and 8 GB Mac memory discipline. |
 | `kokoro-smart-tts-skill` | project | Prosody and text preprocessing that makes Kokoro speech sound more natural, including multi-voice blending. |
 | `real-sfx` | vendored (Clipwing, under `tools/clipwing-skills`) | Foley and SFX placement from HyperFrames cues, mixed from the user's own sound library. |
 | `earshot` | vendored (under `tools/earshot`) | Listening and measuring: loudness, sync, picking or trimming sounds, procedural micro-SFX. |
+
+## Review & QA (critic skills)
+
+| Skill | Owner | Use it for |
+|---|---|---|
+| `media-critic` | project | **Orchestrator.** Full-spectrum video review: delegates to and synthesises reports from `video-critic`, `audio-critic` and `narration-critic`. Entry point for all "review this video" requests. Outputs `media-review.md` + `media-review.json`. |
+| `video-critic` | project | **Specialist.** Visual execution review: composition, art direction, animation, camera, transitions, typography, platform framing and visual QA defects. Outputs `video-review.json`. |
+| `audio-critic` | project | **Specialist.** Audio execution review: voice intelligibility, delivery, music mixing, SFX balance, loudness compliance (EBU R128) and audio-visual sync. Outputs `audio-review.json`. |
+| `narration-critic` | project | **Specialist.** Teaching and narration quality review: hook, logical structure, explanation quality, conceptual pacing, storytelling, source fidelity and payoff. Outputs `narration-review.json`. |
+| `motion-graphics-learning` | project | **Learning.** Distills completed `media-critic` reports (`projects/**/qa/media-review/media-review.json`) into reusable craft/narrative principles (`Always`, `Prefer`, `Refrain`, `Never`) in `docs/motion-graphics-principles.md`. |
+
+> `media-critic` discovers its three specialists by skill name at `.claude/skills/{video,audio,narration}-critic/SKILL.md`. All four critic skills follow the read-only, no-render, no-dependency-install constraint. Production agents should consult [docs/motion-graphics-principles.md](../../docs/motion-graphics-principles.md) for learned craft principles and [docs/motion-graphics-technical-reference.md](../../docs/motion-graphics-technical-reference.md) for repo/runtime implementation safeguards.
 
 ## Governance
 

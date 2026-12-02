@@ -1,0 +1,47 @@
+{
+  "id": "shared-voicestudio-storytelling-presets",
+  "name": "VoiceStudio Mythical Storytelling Presets Specification",
+  "component_type": "shared_asset",
+  "purpose": "Canonical preset configuration defining Kokoro am_onyx mythical storytelling profiles (warm, cinematic, dynamic pacing), 16/24/32-bit quality tiers, and verified Sanskrit/Indian IPA phonetics.",
+  "capabilities": [
+    "Mythic Warm (1.28x, 260 ms paragraph pauses, 950 ms chapter breaks)",
+    "Mythic Cinematic (1.08x, hall reverb DSP, 420 ms paragraph pauses, +1.8 dB loudness match)",
+    "Mythic Dynamic adaptive passage pacing (heading, slow, normal, fast) with inline [pace:...] / [preset:...] tags",
+    "Standard (16-bit), High (24-bit), and Master (32-bit float) audio quality tiers",
+    "Verified Kokoro IPA pronunciation table for Sanskrit and Indian mythic proper nouns"
+  ],
+  "location": "specs/voicestudio-storytelling-presets.json",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Loaded automatically by src/pipeline/voicestudio.py and scripts/voicestudio-tts.py."
+  },
+  "dependencies": [],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "python3.12",
+    "notes": "All IPA entries validated against Kokoro-82M vocab with zero missing phonemes."
+  },
+  "documentation_urls": [
+    "AGENTS.md#5-tts--narration-engine"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Workspace configuration and pronunciation lexicon."
+  },
+  "security": {
+    "requires_filesystem_write": false,
+    "requires_network": false,
+    "requires_execution": false,
+    "sensitive_data_exposure": false,
+    "notes": "Static JSON configuration; uses VOICESTUDIO_URL env variable override with no secrets."
+  },
+  "owner": "audio-engineering",
+  "status": "approved",
+  "approval_evidence": "Validated across 4,614 Kokoro forward passes with 0 missing tokens and EBU R128 acoustic audits.",
+  "architecture_ref": "ARCHITECTURE.md#s3",
+  "last_verified": "2026-12-02",
+  "tags": ["shared_asset", "voicestudio", "presets", "storytelling", "mythic", "ipa", "phonetics"]
+}

@@ -34,6 +34,7 @@ from pipeline.assets.providers.kie import KieProvider  # noqa: E402
 from pipeline.assets.providers.mock import MockProvider  # noqa: E402
 from pipeline.assets.providers.procedural import ProceduralProvider  # noqa: E402
 from pipeline.assets.secrets import redact  # noqa: E402
+from pipeline.projects import resolve_project  # noqa: E402
 
 
 def load_script(name: str):
@@ -868,7 +869,10 @@ class TestStudioIntegration(unittest.TestCase):
         cls.studio = load_script("studio")
         cls.tmp = Path(tempfile.mkdtemp())
         cls.p = cls.tmp / "proj"
-        shutil.copytree(ROOT / "projects" / "motion-quality-v2-directed", cls.p, ignore=shutil.ignore_patterns("renders", "qa", "audio"))
+        src = resolve_project("motion-quality-v2-directed", ROOT / "projects")
+        if src is None:
+            raise unittest.SkipTest("motion-quality-v2-directed not present")
+        shutil.copytree(src, cls.p, ignore=shutil.ignore_patterns("renders", "qa", "audio"))
 
     @classmethod
     def tearDownClass(cls):

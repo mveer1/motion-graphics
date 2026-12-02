@@ -25,6 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from poster import POSTER, SIDECAR, all_films, find_film  # noqa: E402  (scripts/poster.py)
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import iter_project_roots  # noqa: E402
 PROJECTS = ROOT / "projects"
 OUT = ROOT / "out"
 IDEAS = ROOT / "docs" / "project-ideas.md"
@@ -54,6 +56,7 @@ COLORS = {
     "news": "#0f7c8a",
     "storytelling": "#b5456b",
     "fitness": "#e0552f",
+    "mythology": "#7c4d99",
 }
 
 
@@ -134,9 +137,7 @@ def read_version(folder):
 
 def read_projects():
     records = []
-    for folder in sorted(PROJECTS.iterdir()):
-        if not folder.is_dir():
-            continue
+    for folder in iter_project_roots(PROJECTS):
         slug = folder.name
         if (folder / "project.json").exists():
             versions = [read_version(folder)]
@@ -157,15 +158,22 @@ def read_projects():
             "versions": versions,
             "archived": archived,
             "categories": cats,
-            "videos": find_videos(slug),
+            "videos": find_videos(slug, cats),
             "note": NOTES.get(slug, ""),
         })
     return records
 
 
-def find_videos(slug):
-    """Delivered files in out/: <slug>-<format>.mp4, or out/<slug>/*.mp4 for versioned projects."""
-    files = sorted(OUT.glob(f"{slug}-*.mp4")) + sorted((OUT / slug).glob("*.mp4"))
+def find_videos(slug, cats=None):
+    """Delivered files in out/<cat>/ (or out/): <slug>-<format>.mp4, or <slug>/*.mp4 for versioned projects."""
+    roots = [OUT / c for c in (cats or [])] + [OUT]
+    files = []
+    seen = set()
+    for base in roots:
+        for f in sorted(base.glob(f"{slug}-*.mp4")) + sorted((base / slug).glob("*.mp4")):
+            if f.exists() and f not in seen:
+                seen.add(f)
+                files.append(f)
     return [(f.stem, f.relative_to(OUT).as_posix()) for f in files]
 
 

@@ -30,6 +30,8 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import iter_project_roots, resolve_project  # noqa: E402
 PROJECTS = ROOT / "projects"
 POSTER = "poster.jpg"
 SIDECAR = "poster.json"
@@ -156,9 +158,7 @@ def all_films(folder: Path) -> List[Tuple[Path, Optional[str], bool]]:
 def project_folders() -> List[Path]:
     """Every folder that holds one film: a studio project, or a version folder of a legacy project."""
     out = []
-    for folder in sorted(PROJECTS.iterdir()):
-        if not folder.is_dir():
-            continue
+    for folder in iter_project_roots(PROJECTS):
         if (folder / "project.json").exists():
             out.append(folder)
         else:
@@ -167,6 +167,9 @@ def project_folders() -> List[Path]:
 
 
 def resolve(ref: str) -> Path:
+    found = resolve_project(ref, PROJECTS, allow_group=True)
+    if found is not None:
+        return found.resolve()
     for cand in (Path(ref), PROJECTS / ref, ROOT / ref):
         if cand.is_dir():
             return cand.resolve()

@@ -1,0 +1,58 @@
+{
+  "id": "skill-media-critic",
+  "name": "Media Critic Skill",
+  "component_type": "skill",
+  "purpose": "Orchestrate a full-spectrum review of a Motion Lab video by delegating to and synthesizing reports from three specialist critics (video-critic, audio-critic, narration-critic). Provides a consolidated verdict, cross-modal findings, ranked action backlog and machine-readable output. The entry point for general 'review this video' requests.",
+  "capabilities": [
+    "Specialist delegation to video-critic, audio-critic and narration-critic",
+    "Target resolution: rendered file, project source or pre-render",
+    "Cross-modal synthesis: contradictions and reinforcements between visual, audio and narration domains",
+    "Consolidated P0–P3 priority action backlog with owner, evidence and fix-order",
+    "Overall verdict (fail_critical_issue / needs_substantial_work / usable_with_revisions / strong)",
+    "Machine-readable output conforming to schemas/media-review.schema.json",
+    "Produces media-review.md and media-review.json alongside specialist JSON artifacts"
+  ],
+  "location": ".claude/skills/media-critic",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Installed from media-critic-package.zip into .claude/skills/media-critic/. Requires video-critic, audio-critic and narration-critic to be installed at their canonical paths under .claude/skills/."
+  },
+  "dependencies": [
+    "skill-video-critic",
+    "skill-audio-critic",
+    "skill-narration-critic"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "agent-host",
+    "notes": "Orchestrator only. Does not render, generate audio or mutate project files. Specialist invocation follows Motion Lab single-heavy-job rules."
+  },
+  "documentation_urls": [
+    ".claude/skills/media-critic/SKILL.md",
+    ".claude/skills/media-critic/README.md",
+    ".claude/skills/media-critic/references/orchestration-protocol.md",
+    ".claude/skills/media-critic/references/specialist-map.md",
+    ".claude/skills/media-critic/references/synthesis-rules.md",
+    ".claude/skills/media-critic/references/delegation-contract.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Project-authored skill; no third-party dependencies."
+  },
+  "security": {
+    "requires_filesystem_write": false,
+    "requires_network": false,
+    "requires_execution": false,
+    "sensitive_data_exposure": false,
+    "notes": "Read-only orchestrator. Writes review artifacts only to approved output paths."
+  },
+  "owner": "motion-lab",
+  "status": "approved",
+  "approval_evidence": "Installed from media-critic-package.zip; SKILL.md, all references and package-manifest.json verified present. Specialist dependencies verified installed.",
+  "architecture_ref": "ARCHITECTURE.md#s9",
+  "last_verified": "2026-11-30",
+  "tags": ["review", "critic", "orchestrator", "media", "qa", "video-critic", "audio-critic", "narration-critic"]
+}

@@ -172,6 +172,11 @@
     S.cloth.forEach(function (c) {
       var nm = c[0], id = c[1];
       if (nm === 'bust') { use(fig, id, { fill: C.bust }, g); crescent(fig, seg, id, C.bustShade, 4.2, false, null, g); return; }
+      if (nm === 'cheek') {
+        // the deep-flexion seat (rig_seat.py): shorts fabric over the buttock, soft shade and light crescents
+        use(fig, id, { fill: C.charcoal }, g); crescent(fig, seg, id, C.cheekShade, 5, false, null, g);
+        crescent(fig, seg, id, C.cheekLight, 2.4, true, { opacity: 0.55 }, g); return;
+      }
       if (nm === 'mound') {
         use(fig, id, { fill: C.seat }, g); crescent(fig, seg, id, C.seatShade, 5, false, null, g);
         crescent(fig, seg, id, C.seatLight, 2.4, true, { opacity: 0.8 }, g); return;
@@ -270,14 +275,17 @@
       seg('farForearm', 'elbowL', 'forearm', 'C', { far: true });
       seg('farUpperArm', 'shoulderL', 'upperArm', 'C', { far: true });
       seg('farShin', 'kneeL', 'shin', 'C', { far: true, leg: true });
-      seg('farThigh', 'hipL', 'thigh', 'C', { far: true, leg: true });
+      seg('farThigh', 'hipL', 'thigh', 'C', { far: true, leg: true, variants: [['thigh', 'flat'], ['thigh_deep', 'deep']] });
       seg('farFoot', 'ankleL', 'foot', 'C', { far: true });
       seg('farToes', 'toeL', 'toes', 'C', { far: true });
       seg('nearShin', 'kneeR', 'shin', 'C', { leg: true });
-      seg('nearThigh', 'hipR', 'thigh', 'C', { leg: true });
+      seg('nearThigh', 'hipR', 'thigh', 'C', { leg: true, variants: [['thigh', 'flat'], ['thigh_deep', 'deep']] });
       seg('nearFoot', 'ankleR', 'foot', 'C');
       seg('nearToes', 'toeR', 'toes', 'C');
-      seg('pelvis', 'pelvis', 'pelvis', 'C');
+      seg('pelvis', 'pelvis', 'pelvis', 'C', { variants: [['pelvis', 'flat'], ['pelvis_deep', 'deep']] });
+      // deep-flexion seat: the buttock rides the femur, so it is a thigh-frame layer painted over the pelvis (shown from deepSeat.on)
+      seg('farSeat', 'hipL', 'thigh', 'C', { far: true, leg: true, variants: [['thigh_seat', 'seat']] });
+      seg('nearSeat', 'hipR', 'thigh', 'C', { leg: true, variants: [['thigh_seat', 'seat']] });
       seg('neck', 'neck', 'neck', 'C');
       seg('chest', 'chest', chest, 'C');
       if (g === 'f') seg('pony', 'head', 'pony', 'C', { pony: 'pony' });
@@ -362,6 +370,16 @@
     if (tag === 'fist') return quick(closed, 0.4);
     if (tag === 'grip') return quick(grip, 0.4);
     return 1;
+  }
+  // Deep-flexion seat (rig_seat.py): hip flexion = the angle between the pelvis axis and the near thigh axis. The constants come from
+  // the generator (D.deepSeat), so build2.py's static art and this animated art blend at the same angles.
+  function smooth01(x) { x = x < 0 ? 0 : (x > 1 ? 1 : x); return x * x * (3 - 2 * x); }
+  function deepSeatOpacities(fig, pose) {
+    var ds = D.deepSeat || { on: 62, full: 100 };
+    var flex = Math.abs(RIG.chainRotation(fig, 'hipR', pose) - RIG.chainRotation(fig, 'pelvis', pose));
+    var w = smooth01((flex - ds.on) / (ds.full - ds.on));
+    // the deep art fades in over the first half of the weight, the flat art out over the second: the middle shows the union
+    return { flat: 1 - Math.max(0, w * 2 - 1), deep: Math.min(1, w * 2) };
   }
   function gripValue(pose) { var v = pose.ch && pose.ch.grip !== undefined ? pose.ch.grip : 0; return v < 0 ? 0 : (v > 1 ? 1 : v); }
   // Inside the abduction window the lat wing grows out from behind the torso (scaled from its inner
@@ -500,7 +518,12 @@
           }
         });
         var grip = gripValue(pose), still = { raised: 0, flex: 0 };
+        var seat = view === 'side' ? deepSeatOpacities(fig, pose) : null;
         fig.data.variants.forEach(function (v) {
+          if (v.tag === 'flat' || v.tag === 'deep' || v.tag === 'seat') {
+            out.push({ el: v.el, attr: { opacity: num(v.tag === 'flat' ? seat.flat : seat.deep) } });
+            return;
+          }
           var w = view === 'side' ? still : armWeights(pose, v.arm, view);
           var op = v.key === 'flare' ? (w.raised > 0 ? 1 : 0) : (v.key === 'cap' ? Math.min(1, 10 * w.raised) : blendOpacity(v.tag, w, grip));
           out.push({ el: v.el, attr: { opacity: num(op) } });
@@ -867,6 +890,7 @@
   };
 
   F.sculpt.version = D.version;
+  F.sculpt.deepSeatOpacities = deepSeatOpacities;     // (fig, pose) -> {flat, deep}: art opacities of the deep-flexion seat
   F.sculpt.views = ['front', 'side', 'back', 'top', 'above'];
   F.sculpt.faces = ['faceless', 'minimal', 'ember'];
   F.sculpt.tops = ['sport', 'push'];

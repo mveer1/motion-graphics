@@ -1,0 +1,48 @@
+{
+  "id": "integration-voicestudio-api",
+  "name": "VoiceStudio Local HTTP Speech Synthesis API",
+  "component_type": "integration",
+  "purpose": "Local REST client integration targeting VoiceStudio (mlx-audio / Kokoro-82M-bf16 on Apple Silicon MPS) with warm/cinematic DSP presets, dynamic pacing, Sanskrit IPA pronunciation, and memory unload control.",
+  "capabilities": [
+    "HTTP POST /generate synthesis on Apple Silicon MPS via mlx-audio",
+    "Model switching via GET /engines and POST /engines/select",
+    "16-bit PCM, 24-bit PCM, and 32-bit IEEE float WAV decoding and peak-safe encoding",
+    "Automatic GPU/unified memory flush via POST /system/flush-memory?unload_model=true"
+  ],
+  "location": "src/pipeline/voicestudio.py",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Requires local VoiceStudio backend running on VOICESTUDIO_URL (default loopback port 3900)."
+  },
+  "dependencies": [
+    "shared-voicestudio-storytelling-presets"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "python3.12",
+    "notes": "Tested on Apple Silicon M2 (8 GB unified RAM) against VoiceStudio 0.5.9-beta.12."
+  },
+  "documentation_urls": [
+    "specs/voicestudio-storytelling-presets.json"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Workspace HTTP client calling local VoiceStudio backend API."
+  },
+  "security": {
+    "requires_filesystem_write": true,
+    "requires_network": true,
+    "requires_execution": true,
+    "sensitive_data_exposure": false,
+    "notes": "Communicates only with local loopback VoiceStudio API (VOICESTUDIO_URL); zero external keys or credentials."
+  },
+  "owner": "audio-engineering",
+  "status": "approved",
+  "approval_evidence": "Verified end-to-end on 87,038-word 4-part book synthesis and warm/cinematic 24-bit benchmarks on Apple M2.",
+  "architecture_ref": "ARCHITECTURE.md#s3",
+  "last_verified": "2026-12-02",
+  "tags": ["integration", "voicestudio", "kokoro", "tts", "mlx-audio", "storytelling"]
+}

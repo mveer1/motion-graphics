@@ -25,14 +25,14 @@ import rig_f as RF  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 DEFAULT_OUT = os.path.join(ROOT, 'src', 'studio', 'kits', 'fitness', 'sculpt-data.js')
-VERSION = '2.2.0'   # 2.2.0: front-view squat (front_squat); runtime moves are continuous and arm art blends (sculpt.js)
+VERSION = '2.3.0'   # 2.3.0: deep-flexion seat (rig_seat.py: pelvis_deep, thigh_deep, thigh_seat side art + deepSeat weights); 2.2.0: front-view squat (front_squat); runtime moves are continuous and arm art blends (sculpt.js)
 # rig units per Cobalt Sculpt unit: a standing figure (782 units, sole to crown) becomes about
 # 422 rig units, the classic Tibi's height, so scale guidance and exercise anchors carry over.
 U = 0.54
 
 LIMB_F = ['thigh', 'shin', 'foot', 'upperArm', 'upperArm_flex', 'upperArm_nd', 'forearm', 'hand', 'fist', 'cap', 'flare']
 TORSO_F = ['head', 'neck', 'pelvis']
-SIDE_KEYS = ['head', 'neck', 'pelvis', 'thigh', 'shin', 'foot', 'toes', 'upperArm', 'forearm', 'hand', 'grip']
+SIDE_KEYS = ['head', 'neck', 'pelvis', 'pelvis_deep', 'thigh', 'thigh_deep', 'thigh_seat', 'shin', 'foot', 'toes', 'upperArm', 'forearm', 'hand', 'grip']
 VIEWS = {'F': 'front', 'S': 'side', 'B': 'back'}
 
 
@@ -265,13 +265,14 @@ def payload():
             'face': '#3F66E8', 'visor': '#1B338F', 'visorShade': '#10206A',
             'shoe': '#FBFBFA', 'shoeDetail': '#B9C2DE', 'shoeShade': '#CFD4E6',
             'bust': '#33375C', 'bustShade': '#15172B', 'seat': '#2D3158', 'seatShade': '#14162C', 'seatLight': '#4A4F80',
-            'clasp': '#454A7C', 'seam': '#10122A',
+            'clasp': '#454A7C', 'seam': '#10122A', 'cheekShade': '#15172B', 'cheekLight': '#3A3F6B',
         },
         'levels': {str(k): v for k, v in B.ALVL.items()},
         'ghost': list(B.GHOST),
         'names': B.LABEL,
         'acts': {k.replace('_', '-'): v for k, v in B.ACTS.items()},
         'flame': [M.FLAME_OUT, M.FLAME_IN],
+        'deepSeat': {'on': B.SEAT.DEEP_SEAT['on'], 'full': B.SEAT.DEEP_SEAT['full']},     # hip flexion (degrees) where the deep seat art blends in; sculpt.js deepSeatOpacities
         'faces': faces(),
         'skeleton': {g: skeleton(g) for g in ('m', 'f')},
         'poses': export_poses(),

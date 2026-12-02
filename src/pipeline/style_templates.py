@@ -106,8 +106,9 @@ def check_template(tpl: Dict[str, Any], records: Dict[str, Dict[str, Any]],
             errors.append(f"'{tid}' is approved but lists no reference projects.")
 
     if projects_dir is not None:
+        from projects import resolve_project
         for ref in tpl.get("reference_projects", []):
-            if not (projects_dir / ref["project"]).exists():
+            if resolve_project(ref["project"], projects_dir, allow_group=True, category_ids=category_ids) is None:
                 warnings.append(f"'{tid}' reference project '{ref['project']}' is not in this checkout.")
     return errors, warnings
 

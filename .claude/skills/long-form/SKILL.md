@@ -6,7 +6,7 @@ version: 0.1.0
 
 # Long-form: documentaries and deep dives
 
-Narrative-driven films that earn their length through storytelling, depth, accuracy and an immersive picture. Spec: `specs/video-types.json` (`long`); guide: `docs/video-forms.md`. Words: `.claude/skills/story-writer/SKILL.md` (arc `documentary-chapters`). **Uncalibrated:** the structure and timings are a first guess; no film has been finished under this form yet. The render path was verified on a 22 s film in segments, not on 12 minutes.
+Narrative-driven films that earn their length through storytelling, depth, accuracy and an immersive picture. Spec: `specs/video-types.json` (`long`); guide: `docs/video-forms.md`. Words: `.claude/skills/story-writer/SKILL.md` (arc `documentary-chapters`). Learned principles: [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md). **Uncalibrated:** the structure and timings are a first guess; no film has been finished under this form yet. The render path was verified on a 22 s film in segments, not on 12 minutes.
 
 ## Shape
 - **Structure:** cold open -> context -> narrative development -> deep explanation -> resolution. Arc `documentary-chapters` (or `documentary-investigation`, `chronological`, `question-investigation-revelation`).
@@ -14,6 +14,9 @@ Narrative-driven films that earn their length through storytelling, depth, accur
 - **Chapters are the unit of everything.** `storyboard.json` `chapters`: contiguous, 45-150 s, each starting and ending on a scene edge, each with a descriptive `title` (it becomes the YouTube chapter label), one `mechanism`, its `new_terms` (at most three) and a `rehook` into the next. `studio.py validate` checks them. Film budget: about 25 new terms and eight mechanisms in all.
 - **Re-hook every 60-90 s.** Every chapter ends on a turn, a setback or a question the next one picks up. A chapter that could be cut without the viewer noticing is cut.
 - **Cold open (30-60 s)** shows the question, scene or result the film exists to answer. The resolution pays it off in its own words and ends on the strongest image, held.
+
+## Personality, re-hooks and direction (2026-11-29)
+A strong opening, then chapters; the opening cannot hold six minutes alone, so every chapter ends on a *new* curiosity moment (a question or surprise, not a recap). The personality stays recognisable across chapters. Change composition at least twice in any 90 s and use at least six archetypes over the film (`specs/shot-grammar.json` limits): one layout repeated for six minutes is the failure this prevents (review of lifting-faster-runner, 2026-11-28). Camera and transitions mark chapter turns (`push-through`, `scene-reveal`, `cinematic-dissolve`), not every cut. No title card before the hook. Check `studio.py direction <slug>`.
 
 ## The picture
 - Cinematic animation, 2D/3D visualisation, maps, data stories, elaborate transitions: the capability catalogue and the `chronicle`, `science-atlas`, `data-ledger` and `systems-blueprint` style templates are the toolkit. Stamp dates and places on the picture; give the viewer a map or timeline as an anchor.

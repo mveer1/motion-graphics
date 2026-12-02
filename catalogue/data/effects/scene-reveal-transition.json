@@ -1,0 +1,48 @@
+{
+ "id": "scene-reveal-transition",
+ "name": "Scene reveal",
+ "category": "transition",
+ "visual_intent": "Hard cut to a tight detail, then pull back to the whole scene.",
+ "status": "experimental",
+ "library_dependencies": [
+  "gsap",
+  "html-css-native"
+ ],
+ "rendering_engine": "css_dom",
+ "tags": [
+  "transition",
+  "reveal",
+  "camera"
+ ],
+ "performance_characteristics": {
+  "cpu_intensity": "low",
+  "gpu_intensity": "medium",
+  "dom_node_count": "scales with targets",
+  "memory_profile": "Low (<25MB)"
+ },
+ "recipes": [
+  "depth-camera-push"
+ ],
+ "implementation_summary": "Studio.cut plus a focus-framed pull-back on the incoming stage and an optional lifting veil.",
+ "primitives": [
+  "depth-layer"
+ ],
+ "runtime_api": "Studio.transition(tl, out, in, at, {type: 'scene-reveal', focus, intensity, duration, veil}) -> Studio.fx.sceneReveal",
+ "formats_supported": [
+  "landscape",
+  "portrait",
+  "square"
+ ],
+ "examples": [
+  "tests/studio-runtime/direction-techniques.html"
+ ],
+ "validation": {
+  "evidence": "Runtime self-test tests/studio-runtime/direction-techniques.html (headless Chrome via puppeteer-core on the Apple M2 host, driven by tests/test-studio-runtime.py), 2026-11-29: build, end states, seek-order independence. Never rendered through HyperFrames and never reviewed as moving picture, so not approved (render-host verification pending).",
+  "last_verified": "2026-11-29"
+ },
+ "metadata": {
+  "author": "MotionLab",
+  "created_at": "2026-11-29",
+  "updated_at": "2026-11-29"
+ }
+}

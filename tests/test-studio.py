@@ -251,7 +251,37 @@ class StudioCliTests(unittest.TestCase):
         ns = dict(slug=slug, template="illustrated-explainer", title=None, style=None, formats=None, category=None, video_type="reel")
         ns.update(kw)
         studio.cmd_new(argparse.Namespace(**ns))
-        return self.tmpdir / slug
+        return studio.project_dir(slug)
+
+    def test_category_grouped_layout_resolution_and_scaffolding(self):
+        original_p, original_o = studio.PROJECTS_DIR, studio.OUT_DIR
+        studio.PROJECTS_DIR = self.tmpdir / "projects"
+        studio.OUT_DIR = self.tmpdir / "out"
+        studio.PROJECTS_DIR.mkdir(parents=True)
+        try:
+            pdir = self._scaffold("cat-dir", category="history,finance")
+            self.assertEqual(pdir, studio.PROJECTS_DIR / "history" / "cat-dir")
+            self.assertEqual(studio.project_dir("cat-dir"), pdir)
+            self.assertEqual(studio.project_dir("history/cat-dir"), pdir)
+            self.assertEqual(studio.validate_project(pdir).errors, [])
+            self.assertEqual(studio.studio_projects(), [pdir])
+            self.assertEqual(studio.all_studio_projects(), [pdir])
+            deliv = studio.delivered_path(pdir, {"slug": "cat-dir"}, "portrait")
+            self.assertEqual(deliv, studio.OUT_DIR / "history" / "cat-dir-portrait.mp4")
+            self.assertEqual(studio.delivered_path(pdir, {}, "portrait"), studio.OUT_DIR / "history" / "cat-dir-portrait.mp4")
+            # Archiving moves the deliverable into out/<category>/archive/
+            (pdir / "renders" / "portrait").mkdir(parents=True, exist_ok=True)
+            (pdir / "renders" / "portrait" / "visuals.mp4").write_bytes(b"v")
+            deliv.parent.mkdir(parents=True, exist_ok=True)
+            deliv.write_bytes(b"delivered")
+            dest = studio.archive_render(pdir, "portrait", "test")
+            self.assertIsNotNone(dest)
+            self.assertFalse(deliv.exists())
+            self.assertEqual((studio.OUT_DIR / "history" / "archive" / f"cat-dir-portrait.{dest.name}.mp4").read_bytes(), b"delivered")
+            with self.assertRaises(SystemExit):
+                self._scaffold("cat-dir", category="science")
+        finally:
+            studio.PROJECTS_DIR, studio.OUT_DIR = original_p, original_o
 
     def test_new_writes_multiple_categories_into_brief(self):
         original = studio.PROJECTS_DIR
@@ -511,6 +541,39 @@ class PosterAndCatalogueTests(unittest.TestCase):
         self.assertEqual(self.cat.type_for({"declared_type": "long", "film_sec": 44}, types), ("long", False))
         # a pre-2.0 id in a brief is read as its new id
         self.assertEqual(self.cat.type_for({"declared_type": "youtube", "film_sec": 44}, types), ("long", False))
+
+    def test_catalogue_and_poster_discover_category_grouped_projects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proj = root / "technology" / "demo-tech"
+            (proj / "src").mkdir(parents=True)
+            (proj / "project.json").write_text(json.dumps({"slug": "demo-tech", "title": "Demo Tech", "formats": [{"id": "portrait", "primary": True}]}))
+            (proj / "brief.json").write_text(json.dumps({"title": "Demo Tech", "categories": ["technology"]}))
+            leg = root / "science" / "demo-legacy" / "v1"
+            (leg / "src").mkdir(parents=True)
+            (leg / "renders").mkdir()
+            (leg / "renders" / "final.mp4").write_bytes(b"mp4")
+
+            out_root = root / "out"
+            (out_root / "technology").mkdir(parents=True)
+            (out_root / "technology" / "demo-tech-portrait.mp4").write_bytes(b"mp4")
+
+            orig_p_proj, orig_c_proj, orig_c_out = self.poster.PROJECTS, self.cat.PROJECTS, self.cat.OUT
+            self.poster.PROJECTS = root
+            self.cat.PROJECTS = root
+            self.cat.OUT = out_root
+            try:
+                self.assertEqual(self.poster.project_folders(), [leg, proj])
+                self.assertEqual(self.poster.resolve("demo-tech"), proj.resolve())
+                self.assertEqual(self.poster.resolve("demo-legacy/v1"), leg.resolve())
+                records = self.cat.read_projects()
+                self.assertEqual([r["slug"] for r in records], ["demo-legacy", "demo-tech"])
+                tech = next(r for r in records if r["slug"] == "demo-tech")
+                self.assertEqual(tech["videos"], [("demo-tech-portrait", "technology/demo-tech-portrait.mp4")])
+            finally:
+                self.poster.PROJECTS = orig_p_proj
+                self.cat.PROJECTS = orig_c_proj
+                self.cat.OUT = orig_c_out
 
 
 @unittest.skipUnless(BASH, "bash not available")

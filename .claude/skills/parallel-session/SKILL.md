@@ -11,7 +11,7 @@ This skill coordinates autonomous or semi-autonomous agent sessions producing mo
 
 ## 0. Prime Directive: Quality First, Concurrency Second
 
-1. **Zero Quality Compromise:** Parallelism must never reduce video bitrate, skip QA gates, lower framerates, bypass review rubrics, or disable loudness normalization. Speed and concurrency are strictly secondary to delivery quality.
+1. **Zero Quality Compromise:** Parallelism must never reduce video bitrate, skip QA gates, lower framerates, bypass review rubrics, or disable loudness normalization. Speed and concurrency are strictly secondary to delivery quality. Read [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) and [`docs/motion-graphics-technical-reference.md`](../../../docs/motion-graphics-technical-reference.md) (`MGT-009`–`MGT-011`) before starting a project session.
 2. **Transparent Fallback:** When working on a single project in isolation (no parallel sessions), standard commands (`python scripts/studio.py build <slug>`, `./scripts/build-project.sh <slug>`) function normally. This skill wraps and protects execution only when multi-session safety is required.
 
 ---

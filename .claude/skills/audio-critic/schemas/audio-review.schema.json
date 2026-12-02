@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motion-lab.local/schemas/audio-review.schema.json",
+  "title": "Motion Lab Audio Critic Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "critic", "status", "target", "score", "dimensions", "critical_failures",
+    "findings", "strengths", "handoff_notes", "coverage", "not_assessed", "summary"
+  ],
+  "properties": {
+    "critic": { "const": "audio-critic" },
+    "status": { "enum": ["complete", "partial", "blocked"] },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "path_or_slug", "duration_seconds", "audio_streams", "final_mix_inspected"],
+      "properties": {
+        "type": { "enum": ["rendered_video", "audio_file", "studio_project", "legacy_project", "pre_mix_project"] },
+        "path_or_slug": { "type": "string", "minLength": 1 },
+        "title": { "type": ["string", "null"] },
+        "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "audio_streams": { "type": "integer", "minimum": 0 },
+        "final_mix_inspected": { "type": "boolean" },
+        "render_freshness": { "enum": ["current", "stale", "unknown", "not_applicable"] },
+        "platform": { "type": ["string", "null"] },
+        "video_type": { "enum": ["short", "mid", "long", "unknown"] }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weighted_0_to_100", "weighted_0_to_10", "confidence", "applicable_weight", "overall_status"],
+      "properties": {
+        "weighted_0_to_100": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "weighted_0_to_10": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "applicable_weight": { "type": "number", "minimum": 0, "maximum": 100 },
+        "overall_status": { "enum": ["strong", "usable_with_revisions", "needs_substantial_work", "fail_critical_issue"] }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "weight", "applicability", "score_1_to_5", "rationale", "evidence"],
+        "properties": {
+          "id": { "enum": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11"] },
+          "name": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 100 },
+          "applicability": { "enum": ["applicable", "not_applicable", "not_assessed"] },
+          "score_1_to_5": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+          "rationale": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["observation", "source_type", "confidence"],
+              "properties": {
+                "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+                "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+                "stream_or_stem": { "type": ["string", "null"] },
+                "observation": { "type": "string" },
+                "source_type": { "enum": ["listening", "measurement", "source_file", "metadata"] },
+                "source_reference": { "type": ["string", "null"] },
+                "confidence": { "enum": ["high", "medium", "low"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "critical_failures": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["statement", "evidence"],
+        "properties": {
+          "statement": { "type": "string" },
+          "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "stream_or_stem": { "type": ["string", "null"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "handoff_notes": { "type": "array", "items": { "type": "string" } },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["listened_intervals", "streams_inspected", "stems_inspected", "tools_used", "final_mix_listened", "metrics"],
+      "properties": {
+        "listened_intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start_seconds", "end_seconds", "purpose"],
+            "properties": {
+              "start_seconds": { "type": "number", "minimum": 0 },
+              "end_seconds": { "type": "number", "minimum": 0 },
+              "purpose": { "type": "string" }
+            }
+          }
+        },
+        "streams_inspected": { "type": "array", "items": { "type": "string" } },
+        "stems_inspected": { "type": "array", "items": { "type": "string" } },
+        "tools_used": { "type": "array", "items": { "type": "string" } },
+        "final_mix_listened": { "type": "boolean" },
+        "metrics": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "not_assessed": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "dimension", "observation", "impact", "recommendation", "likely_owner", "confidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["critical", "major", "moderate", "polish"] },
+        "dimension": { "enum": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11"] },
+        "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "stream_or_stem": { "type": ["string", "null"] },
+        "observation": { "type": "string", "minLength": 1 },
+        "impact": { "type": "string", "minLength": 1 },
+        "recommendation": { "type": "string", "minLength": 1 },
+        "likely_owner": { "type": "string", "minLength": 1 },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    }
+  }
+}

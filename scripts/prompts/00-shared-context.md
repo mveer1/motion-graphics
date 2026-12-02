@@ -1,4 +1,4 @@
-# 00 · Shared context for every prompt in this folder
+c# 00 · Shared context for every prompt in this folder
 
 Read this file first, whichever prompt you were given. The numbered prompts assume you know everything here and do not repeat it.
 
@@ -26,7 +26,7 @@ Things the owner has said, ruled or shown repeatedly. Treat them as standing ord
 
 In this order. Skim what doesn't apply to your prompt, but don't skip the first five.
 
-1. `CLAUDE.md`: commands, hard constraints and architecture. Also read `AGENTS.md` (hard production rules) and `ARCHITECTURE.md` section 0.
+1. `CLAUDE.md`: commands, hard constraints and architecture. Also read `AGENTS.md` (hard production rules), `docs/motion-graphics-principles.md` (learned craft rules and owner rulings), `docs/motion-graphics-technical-reference.md` (runtime, audio, and build pitfalls), and `ARCHITECTURE.md` section 0.
 2. `docs/VISION.md`: the business goals and the non-goals (no cloud rendering, no live action, no voice actors).
 3. `docs/fitness-studio.md`: the Sinew architecture map, the audit, ADR-1..9 and an honest "not done" list.
 4. `.claude/skills/fitness/SKILL.md` (the orchestrator), then `fitness-anatomy`, `fitness-animation`, `fitness-qa` and `fitness-publish` in `.claude/skills/`.

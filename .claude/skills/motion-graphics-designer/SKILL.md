@@ -17,6 +17,7 @@ For any project with `project.json` (see `ARCHITECTURE.md` section 0):
 - **Learn from references, then make it original:** before writing directions run `python scripts/motion-catalogue.py recommend --brief projects/<slug>/brief.json` (or `--text`) for techniques, components and reference precedents. Combine principles from several references; never reuse a reference's logo, characters, footage, copy or shot sequence. Record what you used in `brief.references[].technique_ids` (checked by `studio.py validate`, which warns when a technique is only observed or specified). Example: `projects/paper-plane-field-notes` combines word beats, element blooms, a frame HUD, a step tracker, shape morphs, margin callouts and a pen-led path.
 - **Compose each format:** size with `--u` (1 % of the short side) and `--safe-*`; adapt with `#root[data-format="portrait"]` rules and `Studio.pick`. Never hard-code 1280×720 in a studio project.
 - **Inspect frames:** run `scripts/frame-review.py <slug>` and look at the contact sheets; automated passes are not creative approval.
+- **Learned principles:** consult [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) alongside these rules before composing scenes.
 
 The sections below remain the rules for legacy technical explainers.
 
@@ -147,6 +148,9 @@ Handbook: `docs/explanation-devices.md` (table `specs/explanation-devices.json`,
 - **Keep something moving under every device:** a scene drift, a slower extra turn of a trace, a background drift through a dip.
 - **Device text never goes under 2.6u.** On the light canvas, coloured text below 4.5:1 contrast goes back to ink with a coloured marker.
 - After coding, `studio.py validate <slug>` must show no "devices:" warning (it also checks that `src/index.html` really calls each declared device).
+
+## 1b. Direction (runtime 1.19.0)
+Vary composition archetype, shot size and camera by the storyboard's `shot` (`docs/shot-grammar.md`); one left/right layout is not a film. Camera: `Studio.space.shot(tl, stage, 'push-in'|'pull-back'|'pan'|'track'|'dolly'|'parallax'|'orbit'|'whip-pan'|'zoom-through'|'match-move'|'focus-shift', at, opts)`, deliberate stills `Studio.space.hold`. Transitions: `Studio.transition(tl, out, in, at, {type: 'push-through'|'pan'|'parallax-wipe'|'shape-morph'|'scene-reveal'|'cut-on-action'|'cinematic-dissolve'|...})`. Data: `Studio.comp.dataStory` (key result first). Meaningful progression beats decorative motion: particles, drift and glow alone do not satisfy the mandate below.
 
 ## 2. Animation Rules & The Anti-Laziness Mandate
 

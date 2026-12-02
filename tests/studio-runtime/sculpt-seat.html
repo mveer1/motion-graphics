@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tibi deep-flexion seat self-test</title>
+  <script>
+    // The runtime must never use unseeded randomness.
+    Math.random = function () { throw new Error('Math.random is banned in compositions'); };
+  </script>
+  <link rel="stylesheet" href="../../src/studio/studio-base.css">
+  <style id="studio-format">:root{--w:1700px;--h:1000px;--u:10px;--safe-top:40px;--safe-right:40px;--safe-bottom:40px;--safe-left:40px;}</style>
+  <style>
+    html, body { margin: 0; background: #fbfbfa; }
+    #root { position: relative; width: 1700px; height: 1000px; overflow: hidden; }
+    #stage { position: absolute; inset: 0; }
+  </style>
+  <script src="../../src/studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-format="landscape" data-width="1700" data-height="1000" data-fps="30" data-duration="4">
+  <svg id="stage" width="1700" height="1000" viewBox="0 0 1700 1000"></svg>
+</div>
+<script src="../../src/studio/studio-core.js"></script>
+<script src="../../src/studio/studio-rig.js"></script>
+<script src="../../src/studio/kits/fitness/sculpt-data.js"></script>
+<script src="../../src/studio/kits/fitness/sculpt.js"></script>
+<script>
+/*
+ * Deep-flexion seat (rig_seat.py, sculpt kit 2.3.0). The side-view buttock is a pose-driven shape key: flat pelvis and thigh art
+ * below hip flexion `deepSeat.on`, a rounded seat over the pelvis from `deepSeat.full`, blended by hip flexion. This page builds
+ * the figure in the real runtime at standing, quarter, three-quarter, parallel and deep squat depths for both genders, reads which
+ * art is visible, and doubles as a contact sheet (open it in a browser, or screenshot it).
+ */
+(function () {
+  var results = [];
+  function check(name, cond, detail) { results.push({ name: name, ok: !!cond, detail: detail === undefined ? '' : String(detail) }); }
+  function near(a, b, eps) { return Math.abs(a - b) <= (eps || 1e-6); }
+
+  var F = Studio.kit.fitness, D = F.sculptData, ds = D.deepSeat;
+  var stage = document.getElementById('stage');
+  var gsapOk = !!window.gsap;
+  if (!gsapOk) { window.__studioTestResults = undefined; return; }
+
+  // standing -> parallel squat by interpolating the generator's two named poses; k > 1 goes deeper than the stock squat
+  function poseAt(g, k) {
+    var a = D.poses[g].side.stand, b = D.poses[g].side.squat, j = {};
+    Object.keys(b.j).forEach(function (id) { j[id] = a.j[id] + (b.j[id] - a.j[id]) * k; });
+    return { j: j, lift: 0, root: [0, a.root[1] + (b.root[1] - a.root[1]) * Math.min(k, 1) + Math.max(0, k - 1) * 40] };
+  }
+  var DEPTHS = [{ id: 'stand', k: 0 }, { id: 'quarter', k: 0.43 }, { id: 'three-quarter', k: 0.7 }, { id: 'parallel', k: 1 }, { id: 'deep', k: 1.12 }];
+
+  function seatState(tibi) {
+    var out = { flat: [], deep: [], seat: [] };
+    tibi.fig.data.variants.forEach(function (v) {
+      if (v.tag === 'flat' || v.tag === 'deep' || v.tag === 'seat') out[v.tag].push(parseFloat(v.el.getAttribute('opacity')));
+    });
+    return out;
+  }
+  function allSame(list, v) { return list.length > 0 && list.every(function (x) { return near(x, v, 1e-3); }); }
+
+  var sheet = {};
+  ['male', 'female'].forEach(function (gender, gi) {
+    var g = gender === 'male' ? 'm' : 'f';
+    sheet[g] = DEPTHS.map(function (d, i) {
+      var t = F.sculpt(stage, { gender: gender, view: 'side', x: 190 + i * 330, floor: 460 + gi * 480, scale: 1, shadow: false });
+      t.set(poseAt(g, d.k));
+      return { id: d.id, k: d.k, t: t, flex: Math.abs(poseAt(g, d.k).j.hipR) };
+    });
+  });
+
+  var m = sheet.m;
+  check('the generator exports the blend window', ds && ds.on < ds.full && ds.on > 30 && ds.full < 130, JSON.stringify(ds));
+  check('the seat art exists for both genders', ['m', 'f'].every(function (g) { return ['pelvis_deep', 'thigh_deep', 'thigh_seat'].every(function (k) { return !!D.segments[g + 'S_' + k + '_C']; }); }));
+  check('side figures carry flat, deep and seat variants for both thighs and the pelvis',
+    seatState(m[0].t).flat.length === 3 && seatState(m[0].t).deep.length === 3 && seatState(m[0].t).seat.length === 2,
+    JSON.stringify([seatState(m[0].t).flat.length, seatState(m[0].t).deep.length, seatState(m[0].t).seat.length]));
+
+  ['m', 'f'].forEach(function (g) {
+    var rows = sheet[g], label = g === 'm' ? 'male' : 'female';
+    var st = rows.map(function (r) { return seatState(r.t); });
+    check(label + ': standing keeps the flat art only (existing poses unchanged)', allSame(st[0].flat, 1) && allSame(st[0].deep, 0) && allSame(st[0].seat, 0));
+    check(label + ': a quarter squat (hip ' + Math.round(rows[1].flex) + ' deg) is still the flat art', allSame(st[1].flat, 1) && allSame(st[1].deep, 0));
+    check(label + ': the parallel squat (hip ' + Math.round(rows[3].flex) + ' deg) is the deep art', allSame(st[3].flat, 0) && allSame(st[3].deep, 1) && allSame(st[3].seat, 1));
+    check(label + ': the deepest squat keeps the deep art', allSame(st[4].flat, 0) && allSame(st[4].deep, 1));
+    // the sweep: never see-through (flat + deep >= 1), the deep art never recedes as the hips flex more
+    var prevDeep = -1, gaps = 0, backwards = 0, K = [];
+    for (var k = 0; k <= 1.2001; k += 0.02) {
+      var tt = F.sculpt(stage, { gender: label, view: 'side', x: -2000, floor: 460, scale: 1, shadow: false });
+      tt.set(poseAt(g, k));
+      var s = seatState(tt);
+      if (s.flat[0] + s.deep[0] < 1 - 1e-6) gaps++;
+      if (s.deep[0] < prevDeep - 1e-6) backwards++;
+      prevDeep = s.deep[0];
+      tt.el.parentNode.removeChild(tt.el);
+    }
+    check(label + ': the blend never goes see-through (flat + deep >= 1) over standing to deep', gaps === 0, gaps);
+    check(label + ': the deep art never recedes while the hips flex', backwards === 0, backwards);
+  });
+
+  // JS and the generator's formula agree: smoothstep window, deep in over the first half, flat out over the second
+  function expected(flex) {
+    var x = Math.max(0, Math.min(1, (flex - ds.on) / (ds.full - ds.on))), w = x * x * (3 - 2 * x);
+    return { flat: 1 - Math.max(0, w * 2 - 1), deep: Math.min(1, w * 2) };
+  }
+  var worst = 0;
+  for (var q = 0; q <= 1.2001; q += 0.05) {
+    var t2 = F.sculpt(stage, { gender: 'male', view: 'side', x: -2000, floor: 460, scale: 1, shadow: false });
+    t2.set(poseAt('m', q));
+    var flex = Math.abs(poseAt('m', q).j.hipR), e = expected(flex), a = F.sculpt.deepSeatOpacities(t2.fig, poseAt('m', q));
+    worst = Math.max(worst, Math.abs(a.flat - e.flat), Math.abs(a.deep - e.deep));
+    t2.el.parentNode.removeChild(t2.el);
+  }
+  check('deepSeatOpacities follows the exported window', worst < 1e-9, worst);
+
+  // seek order: a timeline move into the squat gives the same art whichever way the playhead arrived
+  var tl = gsap.timeline({ paused: true });
+  var tm = F.sculpt(stage, { gender: 'male', view: 'side', x: -2000, floor: 460, scale: 1, shadow: false });
+  tm.to(tl, 'squat', 0.2, 1.2);
+  tl.seek(1.5); var s1 = JSON.stringify(seatState(tm));
+  tl.seek(0); var s0 = JSON.stringify(seatState(tm));
+  tl.seek(0.8); tl.seek(1.5); var s2 = JSON.stringify(seatState(tm));
+  tl.seek(0); var s3 = JSON.stringify(seatState(tm));
+  check('timeline: the squat ends on the deep art', allSame(JSON.parse(s1).deep, 1) && allSame(JSON.parse(s1).flat, 0), s1);
+  check('timeline: rewinding restores the flat art', allSame(JSON.parse(s0).flat, 1) && allSame(JSON.parse(s0).deep, 0), s0);
+  check('timeline: seek order does not change the seat art', s1 === s2 && s0 === s3);
+
+  // activation: the glute plane exists on the seat layer too, so squat colouring reaches the new buttock
+  var glutes = m[3].t.fig.data.ghosts.filter(function (q2) { return q2.name === 'glute'; });
+  check('the glute plane exists on the seat layers (squat colouring reaches the new buttock)', glutes.length >= 2, glutes.length);
+
+  // contact sheet labels (not checked)
+  ['m', 'f'].forEach(function (g, gi) {
+    sheet[g].forEach(function (r, i) {
+      var tx = Studio.svg('text', { x: 190 + i * 330, y: 480 + gi * 480, 'text-anchor': 'middle', 'font-size': 18, 'font-family': 'sans-serif', fill: '#22243A' }, stage);
+      tx.textContent = (g === 'm' ? 'male ' : 'female ') + r.id + ' (hip ' + Math.round(r.flex) + ')';
+    });
+  });
+  window.__studioTestResults = results;
+})();
+</script>
+</body>
+</html>

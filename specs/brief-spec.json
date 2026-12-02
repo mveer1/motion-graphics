@@ -72,6 +72,20 @@
         "call_to_action": { "type": "string" }
       }
     },
+    "voice": {
+      "type": "object",
+      "description": "The narrative personality of the film (specs/personalities.json, story-writer rulebook 3.0). Optional for legacy briefs; the story-writer writes it for every new film. It steers word choice, humour, analogies, visual metaphors, character reactions, pacing, sound accents and the hook. Default curious-wit; a brand or series with its own voice (Sinew, mythic tales) uses that instead.",
+      "required": ["personality"],
+      "additionalProperties": false,
+      "properties": {
+        "personality": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "id from specs/personalities.json" },
+        "traits": { "type": "array", "items": { "type": "string" }, "description": "This film's traits when they differ from the personality's defaults." },
+        "humour": { "type": "string", "enum": ["none", "dry", "light", "playful", "cheeky"], "description": "How much humour the subject can carry. Never trivialise tragedy, suffering, sensitive subjects or sacred traditions: none." },
+        "signature_moves": { "type": "array", "items": { "type": "string" }, "description": "Recurring moves that make the channel recognisable (a running gag, a sign-off, a reaction beat)." },
+        "avoid": { "type": "array", "items": { "type": "string" } },
+        "why_this_fits": { "type": "string" }
+      }
+    },
     "tone": {
       "type": "object",
       "required": ["emotional_response", "keywords"],

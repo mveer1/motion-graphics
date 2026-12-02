@@ -490,7 +490,10 @@ class TestRetrievalAndRecords(unittest.TestCase):
         self.assertTrue(all(r["id"].startswith("ref-") for r in kinetic))
 
     def test_recommend_for_the_demo_brief(self):
-        brief = REPO_ROOT / "projects" / "paper-plane-field-notes" / "brief.json"
+        sys.path.insert(0, str(REPO_ROOT / "src"))
+        from pipeline.projects import resolve_project
+        pdir = resolve_project("paper-plane-field-notes", REPO_ROOT / "projects", allow_group=True)
+        brief = (pdir / "brief.json") if pdir is not None else (REPO_ROOT / "projects" / "paper-plane-field-notes" / "brief.json")
         if not brief.exists():
             self.skipTest("demo project not present")
         rec = catalogue.recommend(catalogue.brief_text(brief), limit=8)

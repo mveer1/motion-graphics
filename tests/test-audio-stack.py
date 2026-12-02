@@ -170,8 +170,13 @@ def test_real_sfx():
     record_result("Real SFX", "Dependencies & library setup (setup.py check)", setup_ok, "ffmpeg, ffprobe, node, uisfx verified")
 
     # Test 3.2: HyperFrames visual moment extraction
-    html_path = REPO_ROOT / "projects" / "btree-database-indexing" / "src" / "index.html"
-    video_path = REPO_ROOT / "projects" / "btree-database-indexing" / "renders" / "visuals.mp4"
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+    from pipeline.projects import resolve_project
+    btree_dir = resolve_project("btree-database-indexing", REPO_ROOT / "projects", allow_group=True) or (REPO_ROOT / "projects" / "btree-database-indexing")
+    if not (btree_dir / "src" / "index.html").exists() and (btree_dir / "v1").is_dir():
+        btree_dir = btree_dir / "v1"
+    html_path = btree_dir / "src" / "index.html"
+    video_path = btree_dir / "renders" / "visuals.mp4"
     moments_out = REPO_ROOT / "tests" / "test_moments.json"
     cues_out = REPO_ROOT / "tests" / "test_cues.json"
 
@@ -256,7 +261,11 @@ def test_pipeline_qa():
     print("=" * 60)
 
     project_slug = "btree-database-indexing"
-    project_dir = REPO_ROOT / "projects" / project_slug
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+    from pipeline.projects import resolve_project
+    project_dir = resolve_project(project_slug, REPO_ROOT / "projects", allow_group=True) or (REPO_ROOT / "projects" / project_slug)
+    if not (project_dir / "renders" / "final.mp4").exists() and (project_dir / "v1").is_dir():
+        project_dir = project_dir / "v1"
     final_render = project_dir / "renders" / "final.mp4"
 
     # Test 4.1: Automated QA script with Gate 5 Earshot

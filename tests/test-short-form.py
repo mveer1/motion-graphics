@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "src" / "pipeline"))
 import caption_style as cs  # noqa: E402
 import captions as cap  # noqa: E402
 import hooks  # noqa: E402
+from projects import resolve_project  # noqa: E402
 import scriptlint as sl  # noqa: E402
 import tweens as tw  # noqa: E402
 
@@ -667,7 +668,8 @@ class TestWiring(unittest.TestCase):
 
     def test_script_cli_on_a_real_project(self):
         slug = "fridge-hack-europe"
-        if not (ROOT / "projects" / slug / "src" / "narration.json").exists():
+        pdir = resolve_project(slug, ROOT / "projects")
+        if pdir is None or not (pdir / "src" / "narration.json").exists():
             self.skipTest("fridge-hack-europe is not in this checkout")
         out = self.run_cli("script", slug, "--json")
         self.assertEqual(out.returncode, 0, out.stderr)

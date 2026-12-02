@@ -1,0 +1,67 @@
+{
+  "critic": "video-critic",
+  "status": "partial",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "out/example-landscape.mp4",
+    "title": "Example explainer",
+    "duration_seconds": 92.4,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "not_applicable"
+  },
+  "score": {
+    "weighted_0_to_100": 63.58,
+    "weighted_0_to_10": 6.36,
+    "confidence": "medium",
+    "applicable_weight": 95,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {"id":"V1","name":"Visual storytelling and relevance","weight":14,"applicability":"applicable","score_1_to_5":3,"rationale":"The key diagram illustrates the subject but does not demonstrate the mechanism.","evidence":[{"time_start_seconds":24,"time_end_seconds":35,"scene_id":"s3","observation":"A static diagram remains while the concept changes from loading to recoil.","source_type":"frame_sequence","source_reference":"/tmp/example-sequence/","confidence":"medium"}]},
+    {"id":"V2","name":"Composition, framing and hierarchy","weight":12,"applicability":"applicable","score_1_to_5":4,"rationale":"Primary subjects are easy to identify.","evidence":[{"time_start_seconds":8,"time_end_seconds":14,"scene_id":"s2","observation":"The subject occupies the main stage with clear separation from supporting labels.","source_type":"rendered_frame","source_reference":"/tmp/example-8.jpg","confidence":"high"}]},
+    {"id":"V3","name":"Animation quality and choreography","weight":11,"applicability":"applicable","score_1_to_5":3,"rationale":"Movement is mostly smooth but some reveals lack meaningful progression.","evidence":[{"time_start_seconds":24,"time_end_seconds":35,"scene_id":"s3","observation":"Only a label changes; the illustrated mechanism remains static.","source_type":"frame_sequence","source_reference":"/tmp/example-sequence/","confidence":"medium"}]},
+    {"id":"V4","name":"Camera language and shot variation","weight":10,"applicability":"applicable","score_1_to_5":2,"rationale":"The film relies on one fixed framing across most sections.","evidence":[{"time_start_seconds":10,"time_end_seconds":58,"scene_id":"multiple","observation":"The same scale and left/right arrangement recur in the sampled scenes.","source_type":"contact_sheet","source_reference":"qa/frame-review/contact-matrix.png","confidence":"medium"}]},
+    {"id":"V5","name":"Transitions and visual continuity","weight":10,"applicability":"applicable","score_1_to_5":3,"rationale":"Cuts are clean but transitions rarely connect visual ideas.","evidence":[{"time_start_seconds":58,"time_end_seconds":60,"scene_id":"s5-s6","observation":"The information panel is replaced rather than transformed or spatially connected.","source_type":"frame_sequence","source_reference":"/tmp/boundary-sequence/","confidence":"medium"}]},
+    {"id":"V6","name":"Visual variety and visual rhythm","weight":10,"applicability":"applicable","score_1_to_5":3,"rationale":"Some variety exists, but several adjacent scenes repeat the same composition.","evidence":[{"time_start_seconds":10,"time_end_seconds":58,"scene_id":"multiple","observation":"Four sampled scenes use the same character-left/card-right layout.","source_type":"contact_sheet","source_reference":"qa/frame-review/contact-matrix.png","confidence":"medium"}]},
+    {"id":"V7","name":"Typography, diagrams and information design","weight":8,"applicability":"applicable","score_1_to_5":3,"rationale":"Headings are clear but several chart labels are small.","evidence":[{"time_start_seconds":42,"time_end_seconds":48,"scene_id":"s4","observation":"Secondary axis labels are difficult to read at full-frame scale.","source_type":"rendered_frame","source_reference":"/tmp/example-42.jpg","confidence":"high"}]},
+    {"id":"V8","name":"Art direction and visual consistency","weight":8,"applicability":"applicable","score_1_to_5":4,"rationale":"Color and shape language remain coherent.","evidence":[{"time_start_seconds":8,"time_end_seconds":68,"scene_id":"multiple","observation":"The same palette and shape language persist across the sampled scenes.","source_type":"contact_sheet","source_reference":"qa/frame-review/contact-matrix.png","confidence":"medium"}]},
+    {"id":"V9","name":"Creativity and originality","weight":7,"applicability":"applicable","score_1_to_5":3,"rationale":"The visual metaphor is understandable but familiar.","evidence":[{"time_start_seconds":0,"time_end_seconds":8,"scene_id":"s1","observation":"Opening uses a standard title-and-character composition.","source_type":"rendered_frame","source_reference":"/tmp/example-0.jpg","confidence":"medium"}]},
+    {"id":"V10","name":"Character, anatomy and physical plausibility","weight":5,"applicability":"not_applicable","score_1_to_5":null,"rationale":"No character or physical mechanism is represented in this example.","evidence":[]},
+    {"id":"V11","name":"Platform fit, format and safe areas","weight":3,"applicability":"applicable","score_1_to_5":4,"rationale":"The landscape layout is readable and key content remains inside the frame.","evidence":[{"time_start_seconds":8,"time_end_seconds":14,"scene_id":"s2","observation":"Primary text and graphics remain within visible frame margins.","source_type":"rendered_frame","source_reference":"/tmp/example-8.jpg","confidence":"high"}]},
+    {"id":"V12","name":"Technical visual integrity","weight":2,"applicability":"applicable","score_1_to_5":5,"rationale":"The inspected output has no observed blank frames or obvious render corruption; full QA was not run.","evidence":[{"time_start_seconds":0,"time_end_seconds":92.4,"scene_id":"whole_video","observation":"Sampled frames render without visible corruption.","source_type":"contact_sheet","source_reference":"qa/frame-review/contact-matrix.png","confidence":"medium"}]}
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id":"V-001",
+      "severity":"major",
+      "dimension":"V4",
+      "time_start_seconds":10,
+      "time_end_seconds":58,
+      "scene_ids":["s2","s3","s4","s5"],
+      "observation":"The same character-left/card-right framing recurs in four adjacent sampled scenes.",
+      "impact":"The visual rhythm becomes predictable and the scenes feel template-driven.",
+      "recommendation":"Use a close-up mechanism demonstration in one scene and a full-screen comparison in another.",
+      "likely_owner":"visual-director",
+      "confidence":"medium"
+    }
+  ],
+  "strengths": [
+    {"statement":"The palette and graphic language remain coherent.","time_start_seconds":8,"time_end_seconds":68,"evidence":"The contact sheet shows consistent color and shape treatment."}
+  ],
+  "handoff_notes": ["At 24–35 s, confirm with narration-critic which spoken mechanism is being introduced; this critic assessed only the visual representation.","Audio mix and narration delivery were not assessed."] ,
+  "coverage": {
+    "sampled_timestamps_seconds":[0,8,14,24,30,35,42,48,58,60,68,84,92],
+    "scenes_inspected":["s1","s2","s3","s4","s5","s6","s7"],
+    "motion_sequences_inspected":["24–35 s mechanism scene","58–60 s scene boundary"],
+    "tools_used":["ffprobe","FFmpeg","frame-review contact sheet"],
+    "rendered_output_inspected":true,
+    "notes":"Illustrative example only; frame coverage is representative, not exhaustive."
+  },
+  "not_assessed":["Narration context and explanation quality","Voice performance and pronunciation","Music, SFX and audio mix","Factual correctness of narration"],
+  "summary":"Illustrative partial visual review. Composition and visual identity are competent, but repetitive framing and underdeveloped mechanism animation need attention."
+}

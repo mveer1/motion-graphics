@@ -6,6 +6,8 @@ version: 1.0.0
 
 # Fitness QA: a finished render is not a finished film
 
+> Added 2026-11-29: at maximum squat depth the rear silhouette must keep natural gluteal volume, a believable posterior contour and negative space at the glute-to-thigh junction (no flat, block-like seat; the buttocks neither vanish nor merge into the thighs). Look at standing, partial, parallel and deep squat in side and rear view (three-quarter for 3D). This stays a critical anatomy failure needing human sign-off; the geometry tests in `tests/test-fitness.py` and the contact sheet `tests/studio-runtime/sculpt-seat.html` are evidence, not approval. Also run `studio.py direction <slug>`: a fitness film built on one demonstrator-left/card-right layout fails the creative review on `composition_variety`.
+
 | Gate | Automated evidence | Human sign-off |
 |---|---|---|
 | G1 Research and script | `fitness.py dossier <slug>`, `qa/story-review.json` verdict complete | **required**: scientific accuracy |

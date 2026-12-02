@@ -66,7 +66,7 @@ In this repository, **Claude Code is the primary owner and operator** (entry poi
 1. **Voice Synthesis (Kokoro TTS):**
    - Output: 24 kHz mono PCM WAV via `src/pipeline/tts.py`.
    - Pacing: default 1.15x speed.
-   - Voices: `am_adam` (technical), `af_bella` (warm), `am_michael` (documentary), `af_sarah` (academic).
+   - Voices: `af_bella` (warm), `am_michael` (documentary), `af_sarah` (academic), or blends in `.claude/skills/voice-director/references/voices.md` (`am_adam` is retired for new films per `docs/motion-graphics-technical-reference.md` `MGT-007`).
    - Audio timeline measured with exact sub-millisecond precision via `ffprobe`.
    - Always insert 0.5s pause buffer between scenes.
 2. **3-Track Multiplexing:**
@@ -110,6 +110,20 @@ Consult these specialized skills when crafting animations, audio, or research:
 | `video-assembler` | `.claude/skills/video-assembler` | FFmpeg multiplexing, low-memory render configs, automated QA gates. |
 | `frame-rate` | `.claude/skills/frame-rate` | 30 → 60 fps or higher: native re-render for studio projects (`scripts/frame-rate.py audit`), measured per-gap interpolation for any other film (`analyse`/`convert`/`verify`/`sheet`). |
 | `workspace-steward` | `.claude/skills/workspace-steward` | 7-Domain component placement, schema audits, drift verification. |
+
+**Review & QA — Critic Cluster**
+
+The four critic skills handle post-production review. They are read-only: they never render, generate audio, mutate project files or install dependencies.
+
+| Skill | Path | Description & Use Case |
+| :--- | :--- | :--- |
+| `media-critic` | `.claude/skills/media-critic` | **Orchestrator.** Full-spectrum review: delegates to `video-critic`, `audio-critic` and `narration-critic`; synthesises findings and cross-modal issues; writes `media-review.md` and `media-review.json`. Use for all "review/judge this video" requests. |
+| `video-critic` | `.claude/skills/video-critic` | **Specialist.** Visual execution: composition, art direction, animation, camera, transitions, typography, platform framing and visual QA defects. Writes `video-review.json`. |
+| `audio-critic` | `.claude/skills/audio-critic` | **Specialist.** Audio execution: voice intelligibility, delivery, music mixing, SFX balance, loudness compliance (EBU R128), audio-visual sync and technical audio defects. Writes `audio-review.json`. |
+| `narration-critic` | `.claude/skills/narration-critic` | **Specialist.** Teaching and narration quality: hook integrity, logical structure, explanation quality, conceptual pacing, storytelling, source fidelity and payoff. Writes `narration-review.json`. |
+| `motion-graphics-learning` | `.claude/skills/motion-graphics-learning` | **Learning.** Distills completed `media-critic` reports (`projects/**/qa/media-review/media-review.json`) into reusable production principles (`Always`, `Prefer`, `Refrain`, `Never`) in `docs/motion-graphics-principles.md`. |
+
+> **Discovery:** `media-critic` discovers its three specialists by skill name at `.claude/skills/{video,audio,narration}-critic/SKILL.md`. Routing rules are in `.claude/skills/media-critic/references/specialist-map.md`. Production agents should consult [`docs/motion-graphics-principles.md`](../docs/motion-graphics-principles.md) and [`docs/motion-graphics-technical-reference.md`](../docs/motion-graphics-technical-reference.md) alongside pipeline rules.
 
 ---
 

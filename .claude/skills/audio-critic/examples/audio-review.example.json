@@ -1,0 +1,305 @@
+{
+  "critic": "audio-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "out/example-explainer-landscape.mp4",
+    "title": "Example Explainer",
+    "duration_seconds": 162.4,
+    "audio_streams": 1,
+    "final_mix_inspected": true,
+    "render_freshness": "unknown",
+    "platform": "youtube",
+    "video_type": "mid"
+  },
+  "score": {
+    "weighted_0_to_100": 74.6,
+    "weighted_0_to_10": 7.46,
+    "confidence": "medium",
+    "applicable_weight": 100,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {
+      "id": "A1",
+      "name": "Speech intelligibility and articulation",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Speech is clear in the inspected intervals, with one section partially masked by music.",
+      "evidence": [
+        {
+          "time_start_seconds": 134,
+          "time_end_seconds": 146,
+          "stream_or_stem": "final mix",
+          "observation": "Several consonants become less distinct as the music rises.",
+          "source_type": "listening",
+          "source_reference": "final mix listening pass",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Pronunciation execution and terminology clarity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Most technical terms are spoken clearly and consistently against the available narration source.",
+      "evidence": [
+        {
+          "time_start_seconds": 22,
+          "time_end_seconds": 31,
+          "stream_or_stem": "final mix",
+          "observation": "The recurring technical term is articulated consistently in the reviewed passages.",
+          "source_type": "listening",
+          "source_reference": "narration source comparison",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Voice naturalness, consistency and artifact control",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Voice quality is stable overall, but a few clip joins sound synthetic.",
+      "evidence": [
+        {
+          "time_start_seconds": 47.5,
+          "time_end_seconds": 48.2,
+          "stream_or_stem": "final mix",
+          "observation": "A short timbre change is audible at the sentence join.",
+          "source_type": "listening",
+          "source_reference": "targeted replay",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Vocal expression, prosody and emphasis",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Emphasis generally supports key points without sounding exaggerated.",
+      "evidence": [
+        {
+          "time_start_seconds": 8,
+          "time_end_seconds": 19,
+          "stream_or_stem": "final mix",
+          "observation": "The narrator adds a clear emphasis to the main contrast in the opening.",
+          "source_type": "listening",
+          "source_reference": "opening listening pass",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Spoken delivery timing and pause execution",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The measured delivery is understandable, though pauses around some dense terms are short.",
+      "evidence": [
+        {
+          "time_start_seconds": 52,
+          "time_end_seconds": 66,
+          "stream_or_stem": "final mix",
+          "observation": "Speech rate is approximately 164 words per minute across the transcript-aligned interval; two clause breaks have minimal separation.",
+          "source_type": "measurement",
+          "source_reference": "word-aligned transcript and interval calculation",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Recording, encoding and source quality",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "No significant distortion or dropout was audible in the reviewed mix.",
+      "evidence": [
+        {
+          "time_start_seconds": 0,
+          "time_end_seconds": 92.4,
+          "stream_or_stem": "audio stream 0",
+          "observation": "FFprobe reports one AAC audio stream at 48 kHz; targeted listening revealed no obvious corruption.",
+          "source_type": "metadata",
+          "source_reference": "ffprobe stream metadata",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Music suitability and emotional fit",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "The music supports the technical subject without imposing an inappropriate mood.",
+      "evidence": [
+        {
+          "time_start_seconds": 0,
+          "time_end_seconds": 92.4,
+          "stream_or_stem": "final mix",
+          "observation": "The recurring music bed remains stylistically consistent with the explainer.",
+          "source_type": "listening",
+          "source_reference": "sampled full-timeline listening",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "Music balance, ducking and continuity",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The bed is generally restrained but rises too prominently during one spoken section.",
+      "evidence": [
+        {
+          "time_start_seconds": 134,
+          "time_end_seconds": 146,
+          "stream_or_stem": "final mix",
+          "observation": "Music becomes more prominent relative to speech in this interval.",
+          "source_type": "listening",
+          "source_reference": "targeted replay",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "SFX quality, placement and restraint",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "A small number of tactile cues reinforce data changes without constant decorative effects.",
+      "evidence": [
+        {
+          "time_start_seconds": 36,
+          "time_end_seconds": 42,
+          "stream_or_stem": "final mix",
+          "observation": "A short impact cue coincides with the main data reveal and does not mask speech.",
+          "source_type": "listening",
+          "source_reference": "scene transition listening pass",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Overall mix, dynamics, loudness and headroom",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "The mix is controlled overall; measured loudness should be compared with the actual delivery target before release.",
+      "evidence": [
+        {
+          "time_start_seconds": 0,
+          "time_end_seconds": 92.4,
+          "stream_or_stem": "final mix",
+          "observation": "EBU R128 analysis completed; result is recorded in the review log and checked against the project target.",
+          "source_type": "measurement",
+          "source_reference": "FFmpeg ebur128 report",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Audio continuity and audio-visual synchronization",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "The inspected sound cues align with their intended visual events; no obvious drift was found in sampled sections.",
+      "evidence": [
+        {
+          "time_start_seconds": 35.5,
+          "time_end_seconds": 42,
+          "stream_or_stem": "final mix",
+          "observation": "The impact cue coincides with the visible reveal in the reviewed interval.",
+          "source_type": "listening",
+          "source_reference": "audio/video paired inspection",
+          "confidence": "medium"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "A-001",
+      "severity": "major",
+      "dimension": "A8",
+      "time_start_seconds": 134,
+      "time_end_seconds": 146,
+      "stream_or_stem": "final mix",
+      "observation": "The music bed rises during a dense spoken passage and masks several consonants.",
+      "impact": "Listeners may miss key terms in the explanation.",
+      "recommendation": "Reduce the music level or automate stronger dialogue ducking for this interval.",
+      "likely_owner": "audio-mix",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "The opening voice delivery is clear and uses emphasis to make the central contrast audible.",
+      "time_start_seconds": 8,
+      "time_end_seconds": 19,
+      "stream_or_stem": "final mix",
+      "evidence": "Direct listening during the opening review pass."
+    }
+  ],
+  "handoff_notes": [
+    "The narration moves through several new ideas quickly between 52\u201366 seconds; narration-critic should assess cognitive load and conceptual pacing.",
+    "The SFX cue appears correctly timed to the available visual reveal; video-critic should independently judge whether the visual action itself is well staged."
+  ],
+  "coverage": {
+    "listened_intervals": [
+      {
+        "start_seconds": 0,
+        "end_seconds": 25,
+        "purpose": "Opening and first narration/music entrance"
+      },
+      {
+        "start_seconds": 48,
+        "end_seconds": 70,
+        "purpose": "Dense explanation and speech-rate sample"
+      },
+      {
+        "start_seconds": 128,
+        "end_seconds": 150,
+        "purpose": "Music balance and speech intelligibility issue"
+      },
+      {
+        "start_seconds": 82,
+        "end_seconds": 92.4,
+        "purpose": "Conclusion and audio tail"
+      }
+    ],
+    "streams_inspected": [
+      "audio stream 0: AAC, 48 kHz"
+    ],
+    "stems_inspected": [],
+    "tools_used": [
+      "FFprobe",
+      "FFmpeg ebur128",
+      "direct audio listening"
+    ],
+    "final_mix_listened": true,
+    "metrics": [
+      "EBU R128 loudness and true peak inspected; compare against project delivery target"
+    ],
+    "notes": "Example data only. Replace all values and evidence with actual review observations."
+  },
+  "not_assessed": [
+    "Narrative structure and explanation correctness",
+    "Visual creativity, composition and animation quality"
+  ],
+  "summary": "Example only: the audio is usable, with mostly clear voice delivery and restrained sound design. The main correction is to prevent the music bed from masking speech in the identified interval."
+}

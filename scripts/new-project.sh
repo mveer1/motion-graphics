@@ -9,13 +9,14 @@ set -euo pipefail
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [[ $# -lt 1 ]]; then
-  echo "Usage: ./scripts/new-project.sh <project-slug> [\"Project Title\"]"
-  echo "Example: ./scripts/new-project.sh distributed-consensus-raft \"How Does Raft Reach Consensus?\""
+  echo "Usage: ./scripts/new-project.sh <project-slug> [\"Project Title\"] [category]"
+  echo "Example: ./scripts/new-project.sh distributed-consensus-raft \"How Does Raft Reach Consensus?\" technology"
   exit 1
 fi
 
 SLUG="$1"
 TITLE="${2:-${SLUG//-/ }}"
+CATEGORY="${3:-}"
 # Title case transformation
 TITLE="$(python3 -c "import sys; print(sys.argv[1].title())" "$TITLE")"
 
@@ -25,17 +26,23 @@ if ! [[ "$SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
   exit 1
 fi
 
-PROJECT_DIR="$BASE_DIR/projects/$SLUG"
+if [[ -n "$CATEGORY" ]]; then
+  PROJECT_DIR="$BASE_DIR/projects/$CATEGORY/$SLUG"
+  REL_DIR="projects/$CATEGORY/$SLUG"
+else
+  PROJECT_DIR="$BASE_DIR/projects/$SLUG"
+  REL_DIR="projects/$SLUG"
+fi
 
-if [[ -d "$PROJECT_DIR" ]]; then
-  echo "Error: Project directory '$PROJECT_DIR' already exists." >&2
+if [[ -d "$PROJECT_DIR" ]] || find "$BASE_DIR/projects" -mindepth 1 -maxdepth 3 -type d -name "$SLUG" ! -path "*/archive/*" 2>/dev/null | grep -q .; then
+  echo "Error: Project directory for '$SLUG' already exists under projects/." >&2
   exit 1
 fi
 
 echo "============================================================"
 echo "🚀 SCAFFOLDING NEW MOTION LAB PROJECT: $SLUG"
 echo "============================================================"
-echo "  • Directory: projects/$SLUG"
+echo "  • Directory: $REL_DIR"
 echo "  • Title:     $TITLE"
 echo "  • Voice:     am_adam @ 1.15x speed (configurable)"
 
@@ -54,7 +61,7 @@ data['acoustic_guidance']['speech_rate'] = 1.15
 with open('$PROJECT_DIR/research.json', 'w') as f:
     json.dump(data, f, indent=2)
 "
-echo "  ✅ Created: projects/$SLUG/research.json"
+echo "  ✅ Created: $REL_DIR/research.json"
 
 # 2. Generate research.md from template
 sed -e "s/{{TITLE}}/$TITLE/g" \
@@ -65,7 +72,7 @@ sed -e "s/{{TITLE}}/$TITLE/g" \
     -e "s/{{MIN_DURATION}}/25.0/g" \
     -e "s/{{MAX_DURATION}}/40.0/g" \
     "$BASE_DIR/templates/research-template.md" > "$PROJECT_DIR/research.md"
-echo "  ✅ Created: projects/$SLUG/research.md"
+echo "  ✅ Created: $REL_DIR/research.md"
 
 # 3. Generate src/narration.json
 cat <<EOF > "$PROJECT_DIR/src/narration.json"
@@ -89,7 +96,7 @@ cat <<EOF > "$PROJECT_DIR/src/narration.json"
   ]
 }
 EOF
-echo "  ✅ Created: projects/$SLUG/src/narration.json"
+echo "  ✅ Created: $REL_DIR/src/narration.json"
 
 # 4. Generate starter src/index.html with GSAP 3, mulberry32, sceneFade
 cat <<'EOF' > "$PROJECT_DIR/src/index.html"
@@ -221,13 +228,13 @@ window.__timelines['root'] = tl;
 </body>
 </html>
 EOF
-echo "  ✅ Created: projects/$SLUG/src/index.html"
+echo "  ✅ Created: $REL_DIR/src/index.html"
 
 echo "============================================================"
 echo "🎉 PROJECT SCAFFOLDED SUCCESSFULLY!"
 echo "Next Steps:"
-echo "  1. Complete research dossier: projects/$SLUG/research.json"
-echo "  2. Validate research:         python3 scripts/validate-research.py projects/$SLUG"
+echo "  1. Complete research dossier: $REL_DIR/research.json"
+echo "  2. Validate research:         python3 scripts/validate-research.py $REL_DIR"
 echo "  3. Build audio clips:         python3 scripts/build-audio.py $SLUG"
 echo "  4. Build & render video:      ./scripts/build-project.sh $SLUG"
 echo "============================================================"

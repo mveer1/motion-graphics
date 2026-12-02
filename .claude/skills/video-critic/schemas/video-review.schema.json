@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motion-lab.local/schemas/video-review.schema.json",
+  "title": "Motion Lab Video Critic Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "critic", "status", "target", "score", "dimensions", "critical_failures",
+    "findings", "strengths", "handoff_notes", "coverage", "not_assessed", "summary"
+  ],
+  "properties": {
+    "critic": { "const": "video-critic" },
+    "status": { "enum": ["complete", "partial", "blocked"] },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "path_or_slug"],
+      "properties": {
+        "type": { "enum": ["rendered_video", "studio_project", "legacy_project", "pre_render_project"] },
+        "path_or_slug": { "type": "string", "minLength": 1 },
+        "title": { "type": ["string", "null"] },
+        "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "width": { "type": ["integer", "null"], "minimum": 1 },
+        "height": { "type": ["integer", "null"], "minimum": 1 },
+        "fps": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "platform": { "type": ["string", "null"] },
+        "video_type": { "enum": ["short", "mid", "long", "unknown"] },
+        "render_freshness": { "enum": ["current", "stale", "unknown", "not_applicable"] }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weighted_0_to_100", "weighted_0_to_10", "confidence", "applicable_weight"],
+      "properties": {
+        "weighted_0_to_100": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "weighted_0_to_10": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "applicable_weight": { "type": "number", "minimum": 0, "maximum": 100 },
+        "overall_status": { "enum": ["strong", "usable_with_revisions", "needs_substantial_work", "fail_critical_issue"] }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "weight", "applicability", "score_1_to_5", "rationale", "evidence"],
+        "properties": {
+          "id": { "enum": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "V12"] },
+          "name": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 100 },
+          "applicability": { "enum": ["applicable", "not_applicable", "not_assessed"] },
+          "score_1_to_5": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+          "rationale": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["observation", "source_type", "confidence"],
+              "properties": {
+                "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+                "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+                "scene_id": { "type": ["string", "null"] },
+                "observation": { "type": "string" },
+                "source_type": { "enum": ["rendered_frame", "frame_sequence", "contact_sheet", "snapshot", "qa_report", "source_file", "metadata"] },
+                "source_reference": { "type": ["string", "null"] },
+                "confidence": { "enum": ["high", "medium", "low"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "critical_failures": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["statement", "evidence"],
+        "properties": {
+          "statement": { "type": "string" },
+          "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "handoff_notes": { "type": "array", "items": { "type": "string" } },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampled_timestamps_seconds", "scenes_inspected", "motion_sequences_inspected", "tools_used", "rendered_output_inspected"],
+      "properties": {
+        "sampled_timestamps_seconds": { "type": "array", "items": { "type": "number", "minimum": 0 } },
+        "scenes_inspected": { "type": "array", "items": { "type": "string" } },
+        "motion_sequences_inspected": { "type": "array", "items": { "type": "string" } },
+        "tools_used": { "type": "array", "items": { "type": "string" } },
+        "rendered_output_inspected": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "not_assessed": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "dimension", "observation", "impact", "recommendation", "likely_owner", "confidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["critical", "major", "moderate", "polish"] },
+        "dimension": { "enum": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "V12"] },
+        "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "scene_ids": { "type": "array", "items": { "type": "string" } },
+        "observation": { "type": "string", "minLength": 1 },
+        "impact": { "type": "string", "minLength": 1 },
+        "recommendation": { "type": "string", "minLength": 1 },
+        "likely_owner": { "type": "string", "minLength": 1 },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "camera-shot-techniques",
+ "name": "Camera shot techniques",
+ "category": "depth_parallax",
+ "visual_intent": "Deliberate camera direction: push-in, pull-back, pan, track, dolly, parallax, orbit, whip-pan, zoom-through, match-move, focus-shift and a recorded static hold.",
+ "status": "experimental",
+ "library_dependencies": [
+  "gsap",
+  "html-css-native"
+ ],
+ "rendering_engine": "css_dom",
+ "tags": [
+  "camera",
+  "shot-grammar",
+  "direction",
+  "parallax",
+  "track",
+  "dolly"
+ ],
+ "performance_characteristics": {
+  "cpu_intensity": "low",
+  "gpu_intensity": "medium",
+  "dom_node_count": "scales with targets",
+  "memory_profile": "Low (<25MB)"
+ },
+ "recipes": [
+  "depth-camera-push",
+  "tracking-settle"
+ ],
+ "implementation_summary": "Named, parameterised techniques over the depth-layer camera model (stage.__studioCam shared with Studio.space.camera). Parallax gain 0.7*(k/0.7)^gain; focus framing solved from measured boxes; track measures the target path at build time; every move is explicit fromTo tweens. Writes Studio.shotLog for the direction QA. Table and failure modes: specs/shot-grammar.json.",
+ "primitives": [
+  "depth-layer"
+ ],
+ "runtime_api": "Studio.space.shot(tl, stage, technique, at, {focus, intensity, direction, duration, depth, ...}); Studio.space.hold(tl, stage, at, {why})",
+ "formats_supported": [
+  "landscape",
+  "portrait",
+  "square"
+ ],
+ "examples": [
+  "tests/studio-runtime/direction-techniques.html"
+ ],
+ "validation": {
+  "evidence": "Runtime self-test tests/studio-runtime/direction-techniques.html (headless Chrome via puppeteer-core on the Apple M2 host, driven by tests/test-studio-runtime.py), 2026-11-29: build, end states, seek-order independence. Never rendered through HyperFrames and never reviewed as moving picture, so not approved (render-host verification pending).",
+  "last_verified": "2026-11-29"
+ },
+ "metadata": {
+  "author": "MotionLab",
+  "created_at": "2026-11-29",
+  "updated_at": "2026-11-29"
+ }
+}

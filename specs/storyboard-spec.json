@@ -44,6 +44,19 @@
     "type": "string"
    }
   },
+  "visual_hook": {
+   "type": "object",
+   "description": "The opening's picture, planned with the spoken hook (story-writer rulebook 3.3): what happens on screen in the first seconds, what it adds to the line, and how sound and the character take part.",
+   "additionalProperties": false,
+   "required": ["event", "supports"],
+   "properties": {
+    "event": {"type": "string", "description": "A visual event, not a title: an unexpected action, a contradiction, a before/after, an object behaving oddly, a dramatic close-up."},
+    "supports": {"type": "string", "description": "How the picture reinforces or sharpens the spoken hook."},
+    "character": {"type": "string", "description": "What the character, if any, does or shows in the first seconds."},
+    "sound": {"type": "string", "description": "The first sound cue, if any."},
+    "first_second": {"type": "string", "description": "What is on screen and moving in frame 1 (no still first frame, no fade from blank)."}
+   }
+  },
   "chapters": {
    "type": "array",
    "description": "Long-form structure (specs/video-types.json). Contiguous time ranges that start and end on scene edges. A chapter is the unit of the per-chapter complexity budget, of the re-hook, of the YouTube chapter list and of the render segments. Optional below long-form.",
@@ -174,6 +187,55 @@
       }
      }
     },
+    "shot": {
+     "type": "object",
+     "description": "How this scene is directed (specs/shot-grammar.json, handbook docs/shot-grammar.md): composition archetype, shot size, view, camera and the character's job. studio.py validate and studio.py direction check the whole film for repetition from these fields, so write them for every scene of a film that uses any.",
+     "additionalProperties": false,
+     "required": ["archetype", "size"],
+     "properties": {
+      "archetype": {"type": "string", "enum": ["hero", "character-led", "extreme-close-up", "split-screen", "full-screen-typography", "full-screen-visualization", "layered-infographic", "timeline", "process-visualization", "cinematic-wide"]},
+      "size": {"type": "string", "enum": ["wide", "medium", "close-up", "extreme-close-up"]},
+      "view": {"type": "string", "enum": ["front", "side", "back", "three-quarter", "top-down", "none"]},
+      "camera": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["technique"],
+       "properties": {
+        "technique": {"type": "string", "enum": ["push-in", "pull-back", "pan", "track", "dolly", "parallax", "orbit", "whip-pan", "zoom-through", "match-move", "focus-shift", "hold", "none"]},
+        "target": {"type": "string", "description": "What the camera moves toward, follows or frames."},
+        "why": {"type": "string", "description": "What the move does for the story. Required for hold (a deliberate static shot)."}
+       }
+      },
+      "subject": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "what": {"type": "string", "description": "The one primary visual subject of the scene."},
+        "position": {"type": "string", "enum": ["left", "center", "right", "top", "bottom", "full"]}
+       }
+      },
+      "character": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["present"],
+       "properties": {
+        "present": {"type": "boolean"},
+        "role": {"type": "string", "enum": ["actor", "guide", "reactor", "decor"], "description": "decor (present but contributing nothing) is flagged by the direction QA."}
+       }
+      },
+      "change_from_previous": {"type": "string", "description": "Why this scene's composition differs from the one before (what changed in the story)."}
+     }
+    },
+    "mechanism": {
+     "type": "object",
+     "description": "For a scene that explains a mechanism: the process itself is animated, state by state. The direction QA flags a process-visualization scene with fewer than three steps.",
+     "additionalProperties": false,
+     "required": ["steps"],
+     "properties": {
+      "steps": {"type": "array", "items": {"type": "string"}, "description": "Ordered states the viewer watches the thing pass through (for example: foot lands, ankle flexes, tendon stretches, energy stored, tendon recoils, push-off)."},
+      "understand": {"type": "string", "description": "What the audience should understand when the scene ends."}
+     }
+    },
     "transition_out": {
      "type": "object",
      "required": [
@@ -193,7 +255,21 @@
         "push",
         "liquid",
         "hold-end",
-        "none"
+        "none",
+        "push-through",
+        "zoom-through",
+        "pan",
+        "parallax-wipe",
+        "shared-element",
+        "shape-morph",
+        "scene-reveal",
+        "cut-on-action",
+        "cinematic-dissolve",
+        "iris",
+        "flash",
+        "dip",
+        "bloom",
+        "shape-cover"
        ]
       },
       "capability": {

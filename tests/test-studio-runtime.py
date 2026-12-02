@@ -109,6 +109,16 @@ class TestStudioRuntime(unittest.TestCase):
         # runtime 1.17.0: fx.flash, fx.containerTransform, type.scramble, type.strike/strikeCorrect, subject caption lane
         self.run_page("tests/studio-runtime/backlog-techniques.html", {"width": 1280, "height": 720}, 36)
 
+    def test_sculpt_deep_seat_checks(self):
+        # sculpt kit 2.3.0: the side-view buttock is a pose-driven shape key (rig_seat.py): flat art below hip flexion 62, a rounded
+        # seat over the pelvis from 100, never see-through between, same opacities after any seek order
+        self.run_page("tests/studio-runtime/sculpt-seat.html", {"width": 1700, "height": 1000}, 20)
+
+    def test_shot_grammar_checks(self):
+        # runtime 1.19.0: Studio.space.shot (11 camera techniques), Studio.space.hold, the transition presets and the extended
+        # Studio.transition dispatcher (specs/shot-grammar.json), including seek-order independence
+        self.run_page("tests/studio-runtime/direction-techniques.html", {"width": 1280, "height": 720}, 67)
+
     def test_explanation_device_checks(self):
         # runtime 1.18.0: studio-explain.js (equation, slider, tracePair, simulation, barRace, progression, space.tour,
         # fx.dip, copySlot, ui widgets, headline pair/build), including seek-order independence

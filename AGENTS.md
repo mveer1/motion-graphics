@@ -15,6 +15,7 @@ Whenever discovering, introducing, installing, modifying, registering, or retiri
 ---
 
 ## 1. Mandatory Production Lifecycle
+Before starting Phase 1–4 on any film, the orchestrating agent must read `docs/motion-graphics-principles.md` and `docs/motion-graphics-technical-reference.md` alongside the lifecycle rules below.
 Two tracks share one toolchain (details: `ARCHITECTURE.md` section 0):
 
 **Studio projects** (any deliverable: explainer, promo, kinetic type, recipe, title sequence; any project with `project.json`) run in four phases. Each phase ends at a gate. A later phase sends a problem back to the phase that owns it instead of patching around it.
@@ -40,7 +41,7 @@ Two tracks share one toolchain (details: `ARCHITECTURE.md` section 0):
    - **Engine per scene first** (`visual-director` subagent/skill): HyperFrames is the compositor and the default; Three.js in the page for stylised 3D; a Blender plate (`scripts/visual-director.py`, `visual-plan.json`) only for light transport, volumetrics, simulations or real camera depth. Plates render under the host lock and never carry text.
    - Compose each format with `--u`, `--safe-*`, `#root[data-format]` rules and `Studio.pick`, never hard-coded pixel sizes.
    - Snap each beat to the word it illustrates (`studio.py words`).
-   - Follow the **Anti-Laziness Mandate**: zero static visual freezes while narration is speaking.
+   - Follow the **Anti-Laziness Mandate**: zero static visual freezes while narration is speaking. Progression must be meaningful (a mechanism animated state by state, a camera move with a reason); particles, drift and glow alone do not count.
 8. **Sound** (Stage 4B): SFX from the animation moments, plus the dim themed bed.
 9. **Loop:** when a scene's timing or words must change, edit that scene. `build-audio.py` re-synthesizes only changed scenes; re-time only that scene. A change to the words goes back to the story-writer for a `review` pass.
 
@@ -53,7 +54,7 @@ Two tracks share one toolchain (details: `ARCHITECTURE.md` section 0):
 
 *Phase 4: render and review.*
 10. Render host only: `python scripts/studio.py build <slug>` (per-format render, 3-track audio mux with voice, SFX and dim themed background music bed, QA with expectations, the cover still named in `qa/story-review.json` `packaging.cover` to `out/<slug>-<format>-cover.png`).
-11. `python scripts/studio.py review <slug> --init`, then score `qa/creative-review.json` with evidence. Route a failure to its owner: story (arc, script pacing) to phase 2; picture and sound to phase 3. Then run the story-writer `retro <slug>`. A problem that will recur is fixed in the rules, not only in the film: visual ones in the style template, story ones in the story-writer rulebook.
+11. `python scripts/studio.py review <slug> --init`, then score `qa/creative-review.json` with evidence. Route a failure to its owner: story (arc, script pacing) to phase 2; picture and sound to phase 3. Then run the story-writer `retro <slug>`, and use `motion-graphics-learning` on completed `media-critic` reports (`qa/media-review/media-review.json`) to maintain `docs/motion-graphics-principles.md`. A problem that will recur is fixed in the rules, not only in the film: visual ones in the style template, story ones in the story-writer rulebook, cross-film craft principles in `docs/motion-graphics-principles.md`, and repo/runtime/workflow caveats in `docs/motion-graphics-technical-reference.md`.
 
 **Legacy technical explainers** (no `project.json`) keep the original stages below; `scripts/build-project.sh` behaves as before.
 
@@ -81,6 +82,7 @@ Specialized skills are available under `.claude/skills/`:
 - **`mythic-tales`**: entry point for myths, legends and sacred stories (Hindu epics and Puranas, Jain and Buddhist tales, Greek and Roman, Norse) on the `mythic-tale` style template: storyteller stance, tradition packs with iconography checklists, public-domain museum plates (`scripts/myth-sources.py`), the four mythic looks (`mythic-paper`, `shadow-lantern`, `painted-folio`, `carved-relief`), runtime kit `src/studio/kits/mythic/` and an iconography gate on top of the normal lifecycle.
 - **`mythic-figure-designer`**: draws new mythic figures, weapons, props and auras on demand when a plot needs them. It researches each one on the web (primary texts, museum iconography, the tradition's own art, modern heroic art for technique only) and writes an identity block. It then builds the figure in code on the heroic human build (`kits/mythic/figures-human.js`) and the armoury (`kits/mythic/armoury.js`), and finishes with review sheets (illustrated, silhouette, paper) and `tests/test-mythic.py`. New libraries need approval (`references/tooling.md`).
 - **`short-form` / `mid-form` / `long-form`**: the three forms' playbooks for storytelling, scripting, pacing and editing (`specs/video-types.json`, `docs/video-forms.md`). Subject knowledge comes from the category and style template; the form decides structure, length, re-hook cadence and budget.
+- **Direction (2026-11-29)**: `docs/shot-grammar.md` and `docs/personality-and-hooks.md`. Every film has a personality (default `curious-wit`), three hook directions of different mechanisms with a visual hook, a `shot` per scene (archetype, size, camera, character role) and an `ending`; `studio.py direction <slug>` reports repetition and missing pieces. Camera and transitions: `Studio.space.shot`, `Studio.space.hold`, `Studio.transition` presets. Experimental until a render-host review.
 - **`story-writer`** (subagent `.claude/agents/story-writer.md`, rulebook `.claude/skills/story-writer/`): phase-2 story lead. Owns the arc, beat map, hook, goal and share reason, planned visual beats, narration words and packaging; signs off in `qa/story-review.json`; runs `retro` after a creative review and keeps the story lessons log.
 - **`motion-library-guide`**: Capability catalogue navigation, dependency vetting, approval states (approved/proposed/blocked), verified licensing, and deterministic GSAP animation recipes.
 - **`motion-graphics-designer`**: Color palettes, layout rules, GSAP 3 animation patterns, and deterministic PRNG rules.
@@ -97,6 +99,7 @@ Specialized skills are available under `.claude/skills/`:
 - **`earshot`**: Acoustic verification, sync measurement, loudness/spectral checks, and procedural sound synthesis (`earshot forge`/`sfx`).
 - **`video-assembler`**: Render profiles, low-memory management, multi-track FFmpeg multiplexing, and automated QA gates.
 - **`frame-rate`**: 30 fps to 60 fps or higher. A studio project is re-rendered natively at the new rate after `scripts/frame-rate.py audit <slug>` (30 fps video layers, moves that still strobe at the target rate, stepped motion, page motion blur; `--apply` sets `project.json` `fps`). Any other finished film is interpolated per frame pair (copy, blend or FFmpeg motion-compensated) from a leave-one-out probe on the film itself (`analyse`, `convert`, `verify`, `sheet`). The probe takes the analysis lock and conversion the render lock. Never deliver an interpolated studio film when a native render is possible.
+- **`motion-graphics-learning` & `docs/motion-graphics-principles.md`**: Distills consolidated `media-critic` reports (`projects/**/qa/media-review/media-review.json`) into `docs/motion-graphics-principles.md` (craft/narrative principles `MGL-*`), paired with `docs/motion-graphics-technical-reference.md` (repo/runtime/workflow reference `MGT-*`). All production agents should consult both docs alongside phase rules.
 
 ---
 
@@ -134,7 +137,7 @@ Specialized skills are available under `.claude/skills/`:
 - **Audio Output:** 24 kHz mono PCM WAV.
 - Always measure the synthesized audio's duration with `ffprobe` before coding keyframe timestamps in GSAP.
 - Insert a 0.5s pause buffer (`pause.wav`) between scene audio clips to prevent abrupt speech transitions.
-- Available voices: `am_adam` (default technical), `af_bella` (warm/conversational), `am_michael` (documentary), `af_sarah` (academic), `bm_george` / `bf_emma` (British academic).
+- Available voices: `af_bella` (warm/conversational), `am_michael` (documentary), `af_sarah` (academic), `bm_george` / `bf_emma` (British academic), or blends in `.claude/skills/voice-director/references/voices.md` (`am_adam` is retired for new films per `docs/motion-graphics-technical-reference.md` `MGT-007`).
 - Standard speech pacing is **1.15x speed** (configurable via `--speed <float>`).
 
 ---

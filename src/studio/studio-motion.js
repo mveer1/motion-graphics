@@ -821,14 +821,15 @@
     var o = options || {};
     var dur = o.duration || 0.85;
     var ease = o.ease || 'power3.inOut';
+    var origin = o.focus ? originOf(tl, o.focus, at) : '50% 50%';        // dive toward an element or [x%, y%] instead of the centre
     Studio.show(tl, inTarget, at);
     tl.fromTo(outTarget,
-      { scale: 1, autoAlpha: 1 },
-      { scale: o.outScale || 2.2, autoAlpha: 0, duration: dur, ease: ease, immediateRender: false },
+      { scale: 1, autoAlpha: 1, transformOrigin: origin },
+      { scale: o.outScale || 2.2, autoAlpha: 0, transformOrigin: origin, duration: dur, ease: ease, immediateRender: false },
       at);
     tl.fromTo(inTarget,
-      { scale: o.inScale || 0.45, autoAlpha: 0 },
-      { scale: 1, autoAlpha: 1, duration: dur, ease: ease, immediateRender: true },
+      { scale: o.inScale || 0.45, autoAlpha: 0, transformOrigin: origin },
+      { scale: 1, autoAlpha: 1, transformOrigin: origin, duration: dur, ease: ease, immediateRender: true },
       at);
     Studio.hide(tl, outTarget, at + dur);
     return at + dur;
@@ -907,37 +908,459 @@
     });
   };
 
+  // ------------------------------------------------------------------ shot grammar (runtime 1.19.0)
+  // Camera techniques and transition presets as a named, parameterised set (table: specs/shot-grammar.json, handbook:
+  // docs/shot-grammar.md). They extend SP.camera: the same stage model ([data-depth] layers, one shared camera state in
+  // stage.__studioCam), so shots chain with SP.camera / SP.panTo / SP.tour. Everything is explicit fromTo tweens computed
+  // from the layout and the arguments: no callbacks, no randomness, seek-safe. Status: experimental until a render-host
+  // review (nothing here has been rendered through HyperFrames yet).
+  Studio.shotLog = [];            // [{kind, technique, at, end, stage, target}] for QA (motion-qa direction); the renderer never reads it
+  Studio.transitionLog = [];
+
+  var CAM_REST = { x: 0, y: 0, scale: 1, rotation: 0 };
+  function camOf(st) { return st.__studioCam || CAM_REST; }
+  function elName(el) { return el ? (el.id ? '#' + el.id : (el.className && el.className.baseVal === undefined ? '.' + String(el.className).split(' ')[0] : el.tagName.toLowerCase())) : null; }
+  function layerK(el, st) {
+    var n = el;
+    while (n && n !== st && n.nodeType === 1) {
+      if (n.hasAttribute && n.hasAttribute('data-depth')) return SP.factor(n);
+      n = n.parentNode;
+    }
+    return 1;
+  }
+  function isState(v) { return !!v && typeof v === 'object' && !v.nodeType && v.length === undefined && ('x' in v || 'y' in v || 'scale' in v || 'rotation' in v); }
+  function frameCenter() { var f = Studio.format; return { x: f.width / 2, y: f.height / 2 }; }
+
+  /**
+   * Run one camera move on a stage: every [data-depth] layer (or the stage itself when it has none) tweens from camera
+   * state `a` to `b`. gain is the parallax gain: layer factor k0 becomes 0.7 * (k0 / 0.7) ^ gain, so 0 moves every layer
+   * as one flat plane, 1 is SP.camera's own spread and 2 or more exaggerates it (near layers faster, far layers slower, never
+   * reversed). Chains through stage.__studioCam like SP.camera.
+   */
+  function gainK(k0, gain) { return 0.7 * Math.pow(k0 / 0.7, gain === undefined ? 1 : gain); }
+  function camMove(tl, st, at, a, b, dur, ease, depth) {
+    var layers = Studio.all('[data-depth]', st);
+    var gain = depth;
+    var firstMove = !st.__studioCam;
+    function vars(c, k) { return { x: -c.x * k, y: -c.y * k, scale: 1 + (c.scale - 1) * k, rotation: c.rotation * k }; }
+    function tween(el, k) {
+      var to = Object.assign(vars(b, k), { duration: dur, ease: ease, immediateRender: false });
+      var from = vars(a, k);
+      if (el === st) { from.transformOrigin = '50% 50%'; to.transformOrigin = '50% 50%'; }
+      to.immediateRender = firstMove;
+      tl.fromTo(el, from, to, at);
+    }
+    if (!layers.length) tween(st, 1);
+    else layers.forEach(function (layer) { tween(layer, gainK(SP.factor(layer), gain)); });
+    st.__studioCam = { x: b.x, y: b.y, scale: b.scale, rotation: b.rotation };
+    return at + dur;
+  }
+
+  /**
+   * Camera x, y that put `focus` (an element, measured as it renders at `at`) in the centre of the frame at camera scale s,
+   * accounting for the depth factor of the layer the focus lives in. offset [fx, fy] (frame fractions) holds it off centre.
+   */
+  function focusCam(tl, st, focus, at, s, offset, gain) {
+    var el = first(focus), box = Studio.boxAt(tl, el, at), c0 = camOf(st), k = gainK(layerK(el, st), gain), C = frameCenter();
+    var sc0 = 1 + (c0.scale - 1) * k;
+    var px = C.x + (box.cx - C.x + c0.x * k) / sc0, py = C.y + (box.cy - C.y + c0.y * k) / sc0;       // where it sits with the camera at rest
+    var sk = 1 + (s - 1) * k, f = Studio.format;
+    var ox = ((offset && offset[0]) || 0) * f.width, oy = ((offset && offset[1]) || 0) * f.height;
+    return { x: ((px - C.x) * sk - ox) / k, y: ((py - C.y) * sk - oy) / k };
+  }
+
+  function logShot(kind, technique, st, at, end, target) {
+    Studio.shotLog.push({ kind: kind, technique: technique, at: at, end: end, stage: elName(st), target: elName(first(target || null)) });
+  }
+
+  /**
+   * Camera technique on a stage. technique (ids as specs/shot-grammar.json camera_techniques): 'push-in', 'pull-back', 'pan',
+   * 'track', 'dolly', 'parallax', 'orbit', 'whip-pan', 'zoom-through', 'match-move', 'focus-shift'. stage: an element holding
+   * [data-depth] layers (parallax follows the layers' depth) or any element (it moves as one plane). Chains from the stage's
+   * current camera state, so a push-in after a pan continues from where the pan stopped. Returns the end time.
+   * options (all optional; units: u = 1 % of the short side, scale 1 = no zoom, intensity 0..2 scales every default distance):
+   *   duration, ease, intensity (1), direction 'left'|'right'|'up'|'down', focus (element the camera frames or follows),
+   *   from {x, y, scale, rotation}, to {...} (override the computed start or end state, in camera units), depth (parallax gain,
+   *   1), offset [fx, fy] (hold the focus off centre, frame fractions), bleed (true: scale up just enough that a pan never
+   *   shows the stage's edge), plus per technique: track {lead [fx, fy], step 0.25, scale 1.08}, orbit {arc 16 degrees,
+   *   steps 8}, whip-pan {blur u 2.2}, zoom-through {fade true}, match-move {from: the previous stage}, focus-shift {layers,
+   *   blur u 0.9, dim 0.55, release}.
+   * A deliberate static shot is Studio.space.hold(tl, stage, at, {why}).
+   */
+  SP.shot = function (tl, stage, technique, at, options) {
+    var o = options || {};
+    var st = first(stage);
+    if (!st) throw new Error('Studio.space.shot: stage not found');
+    var i = o.intensity === undefined ? 1 : o.intensity;
+    var f = Studio.format, U = Studio.u(1);
+    var prev = camOf(st);
+    var fromOpt = isState(o.from) ? o.from : null;           // match-move takes a stage in `from`, the others a camera state
+    var from = Object.assign({}, prev, fromOpt || {});
+    var dir = o.direction || 'left';
+    var sgn = (dir === 'left' || dir === 'up') ? -1 : 1;
+    var horiz = dir === 'left' || dir === 'right' || !o.direction;
+    var end;
+    var dg = o.depth !== undefined ? o.depth : ({ dolly: 1.9, parallax: 2.2, orbit: 1.7 }[technique] || 1);    // parallax gain
+    function bleedScale(travel, dim) { return o.bleed === false ? from.scale : Math.max(from.scale, 1 + 2 * Math.abs(travel) / dim + 0.01); }
+    function goal(base, extra) { return Object.assign({}, base, extra || {}, o.to || {}); }
+
+    switch (technique) {
+      case 'push-in': case 'dolly': {
+        var dolly = technique === 'dolly';
+        var s = (o.to && o.to.scale) || from.scale * (1 + (dolly ? 0.14 : 0.2) * i);
+        var xy = o.focus ? focusCam(tl, st, o.focus, at, s, o.offset, dg) : { x: from.x, y: from.y };
+        var drift = dolly && !o.focus ? sgn * U * 0.8 * i : 0;
+        end = camMove(tl, st, at, from, goal(from, { scale: s, x: xy.x + drift, y: xy.y }), o.duration || (dolly ? 3.2 : 2.4), o.ease || (dolly ? 'sine.inOut' : 'power2.inOut'), dg);
+        break;
+      }
+      case 'pull-back': {
+        var s0 = (fromOpt && fromOpt.scale) || (prev.scale > 1.001 ? prev.scale : 1 + 0.24 * i);
+        var a = Object.assign({}, from, { scale: s0 });
+        if (o.focus && !fromOpt) { var xy0 = focusCam(tl, st, o.focus, at, s0, o.offset, dg); a.x = xy0.x; a.y = xy0.y; }
+        end = camMove(tl, st, at, a, goal(CAM_REST), o.duration || 2.2, o.ease || 'power2.out', dg);
+        break;
+      }
+      case 'pan': case 'parallax': {
+        var par = technique === 'parallax';
+        var travel = U * (par ? 14 : 12) * i * sgn;
+        var s2 = bleedScale(travel, horiz ? f.width : f.height);
+        var to = horiz ? { x: from.x + travel } : { y: from.y + travel };
+        end = camMove(tl, st, at, from, goal(from, Object.assign({ scale: s2 }, to)), o.duration || (par ? 3 : 1.6), o.ease || (par ? 'sine.inOut' : 'power2.inOut'), dg);
+        break;
+      }
+      case 'track': {
+        if (!o.focus) throw new Error('Studio.space.shot track: focus (the element to follow) is required');
+        var dur = o.duration || 3, n = Math.max(1, Math.ceil((dur - 0.3) / (o.step || 0.25))), s3 = o.scale || from.scale * 1.08;
+        var lead = o.lead || [0.5, 0.5], C = frameCenter(), k = gainK(layerK(first(o.focus), st), dg), ramp = Math.min(0.4, dur / 3);
+        var sk = 1 + (s3 - 1) * k, sc0 = 1 + (prev.scale - 1) * k, times = [], pts = [];
+        // measure the whole path first: camera tweens added below would otherwise move the target being measured
+        for (var j = 0; j <= n; j++) {
+          var tj = at + ramp + (dur - ramp) * j / n, b = Studio.boxAt(tl, o.focus, tj);
+          times.push(tj);
+          pts.push({ x: C.x + (b.cx - C.x + prev.x * k) / sc0, y: C.y + (b.cy - C.y + prev.y * k) / sc0 });
+        }
+        var cams = pts.map(function (p, j2) {                       // a light moving average keeps the camera calmer than the target
+          var lo = Math.max(0, j2 - 1), hi = Math.min(n, j2 + 1), sx = 0, sy = 0;
+          for (var q = lo; q <= hi; q++) { sx += pts[q].x; sy += pts[q].y; }
+          var m = hi - lo + 1;
+          return { x: ((sx / m - C.x) * sk - (lead[0] - 0.5) * f.width) / k, y: ((sy / m - C.y) * sk - (lead[1] - 0.5) * f.height) / k, scale: s3, rotation: from.rotation };
+        });
+        camMove(tl, st, at, from, cams[0], ramp, 'power2.out', dg);
+        for (var j3 = 1; j3 <= n; j3++) camMove(tl, st, times[j3 - 1], cams[j3 - 1], cams[j3], times[j3] - times[j3 - 1], 'none', dg);
+        end = at + dur;
+        break;
+      }
+      case 'orbit': {
+        // an arc about the subject: the camera slides sideways, banks a little and breathes in at the middle, on a sine in-out
+        // path of `steps` linear segments. Starts at the current camera state (angle 0) and ends `arc` degrees round.
+        var arc = (o.arc === undefined ? 16 : o.arc) * i * sgn, steps = o.steps || 8, dur2 = o.duration || 3.6;
+        var R = U * 9 * i, cur2 = from;
+        for (var m2 = 1; m2 <= steps; m2++) {
+          var e = 0.5 - 0.5 * Math.cos(Math.PI * m2 / steps), rad = arc * e * Math.PI / 180;
+          var c2 = Object.assign({}, from, {
+            x: from.x + R * Math.sin(rad) * 3.5, y: from.y + R * 0.2 * (1 - Math.cos(rad * 2)),
+            rotation: from.rotation + arc * e * 0.28, scale: from.scale * (1 + 0.06 * i * Math.sin(Math.PI * m2 / steps))
+          });
+          if (m2 === steps && o.to) c2 = goal(c2);
+          camMove(tl, st, at + dur2 * (m2 - 1) / steps, cur2, c2, dur2 / steps, 'none', dg);
+          cur2 = c2;
+        }
+        end = at + dur2;
+        break;
+      }
+      case 'whip-pan': {
+        var tw = U * 55 * i * sgn, dur3 = o.duration || 0.34, blur = o.blur === undefined ? U * 2.2 : o.blur;
+        var s4 = o.bleed ? bleedScale(tw, horiz ? f.width : f.height) : from.scale;      // a whip is over in a third of a second: overscan the stage rather than leave the camera zoomed (bleed: true to zoom)
+        end = camMove(tl, st, at, from, goal(from, Object.assign({ scale: s4 }, horiz ? { x: from.x + tw } : { y: from.y + tw })), dur3, o.ease || 'power4.inOut', dg);
+        tl.fromTo(st, { filter: 'blur(0px)' }, { filter: 'blur(' + blur + 'px)', duration: dur3 / 2, ease: 'power2.out', immediateRender: false }, at);
+        tl.fromTo(st, { filter: 'blur(' + blur + 'px)' }, { filter: 'blur(0px)', duration: dur3 / 2, ease: 'power2.in', immediateRender: false }, at + dur3 / 2);
+        tl.fromTo(st, { filter: 'blur(0px)' }, { filter: 'none', duration: 0.001, ease: 'none', immediateRender: false }, end);
+        break;
+      }
+      case 'zoom-through': {
+        var s5 = (o.to && o.to.scale) || from.scale * (1 + 2.4 * i), xy5 = o.focus ? focusCam(tl, st, o.focus, at, s5, o.offset, dg) : { x: from.x, y: from.y }, dur5 = o.duration || 1;
+        end = camMove(tl, st, at, from, goal(from, { scale: s5, x: xy5.x, y: xy5.y }), dur5, o.ease || 'power3.in', dg);
+        if (o.fade !== false) tl.fromTo(st, { autoAlpha: 1 }, { autoAlpha: 0, duration: dur5 * 0.35, ease: 'power1.in', immediateRender: false }, at + dur5 * 0.65);
+        break;
+      }
+      case 'match-move': {
+        var src = o.from && o.from.nodeType ? o.from : (o.from && o.from.__studioCam ? o.from : first(o.from || null));
+        var carried = src && src.__studioCam;
+        if (!carried) { if (global.console) global.console.warn('[studio] shot match-move: no previous camera state on the `from` stage; nothing to carry'); end = at; break; }
+        var a6 = Object.assign({}, carried), dur6 = o.duration || 1.4;
+        st.__studioCam = null;                                                // the incoming stage starts where the outgoing one ended
+        end = camMove(tl, st, at, a6, goal(CAM_REST), dur6, o.ease || 'power2.out', dg);
+        break;
+      }
+      case 'focus-shift': {
+        var focusEl = first(o.focus || null);
+        if (!focusEl) throw new Error('Studio.space.shot focus-shift: focus (the element that takes the attention) is required');
+        var layers = o.layers ? Studio.all(o.layers, st) : Studio.all('[data-depth]', st);
+        var keep = null, n2 = focusEl;
+        while (n2 && n2 !== st) { if (n2.hasAttribute && n2.hasAttribute('data-depth')) { keep = n2; break; } n2 = n2.parentNode; }
+        var blur2 = o.blur === undefined ? U * 0.9 : o.blur, dim = o.dim === undefined ? 0.55 : o.dim, dur7 = o.duration || 0.9;
+        var others = layers.filter(function (l) { return l !== keep; });
+        if (!others.length) throw new Error('Studio.space.shot focus-shift: no other [data-depth] layers to soften');
+        var rel = !!o.release;
+        tl.fromTo(others, { filter: rel ? 'blur(' + blur2 + 'px)' : 'blur(0px)', opacity: rel ? dim : 1 }, { filter: rel ? 'blur(0px)' : 'blur(' + blur2 + 'px)', opacity: rel ? 1 : dim, duration: dur7, ease: o.ease || 'power2.inOut', immediateRender: false }, at);
+        if (rel) tl.fromTo(others, { filter: 'blur(0px)' }, { filter: 'none', duration: 0.001, ease: 'none', immediateRender: false }, at + dur7);
+        end = at + dur7;
+        break;
+      }
+      default:
+        throw new Error('Studio.space.shot: unknown technique "' + technique + '" (specs/shot-grammar.json camera_techniques)');
+    }
+    logShot('camera', technique, st, at, end, o.focus);
+    return end;
+  };
+
+  /** A deliberate static shot: no tween, one log entry carrying the reason (the direction QA counts it as chosen, not forgotten). */
+  SP.hold = function (tl, stage, at, options) {
+    var o = options || {};
+    var st = first(stage);
+    logShot('camera', 'hold', st, at, o.until === undefined ? at : o.until, null);
+    Studio.shotLog[Studio.shotLog.length - 1].why = o.why || '';
+    return at;
+  };
+
+  // ------------------------------------------------------------------ transition presets (runtime 1.19.0)
+  function originOf(tl, focus, at) {
+    if (!focus) return '50% 50%';
+    if (Array.isArray(focus)) return focus[0] + '% ' + focus[1] + '%';
+    var b = Studio.boxAt(tl, focus, at), fr = Studio.format;
+    return (100 * b.cx / fr.width).toFixed(2) + '% ' + (100 * b.cy / fr.height).toFixed(2) + '%';
+  }
+  function layersOf(scene) {
+    var el = first(scene);
+    var l = el ? Studio.all('[data-depth]', el) : [];
+    return l.length ? l : [el];
+  }
+  function depthOf(el, scene) { return el === first(scene) ? 1 : SP.factor(el); }
+
+  /**
+   * Push-through (camera push-through): the camera dives forward through the outgoing scene. Its depth layers scale up at
+   * their own rates (near layers first and most), the last 45 % fades them out, and the incoming scene settles from behind
+   * (0.72 -> 1) about the same focal point. options: {focus (element or [x%, y%]), duration 1, scale 2.6, inScale 0.72,
+   * ease}. Needs [data-depth] layers on the outgoing scene for the parallax; without them it moves as one plane.
+   */
+  FX.pushThrough = function (tl, outTarget, inTarget, at, options) {
+    var o = options || {};
+    var dur = o.duration || 1, S = o.scale || 2.6, origin = originOf(tl, o.focus, at), ease = o.ease || 'power3.in';
+    Studio.show(tl, inTarget, at);
+    layersOf(outTarget).forEach(function (l) {
+      var k = depthOf(l, outTarget);
+      tl.fromTo(l, { scale: 1, transformOrigin: origin }, { scale: 1 + (S - 1) * k, transformOrigin: origin, duration: dur, ease: ease, immediateRender: false }, at);
+    });
+    tl.fromTo(outTarget, { autoAlpha: 1 }, { autoAlpha: 0, duration: dur * 0.45, ease: 'power1.in', immediateRender: false }, at + dur * 0.55);
+    tl.fromTo(inTarget, { scale: o.inScale || 0.72, autoAlpha: 0, transformOrigin: origin }, { scale: 1, autoAlpha: 1, transformOrigin: origin, duration: dur * 0.75, ease: 'power3.out', immediateRender: true }, at + dur * 0.25);
+    Studio.hide(tl, outTarget, at + dur);
+    return at + dur;
+  };
+
+  /**
+   * Directional pan: both scenes move across the frame in `direction` (the camera pans, the scenes are one continuous
+   * space). Depth layers travel at their own rates, near layers furthest. options: {direction 'left'|'right'|'up'|'down'
+   * (the way the camera looks: 'right' brings the incoming scene in from the right), duration 0.9, ease, blur (u, 0: set it
+   * for a whip)}.
+   */
+  FX.pan = function (tl, outTarget, inTarget, at, options) {
+    var o = options || {};
+    var f = Studio.format, dur = o.duration || 0.9, ease = o.ease || 'power3.inOut', dir = o.direction || 'right';
+    var horiz = dir === 'left' || dir === 'right', sgn = (dir === 'right' || dir === 'down') ? 1 : -1, span = horiz ? f.width : f.height, ax = horiz ? 'x' : 'y';
+    Studio.show(tl, inTarget, at);
+    layersOf(outTarget).forEach(function (l) {
+      var k = 0.5 + 0.5 * depthOf(l, outTarget), a = {}, b = { duration: dur, ease: ease, immediateRender: false };
+      a[ax] = 0; b[ax] = -sgn * span * k;
+      tl.fromTo(l, a, b, at);
+    });
+    layersOf(inTarget).forEach(function (l) {
+      var k = 0.5 + 0.5 * depthOf(l, inTarget), a = {}, b = { duration: dur, ease: ease, immediateRender: true };
+      a[ax] = sgn * span * k; b[ax] = 0;
+      tl.fromTo(l, a, b, at);
+    });
+    if (o.blur) {
+      var px = Studio.u(o.blur);
+      [outTarget, inTarget].forEach(function (sc) {
+        tl.fromTo(sc, { filter: 'blur(0px)' }, { filter: 'blur(' + px + 'px)', duration: dur / 2, ease: 'power2.out', immediateRender: false }, at);
+        tl.fromTo(sc, { filter: 'blur(' + px + 'px)' }, { filter: 'blur(0px)', duration: dur / 2, ease: 'power2.in', immediateRender: false }, at + dur / 2);
+        tl.fromTo(sc, { filter: 'blur(0px)' }, { filter: 'none', duration: 0.001, ease: 'none', immediateRender: false }, at + dur);
+      });
+    }
+    Studio.hide(tl, outTarget, at + dur);
+    return at + dur;
+  };
+
+  /**
+   * Parallax wipe: the incoming scene is revealed behind an edge (FX.wipe) while its depth layers slide in from the same
+   * side at depth-proportional offsets and the outgoing layers drift the other way, so the wipe has volume. options:
+   * {from 'left'|'right'|'top'|'bottom', duration 1, ease, edge (colour of a bar riding the front), spread 0.18 (frame
+   * fraction the layers travel)}.
+   */
+  FX.parallaxWipe = function (tl, outTarget, inTarget, at, options) {
+    var o = options || {};
+    var f = Studio.format, dur = o.duration || 1, from = o.from || 'left', spread = o.spread === undefined ? 0.18 : o.spread;
+    var horiz = from === 'left' || from === 'right', sgn = (from === 'left' || from === 'top') ? -1 : 1, span = (horiz ? f.width : f.height) * spread, ax = horiz ? 'x' : 'y';
+    layersOf(inTarget).forEach(function (l) {
+      var k = depthOf(l, inTarget), a = {}, b = { duration: dur, ease: o.ease || 'power3.inOut', immediateRender: true };
+      a[ax] = sgn * span * k; b[ax] = 0;
+      tl.fromTo(l, a, b, at);
+    });
+    layersOf(outTarget).forEach(function (l) {
+      var k = depthOf(l, outTarget), a = {}, b = { duration: dur, ease: o.ease || 'power3.inOut', immediateRender: false };
+      a[ax] = 0; b[ax] = -sgn * span * k * 0.6;
+      tl.fromTo(l, a, b, at);
+    });
+    return FX.wipe(tl, outTarget, inTarget, at, { from: from, duration: dur, ease: o.ease, edge: o.edge, edgeWidth: o.edgeWidth });
+  };
+
+  /** n points along an SVG path at equal arc length, rotated to the start that lines up best with `ref` (so a morph does not spin). */
+  function resamplePath(path, n, ref) {
+    var len = path.getTotalLength(), pts = [], i;
+    for (i = 0; i < n; i++) { var p = path.getPointAtLength(len * i / n); pts.push([p.x, p.y]); }
+    if (ref) {
+      var best = 0, bestD = Infinity;
+      for (var s = 0; s < n; s++) {
+        var d = 0;
+        for (i = 0; i < n; i += 4) { var a = pts[(i + s) % n], b = ref[i]; d += (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); }
+        if (d < bestD) { bestD = d; best = s; }
+      }
+      pts = pts.slice(best).concat(pts.slice(0, best));
+    }
+    return pts;
+  }
+  function polyD(pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join('L') + 'Z'; }
+
+  /**
+   * Shape morph: the outline of SVG path `fromShape` becomes the outline of `toShape` (same user space), then `toShape`
+   * takes over, so a circle can become a bar or a logo mark a chart node. The morph is precomputed as `steps` chained
+   * fromTo tweens between resampled outlines (no callbacks). options: {duration 0.9, ease 'power2.inOut', steps 10, samples 72,
+   * fill (tween the fill from the first shape's to the second's), outTarget, inTarget (scenes to cut when it lands)}.
+   * Both must be <path> (or hold one); toShape is hidden until the hand-off. Returns the end time.
+   */
+  FX.shapeMorph = function (tl, fromShape, toShape, at, options) {
+    var o = options || {};
+    var A = first(fromShape), B = first(toShape);
+    function pathOf(el) { return el.tagName && el.tagName.toLowerCase() === 'path' ? el : el.querySelector('path'); }
+    var pa = pathOf(A), pb = pathOf(B);
+    if (!pa || !pb) throw new Error('Studio.fx.shapeMorph: both shapes must be SVG paths (or hold one)');
+    var n = o.samples || 72, steps = o.steps || 10, dur = o.duration || 0.9, a = resamplePath(pa, n), b = resamplePath(pb, n, a);
+    var fa = global.getComputedStyle(pa).fill, fb = global.getComputedStyle(pb).fill;
+    var prevD = polyD(a), t0 = at;
+    tl.fromTo(pa, { attr: { d: pa.getAttribute('d') } }, { attr: { d: prevD }, duration: 0.001, ease: 'none', immediateRender: false }, at);
+    for (var s = 1; s <= steps; s++) {
+      var e = global.gsap.parseEase(o.ease || 'power2.inOut')(s / steps), pts = a.map(function (p, i) { return [p[0] + (b[i][0] - p[0]) * e, p[1] + (b[i][1] - p[1]) * e]; });
+      var d = polyD(pts);
+      tl.fromTo(pa, { attr: { d: prevD } }, { attr: { d: d }, duration: dur / steps, ease: 'none', immediateRender: false }, at + (s - 1) * dur / steps + 0.001);
+      prevD = d;
+    }
+    if (o.fill) tl.fromTo(pa, { fill: fa }, { fill: fb, duration: dur, ease: 'power1.inOut', immediateRender: false }, at);
+    Studio.show(tl, B, at + dur + 0.002);
+    Studio.hide(tl, A, at + dur + 0.002);
+    if (o.outTarget && o.inTarget && first(o.outTarget) !== first(o.inTarget)) Studio.cut(tl, o.outTarget, o.inTarget, at + dur);
+    return at + dur;
+  };
+
+  /**
+   * Cut on action: the cut lands at the peak of a movement that continues across it. The outgoing scene accelerates in
+   * `direction` for `pre` s and stretches along the move (a stand-in for motion blur); at `at` the incoming scene is already
+   * moving the same way, decelerating into place. Use it when the same gesture (a swing, a step, a pour, a pointing hand)
+   * exists on both sides. options: {direction 'right'|'left'|'up'|'down', pre 0.18, post 0.34, distance (u, 16), stretch 1.12,
+   * blur (u, 1.4), outActor, inActor (elements to move instead of the whole scenes)}.
+   */
+  FX.cutOnAction = function (tl, outTarget, inTarget, at, options) {
+    var o = options || {};
+    var dir = o.direction || 'right', horiz = dir === 'left' || dir === 'right', sgn = (dir === 'right' || dir === 'down') ? 1 : -1, ax = horiz ? 'x' : 'y', sx = horiz ? 'scaleX' : 'scaleY';
+    var pre = o.pre || 0.18, post = o.post || 0.34, dist = Studio.u(o.distance === undefined ? 16 : o.distance), stretch = o.stretch || 1.12, blur = Studio.u(o.blur === undefined ? 1.4 : o.blur);
+    var outEl = o.outActor || outTarget, inEl = o.inActor || inTarget;
+    var a = {}, b = { duration: pre, ease: 'power2.in', immediateRender: false };
+    a[ax] = 0; b[ax] = sgn * dist; a[sx] = 1; b[sx] = stretch;
+    tl.fromTo(outEl, a, b, at - pre);
+    tl.fromTo(outTarget, { filter: 'blur(0px)' }, { filter: 'blur(' + blur + 'px)', duration: pre, ease: 'power2.in', immediateRender: false }, at - pre);
+    Studio.cut(tl, outTarget, inTarget, at);
+    var c = {}, d = { duration: post, ease: 'power3.out', immediateRender: false };
+    c[ax] = -sgn * dist; d[ax] = 0; c[sx] = stretch; d[sx] = 1;
+    tl.fromTo(inEl, c, d, at);
+    tl.fromTo(inTarget, { filter: 'blur(' + blur + 'px)' }, { filter: 'blur(0px)', duration: post, ease: 'power3.out', immediateRender: false }, at);
+    tl.fromTo(outTarget, { filter: 'blur(' + blur + 'px)' }, { filter: 'none', duration: 0.001, ease: 'none', immediateRender: false }, at + 0.001);
+    tl.fromTo(inTarget, { filter: 'blur(0px)' }, { filter: 'none', duration: 0.001, ease: 'none', immediateRender: false }, at + post);
+    return at + post;
+  };
+
+  /**
+   * Cinematic cross-dissolve: slower than a crossfade and without its mid-dip. The incoming scene fades in over the
+   * outgoing one, which stays opaque until the very end (two half-transparent scenes over the background would dip), while
+   * the two drift against each other (outgoing 1 -> 1.03, incoming 1.04 -> 1) and an optional soft dip of `dipColor`
+   * lifts the join. The incoming scene must be later in the DOM (above). options: {duration 1, ease 'sine.inOut', drift
+   * 0.03, dip (peak opacity 0..0.4, default 0), dipColor}. Educational explainers: silent, never a whoosh.
+   */
+  FX.cinematicDissolve = function (tl, outTarget, inTarget, at, options) {
+    var o = options || {};
+    var dur = o.duration || 1, drift = o.drift === undefined ? 0.03 : o.drift, start = Math.max(0, at - dur / 2);
+    tl.fromTo(inTarget, { autoAlpha: 0, scale: 1 + drift * 1.35 }, { autoAlpha: 1, scale: 1, duration: dur, ease: o.ease || 'sine.inOut', immediateRender: true }, start);
+    tl.fromTo(outTarget, { scale: 1 }, { scale: 1 + drift, duration: dur, ease: 'sine.inOut', immediateRender: false }, start);
+    Studio.hide(tl, outTarget, start + dur);
+    if (o.dip) {
+      var veil = overlayElement('div', 'st-dissolve-dip');
+      veil.style.cssText += ';position:absolute;inset:0;background:' + (o.dipColor || '#000');
+      Studio.show(tl, veil, start);
+      tl.fromTo(veil, { opacity: 0 }, { opacity: o.dip, duration: dur / 2, ease: 'sine.in', immediateRender: false }, start);
+      tl.fromTo(veil, { opacity: o.dip }, { opacity: 0, duration: dur / 2, ease: 'sine.out', immediateRender: false }, start + dur / 2);
+      Studio.hide(tl, veil, start + dur);
+    }
+    return start + dur;
+  };
+
+  /**
+   * Scene reveal: hard cut to the incoming scene, which starts framed tight on one detail (`focus`) and pulls back to the
+   * whole scene, so the cut hides under the surprise of scale. An optional veil (a flat colour) lifts over the first
+   * half. options: {focus, intensity (1), duration 1.8, veil (colour), ease}. The incoming scene needs [data-depth]
+   * layers for parallax on the pull-back, or it moves as one plane. Returns the end time.
+   */
+  FX.sceneReveal = function (tl, outTarget, inTarget, at, options) {
+    var o = options || {};
+    Studio.cut(tl, outTarget, inTarget, at);
+    if (o.veil) {
+      var veil = overlayElement('div', 'st-reveal-veil');
+      veil.style.cssText += ';position:absolute;inset:0;background:' + o.veil;
+      Studio.show(tl, veil, at);
+      tl.fromTo(veil, { opacity: 0.85 }, { opacity: 0, duration: (o.duration || 1.8) * 0.5, ease: 'power1.out', immediateRender: false }, at);
+      Studio.hide(tl, veil, at + (o.duration || 1.8) * 0.5);
+    }
+    return SP.shot(tl, inTarget, 'pull-back', at, { focus: o.focus, intensity: o.intensity === undefined ? 1.2 : o.intensity, duration: o.duration || 1.8, ease: o.ease });
+  };
+
   /**
    * Unified Composable Transition Architecture.
    * Priority 4: Establishes explicit semantic relationships between scenes.
    */
   Studio.transition = function (tl, outTarget, inTarget, at, options) {
     var o = options || {};
-    var type = o.type || 'wipe';
-    if (type === 'matchCut' && o.focal && o.focal.from && o.focal.to) {
-      return FX.matchCut(tl, o.focal.from, o.focal.to, outTarget, inTarget, at, o);
+    var type = String(o.type || 'wipe').replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); });   // 'push-through' -> 'pushThrough'
+    var end;
+    if (type === 'matchCut' && o.focal && o.focal.from && o.focal.to) end = FX.matchCut(tl, o.focal.from, o.focal.to, outTarget, inTarget, at, o);
+    else if (type === 'zoomThrough') end = FX.zoomThrough(tl, outTarget, inTarget, at, o);
+    else if (type === 'pushThrough') end = FX.pushThrough(tl, outTarget, inTarget, at, o);
+    else if (type === 'pan' || type === 'directionalPan') end = FX.pan(tl, outTarget, inTarget, at, o);
+    else if (type === 'parallaxWipe') end = FX.parallaxWipe(tl, outTarget, inTarget, at, o);
+    else if (type === 'shapeMorph') end = FX.shapeMorph(tl, o.from, o.to, at, Object.assign({ outTarget: outTarget, inTarget: inTarget }, o));
+    else if (type === 'sharedElement') {
+      if (!(o.focal && o.focal.from && o.focal.to)) throw new Error('Studio.transition shared-element needs focal {from, to} (the element that travels)');
+      end = FX.containerTransform(tl, o.focal.from, o.focal.to, at, Object.assign({ outTarget: outTarget, inTarget: inTarget }, o));
     }
-    if (type === 'zoomThrough') {
-      return FX.zoomThrough(tl, outTarget, inTarget, at, o);
-    }
-    if (type === 'push') {
-      return FX.push(tl, outTarget, inTarget, at, o);
-    }
-    if (type === 'iris') {
-      return FX.iris(tl, outTarget, inTarget, at, o);
-    }
-    if (type === 'shapeCover') {
-      return FX.shapeCover(tl, outTarget, inTarget, at, o);
-    }
-    if (type === 'liquid') {
-      return FX.liquid(tl, outTarget, inTarget, at, o);
-    }
-    if (type === 'crossfade' || type === 'dissolve') {
-      return Studio.crossfade(tl, outTarget, inTarget, at, o.duration || 0.6);
-    }
-    if (type === 'cut') {
-      return Studio.cut(tl, outTarget, inTarget, at);
-    }
-    return FX.wipe(tl, outTarget, inTarget, at, o);
+    else if (type === 'sceneReveal') end = FX.sceneReveal(tl, outTarget, inTarget, at, o);
+    else if (type === 'cutOnAction') end = FX.cutOnAction(tl, outTarget, inTarget, at, o);
+    else if (type === 'cinematicDissolve') end = FX.cinematicDissolve(tl, outTarget, inTarget, at, o);
+    else if (type === 'flash') end = FX.flash(tl, outTarget, inTarget, at, o);
+    else if (type === 'dip') end = FX.dip ? FX.dip(tl, outTarget, inTarget, at, o) : at;
+    else if (type === 'bloom') end = FX.bloom(tl, o.source, outTarget, inTarget, at, o);
+    else if (type === 'push') end = FX.push(tl, outTarget, inTarget, at, o);
+    else if (type === 'iris') end = FX.iris(tl, outTarget, inTarget, at, o);
+    else if (type === 'shapeCover') end = FX.shapeCover(tl, outTarget, inTarget, at, o);
+    else if (type === 'liquid') end = FX.liquid(tl, outTarget, inTarget, at, o);
+    else if (type === 'crossfade' || type === 'dissolve') end = Studio.crossfade(tl, outTarget, inTarget, at, o.duration || 0.6);
+    else if (type === 'cut') end = Studio.cut(tl, outTarget, inTarget, at);
+    else end = FX.wipe(tl, outTarget, inTarget, at, o);
+    Studio.transitionLog.push({ type: o.type || 'wipe', at: at, end: end, out: elName(first(outTarget || null)), in: elName(first(inTarget || null)) });
+    return end;
   };
 })(typeof window !== 'undefined' ? window : this);

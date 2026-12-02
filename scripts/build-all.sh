@@ -21,7 +21,7 @@ echo "================================================================="
 PROJECT_DIRS=()
 while IFS= read -r f; do
   PROJECT_DIRS+=("$(dirname "$f")")
-done < <(find "$BASE_DIR/projects" -type f \( -name "project.json" -o -name "research.json" \) | sort)
+done < <(find "$BASE_DIR/projects" -type f \( -name "project.json" -o -name "research.json" \) ! -path "*/archive/*" ! -path "*/node_modules/*" | sort)
 TOTAL=${#PROJECT_DIRS[@]}
 PASSED=0
 FAILED=0
@@ -50,9 +50,9 @@ for ((i=0; i<TOTAL; i++)); do
     DUR=$((P_END - P_START))
     PASSED=$((PASSED + 1))
     
-    OUT_FILE="$BASE_DIR/out/${SLUG}.mp4"
+    OUT_FILE="$(find "$BASE_DIR/out" -maxdepth 2 -name "$(basename "$SLUG")*.mp4" 2>/dev/null | head -n 1)"
     SIZE="?"
-    if [[ -f "$OUT_FILE" ]]; then
+    if [[ -n "$OUT_FILE" && -f "$OUT_FILE" ]]; then
       SIZE="$(ls -lh "$OUT_FILE" | awk '{print $5}')"
     fi
     REPORT_ITEMS+=("✅ | $SLUG | ${DUR}s | $SIZE | PASS")

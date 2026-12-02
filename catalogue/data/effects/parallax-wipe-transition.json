@@ -1,0 +1,49 @@
+{
+ "id": "parallax-wipe-transition",
+ "name": "Parallax wipe",
+ "category": "transition",
+ "visual_intent": "A wipe with volume: the incoming layers slide at depth-proportional offsets behind the wipe edge.",
+ "status": "experimental",
+ "library_dependencies": [
+  "gsap",
+  "html-css-native"
+ ],
+ "rendering_engine": "css_dom",
+ "tags": [
+  "transition",
+  "wipe",
+  "parallax",
+  "depth"
+ ],
+ "performance_characteristics": {
+  "cpu_intensity": "low",
+  "gpu_intensity": "medium",
+  "dom_node_count": "scales with targets",
+  "memory_profile": "Low (<25MB)"
+ },
+ "recipes": [
+  "depth-camera-push"
+ ],
+ "implementation_summary": "FX.wipe plus per-layer offset tweens on the incoming and outgoing scenes.",
+ "primitives": [
+  "depth-layer"
+ ],
+ "runtime_api": "Studio.transition(tl, out, in, at, {type: 'parallax-wipe', from, spread, edge, duration}) -> Studio.fx.parallaxWipe",
+ "formats_supported": [
+  "landscape",
+  "portrait",
+  "square"
+ ],
+ "examples": [
+  "tests/studio-runtime/direction-techniques.html"
+ ],
+ "validation": {
+  "evidence": "Runtime self-test tests/studio-runtime/direction-techniques.html (headless Chrome via puppeteer-core on the Apple M2 host, driven by tests/test-studio-runtime.py), 2026-11-29: build, end states, seek-order independence. Never rendered through HyperFrames and never reviewed as moving picture, so not approved (render-host verification pending).",
+  "last_verified": "2026-11-29"
+ },
+ "metadata": {
+  "author": "MotionLab",
+  "created_at": "2026-11-29",
+  "updated_at": "2026-11-29"
+ }
+}

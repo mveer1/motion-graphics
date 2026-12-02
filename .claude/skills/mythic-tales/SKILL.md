@@ -29,7 +29,7 @@ A mythic film is a **storyteller's performance**: a lamp, a box that opens, a wo
 ## Route the task, load only what it needs
 | The task involves | Load |
 |---|---|
-| any mythic film (always) | this file + the form skill (`short-form`, `mid-form`, `long-form`) + the tradition pack |
+| any mythic film (always) | this file + the form skill (`short-form`, `mid-form`, `long-form`) + the tradition pack + [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) |
 | Hindu epics, Puranas, Shiva, Vishnu, Krishna, Rama, Devi, Ganesha, Hanuman | `references/traditions/indian.md` |
 | Tirthankaras, Jain Ramayana, Jataka, the Buddha | `references/traditions/jain-buddhist.md` |
 | Olympians, heroes, Homer, Hesiod, Ovid | `references/traditions/greek-roman.md` |

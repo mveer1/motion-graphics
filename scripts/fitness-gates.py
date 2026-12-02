@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import resolve_project  # noqa: E402
 PY = str(ROOT / ".venv" / "bin" / "python") if (ROOT / ".venv" / "bin" / "python").exists() else sys.executable
 
 
@@ -34,7 +36,7 @@ def main() -> int:
     ap.add_argument("slug")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    pdir = ROOT / "projects" / a.slug
+    pdir = resolve_project(a.slug, ROOT / "projects") or (ROOT / "projects" / a.slug)
     qa = pdir / "qa"
     qa.mkdir(exist_ok=True)
     sign = json.loads((qa / "fitness-signoff.json").read_text()) if (qa / "fitness-signoff.json").exists() else {}

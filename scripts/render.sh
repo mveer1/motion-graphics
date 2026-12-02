@@ -12,7 +12,7 @@ PROJECT_NAME="${1:-benchmark-neural-network}"
 # Resolve project path in order: projects/<name>, <name>, nested search, or direct path
 if [[ -d "$BASE_DIR/projects/$PROJECT_NAME" ]]; then
   PROJECT_DIR="$BASE_DIR/projects/$PROJECT_NAME"
-elif found=$(find "$BASE_DIR/projects" -mindepth 1 -maxdepth 3 -type d \( -name "$PROJECT_NAME" -o -path "*/$PROJECT_NAME" \) 2>/dev/null | head -n 1) && [[ -n "$found" && -d "$found" ]]; then
+elif found=$(find "$BASE_DIR/projects" -mindepth 1 -maxdepth 4 -type d \( -name "$PROJECT_NAME" -o -path "*/$PROJECT_NAME" \) ! -path "*/archive/*" ! -path "*/_studio/*" ! -path "*/node_modules/*" 2>/dev/null | head -n 1) && [[ -n "$found" && -d "$found" ]]; then
   PROJECT_DIR="$found"
 elif [[ -d "$BASE_DIR/$PROJECT_NAME" ]]; then
   PROJECT_DIR="$BASE_DIR/$PROJECT_NAME"
@@ -122,7 +122,8 @@ for s in d['streams']:
 echo "=== Done! Output is ready at $OUTPUT_FILE ==="
 
 # 5. Export to out/ for delivery
-mkdir -p "$BASE_DIR/out"
-cp "$OUTPUT_FILE" "$BASE_DIR/out/${PROJECT_NAME}.mp4"
-echo "📦 Distribution delivery copy exported to: $BASE_DIR/out/${PROJECT_NAME}.mp4"
+DELIVERY_FILE="$(python3 -c "import sys; sys.path.insert(0, '$BASE_DIR/src'); from pathlib import Path; from pipeline.projects import legacy_delivery_path; print(legacy_delivery_path(Path('$PROJECT_DIR'), Path('$BASE_DIR/out'), Path('$BASE_DIR/projects')))" 2>/dev/null || echo "$BASE_DIR/out/${PROJECT_NAME}.mp4")"
+mkdir -p "$(dirname "$DELIVERY_FILE")"
+cp "$OUTPUT_FILE" "$DELIVERY_FILE"
+echo "📦 Distribution delivery copy exported to: $DELIVERY_FILE"
 

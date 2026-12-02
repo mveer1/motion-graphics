@@ -56,7 +56,7 @@ PREAMBLE_PATTERNS = [
     (r"^(hi|hey|hello|hiya|yo|welcome|good (morning|evening|afternoon))\b", "greeting"),
     (r"\b(in this (video|film|short|reel)|today (we|i)|today's (video|topic)|let's (talk|dive|look|explore|get)|"
      r"let me (tell|show|explain)|i('m| am) going to (show|tell|explain)|we('re| are) going to)\b", "preamble"),
-    (r"^(have you ever (wondered|thought)|did you know|ever wondered)\b", "stock opener"),
+    (r"^(have you ever (wondered|thought)|did you know|ever wondered|what if i told you|imagine (if|a world)|picture this)\b", "stock opener"),
     (r"^(so|okay|ok|alright|right|well|um|uh)[, ]", "filler opener"),
 ]
 

@@ -1,0 +1,293 @@
+{
+  "critic": "media-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/sample-mobility/final.mp4",
+    "title": "Understanding Tendon Loading",
+    "duration_seconds": 135.0,
+    "platform": "YouTube",
+    "video_type": "mid",
+    "render_freshness": "current",
+    "version_or_fingerprint": "example-render-v12"
+  },
+  "verdict": {
+    "overall_status": "needs_substantial_work",
+    "release_recommendation": "revise_before_release",
+    "confidence": "high",
+    "summary": "The piece has a clear subject and a coherent opening, but a spoken/visual sequence mismatch and a dense explanation section materially weaken comprehension. Resolve the teaching sequence before polishing the mix or camera work.",
+    "rationale": [
+      "All three specialists completed reviews against the same current render.",
+      "The cross-modal sequence mismatch is supported by both visual and narration findings.",
+      "The explanation-density issue affects a central teaching section rather than an optional aside."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 78.0,
+      "weighted_0_to_10": 7.8,
+      "confidence": "high",
+      "applicable_weight": 100.0,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "video-review.json",
+      "findings_count": 2,
+      "critical_failure_count": 0,
+      "summary": "The visual language is consistent and mostly clear, but the central process diagram conflicts with the spoken sequence and a later passage repeats the same framing.",
+      "not_assessed": []
+    },
+    "audio": {
+      "status": "complete",
+      "weighted_0_to_100": 84.0,
+      "weighted_0_to_10": 8.4,
+      "confidence": "high",
+      "applicable_weight": 100.0,
+      "overall_status": "strong",
+      "report_reference": "audio-review.json",
+      "findings_count": 1,
+      "critical_failure_count": 0,
+      "summary": "Speech is clear and the mix is generally controlled. Music rises under one technically important phrase.",
+      "not_assessed": []
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 69.0,
+      "weighted_0_to_10": 6.9,
+      "confidence": "high",
+      "applicable_weight": 100.0,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "narration-review.json",
+      "findings_count": 2,
+      "critical_failure_count": 0,
+      "summary": "The opening is relevant, but the main explanation introduces several terms before establishing a usable mental model.",
+      "not_assessed": []
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-004",
+          "dimension": "V7",
+          "report_reference": "video-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "N-002",
+          "dimension": "N5",
+          "report_reference": "narration-review.json"
+        }
+      ],
+      "time_start_seconds": 44.0,
+      "time_end_seconds": 58.0,
+      "scene_ids": ["s8"],
+      "section_ids": ["mechanism-explainer"],
+      "beat_ids": ["b12"],
+      "observation": "The narration describes three stages, while the diagram presents four numbered stages in a different sequence.",
+      "impact": "The audience receives two incompatible models of the mechanism at the same moment, undermining the central explanation.",
+      "recommendation": "Choose the correct stage model, then make the narration, diagram labels and animation order describe the same sequence. Recheck the full section after the change.",
+      "likely_owner": "narration-script + visual-direction",
+      "root_cause_category": "cross_modal",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-005",
+          "dimension": "N7",
+          "report_reference": "narration-review.json"
+        }
+      ],
+      "time_start_seconds": 65.0,
+      "time_end_seconds": 91.0,
+      "scene_ids": ["s11", "s12"],
+      "section_ids": ["loading-mechanics"],
+      "beat_ids": ["b16", "b17", "b18"],
+      "observation": "Four new technical terms are introduced across a short explanation without a worked example or a recap of their relationship.",
+      "impact": "The audience must retain several undefined concepts while following a multi-step causal explanation.",
+      "recommendation": "Define the terms in dependency order, explain one causal step at a time, and add a concrete worked example before moving to the next mechanism.",
+      "likely_owner": "narration-script",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-003",
+          "dimension": "A8",
+          "report_reference": "audio-review.json"
+        }
+      ],
+      "time_start_seconds": 78.0,
+      "time_end_seconds": 84.0,
+      "scene_ids": ["s12"],
+      "section_ids": ["loading-mechanics"],
+      "beat_ids": ["b17"],
+      "observation": "The music bed becomes more prominent under a technically important sentence.",
+      "impact": "A key phrase is less intelligible during an already dense explanation.",
+      "recommendation": "Apply a modest music reduction or stronger dialogue ducking in this interval, then audition the final mix.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-008",
+          "dimension": "V6",
+          "report_reference": "video-review.json"
+        }
+      ],
+      "time_start_seconds": 98.0,
+      "time_end_seconds": 116.0,
+      "scene_ids": ["s15", "s16"],
+      "section_ids": ["application"],
+      "beat_ids": ["b21", "b22"],
+      "observation": "Two adjacent scenes reuse nearly the same medium-wide framing and information-card layout.",
+      "impact": "The visual rhythm becomes repetitive during the application section.",
+      "recommendation": "Change one scene to a close-up or a full-frame demonstration that directly supports the example.",
+      "likely_owner": "visual-direction",
+      "root_cause_category": "visual",
+      "confidence": "medium",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "The opening establishes a concrete problem and a useful reason to continue.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N2",
+          "report_reference": "narration-review.json",
+          "evidence_reference": "opening hook evidence"
+        },
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "video-review.json",
+          "evidence_reference": "opening sequence evidence"
+        }
+      ],
+      "evidence": "Both reviewers identify a clear opening promise and a visual opening that supports the problem statement."
+    },
+    {
+      "statement": "Speech remains intelligible and the overall mix is controlled across the inspected program.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A1",
+          "report_reference": "audio-review.json",
+          "evidence_reference": "speech intelligibility evidence"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "audio-review.json",
+          "evidence_reference": "mix and loudness evidence"
+        }
+      ],
+      "evidence": "The audio review reports clear speech and no material clipping or continuity failure in the inspected coverage."
+    }
+  ],
+  "specialist_integrity": [],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "video-review.json",
+        "notes": "Rendered output and representative motion sequences inspected."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "audio-review.json",
+        "notes": "Final mix listened to; relevant measurements and stream metadata inspected."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "narration-review.json",
+        "notes": "Delivered wording checked against a current verified transcript and project brief."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/sample-mobility/final.mp4",
+      "projects/sample-mobility/brief.json",
+      "projects/sample-mobility/src/narration.json",
+      "projects/sample-mobility/captions.vtt"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Illustrative example only. All three reports refer to the same current render; timestamps and IDs are fictional."
+  },
+  "not_assessed": [],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": ["MC-001"],
+      "priority": "P1",
+      "action": "Resolve the three-stage versus four-stage sequence and align narration, diagram labels and animation order.",
+      "owner": "narration + visual-direction",
+      "depends_on": [],
+      "expected_effect": "Remove the central cross-modal contradiction and give the audience one consistent mechanism model."
+    },
+    {
+      "order": 2,
+      "finding_ids": ["MC-002"],
+      "priority": "P1",
+      "action": "Restructure the loading-mechanics explanation around definitions, a causal sequence and a worked example.",
+      "owner": "narration-script",
+      "depends_on": [1],
+      "expected_effect": "Reduce conceptual overload and improve the audience's ability to explain the mechanism."
+    },
+    {
+      "order": 3,
+      "finding_ids": ["MC-003"],
+      "priority": "P2",
+      "action": "Lower or duck the music under the key sentence, then listen to the revised final mix.",
+      "owner": "audio-mix",
+      "depends_on": [2],
+      "expected_effect": "Restore speech clarity in the densest part of the explanation."
+    },
+    {
+      "order": 4,
+      "finding_ids": ["MC-004"],
+      "priority": "P3",
+      "action": "Replace one repeated framing with a closer or more illustrative shot.",
+      "owner": "visual-direction",
+      "depends_on": [1, 2],
+      "expected_effect": "Improve visual rhythm after the substantive explanation changes are complete."
+    }
+  ]
+}

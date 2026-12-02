@@ -335,6 +335,89 @@ class TestSculptTibi(unittest.TestCase):
                         if r == 1.0:
                             self.assertIn(ramp(pose["j"].get("elbow" + x, 0), bend), (0.0, 1.0), f"{g} {view} {name}: elbow{x} inside {bend}")
 
+    # ---- deep-flexion seat (rig_seat.py, sculpt kit 2.3.0): review of lifting-faster-runner, 2026-11-28, flat block-like buttock
+    def test_deep_seat_window_and_formula(self):
+        seat = self.B.SEAT
+        self.assertEqual(self.data["deepSeat"], {"on": seat.DEEP_SEAT["on"], "full": seat.DEEP_SEAT["full"]}, "the runtime reads the generator's window")
+        self.assertEqual(seat.opacities(0), (1.0, 0.0), "standing is the flat art only")
+        self.assertEqual(seat.opacities(seat.DEEP_SEAT["on"]), (1.0, 0.0))
+        self.assertEqual(seat.opacities(seat.DEEP_SEAT["full"]), (0.0, 1.0), "from `full` on it is the deep art only")
+        self.assertEqual(seat.opacities(-126), seat.opacities(126), "a leg swung behind blends like one swung ahead only by magnitude")
+        prev = -1.0
+        for f in range(0, 181, 2):
+            flat, deep = seat.opacities(f)
+            self.assertGreaterEqual(flat + deep, 1.0 - 1e-9, f"flexion {f}: the blend must never be see-through")
+            self.assertGreaterEqual(deep, prev - 1e-9, f"flexion {f}: the deep art must not recede as the hips flex more")
+            prev = deep
+
+    def test_deep_seat_art_exists_and_is_wired(self):
+        for g in ("m", "f"):
+            for k in ("pelvis_deep", "thigh_deep", "thigh_seat"):
+                self.assertIn(f"{g}S_{k}_C", self.data["segments"])
+        js = (ROOT / "src" / "studio" / "kits" / "fitness" / "sculpt.js").read_text(encoding="utf-8")
+        for needle in ("pelvis_deep", "thigh_deep", "thigh_seat", "deepSeatOpacities", "'cheek'"):
+            self.assertIn(needle, js, f"sculpt.js does not use {needle}")
+        self.assertIn("cheekShade", self.data["colors"])
+
+    def test_standing_and_named_poses_stay_outside_the_blend_window(self):
+        # like the arm windows: a named pose inside the window would be drawn half-blended
+        ds = self.data["deepSeat"]
+        for g in ("m", "f"):
+            for name, pose in self.data["poses"][g]["side"].items():
+                flex = abs(pose["j"].get("hipR", 0))
+                self.assertTrue(flex <= ds["on"] or flex >= ds["full"], f"{g} side {name}: hip {flex} is inside the seat window {ds}")
+        for g in ("m", "f"):
+            self.assertGreaterEqual(abs(self.data["poses"][g]["side"]["squat"]["j"]["hipR"]), self.data["deepSeat"]["full"], "the stock squat is fully the deep art")
+
+    def test_flat_figures_are_untouched_and_deep_figures_carry_the_seat(self):
+        B = self.B
+        for g in ("m", "f"):
+            stand, _ = B.figure(g, "stand")
+            self.assertNotIn("_deep", B.FIGS[stand]["svg"], "standing keeps the flat art, byte for byte")
+            self.assertNotIn("thigh_seat", B.FIGS[stand]["svg"])
+            squat, _ = B.figure(g, "squat")
+            svg = B.FIGS[squat]["svg"]
+            for k in ("pelvis_deep", "thigh_deep", "thigh_seat"):
+                self.assertIn(k, svg, f"{g} squat: {k} is drawn")
+            self.assertGreaterEqual(B.hip_flexion(B.FIGS[squat]["segs"]), self.data["deepSeat"]["full"])
+
+    def test_deep_seat_geometry_keeps_gluteal_volume_and_a_fold(self):
+        """The rear silhouette of the deep squat is checked in world units against the standing buttock, at the stock and a deeper squat."""
+        B = self.B
+        lo, ar = B.lo, B.ar
+
+        def world(seg, pt):
+            px, py = B.DATA[seg.g][1][seg.skey]["piv"]
+            x, y = B.R(seg.th, ((pt[0] - px) * seg.sx, (pt[1] - py) * seg.sy))
+            return seg.W[0] + x, seg.W[1] + y
+
+        for g in ("m", "f"):
+            D = B.DATA[g][1]
+            stand_rear = max(-p[0] for p in D["pelvis"]["cloth"][0][1])              # how far behind the pelvis axis the standing shorts reach
+            for flex, t, tp, s in ((126, -84, 42, 24), (140, -94, 47, 30)):
+                spec = dict(pel=(B.CX, 330), tp=tp, tc=tp + 6, tn=tp - 2, th=tp // 2, near=dict(leg=lo(t, s, 0), arm=ar(-84, -88, -88)),
+                            far=dict(leg=lo(t, s, 0), arm=ar(-88, -92, -92)), contacts=("foot",))
+                B.SIDE_POSES[f"geom_{flex}"] = spec
+                fid, _ = B.figure(g, f"geom_{flex}", tag=f"geom{flex}")
+                segs = B.FIGS[fid]["segs"]
+                seat = [s_ for s_ in segs if s_.skey == "thigh_seat" and not s_.far][0]
+                thigh = [s_ for s_ in segs if s_.key == "thigh" and not s_.far and s_.skey == "thigh"][0]
+                hip = thigh.W
+                cheek = D["thigh_seat"]["cloth"][0][1]
+                pts = [world(seat, p) for p in cheek]
+                behind = max(hip[0] - x for x, _ in pts)
+                self.assertGreater(behind, 0.8 * stand_rear, f"{g} flexion {flex}: the buttock reaches {behind:.0f} behind the hip, standing reaches {stand_rear:.0f}: it has flattened")
+                self.assertLess(behind, 1.2 * stand_rear, f"{g} flexion {flex}: the buttock reaches {behind:.0f} behind the hip: it has ballooned")
+                cy = sum(y for _, y in pts) / len(pts)
+                self.assertTrue(hip[1] - 20 <= cy <= hip[1] + 50, f"{g} flexion {flex}: the buttock sits {cy - hip[1]:.0f} below the hip joint: it must hang behind and below it, not ride up the back")
+                height = max(y for _, y in pts) - min(y for _, y in pts)
+                self.assertTrue(40 <= height <= 85, f"{g} flexion {flex}: the buttock is {height:.0f} tall")
+                # the fold: the shorts-leg starts well below the buttock's lowest rear point, so a band of thigh skin shows between them
+                sleg = [c for c in B.DATA[g][1]["thigh_deep"]["cloth"] if c[0] == "shortsleg"][0][1]
+                lowest_rear = max(p[1] for p in cheek if p[0] < -30)
+                first_rear = min(p[1] for p in sleg if p[0] < -10)
+                self.assertGreaterEqual(first_rear - lowest_rear, 20, f"{g}: no gluteal fold: the shorts-leg starts {first_rear - lowest_rear:.0f} below the buttock")
+
     def test_front_squat_pose(self):
         for g in ("m", "f"):
             sq = self.data["poses"][g]["front"]["squat"]

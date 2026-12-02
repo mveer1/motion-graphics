@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import framerate as fr  # noqa: E402
 
 from pipeline.hostlock import heavy_lock  # noqa: E402
+from pipeline.projects import project_category, resolve_project  # noqa: E402
 
 PROJECTS = ROOT / "projects"
 OUT = ROOT / "out"
@@ -169,7 +170,7 @@ def resolve_input(arg: str, fmt: Optional[str]) -> Tuple[Path, Optional[str], Op
     p = Path(arg)
     if p.is_file():
         return p.resolve(), None, None
-    pdir = PROJECTS / arg
+    pdir = resolve_project(arg, PROJECTS) or (PROJECTS / arg)
     pj = pdir / "project.json"
     if not pj.exists():
         sys.exit(f"error: {arg} is neither a file nor a studio project (projects/<slug>/project.json)")
@@ -178,7 +179,12 @@ def resolve_input(arg: str, fmt: Optional[str]) -> Tuple[Path, Optional[str], Op
     fid = fmt or next((f["id"] for f in project.get("formats", []) if f.get("primary")), ids[0] if ids else None)
     if fid not in ids:
         sys.exit(f"error: {arg} has no format '{fid}' (has {', '.join(ids)})")
-    cands = [pdir / "renders" / fid / "final.mp4", OUT / f"{project.get('slug', arg)}-{fid}.mp4"]
+    cat = project_category(pdir, PROJECTS)
+    deliv_slug = project.get("slug", arg)
+    cands = [pdir / "renders" / fid / "final.mp4"]
+    if cat:
+        cands.append(OUT / cat / f"{deliv_slug}-{fid}.mp4")
+    cands.append(OUT / f"{deliv_slug}-{fid}.mp4")
     hist = sorted((pdir / "renders" / "history" / fid).glob("*/final.mp4"), key=lambda x: x.parent.name, reverse=True)
     for c in cands + hist:
         if c.exists():
@@ -195,7 +201,7 @@ def default_paths(src: Path, slug: Optional[str], fid: Optional[str], dst: Fract
         o = Path(out).resolve()
         return o, o.with_name(o.stem + ".fps-plan.json")
     if slug:
-        pdir = PROJECTS / slug
+        pdir = resolve_project(slug, PROJECTS) or (PROJECTS / slug)
         return pdir / "renders" / fid / "hfr" / f"final-{lab}fps.mp4", pdir / "qa" / "frame-rate" / f"{fid}-{lab}fps.plan.json"
     return src.with_name(f"{src.stem}-{lab}fps.mp4"), src.with_name(f"{src.stem}-{lab}fps.fps-plan.json")
 
@@ -420,7 +426,10 @@ def cmd_convert(a: argparse.Namespace) -> int:
     write_json(plan_path, plan)
     print(f"\nwrote {rel(out)} in {result['seconds']} s; report in {rel(plan_path)}")
     if slug:
-        print(f"  deliver by copying it over out/{slug}-{fid}.mp4 only after looking at it: "
+        pdir = resolve_project(slug, PROJECTS)
+        cat = project_category(pdir, PROJECTS) if pdir else None
+        out_hint = f"out/{cat}/{slug}-{fid}.mp4" if cat else f"out/{slug}-{fid}.mp4"
+        print(f"  deliver by copying it over {out_hint} only after looking at it: "
               f"python scripts/frame-rate.py sheet {rel(out)} --plan {rel(plan_path)}")
     return 0 if result["verify"]["ok"] else 1
 
@@ -544,7 +553,7 @@ def cmd_sheet(a: argparse.Namespace) -> int:
 # --------------------------------------------------------------------------- native path: audit a studio project
 
 def cmd_audit(a: argparse.Namespace) -> int:
-    pdir = PROJECTS / a.slug
+    pdir = resolve_project(a.slug, PROJECTS) or (PROJECTS / a.slug)
     pj = pdir / "project.json"
     if not pj.exists():
         sys.exit(f"error: {a.slug} is not a studio project (no project.json); lift its finished film with `convert` instead")

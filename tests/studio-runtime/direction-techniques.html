@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Studio runtime checks: shot grammar (runtime 1.19.0)</title>
+  <!-- Studio.space.shot (push-in, pull-back, pan, track, dolly, parallax, orbit, whip-pan, zoom-through, match-move,
+       focus-shift), Studio.space.hold, the transition presets (push-through, pan, parallax-wipe, cut-on-action,
+       cinematic-dissolve, scene-reveal, shape-morph, shared-element) and the Studio.transition dispatcher. Loads the
+       vendored GSAP, so it runs offline. Driven by tests/test-studio-runtime.py. Specs: specs/shot-grammar.json. -->
+  <link rel="stylesheet" href="../../src/studio/studio-base.css">
+  <link rel="stylesheet" href="../../src/studio/styles/editorial-light.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    .st-scene { background: var(--c-paper); }
+    .blob { position: absolute; background: #2f5d50; }
+    #mid, #mid2 { left: 900px; top: 150px; width: 160px; height: 120px; background: #c8462b; }
+    #runner { left: 100px; top: 300px; width: 80px; height: 80px; background: #2a4fd6; border-radius: 40px; }
+    #tileS { position: absolute; left: 900px; top: 300px; width: 120px; height: 120px; background: #2f5d50; border-radius: 28px; }
+    #cardS { position: absolute; left: 100px; top: 120px; width: 1080px; height: 480px; background: #2f5d50; border-radius: 12px; }
+    #morphSvg { position: absolute; inset: 0; }
+  </style>
+  <script src="../../src/studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-format="landscape" data-width="1280" data-height="720" data-fps="30" data-duration="60">
+  <!-- camera stages: three depth layers each -->
+  <div class="st-scene" id="stA"><div class="st-layer" data-depth="1" id="a1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="3" id="a3"><div class="blob" id="mid"></div></div><div class="st-layer" data-depth="5" id="a5"><div class="blob" style="left:300px;top:500px;width:300px;height:100px"></div></div></div>
+  <div class="st-scene" id="stB"><div class="st-layer" data-depth="1" id="b1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="3" id="b3"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="5" id="b5"><div class="blob" style="left:300px;top:500px;width:300px;height:100px"></div></div></div>
+  <div class="st-scene" id="stC"><div class="st-layer" data-depth="1" id="c1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="5" id="c5"><div class="blob" style="left:300px;top:500px;width:300px;height:100px"></div></div></div>
+  <div class="st-scene" id="stD"><div class="st-layer" data-depth="5" id="d5"><div id="runner" class="blob"></div></div></div>
+  <div class="st-scene" id="stE"><div class="st-layer" data-depth="1" id="e1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="3" id="e3"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div></div>
+  <div class="st-scene" id="stF"><div class="st-layer" data-depth="1" id="f1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="3" id="f3"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div></div>
+  <div class="st-scene" id="stG"><div class="st-layer" data-depth="1" id="g1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="3" id="g3"><div class="blob" id="mid2"></div></div><div class="st-layer" data-depth="5" id="g5"><div class="blob" style="left:300px;top:500px;width:300px;height:100px"></div></div></div>
+  <div class="st-scene" id="stH"><div class="st-layer" data-depth="3" id="h3"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div></div>
+  <!-- transition pairs: out (o*) is visible first, in (i*) arrives -->
+  <div class="st-scene" id="oPT"><div class="st-layer" data-depth="1" id="oPT1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="5" id="oPT5"><div class="blob" id="pt-focus" style="left:800px;top:400px;width:120px;height:120px"></div></div></div>
+  <div class="st-scene" id="iPT"><div class="st-layer" data-depth="3" id="iPT3"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div></div>
+  <div class="st-scene" id="oPN"><div class="st-layer" data-depth="1" id="oPN1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="5" id="oPN5"><div class="blob" style="left:800px;top:400px;width:120px;height:120px"></div></div></div>
+  <div class="st-scene" id="iPN"><div class="st-layer" data-depth="1" id="iPN1"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="5" id="iPN5"><div class="blob" style="left:300px;top:500px;width:300px;height:100px"></div></div></div>
+  <div class="st-scene" id="oPW"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div>
+  <div class="st-scene" id="iPW"><div class="st-layer" data-depth="1" id="iPW1"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="5" id="iPW5"><div class="blob" style="left:300px;top:500px;width:300px;height:100px"></div></div></div>
+  <div class="st-scene" id="oCA"><div class="blob" id="caActor" style="left:200px;top:300px;width:100px;height:100px"></div></div>
+  <div class="st-scene" id="iCA"><div class="blob" id="caActor2" style="left:700px;top:300px;width:100px;height:100px"></div></div>
+  <div class="st-scene" id="oCD"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div>
+  <div class="st-scene" id="iCD"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div>
+  <div class="st-scene" id="oSR"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div>
+  <div class="st-scene" id="iSR"><div class="st-layer" data-depth="1" id="iSR1"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div><div class="st-layer" data-depth="3" id="iSR3"><div class="blob" id="srFocus" style="left:900px;top:150px;width:160px;height:120px;background:#c8462b"></div></div></div>
+  <div class="st-scene" id="oSM"><svg id="morphSvg" viewBox="0 0 1280 720" width="1280" height="720"><path id="shapeFrom" d="M300,360 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0 Z" fill="#2f5d50"/><path id="shapeTo" d="M700,260 h400 v200 h-400 Z" fill="#c8462b"/></svg></div>
+  <div class="st-scene" id="oSE"><div id="tileS"></div></div>
+  <div class="st-scene" id="iSE"><div id="cardS"></div></div>
+  <div class="st-scene" id="stDS"><div id="dsHost" style="position:absolute;left:100px;top:120px;width:1000px"></div></div>
+  <div class="st-scene" id="oDX"><div class="blob" style="left:100px;top:100px;width:200px;height:200px"></div></div>
+  <div class="st-scene" id="iDX"><div class="blob" style="left:500px;top:200px;width:200px;height:200px"></div></div>
+</div>
+<script src="../../src/studio/studio-core.js"></script>
+<script src="../../src/studio/studio-draw.js"></script>
+<script src="../../src/studio/studio-type.js"></script>
+<script src="../../src/studio/studio-motion.js"></script>
+<script src="../../src/studio/studio-compositions.js"></script>
+<script src="../../src/studio/studio-film.js"></script>
+<script src="../../src/studio/studio-explain.js"></script>
+<script>
+var T = {};
+Studio.build(function (tl, f, S) {
+  ['#stA', '#stB', '#stC', '#stD', '#stE', '#stF', '#stG', '#stH', '#oPT', '#oPN', '#oPW', '#oCA', '#oCD', '#oSR', '#oSM', '#oSE', '#oDX', '#stDS'].forEach(function (s) { S.show(tl, s, 0); });
+  // -- camera techniques, one stage each so their end states can be read without the others
+  T.push = S.space.shot(tl, '#stA', 'push-in', 0.5, { focus: '#mid', duration: 1 });                 // ends 1.5, scale 1.2 on the stage, centred on #mid
+  T.pull = S.space.shot(tl, '#stA', 'pull-back', 2.0, { duration: 1 });                               // ends 3.0, back to rest
+  T.pan = S.space.shot(tl, '#stB', 'pan', 0.5, { direction: 'right', duration: 1 });                  // ends 1.5
+  T.par = S.space.shot(tl, '#stB', 'parallax', 2.0, { direction: 'right', duration: 1 });             // ends 3.0
+  T.whip = S.space.shot(tl, '#stC', 'whip-pan', 0.5, { direction: 'left' });                          // ends 0.84
+  T.orbit = S.space.shot(tl, '#stC', 'orbit', 2.0, { duration: 1.6 });                                // ends 3.6
+  tl.fromTo('#runner', { x: 0 }, { x: 800, duration: 3, ease: 'none', immediateRender: false }, 5.0);  // the thing to follow
+  T.track = S.space.shot(tl, '#stD', 'track', 5.0, { focus: '#runner', duration: 3 });                // ends 8.0
+  T.zoom = S.space.shot(tl, '#stE', 'zoom-through', 0.5, { duration: 1 });                            // ends 1.5, scale 3.4 and faded out
+  T.match = S.space.shot(tl, '#stF', 'match-move', 2.0, { from: '#stE', duration: 1 });               // starts at the zoom's end state, ends 3.0 at rest
+  T.fs = S.space.shot(tl, '#stG', 'focus-shift', 0.5, { focus: '#mid2', duration: 0.8 });
+  T.fsr = S.space.shot(tl, '#stG', 'focus-shift', 2.0, { focus: '#mid2', duration: 0.8, release: true });
+  T.dolly = S.space.shot(tl, '#stH', 'dolly', 0.5, { duration: 1 });
+  S.space.hold(tl, '#stH', 3.0, { why: 'the figure is the picture' });
+  // -- transitions through the dispatcher (kebab-case ids, as storyboard transition_out.type writes them)
+  T.pt = S.transition(tl, '#oPT', '#iPT', 10.0, { type: 'push-through', focus: '#pt-focus', duration: 1 });
+  T.pn = S.transition(tl, '#oPN', '#iPN', 12.0, { type: 'pan', direction: 'right', duration: 1 });
+  T.pw = S.transition(tl, '#oPW', '#iPW', 14.0, { type: 'parallax-wipe', from: 'left', duration: 1 });
+  T.ca = S.transition(tl, '#oCA', '#iCA', 16.0, { type: 'cut-on-action', direction: 'right', outActor: '#caActor', inActor: '#caActor2' });
+  T.cd = S.transition(tl, '#oCD', '#iCD', 18.0, { type: 'cinematic-dissolve', duration: 1 });
+  T.sr = S.transition(tl, '#oSR', '#iSR', 20.0, { type: 'scene-reveal', focus: '#srFocus', duration: 1.8 });
+  T.sm = S.transition(tl, '#oSM', '#oSM', 22.0, { type: 'shape-morph', from: '#shapeFrom', to: '#shapeTo', duration: 1 });
+  T.se = S.transition(tl, '#oSE', '#iSE', 24.0, { type: 'shared-element', focal: { from: '#tileS', to: '#cardS' }, duration: 0.6 });
+  T.ds = S.comp.dataStory('#dsHost', { series: [{ label: 'A', value: 10 }, { label: 'B', value: 40 }, { label: 'C', value: 20 }], max: 50, unit: '%', callout: 'Key' });
+  T.dsEnd = T.ds.enter(tl, 30.0);
+  T.dsHi = T.ds.highlight(tl, 1, 32.0);
+  T.dsRel = T.ds.release(tl, 34.0);
+  T.dsMorph = T.ds.morphTo(tl, [30, 10, 50], 35.0, { duration: 1 });
+  T.dx = S.transition(tl, '#oDX', '#iDX', 26.0, { type: 'zoom-through', focus: [70, 30], duration: 0.85 });
+});
+</script>
+<script>
+(function () {
+  var results = [];
+  function check(name, cond, detail) { results.push({ name: name, ok: !!cond, detail: detail === undefined ? '' : String(detail) }); }
+  function near(a, b, tol) { return Math.abs(a - b) <= tol; }
+  function $(s) { return document.querySelector(s); }
+  function vis(el) { var cs = getComputedStyle(el); return cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.01; }
+  function prop(sel, p) { return gsap.getProperty(sel, p); }
+  function center(sel) { var r = $(sel).getBoundingClientRect(), o = $('#root').getBoundingClientRect(); return { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; }
+  function filt(sel) { return getComputedStyle($(sel)).filter; }
+
+  function run() {
+    var tl = window.__timelines && window.__timelines.root;
+    var err = $('#root').getAttribute('data-studio-error');
+    if (!tl && !err) { setTimeout(run, 30); return; }
+    check('build without error', !err, err);
+    if (err) { window.__studioTestResults = results; return; }
+    check('timeline within data-duration', tl.duration() <= 60 + 1e-3, tl.duration());
+    check('shots return their end times', near(T.push, 1.5, 1e-6) && near(T.pull, 3.0, 1e-6) && near(T.pan, 1.5, 1e-6) && near(T.track, 8.0, 1e-6) && near(T.whip, 0.84, 1e-6), [T.push, T.pull, T.pan, T.track, T.whip].join(','));
+
+    // push-in
+    tl.seek(0.4);
+    check('push-in: rest before the cue', near(prop('#a3', 'scale'), 1, 1e-6) && near(prop('#a3', 'x'), 0, 1e-6));
+    tl.seek(1.5);
+    var c = center('#mid');
+    check('push-in: the focus is centred when it lands', near(c.x, 640, 6) && near(c.y, 360, 6), JSON.stringify(c));
+    check('push-in: layers scale by their depth (stage scale 1.2, layer a3 factor 0.7 -> 1.14)', near(prop('#a3', 'scale'), 1.14, 1e-3) && near(prop('#a5', 'scale'), 1.24, 1e-3) && near(prop('#a1', 'scale'), 1.05, 1e-3), [prop('#a1', 'scale'), prop('#a3', 'scale'), prop('#a5', 'scale')].join(','));
+    // pull-back
+    tl.seek(3.0);
+    check('pull-back: returns every layer to rest', near(prop('#a3', 'scale'), 1, 1e-6) && near(prop('#a3', 'x'), 0, 1e-6) && near(prop('#a5', 'y'), 0, 1e-6));
+    tl.seek(2.0);
+    check('pull-back: starts where the push-in stopped (continuity)', near(prop('#a3', 'scale'), 1.14, 1e-3));
+
+    // pan and parallax
+    tl.seek(1.5);
+    var x5 = prop('#b5', 'x'), x1 = prop('#b1', 'x');
+    check('pan right: layers move left, near layers further than far layers', x5 < -50 && x1 < 0 && Math.abs(x5) > 3 * Math.abs(x1), [x5, x1].join(','));
+    check('pan: scales up so the edge is never shown (bleed)', prop('#b3', 'scale') > 1, prop('#b3', 'scale'));
+    tl.seek(3.0);
+    var dx5 = prop('#b5', 'x') - x5, dx1 = prop('#b1', 'x') - x1;
+    check('parallax: a wider depth spread than the plain pan', Math.abs(dx5) / Math.max(1e-6, Math.abs(dx1)) > Math.abs(x5) / Math.abs(x1) * 1.2, [Math.abs(dx5) / Math.abs(dx1), Math.abs(x5) / Math.abs(x1)].join(','));
+
+    // whip-pan
+    tl.seek(0.67);
+    check('whip-pan: blurred at the peak of the move', /blur\(([1-9]|0\.\d*[1-9])/.test(filt('#stC')), filt('#stC'));
+    tl.seek(0.9);
+    check('whip-pan: the filter is gone after the move', filt('#stC') === 'none', filt('#stC'));
+    check('whip-pan left: layers end right of where they started', prop('#c5', 'x') > 100, prop('#c5', 'x'));
+    // orbit
+    tl.seek(2.0);
+    var orbitS0 = prop('#c5', 'scale');
+    check('orbit: starts at rest relative to the whip-pan end (no jump)', near(prop('#c5', 'rotation'), 0, 1e-6));
+    tl.seek(2.8);
+    check('orbit: breathes in at mid-arc', prop('#c5', 'scale') > orbitS0 + 0.02, [prop('#c5', 'scale'), orbitS0].join(','));
+    tl.seek(3.6);
+    check('orbit: banks and finishes the arc', Math.abs(prop('#c5', 'rotation')) > 1 && Math.abs(prop('#c5', 'rotation')) < 12 && near(prop('#c5', 'scale'), orbitS0, 0.01), [prop('#c5', 'rotation'), prop('#c5', 'scale'), orbitS0].join(','));
+
+    // track
+    var worst = 0;
+    [5.7, 6.2, 6.8, 7.4, 8.0].forEach(function (t) { tl.seek(t); var r = center('#runner'); worst = Math.max(worst, Math.abs(r.x - 640), Math.abs(r.y - 360)); });
+    check('track: the moving target stays framed (within 45 px of the centre once locked on)', worst < 45, worst);
+    tl.seek(5.0);
+    check('track: starts from the current camera state', near(prop('#d5', 'x'), 0, 1e-6));
+
+    // zoom-through and match-move
+    tl.seek(1.5);
+    check('zoom-through: dives (stage scale 3.4 -> layer e3 factor 0.7: 2.68) and fades out', near(prop('#e3', 'scale'), 2.68, 0.02) && !vis($('#stE')), [prop('#e3', 'scale'), getComputedStyle($('#stE')).opacity].join(','));
+    tl.seek(2.0);
+    check('match-move: the incoming stage starts where the outgoing one ended', near(prop('#f3', 'scale'), 2.68, 0.02), prop('#f3', 'scale'));
+    tl.seek(3.0);
+    check('match-move: settles at rest', near(prop('#f3', 'scale'), 1, 1e-6) && near(prop('#f3', 'x'), 0, 1e-6));
+
+    // focus-shift
+    tl.seek(1.5);
+    check('focus-shift: the other layers soften and dim, the focus layer does not', /blur/.test(filt('#g1')) && /blur/.test(filt('#g5')) && near(+getComputedStyle($('#g1')).opacity, 0.55, 0.02) && near(+getComputedStyle($('#g3')).opacity, 1, 1e-6) && filt('#g3') === 'none', [filt('#g1'), getComputedStyle($('#g1')).opacity, filt('#g3')].join(' | '));
+    tl.seek(3.0);
+    check('focus-shift release: attention returns to the whole stage', filt('#g1') === 'none' && near(+getComputedStyle($('#g1')).opacity, 1, 1e-6));
+    // dolly and hold
+    tl.seek(1.5);
+    check('dolly: a wider parallax spread than a push-in at the same distance', prop('#h3', 'scale') > 1 && prop('#h3', 'scale') < 1.2, prop('#h3', 'scale'));
+    var log = Studio.shotLog;
+    check('shot log records every camera move, the deliberate hold and the scene-reveal pull-back', log.length === 14 && log[13].technique === 'pull-back' && log.filter(function (e) { return e.technique === 'hold'; }).length === 1 && log.every(function (e) { return e.end >= e.at; }), log.length + ' ' + log.map(function (e) { return e.technique; }).join(','));
+    check('the hold carries its reason', log.filter(function (e) { return e.technique === 'hold'; })[0].why === 'the figure is the picture');
+    var thrown = [];
+    try { Studio.space.shot(gsap.timeline({ paused: true }), '#stA', 'wobble', 0, {}); } catch (e1) { thrown.push('unknown'); }
+    try { Studio.space.shot(gsap.timeline({ paused: true }), '#stA', 'track', 0, {}); } catch (e2) { thrown.push('track'); }
+    check('unknown techniques and a track without a focus fail loudly', thrown.join() === 'unknown,track', thrown.join());
+
+    // transitions
+    tl.seek(9.99);
+    check('push-through: the incoming scene is hidden until the cue, the outgoing one whole', !vis($('#iPT')) && vis($('#oPT')) && near(prop('#oPT5', 'scale'), 1, 1e-6));
+    tl.seek(10.5);
+    check('push-through: near layers dive faster than far layers', prop('#oPT5', 'scale') > prop('#oPT1', 'scale') && prop('#oPT5', 'scale') > 1.08, [prop('#oPT1', 'scale'), prop('#oPT5', 'scale')].join(','));
+    tl.seek(11.05);
+    check('push-through: lands on the incoming scene at rest', !vis($('#oPT')) && vis($('#iPT')) && near(prop('#iPT', 'scale'), 1, 1e-3));
+    tl.seek(12.5);
+    check('pan: both scenes in motion mid-transition', prop('#oPN5', 'x') < -100 && prop('#iPN5', 'x') > 100, [prop('#oPN5', 'x'), prop('#iPN5', 'x')].join(','));
+    tl.seek(13.05);
+    check('pan: lands with the incoming layers at rest', !vis($('#oPN')) && vis($('#iPN')) && near(prop('#iPN5', 'x'), 0, 1e-3) && near(prop('#iPN1', 'x'), 0, 1e-3));
+    tl.seek(14.5);
+    check('parallax-wipe: the incoming layers slide at depth-proportional offsets behind the wipe', Math.abs(prop('#iPW5', 'x')) > Math.abs(prop('#iPW1', 'x')) && getComputedStyle($('#iPW')).clipPath !== 'none', [prop('#iPW5', 'x'), prop('#iPW1', 'x'), getComputedStyle($('#iPW')).clipPath].join(' | '));
+    tl.seek(15.05);
+    check('parallax-wipe: lands clean', !vis($('#oPW')) && vis($('#iPW')) && near(prop('#iPW5', 'x'), 0, 1e-3));
+    tl.seek(15.9);
+    check('cut-on-action: the outgoing actor is already moving into the cut', vis($('#oCA')) && prop('#caActor', 'x') > 5, prop('#caActor', 'x'));
+    tl.seek(16.01);
+    check('cut-on-action: the incoming actor arrives moving the same way, from behind', !vis($('#oCA')) && vis($('#iCA')) && prop('#caActor2', 'x') < -5, prop('#caActor2', 'x'));
+    tl.seek(16.5);
+    check('cut-on-action: settles at rest with no filter left', near(prop('#caActor2', 'x'), 0, 1e-3) && filt('#iCA') === 'none' && filt('#oCA') === 'none');
+    tl.seek(18.0);
+    var oo = +getComputedStyle($('#oCD')).opacity, io = +getComputedStyle($('#iCD')).opacity;
+    check('cinematic-dissolve: mid-way the incoming scene is half in and the outgoing one is still whole (no mid-dip)', near(io, 0.5, 0.2) && oo === 1, [oo, io].join(','));
+    tl.seek(19.0);
+    check('cinematic-dissolve: lands on the incoming scene at rest', !vis($('#oCD')) && vis($('#iCD')) && near(prop('#iCD', 'scale'), 1, 1e-3));
+    tl.seek(20.01);
+    check('scene-reveal: hard cut to a tight frame on the focus', !vis($('#oSR')) && vis($('#iSR')) && prop('#iSR3', 'scale') > 1.15, prop('#iSR3', 'scale'));
+    tl.seek(21.9);
+    check('scene-reveal: pulls back to the whole scene', near(prop('#iSR3', 'scale'), 1, 1e-6));
+    tl.seek(22.0);
+    var a0 = $('#shapeFrom').getBBox();
+    tl.seek(23.0);
+    var a1 = $('#shapeFrom').getBBox(), b1 = $('#shapeTo').getBBox();
+    check('shape-morph: the outline lands on the target outline', near(a1.x, b1.x, 3) && near(a1.y, b1.y, 3) && near(a1.width, b1.width, 3) && near(a1.height, b1.height, 3), JSON.stringify([a1, b1]));
+    tl.seek(22.5);
+    var am = $('#shapeFrom').getBBox();
+    check('shape-morph: in between at mid-flight', am.width > a0.width + 20 && am.width < b1.width - 20, [a0.width, am.width, b1.width].join(','));
+    tl.seek(23.05);
+    check('shape-morph: the target takes over', vis($('#shapeTo')) && !vis($('#shapeFrom')));
+    tl.seek(24.62);
+    check('shared-element: the container grows into the target and hands off', !vis($('#oSE')) && vis($('#iSE')));
+    tl.seek(26.5);
+    check('zoom-through with a focal point: dives about the focus, lands clean', getComputedStyle($('#oDX')).transformOrigin.indexOf('896') === 0 || getComputedStyle($('#oDX')).transformOrigin.indexOf('89') === 0, getComputedStyle($('#oDX')).transformOrigin);
+    tl.seek(27.0);
+    check('zoom-through: lands on the incoming scene', !vis($('#oDX')) && vis($('#iDX')) && near(prop('#iDX', 'scale'), 1, 1e-3));
+
+    // data story
+    var bars = T.ds.bars, ht = function (i) { return parseFloat(bars[i].style.height); };
+    tl.seek(29.9);
+    check('data story: bars start at the baseline', near(gsap.getProperty(bars[1], 'scaleY'), 0, 1e-6));
+    tl.seek(31.5);
+    check('data story: bars have grown to their values one after another', near(gsap.getProperty(bars[0], 'scaleY'), 1, 1e-3) && near(ht(1), 80, 0.01) && near(ht(0), 20, 0.01), [ht(0), ht(1)].join(','));
+    tl.seek(33.0);
+    check('data story: the key result is highlighted, the rest dimmed, a big number shown', near(+getComputedStyle(T.ds.el.children[0]).opacity, 0.3, 0.02) && near(+getComputedStyle(T.ds.el.children[1]).opacity, 1, 0.02) && vis($('.st-datastory-big')) && /40%/.test($('.st-datastory-big').textContent), getComputedStyle(T.ds.el.children[0]).opacity);
+    tl.seek(34.6);
+    check('data story: release brings everything back', near(+getComputedStyle(T.ds.el.children[0]).opacity, 1, 0.02) && !vis($('.st-datastory-big')));
+    tl.seek(36.1);
+    check('data story: morph lands on the second dataset (heights and numbers)', near(ht(0), 60, 0.1) && near(ht(1), 20, 0.1) && near(ht(2), 100, 0.1) && /30%/.test($('.st-datastory-val').textContent), [ht(0), ht(1), ht(2), $('.st-datastory-val').textContent].join(','));
+    tl.seek(35.5);
+    check('data story: morph in flight is between the datasets', ht(1) > 20 && ht(1) < 80, ht(1));
+
+    var tlog = Studio.transitionLog;
+    check('transition log records the kebab-case ids the storyboard uses', tlog.length === 9 && tlog[0].type === 'push-through' && tlog[8].type === 'zoom-through', tlog.map(function (e) { return e.type; }).join(','));
+
+    // seek-order independence over the whole film
+    function state() {
+      return Array.prototype.map.call(document.querySelectorAll('.st-scene, .st-layer, .blob, #shapeFrom, #shapeTo, .st-datastory-col, .st-datastory-bar, .st-datastory-big'), function (el) {
+        var cs = getComputedStyle(el); return cs.visibility + ':' + (+cs.opacity).toFixed(3) + ':' + cs.transform + ':' + cs.filter + ':' + (el.getAttribute && el.tagName === 'path' ? el.getAttribute('d') : '');
+      }).join('|');
+    }
+    [1.2, 3.3, 7.1, 10.7, 14.4, 17.0, 21.0, 22.6, 25.0, 31.0, 33.0, 35.5].forEach(function (t) {
+      tl.seek(t); var s1 = state();
+      tl.seek(37.5); tl.seek(0.1); tl.seek(t);
+      check('seek order independent at ' + t, state() === s1);
+    });
+    window.__studioTestResults = results;
+  }
+  run();
+})();
+</script>
+</body>
+</html>

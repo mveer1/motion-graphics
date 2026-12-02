@@ -1,0 +1,64 @@
+{
+  "id": "skill-motion-graphics-learning",
+  "name": "Motion Graphics Learning Skill",
+  "component_type": "skill",
+  "purpose": "Extract and maintain reusable Motion Lab production principles from consolidated media-critic reports (projects/**/qa/media-review/media-review.json). Classifies evidence-backed lessons as Always, Prefer, Refrain, or Never, and upserts them into docs/motion-graphics-principles.md.",
+  "capabilities": [
+    "Discovers consolidated media-critic reports under projects/**/qa/media-review/media-review.json while ignoring unrelated QA JSONs",
+    "Validates consolidated media-critic JSON reports (status, freshness, coverage) and avoids double-processing cited reports",
+    "Extracts recurring root causes, cross-modal findings, and reusable strengths",
+    "Generalizes lessons with explicit scope (Global, Format-specific, Context-specific)",
+    "Classifies principles as Always, Prefer, Refrain, or Never with Candidate/Validated status",
+    "Upserts 3–5 prioritized lessons per run by stable ID (MGL-001...) while preserving historical evidence and detecting duplicates/contradictions"
+  ],
+  "location": ".claude/skills/motion-graphics-learning",
+  "version": "1.1.0",
+  "installation": {
+    "required": false,
+    "instructions": "Installed at .claude/skills/motion-graphics-learning/. Consumes consolidated reports from skill-media-critic and runs optional stdlib helper scripts/mgl.py."
+  },
+  "dependencies": [
+    "skill-media-critic"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "agent-host",
+    "notes": "Read-only against video projects and pipelines. Writes only to the canonical principles file (docs/motion-graphics-principles.md) when executed."
+  },
+  "documentation_urls": [
+    ".claude/skills/motion-graphics-learning/SKILL.md",
+    ".claude/skills/motion-graphics-learning/README.md",
+    ".claude/skills/motion-graphics-learning/scripts/mgl.py",
+    ".claude/skills/motion-graphics-learning/references/media-critic-input-contract.md",
+    ".claude/skills/motion-graphics-learning/references/learning-policy.md",
+    ".claude/skills/motion-graphics-learning/references/principle-entry-format.md",
+    ".claude/skills/motion-graphics-learning/templates/motion-graphics-principles.md",
+    ".claude/skills/motion-graphics-learning/examples/motion-graphics-principles.example.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Project-authored skill; no third-party dependencies."
+  },
+  "security": {
+    "requires_filesystem_write": true,
+    "requires_network": false,
+    "requires_execution": true,
+    "sensitive_data_exposure": false,
+    "notes": "Writes only to the canonical Motion Lab principles file (docs/motion-graphics-principles.md). Optional stdlib CLI helper scripts/mgl.py handles discovery, validation, and safe upsert. Does not modify production projects, render videos, or install dependencies."
+  },
+  "owner": "motion-lab",
+  "status": "approved",
+  "approval_evidence": "Installed in .claude/skills/motion-graphics-learning/; updated for canonical destination docs/motion-graphics-principles.md and projects/**/qa/media-review/ discovery.",
+  "architecture_ref": "ARCHITECTURE.md#s9",
+  "last_verified": "2026-12-01",
+  "tags": [
+    "learning",
+    "principles",
+    "knowledge",
+    "media-critic",
+    "qa",
+    "post-render"
+  ]
+}

@@ -30,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import resolve_project  # noqa: E402
 PROJECTS = ROOT / "projects"
 
 
@@ -38,14 +39,9 @@ def load(p: Path):
 
 
 def project_dir(s: str) -> Path:
-    if (PROJECTS / s).is_dir():
-        return PROJECTS / s
-    p = Path(s)
-    if p.is_dir():
-        return p.resolve()
-    hits = [d for d in PROJECTS.glob(f"*/{s}") if d.is_dir()]
-    if len(hits) == 1:
-        return hits[0]
+    found = resolve_project(s, PROJECTS, allow_group=True)
+    if found is not None:
+        return found
     sys.exit(f"error: project {s!r} not found")
 
 

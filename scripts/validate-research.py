@@ -33,13 +33,20 @@ except ImportError:
 def find_files(target_arg: str):
     root = Path(__file__).resolve().parent.parent
     schema_path = root / "specs" / "research-spec.json"
-    
-    target = Path(target_arg).resolve()
+    sys.path.insert(0, str(root / "src"))
+    from pipeline.projects import resolve_project
+
+    target = Path(target_arg)
+    if not target.exists():
+        resolved = resolve_project(target_arg, root / "projects")
+        if resolved is not None:
+            target = resolved
+    target = target.resolve()
     if target.is_dir():
         research_path = target / "research.json"
     else:
         research_path = target
-        
+
     return schema_path, research_path
 
 

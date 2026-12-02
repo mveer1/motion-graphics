@@ -12,7 +12,7 @@ Sinew is the workspace's fitness education brand: **"See what your body is doing
 
 | The task involves | Load | Key tools |
 | --- | --- | --- |
-| any fitness film (always) | this skill + the form skill (`short-form`, `mid-form`, `long-form`) | `fitness.py plan/new/check` |
+| any fitness film (always) | this skill + the form skill (`short-form`, `mid-form`, `long-form`) + [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) | `fitness.py plan/new/check` |
 | claims, studies, "does X work", numbers | `references/research-protocol.md`, `source-registry.md`, `storytelling.md` | dossier, Europe PMC |
 | an exercise demo, technique, mistake vs correct, a 3D lift | **`fitness-animation`** + `references/motion-3d.md` | `fitness.py exercise`, `T3.scenes.demo`, `rig3d-check` |
 | muscle highlights, cutaway, isolated muscle, skeleton, EMG, "the muscle looks stuck on" | **`fitness-anatomy`** | `anatomy3d-check`, `anatomy3d-bench` |

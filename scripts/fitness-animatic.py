@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import resolve_project  # noqa: E402
 
 
 def main() -> int:
@@ -26,7 +28,7 @@ def main() -> int:
     ap.add_argument("--wps", type=float, default=3.3, help="words per second above which narration is rushed")
     ap.add_argument("--max-gap", type=float, default=2.5, help="longest allowed stretch without a planned visual event (anti-laziness rule)")
     a = ap.parse_args()
-    pdir = ROOT / "projects" / a.slug
+    pdir = resolve_project(a.slug, ROOT / "projects") or (ROOT / "projects" / a.slug)
     sb_path = pdir / "storyboard.json"
     if not sb_path.exists():
         print(f"no storyboard at {sb_path.relative_to(ROOT)}")

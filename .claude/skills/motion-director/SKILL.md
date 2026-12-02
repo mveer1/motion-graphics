@@ -5,7 +5,7 @@ description: Review and polish the motion design of a composition or render. Use
 
 # Motion Director
 
-Surfaces problems with numbers and leaves the verdict to a person or a model that has looked at the frames. A successful render proves only that the render succeeded.
+Surfaces problems with numbers and leaves the verdict to a person or a model that has looked at the frames. A successful render proves only that the render succeeded. Also consult [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) for learned production principles from `media-critic` reviews.
 
 ## Loop
 

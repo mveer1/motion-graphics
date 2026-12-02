@@ -17,6 +17,7 @@ Subcommands:
   captions <slug> [--timing words] [--grouping phrase] [--preset id]   caption cues from audio/timeline.json (approximate sentences, or measured word times) plus the caption design: preset, lane and size per section, emphasised numbers
   words <slug> "<phrase>"        film time at which a phrase is spoken (from audio/words.json)
   script <slug> [--json]         pre-render script and story lint: timed sentence sheet, hook, rhythm, loop, asks, story table
+  direction <slug>               direction QA: shot variety and repetition, camera, transitions, hook directions, personality, ending
   hook score|formulas            rank hook lines; list the hook formulas (specs/hook-formulas.json)
   review <slug> [--init]         creative-review rubric (qa/creative-review.json): create or summarise
   status <slug>                  which lifecycle artefacts exist and what comes next
@@ -94,6 +95,12 @@ CREATIVE_CRITERIA = [
     ("no_dead_time", "No unintended static stretches; intentional holds are marked."),
     ("no_collisions", "No accidental overlaps, clipping or safe-area violations."),
     ("arc", "Clear opening, progression and ending; the last frame holds long enough; the value claim lands by scene 2 and the film survives the delete test (docs/short-form-lessons.md)."),
+    # direction criteria (2026-11-29): older reviews keep the twelve above (a review file carries its own criteria list)
+    ("hook_and_personality", "The opening is specific, creates a curiosity gap and is backed by a visual event; the narrator, character, camera and sound share one recognisable personality; the payoff keeps the promise and nothing is clickbait or fabricated (rubric: docs/personality-and-hooks.md)."),
+    ("composition_variety", "Composition archetype, subject placement and shot size change where the story changes; no single layout carries the film; the character appears only where it contributes (evidence: studio.py direction, motion-qa direction findings)."),
+    ("camera_and_transitions", "Camera moves are chosen (a push-in on a detail, a track on a mover) and static shots are deliberate; each transition keeps conceptual continuity; none is decoration; no whoosh on educational dissolves."),
+    ("mechanism_shown", "Where a mechanism is explained, the process itself is animated state by state, not a labelled picture; motion is meaning, not particles or glow; one scene carries one primary idea."),
+    ("ending_and_share", "A memorable takeaway, a callback to the opening where fitting, readable references and credits, a branded end card; the viewer leaves with something worth sending."),
 ]
 
 
@@ -149,25 +156,9 @@ def rel_path(p: Path) -> str:
 
 
 def project_dir(slug_or_path: str) -> Path:
-    candidate = PROJECTS_DIR / slug_or_path
-    if candidate.is_dir() and ((candidate / "project.json").exists() or (candidate / "research.json").exists() or (candidate / "src").is_dir()):
-        return candidate
-    p = Path(slug_or_path)
-    if p.is_dir():
-        return p.resolve()
-    # Search recursively under projects/ for matching folder name, path, or project.json slug
-    for cand in sorted(PROJECTS_DIR.rglob("*")):
-        if cand.is_dir() and ((cand / "project.json").exists() or (cand / "research.json").exists()):
-            rel_path = cand.relative_to(PROJECTS_DIR).as_posix()
-            if rel_path == slug_or_path or cand.name == slug_or_path:
-                return cand
-            if (cand / "project.json").exists():
-                try:
-                    data = json.loads((cand / "project.json").read_text(encoding="utf-8"))
-                    if data.get("slug") == slug_or_path:
-                        return cand
-                except Exception:
-                    pass
+    found = pipeline_module("projects").resolve_project(slug_or_path, PROJECTS_DIR, allow_group=False)
+    if found is not None:
+        return found
     raise SystemExit(f"Error: project '{slug_or_path}' not found under projects/.")
 
 
@@ -584,11 +575,14 @@ def cmd_new(args: argparse.Namespace) -> int:
     trec = records.get("project-templates", {}).get(args.template)
     if trec and trec.get("status") in {"blocked", "deprecated", "proposed"}:
         raise SystemExit(f"Error: template '{args.template}' is {trec['status']} in the catalogue.")
-    pdir = PROJECTS_DIR / slug
+    categories = parse_category_arg(getattr(args, "category", None))
+    existing = pipeline_module("projects").resolve_project(slug, PROJECTS_DIR, allow_group=True)
+    if existing is not None:
+        raise SystemExit(f"Error: {rel_path(existing)} already exists.")
+    pdir = (PROJECTS_DIR / categories[0] / slug) if categories else (PROJECTS_DIR / slug)
     if pdir.exists():
         raise SystemExit(f"Error: {rel_path(pdir)} already exists.")
     title = args.title or slug.replace("-", " ").title()
-    categories = parse_category_arg(getattr(args, "category", None))
     vtype = parse_video_type_arg(getattr(args, "video_type", None))
     chosen = [f.strip() for f in (args.formats or "").split(",") if f.strip()]
     if len(chosen) > 1 or any(f not in vtype["formats"] for f in chosen):
@@ -676,7 +670,7 @@ def cmd_new(args: argparse.Namespace) -> int:
         "window.STUDIO_CAPTIONS = [];\n", encoding="utf-8", newline="\n")
     cmd_sync(argparse.Namespace(slug=slug, force=True))
     cmd_formats(argparse.Namespace(slug=slug, size=None))
-    print(f"\nScaffolded projects/{slug} as a {vtype['name']} ({fid}, target {vtype['target_sec']}s, "
+    print(f"\nScaffolded {rel_path(pdir)} as a {vtype['name']} ({fid}, target {vtype['target_sec']}s, "
           f"allowed {describe_window(vtype)}) from template '{args.template}' (style {style}"
           + (f", style template {stpl['id']} v{stpl['version']}" if stpl else "") + ").")
     if not stpl:
@@ -960,7 +954,8 @@ def validate_project(pdir: Path) -> Report:
         rep.error(e)
     if rep.errors:
         return rep
-    is_nested = pdir.parent != PROJECTS_DIR
+    is_cat = pipeline_module("projects").is_category_grouped(pdir, PROJECTS_DIR, set(load_categories()))
+    is_nested = pdir.parent != PROJECTS_DIR and not is_cat
     valid_slugs = {pdir.name, f"{pdir.parent.name}/{pdir.name}", f"{pdir.parent.name}-{pdir.name}", project.get("slug", "")} if is_nested else {pdir.name}
     if project["slug"] not in valid_slugs:
         rep.error(f"project.json slug '{project['slug']}' does not match folder '{slug}'.")
@@ -1079,6 +1074,7 @@ def validate_project(pdir: Path) -> Report:
         if not errs:
             check_storyboard(sb, project, brief, records, rep)
             check_devices(pdir, sb, brief, rep)
+            check_direction(pdir, sb, brief, rep)
     elif needs_storyboard:
         rep.error("storyboard.json is missing (required for standard/complex briefs or this template).")
 
@@ -1189,6 +1185,44 @@ def check_storyboard(sb: Dict[str, Any], project: Dict[str, Any], brief: Optiona
         rep.warn(f"uses experimental capabilities ({', '.join(sorted(experimental))}): fine for development, promote them before a client release (approval-policy.md).")
 
     check_chapters(sb, scenes, project, brief, rep)
+
+
+def check_direction(pdir: Path, sb: Dict[str, Any], brief: Optional[Dict[str, Any]], rep: Report) -> None:
+    """Shot variety and repetition from the storyboard's `shot` metadata (src/pipeline/direction.py, specs/shot-grammar.json), and
+    the story review's hook directions, personality and ending. Warnings and notes only: a lead for the reviewer."""
+    dr = pipeline_module("direction")
+    vt = canonical_video_type(((brief or {}).get("deliverables") or {}).get("video_type"))
+    for level, msg in dr.check_storyboard_direction(sb, vt):
+        {"warn": rep.warn}.get(level, rep.note)(f"direction: {msg}")
+    path = pdir / "qa" / "story-review.json"
+    if path.exists():
+        try:
+            review = load_json(path)
+        except (OSError, ValueError):
+            return
+        for level, msg in dr.check_story_direction(review, brief, sb):
+            {"warn": rep.warn}.get(level, rep.note)(f"direction: {msg}")
+
+
+def cmd_direction(args: argparse.Namespace) -> int:
+    """Direction QA report for one project: lint only, exit 0 (like `script`)."""
+    pdir = project_dir(args.slug)
+    sb_path = pdir / "storyboard.json"
+    if not sb_path.exists():
+        print(f"No storyboard.json in {rel_path(pdir)}.")
+        return 1
+    rep = Report()
+    brief = load_json(pdir / "brief.json") if (pdir / "brief.json").exists() else None
+    check_direction(pdir, load_json(sb_path), brief, rep)
+    print(f"Direction QA for {pdir.name}")
+    for w in rep.warnings:
+        print(f"  [warn] {w}")
+    for n in rep.info:
+        print(f"  [note] {n}")
+    if not rep.warnings and not rep.info:
+        print("  nothing to report")
+    print(f"{len(rep.warnings)} warning(s). Leads for the reviewer, not verdicts (docs/shot-grammar.md).")
+    return 0
 
 
 def check_devices(pdir: Path, sb: Dict[str, Any], brief: Optional[Dict[str, Any]], rep: Report) -> None:
@@ -1347,9 +1381,15 @@ def write_render_stamp(pdir: Path, fid: str, fingerprint: str, inputs: Optional[
 
 
 def delivered_path(pdir: Path, project: Dict[str, Any], fid: str) -> Path:
-    """Where `build` copies a format's finished file: out/<slug>-<format>.mp4."""
-    deliv_slug = project.get("slug") or (f"{pdir.parent.name}-{pdir.name}" if pdir.parent != PROJECTS_DIR else pdir.name)
-    return OUT_DIR / f"{deliv_slug}-{fid}.mp4"
+    """Where `build` copies a format's finished file: out/<category>/<slug>-<format>.mp4 (or out/<slug>-<format>.mp4)."""
+    pr = pipeline_module("projects")
+    cat_ids = set(load_categories())
+    is_cat = pr.is_category_grouped(pdir, PROJECTS_DIR, cat_ids)
+    is_versioned = pdir.parent != PROJECTS_DIR and not is_cat
+    deliv_slug = project.get("slug") or (f"{pdir.parent.name}-{pdir.name}" if is_versioned else pdir.name)
+    cat = pr.project_category(pdir, PROJECTS_DIR, cat_ids)
+    base = (OUT_DIR / cat) if cat else OUT_DIR
+    return base / f"{deliv_slug}-{fid}.mp4"
 
 
 def changed_inputs(old: Optional[Dict[str, str]], new: Optional[Dict[str, str]]) -> Optional[List[str]]:
@@ -1733,9 +1773,8 @@ def run_build_plan(pdir: Path, plan: List[Dict[str, Any]], allow_narration_shift
 
 # --------------------------------------------------------------------------- render history and upgrades
 def all_studio_projects() -> List[Path]:
-    """Every studio project, including versioned ones one level down (projects/<group>/<version>/); never archive/."""
-    found = list(PROJECTS_DIR.glob("*/project.json")) + list(PROJECTS_DIR.glob("*/*/project.json"))
-    return sorted(p.parent for p in found if "archive" not in p.relative_to(PROJECTS_DIR).parts)
+    """Every studio project, including versioned ones under projects/<cat>/<group>/<version>/; never archive/."""
+    return pipeline_module("projects").iter_studio_projects(PROJECTS_DIR, include_versions=True)
 
 
 def project_label(pdir: Path) -> str:
@@ -2367,8 +2406,8 @@ SERIES_HANDLERS = {
 
 # --------------------------------------------------------------------------- style templates
 def studio_projects() -> List[Path]:
-    """Every studio project (project.json present), top level of projects/ only."""
-    return sorted(p.parent for p in PROJECTS_DIR.glob("*/project.json"))
+    """Every studio project (project.json present), excluding nested version sub-folders."""
+    return pipeline_module("projects").iter_studio_projects(PROJECTS_DIR, include_versions=False, category_ids=set(load_categories()))
 
 
 def get_style_template(records: Dict[str, Dict[str, Any]], tid: str) -> Dict[str, Any]:
@@ -2651,6 +2690,9 @@ def main() -> int:
     p.add_argument("--no-sheet", dest="no_sheet", action="store_true", help="Findings and story table only")
     p.add_argument("--probe", action="store_true", help="First dump the composition's tweens (browser, render lock) to qa/motion/tweens.json for the film-time gap audit")
 
+    p = sub.add_parser("direction", help="Direction QA: shot variety and repetition, camera, transitions, hook directions, personality, ending")
+    p.add_argument("slug")
+
     p = sub.add_parser("hook", help="Score hook lines and list the hook formulas")
     hsub = p.add_subparsers(dest="hook_command", required=True)
     hp = hsub.add_parser("score", help="Rank hook lines (a lint for greetings, vagueness and slow openings; not a view predictor)")
@@ -2712,7 +2754,7 @@ def main() -> int:
 
     args = parser.parse_args()
     handlers = {
-        "series": cmd_series, "style": cmd_style, "script": cmd_script, "hook": cmd_hook, "words": cmd_words,
+        "series": cmd_series, "style": cmd_style, "script": cmd_script, "direction": cmd_direction, "hook": cmd_hook, "words": cmd_words,
         "new": cmd_new, "sync": cmd_sync, "formats": cmd_formats, "validate": cmd_validate,
         "renders": cmd_renders, "upgrade": cmd_upgrade,
         "build": cmd_build, "captions": cmd_captions, "review": cmd_review, "status": cmd_status, "poster": cmd_poster,

@@ -6,7 +6,7 @@ version: 0.1.0
 
 # Caption designer
 
-Captions are an overlay on the full frame, never a reserved band. Every film gets one preset (font, size, plate, highlight, entrance) chosen from its style system, and every cue gets a lane by section: hook mid, body lower, outro lower, upper when a scene's lower third is busy. Read [docs/caption-design.md](../../../docs/caption-design.md) for the tables; the machine-readable source is [specs/caption-presets.json](../../../specs/caption-presets.json).
+Captions are an overlay on the full frame, never a reserved band. Every film gets one preset (font, size, plate, highlight, entrance) chosen from its style system, and every cue gets a lane by section: hook mid, body lower, outro lower, upper when a scene's lower third is busy. Read [docs/caption-design.md](../../../docs/caption-design.md) for the tables and [docs/motion-graphics-principles.md](../../../docs/motion-graphics-principles.md) for learned production principles; the machine-readable source is [specs/caption-presets.json](../../../specs/caption-presets.json).
 
 ## Do this
 

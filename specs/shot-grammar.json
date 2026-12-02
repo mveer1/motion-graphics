@@ -1,0 +1,336 @@
+{
+  "spec_version": 1,
+  "note": "The shot grammar: one table for how a Motion Lab film is directed. Camera techniques and transition presets (runtime 1.19.0, src/studio/studio-motion.js), composition archetypes, shot sizes and views, and the limits the direction QA checks a storyboard against (src/pipeline/direction.py: studio.py validate 'direction:', studio.py direction <slug>, motion-qa.py project). The handbook is docs/shot-grammar.md. A storyboard scene names its choices in `shot` ({archetype, size, view, camera, subject, character}) and its transition in `transition_out.type`; ids below are the only valid ones. Every technique is experimental: runtime-tested in headless Chrome (tests/studio-runtime/direction-techniques.html), never rendered through HyperFrames on the render host, so none may be marked approved yet. The limits are first guesses from the studio's own review of lifting-faster-runner (2026-11-28: one left/right layout for six minutes) and are advisory (warnings, never errors).",
+  "revisions": [
+    {"version": 1, "date": "2026-11-29", "what": "first table: 11 camera techniques, 10 transition presets plus the existing ones, 10 composition archetypes, 5 shot sizes, 6 views, repetition limits per video type", "evidence": "review of lifting-faster-runner (runner left, card right, track and fence, subtitles below, for six minutes); AGENTS.md anti-laziness mandate; runtime tests only"}
+  ],
+
+  "camera_techniques": [
+    {
+      "id": "push-in", "name": "Push-in",
+      "purpose": "Focus attention on an important detail: the camera moves toward it and the frame tightens.",
+      "use_when": ["a number, joint, label or object is about to matter", "the narration narrows from the whole to one part", "a payoff needs weight"],
+      "api": "Studio.space.shot(tl, stage, 'push-in', at, {focus, intensity, duration, offset, depth})",
+      "parameters": {"focus": "element the camera frames (centred, or held at offset [fx, fy])", "intensity": "0..2, default 1 = scale x1.2", "duration": "default 2.4 s", "ease": "default power2.inOut", "to.scale": "override the end scale", "depth": "parallax gain, default 1"},
+      "timing": "2-3 s under narration; start on the word that names the detail, land on its last syllable",
+      "needs": ["a stage with [data-depth] layers for parallax, or any element (moves as one plane)", "the focus element present and laid out at `at`"],
+      "failure_modes": ["push to a focus that is later moved or removed: the frame ends on empty space", "pushing past x1.5 on raster art: soft edges", "a push on every scene is a tic, not direction"],
+      "example": "S.space.shot(tl, '#stage', 'push-in', 4.2, {focus: '#ankleAngle', intensity: 1.2, duration: 2.2});",
+      "status": "experimental"
+    },
+    {
+      "id": "pull-back", "name": "Pull-back",
+      "purpose": "Reveal the broader scene: start tight on a detail, widen to show where it sits.",
+      "use_when": ["a scene opens on a detail whose context is the surprise", "a section closes and the whole system is shown", "a cut-in-to-wide reveal"],
+      "api": "Studio.space.shot(tl, stage, 'pull-back', at, {focus, intensity, duration})",
+      "parameters": {"focus": "the detail the shot starts tight on (when the stage has no earlier camera state)", "intensity": "default 1 = starts at scale x1.24", "duration": "default 2.2 s", "ease": "default power2.out", "from": "{x, y, scale} start state"},
+      "timing": "1.8-2.5 s; ease out so the reveal lands softly",
+      "needs": ["the whole scene laid out and visible at the end (nothing hidden behind the tight start)"],
+      "failure_modes": ["revealing a scene that is mostly empty", "a pull-back that starts on nothing in particular"],
+      "example": "S.space.shot(tl, '#stage', 'pull-back', 12, {focus: '#heel', intensity: 1.3});",
+      "status": "experimental"
+    },
+    {
+      "id": "pan", "name": "Pan",
+      "purpose": "Move attention between subjects across a stage wider than the frame.",
+      "use_when": ["two related things sit side by side and the narration moves from one to the other", "a timeline or comparison is read left to right"],
+      "api": "Studio.space.shot(tl, stage, 'pan', at, {direction, intensity, duration, bleed})",
+      "parameters": {"direction": "left | right | up | down: the way the camera looks", "intensity": "default 1 = 12 u of travel", "bleed": "default true: scales the stage up just enough that the pan never shows its edge", "duration": "default 1.6 s", "ease": "default power2.inOut"},
+      "timing": "1-2 s, in a narration pause or on the word that changes subject",
+      "needs": ["subjects arranged along the pan axis", "or overscan on the stage"],
+      "failure_modes": ["panning across empty space", "the bleed zoom is not wanted: pass bleed:false and overscan the stage"],
+      "example": "S.space.shot(tl, '#stage', 'pan', 9.5, {direction: 'right', intensity: 1.4});",
+      "status": "experimental"
+    },
+    {
+      "id": "track", "name": "Tracking shot",
+      "purpose": "Follow a moving character or object so it stays framed while the world moves past.",
+      "use_when": ["a runner, ball, cursor or cart travels across the scene", "the movement itself is the explanation and must not leave the frame"],
+      "api": "Studio.space.shot(tl, stage, 'track', at, {focus, duration, lead, scale})",
+      "parameters": {"focus": "the moving element (required); its own tweens must already be on the timeline", "lead": "[fx, fy] frame fraction where the target is held, default [0.5, 0.5]", "duration": "seconds to follow, default 3", "scale": "camera scale while following, default x1.08"},
+      "timing": "follow for the whole move; a 0.4 s catch-up ramp at the start",
+      "needs": ["the target's tweens added before the shot (the path is measured at build time)", "no other camera tween on the stage during the follow", "moving background layers (or a track) so motion reads"],
+      "failure_modes": ["target tweens added after the call: the camera follows nothing", "a static background: the figure looks stationary while the camera moves"],
+      "example": "S.space.shot(tl, '#stage', 'track', 5, {focus: '#runner', duration: 3, lead: [0.35, 0.5]});",
+      "status": "experimental"
+    },
+    {
+      "id": "dolly", "name": "Dolly",
+      "purpose": "Create perceived depth: a slow forward move in which near layers travel much further than far ones.",
+      "use_when": ["an establishing or atmospheric hold longer than 3 s", "a scene with real foreground, midground and background layers"],
+      "api": "Studio.space.shot(tl, stage, 'dolly', at, {focus, intensity, direction, duration, depth})",
+      "parameters": {"intensity": "default 1 = scale x1.14 and 0.8 u of drift", "depth": "parallax gain, default 1.9", "duration": "default 3.2 s", "ease": "default sine.inOut"},
+      "timing": "3-4 s; slow, never faster than the narration can follow",
+      "needs": ["three or more [data-depth] layers with different content (a flat stage shows only a zoom)"],
+      "failure_modes": ["all content on one layer: it is a push-in with a long name", "dolly under dense text: motion competes with reading"],
+      "example": "S.space.shot(tl, '#stage', 'dolly', 0, {duration: 3.6});",
+      "status": "experimental"
+    },
+    {
+      "id": "parallax", "name": "Parallax move",
+      "purpose": "Separate foreground from background with a sideways move: layers slide at depth-proportional speeds.",
+      "use_when": ["a layered scene needs life without a zoom", "a character stands in front of an environment"],
+      "api": "Studio.space.shot(tl, stage, 'parallax', at, {direction, intensity, duration, depth})",
+      "parameters": {"direction": "left | right | up | down", "intensity": "default 1 = 14 u", "depth": "parallax gain, default 2.2", "duration": "default 3 s"},
+      "timing": "2.5-4 s",
+      "needs": ["[data-depth] layers (0 far .. 5 near, as the epic-design skill)"],
+      "failure_modes": ["layers not tagged: everything moves together", "near layers cropped by the frame edge: raise stage overscan"],
+      "example": "S.space.shot(tl, '#stage', 'parallax', 2, {direction: 'left'});",
+      "status": "experimental"
+    },
+    {
+      "id": "orbit", "name": "Orbit / arc",
+      "purpose": "Reveal a different perspective: the camera slides round the subject on an arc, banking a little.",
+      "use_when": ["a hero object is introduced or inspected", "a 3D-feeling reveal in 2.5D without a 3D engine"],
+      "api": "Studio.space.shot(tl, stage, 'orbit', at, {direction, arc, intensity, duration, steps})",
+      "parameters": {"arc": "degrees of the arc, default 16", "direction": "left | right", "intensity": "scales the travel and the bank", "steps": "linear segments along the sine path, default 8", "duration": "default 3.6 s"},
+      "timing": "3-4.5 s",
+      "needs": ["a centred hero subject", "layers with depth for the arc to read as parallax"],
+      "failure_modes": ["a flat subject: it reads as a wobble", "an arc over 30 degrees reveals stage edges"],
+      "example": "S.space.shot(tl, '#stage', 'orbit', 1.2, {direction: 'right', arc: 18});",
+      "status": "experimental"
+    },
+    {
+      "id": "whip-pan", "name": "Whip pan",
+      "purpose": "Energetic transition inside a scene: a very fast pan with a blur peak, usually landing on the next subject.",
+      "use_when": ["a fast montage beat", "an energetic jump to the next example inside one stage"],
+      "api": "Studio.space.shot(tl, stage, 'whip-pan', at, {direction, intensity, blur, duration, bleed})",
+      "parameters": {"direction": "left | right | up | down", "blur": "peak blur in px, default 2.2 u", "duration": "default 0.34 s", "ease": "default power4.inOut", "bleed": "default false: overscan the stage instead of leaving the camera zoomed"},
+      "timing": "0.25-0.45 s",
+      "needs": ["a stage with overscan so no edge shows", "not under a spoken key term"],
+      "failure_modes": ["whip over a number being read: unreadable", "more than one per 20 s: it stops being a whip"],
+      "example": "S.space.shot(tl, '#stage', 'whip-pan', 18.4, {direction: 'left'});",
+      "status": "experimental"
+    },
+    {
+      "id": "zoom-through", "name": "Zoom-through",
+      "purpose": "Travel into a new concept or environment: dive into a focal point until the frame is filled, then fade into the next scene.",
+      "use_when": ["a chart point, icon or cell becomes the next scene", "going inside an object"],
+      "api": "Studio.space.shot(tl, stage, 'zoom-through', at, {focus, intensity, duration, fade})",
+      "parameters": {"focus": "the element dived into", "intensity": "default 1 = scale x3.4", "duration": "default 1 s", "ease": "default power3.in", "fade": "default true: the stage fades over the last third"},
+      "timing": "0.8-1.2 s; pair with transition 'zoom-through' or 'push-through' on the incoming scene",
+      "needs": ["the next scene's first frame to resemble what the dive ends on"],
+      "failure_modes": ["no continuity into the next scene: a zoom to nowhere", "over-used: reserve for section turns"],
+      "example": "S.space.shot(tl, '#stageA', 'zoom-through', 14, {focus: '#dataPoint'});",
+      "status": "experimental"
+    },
+    {
+      "id": "match-move", "name": "Match movement",
+      "purpose": "Connect two scenes through spatial continuity: the incoming stage starts with the outgoing stage's camera state and eases to rest, so the motion carries across the cut.",
+      "use_when": ["a push-in ends on a cut and the next scene opens moving the same way", "a pan continues across two scenes"],
+      "api": "Studio.space.shot(tl, nextStage, 'match-move', at, {from: previousStage, duration})",
+      "parameters": {"from": "the previous stage element (its camera state is read at build time)", "duration": "default 1.4 s", "ease": "default power2.out"},
+      "timing": "1-2 s settle",
+      "needs": ["the previous stage's camera tweens already on the timeline", "cut the scenes at the same `at`"],
+      "failure_modes": ["the previous stage never moved: nothing to carry (a warning is logged)"],
+      "example": "S.space.shot(tl, '#stageB', 'match-move', 20, {from: '#stageA'});",
+      "status": "experimental"
+    },
+    {
+      "id": "focus-shift", "name": "Focus shift",
+      "purpose": "Transfer attention between visual layers: the other layers soften and dim while the focus layer stays sharp.",
+      "use_when": ["one object in a busy layered scene must be read", "moving attention from background to foreground without moving the camera"],
+      "api": "Studio.space.shot(tl, stage, 'focus-shift', at, {focus, blur, dim, duration, release, layers})",
+      "parameters": {"focus": "element on the layer that takes the attention (required)", "blur": "default 0.9 u", "dim": "default 0.55 opacity for the other layers", "duration": "default 0.9 s", "release": "true reverses it"},
+      "timing": "0.6-1.2 s, on the word that names the subject",
+      "needs": ["two or more [data-depth] layers"],
+      "failure_modes": ["blur on text layers: unreadable; dim only (blur 0)", "never released: the scene stays dimmed"],
+      "example": "S.space.shot(tl, '#stage', 'focus-shift', 7.1, {focus: '#heart'});",
+      "status": "experimental"
+    },
+    {
+      "id": "hold", "name": "Deliberate static shot",
+      "purpose": "A composition strong enough to hold still: recorded as a choice, not a forgotten camera.",
+      "use_when": ["a strong still composition under narration with other motion inside the frame", "a title or statement scene", "a payoff held for reading"],
+      "api": "Studio.space.hold(tl, stage, at, {why, until})",
+      "parameters": {"why": "required reason, kept in the shot log", "until": "end time"},
+      "timing": "any",
+      "needs": ["visual events inside the frame (the anti-laziness mandate still applies to the narration)"],
+      "failure_modes": ["a hold with no reason (the direction QA reports it as a forgotten camera)"],
+      "example": "S.space.hold(tl, '#stage', 31, {why: 'the equation is the picture'});",
+      "status": "experimental"
+    }
+  ],
+
+  "transitions": [
+    {
+      "id": "match-cut", "name": "Match cut",
+      "purpose": "Hard cut where one shape, position or gesture continues into the next scene.",
+      "use_when": ["a circle becomes a wheel", "the same pose in a new place", "a number's box becomes the next scene's frame"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'match-cut', focal: {from, to}}) -> Studio.fx.matchCut",
+      "parameters": {"focal": "{from, to}: the element before and after the cut", "duration": "default 0.9 s settle", "ease": "power3.inOut"},
+      "timing": "cut at `at`; the incoming element settles over 0.6-1 s",
+      "needs": ["a visual rhyme between the two elements (shape, colour or position)", "HTML elements (wrap SVG art in a div)"],
+      "failure_modes": ["no real rhyme: it reads as a glitch", "target transforms added before the call (the box is measured at build time)"],
+      "example": "S.transition(tl, '#sc3', '#sc4', 22, {type: 'match-cut', focal: {from: '#ball', to: '#moon'}});",
+      "status": "experimental", "runtime": "existing (studio-motion.js FX.matchCut)"
+    },
+    {
+      "id": "push-through", "name": "Camera push-through",
+      "purpose": "The camera dives forward through the outgoing scene: near layers rush past first, the last 45% fades, and the next scene settles from behind.",
+      "use_when": ["entering a new environment", "a section turn that should feel like travel"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'push-through', focus, duration, scale}) -> Studio.fx.pushThrough",
+      "parameters": {"focus": "element or [x%, y%] the camera dives toward", "duration": "default 1 s", "scale": "default x2.6", "inScale": "default 0.72"},
+      "timing": "0.8-1.2 s",
+      "needs": ["[data-depth] layers on the outgoing scene (else it is a zoom-through)", "an incoming scene whose opening composition is centred on the dive point"],
+      "failure_modes": ["no depth layers", "used more than twice in a short film"],
+      "example": "S.transition(tl, '#street', '#lab', 15, {type: 'push-through', focus: '#door'});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    },
+    {
+      "id": "zoom-through", "name": "Zoom-through",
+      "purpose": "The outgoing scene plunges toward a focal point and fades while the incoming scene grows from small: travelling into a concept.",
+      "use_when": ["a chart point becomes the next scene's subject", "a map pin opens its place"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'zoom-through', focus, duration}) -> Studio.fx.zoomThrough",
+      "parameters": {"focus": "element or [x%, y%] (new in 1.19.0; default the centre)", "duration": "default 0.85 s", "outScale": "default 2.2", "inScale": "default 0.45"},
+      "timing": "0.7-1 s",
+      "needs": ["the incoming scene's first frame related to the focal point"],
+      "failure_modes": ["a zoom with no focal point to the centre of nothing"],
+      "example": "S.transition(tl, '#chart', '#case', 31, {type: 'zoom-through', focus: '#point7'});",
+      "status": "experimental", "runtime": "existing, extended with focus"
+    },
+    {
+      "id": "pan", "name": "Directional pan",
+      "purpose": "Both scenes move across the frame as one continuous space; the camera looks from one to the next.",
+      "use_when": ["a runner moves across the screen and reveals the next environment", "time or place moves left to right"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'pan', direction, duration, blur}) -> Studio.fx.pan",
+      "parameters": {"direction": "left | right | up | down: where the camera looks", "duration": "default 0.9 s", "blur": "u, optional whip blur", "ease": "power3.inOut"},
+      "timing": "0.7-1.1 s",
+      "needs": ["a movement or direction in the outgoing scene that the pan follows", "[data-depth] layers for depth (optional)"],
+      "failure_modes": ["a pan against the on-screen movement direction", "left/right alternation as a template"],
+      "example": "S.transition(tl, '#track', '#gym', 28, {type: 'pan', direction: 'right'});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    },
+    {
+      "id": "parallax-wipe", "name": "Parallax wipe",
+      "purpose": "A wipe with volume: the incoming scene is revealed behind an edge while its layers slide in at depth-proportional offsets.",
+      "use_when": ["a section change in a layered scene", "an editorial wipe that should not feel flat"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'parallax-wipe', from, duration, spread, edge}) -> Studio.fx.parallaxWipe",
+      "parameters": {"from": "left | right | top | bottom", "spread": "default 0.18 frame fraction of layer travel", "edge": "colour of a bar riding the front", "duration": "default 1 s"},
+      "timing": "0.8-1.2 s",
+      "needs": ["[data-depth] layers on the incoming scene"],
+      "failure_modes": ["no layers: a plain wipe"],
+      "example": "S.transition(tl, '#a', '#b', 40, {type: 'parallax-wipe', from: 'right', edge: '#c8462b'});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    },
+    {
+      "id": "shared-element", "name": "Shared-element transition",
+      "purpose": "One element travels and grows from one scene into the next: a tile becomes a card, a data point becomes an object.",
+      "use_when": ["a chart zooms into one data point which becomes an object in the next scene", "a list item opens as its own scene"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'shared-element', focal: {from, to}}) -> Studio.fx.containerTransform",
+      "parameters": {"focal": "{from, to} (required)", "duration": "default 0.65 s", "color": "proxy background"},
+      "timing": "0.5-0.8 s",
+      "needs": ["both elements laid out; no entrance tweens inside the target at the hand-off"],
+      "failure_modes": ["the target animates in on its own at the hand-off: double entrance"],
+      "example": "S.transition(tl, '#list', '#detail', 24, {type: 'shared-element', focal: {from: '#row3', to: '#card'}});",
+      "status": "experimental", "runtime": "existing (FX.containerTransform), now reachable through Studio.transition"
+    },
+    {
+      "id": "shape-morph", "name": "Shape morph",
+      "purpose": "A graphic transforms into a different visual element: its outline morphs into another's.",
+      "use_when": ["a circle becomes a bar", "a logo mark becomes a chart node", "a symbol becomes the next scene's container"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'shape-morph', from, to, duration, fill}) -> Studio.fx.shapeMorph",
+      "parameters": {"from": "SVG path (or holder) that morphs", "to": "SVG path it becomes (hidden until hand-off)", "samples": "outline points, default 72", "steps": "chained tweens, default 10", "fill": "true tweens the fill colour", "duration": "default 0.9 s"},
+      "timing": "0.7-1.2 s",
+      "needs": ["both shapes <path> in the same SVG user space"],
+      "failure_modes": ["a morph between very different topologies twists: choose shapes of similar mass", "text inside the shape does not morph"],
+      "example": "S.transition(tl, '#a', '#a', 12, {type: 'shape-morph', from: '#dot', to: '#bar', fill: true});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    },
+    {
+      "id": "scene-reveal", "name": "Scene reveal",
+      "purpose": "Hard cut to a tight frame on one detail, then a pull-back to the whole scene: the cut hides under the surprise of scale.",
+      "use_when": ["a camera movement reveals a previously hidden scene", "a punchline reveal", "the first frame of a new chapter"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'scene-reveal', focus, intensity, duration, veil}) -> Studio.fx.sceneReveal",
+      "parameters": {"focus": "the detail the incoming scene starts on", "intensity": "default 1.2", "duration": "default 1.8 s", "veil": "optional flat colour lifting over the first half"},
+      "timing": "1.5-2.4 s",
+      "needs": ["an incoming scene worth revealing (not mostly empty)"],
+      "failure_modes": ["revealing nothing", "text in the tight frame cropped"],
+      "example": "S.transition(tl, '#cover', '#map', 50, {type: 'scene-reveal', focus: '#pin'});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    },
+    {
+      "id": "cut-on-action", "name": "Cut on action",
+      "purpose": "The cut lands at the peak of a movement that continues across it, so the eye never feels the join.",
+      "use_when": ["the same gesture exists on both sides: a swing, a step, a pour, a pointing hand", "a character moves from one environment to the next"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'cut-on-action', direction, pre, post, distance, outActor, inActor}) -> Studio.fx.cutOnAction",
+      "parameters": {"direction": "right | left | up | down: the way the action moves", "pre": "default 0.18 s", "post": "default 0.34 s", "distance": "default 16 u", "outActor": "element that moves out", "inActor": "element that moves in"},
+      "timing": "pre 0.15-0.25 s, post 0.3-0.45 s",
+      "needs": ["the same movement direction and a matching gesture on both sides"],
+      "failure_modes": ["opposite directions across the cut", "no gesture: it reads as a jerk"],
+      "example": "S.transition(tl, '#strike', '#stride', 18, {type: 'cut-on-action', direction: 'right', outActor: '#foot', inActor: '#foot2'});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    },
+    {
+      "id": "cinematic-dissolve", "name": "Cinematic cross-dissolve",
+      "purpose": "A slow dissolve without the mid-dip of a symmetric crossfade: the incoming scene fades in over the outgoing one, which drifts against it.",
+      "use_when": ["a time passage", "a reflective or emotional beat", "a mythic or documentary tone"],
+      "api": "Studio.transition(tl, out, in, at, {type: 'cinematic-dissolve', duration, drift, dip, dipColor}) -> Studio.fx.cinematicDissolve",
+      "parameters": {"duration": "default 1 s", "drift": "default 0.03 scale", "dip": "peak opacity of a soft veil, 0..0.4, default 0", "dipColor": "veil colour"},
+      "timing": "0.8-1.4 s; silent (the educational whoosh ban applies)",
+      "needs": ["the incoming scene later in the DOM (above the outgoing one)"],
+      "failure_modes": ["used between every pair of scenes: mush", "a whoosh laid on it"],
+      "example": "S.transition(tl, '#then', '#now', 60, {type: 'cinematic-dissolve', duration: 1.2});",
+      "status": "experimental", "runtime": "new in 1.19.0"
+    }
+  ],
+
+  "existing_transitions": {
+    "$note": "Existing presets, reachable through Studio.transition and valid in transition_out.type: crossfade, wipe, push, iris, shape-cover, liquid, flash (WCAG-guarded), dip (section turn, narration pause), bloom (needs a source dot), cut, hold-end, none.",
+    "ids": ["cut", "crossfade", "wipe", "mask", "push", "iris", "shape-cover", "liquid", "flash", "dip", "bloom", "morph", "hold-end", "none"]
+  },
+
+  "composition_archetypes": [
+    {"id": "hero", "name": "Hero composition", "use_for": "introducing the one concept, object or claim the next beat depends on", "subject_rule": "one dominant subject filling 40-70% of the frame, everything else supports it", "character": "optional; the subject is the point, not the character", "negative_space": "generous on the side the subject looks toward", "typical_sizes": ["medium", "close-up", "wide"]},
+    {"id": "character-led", "name": "Character-led scene", "use_for": "demonstrations and storytelling in which the character does the thing being explained", "subject_rule": "the character acts on something visible; the action is the explanation", "character": "required, role 'actor' or 'reactor'", "negative_space": "room in front of the movement", "typical_sizes": ["wide", "medium"]},
+    {"id": "extreme-close-up", "name": "Extreme close-up", "use_for": "anatomy and technical detail: a joint, a tendon, a gear, a pixel", "subject_rule": "one structure fills the frame; labels 2-3 at most", "character": "none or a body part", "negative_space": "none: the detail is the frame", "typical_sizes": ["extreme-close-up"]},
+    {"id": "split-screen", "name": "Split-screen", "use_for": "comparisons: before/after, A against B, two techniques", "subject_rule": "two panels of equal visual weight with one shared axis (same scale, same baseline)", "character": "optional in one or both panels", "negative_space": "a gutter that carries the label", "typical_sizes": ["medium", "wide"]},
+    {"id": "full-screen-typography", "name": "Full-screen typography", "use_for": "a statement, a number, a question: words are the picture", "subject_rule": "one phrase or figure, at least 8% of frame height, nothing competing", "character": "none", "negative_space": "intentional; the type owns the frame", "typical_sizes": ["extreme-close-up", "close-up"]},
+    {"id": "full-screen-visualization", "name": "Full-screen visualization", "use_for": "charts and data: the visualization is the scene", "subject_rule": "the key result first (highlighted, larger), supporting series dimmed", "character": "none", "negative_space": "axis margins and a headline", "typical_sizes": ["wide", "medium"]},
+    {"id": "layered-infographic", "name": "Layered infographic", "use_for": "complex explanations that must build in layers", "subject_rule": "three or fewer layers at a time, each revealed on its own beat; a legend for every mark", "character": "none or a guide", "negative_space": "kept by revealing progressively, not by shrinking", "typical_sizes": ["medium", "wide"]},
+    {"id": "timeline", "name": "Timeline", "use_for": "historical or sequential information", "subject_rule": "one axis; the current event enlarged, the rest as context", "character": "none", "negative_space": "the unreached part of the axis", "typical_sizes": ["wide", "medium"]},
+    {"id": "process-visualization", "name": "Process visualization", "use_for": "mechanisms and transformations: the process itself animated, step by step", "subject_rule": "at least three ordered states of the thing; the change between them is the motion", "character": "optional as the system being explained", "negative_space": "space ahead of the process", "typical_sizes": ["medium", "close-up", "wide"]},
+    {"id": "cinematic-wide", "name": "Cinematic wide shot", "use_for": "environment and establishing scenes", "subject_rule": "a place with depth layers and a small subject for scale", "character": "small, in context, never decor", "negative_space": "sky or ground, deliberately", "typical_sizes": ["wide"]}
+  ],
+
+  "shot_sizes": [
+    {"id": "wide", "meaning": "the whole subject and its surroundings (a full body with the room)"},
+    {"id": "medium", "meaning": "the subject at working scale (a full body filling the frame, or a chart with its axes)"},
+    {"id": "close-up", "meaning": "one part of the subject (upper body, one panel, one figure)"},
+    {"id": "extreme-close-up", "meaning": "a detail (a joint, a digit, a mechanism)"}
+  ],
+
+  "views": [
+    {"id": "front", "meaning": "straight on"},
+    {"id": "side", "meaning": "profile; the default for movement and posture"},
+    {"id": "back", "meaning": "from behind"},
+    {"id": "three-quarter", "meaning": "angled between front and side (3D Tibi and 3D plates only; the 2D Cobalt Sculpt Tibi has front, side, back, top and above)"},
+    {"id": "top-down", "meaning": "from above"},
+    {"id": "none", "meaning": "no spatial view (typography, charts)"}
+  ],
+
+  "character_roles": [
+    {"id": "actor", "meaning": "does the thing being explained"},
+    {"id": "guide", "meaning": "points at, comments on or reacts to the explanation"},
+    {"id": "reactor", "meaning": "shows the audience's likely reaction: surprise, doubt"},
+    {"id": "decor", "meaning": "present but not contributing (flagged: a character used as permanent background)"}
+  ],
+
+  "limits": {
+    "$note": "advisory thresholds for src/pipeline/direction.py; every finding is a warning with evidence, never an error",
+    "adjacent_same_archetype_run_max": 2,
+    "archetype_share_max": 0.45,
+    "min_scenes_for_share_checks": 6,
+    "min_distinct_archetypes": {"short": 2, "mid": 4, "long": 6},
+    "min_distinct_sizes": {"short": 2, "mid": 3, "long": 3},
+    "same_subject_position_run_max": 2,
+    "same_camera_technique_run_max": 2,
+    "character_scene_share_max": 0.6,
+    "decor_character_scenes_max": 0,
+    "camera_none_run_max": 3,
+    "long_form_window_sec": 90,
+    "long_form_min_archetypes_per_window": 2,
+    "same_transition_run_max": 2,
+    "same_transition_share_max": 0.5
+  }
+}

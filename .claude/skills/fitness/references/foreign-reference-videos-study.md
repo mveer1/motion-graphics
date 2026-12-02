@@ -18,6 +18,11 @@ returned only its page title: no complete videos, transcripts or audio were
 reviewed in this pass. Do not infer frame timing, easing, cut frequency,
 retention, voice cadence or sound design from stills or article structure.
 
+**Update 2026-11-28:** the channel's public feed, thumbnails and auto-captions (first 45 s of each of
+the last 15 uploads) have since been read: title, thumbnail and hook grammar are in
+[docs/fitness-ideas-research.md](../../../../docs/fitness-ideas-research.md). Still not reviewed:
+picture, motion, sound, edit timing and private analytics. The rules below still apply.
+
 ### Source ledger
 
 | ID | Primary source | Inspected scope |

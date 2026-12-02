@@ -1,0 +1,56 @@
+{
+  "id": "skill-narration-critic",
+  "name": "Narration Critic Skill",
+  "component_type": "skill",
+  "purpose": "Critically evaluate the teaching and communication quality of a Motion Lab video's narration or script: audience definition, hook integrity, logical progression, explanation quality, conceptual density, storytelling, factual fidelity, verbal personality and payoff. Invoked by media-critic or directly by the user.",
+  "capabilities": [
+    "Audience definition and assumed prior-knowledge assessment",
+    "Hook clarity, honesty, curiosity gap and promise-to-payoff integrity",
+    "Macro structure, section order and logical progression review",
+    "Explanation quality: definitions, causal reasoning, stepwise teaching and conceptual accuracy",
+    "Examples, analogies, demonstrations and concrete-application evaluation",
+    "Cognitive load, information density and jargon-introduction analysis",
+    "Storytelling: narrative momentum, stakes, questions and progression",
+    "Verbal personality, audience rapport and register appropriateness",
+    "Conceptual pacing: idea arrival rate and explanatory support per concept",
+    "Source fidelity and factual qualification against supplied research",
+    "Produces narration-review.json conforming to schemas/narration-review.schema.json"
+  ],
+  "location": ".claude/skills/narration-critic",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Installed from narration-critic-package.zip into .claude/skills/narration-critic/. Invoked by media-critic or directly for narration/script review."
+  },
+  "dependencies": [],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "agent-host",
+    "notes": "Works from transcript, narration.json, storyboard or any text representation of the spoken content. Does not perform fact-checking from external sources by default."
+  },
+  "documentation_urls": [
+    ".claude/skills/narration-critic/SKILL.md",
+    ".claude/skills/narration-critic/README.md",
+    ".claude/skills/narration-critic/references/teaching-rubric.md",
+    ".claude/skills/narration-critic/references/inspection-protocol.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Project-authored skill; no third-party dependencies."
+  },
+  "security": {
+    "requires_filesystem_write": false,
+    "requires_network": false,
+    "requires_execution": false,
+    "sensitive_data_exposure": false,
+    "notes": "Read-only review skill. Does not render, generate audio, mutate project files or install dependencies."
+  },
+  "owner": "motion-lab",
+  "status": "approved",
+  "approval_evidence": "Installed from narration-critic-package.zip; SKILL.md and all reference files verified present.",
+  "architecture_ref": "ARCHITECTURE.md#s9",
+  "last_verified": "2026-11-30",
+  "tags": ["review", "critic", "narration", "teaching", "script", "qa", "media-critic-specialist"]
+}

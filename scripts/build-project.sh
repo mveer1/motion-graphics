@@ -46,7 +46,7 @@ done
 if [[ -d "$BASE_DIR/projects/$PROJECT_ARG" ]]; then
   PROJECT_DIR="$BASE_DIR/projects/$PROJECT_ARG"
   SLUG="$PROJECT_ARG"
-elif found=$(find "$BASE_DIR/projects" -mindepth 1 -maxdepth 3 -type d \( -name "$PROJECT_ARG" -o -path "*/$PROJECT_ARG" \) 2>/dev/null | head -n 1) && [[ -n "$found" && -d "$found" ]]; then
+elif found=$(find "$BASE_DIR/projects" -mindepth 1 -maxdepth 4 -type d \( -name "$PROJECT_ARG" -o -path "*/$PROJECT_ARG" \) ! -path "*/archive/*" ! -path "*/_studio/*" ! -path "*/node_modules/*" 2>/dev/null | head -n 1) && [[ -n "$found" && -d "$found" ]]; then
   PROJECT_DIR="$found"
   SLUG="${found#$BASE_DIR/projects/}"
 elif [[ -d "$BASE_DIR/$PROJECT_ARG" ]]; then
@@ -233,8 +233,8 @@ fi
 # ----------------------------------------------------------------------
 # Delivery Export
 # ----------------------------------------------------------------------
-mkdir -p "$BASE_DIR/out"
-DELIVERY_FILE="$BASE_DIR/out/${SLUG}.mp4"
+DELIVERY_FILE="$(python3 -c "import sys; sys.path.insert(0, '$BASE_DIR/src'); from pathlib import Path; from pipeline.projects import legacy_delivery_path; print(legacy_delivery_path(Path('$PROJECT_DIR'), Path('$BASE_DIR/out'), Path('$BASE_DIR/projects')))" 2>/dev/null || echo "$BASE_DIR/out/${SLUG}.mp4")"
+mkdir -p "$(dirname "$DELIVERY_FILE")"
 cp "$FINAL_RENDER" "$DELIVERY_FILE"
 
 # Poster: the last non-black frame of the film, shown on the project's catalogue tile

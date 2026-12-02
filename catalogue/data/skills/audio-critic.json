@@ -1,0 +1,54 @@
+{
+  "id": "skill-audio-critic",
+  "name": "Audio Critic Skill",
+  "component_type": "skill",
+  "purpose": "Critically evaluate the audio execution of a rendered Motion Lab video: voice intelligibility, pronunciation, delivery naturalness, music mixing, SFX balance, loudness compliance, audio-visual synchronisation and technical audio defects. Invoked by media-critic or directly by the user.",
+  "capabilities": [
+    "Voice intelligibility, articulation, pronunciation and delivery assessment",
+    "Speech rate, prosody and naturalness evaluation",
+    "Music bed level, ducking effectiveness and style appropriateness",
+    "SFX placement, balance and animation-cue alignment",
+    "Loudness compliance (EBU R128) and true-peak measurement",
+    "Clipping, distortion, silence-gap and encoding defect detection",
+    "Audio-to-visual synchronisation checking",
+    "Stem comparison (voice, music, SFX) to isolate defect origin",
+    "Produces audio-review.json conforming to schemas/audio-review.schema.json"
+  ],
+  "location": ".claude/skills/audio-critic",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Installed from audio-critic-package.zip into .claude/skills/audio-critic/. Invoked by media-critic or directly for audio-only review."
+  },
+  "dependencies": [],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "agent-host",
+    "notes": "Uses FFmpeg, Earshot (if installed) and audio stem inspection. Does not generate new audio or run TTS."
+  },
+  "documentation_urls": [
+    ".claude/skills/audio-critic/SKILL.md",
+    ".claude/skills/audio-critic/README.md",
+    ".claude/skills/audio-critic/references/acoustic-rubric.md",
+    ".claude/skills/audio-critic/references/inspection-protocol.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Project-authored skill; no third-party dependencies."
+  },
+  "security": {
+    "requires_filesystem_write": false,
+    "requires_network": false,
+    "requires_execution": false,
+    "sensitive_data_exposure": false,
+    "notes": "Read-only review skill. Does not render, generate audio, mutate project files or install dependencies."
+  },
+  "owner": "motion-lab",
+  "status": "approved",
+  "approval_evidence": "Installed from audio-critic-package.zip; SKILL.md and all reference files verified present.",
+  "architecture_ref": "ARCHITECTURE.md#s9",
+  "last_verified": "2026-11-30",
+  "tags": ["review", "critic", "audio", "qa", "media-critic-specialist"]
+}

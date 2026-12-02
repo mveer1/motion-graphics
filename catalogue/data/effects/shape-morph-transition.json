@@ -1,0 +1,49 @@
+{
+ "id": "shape-morph-transition",
+ "name": "Shape morph",
+ "category": "shape_morph",
+ "visual_intent": "A graphic's outline becomes another element's outline.",
+ "status": "experimental",
+ "library_dependencies": [
+  "gsap",
+  "html-css-native"
+ ],
+ "rendering_engine": "svg_dom",
+ "tags": [
+  "morph",
+  "shape",
+  "transition",
+  "svg"
+ ],
+ "performance_characteristics": {
+  "cpu_intensity": "low",
+  "gpu_intensity": "medium",
+  "dom_node_count": "scales with targets",
+  "memory_profile": "Low (<25MB)"
+ },
+ "recipes": [
+  "polygon-morph-chain"
+ ],
+ "implementation_summary": "Both paths resampled to equal arc-length points, start-aligned, then chained fromTo tweens between precomputed outlines (no callbacks).",
+ "primitives": [
+  "svg-shape"
+ ],
+ "runtime_api": "Studio.transition(tl, a, a, at, {type: 'shape-morph', from, to, duration, fill}) -> Studio.fx.shapeMorph",
+ "formats_supported": [
+  "landscape",
+  "portrait",
+  "square"
+ ],
+ "examples": [
+  "tests/studio-runtime/direction-techniques.html"
+ ],
+ "validation": {
+  "evidence": "Runtime self-test tests/studio-runtime/direction-techniques.html (headless Chrome via puppeteer-core on the Apple M2 host, driven by tests/test-studio-runtime.py), 2026-11-29: build, end states, seek-order independence. Never rendered through HyperFrames and never reviewed as moving picture, so not approved (render-host verification pending).",
+  "last_verified": "2026-11-29"
+ },
+ "metadata": {
+  "author": "MotionLab",
+  "created_at": "2026-11-29",
+  "updated_at": "2026-11-29"
+ }
+}

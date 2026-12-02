@@ -6,6 +6,7 @@ import rig as M
 import rig_f as F
 import rig_back as RB
 import rig_ext as X          # round 7: hands, toes, straps, back detail (patches the data above in place)
+import rig_seat as SEAT      # deep-flexion seat: side pelvis_deep / thigh_deep art and the hip-flexion weight that blends it in
 
 DATA = {'m': (M.FRONT, M.SIDE, RB.BACK), 'f': (F.FRONT_F, F.SIDE_F, RB.BACK_F)}
 SKS = {'m': (M.SK, M.SK_SIDE), 'f': (F.SK_F, F.SK_SIDE_F)}
@@ -501,6 +502,8 @@ def p_sculpt(P, S, opts):
             o.append(U(i, fill='#33375C')); o.append(cres(P, i, '#15172B', 4.2)); continue
         if nm == 'mound':
             o.append(U(i, fill='#2D3158')); o.append(cres(P, i, '#14162C', 5)); o.append(cres(P, i, '#4A4F80', 2.4, hi=True, opacity=.8)); continue
+        if nm == 'cheek':
+            o.append(U(i, fill=CHAR)); o.append(cres(P, i, '#15172B', 5)); o.append(cres(P, i, '#3A3F6B', 2.4, hi=True, opacity=.55)); continue
         o.append(U(i, fill={'band': MARIGOLD, 'thumb': B_, 'tie': MARIGOLD, 'clasp': '#454A7C'}.get(nm, CHAR)))
     for nm, i in S['lines']:
         if nm == 'rim': o.append(U(i, fill='none', stroke='#454A7C', stroke_width=3.6, stroke_opacity=.85, stroke_linecap='round'))
@@ -532,6 +535,34 @@ def spark(th=0, dy=0):
 # ------------------------------------------------------------------ figure assembly -------------------------------------
 FIGS = {}
 
+def hip_flexion(segs):
+    """degrees between the pelvis axis and the near thigh axis in a side pose (0 standing, about 126 in the parallel squat)"""
+    pel = [P for P in segs if P.key == 'pelvis'][0]
+    thighs = [P for P in segs if P.key == 'thigh' and not P.far] or [P for P in segs if P.key == 'thigh']
+    return abs(pel.th - thighs[0].th)
+
+def seat_variants(segs):
+    """deep-flexion seat (rig_seat.py): the flat pelvis/thigh art fades out and the deep art in with hip flexion, and a cheek layer
+    per thigh is painted over the pelvis. Standing poses (weight 0) are returned untouched, so every existing side figure stays
+    byte-identical."""
+    flat_op, deep_op = SEAT.opacities(hip_flexion(segs))
+    if deep_op <= 0: return segs
+    out, seats = [], []
+    for P in segs:
+        if P.key in ('pelvis', 'thigh') and P.skey == P.key:
+            flat = Seg(P.g, P.view, P.key, P.side, P.W, P.th, P.sx, P.sy, P.far)
+            deep = Seg(P.g, P.view, P.key, P.side, P.W, P.th, P.sx, P.sy, P.far, skey=P.key + '_deep')
+            flat.op, deep.op = flat_op, deep_op
+            out += [flat, deep]
+            if P.key == 'thigh':
+                seat = Seg(P.g, P.view, 'thigh', P.side, P.W, P.th, P.sx, P.sy, P.far, skey='thigh_seat')
+                seat.op = deep_op
+                seats.append(seat)
+        else:
+            out.append(P)
+    i = max(k for k, P in enumerate(out) if P.key == 'pelvis') + 1
+    return out[:i] + seats + out[i:]
+
 def figure(g, pose, act=None, face=None, tag='', hair='pony', bra=None):
     """returns the id of a registered <g> and its bbox"""
     fid = f"fig-{g}-{pose}{('-' + tag) if tag else ''}"
@@ -550,6 +581,7 @@ def figure(g, pose, act=None, face=None, tag='', hair='pony', bra=None):
     else:
         segs, joints, meta = side_pose(g, pose)
         gk = 'S'
+    if gk == 'S': segs = seat_variants(segs)
     bb = bbox(segs)
     # the face on the front head would be hidden behind the pony tail's base; fine (pony is drawn before the head)
     opts = dict(act=act, face=face)
@@ -565,6 +597,7 @@ def figure(g, pose, act=None, face=None, tag='', hair='pony', bra=None):
     for P in segs:
         S = mk(P.g, P.view, P.skey, P.side)
         inner = p_sculpt(P, S, opts)
+        if getattr(P, 'op', 1) < 1: inner = [f'<g opacity="{P.op:.3f}">'] + inner + ['</g>']
         if P.key == 'foot' and pose.startswith('run_'):      # ankle slider: CSS variable rotates the shoe about the ankle (local origin)
             inner = [f'<g style="transform:rotate(calc(var(--ank-{"f" if P.far else "n"},0) * 1deg))">'] + inner + ['</g>']
         if P.key == 'toes' and pose.startswith('run_'):      # the toe piece turns with the shoe, about the same ankle
@@ -575,7 +608,7 @@ def figure(g, pose, act=None, face=None, tag='', hair='pony', bra=None):
         if P.key == 'curls': inner = inner + [spark(P.th, -8)]
         tf = f'translate({n(P.W[0])},{n(P.W[1])})' + (f' rotate({n(P.th)})' if abs(P.th) > 1e-6 else '') + \
              (f' scale({ns(P.sx)},{ns(P.sy)})' if (P.sx != 1 or P.sy != 1) else '')
-        o.append(f'<g id="{fid}-{P.key}{P.side if P.side != "C" else ""}{"-far" if P.far else ""}" transform="{tf}">' + ''.join(inner) + '</g>')
+        o.append(f'<g id="{fid}-{P.skey}{P.side if P.side != "C" else ""}{"-far" if P.far else ""}" transform="{tf}">' + ''.join(inner) + '</g>')
     rg, seen = [], set()
     for a, b in joints:
         rg.append(f'<line x1="{n(a[0])}" y1="{n(a[1])}" x2="{n(b[0])}" y2="{n(b[1])}" stroke="{NAVY}" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/>')

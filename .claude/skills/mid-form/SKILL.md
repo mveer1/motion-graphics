@@ -6,7 +6,7 @@ version: 0.1.0
 
 # Mid-form: focused explainers
 
-One concept, process, event or question explained in real depth, without becoming a documentary. Spec: `specs/video-types.json` (`mid`). Words: `.claude/skills/story-writer/SKILL.md`. **Uncalibrated:** the numbers here are a first guess; no film has been finished under this form yet, so record what the review finds in `docs/video-forms.md`.
+One concept, process, event or question explained in real depth, without becoming a documentary. Spec: `specs/video-types.json` (`mid`). Words: `.claude/skills/story-writer/SKILL.md`. Learned principles: [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md). **Uncalibrated:** the numbers here are a first guess; no film has been finished under this form yet, so record what the review finds in `docs/video-forms.md`.
 
 ## Shape
 - **Structure:** Hook -> Context -> Explanation -> Visual demonstration -> Conclusion. Arc `explainer-demonstration` (default); `hook-payoff` and `problem-mechanism-consequence` also fit.
@@ -16,6 +16,9 @@ One concept, process, event or question explained in real depth, without becomin
 
 ## The demonstration is the point
 Explanation tells; the demonstration runs it: a simulation, a worked example with real numbers, a before/after, an animated sequence, a diagram that builds. It must show something the explanation could not and is the beat a viewer shares. If the mechanism cannot be shown running, the film is a short or a long-form chapter, not mid-form.
+
+## Personality, hook and direction (2026-11-29)
+Hook, Context, Explanation, Demonstration, Conclusion, with a recognisable personality and a visual hook (three hook directions, `docs/personality-and-hooks.md`). Use at least four composition archetypes and three shot sizes; the demonstration is a process visualization or character-led scene that animates the mechanism state by state (`mechanism.steps`), not a labelled picture. The conclusion calls back to the opening and carries credits and an end card. Check `studio.py direction <slug>`.
 
 ## Pace and editing
 - Re-hook about every 35-45 s in portrait, 45-60 s in landscape: a stake, a contradiction or a question the next step answers.

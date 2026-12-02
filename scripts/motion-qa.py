@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "src" / "pipeline"))
 import numpy as np  # noqa: E402
 
 import colorscience as cs  # noqa: E402
+from projects import resolve_project  # noqa: E402
 import tweens as tw  # noqa: E402
 import videoscan as vs  # noqa: E402
 
@@ -59,14 +60,9 @@ def load_json(p: Path) -> Any:
 
 
 def project_dir(s: str) -> Path:
-    p = Path(s)
-    if p.is_dir():
-        return p
-    if (ROOT / "projects" / s).is_dir():
-        return ROOT / "projects" / s
-    hits = [d for d in (ROOT / "projects").glob(f"*/{s}") if d.is_dir()]
-    if len(hits) == 1:
-        return hits[0]
+    found = resolve_project(s, ROOT / "projects", allow_group=True)
+    if found is not None:
+        return found
     sys.exit(f"error: project {s!r} not found")
 
 

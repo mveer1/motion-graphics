@@ -40,6 +40,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import resolve_project  # noqa: E402
 SPEC = ROOT / "specs" / "fitness-spec.json"
 DOSSIER_SPEC = ROOT / "specs" / "fitness-dossier-spec.json"
 REVIEW_SPEC = ROOT / "specs" / "fitness-review-spec.json"
@@ -289,7 +291,7 @@ def cmd_new(args: argparse.Namespace) -> int:
     rc = subprocess.call(cmd, cwd=ROOT)
     if rc != 0:
         return rc
-    pdir = PROJECTS / args.slug
+    pdir = resolve_project(args.slug, PROJECTS) or (PROJECTS / args.slug)
     # the template defaults to the sinew-lab style; pin narration voice from the brand
     pj = load(pdir / "project.json")
     pj["style"] = c["style_system"]
@@ -512,7 +514,8 @@ def dossier_errors(d: Dict[str, Any]) -> List[str]:
 
 
 def cmd_dossier(args: argparse.Namespace) -> int:
-    path = PROJECTS / args.slug / "research" / "dossier.json"
+    pdir = resolve_project(args.slug, PROJECTS) or (PROJECTS / args.slug)
+    path = pdir / "research" / "dossier.json"
     if not path.exists():
         print(f"{path.relative_to(ROOT)} does not exist (fitness.py new writes a skeleton).")
         return 1
@@ -554,14 +557,15 @@ def review_result(r: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def cmd_review(args: argparse.Namespace) -> int:
-    path = PROJECTS / args.slug / "qa" / "fitness-review.json"
+    pdir = resolve_project(args.slug, PROJECTS) or (PROJECTS / args.slug)
+    path = pdir / "qa" / "fitness-review.json"
     if args.init:
         if path.exists():
             print(f"{path.relative_to(ROOT)} exists; not overwriting.")
             return 1
         rub = spec()["rubric"]
         write_json(path, {
-            "slug": args.slug, "render": f"out/{args.slug}-<format>.mp4", "reviewed_at": date.today().isoformat(),
+            "slug": args.slug, "render": f"out/fitness/{args.slug}-<format>.mp4", "reviewed_at": date.today().isoformat(),
             "reviewer": "TODO", "method": [],
             "scores": {d["id"]: {"score": 1, "evidence": "TODO: " + d["question"]} for d in rub["dimensions"]},
             "issues": [], "verdict": "pending", "notes": rub["critical_rule"],

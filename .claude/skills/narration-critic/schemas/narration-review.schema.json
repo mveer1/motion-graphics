@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motion-lab.local/schemas/narration-review.schema.json",
+  "title": "Motion Lab Narration Critic Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "critic", "status", "target", "score", "dimensions", "critical_failures",
+    "findings", "strengths", "handoff_notes", "coverage", "not_assessed", "summary"
+  ],
+  "properties": {
+    "critic": { "const": "narration-critic" },
+    "status": { "enum": ["complete", "partial", "blocked"] },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type", "path_or_slug", "review_mode", "duration_seconds", "platform",
+        "video_type", "render_freshness", "transcript_status", "source_material_available",
+        "timing_data_available", "audience_basis"
+      ],
+      "properties": {
+        "type": {
+          "enum": ["rendered_video", "audio_file", "studio_project", "legacy_project", "narration_script", "pre_mix_project"]
+        },
+        "path_or_slug": { "type": "string", "minLength": 1 },
+        "title": { "type": ["string", "null"] },
+        "review_mode": { "enum": ["rendered_content", "script_stage", "project_stage"] },
+        "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "platform": { "type": ["string", "null"] },
+        "video_type": { "enum": ["short", "mid", "long", "unknown"] },
+        "render_freshness": { "enum": ["current", "stale", "unknown", "not_applicable"] },
+        "transcript_status": { "enum": ["verified_current", "present_unverified", "stale", "not_available", "not_applicable"] },
+        "source_material_available": { "type": "boolean" },
+        "timing_data_available": { "type": "boolean" },
+        "audience_basis": { "enum": ["project_brief", "user_supplied", "assumed", "unknown"] },
+        "audience_description": { "type": ["string", "null"] },
+        "learning_objective": { "type": ["string", "null"] }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weighted_0_to_100", "weighted_0_to_10", "confidence", "applicable_weight", "overall_status"],
+      "properties": {
+        "weighted_0_to_100": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "weighted_0_to_10": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "applicable_weight": { "type": "number", "minimum": 0, "maximum": 100 },
+        "overall_status": { "enum": ["strong", "usable_with_revisions", "needs_substantial_work", "fail_critical_issue"] }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "weight", "applicability", "score_1_to_5", "rationale", "evidence"],
+        "properties": {
+          "id": { "enum": ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "N10", "N11", "N12"] },
+          "name": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 100 },
+          "applicability": { "enum": ["applicable", "not_applicable", "not_assessed"] },
+          "score_1_to_5": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+          "rationale": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["observation", "source_type", "confidence"],
+              "properties": {
+                "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+                "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+                "section_id": { "type": ["string", "null"] },
+                "beat_id": { "type": ["string", "null"] },
+                "excerpt": { "type": ["string", "null"] },
+                "observation": { "type": "string" },
+                "source_type": {
+                  "enum": ["verified_transcript", "caption_file", "narration_script", "outline", "brief", "research_source", "timing_metadata", "metadata", "external_reference"]
+                },
+                "source_reference": { "type": ["string", "null"] },
+                "confidence": { "enum": ["high", "medium", "low"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "critical_failures": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["statement", "evidence"],
+        "properties": {
+          "statement": { "type": "string" },
+          "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "section_id": { "type": ["string", "null"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "handoff_notes": { "type": "array", "items": { "type": "string" } },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "materials_inspected", "sections_reviewed", "sources_checked", "tools_used",
+        "spoken_content_verified", "transcript_or_script_reviewed", "timing_data_inspected", "notes"
+      ],
+      "properties": {
+        "materials_inspected": { "type": "array", "items": { "type": "string" } },
+        "sections_reviewed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start_seconds", "end_seconds", "section_id", "purpose"],
+            "properties": {
+              "start_seconds": { "type": ["number", "null"], "minimum": 0 },
+              "end_seconds": { "type": ["number", "null"], "minimum": 0 },
+              "section_id": { "type": "string" },
+              "purpose": { "type": "string" }
+            }
+          }
+        },
+        "sources_checked": { "type": "array", "items": { "type": "string" } },
+        "tools_used": { "type": "array", "items": { "type": "string" } },
+        "spoken_content_verified": { "type": "boolean" },
+        "transcript_or_script_reviewed": { "type": "boolean" },
+        "timing_data_inspected": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "not_assessed": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "dimension", "observation", "impact", "recommendation", "likely_owner", "confidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["critical", "major", "moderate", "polish"] },
+        "dimension": { "enum": ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "N10", "N11", "N12"] },
+        "time_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "time_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "section_ids": { "type": "array", "items": { "type": "string" } },
+        "beat_ids": { "type": "array", "items": { "type": "string" } },
+        "observation": { "type": "string", "minLength": 1 },
+        "impact": { "type": "string", "minLength": 1 },
+        "recommendation": { "type": "string", "minLength": 1 },
+        "likely_owner": { "type": "string", "minLength": 1 },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    }
+  }
+}

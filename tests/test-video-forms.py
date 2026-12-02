@@ -125,7 +125,7 @@ class LongFormProjectTests(unittest.TestCase):
     def scaffold(self, slug, video_type, formats=None):
         studio.cmd_new(argparse.Namespace(slug=slug, template="illustrated-explainer", title=None, style=None,
                                           formats=formats, category="history", video_type=video_type))
-        return self.tmp / slug
+        return studio.project_dir(slug)
 
     def test_a_long_scaffold_validates_and_renders_in_segments(self):
         pdir = self.scaffold("forms-long", "long")

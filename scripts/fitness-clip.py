@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """fitness-clip.py: cut named clips out of a finished film, with honest metadata, and archive what they replace.
 
-    .venv/bin/python scripts/fitness-clip.py projects/lab-3d-motion/renders/portrait/final.mp4 \\
+    .venv/bin/python scripts/fitness-clip.py projects/fitness/lab-3d-motion/renders/portrait/final.mp4 \\
         --cut 1-curl-3d:0:10.775 --cut 2-press-3d:10.775:20.825 --cut 3-raise-3d:20.825:32.55 \\
-        --out out/lab-3d-review --title "Three lifts, one body" [--fps 30]
+        --out out/fitness/lab-3d-review --title "Three lifts, one body" [--fps 30]
 
 Each clip is re-encoded (frame-exact, H.264 yuv420p, AAC) at the film's frame rate, tagged with title and a comment that states the real
 size and frame rate ("720x1280 · 30 fps"), so the metadata, the container's frame-rate fields and any label agree. A file the clip replaces is moved

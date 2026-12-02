@@ -6,13 +6,16 @@ version: 0.1.0
 
 # Short-form: micro explainers
 
-One interesting idea, fact, discovery or insight, told fast and dense, with one satisfying takeaway. Spec: `specs/video-types.json` (`short`). Rulebook for the words: `.claude/skills/story-writer/SKILL.md` (the short-form rules were calibrated on `game-theory-trust`, cloud, Korea and fridge). Lessons: `docs/short-form-lessons.md`, `docs/caption-design.md`.
+One interesting idea, fact, discovery or insight, told fast and dense, with one satisfying takeaway. Spec: `specs/video-types.json` (`short`). Rulebook for the words: `.claude/skills/story-writer/SKILL.md` (the short-form rules were calibrated on `game-theory-trust`, cloud, Korea and fridge). Lessons & principles: `docs/short-form-lessons.md`, `docs/caption-design.md`, and [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md).
 
 ## Shape
 - **Structure:** Hook -> Explanation -> Payoff. Arc `reel-loop` (default); `hook-payoff` or `problem-mechanism-consequence` when the topic needs the room.
 - **Length:** 45 s preferred. 20-35 s is one fact or number with no named case. 45-60 s only for a complicated topic that needs more animated beats, not more words.
 - **Budget:** one mechanism, about three new terms. A named study, event or algorithm is the film's whole subject or it is out.
 - **Words:** about 2.9 words a second, so 45 s is about 130 words. Every sentence grabs, advances or sets up the payoff.
+
+## Personality, hook and direction (2026-11-29)
+Frame 1 is the visual hook (`visual_hook`: hero moving, card up, voice starting), written with three hook directions of different mechanisms (`docs/personality-and-hooks.md`). The personality is in the words, the character's reaction and one sound accent; the payoff keeps the promise and the last line echoes the opening. Few scenes means every composition counts: at least two archetypes and two shot sizes, camera moves chosen (`docs/shot-grammar.md`), `studio.py direction <slug>` clean or answered.
 
 ## Pace and editing
 - The hook lands in the first 3 s, the hero object already on screen and the hook card up on frame 1. No greeting, title or logo.

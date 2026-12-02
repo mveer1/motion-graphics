@@ -174,7 +174,14 @@ def validate_knowledge_base(records: Dict[str, Dict[str, Any]], all_ids: Dict[st
         if ref.get("status") == "approved" and vstate != "render":
             errors.append(f"Technique '{ref_id}' cannot be approved without render-host validation (validation.state 'render')")
         for ev in evidence:
-            if not ev["path"].startswith(("http://", "https://")) and not (REPO_ROOT / ev["path"]).exists():
+            if ev["path"].startswith(("http://", "https://")):
+                continue
+            ev_exists = (REPO_ROOT / ev["path"]).exists()
+            if not ev_exists and ev["path"].startswith("projects/"):
+                sys.path.insert(0, str(REPO_ROOT / "src" / "pipeline"))
+                from projects import resolve_project_subpath
+                ev_exists = resolve_project_subpath(ev["path"], REPO_ROOT / "projects") is not None
+            if not ev_exists:
                 warnings.append(f"Technique '{ref_id}' evidence path '{ev['path']}' does not exist in this checkout")
         prov = ref.get("provenance", [])
         if prov and not ref.get("source", {}).get("inspected"):

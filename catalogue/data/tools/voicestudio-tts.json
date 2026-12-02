@@ -1,0 +1,50 @@
+{
+  "id": "tool-voicestudio-tts",
+  "name": "VoiceStudio Storytelling & Narration CLI",
+  "component_type": "tool",
+  "purpose": "CLI tool synthesizing inline text, book manuscripts, or project src/narration.json files through VoiceStudio using saved warm, cinematic, or dynamic pacing presets and 16/24/32-bit quality tiers under the host lock.",
+  "capabilities": [
+    "Supports --preset warm|cinematic|dynamic and --quality standard|high|master",
+    "Supports --text, --text-file, multi-chapter --split-chapters, and project --narration JSON",
+    "Acquires heavy_lock('tts') via src/pipeline/hostlock.py for 8 GB Apple Silicon safety",
+    "Flushes loaded VoiceStudio weights automatically after batch synthesis"
+  ],
+  "location": "scripts/voicestudio-tts.py",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Execute via python3 scripts/voicestudio-tts.py --preset dynamic --quality high --text \"...\" --out out.wav."
+  },
+  "dependencies": [
+    "integration-voicestudio-api",
+    "shared-voicestudio-storytelling-presets",
+    "tool-session-guard"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "python3.12",
+    "notes": "Runs on macOS Apple Silicon with local VoiceStudio backend and numpy."
+  },
+  "documentation_urls": [
+    "specs/voicestudio-storytelling-presets.json"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Internal workspace CLI script."
+  },
+  "security": {
+    "requires_filesystem_write": true,
+    "requires_network": true,
+    "requires_execution": true,
+    "sensitive_data_exposure": false,
+    "notes": "Calls local loopback VoiceStudio server only and writes requested WAV/JSON outputs."
+  },
+  "owner": "audio-engineering",
+  "status": "approved",
+  "approval_evidence": "Tested live against VoiceStudio API for warm, cinematic, and dynamic 24-bit WAV generation and passed workspace governance checks.",
+  "architecture_ref": "ARCHITECTURE.md#s3",
+  "last_verified": "2026-12-02",
+  "tags": ["tool", "tts", "voicestudio", "storytelling", "dynamic-pacing", "audio"]
+}

@@ -20,6 +20,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import resolve_project  # noqa: E402
 PLATFORMS = {
     "instagram-reels": {"aspect": "9:16", "max_sec": 90, "note": "cover text inside the central 4:5 crop; captions burned in"},
     "youtube-shorts": {"aspect": "9:16", "max_sec": 60, "note": "under 60 s to count as a Short; title <= 100 characters"},
@@ -37,7 +39,7 @@ def main() -> int:
     ap.add_argument("slug")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    pdir = ROOT / "projects" / a.slug
+    pdir = resolve_project(a.slug, ROOT / "projects") or (ROOT / "projects" / a.slug)
     out = Path(a.out) if a.out else pdir / "publish"
     out.mkdir(parents=True, exist_ok=True)
     project = json.loads((pdir / "project.json").read_text())

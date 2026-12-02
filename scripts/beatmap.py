@@ -22,6 +22,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+from projects import resolve_project  # noqa: E402
 ARCS_PATH = ROOT / "specs" / "narrative-arcs.json"
 SPEC_PATH = ROOT / "specs" / "beatmap-spec.json"
 PROJECTS = ROOT / "projects"
@@ -46,15 +48,9 @@ def project_dir(slug_or_path: str) -> Path:
     p = Path(slug_or_path)
     if p.suffix == ".json":
         return p.parent
-    if p.is_dir():
-        return p
-    cand = PROJECTS / slug_or_path
-    if cand.is_dir():
-        return cand
-    # grouped layout: projects/<title>/<version>
-    hits = [d for d in PROJECTS.glob(f"*/{slug_or_path}") if d.is_dir()]
-    if len(hits) == 1:
-        return hits[0]
+    found = resolve_project(slug_or_path, PROJECTS, allow_group=True)
+    if found is not None:
+        return found
     sys.exit(f"error: project {slug_or_path!r} not found under projects/")
 
 

@@ -726,6 +726,87 @@
   };
 
   /**
+   * Data story (runtime 1.19.0): a bar chart that is motion, not a dashboard widget, and leads with the key result.
+   *   enter(tl, at)             bars grow one after another from the baseline (power3.out), values counting up with them
+   *   highlight(tl, i, at)      the key result: every other bar dims to 0.3, bar i grows to full height with the accent colour
+   *                             and a large callout number counts up beside the chart (one scene, one primary idea)
+   *   morphTo(tl, values, at)   the same bars become another dataset (heights and numbers tween; consecutive morphs chain)
+   *   release(tl, at)           undoes a highlight
+   * data: {series: [{label, value}], max (default the largest value; use it so a morph keeps the scale), unit, decimals,
+   * callout (label under the big number), accent (colour of the key bar), height (u, default 38)}. Bars are HTML, sized with
+   * --u; labels are 2.4 u or larger. Line charts: C.animatedChart. Every tween is a fromTo from tracked state, so seeks are
+   * order-independent.
+   */
+  C.dataStory = function (parent, data, options) {
+    var o = options || {};
+    var host = typeof parent === 'string' ? document.querySelector(parent) : parent;
+    var el = Studio.el('div', 'st-datastory' + (o.className ? ' ' + o.className : ''), null, host);
+    el.style.cssText += ';display:flex;align-items:flex-end;gap:calc(var(--u)*2);height:calc(var(--u)*' + (data.height || 38) + ');position:relative';
+    var series = data.series || [], dec = data.decimals || 0, unit = data.unit || '';
+    var max = data.max || Math.max.apply(null, series.map(function (s) { return s.value; })) || 1;
+    var cur = series.map(function (s) { return s.value; });
+    var big = Studio.el('div', 'st-datastory-big st-display', '', host);
+    big.style.cssText += ';position:absolute;right:0;top:0;opacity:0;font-size:calc(var(--u)*9)';
+    var callout = data.callout ? Studio.el('div', 'st-kicker', data.callout, big) : null;
+    var bigNum = Studio.el('span', null, '', big);
+    var cols = series.map(function (s) {
+      var col = Studio.el('div', 'st-datastory-col', null, el);
+      col.style.cssText += ';flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%';
+      var v = Studio.el('div', 'st-datastory-val', '', col);
+      v.style.cssText += ';font-weight:700;font-size:calc(var(--u)*3)';
+      var bar = Studio.el('div', 'st-datastory-bar', null, col);
+      bar.style.cssText += ';width:100%;background:var(--c-accent2,#2a4fd6);transform-origin:50% 100%;height:' + (100 * s.value / max).toFixed(2) + '%';
+      var lab = Studio.el('div', 'st-datastory-lab', s.label, col);
+      lab.style.cssText += ';font-size:calc(var(--u)*2.4);margin-top:calc(var(--u)*0.8)';
+      return { col: col, val: v, bar: bar, lab: lab };
+    });
+    function fmt(n) { return n.toFixed(dec) + unit; }
+    function setVal(c, i, n) { c.val.textContent = fmt(n); }
+    cols.forEach(function (c, i) { setVal(c, i, cur[i]); });
+    global.gsap.set(cols.map(function (c) { return c.bar; }), { scaleY: 0 });
+    global.gsap.set(cols.map(function (c) { return c.val; }), { autoAlpha: 0 });
+    var api = { el: el, bars: cols.map(function (c) { return c.bar; }), values: cur };
+    api.enter = function (tl, at) {
+      var end = at;
+      cols.forEach(function (c, i) {
+        var t = at + i * 0.18;
+        tl.fromTo(c.bar, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: 'power3.out', immediateRender: true }, t);
+        tl.fromTo(c.val, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'none', immediateRender: true }, t + 0.35);
+        end = t + 0.7;
+      });
+      return end;
+    };
+    api.highlight = function (tl, i, at, so) {
+      var s = so || {}, accent = s.accent || data.accent || '#c8462b';
+      cols.forEach(function (c, k) {
+        tl.fromTo(c.col, { opacity: 1 }, { opacity: k === i ? 1 : 0.3, duration: 0.5, ease: 'power2.out', immediateRender: false }, at);
+      });
+      tl.fromTo(cols[i].bar, { backgroundColor: getComputedStyle(cols[i].bar).backgroundColor }, { backgroundColor: accent, duration: 0.5, ease: 'none', immediateRender: false }, at);
+      tl.fromTo(big, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'power2.out', immediateRender: false }, at + 0.15);
+      bigNum.textContent = fmt(cur[i]);
+      return at + 0.55;
+    };
+    api.release = function (tl, at) {
+      cols.forEach(function (c) { tl.fromTo(c.col, { opacity: 0.3 }, { opacity: 1, duration: 0.5, ease: 'power2.out', immediateRender: false }, at); });
+      tl.fromTo(big, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power2.in', immediateRender: false }, at);
+      return at + 0.5;
+    };
+    api.morphTo = function (tl, values, at, so) {
+      var dur = (so && so.duration) || 1.0, from = cur.slice();
+      cols.forEach(function (c, i) {
+        var h0 = from[i] / max, h1 = values[i] / max;
+        tl.fromTo(c.bar, { height: (100 * h0).toFixed(2) + '%' }, { height: (100 * h1).toFixed(2) + '%', duration: dur, ease: 'power2.inOut', immediateRender: false }, at);
+        c.val.__stCount = from[i];
+        Object.defineProperty(c.val, '__stN', { get: function () { return c.val.__stCount; }, set: function (n) { c.val.__stCount = n; setVal(c, i, n); }, configurable: true });
+        tl.fromTo(c.val, { __stN: from[i] }, { __stN: values[i], duration: dur, ease: 'power2.inOut', immediateRender: false }, at);
+        cur[i] = values[i];
+      });
+      return at + dur;
+    };
+    return api;
+  };
+
+  /**
    * Progressive Milestone Timeline.
    */
   C.timeline = function (parent, events, options) {

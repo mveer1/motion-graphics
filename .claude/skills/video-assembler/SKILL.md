@@ -12,6 +12,7 @@ This skill governs the compilation, encoding, and validation of motion graphics 
 - **Automated QA Script:** Run [`scripts/run-qa-gates.sh`](./scripts/run-qa-gates.sh) on any rendered MP4 to verify streams, loudness, and dark gaps.
 - **Render Profiles & Memory:** Read [`references/render-profiles.md`](./references/render-profiles.md) for quality presets and Apple Silicon M2 flags.
 - **Assembly Script:** Check [`examples/build-video.sh`](./examples/build-video.sh) for a reference 3-step pipeline.
+- **Learned Principles:** Consult [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) for cross-project assembly and delivery rules learned from `media-critic` reviews.
 
 ---
 

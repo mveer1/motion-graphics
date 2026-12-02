@@ -32,6 +32,7 @@ from pipeline.assets.engine import Engine  # noqa: E402
 from pipeline.assets.providers import default_providers  # noqa: E402
 from pipeline.assets.providers.procedural import RECIPES  # noqa: E402
 from pipeline.assets.secrets import redact  # noqa: E402
+from pipeline.projects import resolve_project  # noqa: E402
 
 
 def engine() -> Engine:
@@ -128,7 +129,7 @@ def cmd_list(a):
 def cmd_export(a):
     import shutil
     eng = engine()
-    pdir = Path(a.project)
+    pdir = resolve_project(a.project, ROOT / "projects") or Path(a.project)
     if not pdir.is_dir():
         pdir = ROOT / "projects" / a.project
     # HyperFrames serves only the composition folder, so media must live under <project>/src/ (or <project>/ for a bare composition)
