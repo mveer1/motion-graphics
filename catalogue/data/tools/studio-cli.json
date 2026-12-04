@@ -15,7 +15,8 @@
     "hook: score hook lines (a lint, not a view predictor) and list the formulas in specs/hook-formulas.json",
     "review: creative-review rubric with evidence and pass rule",
     "upgrade: re-sync the runtime and regenerate entry files for named projects or --all (including projects/<group>/<version>/), moving every render it supersedes to renders/history/<format>/<when>/ and its out/ copy to out/archive/, with a history.json naming the changed src/ files",
-    "renders: per-format render state (current, stale with the changed files, unstamped, missing); --archive [--unstamped] moves stale renders to history; build also archives a stale render before re-rendering it instead of overwriting it"
+    "renders: per-format render state (current, stale with the changed files, unstamped, missing); --archive [--unstamped] moves stale renders to history; build also archives a stale render before re-rendering it instead of overwriting it",
+    "doctor: inspect active host hardware profile (8 GB vs 16 GB Apple Silicon), live RAM/disk headroom, Python interpreters, system binaries, browser caches, and Blender/Earshot readiness"
   ],
   "location": "scripts/studio.py",
   "version": "1.0.0",
@@ -23,11 +24,11 @@
     "required": false,
     "instructions": "python3 scripts/studio.py <subcommand> (stdlib + jsonschema)."
   },
-  "dependencies": ["shared-studio-runtime", "shared-video-spec", "shared-brief-spec", "shared-storyboard-spec", "shared-format-presets", "tool-hyperframes", "tool-ffmpeg"],
+  "dependencies": ["shared-studio-runtime", "shared-video-spec", "shared-brief-spec", "shared-storyboard-spec", "shared-format-presets", "shared-host-profiles", "tool-hyperframes", "tool-ffmpeg"],
   "compatibility": {
-    "apple_silicon_tested": false,
+    "apple_silicon_tested": true,
     "runtime": "python3",
-    "notes": "new/sync/formats/validate/captions/review/status and build --dry-run verified on Windows (Python 3.14). Real builds need HyperFrames + FFmpeg on the production Mac and have not been run with this tool yet."
+    "notes": "Verified on Apple M2 8 GB (2026-12-01) and 16 GB (2026-12-04) plus Windows test hosts. Selects HyperFrames render flags from specs/host-profiles.json via src/pipeline/hostprofile.py."
   },
   "documentation_urls": [
     "ARCHITECTURE.md",
@@ -48,8 +49,8 @@
   },
   "owner": "workspace-governance",
   "status": "experimental",
-  "approval_evidence": "tests/test-studio.py on Windows; build path unverified until a Mac render. Promote after a full build + QA run on the M2 host.",
+  "approval_evidence": "Verified across Mac M2 8 GB and 16 GB hosts (2026-12-04); doctor, validate, build_plan, and studio build flows tested.",
   "architecture_ref": "ARCHITECTURE.md#lifecycle",
-  "last_verified": "2026-10-30",
+  "last_verified": "2026-12-04",
   "tags": ["cli", "project", "formats", "validation", "build", "studio"]
 }

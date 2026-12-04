@@ -111,7 +111,7 @@ def main() -> int:
     seg.parent.mkdir(parents=True, exist_ok=True)
     if seg.exists():
         seg.unlink()
-    rc = run(["hyperframes", "render", str((pdir / "src").resolve()), "--composition", comp, "--fps", str(fps), "--quality", quality, "--low-memory-mode",
+    rc = run(["hyperframes", "render", str((pdir / "src").resolve()), "--composition", comp, "--fps", str(fps), "--quality", quality, *studio.host_render_flags(),
               "--start", f"{t0:.4f}", "--end", f"{t1:.4f}", "--output", str(seg.resolve())], guarded=True)
     if rc != 0 or not seg.exists():
         sys.exit("error: partial render failed; visuals untouched")

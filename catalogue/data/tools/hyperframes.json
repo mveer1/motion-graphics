@@ -10,16 +10,17 @@
     "Multimodal frame snapshot inspection (hyperframes snapshot)"
   ],
   "location": "/opt/homebrew/bin/hyperframes",
-  "version": "0.8.216",
+  "version": "0.10.15",
+  "version_constraints": "0.9.106 verified on 8 GB host; 0.10.15 verified on 16 GB host.",
   "installation": {
     "required": true,
-    "instructions": "Installed globally via npm install -g hyperframes."
+    "instructions": "Installed globally via npm install -g hyperframes --allow-scripts=esbuild, followed by hyperframes browser ensure."
   },
   "dependencies": [],
   "compatibility": {
     "apple_silicon_tested": true,
     "runtime": "node",
-    "notes": "Must pass --low-memory-mode to pin worker pool to 1 on Apple Silicon 8GB."
+    "notes": "Use --low-memory-mode (1 worker, screenshot capture) on <= 8 GB hosts or via MOTION_LAB_HOST_PROFILE=8gb; 0.10.15 auto-detects > 8 GB hosts (25% faster on 3D scenes at ~2.85 GB RSS)."
   },
   "documentation_urls": [
     "https://hyperframes.org"
@@ -39,8 +40,8 @@
   },
   "owner": "video-production",
   "status": "approved",
-  "approval_evidence": "Production certified in Stage 5, Stage 6, and Stage 9.",
+  "approval_evidence": "Verified on 8 GB M2 (0.9.106, 2026-12-01) and 16 GB M2 (0.10.15, 2026-12-04).",
   "architecture_ref": "ARCHITECTURE.md#s6",
-  "last_verified": "2026-10-30",
+  "last_verified": "2026-12-04",
   "tags": ["render", "hyperframes", "chromium", "headless", "gpu"]
 }

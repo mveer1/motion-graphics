@@ -14,8 +14,9 @@ Check `GET /health` (`200 {"status":"ok"}`, `503` during startup), `GET /engines
 
 | Engine ID | Model / Weights | Disk State (M2) | License / Commercial | Best For |
 |---|---|---|---|---|
-| `mlx-audio` (`kokoro`) | `mlx-community/Kokoro-82M-bf16` | **Installed** (0.15 GB) | Apache-2.0 (**Yes**) | Default Motion Lab narration: 54 voices, 8 langs, 24 kHz MPS |
-| `mlx-audio` (alt models) | `csm-1b-8bit`, `qwen3-tts`, `qwen3-tts-base`, `voxcpm2` (48 kHz), `dia`, `chatterbox`, `melotts`, `outetts` | Not installed | Mixed (`outetts` NC, `chatterbox` unknown) | Multi-model Apple Silicon TTS after download via Model Catalogue |
+| `mlx-audio` (`kokoro`) | `mlx-community/Kokoro-82M-bf16` | **Installed** (0.15 GB) | Apache-2.0 (**Yes**) | **8 GB Mac default** (`apple-silicon-8gb`): 54 voices, 8 langs, 24 kHz MPS |
+| `mlx-audio` (`voxcpm2`) | `mlx-community/VoxCPM2-8bit` | **Installed** (3.3 GB) | Apache-2.0 (**Yes**) | **16 GB Mac default** (`apple-silicon-16gb`): profile/instruct voice synthesis (e.g. `profile_id="demo0001"`), 24 kHz WAV |
+| `mlx-audio` (alt models) | `csm-1b-8bit`, `qwen3-tts`, `qwen3-tts-base`, `dia`, `chatterbox`, `melotts`, `outetts` | Not installed | Mixed (`outetts` NC, `chatterbox` unknown) | Multi-model Apple Silicon TTS after download via Model Catalogue |
 | `omnivoice` | `k2-fsa/OmniVoice` (`min_vram_gb: 6.0`) | **Not installed** (2.4 GB) | CC-BY-NC (**No**, `accepted: false`) | Non-commercial cloning, Voice Design, 600+ langs, `[laughter]`/`[sigh]`, `duration` target |
 | `kittentts` | `KittenML/kitten-tts-mini-0.8` | Lazy download (~80 MB) | Commercial (`accepted: true`) | CPU-only ultra-light English fallback (8 voices `expr-voice-{2..5}-{m,f}`) |
 | `mlx-whisper` / `parakeet-mlx` | `whisper-large-v3-mlx`, etc. | **Not installed** | Commercial (`accepted: true`) | `/v1/audio/transcriptions` returns **409** until an ASR model is installed |
@@ -107,9 +108,11 @@ with urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:3900/genera
   - CLI (`~/.local/bin/voicestudio`): great for ops (`status`, `engines list`, `engines select`, `models`, `pronunciation`, `voices`, `audio clean`). **`voicestudio speak --voice <id>` requires a profile ID/name and lacks `effect_preset`, `paragraph_gap_ms`, `trim_engine_silence`, and `wav_bits`**.
   - MCP (`POST /mcp` or `python -m backend.mcp_shim`): exposes `generate_speech`, `list_voices`, `list_personalities`, `list_languages`, `transcribe`, `check_health`, `clone_voice`, `describe_voice`, `design_voice` (`generate_speech` uses `profile_id`, not Kokoro `preset_voice` or `effect_preset`).
 
-## 6. 8 GB Apple Silicon M2 & Repo Rules
+## 6. Apple Silicon Memory Discipline & Repo Rules
 
-1. **Memory & Host Lock**: On 8 GB M2, keeping a TTS model warm leaves ~1.3–1.4 GB free and `idle_timeout_seconds` is `900`. Wrap synthesis in `heavy_lock("tts")`, enable `PUT /api/settings/perf/offload-after-generation` `{"enabled": true}` (or call `POST /system/flush-memory?unload_model=true` at the end of `build-audio.py`) **before** HyperFrames/Chromium or Blender runs.
+> **Authority Notice:** `voice-director` is the single authoritative skill for choosing narration voice presets, resolving host device defaults (`8 GB -> kokoro`, `16 GB -> voxcpm2`), and running synthesis (`scripts/build-audio.py` or `.claude/skills/voice-director/scripts/synth-and-measure.py`) with VoiceStudio primary and local Kokoro fallback. Use this skill as the VoiceStudio API reference.
+
+1. **Memory & Host Lock**: On 8 GB M2, keeping `kokoro` warm leaves ~1.3–1.4 GB free; on 16 GB M2, keeping `voxcpm2` (`3.3 GB`) warm leaves much less headroom for Chromium/Blender renders (`idle_timeout_seconds: 900`). Wrap synthesis in `heavy_lock("tts")`, enable `PUT /api/settings/perf/offload-after-generation` `{"enabled": true}`, and call `POST /system/flush-memory?unload_model=true` at the end of `build-audio.py` **before** HyperFrames/Chromium or Blender runs.
 2. **Clean Pauses & Disk**: Set `PUT /api/settings/pause-fill` `{"mode": "silence"}` (never `"room_tone"`) so `run-qa-gates.sh` and `earshot` silence checks stay deterministic. Cap output retention (`PUT /api/settings/history-retention` `{"cap": 200}`) — `cap: 0` is unlimited.
-3. **Sample Rate & Watermark**: Verify/resample to **24,000 Hz 16-bit mono PCM WAV** if using 48 kHz engines (`voxcpm2`). Check `GET /watermark/status` (`invisible_enabled: false` by default; keeps AudioSeal off unless explicitly desired).
-4. **Timeline Cache Key**: Record `voicestudio:<engine>:<model_id>`, `effect_preset`, and `seed` in `audio/timeline.json` so single-scene edits re-synthesize consistently.
+3. **Sample Rate, IPA & Watermark**: Verify and resample `POST /generate` audio to **24,000 Hz 16-bit mono PCM WAV** when an engine outputs 48 kHz (`voicestudio.py` handles this automatically; `voxcpm2` accepts `profile_id` + `instruct` and returns `24000 Hz` `audio/wav` when `wav_bits="16"`). Strip `[Word](/ipa/)` Kokoro markup before sending text to non-Kokoro models such as `voxcpm2`. Check `GET /watermark/status` (`invisible_enabled: false` by default).
+4. **Timeline Cache Key**: Record `provider`, `model_id`, `model_repo`, `voice_preset`, `effect_preset`, `profile_id`, `seed`, `fallback_used`, and `tts_text` in `audio/timeline.json` so single-scene edits re-synthesize deterministically and any Kokoro fallback is visibly flagged.

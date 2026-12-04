@@ -2,28 +2,31 @@
   "id": "tool-build-audio",
   "name": "Audio Pipeline Batch Synthesizer CLI",
   "component_type": "tool",
-  "purpose": "Batch processes scene narration text from narration.json through Kokoro TTS and generates audio timeline manifests.",
+  "purpose": "Synthesizes scene narration from src/narration.json using host-dependent VoiceStudio defaults (kokoro on 8 GB Mac, voxcpm2 on 16 GB Mac) with automatic local Kokoro fallback, prominent fallback user notices, incremental currency caching, and timeline manifests.",
   "capabilities": [
-    "Batch TTS synthesis from scene text",
-    "Audio duration extraction and timeline anchor generation",
-    "Pause buffer concatenation"
+    "Preset & host-profile aware VoiceStudio synthesis (kokoro on 8 GB, voxcpm2 on 16 GB)",
+    "Automatic local Kokoro TTS fallback with prominent stdout/stderr FALLBACK NOTICE and timeline provenance",
+    "Incremental per-scene synthesis with audio/history/ archival",
+    "24 kHz mono PCM normalization, duration extraction, and 0.5s pause buffer concatenation"
   ],
   "location": "scripts/build-audio.py",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "installation": {
     "required": false,
-    "instructions": "Execute via python3 scripts/build-audio.py <project_name>."
+    "instructions": "Execute via python3.12 scripts/build-audio.py <project_name> [--voice-preset <id>]."
   },
   "dependencies": [
+    "integration-voicestudio-api",
     "tool-tts-pipeline"
   ],
   "compatibility": {
     "apple_silicon_tested": true,
     "runtime": "python3.12",
-    "notes": "Native Python 3.12 execution."
+    "notes": "Native Python 3.12 execution; talks to VoiceStudio on 127.0.0.1:3900 with Kokoro fallback."
   },
   "documentation_urls": [
-    "ARCHITECTURE.md#s3"
+    "ARCHITECTURE.md#s3",
+    "specs/voice-presets.json"
   ],
   "licensing": {
     "spdx_identifier": "Proprietary-Workspace",
@@ -33,15 +36,15 @@
   },
   "security": {
     "requires_filesystem_write": true,
-    "requires_network": false,
+    "requires_network": true,
     "requires_execution": true,
     "sensitive_data_exposure": false,
-    "notes": "Offline local TTS batch processing."
+    "notes": "Connects only to local loopback VoiceStudio server (127.0.0.1:3900) or runs offline Kokoro TTS."
   },
   "owner": "audio-engineering",
   "status": "approved",
-  "approval_evidence": "Production certified in Stage 3 speech synthesis.",
+  "approval_evidence": "Production certified in Stage 3 speech synthesis; extended 2026-12-04 for VoiceStudio primary + Kokoro fallback.",
   "architecture_ref": "ARCHITECTURE.md#s3",
-  "last_verified": "2026-10-30",
-  "tags": ["audio", "tts", "batch", "synthesis", "stage-3"]
+  "last_verified": "2026-12-04",
+  "tags": ["audio", "tts", "batch", "synthesis", "voicestudio", "kokoro", "voxcpm2", "stage-3"]
 }

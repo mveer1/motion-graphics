@@ -28,8 +28,8 @@ The stages fall into four phases. Each phase ends at a gate, and a later phase s
 | 1 | <a id="s0"></a>0 Brief and creative direction | `brief.json` (`specs/brief-spec.json`): objective, audience, subject categories (`specs/categories.json`, 9 categories), `voice.personality` (`specs/personalities.json`), platforms, formats, duration range, tone, 1–3 distinct directions, the selected one and why; style template pinned in `project.json` | `motion-graphics-designer`, `studio.py style` | always |
 | 1 | <a id="s0r"></a>0R Research | `research.json` + `research.md` (or `research/dossier.json` for fitness): facts, ranges, disputes; answers to the story-writer's requests (no scene plan) | `technical-researcher`, `scripts/validate-research.py` (`fitness.py dossier`) | only when `brief.research.required` (factual topics) |
 | 2 | <a id="s1"></a>1 Storyboard and style | `beatmap.json`, `storyboard.json` (`specs/storyboard-spec.json`, incl. `device`, `shot`, `mechanism`, `visual_hook`), `qa/story-review.json`; design profile from the bake-off | `story-writer` (story, beats, sign-off), `creative-director` (look), `motion-library-guide` | standard/complex briefs, or when the template requires it |
-| 2 | <a id="s2"></a>2 Script | `src/narration.json` | `story-writer` (words), `voice-director` (respellings, voice, speed), `kokoro-smart-tts-skill` | only with narration |
-| 3 | <a id="s3"></a>3 Speech and timing | `audio/*.wav`, `audio/timeline.json`, `audio/words.json` | `scripts/build-audio.py` → `src/pipeline/tts.py`; `studio.py captions --timing words`, `studio.py words` (`specs/caption-presets.json`, `src/pipeline/caption_style.py`, `docs/caption-design.md`) | only with narration |
+| 2 | <a id="s2"></a>2 Script | `src/narration.json` | `story-writer` (words), `voice-director` (authoritative preset/device config from `specs/voice-presets.json`, respellings, voice, speed), `voice-studio-use`, `kokoro-smart-tts-skill` (fallback) | only with narration |
+| 3 | <a id="s3"></a>3 Speech and timing | `audio/*.wav`, `audio/timeline.json`, `audio/words.json` | `scripts/build-audio.py` → `src/pipeline/narration.py` + `voicestudio.py` (8 GB `kokoro`, 16 GB `voxcpm2`) or `tts.py` Kokoro fallback; `studio.py captions --timing words`, `studio.py words` (`specs/caption-presets.json`, `src/pipeline/caption_style.py`, `docs/caption-design.md`) | only with narration |
 | 3 | <a id="s4"></a>4 Composition | `src/index.html` on the vendored runtime `src/_studio/`, optional `visual-plan.json` + `src/plates/` | `visual-director`, `motion-graphics-designer`, `gsap-*`, `kinetic-typography` | always |
 | 3 | <a id="s4b"></a>4B Sound design | `audio/sfx-track.wav`, optional `audio/bgm.wav` | `real-sfx`, `bg-music`, `earshot` | optional |
 | 3 | <a id="s7"></a>7 External footage | `assets/generated/` | `scripts/ingest-asset.sh` | optional |
@@ -109,6 +109,16 @@ Determinism rules (linted by `studio.py validate`): one paused GSAP timeline reg
 | `tests/test-rig3d.py` | Mac M2 | 27 tests run: 24 pass, 3 failures (`test-anatomy3d.py` not re-run in this audit) |
 | Render toolchain (`hyperframes` `0.9.106`, `ffmpeg` `9.0.2`, `kokoro` `0.9.4` in `python3.12`, `earshot` `1.0.0`, `whisper-cli`) | Mac M2 | Installed and active; current studio deliverables in `out/technology/` (`how-cdns-make-internet-faster-portrait.mp4`, `type-a-url-landscape.mp4`); Blender `5.2.4` not installed (`visual-director.py doctor`); `ruff` and `pytest` not in `.venv` |
 | Historical baseline (`2026-11-02` / `2026-10-30`) | `docs/architecture-audit.md` | Preserved for baseline measurements and earlier Windows-host verification history |
+
+<a id="host-profiles"></a>
+
+#### Host Profiles
+
+Both **8 GB** (`apple-silicon-8gb`) and **16 GB** (`apple-silicon-16gb`) Apple Silicon M2 hosts are supported from one specification (`specs/host-profiles.json`) and stdlib detector (`src/pipeline/hostprofile.py`):
+
+- **Selection:** `sysctl hw.memsize <= 12 GB` (or `MOTION_LAB_HOST_PROFILE=8gb`) selects `apple-silicon-8gb` (`--low-memory-mode`, `1.5 GB` reserve); `> 12 GB` (or `MOTION_LAB_HOST_PROFILE=16gb`) selects `apple-silicon-16gb` (HyperFrames RAM auto-workers, `2.0 GB` reserve). Both profiles stay serialized behind the single `heavy` lock (`session-guard.py` + `src/pipeline/hostlock.py`), and compositions must still stay within the 8 GB portability floor (`<= 1.5 GB` per-worker footprint, `<= 1M` polys in default Blender scenes, segmented builds above `180 s`).
+- **Diagnostics:** `python scripts/studio.py doctor [--json] [--strict]` inspects active host profile, RAM/disk headroom, Python environments (`.venv` + `python3.12`), system tools, browser caches, Earshot, and Blender.
+- **16 GB M2 setup & measured baseline (2026-12-04, macOS 15.4.1, 8 cores):** `hyperframes 0.10.15`, `ffmpeg 9.1`, `whisper.cpp 1.9.6`, `espeak-ng 1.52.0`, `kokoro 0.9.4` (`.venv` + `python3.12`), `earshot 1.0.0`, `uisfx`, and `Blender 5.2.4 LTS`. `motion-quality-v1-baseline` (14 s 720p30): `9.76 s` / `853.8 MB` (`--low-memory-mode`) vs `9.31 s` / `1,741.0 MB` (auto); `how-cdns-make-internet-faster` (45.4 s 720x1280): `26.73 s` / `1,296.1 MB` vs `24.14 s` / `2,407.8 MB`; `how-muscles-grow` (10 s Three.js 720p30): `19.93 s` / `1,564.1 MB` vs `14.90 s` / `2,849.0 MB`; Kokoro warm (169 chars): `9.45 s` / `1,726.7 MB` raw, `10.20 s` / `1,618.9 MB` smart; Blender `5.2.4` `hero-orbit` (720x1280, 15 frames): warm EEVEE `16.64 s` (`395.6 MB` RSS), Cycles Metal GPU `214.05 s` (`1,244.6 MB` RSS).
 
 <a id="reference-corpus"></a>
 
@@ -227,7 +237,7 @@ Runtime 1.12.0–1.16.0 and 1.19.0 completed the remaining known-limit correctio
 
 ### 0.11 Visual engines and the visual director
 
-HyperFrames (`0.9.106` on the M2 render host) is the only compositor. Each storyboard scene is drawn natively in the page (HyperFrames SVG/DOM/Canvas, or Three.js inside it) or gets a **Blender plate**: an offline 3D render placed in the composition as a timed `<video>`. The `visual-director` skill and subagent decide per scene and record it in `projects/<...>/visual-plan.json` (`specs/visual-plan-spec.json`); engines, routing signals and the pinned Blender build (`5.2.4 LTS`, not yet installed on this Mac per `visual-director.py doctor`) live in `specs/visual-engines.json`. Evaluation and evidence: `docs/visual-engines.md` (Remotion and Revideo stay blocked; Manim is proposed for equation morphing only).
+HyperFrames (`0.9.106` on 8 GB M2, `0.10.15` on 16 GB M2) is the only compositor. Each storyboard scene is drawn natively in the page (HyperFrames SVG/DOM/Canvas, or Three.js inside it) or gets a **Blender plate**: an offline 3D render placed in the composition as a timed `<video>`. The `visual-director` skill and subagent decide per scene and record it in `projects/<...>/visual-plan.json` (`specs/visual-plan-spec.json`); engines, routing signals and the pinned Blender build (`5.2.4 LTS`, verified on Windows and on the 16 GB M2 Metal host; not yet tested on 8 GB M2) live in `specs/visual-engines.json`. Evaluation and evidence: `docs/visual-engines.md` (Remotion and Revideo stay blocked; Manim is proposed for equation morphing only).
 
 | Engine | Status | Draws | Into the film |
 | --- | --- | --- | --- |
@@ -528,10 +538,11 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 ---
 
 ### Step 2: Speech Synthesis & Audio Measurement
-- **Owner:** Deterministic (`scripts/build-audio.py` [raw default, `--prosody smart` opt-in] or `src/pipeline/tts.py` [smart prosody default via `kokoro-smart-tts-skill`, `--raw` to disable])
+- **Owner:** Deterministic under `voice-director` (`scripts/build-audio.py` using `src/pipeline/narration.py` + `src/pipeline/voicestudio.py` primary, with automatic local `src/pipeline/tts.py` Kokoro fallback + mandatory user fallback notice; single-clip CLI: `.claude/skills/voice-director/scripts/synth-and-measure.py`)
 - **Command:**
   ```bash
-  python3.12 src/pipeline/tts.py --text "<scene text>" --out audio/s1.wav --voice am_adam --speed 1.15
+  python3.12 scripts/build-audio.py <project_slug> --voice-preset technical-explainer
+  python3.12 .claude/skills/voice-director/scripts/synth-and-measure.py --text "<scene text>" --preset technical-explainer --out audio/s1.wav
   ```
 - **Action:**
   1. Synthesizes each scene to `audio/s1.wav`, `audio/s2.wav`, etc.
@@ -601,9 +612,11 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 - **Owner:** Deterministic (HyperFrames + ANGLE Metal GPU)
 - **Command:**
   ```bash
+  # On 8 GB M2 (or when MOTION_LAB_HOST_PROFILE=8gb): pass --low-memory-mode
   hyperframes render . --fps 30 --quality looks --low-memory-mode --output ../renders/visuals.mp4 < /dev/null
+  # On 16 GB M2 (apple-silicon-16gb): studio.py omits --low-memory-mode so HyperFrames uses auto-workers
   ```
-- **Hardware Rule (M2 8 GB RAM):** Always pass `--low-memory-mode` and `< /dev/null`. This pins the worker pool to 1, forces screenshot capture mode, keeps RAM usage below 1.5 GB, and avoids interactive prompt hangs.
+- **Hardware Rule (8 GB & 16 GB M2 hosts):** Always serialize heavy jobs under `session-guard.py` and redirect stdin `< /dev/null`. On `<= 8 GB` hosts (or with `MOTION_LAB_HOST_PROFILE=8gb`), `--low-memory-mode` pins the worker pool to 1 and uses screenshot capture to keep RAM below 1.5 GB. On 16 GB hosts, HyperFrames auto-detects RAM (~1.7–2.85 GB peak RSS) unless `--low-memory-mode` is passed; compositions must remain safe for 8 GB portability.
 
 ---
 
@@ -680,7 +693,8 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 │   ├── style-templates.md             # Style templates & versioned refinement loop
 │   ├── caption-design.md              # Word-timed caption presets & lanes
 │   ├── video-forms.md                 # Short, mid & long-form playbooks
-│   └── visual-engines.md              # HyperFrames, Three.js & Blender plate evaluation
+│   ├── visual-engines.md              # HyperFrames, Three.js & Blender plate evaluation
+│   └── sessions/                      # Committed retrospective session summaries + INDEX.md (session-summary)
 │
 ├── specs/                             # 32 machine-readable JSON schemas, registries & guides
 │   ├── brief-spec.json / video-spec.json / storyboard-spec.json / beatmap-spec.json
@@ -726,7 +740,7 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 │
 ├── src/                               # Shared studio & pipeline source code
 │   ├── studio/                        # Canonical runtime (1.19.0): core, draw, type, motion, compositions, rig, film, explain, base CSS, styles/ (15), kits/{fitness,mythic}/, vendor/{gsap,three}.min.js
-│   ├── pipeline/                      # Python helpers: projects, tts, narration, captions, caption_style, direction, devices, hooks, scriptlint, style_templates, segments, tweens, framerate, hostlock, archetypes, colorscience, profiles, videoscan, browser_stills, assets/
+│   ├── pipeline/                      # Python helpers: projects, tts, narration, captions, caption_style, direction, devices, hooks, scriptlint, style_templates, segments, tweens, framerate, hostlock, hostprofile, archetypes, colorscience, profiles, videoscan, browser_stills, assets/
 │   ├── fitness/tibi/                  # Python master source for 2D Cobalt Sculpt Tibi (exports sculpt-data.js)
 │   ├── blender/                       # Headless Blender plate kit (mlab.py, run_plate.py, mythic3d/)
 │   ├── narration/ & scenes/           # Legacy narration/scene helpers
@@ -861,7 +875,7 @@ flowchart LR
 - **`genjutsu` (Blocked Candidate)**: Evaluated and rejected due to 100% overlap with existing skills and high token overhead. Registered as `blocked` in catalogue.
 - **`claude-remotion` (Blocked Candidate)**: Evaluated and blocked as production rendering engine due to React/Webpack build overhead and high memory footprint (>2.2 GB RAM); reusable UI patterns documented for GSAP adaptation. Re-confirmed 2026-11-24 with Revideo (`tool-revideo`, blocked) in `docs/visual-engines.md`.
 - **`visual-director` (Experimental Skill + Subagent)**: Routes each scene to HyperFrames, Three.js or a Blender plate (`tool-blender`, experimental), authors and renders plates through `scripts/visual-director.py`, and composites them in HyperFrames (section 0.11).
-- **`story-writer` / `creative-director` / `motion-director` / `caption-designer` / `frame-rate` / `kit-release` / `session-handoff` / `agy`**: Studio phase and workflow skills registered in `catalogue/data/skills/`.
+- **`story-writer` / `creative-director` / `motion-director` / `caption-designer` / `frame-rate` / `kit-release` / `session-handoff` / `session-summary` / `agy`**: Studio phase and workflow skills registered in `catalogue/data/skills/`.
 - **`media-critic` / `video-critic` / `audio-critic` / `narration-critic` / `motion-graphics-learning`**: Approved read-only critic cluster and learning skill maintaining `docs/motion-graphics-principles.md` (paired with `docs/motion-graphics-technical-reference.md`) (section 0.15).
 - **`fitness*` / `mythic-tales` / `mythic-figure-designer`**: Domain-specialized capability suites built on the studio pipeline (sections 0.10 and 0.14).
 - **`wiggle` (Blocked Candidate)**: Evaluated and rejected due to fragile Python dependencies (`lottie[all]`, `cairosvg`, `pillow`) and narrow scope subsumed by Text-to-Lottie.

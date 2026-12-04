@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "src" / "pipeline"))
 
 import archetypes as arch  # noqa: E402
 import colorscience as cs  # noqa: E402
+import hostprofile  # noqa: E402
 import profiles as pf  # noqa: E402
 from projects import resolve_project  # noqa: E402
 
@@ -215,7 +216,7 @@ def cmd_run(a: argparse.Namespace) -> int:
         for c in cands:
             cdir = bdir / c["id"]
             out = cdir / "sample.mp4"
-            r = guarded(["hyperframes", "render", str(cdir), "--fps", "30", "--quality", "draft", "--low-memory-mode", "--output", str(out)], timeout=900)
+            r = guarded(["hyperframes", "render", str(cdir), "--fps", "30", "--quality", "draft", *hostprofile.hyperframes_render_flags(), "--output", str(out)], timeout=900)
             if out.exists():
                 c["motion_sample"] = str(out.relative_to(pdir))
             else:

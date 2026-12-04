@@ -1,0 +1,185 @@
+{
+  "version": "1.0",
+  "purpose": "Dual-device hardware baseline for Apple Silicon hosts (8 GB constrained and 16 GB) while keeping all compositions portable across both devices.",
+  "selection": {
+    "env_var": "MOTION_LAB_HOST_PROFILE",
+    "override_values": [
+      "auto",
+      "8gb",
+      "16gb",
+      "apple-silicon-8gb",
+      "apple-silicon-16gb"
+    ],
+    "auto_threshold_gb": 12.0,
+    "rules": "Hosts with <= 12 GB physical RAM (or MOTION_LAB_HOST_PROFILE=8gb) select apple-silicon-8gb; hosts with > 12 GB physical RAM (or MOTION_LAB_HOST_PROFILE=16gb) select apple-silicon-16gb."
+  },
+  "portability_invariants": {
+    "heavy_lock": "heavy",
+    "heavy_lock_rule": "Heavy jobs (HyperFrames render, Kokoro TTS, Whisper/frame analysis, Blender plate renders) remain serialized behind the single 'heavy' host lock on both 8 GB and 16 GB devices.",
+    "per_worker_chrome_budget_gb": 1.5,
+    "render_segments_above_sec": 180,
+    "render_segment_sec": 90,
+    "default_fps": 30,
+    "default_warn_above_pixels": 2073600,
+    "hard_cap_pixels": 8294400,
+    "blender_default_poly_budget": 1000000
+  },
+  "profiles": {
+    "apple-silicon-8gb": {
+      "label": "8 GB Apple Silicon",
+      "nominal_ram_gb": 8,
+      "ram_min_gb": 0,
+      "ram_max_gb": 12,
+      "hyperframes_low_memory_mode": true,
+      "hyperframes_workers": "1 (--low-memory-mode screenshot capture)",
+      "heavy_reserve_gb": 1.5,
+      "kokoro_rss_approx_gb": 1.4,
+      "render_rss_approx_gb": 0.8,
+      "default_tts": {
+        "provider": "voicestudio",
+        "engine": "mlx-audio",
+        "model_id": "kokoro",
+        "model_repo": "mlx-community/Kokoro-82M-bf16",
+        "voice_mode": "preset_voice",
+        "default_voice": "am_michael",
+        "default_profile_id": null,
+        "default_effect_preset": "broadcast",
+        "fallback_provider": "kokoro",
+        "fallback_voice": "am_michael",
+        "sample_rate": 24000,
+        "notes": "Default on 8 GB Mac: VoiceStudio mlx-audio Kokoro-82M-bf16 (~0.15 GB weights); falls back to local Python Kokoro with user notification if VoiceStudio is unavailable."
+      },
+      "blender_cycles_advice": "Prefer EEVEE Metal GPU for fast low-memory plates; benchmark Cycles scenes carefully on 8 GB hosts.",
+      "baseline": {
+        "measured_date": "2026-11-02",
+        "hardware": "Apple M2, 8 GB Unified RAM, macOS 26.3",
+        "source": "docs/architecture-audit.md",
+        "measurements": {
+          "render_720p30_45s": {
+            "wall_s": 22.0,
+            "peak_rss_mb": 686,
+            "mode": "--low-memory-mode"
+          }
+        }
+      }
+    },
+    "apple-silicon-16gb": {
+      "label": "16 GB Apple Silicon",
+      "nominal_ram_gb": 16,
+      "ram_min_gb": 12,
+      "ram_max_gb": null,
+      "hyperframes_low_memory_mode": false,
+      "hyperframes_workers": "auto (HyperFrames RAM auto-detect; pass --low-memory-mode or set MOTION_LAB_HOST_PROFILE=8gb to clamp to 1 worker)",
+      "heavy_reserve_gb": 2.0,
+      "kokoro_rss_approx_gb": 1.7,
+      "render_rss_approx_gb": 2.4,
+      "default_tts": {
+        "provider": "voicestudio",
+        "engine": "mlx-audio",
+        "model_id": "voxcpm2",
+        "model_repo": "mlx-community/VoxCPM2-8bit",
+        "voice_mode": "profile_or_instruct",
+        "default_voice": "am_michael",
+        "default_profile_id": "demo0001",
+        "default_effect_preset": "broadcast",
+        "fallback_provider": "kokoro",
+        "fallback_voice": "am_michael",
+        "sample_rate": 24000,
+        "tts_rss_approx_gb": 3.3,
+        "notes": "Default on 16 GB Mac: VoiceStudio mlx-audio VoxCPM2-8bit (~3.3 GB weights); falls back to local Python Kokoro (using fallback_voice) with user notification if VoiceStudio is unavailable."
+      },
+      "blender_cycles_advice": "Both EEVEE Metal (~400 MB RSS) and Cycles Metal GPU (~1.25 GB RSS) are verified on 16 GB Apple M2.",
+      "baseline": {
+        "measured_date": "2026-12-04",
+        "hardware": "Apple M2, 8 cores, 16 GB Unified RAM, macOS 15.4.1 (24E263)",
+        "toolchain": {
+          "hyperframes": "0.10.15",
+          "blender": "5.2.4 LTS",
+          "ffmpeg": "9.1",
+          "kokoro": "0.9.4",
+          "whisper_cpp": "1.9.6"
+        },
+        "measurements": {
+          "motion_quality_v1_baseline_14s_720p30": {
+            "low_memory_mode": {
+              "wall_s": 9.76,
+              "hf_s": 8.2,
+              "peak_rss_mb": 853.8,
+              "procs": 8
+            },
+            "auto_mode": {
+              "wall_s": 9.31,
+              "hf_s": 7.7,
+              "peak_rss_mb": 1741.0,
+              "procs": 23,
+              "psnr_vs_low_mem": "inf"
+            }
+          },
+          "how_cdns_45_4s_720x1280": {
+            "low_memory_mode": {
+              "wall_s": 26.73,
+              "hf_s": 25.2,
+              "peak_rss_mb": 1296.1,
+              "procs": 12
+            },
+            "auto_mode": {
+              "wall_s": 24.14,
+              "hf_s": 22.5,
+              "peak_rss_mb": 2407.8,
+              "procs": 26,
+              "psnr_avg_vs_low_mem": 56.41,
+              "psnr_min_vs_low_mem": 50.14
+            }
+          },
+          "how_muscles_grow_10s_threejs_720p30": {
+            "low_memory_mode": {
+              "wall_s": 19.93,
+              "hf_s": 16.7,
+              "peak_rss_mb": 1564.1,
+              "procs": 11
+            },
+            "auto_mode": {
+              "wall_s": 14.90,
+              "hf_s": 12.2,
+              "peak_rss_mb": 2849.0,
+              "procs": 32
+            }
+          },
+          "frame_review_how_cdns": {
+            "wall_s": 10.55,
+            "peak_rss_mb": 734.0,
+            "procs": 6
+          },
+          "kokoro_tts_169chars": {
+            "raw_venv": {
+              "wall_s": 9.45,
+              "audio_s": 10.775,
+              "peak_rss_mb": 1726.7
+            },
+            "smart_python312": {
+              "wall_s": 10.20,
+              "audio_s": 11.405,
+              "peak_rss_mb": 1618.9
+            }
+          },
+          "blender_hero_orbit_15frames_720x1280": {
+            "eevee_cold_metal_compile": {
+              "wall_s": 611.28
+            },
+            "eevee_warm_32samples": {
+              "wall_s": 16.64,
+              "blender_s": 15.42,
+              "peak_rss_mb": 395.6
+            },
+            "cycles_metal_32samples": {
+              "wall_s": 214.05,
+              "blender_s": 212.9,
+              "peak_rss_mb": 1244.6
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

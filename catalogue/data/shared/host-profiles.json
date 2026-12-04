@@ -1,0 +1,48 @@
+{
+  "id": "shared-host-profiles",
+  "name": "Dual-Device Host Profiles (8 GB & 16 GB Apple Silicon)",
+  "component_type": "shared_asset",
+  "purpose": "Single source for dual-device hardware baselines (apple-silicon-8gb and apple-silicon-16gb), HyperFrames memory-mode selection, heavy-lock headroom reserves, device-dependent default VoiceStudio TTS models (kokoro on 8 GB vs voxcpm2 on 16 GB), and cross-device composition portability limits, implemented by src/pipeline/hostprofile.py.",
+  "capabilities": [
+    "Auto-detects physical host RAM (<= 12 GB -> apple-silicon-8gb; > 12 GB -> apple-silicon-16gb) with MOTION_LAB_HOST_PROFILE override",
+    "Defines default_tts provider/model per RAM tier (VoiceStudio kokoro on 8 GB; VoiceStudio voxcpm2 on 16 GB; Kokoro fallback)",
+    "Drives HyperFrames --low-memory-mode flag policy in studio.py, render-segments.py, scene-revise.py, bakeoff.py, build-project.sh, and render.sh",
+    "Drives memory headroom warnings and profile display in session-guard.py and environment readiness checks in studio.py doctor"
+  ],
+  "location": "specs/host-profiles.json",
+  "version": "1.1.0",
+  "installation": {
+    "required": false,
+    "instructions": "Built-in specification read by src/pipeline/hostprofile.py (stdlib Python)."
+  },
+  "dependencies": [],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "json",
+    "notes": "Verified on Apple M2 16 GB (macOS 15.4.1, 2026-12-04); preserves 8 GB baseline thresholds from 2026-11-02 (apple-silicon-8gb)."
+  },
+  "documentation_urls": [
+    "ARCHITECTURE.md#host-profiles",
+    "README.md",
+    "specs/voice-presets.json"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Internal workspace specification and detector helper (src/pipeline/hostprofile.py)."
+  },
+  "security": {
+    "requires_filesystem_write": false,
+    "requires_network": false,
+    "requires_execution": true,
+    "sensitive_data_exposure": false,
+    "notes": "Reads sysctl hw.memsize / vm_stat and tool availability locally; handles PermissionError gracefully under strict sandboxes."
+  },
+  "owner": "workspace-governance",
+  "status": "experimental",
+  "approval_evidence": "Dual baseline recorded from 8 GB M2 (2026-11-02) and 16 GB M2 (2026-12-04); default_tts VoiceStudio routing added 2026-12-04.",
+  "architecture_ref": "ARCHITECTURE.md#host-profiles",
+  "last_verified": "2026-12-04",
+  "tags": ["hardware", "memory", "host-profile", "8gb", "16gb", "apple-silicon", "tts"]
+}

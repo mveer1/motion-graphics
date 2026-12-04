@@ -43,9 +43,9 @@ These notes are deliberately separate from creative principles. Paths, commands,
 
 ### MGT-003 — Rebuild narration and verify transcript text after edits
 
-- Author `research.json` `acoustic_guidance` before running `build-audio.py`.
-- Pass one explicit voice ID to `build-audio.py --voice`; do not pass a blended voice string.
-- Narration currency is fingerprinted against `audio/timeline.json` (`src/pipeline/narration.py`, `scripts/build-audio.py`): editing `src/narration.json`, voice, or speed re-synthesizes only changed scenes (archiving replaced audio under `audio/history/`); in legacy/manual workflows without currency metadata, delete stale `narration-full.wav` before rebuilding so synthesis is not skipped.
+- Author `research.json` `acoustic_guidance` and/or `project.json` `audio.voice_preset` (`specs/voice-presets.json`) before running `build-audio.py`.
+- Select a curated `voice_preset` (or pass one explicit single `--voice` ID); do not pass a blended voice string. Primary synthesis runs via VoiceStudio (`kokoro` on 8 GB hosts, `voxcpm2` on 16 GB hosts) and falls back to local Kokoro with a prominent fallback notice and `fallback_used: true` in `audio/timeline.json`.
+- Narration currency is fingerprinted against `audio/timeline.json` (`src/pipeline/narration.py`, `scripts/build-audio.py`): editing `src/narration.json`, `tts_text`, `voice_preset`, provider/model/profile, voice, or speed re-synthesizes only changed scenes (archiving replaced audio under `audio/history/`); in legacy/manual workflows without currency metadata, delete stale `narration-full.wav` before rebuilding so synthesis is not skipped.
 - Treat Whisper alignment text as timing assistance, not script truth. Check captions against the approved script and restore intended spellings when Whisper changes written numbers to digits or introduces phonetic respellings.
 
 **Former entry:** `MGL-008`. **Observed in:** `hyperframes-render-pitfalls.md`; `project-rule-of-72-2026-11-29.md`.
@@ -89,8 +89,8 @@ These notes are deliberately separate from creative principles. Paths, commands,
 
 ### MGT-007 — Respect the current owner voice constraint
 
-- Do not use the Kokoro `am_adam` voice for new films.
-- Select an allowed voice explicitly and pass it with `--voice`; do not inherit a default from an older `project.json`.
+- Do not use the Kokoro `am_adam` voice (or `am_adam` blends) for new films.
+- Use `.claude/skills/voice-director/SKILL.md` (`specs/voice-presets.json`) to pick an approved preset (`am_michael`, `af_bella`, `bf_emma`, `bm_george`, `am_echo`, `am_onyx`, or `voxcpm2` `profile_id`/`instruct` on 16 GB Macs) and record it explicitly rather than inheriting `am_adam` from an older `project.json`.
 - This is an owner-specific production constraint, not a general claim about the voice model. Change it only when the owner supersedes the ruling.
 
 **Former entry:** `MGL-018`. **Owner ruling:** `feedback-dont-use-am-adam-voice.md` (2026-11-30).

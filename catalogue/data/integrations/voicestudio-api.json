@@ -2,15 +2,15 @@
   "id": "integration-voicestudio-api",
   "name": "VoiceStudio Local HTTP Speech Synthesis API",
   "component_type": "integration",
-  "purpose": "Local REST client integration targeting VoiceStudio (mlx-audio / Kokoro-82M-bf16 on Apple Silicon MPS) with warm/cinematic DSP presets, dynamic pacing, Sanskrit IPA pronunciation, and memory unload control.",
+  "purpose": "Local REST client integration targeting VoiceStudio (mlx-audio / Kokoro-82M-bf16 on 8 GB Mac and VoxCPM2-8bit on 16 GB Mac) with preset lookup, profile_id/instruct support, automatic IPA stripping for non-Kokoro models, 24 kHz mono resampling, and memory unload control.",
   "capabilities": [
-    "HTTP POST /generate synthesis on Apple Silicon MPS via mlx-audio",
-    "Model switching via GET /engines and POST /engines/select",
-    "16-bit PCM, 24-bit PCM, and 32-bit IEEE float WAV decoding and peak-safe encoding",
+    "HTTP POST /generate synthesis on Apple Silicon MPS via mlx-audio (kokoro and voxcpm2)",
+    "Model switching and readiness checking via GET /engines, GET /models, and POST /engines/select",
+    "16-bit/24-bit PCM and 32-bit float WAV decoding, resampling to 24 kHz, and peak-safe encoding",
     "Automatic GPU/unified memory flush via POST /system/flush-memory?unload_model=true"
   ],
   "location": "src/pipeline/voicestudio.py",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "installation": {
     "required": false,
     "instructions": "Requires local VoiceStudio backend running on VOICESTUDIO_URL (default loopback port 3900)."
@@ -21,10 +21,12 @@
   "compatibility": {
     "apple_silicon_tested": true,
     "runtime": "python3.12",
-    "notes": "Tested on Apple Silicon M2 (8 GB unified RAM) against VoiceStudio 0.5.9-beta.12."
+    "notes": "Tested on Apple Silicon M2 8 GB (Kokoro-82M-bf16) and 16 GB (VoxCPM2-8bit) against VoiceStudio 0.5.9-beta.12."
   },
   "documentation_urls": [
-    "specs/voicestudio-storytelling-presets.json"
+    "specs/voicestudio-storytelling-presets.json",
+    "specs/voice-presets.json",
+    "specs/host-profiles.json"
   ],
   "licensing": {
     "spdx_identifier": "Proprietary-Workspace",
@@ -41,8 +43,8 @@
   },
   "owner": "audio-engineering",
   "status": "approved",
-  "approval_evidence": "Verified end-to-end on 87,038-word 4-part book synthesis and warm/cinematic 24-bit benchmarks on Apple M2.",
+  "approval_evidence": "Verified end-to-end against live VoiceStudio 0.5.9-beta.12 with kokoro and voxcpm2 on Apple M2 16 GB (2026-12-04).",
   "architecture_ref": "ARCHITECTURE.md#s3",
-  "last_verified": "2026-12-02",
-  "tags": ["integration", "voicestudio", "kokoro", "tts", "mlx-audio", "storytelling"]
+  "last_verified": "2026-12-04",
+  "tags": ["integration", "voicestudio", "kokoro", "voxcpm2", "tts", "mlx-audio", "storytelling"]
 }

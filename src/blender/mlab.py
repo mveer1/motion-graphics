@@ -507,12 +507,23 @@ def reset_scene():
 
 def engine_id(name):
     """'eevee' | 'cycles' | 'workbench' -> the engine identifier this Blender build exposes."""
-    items = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+    prop = bpy.types.RenderSettings.bl_rna.properties["engine"]
+    items = list(prop.enum_items.keys())
+    for c in bpy.types.RenderEngine.__subclasses__():
+        bid = getattr(c, "bl_idname", "")
+        if bid and bid not in items:
+            items.append(bid)
     wanted = {"eevee": ["BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"], "cycles": ["CYCLES"],
               "workbench": ["BLENDER_WORKBENCH"]}[name]
     for ident in wanted:
         if ident in items:
             return ident
+        # Blender 5.2 hides built-in WORKBENCH from static enum_items until assigned.
+        try:
+            bpy.context.scene.render.engine = ident
+            return ident
+        except (TypeError, ValueError, AttributeError):
+            pass
     raise RuntimeError(f"render engine '{name}' is not available in this Blender build ({', '.join(items)})")
 
 

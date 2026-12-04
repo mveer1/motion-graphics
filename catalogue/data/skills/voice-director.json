@@ -2,32 +2,35 @@
   "id": "skill-voice-director",
   "name": "Voice Director Skill",
   "component_type": "skill",
-  "purpose": "Pedagogical voice script authoring, Kokoro persona selection, multi-voice tensor blending, speech pacing, smart silence buffer insertion, and phonetic respelling for technical terms.",
+  "purpose": "Authoritative narration director for Motion Lab: selects curated voice presets (specs/voice-presets.json), resolves host-dependent VoiceStudio defaults (8 GB Mac -> kokoro, 16 GB Mac -> voxcpm2 via specs/host-profiles.json), executes synthesis via VoiceStudio primary with automatic local Kokoro fallback and mandatory user fallback notices, and governs phonetics, pacing, and silence buffers.",
   "capabilities": [
-    "Conversational narration scriptwriting",
-    "Smart text normalization for numbers, currencies, multipliers, and initialisms",
-    "Multi-voice style vector blending (am_michael + am_adam, etc.)",
-    "Calibrated genre prosody presets (documentary, conversational, storytelling, energetic)",
-    "Phonetic lexicon substitution and Markdown IPA injection",
-    "Millisecond duration timeline mapping"
+    "Authoritative voice preset selection across 8 studio genres and host RAM tiers",
+    "Host-dependent VoiceStudio routing (Kokoro-82M-bf16 on 8 GB, VoxCPM2-8bit on 16 GB)",
+    "Automatic local Kokoro fallback with prominent FALLBACK NOTICE and timeline provenance",
+    "IPA handling (stripping Kokoro IPA markup automatically on non-Kokoro engines such as voxcpm2)",
+    "Smart text normalization, silence buffers, and measured duration-first pacing"
   ],
   "location": ".claude/skills/voice-director",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "installation": {
     "required": false,
     "instructions": "Built-in workspace skill. No installation needed."
   },
   "dependencies": [
+    "tool-build-audio",
+    "integration-voicestudio-api",
     "tool-tts-pipeline",
     "skill-kokoro-smart-tts"
   ],
   "compatibility": {
     "apple_silicon_tested": true,
     "runtime": "agent-host",
-    "notes": "Directs Kokoro 0.9.4 TTS synthesis."
+    "notes": "Directs VoiceStudio (kokoro / voxcpm2) primary synthesis and Kokoro 0.9.x local fallback; avoids retired am_adam per MGT-007."
   },
   "documentation_urls": [
-    ".claude/skills/voice-director/SKILL.md"
+    ".claude/skills/voice-director/SKILL.md",
+    "specs/voice-presets.json",
+    "specs/host-profiles.json"
   ],
   "licensing": {
     "spdx_identifier": "Proprietary-Workspace",
@@ -37,15 +40,15 @@
   },
   "security": {
     "requires_filesystem_write": true,
-    "requires_network": false,
+    "requires_network": true,
     "requires_execution": true,
     "sensitive_data_exposure": false,
-    "notes": "Generates narration.json and triggers local audio synthesis."
+    "notes": "Generates/reads narration metadata and calls local loopback VoiceStudio API (127.0.0.1:3900) or offline Kokoro TTS."
   },
   "owner": "audio-engineering",
   "status": "approved",
-  "approval_evidence": "Production certified in Stage 2/3 audio pipeline.",
+  "approval_evidence": "Production certified in Stage 2/3 audio pipeline; updated 2026-12-04 for unified VoiceStudio device routing and fallback notice.",
   "architecture_ref": "ARCHITECTURE.md#s2",
-  "last_verified": "2026-10-30",
-  "tags": ["narration", "tts", "voice", "phonetics", "stage-2"]
+  "last_verified": "2026-12-04",
+  "tags": ["narration", "tts", "voice", "presets", "voicestudio", "kokoro", "voxcpm2", "stage-2"]
 }

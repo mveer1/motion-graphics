@@ -1,6 +1,6 @@
 # Motion Lab
 
-A local, low-memory pipeline that turns a project folder (`projects/<category>/<slug>/`) into narrated explainers and short-form videos on one Apple Silicon Mac. Everything runs locally: GSAP 3.12.5 and Three.js r158 are vendored in `src/studio/vendor/`, caption fonts are bundled with HyperFrames (headless Chrome) for HTML + GSAP + Three.js + SVG rendering, Kokoro speaks the narration, FFmpeg assembles the result, and scripted gates check it.
+A local, portable pipeline that turns a project folder (`projects/<category>/<slug>/`) into narrated explainers and short-form videos on Apple Silicon Macs (**8 GB** `apple-silicon-8gb` and **16 GB** `apple-silicon-16gb` baselines in `specs/host-profiles.json`). Everything runs locally: GSAP 3.12.5 and Three.js r158 are vendored in `src/studio/vendor/`, caption fonts are bundled with HyperFrames (headless Chrome) for HTML + GSAP + Three.js + SVG rendering (with offline Blender `5.2.4 LTS` 3D plates), Kokoro speaks the narration, FFmpeg assembles the result, and scripted gates check it.
 
 Evidence labels used below: **Verified** (read in the workspace), **Observed** (executed and measured on 2026-12-01 unless dated earlier), **Inferred**, **Unknown**. Historical 2026-11-02 audit evidence and Mermaid diagrams: [docs/architecture-audit.md](docs/architecture-audit.md). Business goals: [docs/VISION.md](docs/VISION.md). Hard production rules: [AGENTS.md](AGENTS.md). Design reference: [ARCHITECTURE.md](ARCHITECTURE.md) section 0. Agent entry point: [CLAUDE.md](CLAUDE.md).
 
@@ -30,7 +30,7 @@ Workspace inventory (Verified, 2026-12-01): `projects/` is grouped by category (
 | Capability catalogue (16 collections): 10 libraries, 68 effects, 60 recipes, 25 primitives, 30 compositions, 15 styles, 9 style templates, 10 project templates (3 on disk), 24 design profiles, 96 reference techniques, 64 sources, 53 skills (49 local), 45 tools, 6 agents, 6 integrations, 14 shared | Verified (`workspace-governance.py` 7/7 pass, `motion-catalogue.py validate` pass); all 15 styles and 9 style templates are `experimental` |
 | Creative-intelligence, direction & explanation layers: beat maps, style bake-off, design KB, asset engine, single-scene re-render, explanation devices (`studio-explain.js`), shot grammar & repetition QA (`studio.py direction`) | Committed in git; `tests/test-creative-intelligence.py` (61/61), `test-explanation-devices.py` (14/14), `test-direction.py` (18/18) pass |
 | Sinew fitness (`fitness*`, `body-lab`, Cobalt Sculpt 2D `2.3.0`, Three.js r158 3D `anatomy3d` `1.6.0` / `tibi3d` `0.9.0`) & Mythic Tales (`mythic-tales`, `mythic-figure-designer`, `Studio.kit.mythic` `0.5.0`, `mythic3d.py`) | Verified (`test-fitness.py` 34/34, `test-mythic.py` 7/7, `test-mythic3d.py` 6/6 [4 skipped]); `test-rig3d.py` has 24/27 passing (3 failures) |
-| Visual engines & frame rate: HyperFrames compositor, vendored Three.js r158, Blender `5.2.4 LTS` plate pipeline (`visual-director.py`), native & probed HFR (`frame-rate.py`) | Experimental; Blender `5.2.4` not installed on this Mac (`visual-director.py doctor`); `test-visual-director.py` (22/22, 1 skipped) & `test-frame-rate.py` (23/23) pass |
+| Visual engines & frame rate: HyperFrames compositor, vendored Three.js r158, Blender `5.2.4 LTS` plate pipeline (`visual-director.py`), native & probed HFR (`frame-rate.py`) | Experimental; Blender `5.2.4` installed & Metal-tested on 16 GB M2 (`visual-director.py doctor`, `test-visual-director.py` 22/22 pass; not yet benchmarked on 8 GB M2) & `test-frame-rate.py` (23/23) pass |
 | Technical, preview & editorial QA: 5 technical gates, Playwright `frame-review.py`, `studio.py script`, `motion-qa.py`, 17-criterion `creative-review.json`, read-only critic cluster (`media-critic` + 3 specialists) & `motion-graphics-learning` (`docs/motion-graphics-principles.md`) | Verified (`frame-review.py` Playwright available in `.venv`; `test-studio-runtime.py` passes) |
 | Series (`sequential` or `collection`) & video forms (`short`, `mid`, `long`) with platform/format/length enforcement and segmented render (`render-segments.py`) | Verified (`test-video-forms.py` 17/17 pass); segmented render tested on a 22 s film; **no 5–12 minute `long` film built yet** (`docs/video-forms.md`) |
 | Posters & Catalogue page: `poster.jpg` + `poster.json` inside each project/version folder (37 posters present), `out/catalogue.html` poster grid + editable Ideas sheet (`docs/project-ideas.md`) | Verified (`scripts/poster.py`, `scripts/build-catalogue.py`) |
@@ -40,17 +40,17 @@ Workspace inventory (Verified, 2026-12-01): `projects/` is grouped by category (
 
 | Layer | Tool | Version / location |
 |---|---|---|
-| Renderer | HyperFrames | `0.9.106`, global npm (`/opt/homebrew/bin/hyperframes`); Chrome in `~/.cache/hyperframes` |
-| Animation & 3D | GSAP, Three.js | GSAP `3.12.5` & Three.js `r158` vendored in `src/studio/vendor/`; runtime `Studio.version = '1.19.0'` |
-| Narration | Kokoro | `0.9.4`, Homebrew `python3.12` (`/opt/homebrew/bin/python3.12`, not `.venv`) |
-| Transcription | HyperFrames Whisper / whisper-cli | `hyperframes transcribe` + `/opt/homebrew/bin/whisper-cli` |
-| Assembly, QA | FFmpeg / ffprobe | `9.0.2` (`/opt/homebrew/bin/ffmpeg`) |
-| Acoustic QA, SFX | Earshot | `1.0.0` (`tools/earshot` submodule, installed in `.venv/bin/earshot`) |
+| Renderer | HyperFrames | `0.9.106` (8 GB host) / `0.10.15` (16 GB host), global npm (`/opt/homebrew/bin/hyperframes`); Chrome in `~/.cache/hyperframes` + `~/.cache/puppeteer` |
+| Animation & 3D | GSAP, Three.js, Blender | GSAP `3.12.5` & Three.js `r158` vendored in `src/studio/vendor/`; runtime `Studio.version = '1.19.0'`; Blender `5.2.4 LTS` (`/Users/devanshik/Applications/Blender-5.2.4.app` on 16 GB host) |
+| Narration | Kokoro | `0.9.4`, installed in both `.venv` and Homebrew `python3.12` (`/opt/homebrew/bin/python3.12`) |
+| Transcription | HyperFrames Whisper / whisper-cli | `hyperframes transcribe` (`ggml-small.en.bin`) + `/opt/homebrew/bin/whisper-cli` (`1.9.6`) + `espeak-ng` (`1.52.0`) |
+| Assembly, QA | FFmpeg / ffprobe | `9.0.2` (8 GB) / `9.1` (16 GB) at `/opt/homebrew/bin/ffmpeg` |
+| Acoustic QA, SFX | Earshot, uisfx | Earshot `1.0.0` (`tools/earshot` submodule in `.venv/bin/earshot`); `uisfx` in `.claude/skills/real-sfx/vendor/` |
 | Sound library | Openverse (keyless), Clipwing skills (`tools/clipwing-skills` submodule) | |
-| Preview browser | Playwright | Installed in `.venv` (`.venv/bin/playwright`) |
-| Python | `.venv` `3.12.16` (torch, numpy, scipy, librosa, Pillow, jsonschema, earshot, playwright) | `python3` on PATH should not be used for ML/Kokoro |
-| Node | `24.22.1` | |
-| Optional / not installed | Blender `5.2.4 LTS` (`visual-director.py install-blender`), `ruff`, `pytest` (not in `.venv`), `kokoro`/`misaki` (in Homebrew `python3.12`, not `.venv`) | |
+| Preview browser | Playwright | Installed in `.venv` (`.venv/bin/playwright`, Chromium `~/Library/Caches/ms-playwright`) |
+| Python | `.venv` `3.12.16` (torch, numpy, scipy, librosa, Pillow, jsonschema, earshot, kokoro, misaki, playwright, onnxruntime, ruff, pytest) | `/opt/homebrew/bin/python3.12` also carries core schema/TTS deps |
+| Node | `24.22.1` (8 GB) / `26.12.1` (16 GB) | |
+| Optional / not installed | `python scripts/studio.py doctor` checks host profile & dependency status live | System `python3` without `.venv` lacks ML packages |
 
 No lockfile exists. `pyproject.toml` does not declare kokoro, misaki, or playwright.
 
@@ -87,7 +87,7 @@ Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, ren
 ├── catalogue/            # data/ (16 collections) + schemas/ (12) + index.json
 ├── src/
 │   ├── studio/           # canonical runtime 1.19.0 (core, draw, type, motion, compositions, rig, film, explain, styles/, kits/, vendor/)
-│   ├── pipeline/         # projects, tts, narration, captions, direction, devices, hooks, scriptlint, style_templates, segments, tweens, framerate, hostlock, assets/
+│   ├── pipeline/         # projects, tts, narration, captions, direction, devices, hooks, scriptlint, style_templates, segments, tweens, framerate, hostlock, hostprofile, assets/
 │   ├── fitness/tibi/     # Python master for 2D Cobalt Sculpt Tibi
 │   └── blender/          # Blender plate kit (mlab.py, run_plate.py, mythic3d/)
 ├── scripts/              # 37 CLIs: studio.py, fitness*.py, visual-director.py, frame-rate.py, frame-review.py, motion-qa.py, session-guard.py, build-catalogue.py, …
@@ -111,7 +111,7 @@ Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, ren
 | `src/studio/` | canonical composition runtime (`1.19.0`) + kits (`fitness`, `mythic`) + vendored GSAP/Three.js; copied into `src/_studio/` and SHA-locked |
 | `catalogue/` + `motion-catalogue.py` | what capabilities exist (16 collections) and their approval state |
 | `scripts/build-audio.py`, `src/pipeline/tts.py` | narration synthesis and timeline (`kokoro-smart-tts-skill` opt-in via `audio.prosody`) |
-| `scripts/session-guard.py`, `src/pipeline/hostlock.py` | unified `heavy` host lock (`render`, `tts`, `analysis`) and git-worktree sessions |
+| `scripts/session-guard.py`, `src/pipeline/hostlock.py`, `src/pipeline/hostprofile.py` | unified `heavy` host lock (`render`, `tts`, `analysis`), dual 8 GB / 16 GB baseline resolution (`specs/host-profiles.json`), and git-worktree sessions |
 | `.claude/skills/video-assembler/scripts/run-qa-gates.sh` | technical QA gates (5 gates) |
 | `scripts/motion-qa.py`, `frame-review.py` | measured motion QA and Playwright preview checks |
 | `scripts/fitness.py`, `fitness-*.py`, `rig3d-*`, `anatomy3d-*` | Sinew fitness planning, dossier/review, 2D/3D rig/anatomy QA, animatic & publishing helpers |
@@ -142,7 +142,7 @@ Build behaviour to know (Verified): a render whose composition tree, assets, for
 
 ## 9. Concurrency model
 
-One heavy job at a time (permanent: VISION.md fixes the 8 GB machine). `session-guard.py` and `src/pipeline/hostlock.py` hold a single `heavy` `fcntl.flock` lock (or `msvcrt` on Windows test hosts) with a FIFO queue in one `.locks/` directory shared across every git worktree; killing a holder terminates its process tree cleanly. `studio.py build`, `build-audio.py`, `src/pipeline/tts.py`, `frame-review.py`, `visual-director.py render`, `studio.py captions --timing words`, `studio.py script --probe`, `anatomy3d-bench.py`, `rig3d-stills.py`, `rig3d-seek.py`, `fitness.py sheets`, `frame-rate.py analyse|convert`, `reference-corpus.py doctor|analyze|strip|listen`, and the render stage of `build-project.sh`/`render.sh` all acquire this host lock automatically (re-entrant under a parent holder). Parallel sessions use `session-guard.py session-start <slug>` (one git worktree per film). Parallel work helps authoring and validation, not rendering.
+One heavy job at a time across both the **8 GB** and **16 GB** Apple Silicon hosts (`specs/host-profiles.json`). `session-guard.py` and `src/pipeline/hostlock.py` hold a single `heavy` `fcntl.flock` lock (or `msvcrt` on Windows test hosts) with a FIFO queue in one `.locks/` directory shared across every git worktree; killing a holder terminates its process tree cleanly. `src/pipeline/hostprofile.py` detects physical RAM (`<= 12 GB` -> `apple-silicon-8gb`, `> 12 GB` -> `apple-silicon-16gb`, override with `MOTION_LAB_HOST_PROFILE=8gb|16gb|auto`) so 8 GB hosts pass `--low-memory-mode` (`1` worker) while 16 GB hosts use HyperFrames auto-workers unless clamped. `studio.py build`, `build-audio.py`, `src/pipeline/tts.py`, `frame-review.py`, `visual-director.py render`, `studio.py captions --timing words`, `studio.py script --probe`, `anatomy3d-bench.py`, `rig3d-stills.py`, `rig3d-seek.py`, `fitness.py sheets`, `frame-rate.py analyse|convert`, `reference-corpus.py doctor|analyze|strip|listen`, and the render stage of `build-project.sh`/`render.sh` all acquire this host lock automatically (re-entrant under a parent holder). Parallel sessions use `session-guard.py session-start <slug>` (one git worktree per film). Parallel work helps authoring and validation, not rendering.
 
 Only raw ad-hoc `hyperframes` or headless Chrome invocations executed outside those wrappers bypass the lock. Each film's `src/index.html` is a single file, so two authors cannot edit different scenes of one film without merging.
 
@@ -150,7 +150,16 @@ Only raw ad-hoc `hyperframes` or headless Chrome invocations executed outside th
 
 No paid API is called by the pipeline (Verified by grep). `src/pipeline/assets/providers/kie.py` is an opt-in paid-asset adapter, tested only against a local stub, key read from the environment. Cost is local compute and disk.
 
-Measured baseline (Observed 2026-11-02 in `docs/architecture-audit.md`): a 14 s 720p30 render took 22 s wall with a 686 MB peak across the render process tree; prior notes put Kokoro at ~1.4 GB and a 45–50 s build at 620–830 MB. Per-stage wall times and max RSS append to `logs/build-timings.jsonl`.
+Measured baselines (`specs/host-profiles.json`):
+- **8 GB M2 baseline (`apple-silicon-8gb`, Observed 2026-11-02 in `docs/architecture-audit.md`):** a 14 s 720p30 render took `22.0 s` wall with `686 MB` peak RSS under `--low-memory-mode`; prior notes put Kokoro at ~1.4 GB and 45–50 s builds at 620–830 MB. Reserve threshold: `1.5 GB`.
+- **16 GB M2 baseline (`apple-silicon-16gb`, Observed 2026-12-04, macOS 15.4.1, 8 cores, `hyperframes 0.10.15`, `ffmpeg 9.1`, `Blender 5.2.4 LTS`):**
+  - `motion-quality-v1-baseline` (14.0 s, 720p30): `--low-memory-mode` `9.76 s` wall (`853.8 MB` RSS, `8` procs) vs auto `9.31 s` (`1,741.0 MB` RSS, `23` procs; `PSNR: inf`).
+  - `how-cdns-make-internet-faster` (45.4 s, 720x1280 portrait): `--low-memory-mode` `26.73 s` wall (`1,296.1 MB` RSS, `12` procs) vs auto `24.14 s` (`2,407.8 MB` RSS, `26` procs; `PSNR avg: 56.41 min: 50.14`).
+  - `how-muscles-grow` 10 s clip (Three.js 3D, 720p30): `--low-memory-mode` `19.93 s` wall (`1,564.1 MB` RSS, `11` procs) vs auto `14.90 s` (`2,849.0 MB` RSS, `32` procs).
+  - `frame-review.py how-cdns-make-internet-faster`: `10.55 s` wall (`734.0 MB` RSS, `6` procs).
+  - Kokoro `src/pipeline/tts.py` (169 chars): raw `.venv` `9.45 s` wall (`10.775 s` audio, `1,726.7 MB` RSS); smart `python3.12` `10.20 s` wall (`11.405 s` audio, `1,618.9 MB` RSS).
+  - Blender `5.2.4 LTS` `hero-orbit` (720x1280, 15 frames, 32 samples): first-ever EEVEE Metal shader compile `611.28 s`; warm EEVEE GPU `16.64 s` wall (`395.6 MB` RSS); Cycles Metal GPU (`Apple M2 (GPU - 8 cores)`) `214.05 s` wall (`1,244.6 MB` RSS).
+Per-stage wall times and max RSS append to `logs/build-timings.jsonl`. Reserve threshold on 16 GB: `2.0 GB`.
 
 Disk (Observed 2026-12-01): repo workspace `11 GB` (`tools/` `5.6 GB`, `projects/` `2.4 GB`, `.venv` `1.3 GB`, `out/` `867 MB`, `.git` `169 MB`), plus `954 MB` in `~/.cache/hyperframes`. No automated cleanup policy exists for archives or caches.
 
@@ -164,18 +173,20 @@ Disk (Observed 2026-12-01): repo workspace `11 GB` (`tools/` `5.6 GB`, `projects
 | Measured | `motion-qa.py` (objective / measured / judgment; never a quality verdict) | Works |
 | Technical | `run-qa-gates.sh`: streams, EBU R128, black gaps, bitrate, Earshot; `--expect-width/height/fps/duration/lufs` | Works |
 | Creative & editorial | `qa/creative-review.json` (17 criteria for new films, 12 for older reviews; pass if all ≥ 3 and mean ≥ 3.5); `media-critic` cluster + `motion-graphics-learning` (`docs/motion-graphics-principles.md`) | Works; judgment is the reviewer's |
-| Tests | 15 passing suites + `test-studio-runtime.py` (11/11 Playwright OK) | `test-studio.py`, `test-audio-stack.py`, `test-rig3d.py` currently have failures (section 12 & 18) |
+| Tests | 16 passing suites (incl. `test-host-profiles.py` 7/7, `test-studio-runtime.py` 11/11, `test-visual-director.py` 22/22, `test-anatomy3d.py` 26/26) | `test-studio.py`, `test-audio-stack.py`, `test-rig3d.py`, `test-mythic3d.py`, and `test-motion-primitives.py` have known failures (sections 12 & 18) |
 
 Missing: automated audio/picture sync check, factual verification of narration, CI. Scene repetition is detected from storyboard metadata (`studio.py direction`, `src/pipeline/direction.py`), with a frame-hash helper; it is a lead for a reviewer, not a verdict.
 
 ## 12. Known limitations
 
-- `test-audio-stack.py`: Suites 1–3 pass (Openverse, `earshot 1.0.0`, `real-sfx` moment extraction/mix/critique), but Suite 4 fails because `run-qa-gates.sh` prints `[Gate 1/5]` instead of `[Gate 1/4]` and the test checks flat `out/btree-database-indexing.mp4` instead of `out/technology/btree-database-indexing/btree-database-indexing.mp4`.
-- `test-studio.py`: currently fails (5 failures, 23 errors, 1 skipped) because `CHAI` points at `masala-chai/v1-recipe` (which lacks `index.html`/`project.json`) and review tests reflect 12 vs 17 criteria.
-- `test-rig3d.py`: 24 of 27 pass, 3 failures observed (`test-anatomy3d.py` not re-run in this check).
+- `test-audio-stack.py`: fails on this host in `test_real_sfx` (`.claude/skills/real-sfx/config.json` points to `/Users/mahavir/Downloads/Repo/motion graphics/assets/audio/sfx` from the 8 GB host; Openverse requires network) and Suite 4 checks `[Gate 1/4]` vs `[Gate 1/5]` and flat `out/btree-database-indexing.mp4`.
+- `test-studio.py`: fails (71 tests run: 6 failures, 23 errors, 1 skipped) because `CHAI` points at `masala-chai/v1-recipe` (which lacks `index.html`/`project.json`) and review tests reflect 12 vs 17 criteria.
+- `test-rig3d.py`: 24 of 27 pass (3 failures; `node scripts/rig3d-check.js` exits `1`); `test-anatomy3d.py` passes (`26/26 OK`).
+- `test-mythic3d.py`: 5 of 6 pass (1 pre-existing failure in `test_marks_mounts_and_haloes`: `'aegis-fringe'`).
+- `test-motion-primitives.py`: 7 of 8 pass outside sandbox (`test_snapshots_generated` fails on fresh clones because `**/snapshots/` is gitignored and not pre-generated).
 - `workspace-governance.py` passes all 7 gates with 1 warning: `scripts/build-catalogue.py` is not registered in `catalogue/data/tools/`.
-- `ruff` and `pytest` are not installed in `.venv`, so `ruff check` did not run.
-- Blender `5.2.4` is not installed on this Mac yet (`visual-director.py doctor`), so Blender plates and `mythic3d.py` remain untested on this host.
+- `ruff` (`0.17.6`) and `pytest` (`9.2.0`) are installed in `.venv`: `src/pipeline/hostprofile.py` and `tests/test-host-profiles.py` pass clean; legacy repo scripts still carry unrelated style warnings (E702 semicolons in `bakeoff.py`, import order, etc.).
+- Blender `5.2.4 LTS` is installed and Metal-verified on the 16 GB M2 host (`visual-director.py doctor`), though a full Blender+HyperFrames film and the 8 GB M2 Blender benchmark remain open.
 - All 15 style systems, 9 style templates, and most effects/techniques are `experimental`; promotion requires render-host evidence.
 - No real 5–12 minute `long` film has been rendered end-to-end yet (`docs/video-forms.md`).
 - Google Fonts in legacy compositions or `frame-review.py --fonts google` still hit the network when used (bundled fonts + vendored GSAP/Three.js work offline).
@@ -188,7 +199,7 @@ Missing: automated audio/picture sync check, factual verification of narration, 
 | Longer videos | Worked up to 112.5 s (`type-a-url-landscape.mp4`) and 104.5 s (`bhopal-gas-tragedy`); segmented render tested on a 22 s fixture; 5–12 min `long` film unrendered |
 | 1080p / 60 fps / 4K | Defined in presets, **untested** here |
 | More complex animation | Not measured; render time is accepted by policy, memory is bounded by one worker |
-| More workers | Not supported by design (8 GB) |
+| More workers | Clamped to 1 worker on 8 GB (`--low-memory-mode`); HyperFrames auto-detects workers on 16 GB (`~25%` faster on 3D scenes at ~2.85 GB RSS) |
 | More styles / categories | Easy for categories (JSON); styles touch a record, a CSS file and tags; "what is a style" is an open decision in `TODO.md` |
 
 ## 14. Weighted architecture scorecard (2026-11-02 baseline)
@@ -213,39 +224,43 @@ Scores below reflect the `2026-11-02` baseline audit in [docs/architecture-audit
 
 ## 15. Top architectural risks
 
-1. **No pinned Python lockfile** (High): `.venv` and Homebrew `python3.12` split ML/TTS packages (`kokoro`, `misaki` outside `.venv`; `ruff`, `pytest` missing).
-2. **Test drift on refactored layouts/rubrics** (High): `test-studio.py`, `test-audio-stack.py`, and `test-rig3d.py` currently show failures against updated paths/criteria.
-3. **Unproven scale & external engines on M2** (Medium): Blender `5.2.4` is not installed/benchmarked on M2 yet, and no 5–12 min `long` film has been built end-to-end.
-4. **Experimental status across styles & kits** (Medium): all 15 styles, 9 style templates, 3D fitness kit, mythic kit, and runtime `1.19.0` features need render-host sign-off.
-5. **Disk growth with no cleanup policy** (Low): workspace is 11 GB (`tools/` 5.6 GB, `projects/` 2.4 GB, `out/` 867 MB) plus 954 MB `~/.cache/hyperframes`.
+1. **No pinned Python lockfile** (High): `.venv` and `/opt/homebrew/bin/python3.12` share core TTS/schema deps (`kokoro`, `misaki`, `jsonschema`), while `playwright`, `earshot`, `onnxruntime`, `ruff`, `pytest` live in `.venv` (`pyproject.toml` omits `kokoro`/`misaki`/`playwright`).
+2. **Test drift on refactored layouts/rubrics** (High): `test-studio.py`, `test-audio-stack.py`, `test-rig3d.py`, `test-mythic3d.py`, and `test-motion-primitives.py` (snapshot fixture) currently show failures on updated paths/criteria.
+3. **Unproven long-form scale & 8 GB Blender benchmark** (Medium): Blender `5.2.4` Metal EEVEE/Cycles is benchmarked on 16 GB M2 (`src/blender/mlab.py` updated for Blender 5.2), but not yet on 8 GB M2, and no 5–12 min `long` film has been built end-to-end.
+4. **Experimental status across styles & kits** (Medium): all 15 styles, 9 style templates, 3D fitness kit, mythic kit, and runtime `1.19.x` features need render-host sign-off.
+5. **Disk growth & machine-specific SFX config** (Low): workspace + `~/.cache` + Blender app grow unbounded (`37+ GB` free on 16 GB M2 after installs); `.claude/skills/real-sfx/config.json` still records `/Users/mahavir/...` from the 8 GB machine.
 
-## 16. Improvements implemented since 2026-11-02
-
-- **Concurrency & reliability:** unified `heavy` host lock (`session-guard.py` + `hostlock.py`) shared across worktrees and all heavy scripts; render stamps (`visuals.stamp.json`), `.partial.mp4` promotion, narration currency checks, `aresample=48000` after `loudnorm`, `logs/build-timings.jsonl`.
-- **Offline assets & fonts:** GSAP `3.12.5` and Three.js `r158` vendored in `src/studio/vendor/`; Playwright installed in `.venv` (`frame-review.py` and `test-studio-runtime.py` runnable locally).
-- **Repo hygiene & category grouping:** creative-intelligence tooling committed; `git holds the tool only` policy in `.gitignore` (`projects/`, `series/`, `out/`, `prompts/` ignored); `src/pipeline/projects.py` groups `projects/<category>/<slug>/` and `out/<category>/`.
-- **Upgrades & archive safety:** `studio.py upgrade --all` bumps runtime to `1.19.0`, re-syncs `_studio/`, regenerates entry files, and archives superseded renders (`renders/history/` & `out/<category>/archive/`).
+- **Dual-device 8 GB / 16 GB baseline & `studio.py doctor` (2026-12-04):** added `specs/host-profiles.json`, `src/pipeline/hostprofile.py`, `studio.py doctor [--json] [--strict]`, host-profile-aware HyperFrames render flags (`studio.py`, `render-segments.py`, `scene-revise.py`, `bakeoff.py`, `build-project.sh`, `render.sh`, `session-guard.py`), fixed `src/pipeline/tts.py` direct-script import shadowing (`segments.py`), and fixed Blender `5.2.4 LTS` `RenderEngine` discovery in `src/blender/mlab.py`.
 
 ## 17. Recommended future improvements
 
-In priority order: update `test-studio.py`, `test-audio-stack.py`, and fix the 3 `test-rig3d.py` failures; add a pinned requirements/lockfile and `studio.py doctor`; register `scripts/build-catalogue.py` in `catalogue/data/tools/`; install and benchmark Blender `5.2.4` on M2; render a 5–12 min `long` pilot film and review experimental styles/templates for promotion; add an automated audio/picture sync check and CI.
+In priority order: update `test-studio.py`, `test-audio-stack.py`, fix the 3 `test-rig3d.py` failures and `test-mythic3d.py` `aegis-fringe` check, make `real-sfx/config.json` portable across devices (`assets/audio/sfx`), add a pinned requirements/lockfile, register `scripts/build-catalogue.py` in `catalogue/data/tools/`, benchmark Blender `5.2.4` on the 8 GB M2 host, render a 5–12 min `long` pilot film, and add CI.
 
-## 18. Validation results (Observed 2026-12-01, Mac M2)
+## 18. Validation results
+
+**Latest verification (Observed 2026-12-04, 16 GB Apple M2, 8 cores, macOS 15.4.1):**
 
 | Check | Result |
 |---|---|
-| `test-studio-runtime` (Playwright Chromium) | **11 / 11 OK** (13.1 s) |
-| Pure-Python & CLI suites (`video-forms` 17, `short-form` 74, `explanation-devices` 14, `direction` 18, `style-templates` 35, `motion-catalogue` 16, `motion-primitives` 8, `workspace-governance` 15, `creative-intelligence` 61, `fitness` 34, `mythic` 7, `reference-corpus` 29 [1 skipped], `frame-rate` 23, `visual-director` 22 [1 skipped], `mythic3d` 6 [4 skipped]) | **All OK** |
-| `test-studio` (71 tests) | **FAIL** (5 failures, 23 errors, 1 skipped: `CHAI` points to `masala-chai/v1-recipe`, 12 vs 17 review criteria) |
-| `test-audio-stack` | **FAIL** in Suite 4 (`[Gate 1/5]` vs `[Gate 1/4]` and flat `out/btree-database-indexing.mp4` path); Suites 1–3 pass |
-| `test-rig3d` (27 tests) | **FAIL** (24 pass, 3 failures; `test-anatomy3d` not re-run in this check) |
+| `test-host-profiles` | **7 / 7 OK** |
+| `test-studio-runtime` (Playwright Chromium) | **11 / 11 OK** (`16.426 s`) |
+| `test-visual-director` (Blender `5.2.4` plates) | **22 / 22 OK** (`31.406 s`) |
+| `test-anatomy3d` (`26/26 OK`, `1307.760 s`) + `node scripts/anatomy3d-check.js` | **OK** (`rc=0`) |
+| Passing pure-Python & Playwright suites (`workspace-governance` 15, `motion-catalogue` 16, `video-forms` 17, `short-form` 74, `explanation-devices` 14, `direction` 18, `style-templates` 35, `frame-rate` 23, `fitness` 34, `reference-corpus` 29 [1 skipped], `creative-intelligence` 61, `mythic` 7) | **All OK** |
+| `test-motion-primitives` | **7 / 8 pass, 1 fail** (`test_snapshots_generated`: `snapshots/` gitignored) |
+| `test-mythic3d` | **5 / 6 pass, 1 fail** (`aegis-fringe`) |
+| `test-studio` (71 tests) | **FAIL** (6 failures, 23 errors, 1 skipped: `CHAI` -> `masala-chai/v1-recipe`, 12 vs 17 criteria) |
+| `test-audio-stack` | **FAIL** (`real-sfx` hardcoded `/Users/mahavir/...` path + offline Openverse) |
+| `test-rig3d` (27 tests) + `node scripts/rig3d-check.js` | **FAIL** (24 pass, 3 failures in `test-rig3d.py`; `rig3d-check.js` exits `1`) |
 | `motion-catalogue.py validate` | **PASS** (4 `mythic-tale` sample-checkout warnings) |
 | `workspace-governance.py` (7 gates) | **PASS** (1 warning: `scripts/build-catalogue.py` unregistered in `catalogue/data/tools/`) |
-| `ruff` | **Not run** (`ruff` not installed in `.venv`) |
+| `ruff check` on `src/pipeline/hostprofile.py`, `tests/test-host-profiles.py` | **PASS** (`All checks passed!`) |
+
+Prior 8 GB M2 baseline (`2026-12-01`): `hyperframes 0.9.106`, `ffmpeg 9.0.2`, `earshot 1.0.0`, `686 MB` render RSS baseline (`2026-11-02`, [docs/architecture-audit.md](docs/architecture-audit.md)).
 
 ## 19. Last verified date
 
-2026-12-01 (host: Apple M2, 8 GB; HyperFrames `0.9.106`; FFmpeg `9.0.2`; Earshot `1.0.0`; Python `.venv` `3.12.16`; Studio runtime `1.19.0`). Baseline architecture audit: `2026-11-02` in [docs/architecture-audit.md](docs/architecture-audit.md).
+2026-12-04 (16 GB M2 baseline: Apple M2 8-core, 16 GB RAM, macOS 15.4.1; HyperFrames `0.10.15`; FFmpeg `9.1`; Blender `5.2.4 LTS`; whisper.cpp `1.9.6`; espeak-ng `1.52.0`; Kokoro `0.9.4`; Earshot `1.0.0`; Python `.venv` `3.12.16`). Prior 8 GB M2 baseline: `2026-12-01` / `2026-11-02` in [docs/architecture-audit.md](docs/architecture-audit.md).
 
 ## 20. Major capabilities added (Nov 2026)
 
@@ -262,7 +277,7 @@ In priority order: update `test-studio.py`, `test-audio-stack.py`, and fix the 3
 
 ## Constraints worth repeating
 
-- One render at a time. Always `--low-memory-mode` and `< /dev/null`. Never run concurrent HyperFrames, headless Chrome or Kokoro jobs.
+- One heavy job at a time under `session-guard.py`. Always pass `--low-memory-mode` on `<= 8 GB` hosts (or via `MOTION_LAB_HOST_PROFILE=8gb`) and always redirect `< /dev/null` on `hyperframes render`. Never run concurrent HyperFrames, headless Chrome, Blender plate renders, or Kokoro jobs.
 - TTS only through `src/pipeline/tts.py` or `scripts/build-audio.py`.
 - Never edit `src/_studio/`; edit `src/studio/` and run `studio.py sync`.
 - Render duration is not a constraint; do not cut visual density to save time.

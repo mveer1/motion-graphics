@@ -128,12 +128,13 @@ echo "[Stage 5] Linting HyperFrames composition..."
 echo ""
 echo "[Stage 6] Rendering visual track (Headless Chrome + Metal GPU)..."
 mkdir -p "$PROJECT_DIR/renders"
-# One heavy job at a time on 8 GB: queue behind any other session's render, TTS or review (re-entrant when an ancestor holds the lock).
+# One heavy job at a time (8 GB & 16 GB host lock): queue behind any other session's render, TTS or review (re-entrant when an ancestor holds the lock).
+HF_MEM_FLAG="$(python3 "$BASE_DIR/src/pipeline/hostprofile.py" --flags 2>/dev/null || echo "--low-memory-mode")"
 python3 "$BASE_DIR/scripts/session-guard.py" run --slug "$SLUG" --cwd "$PROJECT_DIR/src" render -- \
   hyperframes render . \
   --fps 30 \
   --quality looks \
-  --low-memory-mode \
+  ${HF_MEM_FLAG:+$HF_MEM_FLAG} \
   --output ../renders/visuals.mp4 < /dev/null
 
 # ----------------------------------------------------------------------

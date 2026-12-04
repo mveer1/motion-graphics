@@ -2,7 +2,7 @@
   "id": "tool-session-guard",
   "name": "Session Guard Concurrency Coordinator",
   "component_type": "tool",
-  "purpose": "Coordinates any number of parallel project sessions (git worktrees) on one 8 GB Apple Silicon host: authoring runs in parallel, while every heavy job (Chromium render and frame-review, Kokoro TTS, reference analysis) shares one host lock and queues first-come-first-served, without compromising rendering quality.",
+  "purpose": "Coordinates any number of parallel project sessions (git worktrees) across the 8 GB and 16 GB Apple Silicon hosts: authoring runs in parallel, while every heavy job (Chromium render and frame-review, Kokoro TTS, reference analysis) shares one host lock and queues first-come-first-served, with profile-aware memory advisories via specs/host-profiles.json.",
   "capabilities": [
     "Single host lock: render, tts and analysis share one flock so a Kokoro job and a render never overlap; re-entrant for child processes",
     "First-come-first-served wait queue with queue positions, dead-waiter pruning and a configurable timeout (MOTION_LAB_LOCK_TIMEOUT)",
@@ -21,12 +21,13 @@
   "dependencies": [
     "tool-studio-cli",
     "tool-hyperframes",
-    "tool-ffmpeg"
+    "tool-ffmpeg",
+    "shared-host-profiles"
   ],
   "compatibility": {
     "apple_silicon_tested": true,
     "runtime": "python3",
-    "notes": "Uses standard library fcntl.flock on POSIX macOS; reads vm_stat and ps for the memory advisory and process-tree teardown. On Windows (test hosts only) a one-byte msvcrt lock stands in for flock and liveness uses OpenProcess; there is no memory advisory and no process-tree teardown."
+    "notes": "Uses standard library fcntl.flock on POSIX macOS; reads vm_stat, sysctl hw.memsize (via src/pipeline/hostprofile.py), and ps for the profile-aware memory advisory and process-tree teardown. Falls back cleanly if copied standalone or run on Windows test hosts."
   },
   "documentation_urls": [
     "ARCHITECTURE.md#lifecycle",
@@ -47,8 +48,8 @@
   },
   "owner": "workspace-governance",
   "status": "approved",
-  "approval_evidence": "Cross-process tests in tests/test-studio.py (SessionGuardTests): shared tts/render lock, FIFO order, dead-waiter pruning, SIGTERM teardown of a detached grandchild, worktree rescue/conflict/merge lifecycle, re-entrancy. Run on the macOS host on 2026-11-05.",
+  "approval_evidence": "Cross-process tests in tests/test-studio.py (SessionGuardTests) and live M2 16 GB verification (2026-12-04).",
   "architecture_ref": "ARCHITECTURE.md#lifecycle",
-  "last_verified": "2026-11-05",
+  "last_verified": "2026-12-04",
   "tags": ["concurrency", "locking", "parallel", "session-guard", "mutex"]
 }

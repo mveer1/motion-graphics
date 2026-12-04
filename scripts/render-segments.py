@@ -32,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+import hostprofile  # noqa: E402
 import segments as seg  # noqa: E402
 
 
@@ -60,7 +61,7 @@ def render_config(studio) -> dict:
 
 
 def run_segment(pdir: Path, entry: dict, fps: int, quality: str, a: int, b: int, out: Path) -> int:
-    cmd = ["hyperframes", "render", ".", "--composition", entry["file"], "--fps", str(fps), "--quality", quality, "--low-memory-mode",
+    cmd = ["hyperframes", "render", ".", "--composition", entry["file"], "--fps", str(fps), "--quality", quality, *hostprofile.hyperframes_render_flags(),
            "--start", f"{a / fps:.4f}", "--end", f"{b / fps:.4f}", "--output", str(out.resolve())]
     print("$", " ".join(cmd), flush=True)
     return subprocess.run(cmd, cwd=pdir / "src", stdin=subprocess.DEVNULL).returncode

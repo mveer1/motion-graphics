@@ -18,7 +18,7 @@ This skill coordinates autonomous or semi-autonomous agent sessions producing mo
 
 ## 1. Capacity: how many sessions?
 
-**There is no session limit.** Each session is a git worktree (`.worktrees/<slug>`) on its own `session/<slug>` branch, so 2, 5 or 10 sessions can all author at once. What is limited is the **heavy host**: the 8 GB Apple Silicon machine runs **one heavy job at a time**, across all sessions.
+**There is no session limit.** Each session is a git worktree (`.worktrees/<slug>`) on its own `session/<slug>` branch, so 2, 5 or 10 sessions can all author at once. What is limited is the **heavy host**: both **8 GB** and **16 GB** Apple Silicon machines run **one heavy job at a time**, across all sessions.
 
 | Work | Runs in parallel across sessions? |
 |---|---|
@@ -27,7 +27,7 @@ This skill coordinates autonomous or semi-autonomous agent sessions producing mo
 
 Sessions that need the host wait in a first-come-first-served queue and start by themselves when it frees up. A portrait render is about 100 to 120 s, so even a deep queue clears in minutes. The wait limit is `MOTION_LAB_LOCK_TIMEOUT` (default 7200 s).
 
-What actually bounds the session count is memory, not code: each agent session holds roughly 250 MB, a render about 0.8 GB and Kokoro about 1.4 GB. Check headroom any time with `python3 scripts/session-guard.py status`; it warns when less than the ~1.5 GB a Kokoro job needs is free. If it warns, close other apps (browsers, editors) before starting a heavy job. Sessions that only author cost almost nothing.
+What actually bounds heavy execution is memory headroom: on the 8 GB baseline (`apple-silicon-8gb`), each agent session holds roughly 250 MB, a `--low-memory-mode` render ~0.8 GB, Kokoro ~1.4 GB (reserve warning below `1.5 GB`). On the 16 GB baseline (`apple-silicon-16gb`), auto-mode renders reach ~1.7–2.85 GB (Three.js 3D) and Kokoro ~1.7 GB (reserve warning below `2.0 GB`). Check headroom any time with `python3 scripts/session-guard.py status` (and set `MOTION_LAB_HOST_PROFILE=8gb` to clamp a 16 GB host to single-worker mode). Sessions that only author cost almost nothing.
 
 ### Stage independence
 

@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "id": "voice-presets",
+  "name": "Motion Lab Unified Voice Presets & Device Defaults",
+  "description": "Single source of truth for narration presets, category/style-template routing, VoiceStudio (Kokoro-82M on 8 GB Mac, VoxCPM2-8bit on 16 GB Mac) parameter mapping, and local Kokoro fallback voices. Governed by .claude/skills/voice-director/SKILL.md.",
+  "voicestudio": {
+    "url_env": "VOICESTUDIO_URL",
+    "default_url": "http://127.0.0.1:3900",
+    "engine": "mlx-audio",
+    "language": "en",
+    "seed": 42,
+    "sample_rate": 24000,
+    "wav_bits": "16",
+    "request_timeout_sec": 300,
+    "health_timeout_sec": 4.0
+  },
+  "default_preset": "technical-explainer",
+  "retired_voices": [
+    "am_adam"
+  ],
+  "device_defaults": {
+    "apple-silicon-8gb": {
+      "provider": "voicestudio",
+      "engine": "mlx-audio",
+      "model_id": "kokoro",
+      "model_repo": "mlx-community/Kokoro-82M-bf16",
+      "voice_mode": "preset_voice",
+      "fallback_provider": "kokoro",
+      "fallback_voice": "am_michael"
+    },
+    "apple-silicon-16gb": {
+      "provider": "voicestudio",
+      "engine": "mlx-audio",
+      "model_id": "voxcpm2",
+      "model_repo": "mlx-community/VoxCPM2-8bit",
+      "voice_mode": "profile_or_instruct",
+      "default_profile_id": "demo0001",
+      "fallback_provider": "kokoro",
+      "fallback_voice": "am_michael"
+    }
+  },
+  "presets": {
+    "technical-explainer": {
+      "label": "Technical Explainer",
+      "description": "Clear, grounded delivery for systems, diagrams, algorithms, and science explainers.",
+      "speed": 1.12,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 300,
+      "effect_preset": "broadcast",
+      "kokoro_voice": "am_michael",
+      "voxcpm2": {
+        "profile_id": "demo0001",
+        "instruct": "male, middle-aged, moderate pitch, american accent, crisp clear technical explainer"
+      },
+      "fallback": {
+        "voice": "am_michael",
+        "smart_preset": "technical-explainer"
+      },
+      "words_per_10s_max": 30
+    },
+    "documentary": {
+      "label": "Documentary / Finance / News",
+      "description": "Deliberate, resonant authority for finance crashes, investigations, history, and news.",
+      "speed": 0.98,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 420,
+      "effect_preset": "podcast",
+      "kokoro_voice": "am_michael",
+      "voxcpm2": {
+        "profile_id": "demo0001",
+        "instruct": "male, middle-aged, low pitch, american accent, calm authoritative documentary narrator"
+      },
+      "fallback": {
+        "voice": "am_michael",
+        "smart_preset": "documentary"
+      },
+      "words_per_10s_max": 25
+    },
+    "conversational": {
+      "label": "Warm Conversational",
+      "description": "Approachable, expressive delivery for tutorials, UX walkthroughs, and everyday explainers.",
+      "speed": 1.03,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 280,
+      "effect_preset": "broadcast",
+      "kokoro_voice": "af_bella",
+      "voxcpm2": {
+        "profile_id": null,
+        "instruct": "female, young adult, moderate pitch, american accent, warm conversational guide"
+      },
+      "fallback": {
+        "voice": "af_bella",
+        "smart_preset": "conversational"
+      },
+      "words_per_10s_max": 27
+    },
+    "academic": {
+      "label": "Academic / Proof",
+      "description": "Measured, articulate scholarly delivery for mathematics, proofs, and physics.",
+      "speed": 1.05,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 340,
+      "effect_preset": "broadcast",
+      "kokoro_voice": "bf_emma",
+      "voxcpm2": {
+        "profile_id": null,
+        "instruct": "female, middle-aged, moderate pitch, british accent, calm analytical lecturer"
+      },
+      "fallback": {
+        "voice": "bf_emma",
+        "smart_preset": "technical-explainer"
+      },
+      "words_per_10s_max": 27
+    },
+    "storytelling": {
+      "label": "Storytelling / Chronicle",
+      "description": "Unfolding, atmospheric narrative pacing for history, arcs, and story-led films.",
+      "speed": 0.98,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 420,
+      "effect_preset": "warm",
+      "kokoro_voice": "bm_george",
+      "voxcpm2": {
+        "profile_id": null,
+        "instruct": "male, middle-aged, low pitch, british accent, rich narrative storyteller"
+      },
+      "fallback": {
+        "voice": "bm_george",
+        "smart_preset": "storytelling"
+      },
+      "words_per_10s_max": 24
+    },
+    "energetic": {
+      "label": "High-Momentum Short / Reel",
+      "description": "Brisk, punchy delivery for fast 9:16 short-form explainers and hooks.",
+      "speed": 1.15,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 200,
+      "effect_preset": "broadcast",
+      "kokoro_voice": "am_echo",
+      "voxcpm2": {
+        "profile_id": "demo0001",
+        "instruct": "male, young adult, moderate pitch, american accent, brisk punchy short-form host"
+      },
+      "fallback": {
+        "voice": "am_echo",
+        "smart_preset": "energetic"
+      },
+      "words_per_10s_max": 33
+    },
+    "fitness": {
+      "label": "Sinew Fitness Coach",
+      "description": "Plain-spoken, evidence-first physiology and exercise coaching (Sinew brand / Tibi).",
+      "speed": 1.05,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 280,
+      "effect_preset": "podcast",
+      "kokoro_voice": "am_michael",
+      "voxcpm2": {
+        "profile_id": "demo0001",
+        "instruct": "male, middle-aged, low pitch, american accent, plain-spoken encouraging fitness coach"
+      },
+      "fallback": {
+        "voice": "am_michael",
+        "smart_preset": "technical-explainer"
+      },
+      "words_per_10s_max": 28
+    },
+    "mythic": {
+      "label": "Mythic Tales Storyteller",
+      "description": "Reverent storyteller cadence for myths, epics, and sacred tales (pairs with specs/voicestudio-storytelling-presets.json).",
+      "speed": 1.04,
+      "inter_scene_pause_sec": 0.5,
+      "paragraph_gap_ms": 340,
+      "effect_preset": "warm",
+      "kokoro_voice": "am_onyx",
+      "voxcpm2": {
+        "profile_id": "demo0001",
+        "instruct": "male, middle-aged, low pitch, calm reverent storyteller"
+      },
+      "fallback": {
+        "voice": "bm_george",
+        "smart_preset": "storytelling"
+      },
+      "storytelling_spec": "specs/voicestudio-storytelling-presets.json",
+      "words_per_10s_max": 24
+    }
+  },
+  "category_defaults": {
+    "technology": "technical-explainer",
+    "finance": "documentary",
+    "science": "technical-explainer",
+    "history": "storytelling",
+    "mathematics": "academic",
+    "news": "documentary",
+    "fitness": "fitness",
+    "mythology": "mythic",
+    "storytelling": "storytelling"
+  },
+  "style_template_defaults": {
+    "systems-blueprint": "technical-explainer",
+    "proof-canvas": "academic",
+    "data-ledger": "documentary",
+    "chronicle": "storytelling",
+    "storybook": "storytelling",
+    "news-brief": "documentary",
+    "science-atlas": "technical-explainer",
+    "body-lab": "fitness",
+    "mythic-tale": "mythic"
+  }
+}
