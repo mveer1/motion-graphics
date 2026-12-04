@@ -195,10 +195,14 @@ class StudioCliTests(unittest.TestCase):
     def test_studio_build_plan_covers_every_format(self):
         plan = studio.build_plan(CHAI, None, None)
         stages = [s["stage"] for s in plan]
+        expected_flags = studio.host_render_flags()
         for fid, entry in (("landscape", "index.html"), ("portrait", "index.portrait.html"), ("square", "index.square.html")):
             self.assertIn(f"render:{fid}", stages)
             render = next(s for s in plan if s["stage"] == f"render:{fid}")
-            self.assertIn("--low-memory-mode", render["cmd"])
+            if "--low-memory-mode" in expected_flags:
+                self.assertIn("--low-memory-mode", render["cmd"])
+            else:
+                self.assertNotIn("--low-memory-mode", render["cmd"])
             self.assertEqual(render["cmd"][render["cmd"].index("--composition") + 1], entry)
             qa = next(s for s in plan if s["stage"] == f"qa:{fid}")
             self.assertIn("--allow-silent", qa["cmd"], "silent deliverable must not fail loudness")
@@ -1014,6 +1018,15 @@ class NarrationCurrencyTests(unittest.TestCase):
 
         fake = types.ModuleType("kokoro")
         fake.KPipeline = FakePipeline
+        import os
+
+        old_disable_vs = os.environ.get("MOTION_LAB_DISABLE_VOICESTUDIO")
+        os.environ["MOTION_LAB_DISABLE_VOICESTUDIO"] = "1"
+        self.addCleanup(
+            lambda: os.environ.__setitem__("MOTION_LAB_DISABLE_VOICESTUDIO", old_disable_vs)
+            if old_disable_vs is not None
+            else os.environ.pop("MOTION_LAB_DISABLE_VOICESTUDIO", None)
+        )
         self.addCleanup(sys.modules.pop, "kokoro", None)
         sys.modules["kokoro"] = fake
         spec = importlib.util.spec_from_file_location("build_audio", REPO_ROOT / "scripts" / "build-audio.py")

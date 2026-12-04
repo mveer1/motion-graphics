@@ -1,23 +1,25 @@
-# HyperFrames Render Profiles on Apple Silicon (M2 / 8 GB RAM)
+# HyperFrames Render Profiles on Apple Silicon (8 GB & 16 GB Baselines)
 
-HyperFrames uses headless Chrome and FFmpeg under the hood. On Apple Silicon machines with 8 GB Unified Memory, choosing the right profile prevents out-of-memory errors and optimizes render speed.
+HyperFrames uses headless Chrome and FFmpeg under the hood (`specs/host-profiles.json`, `src/pipeline/hostprofile.py`). Both **8 GB** (`apple-silicon-8gb`) and **16 GB** (`apple-silicon-16gb`) Apple Silicon M2 hosts are supported while keeping compositions portable across both.
 
 ---
 
 ## 1. Quality Presets
 
-| Quality Preset | CRF / Profile | Target Use | Render Speed (30s composition) | Memory Footprint |
+| Quality Preset | CRF / Profile | Target Use | Render Speed (30s–45s composition) | Peak RSS (8 GB `--low-memory-mode` / 16 GB auto) |
 |---|---|---|---|---|
-| `--quality draft` | CRF 28 / Fast | Rapid iteration, timing checks | ~15 – 20s | Low (<1.2 GB) |
-| `--quality looks` | CRF 16 (Default) | Standard development review | ~25 – 35s | Medium (<1.5 GB) |
-| `--quality delivery` | High bitrate | Final publication / master export | ~40 – 60s | Medium-High (<1.8 GB) |
+| `--quality draft` | CRF 28 / Fast | Rapid iteration, timing checks | ~10 – 20s | Low (<1.2 GB / ~1.7 GB) |
+| `--quality looks` | CRF 16 (Default) | Standard development review | ~22 – 27s | Medium (~0.8–1.3 GB / ~1.7–2.85 GB) |
+| `--quality delivery` | High bitrate | Final publication / master export | ~40 – 60s | Medium-High (<1.8 GB / <3.2 GB) |
 
 ---
 
-## 2. Critical Flags for 8 GB RAM
+## 2. Host-Profile Render Flags (8 GB vs 16 GB)
 
-- `--low-memory-mode`:
-  **MANDATORY.** Pins Chrome worker instances to `1` and forces screenshot capture mode. Omitting this flag on 8 GB RAM can cause Chrome to spin up 4-8 parallel workers, exhausting swap space.
+- `--low-memory-mode` (`apple-silicon-8gb` or `MOTION_LAB_HOST_PROFILE=8gb`):
+  **Mandatory on <= 8 GB hosts** (or forced via `MOTION_LAB_HOST_PROFILE=8gb` / `PRODUCER_LOW_MEMORY_MODE=1`). Pins Chrome worker instances to `1` and uses screenshot capture mode (~686 MB on 720p30 landscape, ~1.30 GB on portrait).
+- Auto-worker mode (`apple-silicon-16gb`, HyperFrames `0.10.15`):
+  Used automatically by `studio.py`, `render-segments.py`, `scene-revise.py`, `bakeoff.py`, `build-project.sh`, and `render.sh` on > 12 GB hosts. Saves ~25% on Three.js 3D renders (`14.90 s` vs `19.93 s` at `2.85 GB` vs `1.56 GB` peak RSS on 10 s 720p30) and ~10% on 45 s portrait (`24.14 s` vs `26.73 s` at `2.41 GB` vs `1.30 GB` peak RSS). Both devices keep jobs serialized behind the single `heavy` host lock (`session-guard.py`).
 - `--fps 30`:
   Standard 30 fps produces smooth motion graphics with 50% fewer frames to capture than 60 fps.
 - `--format mp4`:

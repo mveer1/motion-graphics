@@ -24,7 +24,7 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from pipeline import voicestudio as vs  # noqa: E402
+from pipeline import hostprofile, narration, voicestudio as vs  # noqa: E402
 from pipeline.hostlock import heavy_lock  # noqa: E402
 
 
@@ -53,16 +53,17 @@ def _synthesize_narration_json(args: argparse.Namespace, spec: dict[str, Any], b
     ipa = None if args.no_ipa else vs.IPACompiler(spec.get("phonetics_ipa", {}))
     pause_sec = float(preset_cfg.get("chapter_pause_s", 0.5))
 
-    vs.ensure_voicestudio_model(base_url, spec["api"]["engine"], spec["api"]["model_id"])
+    vs.ensure_voicestudio_model(base_url, spec["api"]["engine"], spec["api"]["model_id"], model_repo=spec["api"].get("model_repo"))
 
     timeline_scenes: list[dict[str, Any]] = []
     merged_parts: list[np.ndarray] = []
     cur_t = 0.0
 
+    model_id = spec["api"]["model_id"]
     for idx, sc in enumerate(scenes):
         sid = sc.get("id", f"s{idx + 1}")
         raw_txt = sc.get("text", "")
-        tts_txt, tags = vs.prepare_tts_text(raw_txt, ipa)
+        tts_txt, tags = vs.prepare_tts_text(raw_txt, ipa, model_id=model_id)
         style = vs.resolve_paragraph_style(
             raw_txt,
             tags,
@@ -74,7 +75,9 @@ def _synthesize_narration_json(args: argparse.Namespace, spec: dict[str, Any], b
             base_url,
             tts_txt,
             engine=spec["api"]["engine"],
-            voice=voice,
+            voice=voice if model_id == "kokoro" else None,
+            profile_id=(args.profile_id or "demo0001") if model_id != "kokoro" and not args.instruct else args.profile_id,
+            instruct=args.instruct if model_id != "kokoro" else None,
             language=language,
             speed=style["speed"],
             effect_preset=style["effect_preset"],
@@ -87,6 +90,9 @@ def _synthesize_narration_json(args: argparse.Namespace, spec: dict[str, Any], b
             pronounce=bool(q["pronounce"]),
         )
         samples, sr = vs.decode_wav_bytes(wav_bytes)
+        if sr != sample_rate:
+            samples = vs.resample_mono_f32(samples, sr, sample_rate)
+            sr = sample_rate
         if style["gain_db"] != 0.0 and samples.size:
             samples = samples * float(10.0 ** (style["gain_db"] / 20.0))
         scene_out = out_dir / f"{sid}.wav"
@@ -149,12 +155,29 @@ def main() -> int:
     ap.add_argument("--split-chapters", type=int, default=None, help="Split multi-chapter text every N chapters")
     ap.add_argument("--work-dir", type=Path, default=None, help="Optional chunk cache directory for resumable runs")
     ap.add_argument("--url", type=str, default=None, help="VoiceStudio base URL override")
+    ap.add_argument("--model", type=str, default=None, help="Override VoiceStudio model_id (e.g. kokoro or voxcpm2; --use-host-default picks from host profile)")
+    ap.add_argument("--use-host-default", action="store_true", help="Select VoiceStudio model from specs/host-profiles.json (kokoro on 8 GB, voxcpm2 on 16 GB)")
+    ap.add_argument("--profile-id", type=str, default=None, help="VoiceStudio profile_id (when using voxcpm2)")
+    ap.add_argument("--instruct", type=str, default=None, help="VoiceStudio voice instruction (when using voxcpm2)")
     ap.add_argument("--no-ipa", action="store_true", help="Disable Sanskrit/Indian IPA lexicon")
     ap.add_argument("--prepare-only", action="store_true", help="Print synthesis plan without calling VoiceStudio")
     ap.add_argument("--keep-loaded", action="store_true", help="Keep model loaded in memory after completion")
     args = ap.parse_args()
 
     spec = vs.load_spec(args.spec)
+    if args.use_host_default and not args.model:
+        host_tts = hostprofile.default_tts_config()
+        spec = json.loads(json.dumps(spec))
+        spec["api"]["engine"] = host_tts.get("engine", spec["api"]["engine"])
+        spec["api"]["model_id"] = host_tts.get("model_id", spec["api"]["model_id"])
+        spec["api"]["model_repo"] = host_tts.get("model_repo", spec["api"].get("model_repo"))
+    elif args.model:
+        spec = json.loads(json.dumps(spec))
+        spec["api"]["model_id"] = args.model
+        if args.model == "voxcpm2":
+            spec["api"]["model_repo"] = "mlx-community/VoxCPM2-8bit"
+        elif args.model == "kokoro":
+            spec["api"]["model_repo"] = "mlx-community/Kokoro-82M-bf16"
     if args.list_presets:
         print(json.dumps({
             "api": spec["api"],

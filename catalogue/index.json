@@ -9893,6 +9893,65 @@
         "recovery"
       ]
     },
+    "skill-session-summary": {
+      "id": "skill-session-summary",
+      "name": "Session Summary Skill",
+      "component_type": "skill",
+      "purpose": "Generates committed retrospective engineering and production session summaries in docs/sessions/ with a maintained INDEX.md pointer table covering Topics Covered, Shortcomings, Learnings, and Alternate Approaches.",
+      "capabilities": [
+        "Maintains docs/sessions/INDEX.md linking each session name to its exact YYYY-MM-DD-<slug>.md summary file",
+        "Grounds summaries in git status/diff/log and observed test or benchmark results without inventing unverified claims",
+        "Enforces four required sections (Topics Covered, Shortcomings, Learnings, Alternate Approaches) and zero-secrets hygiene",
+        "Validates index pointers, orphan files, headings, and placeholders via stdlib script session_summary.py"
+      ],
+      "location": ".claude/skills/session-summary",
+      "version": "1.0.0",
+      "installation": {
+        "required": false,
+        "instructions": "Workspace file at .claude/skills/session-summary/ (also discoverable in Antigravity via .agents/skills.json); uses stdlib Python 3."
+      },
+      "dependencies": [
+        "skill-session-handoff",
+        "skill-workspace-steward"
+      ],
+      "compatibility": {
+        "apple_silicon_tested": true,
+        "runtime": "agent-host",
+        "notes": "Host-neutral markdown and stdlib Python validator; tested on 16 GB Apple Silicon macOS."
+      },
+      "documentation_urls": [
+        ".claude/skills/session-summary/SKILL.md",
+        ".claude/skills/session-summary/references/summary-template.md",
+        ".claude/skills/session-summary/scripts/session_summary.py",
+        "docs/sessions/INDEX.md"
+      ],
+      "licensing": {
+        "spdx_identifier": "Proprietary-Workspace",
+        "status": "verified",
+        "commercial_use": true,
+        "notes": "Internal workspace skill; zero third-party dependencies."
+      },
+      "security": {
+        "requires_filesystem_write": true,
+        "requires_network": false,
+        "requires_execution": true,
+        "sensitive_data_exposure": false,
+        "notes": "Reads local git status/log and writes only to docs/sessions/; validator scans for secret patterns before commit."
+      },
+      "owner": "workspace-governance",
+      "status": "experimental",
+      "approval_evidence": "Authored and validated with session_summary.py validate --strict and workspace-governance.py on 2026-12-04.",
+      "architecture_ref": "ARCHITECTURE.md#governance",
+      "last_verified": "2026-12-04",
+      "tags": [
+        "skill",
+        "session",
+        "summary",
+        "retrospective",
+        "documentation",
+        "governance"
+      ]
+    },
     "skill-short-form": {
       "id": "skill-short-form",
       "name": "Short-Form Playbook Skill",
@@ -10291,32 +10350,35 @@
       "id": "skill-voice-director",
       "name": "Voice Director Skill",
       "component_type": "skill",
-      "purpose": "Pedagogical voice script authoring, Kokoro persona selection, multi-voice tensor blending, speech pacing, smart silence buffer insertion, and phonetic respelling for technical terms.",
+      "purpose": "Authoritative narration director for Motion Lab: selects curated voice presets (specs/voice-presets.json), resolves host-dependent VoiceStudio defaults (8 GB Mac -> kokoro, 16 GB Mac -> voxcpm2 via specs/host-profiles.json), executes synthesis via VoiceStudio primary with automatic local Kokoro fallback and mandatory user fallback notices, and governs phonetics, pacing, and silence buffers.",
       "capabilities": [
-        "Conversational narration scriptwriting",
-        "Smart text normalization for numbers, currencies, multipliers, and initialisms",
-        "Multi-voice style vector blending (am_michael + am_adam, etc.)",
-        "Calibrated genre prosody presets (documentary, conversational, storytelling, energetic)",
-        "Phonetic lexicon substitution and Markdown IPA injection",
-        "Millisecond duration timeline mapping"
+        "Authoritative voice preset selection across 8 studio genres and host RAM tiers",
+        "Host-dependent VoiceStudio routing (Kokoro-82M-bf16 on 8 GB, VoxCPM2-8bit on 16 GB)",
+        "Automatic local Kokoro fallback with prominent FALLBACK NOTICE and timeline provenance",
+        "IPA handling (stripping Kokoro IPA markup automatically on non-Kokoro engines such as voxcpm2)",
+        "Smart text normalization, silence buffers, and measured duration-first pacing"
       ],
       "location": ".claude/skills/voice-director",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "installation": {
         "required": false,
         "instructions": "Built-in workspace skill. No installation needed."
       },
       "dependencies": [
+        "tool-build-audio",
+        "integration-voicestudio-api",
         "tool-tts-pipeline",
         "skill-kokoro-smart-tts"
       ],
       "compatibility": {
         "apple_silicon_tested": true,
         "runtime": "agent-host",
-        "notes": "Directs Kokoro 0.9.4 TTS synthesis."
+        "notes": "Directs VoiceStudio (kokoro / voxcpm2) primary synthesis and Kokoro 0.9.x local fallback; avoids retired am_adam per MGT-007."
       },
       "documentation_urls": [
-        ".claude/skills/voice-director/SKILL.md"
+        ".claude/skills/voice-director/SKILL.md",
+        "specs/voice-presets.json",
+        "specs/host-profiles.json"
       ],
       "licensing": {
         "spdx_identifier": "Proprietary-Workspace",
@@ -10326,21 +10388,24 @@
       },
       "security": {
         "requires_filesystem_write": true,
-        "requires_network": false,
+        "requires_network": true,
         "requires_execution": true,
         "sensitive_data_exposure": false,
-        "notes": "Generates narration.json and triggers local audio synthesis."
+        "notes": "Generates/reads narration metadata and calls local loopback VoiceStudio API (127.0.0.1:3900) or offline Kokoro TTS."
       },
       "owner": "audio-engineering",
       "status": "approved",
-      "approval_evidence": "Production certified in Stage 2/3 audio pipeline.",
+      "approval_evidence": "Production certified in Stage 2/3 audio pipeline; updated 2026-12-04 for unified VoiceStudio device routing and fallback notice.",
       "architecture_ref": "ARCHITECTURE.md#s2",
-      "last_verified": "2026-10-30",
+      "last_verified": "2026-12-04",
       "tags": [
         "narration",
         "tts",
         "voice",
-        "phonetics",
+        "presets",
+        "voicestudio",
+        "kokoro",
+        "voxcpm2",
         "stage-2"
       ]
     },
@@ -10348,34 +10413,37 @@
       "id": "skill-voice-studio-use",
       "name": "VoiceStudio Use Skill",
       "component_type": "skill",
-      "purpose": "Documents how to use the local VoiceStudio FastAPI server (http://127.0.0.1:3900) across Motion Lab video production use cases, including exact parameters, engines, markup, pronunciation glossaries, transcription, audio tools, and 8 GB Apple Silicon memory discipline.",
+      "purpose": "Documents the local VoiceStudio FastAPI server (http://127.0.0.1:3900) API surface across Motion Lab video production, including installed Kokoro-82M-bf16 (8 GB default) and VoxCPM2-8bit (16 GB default), endpoints, markup, glossaries, ASR, and Apple Silicon memory discipline. Preset/workflow orchestration is owned by skill-voice-director.",
       "capabilities": [
-        "Engine and model pinning (mlx-audio Kokoro, OmniVoice, KittenTTS) with license and disk-readiness verification",
-        "Full POST /generate parameter and DSP effect preset configuration per Motion Lab video genre",
+        "Engine and model pinning reference (mlx-audio kokoro on 8 GB, mlx-audio voxcpm2 on 16 GB, OmniVoice, KittenTTS)",
+        "Full POST /generate parameter (voice, profile_id, instruct, wav_bits) and DSP effect preset configuration",
         "Inline pause, SSML-lite, pronunciation glossary, Misaki IPA, and client-side normalization guidance",
         "Multi-speaker dialogue, long-form audiobooks, voice profiles/design/archetypes, streaming, ASR, and audio cleanup workflows",
-        "8 GB Apple Silicon M2 memory offload, host-lock serialization, and caption markup hygiene"
+        "Apple Silicon unified memory offload, host-lock serialization, and 24 kHz mono PCM resampling hygiene"
       ],
       "location": ".claude/skills/voice-studio-use",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "installation": {
         "required": false,
         "instructions": "Built-in workspace skill. Requires VoiceStudio local backend running on http://127.0.0.1:3900 (macOS desktop app or CLI)."
       },
-      "dependencies": [],
+      "dependencies": [
+        "skill-voice-director"
+      ],
       "compatibility": {
         "apple_silicon_tested": true,
         "runtime": "agent-host",
-        "notes": "Verified against VoiceStudio 0.5.9-beta.12 (build 121639868) on Apple M2 8 GB macOS 26.3."
+        "notes": "Verified against VoiceStudio 0.5.9-beta.12 on Apple M2 8 GB and 16 GB hosts (Kokoro-82M-bf16 and VoxCPM2-8bit installed under mlx-audio)."
       },
       "documentation_urls": [
-        ".claude/skills/voice-studio-use/SKILL.md"
+        ".claude/skills/voice-studio-use/SKILL.md",
+        ".claude/skills/voice-director/SKILL.md"
       ],
       "licensing": {
         "spdx_identifier": "Proprietary-Workspace",
         "status": "verified",
         "commercial_use": true,
-        "notes": "Internal workspace-owned agent skill documenting local VoiceStudio API usage (VoiceStudio app is AGPL-3.0; mlx-community/Kokoro-82M-bf16 is Apache-2.0; k2-fsa/OmniVoice is CC-BY-NC)."
+        "notes": "Internal workspace-owned agent skill documenting local VoiceStudio API usage (VoiceStudio app is AGPL-3.0; mlx-community/Kokoro-82M-bf16 and mlx-community/VoxCPM2-8bit are Apache-2.0)."
       },
       "security": {
         "requires_filesystem_write": false,
@@ -10386,15 +10454,15 @@
       },
       "owner": "audio-engineering",
       "status": "experimental",
-      "approval_evidence": "Verified directly against VoiceStudio 0.5.9-beta.12 OpenAPI schema, backend source, and live read-only loopback endpoints on 2026-12-02.",
+      "approval_evidence": "Verified directly against VoiceStudio 0.5.9-beta.12 OpenAPI schema and live loopback endpoints (kokoro & voxcpm2) on 2026-12-04.",
       "architecture_ref": "ARCHITECTURE.md#s3",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "tags": [
         "tts",
         "voicestudio",
         "kokoro",
+        "voxcpm2",
         "mlx-audio",
-        "omnivoice",
         "audio",
         "stage-3"
       ]
@@ -10807,9 +10875,9 @@
         "tool-ffmpeg"
       ],
       "compatibility": {
-        "apple_silicon_tested": false,
+        "apple_silicon_tested": true,
         "runtime": "binary (bundled Python 3.13)",
-        "notes": "Verified on Windows 11 x64 with Intel Iris Xe (2026-11-24): EEVEE renders 720x1280 plates at about 2.9 s/frame (16 samples) after 40-70 s of shader compilation. Not yet run on the M2 render host (Metal backend for Cycles, EEVEE on Metal)."
+        "notes": "Verified on Apple M2 16 GB macOS 15.4.1 (2026-12-04): installed 5.2.4 LTS, all 4 plate templates rendered; hero-orbit 15 frames at 720x1280 ran in 16.64 s wall (395.6 MB RSS) on warm EEVEE Metal GPU (after 611.28 s first-time Metal shader compile) and 214.05 s wall (1,244.6 MB RSS) on Cycles Metal GPU (8 cores). Also verified on Windows 11 x64 Intel Iris Xe (2026-11-24). Not yet benchmarked on the 8 GB M2 host."
       },
       "documentation_urls": [
         "https://docs.blender.org/api/5.2/",
@@ -10831,9 +10899,9 @@
       },
       "owner": "video-production",
       "status": "experimental",
-      "approval_evidence": "2026-11-24, Windows host: installed 5.2.4 LTS (SHA-256 bbd78f89... matched the official list), rendered the hero-orbit plate for projects/lab-blender-hybrid (132 frames, 720x1280) and composited it in HyperFrames 0.8.226 (snapshots at 0.6, 2.2, 4.1 s show the plate under DOM text and gone after data-duration). Approval needs a render on the M2 host and one shipped film.",
+      "approval_evidence": "2026-11-24 Windows host: rendered hero-orbit (132 frames) + sample-engine-mix. 2026-12-04 Apple M2 16 GB host: installed 5.2.4 LTS (SHA-256 verified), fixed Blender 5.2 RenderEngine lookup in src/blender/mlab.py, passed test-visual-director.py (22/22) and Metal GPU EEVEE/Cycles benchmarks. Needs full film review + 8 GB check before promotion.",
       "architecture_ref": "ARCHITECTURE.md#visual-engines",
-      "last_verified": "2026-11-24",
+      "last_verified": "2026-12-04",
       "tags": [
         "3d",
         "blender",
@@ -10899,28 +10967,31 @@
       "id": "tool-build-audio",
       "name": "Audio Pipeline Batch Synthesizer CLI",
       "component_type": "tool",
-      "purpose": "Batch processes scene narration text from narration.json through Kokoro TTS and generates audio timeline manifests.",
+      "purpose": "Synthesizes scene narration from src/narration.json using host-dependent VoiceStudio defaults (kokoro on 8 GB Mac, voxcpm2 on 16 GB Mac) with automatic local Kokoro fallback, prominent fallback user notices, incremental currency caching, and timeline manifests.",
       "capabilities": [
-        "Batch TTS synthesis from scene text",
-        "Audio duration extraction and timeline anchor generation",
-        "Pause buffer concatenation"
+        "Preset & host-profile aware VoiceStudio synthesis (kokoro on 8 GB, voxcpm2 on 16 GB)",
+        "Automatic local Kokoro TTS fallback with prominent stdout/stderr FALLBACK NOTICE and timeline provenance",
+        "Incremental per-scene synthesis with audio/history/ archival",
+        "24 kHz mono PCM normalization, duration extraction, and 0.5s pause buffer concatenation"
       ],
       "location": "scripts/build-audio.py",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "installation": {
         "required": false,
-        "instructions": "Execute via python3 scripts/build-audio.py <project_name>."
+        "instructions": "Execute via python3.12 scripts/build-audio.py <project_name> [--voice-preset <id>]."
       },
       "dependencies": [
+        "integration-voicestudio-api",
         "tool-tts-pipeline"
       ],
       "compatibility": {
         "apple_silicon_tested": true,
         "runtime": "python3.12",
-        "notes": "Native Python 3.12 execution."
+        "notes": "Native Python 3.12 execution; talks to VoiceStudio on 127.0.0.1:3900 with Kokoro fallback."
       },
       "documentation_urls": [
-        "ARCHITECTURE.md#s3"
+        "ARCHITECTURE.md#s3",
+        "specs/voice-presets.json"
       ],
       "licensing": {
         "spdx_identifier": "Proprietary-Workspace",
@@ -10930,21 +11001,24 @@
       },
       "security": {
         "requires_filesystem_write": true,
-        "requires_network": false,
+        "requires_network": true,
         "requires_execution": true,
         "sensitive_data_exposure": false,
-        "notes": "Offline local TTS batch processing."
+        "notes": "Connects only to local loopback VoiceStudio server (127.0.0.1:3900) or runs offline Kokoro TTS."
       },
       "owner": "audio-engineering",
       "status": "approved",
-      "approval_evidence": "Production certified in Stage 3 speech synthesis.",
+      "approval_evidence": "Production certified in Stage 3 speech synthesis; extended 2026-12-04 for VoiceStudio primary + Kokoro fallback.",
       "architecture_ref": "ARCHITECTURE.md#s3",
-      "last_verified": "2026-10-30",
+      "last_verified": "2026-12-04",
       "tags": [
         "audio",
         "tts",
         "batch",
         "synthesis",
+        "voicestudio",
+        "kokoro",
+        "voxcpm2",
         "stage-3"
       ]
     },
@@ -11597,16 +11671,17 @@
         "Multimodal frame snapshot inspection (hyperframes snapshot)"
       ],
       "location": "/opt/homebrew/bin/hyperframes",
-      "version": "0.8.216",
+      "version": "0.10.15",
+      "version_constraints": "0.9.106 verified on 8 GB host; 0.10.15 verified on 16 GB host.",
       "installation": {
         "required": true,
-        "instructions": "Installed globally via npm install -g hyperframes."
+        "instructions": "Installed globally via npm install -g hyperframes --allow-scripts=esbuild, followed by hyperframes browser ensure."
       },
       "dependencies": [],
       "compatibility": {
         "apple_silicon_tested": true,
         "runtime": "node",
-        "notes": "Must pass --low-memory-mode to pin worker pool to 1 on Apple Silicon 8GB."
+        "notes": "Use --low-memory-mode (1 worker, screenshot capture) on <= 8 GB hosts or via MOTION_LAB_HOST_PROFILE=8gb; 0.10.15 auto-detects > 8 GB hosts (25% faster on 3D scenes at ~2.85 GB RSS)."
       },
       "documentation_urls": [
         "https://hyperframes.org"
@@ -11626,9 +11701,9 @@
       },
       "owner": "video-production",
       "status": "approved",
-      "approval_evidence": "Production certified in Stage 5, Stage 6, and Stage 9.",
+      "approval_evidence": "Verified on 8 GB M2 (0.9.106, 2026-12-01) and 16 GB M2 (0.10.15, 2026-12-04).",
       "architecture_ref": "ARCHITECTURE.md#s6",
-      "last_verified": "2026-10-30",
+      "last_verified": "2026-12-04",
       "tags": [
         "render",
         "hyperframes",
@@ -12539,7 +12614,7 @@
       "id": "tool-session-guard",
       "name": "Session Guard Concurrency Coordinator",
       "component_type": "tool",
-      "purpose": "Coordinates any number of parallel project sessions (git worktrees) on one 8 GB Apple Silicon host: authoring runs in parallel, while every heavy job (Chromium render and frame-review, Kokoro TTS, reference analysis) shares one host lock and queues first-come-first-served, without compromising rendering quality.",
+      "purpose": "Coordinates any number of parallel project sessions (git worktrees) across the 8 GB and 16 GB Apple Silicon hosts: authoring runs in parallel, while every heavy job (Chromium render and frame-review, Kokoro TTS, reference analysis) shares one host lock and queues first-come-first-served, with profile-aware memory advisories via specs/host-profiles.json.",
       "capabilities": [
         "Single host lock: render, tts and analysis share one flock so a Kokoro job and a render never overlap; re-entrant for child processes",
         "First-come-first-served wait queue with queue positions, dead-waiter pruning and a configurable timeout (MOTION_LAB_LOCK_TIMEOUT)",
@@ -12558,12 +12633,13 @@
       "dependencies": [
         "tool-studio-cli",
         "tool-hyperframes",
-        "tool-ffmpeg"
+        "tool-ffmpeg",
+        "shared-host-profiles"
       ],
       "compatibility": {
         "apple_silicon_tested": true,
         "runtime": "python3",
-        "notes": "Uses standard library fcntl.flock on POSIX macOS; reads vm_stat and ps for the memory advisory and process-tree teardown. On Windows (test hosts only) a one-byte msvcrt lock stands in for flock and liveness uses OpenProcess; there is no memory advisory and no process-tree teardown."
+        "notes": "Uses standard library fcntl.flock on POSIX macOS; reads vm_stat, sysctl hw.memsize (via src/pipeline/hostprofile.py), and ps for the profile-aware memory advisory and process-tree teardown. Falls back cleanly if copied standalone or run on Windows test hosts."
       },
       "documentation_urls": [
         "ARCHITECTURE.md#lifecycle",
@@ -12584,9 +12660,9 @@
       },
       "owner": "workspace-governance",
       "status": "approved",
-      "approval_evidence": "Cross-process tests in tests/test-studio.py (SessionGuardTests): shared tts/render lock, FIFO order, dead-waiter pruning, SIGTERM teardown of a detached grandchild, worktree rescue/conflict/merge lifecycle, re-entrancy. Run on the macOS host on 2026-11-05.",
+      "approval_evidence": "Cross-process tests in tests/test-studio.py (SessionGuardTests) and live M2 16 GB verification (2026-12-04).",
       "architecture_ref": "ARCHITECTURE.md#lifecycle",
-      "last_verified": "2026-11-05",
+      "last_verified": "2026-12-04",
       "tags": [
         "concurrency",
         "locking",
@@ -12663,7 +12739,8 @@
         "hook: score hook lines (a lint, not a view predictor) and list the formulas in specs/hook-formulas.json",
         "review: creative-review rubric with evidence and pass rule",
         "upgrade: re-sync the runtime and regenerate entry files for named projects or --all (including projects/<group>/<version>/), moving every render it supersedes to renders/history/<format>/<when>/ and its out/ copy to out/archive/, with a history.json naming the changed src/ files",
-        "renders: per-format render state (current, stale with the changed files, unstamped, missing); --archive [--unstamped] moves stale renders to history; build also archives a stale render before re-rendering it instead of overwriting it"
+        "renders: per-format render state (current, stale with the changed files, unstamped, missing); --archive [--unstamped] moves stale renders to history; build also archives a stale render before re-rendering it instead of overwriting it",
+        "doctor: inspect active host hardware profile (8 GB vs 16 GB Apple Silicon), live RAM/disk headroom, Python interpreters, system binaries, browser caches, and Blender/Earshot readiness"
       ],
       "location": "scripts/studio.py",
       "version": "1.0.0",
@@ -12677,13 +12754,14 @@
         "shared-brief-spec",
         "shared-storyboard-spec",
         "shared-format-presets",
+        "shared-host-profiles",
         "tool-hyperframes",
         "tool-ffmpeg"
       ],
       "compatibility": {
-        "apple_silicon_tested": false,
+        "apple_silicon_tested": true,
         "runtime": "python3",
-        "notes": "new/sync/formats/validate/captions/review/status and build --dry-run verified on Windows (Python 3.14). Real builds need HyperFrames + FFmpeg on the production Mac and have not been run with this tool yet."
+        "notes": "Verified on Apple M2 8 GB (2026-12-01) and 16 GB (2026-12-04) plus Windows test hosts. Selects HyperFrames render flags from specs/host-profiles.json via src/pipeline/hostprofile.py."
       },
       "documentation_urls": [
         "ARCHITECTURE.md",
@@ -12704,9 +12782,9 @@
       },
       "owner": "workspace-governance",
       "status": "experimental",
-      "approval_evidence": "tests/test-studio.py on Windows; build path unverified until a Mac render. Promote after a full build + QA run on the M2 host.",
+      "approval_evidence": "Verified across Mac M2 8 GB and 16 GB hosts (2026-12-04); doctor, validate, build_plan, and studio build flows tested.",
       "architecture_ref": "ARCHITECTURE.md#lifecycle",
-      "last_verified": "2026-10-30",
+      "last_verified": "2026-12-04",
       "tags": [
         "cli",
         "project",
@@ -13644,15 +13722,15 @@
       "id": "integration-voicestudio-api",
       "name": "VoiceStudio Local HTTP Speech Synthesis API",
       "component_type": "integration",
-      "purpose": "Local REST client integration targeting VoiceStudio (mlx-audio / Kokoro-82M-bf16 on Apple Silicon MPS) with warm/cinematic DSP presets, dynamic pacing, Sanskrit IPA pronunciation, and memory unload control.",
+      "purpose": "Local REST client integration targeting VoiceStudio (mlx-audio / Kokoro-82M-bf16 on 8 GB Mac and VoxCPM2-8bit on 16 GB Mac) with preset lookup, profile_id/instruct support, automatic IPA stripping for non-Kokoro models, 24 kHz mono resampling, and memory unload control.",
       "capabilities": [
-        "HTTP POST /generate synthesis on Apple Silicon MPS via mlx-audio",
-        "Model switching via GET /engines and POST /engines/select",
-        "16-bit PCM, 24-bit PCM, and 32-bit IEEE float WAV decoding and peak-safe encoding",
+        "HTTP POST /generate synthesis on Apple Silicon MPS via mlx-audio (kokoro and voxcpm2)",
+        "Model switching and readiness checking via GET /engines, GET /models, and POST /engines/select",
+        "16-bit/24-bit PCM and 32-bit float WAV decoding, resampling to 24 kHz, and peak-safe encoding",
         "Automatic GPU/unified memory flush via POST /system/flush-memory?unload_model=true"
       ],
       "location": "src/pipeline/voicestudio.py",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "installation": {
         "required": false,
         "instructions": "Requires local VoiceStudio backend running on VOICESTUDIO_URL (default loopback port 3900)."
@@ -13663,10 +13741,12 @@
       "compatibility": {
         "apple_silicon_tested": true,
         "runtime": "python3.12",
-        "notes": "Tested on Apple Silicon M2 (8 GB unified RAM) against VoiceStudio 0.5.9-beta.12."
+        "notes": "Tested on Apple Silicon M2 8 GB (Kokoro-82M-bf16) and 16 GB (VoxCPM2-8bit) against VoiceStudio 0.5.9-beta.12."
       },
       "documentation_urls": [
-        "specs/voicestudio-storytelling-presets.json"
+        "specs/voicestudio-storytelling-presets.json",
+        "specs/voice-presets.json",
+        "specs/host-profiles.json"
       ],
       "licensing": {
         "spdx_identifier": "Proprietary-Workspace",
@@ -13683,13 +13763,14 @@
       },
       "owner": "audio-engineering",
       "status": "approved",
-      "approval_evidence": "Verified end-to-end on 87,038-word 4-part book synthesis and warm/cinematic 24-bit benchmarks on Apple M2.",
+      "approval_evidence": "Verified end-to-end against live VoiceStudio 0.5.9-beta.12 with kokoro and voxcpm2 on Apple M2 16 GB (2026-12-04).",
       "architecture_ref": "ARCHITECTURE.md#s3",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "tags": [
         "integration",
         "voicestudio",
         "kokoro",
+        "voxcpm2",
         "tts",
         "mlx-audio",
         "storytelling"
@@ -13824,10 +13905,11 @@
         "1.14.0 (anatomy 1.4.0, Tibi 0.6.0): known limits: flat glute fan, shape-weighted effort and subdued cloth tint, solid glute cutaway, female deltoid, shoulder-ridge weights, elbow/knee/hip fold correctives; ponytail follow-through, bench arch (T3.solveArch), one bending sole and foot roll (T3.footRoll, tf key); a gate per fix",
         "1.15.0 (anatomy 1.6.0, Tibi 0.8.0, sculpt 2.2.0): shoulder girdle bones, 18 new 3D exercises and mistake variants, stations.js (layout, exercise card, captionLane, audit)",
         "1.15.1: exercise card keeps chips, cues, tip and swaps at or above 2.6% of the short side (--sn-read-floor); a card that still overflows drops trailing chips to 3, then secondary ones only; fitCard measures leaf content (the flex-grown slot made every card shrink); audit kind card-below-floor with a negative control",
-        "1.16.0 (Tibi 0.9.0): motion family 3 on the shoulder girdle: seated dumbbell overhead press, lat pulldown, pull-up, seated cable row, one-arm dumbbell row, each with a mistake variant (lower-back arch, swing-back, short range, trunk rock, torso twist); T3.girdleJoint (the joint the girdle will move to, exact), chest-frame arm solvers, a balance-solved hang, garS hand-roll branch key; rig3d-check measures reach from the moved joint and gates hand-orientation snaps"
+        "1.16.0 (Tibi 0.9.0): motion family 3 on the shoulder girdle: seated dumbbell overhead press, lat pulldown, pull-up, seated cable row, one-arm dumbbell row, each with a mistake variant (lower-back arch, swing-back, short range, trunk rock, torso twist); T3.girdleJoint (the joint the girdle will move to, exact), chest-frame arm solvers, a balance-solved hang, garS hand-roll branch key; rig3d-check measures reach from the moved joint and gates hand-orientation snaps",
+        "1.19.1 (Tibi 0.9.0): clean 3D Tibi head (head spark cone removed by default) and continuous single-mesh curved female ponytail"
       ],
       "location": "src/studio/kits/fitness",
-      "version": "1.18.0",
+      "version": "1.19.1",
       "installation": {
         "required": false,
         "instructions": "Synced into projects with the runtime (studio.py sync/upgrade); load the scripts as the fitness-explainer template does."
@@ -13917,6 +13999,62 @@
         "aspect-ratio",
         "safe-area",
         "presets"
+      ]
+    },
+    "shared-host-profiles": {
+      "id": "shared-host-profiles",
+      "name": "Dual-Device Host Profiles (8 GB & 16 GB Apple Silicon)",
+      "component_type": "shared_asset",
+      "purpose": "Single source for dual-device hardware baselines (apple-silicon-8gb and apple-silicon-16gb), HyperFrames memory-mode selection, heavy-lock headroom reserves, device-dependent default VoiceStudio TTS models (kokoro on 8 GB vs voxcpm2 on 16 GB), and cross-device composition portability limits, implemented by src/pipeline/hostprofile.py.",
+      "capabilities": [
+        "Auto-detects physical host RAM (<= 12 GB -> apple-silicon-8gb; > 12 GB -> apple-silicon-16gb) with MOTION_LAB_HOST_PROFILE override",
+        "Defines default_tts provider/model per RAM tier (VoiceStudio kokoro on 8 GB; VoiceStudio voxcpm2 on 16 GB; Kokoro fallback)",
+        "Drives HyperFrames --low-memory-mode flag policy in studio.py, render-segments.py, scene-revise.py, bakeoff.py, build-project.sh, and render.sh",
+        "Drives memory headroom warnings and profile display in session-guard.py and environment readiness checks in studio.py doctor"
+      ],
+      "location": "specs/host-profiles.json",
+      "version": "1.1.0",
+      "installation": {
+        "required": false,
+        "instructions": "Built-in specification read by src/pipeline/hostprofile.py (stdlib Python)."
+      },
+      "dependencies": [],
+      "compatibility": {
+        "apple_silicon_tested": true,
+        "runtime": "json",
+        "notes": "Verified on Apple M2 16 GB (macOS 15.4.1, 2026-12-04); preserves 8 GB baseline thresholds from 2026-11-02 (apple-silicon-8gb)."
+      },
+      "documentation_urls": [
+        "ARCHITECTURE.md#host-profiles",
+        "README.md",
+        "specs/voice-presets.json"
+      ],
+      "licensing": {
+        "spdx_identifier": "Proprietary-Workspace",
+        "status": "verified",
+        "commercial_use": true,
+        "notes": "Internal workspace specification and detector helper (src/pipeline/hostprofile.py)."
+      },
+      "security": {
+        "requires_filesystem_write": false,
+        "requires_network": false,
+        "requires_execution": true,
+        "sensitive_data_exposure": false,
+        "notes": "Reads sysctl hw.memsize / vm_stat and tool availability locally; handles PermissionError gracefully under strict sandboxes."
+      },
+      "owner": "workspace-governance",
+      "status": "experimental",
+      "approval_evidence": "Dual baseline recorded from 8 GB M2 (2026-11-02) and 16 GB M2 (2026-12-04); default_tts VoiceStudio routing added 2026-12-04.",
+      "architecture_ref": "ARCHITECTURE.md#host-profiles",
+      "last_verified": "2026-12-04",
+      "tags": [
+        "hardware",
+        "memory",
+        "host-profile",
+        "8gb",
+        "16gb",
+        "apple-silicon",
+        "tts"
       ]
     },
     "shared-mythic-figures-3d": {
@@ -14276,10 +14414,11 @@
         "1.15.1: exercise-card fit (stations.js): reading text never below 2.6% of the short side, chips drop before text shrinks (prime movers kept), fit measures content not the flex slot; audit reports card-below-floor",
         "1.16.0: Tibi 0.9.0 (garS hand-roll branch), 3D exercise family 3 on the shoulder girdle (overhead press, lat pulldown, pull-up, seated cable row, one-arm row and their mistake variants); anatomy 1.6.0 and sculpt 2.2.0 unchanged",
         "1.17.0: reference-backlog techniques: Studio.fx.flash, Studio.fx.containerTransform, Studio.type.scramble, Studio.type.strike / strikeCorrect, caption lane 'subject' (cue.anchor; storyboard caption_anchor); checks in tests/studio-runtime/backlog-techniques.html, frame review in tests/reference-derived/flash-and-container and scramble-strike-caption; fitness kit unchanged",
-        "1.18.0: explanation devices in studio-explain.js, one per narrator job (specs/explanation-devices.json): comp.equation, comp.slider, comp.tracePair, comp.simulation (+ simulationScript), comp.barRace, comp.progression, comp.copySlot, comp.ui widgets, comp.headline pair/build, space.tour, fx.dip; each keeps its state in one seek-safe proxy value; checks in tests/studio-runtime/explain-devices.html, golden scenes with frame review in tests/reference-derived/explain-*; fitness kit unchanged"
+        "1.18.0: explanation devices in studio-explain.js, one per narrator job (specs/explanation-devices.json): comp.equation, comp.slider, comp.tracePair, comp.simulation (+ simulationScript), comp.barRace, comp.progression, comp.copySlot, comp.ui widgets, comp.headline pair/build, space.tour, fx.dip; each keeps its state in one seek-safe proxy value; checks in tests/studio-runtime/explain-devices.html, golden scenes with frame review in tests/reference-derived/explain-*; fitness kit unchanged",
+        "1.19.1: Tibi 3D clean head silhouette (head spark cone opt-in via o.spark only) and continuous single-piece lofted female ponytail mesh smoothly deformed along ponyTip.quaternion"
       ],
       "location": "src/studio",
-      "version": "1.18.0",
+      "version": "1.19.1",
       "installation": {
         "required": false,
         "instructions": "python3 scripts/studio.py sync <slug> copies it into projects/<slug>/src/_studio/ with studio.lock.json."
@@ -14326,14 +14465,14 @@
       "id": "shared-video-spec",
       "name": "Motion Lab Production Specification (project.json)",
       "component_type": "shared_asset",
-      "purpose": "JSON Schema (v2) for projects/<slug>/project.json: template, style system, delivery formats with sizes and safe areas, fps, duration, quality, timing source (narration, music or fixed), audio settings (narration optional, licensed music, SFX, captions, loudness target) and runtime version. Projects without project.json remain legacy single-format explainers.",
+      "purpose": "JSON Schema (v2) for projects/<slug>/project.json: template, style system, delivery formats with sizes and safe areas, fps, duration, quality, timing source (narration, music or fixed), audio settings (voice_preset, VoiceStudio provider/model/profile_id/instruct/effect_preset, fallback controls, licensed music, SFX, captions, loudness target) and runtime version. Projects without project.json remain legacy single-format explainers.",
       "capabilities": [
         "Machine validation for multi-format project configuration",
         "Aspect-ratio aware delivery (16:9, 9:16, 1:1) with safe areas",
-        "Explicit audio decisions instead of narration-by-default"
+        "Explicit voice preset and VoiceStudio/fallback audio configuration"
       ],
       "location": "specs/video-spec.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "installation": {
         "required": false,
         "instructions": "Stored in specs/video-spec.json."
@@ -14345,7 +14484,8 @@
         "notes": "Draft-07 standard schema."
       },
       "documentation_urls": [
-        "specs/video-spec.json"
+        "specs/video-spec.json",
+        "specs/voice-presets.json"
       ],
       "licensing": {
         "spdx_identifier": "Proprietary-Workspace",
@@ -14362,9 +14502,9 @@
       },
       "owner": "video-production",
       "status": "experimental",
-      "approval_evidence": "v2 rewritten 2026-10-30; validated against projects/masala-chai/v1-recipe/project.json and template project files. v1 was not referenced by any project file.",
+      "approval_evidence": "v2 rewritten 2026-10-30; extended 2026-12-04 with optional audio voice_preset and VoiceStudio fields.",
       "architecture_ref": "ARCHITECTURE.md#video-spec",
-      "last_verified": "2026-10-30",
+      "last_verified": "2026-12-04",
       "tags": [
         "schema",
         "spec",
@@ -14457,6 +14597,62 @@
         "schema",
         "visual-plan",
         "json-schema"
+      ]
+    },
+    "shared-voice-presets": {
+      "id": "shared-voice-presets",
+      "name": "Unified Voice Presets & Device TTS Defaults",
+      "component_type": "shared_asset",
+      "purpose": "Single source of truth for narration voice presets (technical-explainer, documentary, conversational, academic, storytelling, energetic, fitness, mythic), category and style-template defaults, device-dependent VoiceStudio defaults (apple-silicon-8gb -> kokoro, apple-silicon-16gb -> voxcpm2), and local Kokoro fallback voices.",
+      "capabilities": [
+        "Maps video categories and style templates to curated narration presets",
+        "Resolves VoiceStudio model defaults per host RAM tier (kokoro vs voxcpm2)",
+        "Maintains retired voice rules (am_adam) and Kokoro fallback persona mappings"
+      ],
+      "location": "specs/voice-presets.json",
+      "version": "1.0.0",
+      "installation": {
+        "required": false,
+        "instructions": "Stored in specs/voice-presets.json; consumed by src/pipeline/narration.py and src/pipeline/voicestudio.py."
+      },
+      "dependencies": [
+        "shared-host-profiles",
+        "shared-voicestudio-storytelling-presets"
+      ],
+      "compatibility": {
+        "apple_silicon_tested": true,
+        "runtime": "json",
+        "notes": "Verified against VoiceStudio 0.5.9-beta.12 (Kokoro-82M-bf16 on 8 GB and VoxCPM2-8bit on 16 GB) and local Kokoro fallback."
+      },
+      "documentation_urls": [
+        ".claude/skills/voice-director/SKILL.md",
+        ".claude/skills/voice-director/references/voices.md"
+      ],
+      "licensing": {
+        "spdx_identifier": "Proprietary-Workspace",
+        "status": "verified",
+        "commercial_use": true,
+        "notes": "Internal workspace voice preset specification."
+      },
+      "security": {
+        "requires_filesystem_write": false,
+        "requires_network": false,
+        "requires_execution": false,
+        "sensitive_data_exposure": false,
+        "notes": "Static preset metadata only; zero secrets."
+      },
+      "owner": "audio-engineering",
+      "status": "experimental",
+      "approval_evidence": "Created 2026-12-04 alongside host-profile default_tts routing; pending full-film studio build verification.",
+      "architecture_ref": "ARCHITECTURE.md#s2",
+      "last_verified": "2026-12-04",
+      "tags": [
+        "audio",
+        "tts",
+        "presets",
+        "voicestudio",
+        "kokoro",
+        "voxcpm2"
       ]
     },
     "shared-voicestudio-storytelling-presets": {

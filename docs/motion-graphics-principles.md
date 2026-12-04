@@ -1,3 +1,4 @@
+
 # Motion Graphics Principles
 
 The compact source of truth for reusable narrative, visual, audio, and quality principles learned from reviews, owner rulings, and verified retrospectives. Maintained by [`motion-graphics-learning`](../.claude/skills/motion-graphics-learning/SKILL.md).

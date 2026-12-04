@@ -1,0 +1,49 @@
+{
+  "id": "shared-voice-presets",
+  "name": "Unified Voice Presets & Device TTS Defaults",
+  "component_type": "shared_asset",
+  "purpose": "Single source of truth for narration voice presets (technical-explainer, documentary, conversational, academic, storytelling, energetic, fitness, mythic), category and style-template defaults, device-dependent VoiceStudio defaults (apple-silicon-8gb -> kokoro, apple-silicon-16gb -> voxcpm2), and local Kokoro fallback voices.",
+  "capabilities": [
+    "Maps video categories and style templates to curated narration presets",
+    "Resolves VoiceStudio model defaults per host RAM tier (kokoro vs voxcpm2)",
+    "Maintains retired voice rules (am_adam) and Kokoro fallback persona mappings"
+  ],
+  "location": "specs/voice-presets.json",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Stored in specs/voice-presets.json; consumed by src/pipeline/narration.py and src/pipeline/voicestudio.py."
+  },
+  "dependencies": [
+    "shared-host-profiles",
+    "shared-voicestudio-storytelling-presets"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "json",
+    "notes": "Verified against VoiceStudio 0.5.9-beta.12 (Kokoro-82M-bf16 on 8 GB and VoxCPM2-8bit on 16 GB) and local Kokoro fallback."
+  },
+  "documentation_urls": [
+    ".claude/skills/voice-director/SKILL.md",
+    ".claude/skills/voice-director/references/voices.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Internal workspace voice preset specification."
+  },
+  "security": {
+    "requires_filesystem_write": false,
+    "requires_network": false,
+    "requires_execution": false,
+    "sensitive_data_exposure": false,
+    "notes": "Static preset metadata only; zero secrets."
+  },
+  "owner": "audio-engineering",
+  "status": "experimental",
+  "approval_evidence": "Created 2026-12-04 alongside host-profile default_tts routing; pending full-film studio build verification.",
+  "architecture_ref": "ARCHITECTURE.md#s2",
+  "last_verified": "2026-12-04",
+  "tags": ["audio", "tts", "presets", "voicestudio", "kokoro", "voxcpm2"]
+}

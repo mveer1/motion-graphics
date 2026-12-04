@@ -48,10 +48,12 @@ Remotion and Revideo render React/TSX components in headless Chrome, the same pi
 | Install-time / import-time code | Portable archive; no installer hooks. Started with `--factory-startup`, so no user add-ons or startup scripts run. |
 | Network and telemetry | None in headless rendering. The installer downloads only from download.blender.org over HTTPS. |
 | Pinning | Exact version 5.2.4 with SHA-256 per platform in `specs/visual-engines.json` (copied from the official `blender-5.2.4.sha256`); `install-blender` refuses a mismatched archive. A different Blender version changes every plate's fingerprint. |
-| Fit with the 8 GB M2 | Only through the host render lock (one heavy job at a time). EEVEE by default; Cycles on Metal for glass and caustics. Plates are rendered once and cached by fingerprint, so a film re-render does not re-run Blender. Peak memory on the M2: **not measured yet**. |
+| Fit with 8 GB / 16 GB M2 | Runs through the single `heavy` host render lock (one heavy job at a time). EEVEE Metal GPU by default; Cycles Metal for glass and caustics. Plates are rendered once and cached by fingerprint, so a film re-render does not re-run Blender. **Measured on 16 GB M2 (2026-12-04):** warm EEVEE `395.6 MB` peak RSS, Cycles Metal `1,244.6 MB` RSS; **8 GB M2 not measured yet**. |
 | Determinism | Seeds from the plan, `lab.rng()` only, baked simulations, pinned version, `Standard` view transform. The plate lint rejects module-level random, wall-clock time and text objects. |
 
-**Measured on this Windows host (Intel Iris Xe, 16 GB), 2026-11-24:** first EEVEE render compiles shaders in 40-70 s; a 720x1280 frame at 16 samples takes about 2.9 s; a 4.4 s portrait plate (132 frames) took 6.4 min in Blender. HyperFrames 0.8.226 seeked the H.264 plate frame-accurately under DOM text and hid it after `data-duration` (snapshots at 0.6, 2.2 and 4.1 s).
+**Measured on Windows (Intel Iris Xe, 16 GB, 2026-11-24):** first EEVEE render compiles shaders in 40-70 s; a 720x1280 frame at 16 samples takes about 2.9 s; a 4.4 s portrait plate (132 frames) took 6.4 min in Blender. HyperFrames 0.8.226 seeked the H.264 plate frame-accurately under DOM text and hid it after `data-duration` (snapshots at 0.6, 2.2 and 4.1 s).
+
+**Measured on Apple M2 16 GB (macOS 15.4.1, Blender 5.2.4 LTS, 2026-12-04):** `hero-orbit` (720x1280, 32 samples, 15 frames) took `611.28 s` on first-ever EEVEE Metal shader compilation; warm EEVEE GPU ran in `16.64 s` wall (`15.42 s` Blender, `395.6 MB` peak RSS) and Cycles Metal GPU (`Apple M2 (GPU - 8 cores)`) ran in `214.05 s` wall (`212.9 s` Blender, `1,244.6 MB` peak RSS). Requires the Blender 5.2 `RenderEngine` lookup fix in `src/blender/mlab.py`.
 
 ## Remotion: decision held (blocked)
 
@@ -90,6 +92,6 @@ Manim is recorded as `proposed` (`catalogue/data/tools/manim.json`) and not inst
 ## Open items
 
 - **Sample film, 2026-11-24 (Windows host):** `projects/sample-engine-mix` ("How Light Bends", 24 s portrait) combines all three engines: a Blender `light-shafts` plate under the hook title, a HyperFrames Snell's-law diagram, a Three.js prism with labels tracked from 3D anchors, and a Blender glass-lens plate under a counter. The plates took 6.6 and 12 min in Blender; the film passed the QA gates (720 frames, no black frames). The test found and fixed three kit problems: EEVEE refraction flags, the world-volume fog that blocks sun light, and face-on light shafts. Two problems are still open: `studio.py build` cannot start `hyperframes` on Windows (it is a `.cmd` shim, so the stages after `plates` ran by hand), and `hyperframes render` there fell back to system fonts where `snapshot` used the bundled ones.
-- Render a plate and a full film on the M2 host; measure peak memory and seconds per frame for EEVEE and Cycles on Metal; then decide promotion from `experimental`.
+- Benchmark a full plate + HyperFrames film on the **8 GB** M2 host as well as finishing a full hybrid film on the 16 GB M2 host before promoting Blender 5.2.4 from `experimental`.
 - Alpha plates (`plate-over`, VP9 WebM) are verified through HyperFrames on Windows only.
 - Asset sources for Blender (HDRIs, textures, models): only open-licensed sources with recorded licences (for example CC0 libraries) through `workspace-steward`; none is wired in yet. Plates are procedural today.

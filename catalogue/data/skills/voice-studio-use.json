@@ -2,34 +2,37 @@
   "id": "skill-voice-studio-use",
   "name": "VoiceStudio Use Skill",
   "component_type": "skill",
-  "purpose": "Documents how to use the local VoiceStudio FastAPI server (http://127.0.0.1:3900) across Motion Lab video production use cases, including exact parameters, engines, markup, pronunciation glossaries, transcription, audio tools, and 8 GB Apple Silicon memory discipline.",
+  "purpose": "Documents the local VoiceStudio FastAPI server (http://127.0.0.1:3900) API surface across Motion Lab video production, including installed Kokoro-82M-bf16 (8 GB default) and VoxCPM2-8bit (16 GB default), endpoints, markup, glossaries, ASR, and Apple Silicon memory discipline. Preset/workflow orchestration is owned by skill-voice-director.",
   "capabilities": [
-    "Engine and model pinning (mlx-audio Kokoro, OmniVoice, KittenTTS) with license and disk-readiness verification",
-    "Full POST /generate parameter and DSP effect preset configuration per Motion Lab video genre",
+    "Engine and model pinning reference (mlx-audio kokoro on 8 GB, mlx-audio voxcpm2 on 16 GB, OmniVoice, KittenTTS)",
+    "Full POST /generate parameter (voice, profile_id, instruct, wav_bits) and DSP effect preset configuration",
     "Inline pause, SSML-lite, pronunciation glossary, Misaki IPA, and client-side normalization guidance",
     "Multi-speaker dialogue, long-form audiobooks, voice profiles/design/archetypes, streaming, ASR, and audio cleanup workflows",
-    "8 GB Apple Silicon M2 memory offload, host-lock serialization, and caption markup hygiene"
+    "Apple Silicon unified memory offload, host-lock serialization, and 24 kHz mono PCM resampling hygiene"
   ],
   "location": ".claude/skills/voice-studio-use",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "installation": {
     "required": false,
     "instructions": "Built-in workspace skill. Requires VoiceStudio local backend running on http://127.0.0.1:3900 (macOS desktop app or CLI)."
   },
-  "dependencies": [],
+  "dependencies": [
+    "skill-voice-director"
+  ],
   "compatibility": {
     "apple_silicon_tested": true,
     "runtime": "agent-host",
-    "notes": "Verified against VoiceStudio 0.5.9-beta.12 (build 121639868) on Apple M2 8 GB macOS 26.3."
+    "notes": "Verified against VoiceStudio 0.5.9-beta.12 on Apple M2 8 GB and 16 GB hosts (Kokoro-82M-bf16 and VoxCPM2-8bit installed under mlx-audio)."
   },
   "documentation_urls": [
-    ".claude/skills/voice-studio-use/SKILL.md"
+    ".claude/skills/voice-studio-use/SKILL.md",
+    ".claude/skills/voice-director/SKILL.md"
   ],
   "licensing": {
     "spdx_identifier": "Proprietary-Workspace",
     "status": "verified",
     "commercial_use": true,
-    "notes": "Internal workspace-owned agent skill documenting local VoiceStudio API usage (VoiceStudio app is AGPL-3.0; mlx-community/Kokoro-82M-bf16 is Apache-2.0; k2-fsa/OmniVoice is CC-BY-NC)."
+    "notes": "Internal workspace-owned agent skill documenting local VoiceStudio API usage (VoiceStudio app is AGPL-3.0; mlx-community/Kokoro-82M-bf16 and mlx-community/VoxCPM2-8bit are Apache-2.0)."
   },
   "security": {
     "requires_filesystem_write": false,
@@ -40,8 +43,8 @@
   },
   "owner": "audio-engineering",
   "status": "experimental",
-  "approval_evidence": "Verified directly against VoiceStudio 0.5.9-beta.12 OpenAPI schema, backend source, and live read-only loopback endpoints on 2026-12-02.",
+  "approval_evidence": "Verified directly against VoiceStudio 0.5.9-beta.12 OpenAPI schema and live loopback endpoints (kokoro & voxcpm2) on 2026-12-04.",
   "architecture_ref": "ARCHITECTURE.md#s3",
-  "last_verified": "2026-12-02",
-  "tags": ["tts", "voicestudio", "kokoro", "mlx-audio", "omnivoice", "audio", "stage-3"]
+  "last_verified": "2026-12-04",
+  "tags": ["tts", "voicestudio", "kokoro", "voxcpm2", "mlx-audio", "audio", "stage-3"]
 }

@@ -36,7 +36,7 @@ Two tracks share one toolchain (details: `ARCHITECTURE.md` section 0):
 5. `creative-director` runs the style bake-off on the anchor beat and records the design profile. A beat that cannot be pictured goes back to the story-writer. **Gate:** `qa/story-review.json` says `complete`. `studio.py validate` warns when it is missing, not complete, or the story changed after sign-off.
 
 *Phase 3: audio, visuals and sound, as one loop.* The steps run in order within each pass, never in parallel: visuals are timed to measured speech, and TTS, Whisper and frame review share the host lock. Only timing-independent scaffolding (layouts, components, assets) may be written while audio synthesizes.
-6. **Audio:** `voice-director` adds respellings and sets voice and speed. `build-audio.py` synthesizes and measures. `studio.py captions <slug> --timing words` writes word-timed captions, the caption design (preset from the style, a lane and size per section, emphasised numbers) and `audio/words.json`; the `caption-designer` skill and `docs/caption-design.md` say how to style and place them, and the story-writer marks a scene `caption_lane: upper` when its lower third is busy. `beatmap.py storyboard <slug>` re-derives scene times from the measured audio.
+6. **Audio:** `voice-director` is the authoritative skill for voice preset selection (`specs/voice-presets.json`), device defaults (`8 GB -> kokoro`, `16 GB -> voxcpm2` via `specs/host-profiles.json`), respellings, and speed. `build-audio.py` synthesizes via VoiceStudio first, falls back to local Python Kokoro (`src/pipeline/tts.py`) on failure with a mandatory user-facing fallback notice (`fallback_used: true` in `audio/timeline.json`), and measures durations. `studio.py captions <slug> --timing words` writes word-timed captions, the caption design (preset from the style, a lane and size per section, emphasised numbers) and `audio/words.json`; the `caption-designer` skill and `docs/caption-design.md` say how to style and place them, and the story-writer marks a scene `caption_lane: upper` when its lower third is busy. `beatmap.py storyboard <slug>` re-derives scene times from the measured audio.
 7. **Visuals:** `src/index.html` on the vendored runtime (`src/_studio/`, synced from `src/studio/`; never edit the copy).
    - **Engine per scene first** (`visual-director` subagent/skill): HyperFrames is the compositor and the default; Three.js in the page for stylised 3D; a Blender plate (`scripts/visual-director.py`, `visual-plan.json`) only for light transport, volumetrics, simulations or real camera depth. Plates render under the host lock and never carry text.
    - Compose each format with `--u`, `--safe-*`, `#root[data-format]` rules and `Studio.pick`, never hard-coded pixel sizes.
@@ -63,7 +63,7 @@ Two tracks share one toolchain (details: `ARCHITECTURE.md` section 0):
 Every explainer video produced in this repository must follow the phased lifecycle defined in `ARCHITECTURE.md`:
 1. **Stage 0 (Research & Investigation):** Research the technical domain, verify formulas/algorithms, formulate visual metaphors, and produce both `projects/<project_name>/research.json` (validated against `specs/research-spec.json` via `scripts/validate-research.py`) and `projects/<project_name>/research.md`. **Never** write scripts before validating the research dossier.
 2. **Stage 1 & 2 (Storyboarding & Voice Script):** Generate `narration.json` using the `voice-director` skill and phonetic respellings.
-3. **Stage 3 (Speech Synthesis & Measurement):** Synthesize voice clips with `src/pipeline/tts.py` and measure exact millisecond durations via `ffprobe` to build the timeline map.
+3. **Stage 3 (Speech Synthesis & Measurement):** Synthesize voice clips with `scripts/build-audio.py` (VoiceStudio primary: `kokoro` on 8 GB Mac, `voxcpm2` on 16 GB Mac; automatic `src/pipeline/tts.py` Kokoro fallback with user notice) and measure exact millisecond durations via `ffprobe` to build the timeline map.
 4. **Stage 4 (Motion Graphics Composition):** Search the capability catalogue (`scripts/motion-catalogue.py search`) via `motion-library-guide` to select approved capability recipes and verify dependency states, then author `src/index.html` using GSAP 3 timelines anchored to measured timestamps (`motion-graphics-designer` skill). Adopt off-white / light backgrounds with warm, vibrant, high-contrast colors by default. Strictly enforce the **Anti-Laziness Mandate**: zero static visual freezes while narration speaks.
 5. **Stage 4B (Sound Design & Foley Choreography):** Extract animation moments from `src/index.html` via `from_hyperframes.py`, source CC0 assets via `scripts/sfx-openverse.py` or synthesize micro-SFX via `.venv/bin/earshot sfx render`, plan cues with `suggest_cues.py`, render `audio/sfx-track.wav` with `real-sfx mix.py`, and prepare a verified instrumental, length-matched background music bed (`audio/bgm.wav`) via the `bg-music` skill to hook viewer attention.
 6. **Stage 5–6 (Lint & Render):** Lint with `hyperframes lint`, render visuals non-interactively with `hyperframes render --low-memory-mode < /dev/null`.
@@ -94,13 +94,14 @@ Specialized skills are available under `.claude/skills/`:
 - **`epic-design`**: Cinematic 2.5D pseudo-3D staging, 6-layer depth system (`data-depth="0"` to `"5"` with standardized parallax/scale/blur tokens), hero-companion spatial hierarchy, and directional clip-path transitions without WebGL.
 - **`collage-design`**: Procedural mixed-media collage styling (torn paper deckle edges via SVG `feTurbulence`, blueprint grids, cut masking tape, halftone patterns) rasterized natively via headless Chromium.
 - **`algorithmic-art`**: Generative and algorithmic art systems (flow fields, attractors, shaders) adapted for deterministic HyperFrames rendering.
-- **`voice-director`**: Kokoro voice personas, speech pacing, silence buffers, and phonetic pronunciations.
+- **`voice-director`**: Authoritative owner of voice presets (`specs/voice-presets.json`), host-dependent VoiceStudio defaults (`8 GB -> kokoro`, `16 GB -> voxcpm2`), VoiceStudio primary -> local Kokoro fallback execution with mandatory fallback notice, speech pacing, silence buffers, and phonetic pronunciations.
 - **`bg-music`**: Selects, screens for zero vocals/words, trims/cuts/crossfade-merges, and loudness-normalizes background music beds (`audio/bgm.wav`) by project theme and exact duration.
 - **`real-sfx`**: Sound design and foley placement for motion graphics; extracts cues from HyperFrames compositions (`from_hyperframes.py`), maps visual events to real recordings, and renders balanced SFX audio tracks.
 - **`earshot`**: Acoustic verification, sync measurement, loudness/spectral checks, and procedural sound synthesis (`earshot forge`/`sfx`).
 - **`video-assembler`**: Render profiles, low-memory management, multi-track FFmpeg multiplexing, and automated QA gates.
 - **`frame-rate`**: 30 fps to 60 fps or higher. A studio project is re-rendered natively at the new rate after `scripts/frame-rate.py audit <slug>` (30 fps video layers, moves that still strobe at the target rate, stepped motion, page motion blur; `--apply` sets `project.json` `fps`). Any other finished film is interpolated per frame pair (copy, blend or FFmpeg motion-compensated) from a leave-one-out probe on the film itself (`analyse`, `convert`, `verify`, `sheet`). The probe takes the analysis lock and conversion the render lock. Never deliver an interpolated studio film when a native render is possible.
 - **`motion-graphics-learning` & `docs/motion-graphics-principles.md`**: Distills consolidated `media-critic` reports (`projects/**/qa/media-review/media-review.json`) into `docs/motion-graphics-principles.md` (craft/narrative principles `MGL-*`), paired with `docs/motion-graphics-technical-reference.md` (repo/runtime/workflow reference `MGT-*`). All production agents should consult both docs alongside phase rules.
+- **`session-summary` & `docs/sessions/INDEX.md`**: Writes and validates committed retrospective session summaries (`Topics Covered`, `Shortcomings`, `Learnings`, `Alternate Approaches`) under `docs/sessions/` after each completed work session.
 
 ---
 
@@ -116,11 +117,11 @@ Specialized skills are available under `.claude/skills/`:
 ---
 
 ## 4. Hardware & Memory Management (CRITICAL)
-- **Host Specs:** Apple M2, 8 GB Unified RAM, macOS 26.3.
+- **Host Baselines (`specs/host-profiles.json`, `src/pipeline/hostprofile.py`):** Dual-device Apple Silicon baseline supporting both **8 GB** (`apple-silicon-8gb`, M2 8 GB) and **16 GB** (`apple-silicon-16gb`, M2 8 cores, 16 GB) hosts. Compositions must remain portable within the 8 GB ceiling (`<= 1.5 GB` per-worker Chromium budget, `<= 1M` polys in default Blender plates, segmented render above `180 s`). Override detection anytime with `MOTION_LAB_HOST_PROFILE=8gb|16gb|auto` and inspect with `python scripts/studio.py doctor`.
 - **Rules:**
-  - **NEVER** run parallel rendering commands or multiple headless Chrome instances.
-  - **ALWAYS** pass `--low-memory-mode` to `hyperframes render` to pin the worker count to 1 and use screenshot capture.
-  - **NON-INTERACTIVE RENDER INVARIANT:** Always execute `hyperframes render` with stdin redirected: `< /dev/null` (e.g., `hyperframes render . --fps 30 --quality looks --low-memory-mode --output ../renders/visuals.mp4 < /dev/null`) to prevent the interactive rating survey prompt from blocking autonomous execution.
+  - **NEVER** run parallel heavy jobs (HyperFrames renders, headless Chrome batches, Kokoro TTS, Blender renders): `session-guard.py` and `hostlock.py` serialize heavy work on BOTH 8 GB and 16 GB hosts.
+  - **HyperFrames memory flag:** On `<= 8 GB` hosts (or with `MOTION_LAB_HOST_PROFILE=8gb`), ALWAYS pass `--low-memory-mode` to pin the worker count to 1 and use screenshot capture; `studio.py`, `render-segments.py`, `scene-revise.py`, `bakeoff.py`, `build-project.sh`, and `render.sh` do this automatically via `hostprofile.py` (`apple-silicon-8gb` -> `--low-memory-mode`, `apple-silicon-16gb` -> HyperFrames RAM auto-detect).
+  - **NON-INTERACTIVE RENDER INVARIANT:** Always execute `hyperframes render` with stdin redirected: `< /dev/null` (e.g., `hyperframes render . --fps 30 --quality looks --low-memory-mode --output ../renders/visuals.mp4 < /dev/null` on 8 GB hosts) to prevent the interactive rating survey prompt from blocking autonomous execution.
   - **RENDER TIME IS NOT A CONSTRAINT (ANTI-LAZINESS DIRECTIVE):** Apple Silicon M2 memory management rules are strictly about **concurrency and worker limits** to prevent RAM exhaustion. **Render duration is NOT a constraint — time is not a concern.** Whether rendering takes 30 seconds or 3 minutes is completely acceptable. Agents must **NEVER** hold back on visual richness, animation density, kinetic choreography, or multi-step evolutions out of fear of render time or hardware warnings. The framework must NOT be lazy.
   - **Python Environment:** Always invoke `python3.12` (or rely on auto-delegating wrappers) for ML/TTS and schema validation.
   - **Supported Aspect Ratios & Formats:**
@@ -134,12 +135,16 @@ Specialized skills are available under `.claude/skills/`:
 
 ## 5. TTS & Narration Engine
 - Do **not** call the legacy `/opt/homebrew/bin/kokoro-tts` script directly because it fails on `kokoro 0.9.x`'s generator return type.
-- **ALWAYS** invoke the verified wrapper at `src/pipeline/tts.py`.
-- **Audio Output:** 24 kHz mono PCM WAV.
+- **ALWAYS** route project narration through `scripts/build-audio.py` (or `scripts/session-guard.py audio <slug>`) and single clips through `.claude/skills/voice-director/scripts/synth-and-measure.py` or `src/pipeline/tts.py`.
+- **Host-Dependent Primary Provider (VoiceStudio `127.0.0.1:3900`):**
+  - **8 GB Mac (`apple-silicon-8gb`):** VoiceStudio `mlx-audio` / `kokoro` (`mlx-community/Kokoro-82M-bf16`).
+  - **16 GB Mac (`apple-silicon-16gb`):** VoiceStudio `mlx-audio` / `voxcpm2` (`mlx-community/VoxCPM2-8bit`) using `profile_id` and/or `instruct`.
+- **Automatic Kokoro Fallback + Mandatory Notification:** If VoiceStudio is offline/unavailable (and `--no-fallback` is not set), synthesis falls back to local Python Kokoro (`src/pipeline/tts.py`), logs a `FALLBACK NOTICE`, writes `fallback_used: true` in `audio/timeline.json`, and agents must inform the user.
+- **Audio Output:** 24 kHz 16-bit mono PCM WAV (resampled automatically if an engine emits 48 kHz).
 - Always measure the synthesized audio's duration with `ffprobe` before coding keyframe timestamps in GSAP.
 - Insert a 0.5s pause buffer (`pause.wav`) between scene audio clips to prevent abrupt speech transitions.
-- Available voices: `af_bella` (warm/conversational), `am_michael` (documentary), `af_sarah` (academic), `bm_george` / `bf_emma` (British academic), or blends in `.claude/skills/voice-director/references/voices.md` (`am_adam` is retired for new films per `docs/motion-graphics-technical-reference.md` `MGT-007`).
-- Standard speech pacing is **1.15x speed** (configurable via `--speed <float>`).
+- Choose presets from `specs/voice-presets.json` (`technical-explainer`, `documentary`, `conversational`, `academic`, `storytelling`, `energetic`, `fitness`, `mythic`) and single voice IDs such as `am_michael`, `af_bella`, `bf_emma`, `bm_george`, `am_echo`, `am_onyx` (`am_adam` and blends are retired per `MGT-003` and `MGT-007`).
+- Standard preset speeds range from **0.98x to 1.15x** (configurable via `--speed <float>` or `--voice-preset <id>`).
 
 ---
 

@@ -977,7 +977,7 @@ def validate_project(pdir: Path) -> Report:
         elif f["width"] * f["height"] > 1920 * 1080:
             rep.warn(f"format {f['id']} is above 1080p; check memory on the 8 GB host (render one format at a time).")
     if project["fps"] == 60:
-        rep.note("60 fps doubles frames to capture; keep --low-memory-mode and render formats sequentially.")
+        rep.note("60 fps doubles frames to capture; keep sequential format renders (and --low-memory-mode / MOTION_LAB_HOST_PROFILE=8gb on the 8 GB host).")
     style = records.get("styles", {}).get(project["style"])
     if not style:
         rep.error(f"style '{project['style']}' is not registered (catalogue/data/styles/).")
@@ -1102,6 +1102,13 @@ def validate_project(pdir: Path) -> Report:
 
     audio = project["audio"]
     if audio["narration"]:
+        if audio.get("voice") == "am_adam":
+            rep.warn("audio.voice is 'am_adam', which is retired for new films (docs/motion-graphics-technical-reference.md MGT-007); choose another voice or voice_preset.")
+        if audio.get("voice_preset"):
+            vp_spec = pipeline_module("narration").load_voice_presets()
+            known_vp = set((vp_spec.get("presets") or {}).keys()) | {"warm", "cinematic", "dynamic"}
+            if audio["voice_preset"] not in known_vp:
+                rep.warn(f"audio.voice_preset '{audio['voice_preset']}' is not in specs/voice-presets.json.")
         if project["timing"]["source"] != "narration":
             rep.warn("Narration is on but timing.source is not 'narration'; scene times may drift from speech.")
         if not (pdir / "src" / "narration.json").exists():
@@ -1114,7 +1121,12 @@ def validate_project(pdir: Path) -> Report:
                          "if scene timing moves; run `python scripts/build-audio.py " + pdir.name + "` first and re-time the cues in src/.")
         tl_path = pdir / "audio" / "timeline.json"
         if tl_path.exists():
-            total = load_json(tl_path).get("total_duration_sec") or load_json(tl_path).get("duration_sec")
+            tl_data = load_json(tl_path)
+            if tl_data.get("fallback_used"):
+                rep.warn("audio/narration-full.wav was synthesized via local Kokoro fallback ("
+                         + (tl_data.get("fallback_reason") or "VoiceStudio unavailable")
+                         + "); notify the user or re-run `python scripts/build-audio.py " + pdir.name + "` with VoiceStudio running.")
+            total = tl_data.get("total_duration_sec") or tl_data.get("duration_sec")
             if total and float(total) > project["duration_sec"] + 1e-3:
                 rep.error(f"narration runs {float(total):.2f}s but duration_sec is {project['duration_sec']}s; the mux cuts the speech at "
                           f"duration_sec. Raise duration_sec or shorten the script.")
@@ -1499,7 +1511,16 @@ def log_build_timings(slug: str, stages: List[Dict[str, Any]], ok: bool) -> None
 def narration_args(project: Dict[str, Any]) -> Dict[str, Any]:
     """project.json's narration settings as keyword arguments for narration.resolve_request."""
     a = project["audio"]
-    return {"voice": a.get("voice"), "speed": a.get("speed"), "prosody": a.get("prosody"), "preset": a.get("prosody_preset")}
+    args: Dict[str, Any] = {
+        "voice": a.get("voice"),
+        "speed": a.get("speed"),
+        "prosody": a.get("prosody"),
+        "preset": a.get("prosody_preset"),
+    }
+    for k in ("provider", "model", "voice_preset", "profile_id", "instruct", "effect_preset", "fallback_voice", "allow_fallback"):
+        if k in a:
+            args[k] = a[k]
+    return args
 
 
 def render_segments_config() -> Dict[str, Any]:
@@ -1564,15 +1585,32 @@ def build_plan(pdir: Path, quality: Optional[str], only: Optional[List[str]]) ->
     steps.append({"stage": "formats", "cmd": [sys.executable, "scripts/studio.py", "formats", pdir.name], "cwd": "."})
     steps.append({"stage": "validate", "cmd": [sys.executable, "scripts/studio.py", "validate", pdir.name], "cwd": "."})
     if project["audio"]["narration"]:
+        a = project["audio"]
         narr = [sys.executable, "scripts/build-audio.py", pdir.name]
-        if project["audio"].get("voice"):
-            narr += ["--voice", project["audio"]["voice"]]
-        if project["audio"].get("speed"):
-            narr += ["--speed", f"{project['audio']['speed']:g}"]
-        if project["audio"].get("prosody"):
-            narr += ["--prosody", project["audio"]["prosody"]]
-        if project["audio"].get("prosody_preset"):
-            narr += ["--preset", project["audio"]["prosody_preset"]]
+        if a.get("voice_preset"):
+            narr += ["--voice-preset", a["voice_preset"]]
+        if a.get("provider"):
+            narr += ["--provider", a["provider"]]
+        if a.get("model"):
+            narr += ["--model", a["model"]]
+        if a.get("profile_id"):
+            narr += ["--profile-id", a["profile_id"]]
+        if a.get("instruct"):
+            narr += ["--instruct", a["instruct"]]
+        if a.get("effect_preset"):
+            narr += ["--effect-preset", a["effect_preset"]]
+        if a.get("fallback_voice"):
+            narr += ["--fallback-voice", a["fallback_voice"]]
+        if a.get("allow_fallback") is False:
+            narr += ["--no-fallback"]
+        if a.get("voice"):
+            narr += ["--voice", a["voice"]]
+        if a.get("speed"):
+            narr += ["--speed", f"{a['speed']:g}"]
+        if a.get("prosody"):
+            narr += ["--prosody", a["prosody"]]
+        if a.get("prosody_preset"):
+            narr += ["--preset", a["prosody_preset"]]
         # skipped only when audio/timeline.json records the current script, voice, speed and prosody (see run_build_plan)
         steps.append({"stage": "narration", "cmd": narr, "cwd": ".", "narration_args": narration_args(project)})
     if plan_has_plates(pdir):
@@ -1589,7 +1627,7 @@ def build_plan(pdir: Path, quality: Optional[str], only: Optional[List[str]]) ->
         # render to a partial file and rename it on success, so a killed render never leaves a truncated visuals.mp4
         partial = f"../renders/{fid}/{PARTIAL_NAME}"
         inputs = render_inputs(pdir, entry)
-        render_cmd = ["hyperframes", "render", ".", "--composition", entry["file"], "--fps", str(project["fps"]), "--quality", q, "--low-memory-mode", "--output", partial]
+        render_cmd = ["hyperframes", "render", ".", "--composition", entry["file"], "--fps", str(project["fps"]), "--quality", q, *host_render_flags(), "--output", partial]
         render_cwd = rel(pdir / "src")
         if uses_segments(project):
             # a long film renders in checkpointed segments that are joined into the same partial file
@@ -2592,6 +2630,22 @@ STYLE_HANDLERS = {
 
 
 # --------------------------------------------------------------------------- status
+def _hostprofile():
+    src = str(REPO_ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from pipeline import hostprofile
+    return hostprofile
+
+
+def host_render_flags() -> List[str]:
+    return _hostprofile().hyperframes_render_flags()
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    return _hostprofile().run_doctor(REPO_ROOT, json_out=args.json, strict=args.strict)
+
+
 def cmd_status(args: argparse.Namespace) -> int:
     pdir = project_dir(args.slug)
     studio = (pdir / "project.json").exists()
@@ -2752,12 +2806,17 @@ def main() -> int:
     sp.add_argument("slug", nargs="?")
     sp.add_argument("--strict", action="store_true", help="Exit 1 when there are warnings (one project only)")
 
+    dp = sub.add_parser("doctor", help="Inspect host hardware profile (8 GB vs 16 GB), RAM, dependencies and tools")
+    dp.add_argument("--json", action="store_true", help="Emit JSON report")
+    dp.add_argument("--strict", action="store_true", help="Exit 1 if core render dependencies are missing")
+
     args = parser.parse_args()
     handlers = {
         "series": cmd_series, "style": cmd_style, "script": cmd_script, "direction": cmd_direction, "hook": cmd_hook, "words": cmd_words,
         "new": cmd_new, "sync": cmd_sync, "formats": cmd_formats, "validate": cmd_validate,
         "renders": cmd_renders, "upgrade": cmd_upgrade,
         "build": cmd_build, "captions": cmd_captions, "review": cmd_review, "status": cmd_status, "poster": cmd_poster,
+        "doctor": cmd_doctor,
     }
     if args.command not in handlers:
         parser.print_help()

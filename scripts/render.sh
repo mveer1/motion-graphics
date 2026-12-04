@@ -32,12 +32,13 @@ echo "[1/4] Linting HyperFrames composition..."
 
 # 2. Render visuals
 echo "[2/4] Rendering visual track (HyperFrames)..."
-# One heavy job at a time on 8 GB: queue behind any other session's render, TTS or review (re-entrant when an ancestor holds the lock).
+# One heavy job at a time (8 GB & 16 GB host lock): queue behind any other session's render, TTS or review (re-entrant when an ancestor holds the lock).
+HF_MEM_FLAG="$(python3 "$BASE_DIR/src/pipeline/hostprofile.py" --flags 2>/dev/null || echo "--low-memory-mode")"
 python3 "$BASE_DIR/scripts/session-guard.py" run --slug "$PROJECT_NAME" --cwd "$PROJECT_DIR/src" render -- \
   hyperframes render . \
   --fps 30 \
   --quality looks \
-  --low-memory-mode \
+  ${HF_MEM_FLAG:+$HF_MEM_FLAG} \
   --output ../renders/visuals.mp4 < /dev/null
 
 # 3. Assemble audio & video

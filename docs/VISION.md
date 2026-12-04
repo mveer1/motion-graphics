@@ -31,7 +31,7 @@ A video is shipped once it is rendered in the format of its type: portrait for a
 
 ## Constraints
 
-- **Hardware:** we are staying on the current 8 GB Apple Silicon M2 machine for the foreseeable future. The one-render-at-a-time rule therefore remains a permanent constraint, not a temporary one.
+- **Hardware:** both **8 GB** and **16 GB** Apple Silicon M2 machines are active workstations (`specs/host-profiles.json`). Compositions must stay portable within the 8 GB floor (<= 1.5 GB per-worker footprint, <= 1M polys in default Blender scenes), and the one-heavy-job-at-a-time lock (`session-guard.py`) remains permanent on both hosts.
 
 ## Non-goals
 

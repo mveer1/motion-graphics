@@ -1,0 +1,59 @@
+{
+  "id": "skill-session-summary",
+  "name": "Session Summary Skill",
+  "component_type": "skill",
+  "purpose": "Generates committed retrospective engineering and production session summaries in docs/sessions/ with a maintained INDEX.md pointer table covering Topics Covered, Shortcomings, Learnings, and Alternate Approaches.",
+  "capabilities": [
+    "Maintains docs/sessions/INDEX.md linking each session name to its exact YYYY-MM-DD-<slug>.md summary file",
+    "Grounds summaries in git status/diff/log and observed test or benchmark results without inventing unverified claims",
+    "Enforces four required sections (Topics Covered, Shortcomings, Learnings, Alternate Approaches) and zero-secrets hygiene",
+    "Validates index pointers, orphan files, headings, and placeholders via stdlib script session_summary.py"
+  ],
+  "location": ".claude/skills/session-summary",
+  "version": "1.0.0",
+  "installation": {
+    "required": false,
+    "instructions": "Workspace file at .claude/skills/session-summary/ (also discoverable in Antigravity via .agents/skills.json); uses stdlib Python 3."
+  },
+  "dependencies": [
+    "skill-session-handoff",
+    "skill-workspace-steward"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "agent-host",
+    "notes": "Host-neutral markdown and stdlib Python validator; tested on 16 GB Apple Silicon macOS."
+  },
+  "documentation_urls": [
+    ".claude/skills/session-summary/SKILL.md",
+    ".claude/skills/session-summary/references/summary-template.md",
+    ".claude/skills/session-summary/scripts/session_summary.py",
+    "docs/sessions/INDEX.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "Proprietary-Workspace",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Internal workspace skill; zero third-party dependencies."
+  },
+  "security": {
+    "requires_filesystem_write": true,
+    "requires_network": false,
+    "requires_execution": true,
+    "sensitive_data_exposure": false,
+    "notes": "Reads local git status/log and writes only to docs/sessions/; validator scans for secret patterns before commit."
+  },
+  "owner": "workspace-governance",
+  "status": "experimental",
+  "approval_evidence": "Authored and validated with session_summary.py validate --strict and workspace-governance.py on 2026-12-04.",
+  "architecture_ref": "ARCHITECTURE.md#governance",
+  "last_verified": "2026-12-04",
+  "tags": [
+    "skill",
+    "session",
+    "summary",
+    "retrospective",
+    "documentation",
+    "governance"
+  ]
+}

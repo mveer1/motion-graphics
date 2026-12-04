@@ -116,22 +116,28 @@ def blender_candidates() -> List[Path]:
         out.append(Path(on_path))
     root = install_root()
     system = platform.system()
-    if system == "Windows":
-        out += sorted(root.glob("blender-*/blender.exe"), reverse=True)
-        pf = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Blender Foundation"
-        out += sorted(pf.glob("Blender*/blender.exe"), reverse=True)
-    elif system == "Darwin":
-        out += sorted(root.glob("Blender*.app/Contents/MacOS/Blender"), reverse=True)
-        out.append(Path("/Applications/Blender.app/Contents/MacOS/Blender"))
-    else:
-        out += sorted(root.glob("blender-*/blender"), reverse=True)
+    try:
+        if system == "Windows":
+            out += sorted(root.glob("blender-*/blender.exe"), reverse=True)
+            pf = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Blender Foundation"
+            out += sorted(pf.glob("Blender*/blender.exe"), reverse=True)
+        elif system == "Darwin":
+            out += sorted(root.glob("Blender*.app/Contents/MacOS/Blender"), reverse=True)
+            out.append(Path("/Applications/Blender.app/Contents/MacOS/Blender"))
+        else:
+            out += sorted(root.glob("blender-*/blender"), reverse=True)
+    except PermissionError:
+        pass
     return out
 
 
 def find_blender(explicit: Optional[str] = None) -> Optional[Path]:
     for cand in ([Path(explicit)] if explicit else []) + blender_candidates():
-        if cand.is_file():
-            return cand
+        try:
+            if cand.is_file():
+                return cand
+        except PermissionError:
+            continue
     return None
 
 

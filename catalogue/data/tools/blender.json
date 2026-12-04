@@ -19,9 +19,9 @@
     "tool-ffmpeg"
   ],
   "compatibility": {
-    "apple_silicon_tested": false,
+    "apple_silicon_tested": true,
     "runtime": "binary (bundled Python 3.13)",
-    "notes": "Verified on Windows 11 x64 with Intel Iris Xe (2026-11-24): EEVEE renders 720x1280 plates at about 2.9 s/frame (16 samples) after 40-70 s of shader compilation. Not yet run on the M2 render host (Metal backend for Cycles, EEVEE on Metal)."
+    "notes": "Verified on Apple M2 16 GB macOS 15.4.1 (2026-12-04): installed 5.2.4 LTS, all 4 plate templates rendered; hero-orbit 15 frames at 720x1280 ran in 16.64 s wall (395.6 MB RSS) on warm EEVEE Metal GPU (after 611.28 s first-time Metal shader compile) and 214.05 s wall (1,244.6 MB RSS) on Cycles Metal GPU (8 cores). Also verified on Windows 11 x64 Intel Iris Xe (2026-11-24). Not yet benchmarked on the 8 GB M2 host."
   },
   "documentation_urls": [
     "https://docs.blender.org/api/5.2/",
@@ -43,9 +43,9 @@
   },
   "owner": "video-production",
   "status": "experimental",
-  "approval_evidence": "2026-11-24, Windows host: installed 5.2.4 LTS (SHA-256 bbd78f89... matched the official list), rendered the hero-orbit plate for projects/lab-blender-hybrid (132 frames, 720x1280) and composited it in HyperFrames 0.8.226 (snapshots at 0.6, 2.2, 4.1 s show the plate under DOM text and gone after data-duration). Approval needs a render on the M2 host and one shipped film.",
+  "approval_evidence": "2026-11-24 Windows host: rendered hero-orbit (132 frames) + sample-engine-mix. 2026-12-04 Apple M2 16 GB host: installed 5.2.4 LTS (SHA-256 verified), fixed Blender 5.2 RenderEngine lookup in src/blender/mlab.py, passed test-visual-director.py (22/22) and Metal GPU EEVEE/Cycles benchmarks. Needs full film review + 8 GB check before promotion.",
   "architecture_ref": "ARCHITECTURE.md#visual-engines",
-  "last_verified": "2026-11-24",
+  "last_verified": "2026-12-04",
   "tags": [
     "3d",
     "blender",

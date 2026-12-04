@@ -255,7 +255,7 @@ PLAN_STEPS = [
     ("2 Research", "technical-researcher + references/research-protocol.md: research.json (pipeline dossier, validate-research.py) AND research/dossier.json (claims, grades, sources verified via Europe PMC or the publisher). Gate: fitness.py dossier <slug>."),
     ("3 Story", "story-writer rulebook + the form skill (short-form | mid-form | long-form) + references/storytelling.md: beatmap.json, storyboard.json (a why per scene), src/narration.json. Every sentence maps to a dossier claim id. Gate: qa/story-review.json complete."),
     ("4 Look", "body-lab template on sinew-lab; pick visual systems from the plan; references/visual-systems.md for the kit API."),
-    ("5 Audio", "voice-director respellings; build-audio.py (voice and speed from specs/fitness-spec.json brand.voice); studio.py captions --timing words."),
+    ("5 Audio", "voice-director preset/respellings; build-audio.py (VoiceStudio primary with Kokoro fallback, fitness preset / specs/fitness-spec.json brand.voice); studio.py captions --timing words."),
     ("6 Visuals", "src/index.html from the fitness-explainer template: Tibi + exercise library + anatomy + graphics, every beat snapped to measured words (studio.py words); no static frame while narration speaks."),
     ("7 Sound", "audio/generate_bed_and_sfx.py from .claude/skills/fitness/scripts/sinew_sound.py (brand bed, rep thuds, spark chime), levelled against the measured narration."),
     ("8 Pre-render gate", "studio.py validate; hyperframes snapshot contact sheets under session-guard; fitness.py check."),

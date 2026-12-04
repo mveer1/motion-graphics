@@ -70,6 +70,8 @@ SHARED_ASSETS = [
     "specs/brief-spec.json",
     "specs/storyboard-spec.json",
     "specs/format-presets.json",
+    "specs/host-profiles.json",
+    "specs/voice-presets.json",
     "src/studio",
 ]
 

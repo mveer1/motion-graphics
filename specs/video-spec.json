@@ -67,17 +67,52 @@
       "additionalProperties": false,
       "properties": {
         "narration": { "type": "boolean" },
+        "voice_preset": {
+          "type": "string",
+          "enum": ["technical-explainer", "documentary", "conversational", "academic", "storytelling", "energetic", "fitness", "mythic", "warm", "cinematic", "dynamic"],
+          "description": "Authoritative narration voice preset (specs/voice-presets.json or specs/voicestudio-storytelling-presets.json), chosen by voice-director."
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["auto", "voicestudio", "kokoro"],
+          "description": "TTS provider: auto (default, resolves via specs/host-profiles.json to VoiceStudio with Kokoro fallback), voicestudio, or kokoro."
+        },
+        "model": {
+          "type": "string",
+          "description": "Explicit VoiceStudio model_id override (e.g. 'kokoro' on 8 GB Mac, 'voxcpm2' on 16 GB Mac)."
+        },
         "voice": { "type": "string" },
+        "profile_id": {
+          "type": "string",
+          "description": "VoiceStudio voice profile ID for cloning/design models such as voxcpm2 (default demo0001 when profile-backed)."
+        },
+        "instruct": {
+          "type": "string",
+          "description": "VoiceStudio freeform style/voice instruction for models such as voxcpm2."
+        },
+        "effect_preset": {
+          "type": "string",
+          "enum": ["broadcast", "podcast", "warm", "cinematic", "bright", "raw"],
+          "description": "VoiceStudio POST /generate DSP effect preset."
+        },
+        "fallback_voice": {
+          "type": "string",
+          "description": "Explicit Kokoro voice ID used when VoiceStudio is unavailable and local Kokoro fallback runs (never am_adam for new films)."
+        },
+        "allow_fallback": {
+          "type": "boolean",
+          "description": "When true (default), fall back to local Kokoro TTS with a visible user notification if VoiceStudio is unreachable or fails."
+        },
         "speed": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
         "prosody": {
           "type": "string",
           "enum": ["raw", "smart"],
-          "description": "raw (default): plain Kokoro per scene. smart: kokoro-smart-tts-skill text normalisation, breath-group pauses and edge fades. Switching re-makes every scene's narration."
+          "description": "raw (default): plain synthesis per scene (or VoiceStudio normalization). smart: kokoro-smart-tts-skill text normalisation, breath-group pauses and edge fades. Switching re-makes every scene's narration."
         },
         "prosody_preset": {
           "type": "string",
           "enum": ["technical-explainer", "documentary", "conversational", "storytelling", "energetic"],
-          "description": "Smart-prosody preset: sentence and clause pause lengths only (voice and speed still come from voice/speed). Default technical-explainer."
+          "description": "Legacy smart-prosody preset alias (voice_preset supersedes it for unified VoiceStudio + Kokoro configuration)."
         },
         "music": {
           "type": "object",

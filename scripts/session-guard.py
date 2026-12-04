@@ -104,8 +104,48 @@ RESOURCE_ANALYSIS = "analysis"   # Reference video corpus analysis
 HEAVY_RESOURCES = (RESOURCE_RENDER, RESOURCE_TTS, RESOURCE_ANALYSIS)
 HEAVY_LOCK = "heavy"             # the single host lock all heavy resources share (one job at a time)
 
-# Rough working sets measured on the M2 (docs/architecture-audit.md): used only for the advisory line.
-HEAVY_RESERVE_GB = 1.5
+
+def _hostprofile_module():
+    mod = sys.modules.get("pipeline.hostprofile") or sys.modules.get("hostprofile")
+    if mod is not None:
+        return mod
+    for base in (REPO_ROOT, Path(__file__).resolve().parent.parent):
+        candidate = base / "src" / "pipeline" / "hostprofile.py"
+        if candidate.exists():
+            src = str(base / "src")
+            if src not in sys.path:
+                sys.path.insert(0, src)
+            from pipeline import hostprofile
+            return hostprofile
+    return None
+
+
+def _host_profile() -> dict:
+    mod = _hostprofile_module()
+    if mod is not None:
+        return mod.resolve_host_profile()
+    return {
+        "id": "apple-silicon-8gb",
+        "label": "8 GB Apple Silicon",
+        "nominal_ram_gb": 8,
+        "total_ram_gb": None,
+        "hyperframes_low_memory_mode": True,
+        "heavy_reserve_gb": 1.5,
+        "kokoro_rss_approx_gb": 1.4,
+        "render_rss_approx_gb": 0.8,
+        "source": "fallback",
+    }
+
+
+def _hyperframes_flags(prof: Optional[dict] = None) -> List[str]:
+    mod = _hostprofile_module()
+    if mod is not None:
+        return mod.hyperframes_render_flags(profile=prof)
+    return ["--low-memory-mode"]
+
+
+# Rough working sets measured on M2 8 GB & 16 GB baselines (specs/host-profiles.json): used for the advisory line.
+HEAVY_RESERVE_GB = float(_host_profile()["heavy_reserve_gb"])
 
 # Gitignored paths that are caches or environments, not session output (never copied back to main).
 ARTIFACT_SKIP_PARTS = {".venv", "__pycache__", "node_modules", ".hyperframes", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
@@ -227,8 +267,13 @@ def memory_line() -> Optional[str]:
     avail = memory_available_gb()
     if avail is None:
         return None
-    note = "" if avail >= HEAVY_RESERVE_GB else f"  ⚠️ below the ~{HEAVY_RESERVE_GB} GB a Kokoro job needs: close other apps before a heavy job"
-    return f"Memory available: ~{avail:.1f} GB (one Kokoro job ~1.4 GB, one render ~0.8 GB){note}"
+    prof = _host_profile()
+    reserve = float(prof["heavy_reserve_gb"])
+    kokoro = float(prof["kokoro_rss_approx_gb"])
+    render = float(prof["render_rss_approx_gb"])
+    cap = f"{prof['total_ram_gb']:.0f} GB" if prof.get("total_ram_gb") is not None else f"{prof['nominal_ram_gb']} GB"
+    note = "" if avail >= reserve else f"  ⚠️ below the ~{reserve:.1f} GB reserve a heavy job needs: close other apps before a heavy job"
+    return f"Memory available: ~{avail:.1f} GB of {cap} [{prof['id']}] (Kokoro ~{kokoro:.1f} GB, render ~{render:.1f} GB){note}"
 
 
 # --------------------------------------------------------------------------- Process-tree teardown
@@ -412,7 +457,7 @@ def _await_turn(fd: int, lock_name: str, resource: str, ticket: Path, timeout_se
             where = f"position {position + 1} in the queue" if position else "next in line"
             if last_note is None:
                 print(f"[SessionGuard] ⏳ Host is busy with {_describe_holder(lock_name)}.")
-                print(f"[SessionGuard] ⏳ '{resource}' is {where}; waiting politely (one heavy job at a time on 8 GB Apple Silicon)...")
+                print(f"[SessionGuard] ⏳ '{resource}' is {where}; waiting politely (one heavy job at a time on {_host_profile()['label']})...")
             else:
                 print(f"[SessionGuard] ⏳ Still waiting for '{resource}' ({int(now - start)}s elapsed, {where})...")
             last_note = now
@@ -544,6 +589,9 @@ def cmd_status(args: argparse.Namespace) -> int:
                   f"waiting {fmt_age(time.time() - row.get('timestamp', time.time()))}")
     elif held:
         print("  • Queue   : empty")
+    prof = _host_profile()
+    hf_mode = " ".join(_hyperframes_flags(prof)) or "auto workers"
+    print(f"Host profile: {prof['id']} ({prof['label']}, source={prof['source']}, hyperframes={hf_mode})")
     mem = memory_line()
     if mem:
         print(mem)
@@ -636,7 +684,7 @@ def cmd_build(args: argparse.Namespace) -> int:
 def cmd_audio(args: argparse.Namespace) -> int:
     """
     Safely synthesize speech with concurrency lock.
-    Shares the host lock with renders so Kokoro's PyTorch memory never stacks on a Chromium render.
+    Shares the host lock with renders so VoiceStudio/Kokoro memory never stacks on a Chromium render.
     """
     slug = args.slug
     cmd = [sys.executable, "scripts/build-audio.py", slug]
@@ -644,6 +692,20 @@ def cmd_audio(args: argparse.Namespace) -> int:
         cmd += ["--speed", str(args.speed)]
     if args.voice:
         cmd += ["--voice", args.voice]
+    if getattr(args, "voice_preset", None):
+        cmd += ["--voice-preset", args.voice_preset]
+    if getattr(args, "provider", None):
+        cmd += ["--provider", args.provider]
+    if getattr(args, "model", None):
+        cmd += ["--model", args.model]
+    if getattr(args, "profile_id", None):
+        cmd += ["--profile-id", args.profile_id]
+    if getattr(args, "instruct", None):
+        cmd += ["--instruct", args.instruct]
+    if getattr(args, "effect_preset", None):
+        cmd += ["--effect-preset", args.effect_preset]
+    if getattr(args, "no_fallback", False):
+        cmd += ["--no-fallback"]
 
     with acquire_lock(RESOURCE_TTS, slug=slug):
         res = subprocess.run(cmd, cwd=REPO_ROOT)
@@ -1019,7 +1081,14 @@ def main() -> int:
     p_aud = sub.add_parser("audio", help="Safely synthesize audio under the host lock")
     p_aud.add_argument("slug", help="Project slug under projects/")
     p_aud.add_argument("--speed", type=float, help="Playback speed multiplier (e.g. 1.15)")
-    p_aud.add_argument("--voice", help="Kokoro voice persona (e.g. am_adam, af_bella)")
+    p_aud.add_argument("--voice", help="Voice ID (e.g. am_michael, af_bella)")
+    p_aud.add_argument("--voice-preset", help="Curated voice preset from specs/voice-presets.json")
+    p_aud.add_argument("--provider", choices=["auto", "voicestudio", "kokoro"], help="TTS provider override")
+    p_aud.add_argument("--model", help="VoiceStudio model id or repo (e.g. kokoro, voxcpm2)")
+    p_aud.add_argument("--profile-id", help="VoiceStudio profile_id (used by voxcpm2 on 16 GB hosts)")
+    p_aud.add_argument("--instruct", help="VoiceStudio speaking style instruction (voxcpm2)")
+    p_aud.add_argument("--effect-preset", help="VoiceStudio post-effect preset (e.g. warm, crisp)")
+    p_aud.add_argument("--no-fallback", action="store_true", help="Fail instead of falling back to local Kokoro")
     p_aud.set_defaults(func=cmd_audio)
 
     # review

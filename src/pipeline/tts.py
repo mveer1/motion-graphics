@@ -1,11 +1,12 @@
 #!/usr/bin/env /opt/homebrew/opt/python@3.12/bin/python3.12
 """
-Kokoro TTS wrapper — compatible with kokoro 0.9.x generator API.
+Kokoro TTS fallback wrapper — compatible with kokoro 0.9.x generator API.
+Used as the offline/fallback engine behind VoiceStudio (scripts/build-audio.py) or standalone local Kokoro CLI.
 Defaults to smart prosody preprocessing and multi-voice blending via kokoro-smart-tts-skill.
 Fallbacks cleanly to raw Kokoro synthesis when --raw is specified.
 
 Usage:
-  python3.12 tts.py --text "Hello." --out out.wav [--voice am_adam] [--speed 1.0] [--lang a] [--preset technical-explainer] [--raw]
+  python3.12 tts.py --text "Hello." --out out.wav [--voice am_michael] [--speed 1.0] [--lang a] [--preset technical-explainer] [--raw]
 """
 import argparse
 import json
@@ -19,13 +20,16 @@ import numpy as np
 
 # Locate kokoro-smart-tts-skill scripts
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+# Prevent src/pipeline/segments.py from shadowing the PyPI `segments` package used by kokoro/misaki/phonemizer.
+sys.path[:] = [p for p in sys.path if os.path.abspath(p or ".") != _PIPELINE_DIR]
 SMART_SKILL_SCRIPTS = REPO_ROOT / ".claude" / "skills" / "kokoro-smart-tts-skill" / "scripts"
 
 
 def synth(
     text: str,
     out_path: str,
-    voice: str = "am_adam",
+    voice: str = "am_michael",
     speed: float = 1.0,
     lang: str = "a",
     preset: str = "technical-explainer",
@@ -101,7 +105,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Kokoro TTS -> wav (with Smart Prosody & Multi-Voice support)")
     ap.add_argument("--text",   required=True, help="Text to synthesize")
     ap.add_argument("--out",    required=True, help="Output WAV path")
-    ap.add_argument("--voice",  default="am_adam", help="Voice ID or blend formula (e.g. 'am_michael:0.7,am_adam:0.3')")
+    ap.add_argument("--voice",  default="am_michael", help="Voice ID or blend formula (e.g. 'am_michael:0.7,af_sarah:0.3')")
     ap.add_argument("--speed",  type=float, default=1.0, help="Speech speed multiplier")
     ap.add_argument("--lang",   default="a", help="Language code (a=en-us, b=en-gb)")
     ap.add_argument("--preset", default="technical-explainer",

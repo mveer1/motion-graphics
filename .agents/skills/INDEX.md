@@ -37,9 +37,9 @@ Each skill is loaded by name through the Skill tool. The "Owner" column shows wh
 
 | Skill | Owner | Use it for |
 |---|---|---|
-| `voice-director` | project | Kokoro voice personas, narration pacing, silence buffers and phonetic respellings (`src/pipeline/tts.py`). |
-| `voice-studio-use` | project | Local VoiceStudio FastAPI server (`127.0.0.1:3900`) parameter guide, engine/model pinning, markup, glossaries, ASR, tools, and 8 GB Mac memory discipline. |
-| `kokoro-smart-tts-skill` | project | Prosody and text preprocessing that makes Kokoro speech sound more natural, including multi-voice blending. |
+| `voice-director` | project | **Authoritative** skill for narration voice preset selection (`specs/voice-presets.json`), host-dependent VoiceStudio defaults (`8 GB -> kokoro`, `16 GB -> voxcpm2` via `specs/host-profiles.json`), running `scripts/build-audio.py` / `synth-and-measure.py` (VoiceStudio primary, local Kokoro fallback with mandatory user notification), pacing, silence buffers, and phonetic respellings. |
+| `voice-studio-use` | project | Reference manual for the local VoiceStudio FastAPI server (`127.0.0.1:3900`): API endpoints, markup, glossaries, ASR, tools, and memory flushing. Orchestration is owned by `voice-director`. |
+| `kokoro-smart-tts-skill` | project | Text preprocessing, prosody pacing helpers, and local `kokoro` fallback presets when VoiceStudio is unavailable. |
 | `real-sfx` | vendored (Clipwing, under `tools/clipwing-skills`) | Foley and SFX placement from HyperFrames cues, mixed from the user's own sound library. |
 | `earshot` | vendored (under `tools/earshot`) | Listening and measuring: loudness, sync, picking or trimming sounds, procedural micro-SFX. |
 
@@ -60,6 +60,7 @@ Each skill is loaded by name through the Skill tool. The "Owner" column shows wh
 | Skill | Owner | Use it for |
 |---|---|---|
 | `workspace-steward` | project | Placement policy, registration in `catalogue/data/`, licence audit and drift checks. **Consult before adding a library, tool, skill or integration.** |
+| `session-summary` | project | Retrospective session summaries under `docs/sessions/` (`Topics Covered`, `Shortcomings`, `Learnings`, `Alternate Approaches`), indexed in `docs/sessions/INDEX.md`. |
 
 ## Not skills
 
