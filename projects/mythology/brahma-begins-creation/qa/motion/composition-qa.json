@@ -1,0 +1,92 @@
+{
+  "spec_version": 1,
+  "target": {
+    "kind": "composition",
+    "path": "/Users/mahavir/Downloads/Repo/motion graphics/projects/mythology/brahma-begins-creation/src/index.html",
+    "slug": "brahma-begins-creation",
+    "format": "landscape"
+  },
+  "generated_at": "2026-12-03T05:02:35+00:00",
+  "tool": {
+    "name": "motion-qa",
+    "version": "1.0",
+    "host": "darwin"
+  },
+  "expectations": {},
+  "checks_run": [
+    {
+      "id": "dom-probe",
+      "status": "ran",
+      "reason": "16 samples",
+      "elapsed_sec": 1.81
+    },
+    {
+      "id": "composition-lint",
+      "status": "ran"
+    },
+    {
+      "id": "tween-probe",
+      "status": "ran",
+      "reason": "1797 tweens",
+      "elapsed_sec": 0.61
+    },
+    {
+      "id": "narration-gaps",
+      "status": "ran"
+    },
+    {
+      "id": "tween-summary",
+      "status": "ran",
+      "reason": "{\"tweens\": 1797, \"entrances\": 144, \"exits\": 105, \"entrance_eases\": {\"none\": 103, \"power2.out\": 20, \"power3.out\": 14, \"power1.out\": 3, \"power2.inOut\": 1, \"back.out(1.2)\": 1, \"back.out(1.5)\": 1, \"back.out(2)\": 1}}"
+    }
+  ],
+  "findings": [
+    {
+      "id": "text-echoes-narration",
+      "class": "measured",
+      "severity": "warn",
+      "message": "on-screen text in s2 repeats 73% of its own words from the narration",
+      "evidence": {
+        "scene": "s2"
+      },
+      "beat": "s2",
+      "suggestion": "show what is said instead of captioning it, unless this is a caption band",
+      "waived_by": {
+        "intent": "capability:caption-band",
+        "source": "runtime"
+      }
+    },
+    {
+      "id": "text-echoes-narration",
+      "class": "measured",
+      "severity": "warn",
+      "message": "on-screen text in s7 repeats 75% of its own words from the narration",
+      "evidence": {
+        "scene": "s7"
+      },
+      "beat": "s7",
+      "suggestion": "show what is said instead of captioning it, unless this is a caption band"
+    },
+    {
+      "id": "ease-monotony",
+      "class": "measured",
+      "severity": "note",
+      "message": "1 scene(s) put 75% or more of their distinct entrance recipes on one ease (s3: 4 of 5 on power2.out). Entrance ease carries tone: confident, dreamy and playful are different eases.",
+      "evidence": {
+        "scenes": [
+          "s3"
+        ],
+        "threshold_share": 0.75,
+        "min_recipes": 4
+      },
+      "suggestion": "thresholds are adopted from HyperFrames motion-principles and calibrated on three films only; read the timeline before acting"
+    }
+  ],
+  "summary": {
+    "objective_failures": 0,
+    "measured_warnings": 1,
+    "judgment_questions": 0,
+    "waived": 1,
+    "technical_pass": true
+  }
+}

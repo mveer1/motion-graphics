@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.000
+Nobody told your browser where example.com lives.
+
+2
+00:00:03.130 --> 00:00:05.880
+So before the page can start, it asks four servers.
+
+3
+00:00:07.510 --> 00:00:11.400
+Computers connect to numbers, called IP addresses, not to names.
+
+4
+00:00:11.400 --> 00:00:14.090
+So the browser needs the number behind the name.
+
+5
+00:00:14.090 --> 00:00:16.510
+And no single server knows every name.
+
+6
+00:00:17.600 --> 00:00:20.850
+So it asks a helper, the resolver, which walks a chain.
+
+7
+00:00:20.850 --> 00:00:23.290
+The root server knows who runs .com.
+
+8
+00:00:23.290 --> 00:00:27.370
+A .com server knows who runs example.com.
+
+9
+00:00:27.680 --> 00:00:29.570
+Example .com's own server holds the number.
+
+10
+00:00:30.940 --> 00:00:31.140
+Stop one.
+
+11
+00:00:31.220 --> 00:00:34.370
+Your laptop asks the resolver: nineteen ms.
+
+12
+00:00:34.370 --> 00:00:36.860
+It doesn't know yet, so it asks a root server.
+
+13
+00:00:36.860 --> 00:00:37.560
+Twenty more.
+
+14
+00:00:37.560 --> 00:00:39.820
+The root points to the .com servers.
+
+15
+00:00:41.395 --> 00:00:42.995
+Stop three: a .com server.
+
+16
+00:00:43.345 --> 00:00:44.035
+Twenty-seven more.
+
+17
+00:00:44.035 --> 00:00:46.435
+It points to example.com's own server.
+
+18
+00:00:46.475 --> 00:00:49.545
+Stop four: twenty-one more, and there's the number.
+
+19
+00:00:49.655 --> 00:00:52.845
+Add it up: eighty-seven ms, measured on one laptop.
+
+20
+00:00:54.380 --> 00:00:55.600
+Why twenty each?
+
+21
+00:00:55.660 --> 00:00:57.500
+Each stop is a round trip.
+
+22
+00:00:57.570 --> 00:01:01.180
+Light in fibre covers about two hundred kilometres a millisecond.
+
+23
+00:01:01.180 --> 00:01:06.100
+So a server two thousand kilometres away costs twenty ms there and back.
+
+24
+00:01:07.390 --> 00:01:09.720
+That's the slow way, and it's rare.
+
+25
+00:01:10.030 --> 00:01:12.380
+Every answer comes with a timer: time to live.
+
+26
+00:01:12.380 --> 00:01:13.720
+Who runs what, two days.
+
+27
+00:01:13.720 --> 00:01:15.140
+The address, five minutes.
+
+28
+00:01:16.580 --> 00:01:20.610
+Ask again within five minutes, and the resolver answers from memory.
+
+29
+00:01:20.610 --> 00:01:23.290
+One stop, about nineteen ms.
+
+30
+00:01:23.290 --> 00:01:26.790
+Your own computer remembers recent answers too, with no trip at all.
+
+31
+00:01:28.240 --> 00:01:31.260
+Wait past five minutes, and the address note expires.
+
+32
+00:01:31.340 --> 00:01:32.620
+But the two-day notes haven't.
+
+33
+00:01:32.620 --> 00:01:37.600
+So the resolver skips the root and the .com server, and asks only the last stop.
+
+34
+00:01:38.120 --> 00:01:38.950
+About forty ms.
+
+35
+00:01:40.225 --> 00:01:44.645
+A resolver asks the root about .com once every two days.
+
+36
+00:01:44.975 --> 00:01:47.405
+Nobody tells your browser where a website lives.
+
+37
+00:01:47.405 --> 00:01:48.945
+It asks, and it remembers.

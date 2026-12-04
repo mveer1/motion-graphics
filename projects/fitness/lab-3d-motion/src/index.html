@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Three lifts, one body</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Sinew exercise clips (3D). Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="32.55">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="_studio/kits/fitness/scenes3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * Three lifts, one body (short, portrait): standing dumbbell curl, dumbbell bench press, lateral raise. One clip per spoken scene.
+ * Each clip is a full set (three reps) driven by T3.phaseAt, so the rep counter, the phase pill, the tempo bar and the coaching cue all read the
+ * SAME timing the body moves with. Overlays that follow the skeleton (muscle pins, the elbow or shoulder angle, the dumbbell trail) are pure
+ * functions of time. Colour on the body is effort (coral prime mover, marigold helper), always labelled illustrative. Kinematics are authored.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, D = C.film_end;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var stage = T3.stage(document.getElementById('gl'), { width: 720, height: 1280 });
+  var m = T3.motion();
+  var ov = FX.overlay(root);
+  var INK = '#1B1D29';
+  // three exercise demos from the scene library (T3.scenes.demo): each is a figure, one continuous camera orbit and the instructional layer
+  var clips = [
+    { id: 'curl', figId: 'a', gender: 'm', start: C.clip1, end: C.clip2, name: 'Standing curl', sub: 'Elbows stay put. Only the forearm moves.',
+      cam: { az: [16, 50], el: [8, 10], dist: [3150, 2850], tx: 0, ty: 500 }, angle: ['shL', 'elL', 'handL', 'Elbow angle'],
+      pins: [{ key: 'biceps@L', text: 'Biceps', role: 3, dx: 70, dy: -70 }], key: 'Prime mover: biceps' },
+    { id: 'press', figId: 'b', gender: 'm', start: C.clip2, end: C.clip3, name: 'Dumbbell press', sub: 'Forearms vertical. Shoulder blades down.',
+      cam: { az: [34, 64], el: [24, 16], dist: [3350, 3150], tx: -40, ty: 250 }, angle: ['shL', 'elL', 'handL', 'Elbow angle'],
+      pins: [{ key: 'pec@L', text: 'Chest', role: 3, dx: -90, dy: 64 }, { key: 'triceps@L', text: 'Triceps', role: 2, dx: 62, dy: 70 }], key: 'Prime mover: chest · helper: triceps' },
+    { id: 'raise', figId: 'c', gender: 'f', start: C.clip3, end: D, name: 'Lateral raise', sub: 'Lead with the elbows. Stop at shoulder height.',
+      cam: { az: [6, 40], el: [8, 10], dist: [3350, 3050], tx: 0, ty: 500 },
+      angle: [function (fg) { return fg.world('shL').clone().add(new THREE.Vector3(0, -100, 0)); }, 'shL', 'elL', 'Arm from the body'],
+      pins: [{ key: 'delt-side@L', text: 'Side delt', role: 3, dx: 64, dy: -6 }, { key: 'trap@L', text: 'Traps', role: 2, dx: -140, dy: -52 }], key: 'Prime mover: side delt · helper: traps' }
+  ].map(function (c) { c.period = 2.9; c.reps = 3; c.lead = 0.4; var sc = T3.scenes.demo(stage, m, ov, c); sc.cfg = c; return sc; });
+  m.base({ 'cam.az': 16, 'cam.el': 8, 'cam.dist': 3150, 'cam.tx': 0, 'cam.ty': 500, 'cam.tz': 0, 'cam.fov': 26 });
+  clips.forEach(function (sc) { sc.finish(); });              // the load paths are sampled once the whole motion is declared
+  T3.bind(tl, stage, m, D, function (v, t) { clips.forEach(function (sc, i) { sc.update(t, i === 0); }); });
+
+  // ---- text layer (kicker, name, one-line promise, key, footer)
+  var ui = S.svg('g', {}, ov);
+  function txt(parent, s, o) { var e = S.svg('text', Object.assign({ 'font-family': "'Outfit', sans-serif", fill: INK }, o), parent); e.textContent = s; return e; }
+  clips.forEach(function (sc, i) {
+    var c = sc.cfg, g = S.svg('g', { opacity: 0 }, ui);
+    txt(g, 'SINEW · THREE LIFTS, ONE BODY · ' + (i + 1) + ' / 3', { x: 56, y: 66, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 600, 'font-size': 18, fill: P.cobalt, 'letter-spacing': '0.06em' });
+    txt(g, c.name, { x: 56, y: 124, 'font-weight': 800, 'font-size': 56, 'letter-spacing': '-0.02em' });
+    txt(g, c.sub, { x: 56, y: 166, 'font-family': "'Inter', sans-serif", 'font-weight': 600, 'font-size': 24, fill: '#4A4E60' });
+    txt(g, c.key + ' · colour = effort', { x: 56, y: 1118, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 500, 'font-size': 14, fill: '#6F7385' });
+    txt(g, 'illustrative poses, not mocap · general education only', { x: 56, y: 1140, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 500, 'font-size': 14, fill: '#8A8D9C' });
+    if (i === 0) g.setAttribute('opacity', 1);                                    // the first frame already carries the title
+    else tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, c.start + 0.04);
+    tl.fromTo(g, { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, c.end - 0.3);
+  });
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

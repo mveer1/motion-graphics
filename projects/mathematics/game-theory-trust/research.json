@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "topic_id": "game-theory-trust",
+    "title": "Why two smart people both lose: the prisoner's dilemma and tit for tat",
+    "domain": "economics_finance",
+    "difficulty": "introductory",
+    "target_duration_sec": { "min": 30, "max": 75, "target": 45 },
+    "canonical_sources": [
+      {
+        "title": "Prisoner's Dilemma (Stanford Encyclopedia of Philosophy)",
+        "authors": "Stanford Encyclopedia of Philosophy",
+        "source_type": "textbook",
+        "url": "https://plato.stanford.edu/entries/prisoner-dilemma/"
+      },
+      {
+        "title": "The Evolution of Cooperation",
+        "authors": "Robert Axelrod",
+        "year": 1984,
+        "source_type": "textbook",
+        "url": "https://www.cse.iitk.ac.in/users/amit/books/axelrod-1984-evolution-of-cooperation.html"
+      },
+      {
+        "title": "Strategies for the Iterated Prisoner's Dilemma",
+        "authors": "Glynatsi, Knight",
+        "year": 2021,
+        "source_type": "academic_paper",
+        "url": "https://arxiv.org/pdf/2111.11561"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "In a one-shot prisoner's dilemma, betraying is the best reply to anything the other player does, so two rational players both betray and both end up worse off than if they had both stayed silent.",
+    "core_thesis": "Betrayal strictly dominates silence in a single round, which traps rational players in a worse outcome; when the game repeats, a simple reciprocal strategy (tit for tat) that starts nice and copies the opponent's last move beat cleverer entries in Axelrod's tournaments.",
+    "mental_model": "A 2x2 payoff grid. Fix the other player's column, look down your own options: the betray row is always one year better. Then replay the same grid round after round and watch trust pay off.",
+    "key_takeaway": "Being smart alone can be a trap; repeated interaction makes cooperation the winning strategy.",
+    "verified_claims": [
+      "Merrill Flood and Melvin Dresher devised the structure in 1950 at RAND; Albert Tucker supplied the name and the prison-sentence story. (Stanford Encyclopedia of Philosophy)",
+      "In the prisoner's dilemma, defection strictly dominates cooperation: each player does better by defecting no matter what the other does. (SEP)",
+      "Mutual defection is the only Nash equilibrium, yet both players are worse off there than at mutual cooperation. (SEP)",
+      "ILLUSTRATIVE payoffs used in the film (years in prison, lower is better): both stay silent 1 each; one betrays 0 for the betrayer and 3 for the silent one; both betray 2 each. These satisfy T>R>P>S and are the textbook illustration, not data from a real case.",
+      "Check of dominance with those numbers: if the partner stays silent, betraying costs 0 instead of 1; if the partner betrays, betraying costs 2 instead of 3. Betraying saves one year either way.",
+      "Both betray: 2 years each. Both stay silent: 1 year each.",
+      "In 1980 Robert Axelrod ran a computer round-robin tournament of iterated prisoner's dilemma strategies submitted by game theorists from several fields (economics, psychology, sociology, political science, mathematics): fourteen entries plus a random rule.",
+      "Tit for tat, submitted by Anatol Rapoport, won the first tournament. It was the simplest program entered.",
+      "Tit for tat cooperates on the first move, then copies whatever the opponent did on the previous move. It never defects first.",
+      "A second tournament followed (Axelrod's book reports 62 entries from six countries; another summary says 63). Rapoport resubmitted tit for tat unchanged and it won again.",
+      "Nice strategies (those that never defect first) clustered at the top of the rankings."
+    ],
+    "anti_patterns": [
+      "Do not say tit for tat 'always wins' every match; it wins the tournament on total score, and it can at best tie the opponent in a single pairing.",
+      "Do not claim the original 1950 experiment used prison sentences; the sentence story is Tucker's.",
+      "Do not present the 1/0/3/2 year figures as historical data.",
+      "Do not call Rapoport's affiliation or field in narration; sources disagree (mathematician, psychologist, Toronto).",
+      "Do not give the second tournament's entry count as a single firm number (62 vs 63 in sources)."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      { "id": "you", "symbol_latex": "A", "name": "Suspect A (you)", "type_or_domain": "player", "role": "Chooses silent or betray; owns the rows of the payoff grid." },
+      { "id": "partner", "symbol_latex": "B", "name": "Suspect B (partner)", "type_or_domain": "player", "role": "Chooses silent or betray; owns the columns of the payoff grid." },
+      { "id": "cooperate", "symbol_latex": "C", "name": "Stay silent (cooperate)", "type_or_domain": "move", "role": "The move that helps both if both play it." },
+      { "id": "defect", "symbol_latex": "D", "name": "Betray (defect)", "type_or_domain": "move", "role": "The dominant move in a single round." }
+    ],
+    "equations": [
+      {
+        "id": "payoff-order",
+        "latex": "T > R > P > S",
+        "spoken_form": "temptation beats reward, reward beats punishment, punishment beats the sucker's payoff",
+        "context": "The ordering that defines a prisoner's dilemma (T=betray alone, R=both silent, P=both betray, S=silent while the other betrays)."
+      }
+    ],
+    "algorithmic_steps": [
+      { "step_number": 1, "phase_name": "Set the grid", "mathematical_operation": "Build the 2x2 payoff grid with years in prison for each pair of moves.", "state_effect": "Four outcomes: (1,1), (3,0), (0,3), (2,2)." },
+      { "step_number": 2, "phase_name": "Fix the partner's move", "mathematical_operation": "Assume the partner stays silent, compare your two rows; then assume the partner betrays and compare again.", "state_effect": "Betray saves one year in both columns." },
+      { "step_number": 3, "phase_name": "Dominance", "mathematical_operation": "Betray strictly dominates silent, so both play betray.", "state_effect": "Outcome (2,2), worse for both than (1,1)." },
+      { "step_number": 4, "phase_name": "Repeat the game", "mathematical_operation": "Play many rounds; tit for tat opens with C then copies the opponent's last move.", "state_effect": "Mutual cooperation can be sustained, and defection is answered once at a time." },
+      { "step_number": 5, "phase_name": "Tournament", "mathematical_operation": "Round-robin of submitted strategies, total score decides.", "state_effect": "Tit for tat, the simplest entry, ranks first in 1980 and again in the second round." }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "payoff-grid",
+      "abstract_concept": "Every combination of two choices and what each costs",
+      "visual_archetype": "matrix_grid_transform",
+      "svg_primitives": ["rect", "line", "text"],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Grid lines draw in, cells fill one by one, then a row highlight sweeps down each column.",
+      "color_token": "neutral_grid_charcoal"
+    },
+    {
+      "concept_id": "repeated-rounds",
+      "abstract_concept": "The same game played again and again",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": ["circle", "rect", "path"],
+      "spatial_anchor": "bottom_dock_timeline",
+      "motion_pattern": "Two rows of move tokens appear round by round; the second row copies the first row's previous token.",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_adam",
+    "speech_rate": 1.15,
+    "inter_scene_pause_sec": 0.5,
+    "phonetic_lexicon": [
+      { "term": "Axelrod", "phonetic_respelling": "AX-el-rod", "rationale": "Stress on the first syllable." },
+      { "term": "Rapoport", "phonetic_respelling": "RAP-oh-port", "rationale": "Stress on the first syllable." },
+      { "term": "tit for tat", "phonetic_respelling": "tit for tat", "rationale": "Plain phrase; keep as written." }
+    ]
+  }
+}

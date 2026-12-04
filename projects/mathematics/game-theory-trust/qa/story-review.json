@@ -1,0 +1,273 @@
+{
+  "rulebook_version": "1.2.0",
+  "at": "2026-11-07T06:30:00Z",
+  "iteration": 3,
+  "mode": "review (re-sign after phase-3 re-timing to measured audio); iteration 3 was 'retro, then write'",
+  "verdict": "complete",
+  "verdict_conditions": "None open. brief.json carries the proposed wording (brief_issues 1-5 applied) and `studio.py script` gives no value finding. Timings in this file are now measured (audio/timeline.json, audio/words.json). Rules 10 and 30 are waived on measured speech rate (see waivers).",
+  "review": {
+    "at": "2026-11-07T06:30:00Z",
+    "trigger": "storyboard.json changed after the iteration-3 sign-off (phase 3): scene spans re-timed to audio/timeline.json, every beat re-pinned to audio/words.json, s3 +1 beat (21.8), s5 five beats. Words, on_screen_text, why, pace and caption_lane unchanged; beatmap.json and src/narration.json unchanged (hashes match the iteration-3 sign-off).",
+    "changed_by_this_review": [
+      "storyboard.json s4 audio_cues re-timed to the measured words: thud 30.2 -> 27.5 (the stamp on 'Two years each'), silence 31.9 -> 28.8 (measured gap 28.79-30.29 after 'not one'). They had been left at the estimates and sat outside s4 (24.225-30.0), on s5's lines.",
+      "storyboard.json s4 layout: cover frame 32.1 -> 29.7 s.",
+      "storyboard.json s6: the 42.2 beat now names the token pulses already in src/index.html (42.2, 43.1, 44.0), and a 43.6 beat records the second emerald pulse. As written, 42.2 was a declared hold, not an event, so the tail ran 41.6 -> 45.0 (3.4 s) over the 3 s gap. It is now 1.4 s. Composition unchanged.",
+      "This file: measured pace map, cover time, checklist notes, waivers, re-signed hashes."
+    ],
+    "measured": {
+      "narration_sec": 40.3,
+      "film_sec": 45,
+      "last_word_sec": 39.69,
+      "spoken_hook": "0.23-3.51 s (3.3 s); 'smart' at 1.39 s",
+      "search_phrase_spoken": "4.15-5.00 s",
+      "longest_beat_gap": "2.6 s (23.35 s definition card -> 25.95 s partner's check, across the s3/s4 cut; the composition fills it with the grid's return at 24.35-25.35 s)",
+      "words_per_10s_clip": {"s1": 27.4, "s2": 32.4, "s3": 26.9, "s4": 26.5, "s5": 27.9, "s6": 29.4},
+      "syllables_per_sec_spoken_span": {"s1": 4.61, "s2": 4.73, "s3": 4.06, "s4": 3.75, "s5": 4.34, "s6": 4.44},
+      "silence_after_slow_scenes": {"s3": "22.95 -> 24.52 s (1.6 s, definition card lands at 23.35)", "s4": "28.79 -> 30.29 s (1.5 s, bracket glow at 29.3)"}
+    }
+  },
+  "decision_noted": "Main-session decision (2026-11-07), recorded and not re-opened: keep a 45-46 s portrait reel with ONE mechanism, why two rational players both betray in a single round. Axelrod's tournaments and tit for tat are removed and become part 2 ([long-reel] idea in docs/project-ideas.md, mathematics: 'Why tit for tat won: Axelrod's tournaments').",
+  "retro": {
+    "source": "The owner's review of the iteration-2 film, quoted in .claude/skills/story-writer/references/lessons.md L12-L15. The owner ruled that every point applies to all future films. qa/creative-review.json is still unscored.",
+    "lessons_added": ["L12 clear hook", "L13 scope per video type", "L14 nothing named goes unexplained", "L15 pace map", "L16 word cap vs syllable rate (open)", "L17 role words read as seats (open)"],
+    "promoted_to": [
+      ".claude/skills/story-writer/SKILL.md 1.1.0 -> 1.2.0: 3.1 scope check, 3.3 Clear gate, 3.5 pace map, 3.6 pace and named things, 3.7 cover clarity, 3.8 dangling-name requests block, checklist 19 amended and 27-30 added, section 1 pace ownership, section 6 promotion by owner ruling, revision log",
+      "specs/hook-formulas.json revision 2: Clear gate in the note; fails_when of nobody-did, number-collapse, chain-of-small-steps",
+      "specs/video-types.json: complexity_budget per type, complexity_note",
+      "specs/narrative-arcs.json: reel-loop pitfall (a re-hook that opens a second mechanism)",
+      "specs/storyboard-spec.json: optional scene `pace` (slow/normal/fast) and an on_screen_text description; additive, spec_version unchanged",
+      "TODO.md: hook clarity lint, style check reading pace, speed-aware estimates, voice-director alignment, named-things check",
+      "docs/project-ideas.md: part 2 idea line"
+    ]
+  },
+  "core_message": "See why, in a single round, betraying is the smart move whatever your partner does, so two prisoners who each play it smart both serve more years than if both had stayed silent.",
+  "arc": "reel-loop",
+  "arc_shape": "hook (s1) > stake (s2) > body (s3, slow proof) > payoff (s4 slow outcome, s5 the dilemma named) > loop (s6, fast). Proof-canvas grammar hook-paradox > setup > turn > result > result restated > ending. Reason in beatmap.json arc.notes.",
+  "scope": {
+    "type": "reel",
+    "budget": "one mechanism, at most about three new terms (specs/video-types.json complexity_budget)",
+    "mechanisms": ["One-round dominance: whatever the partner does, betraying saves a year, so both betray and both end up worse off than if both stayed silent."],
+    "new_terms": ["prisoner's dilemma (spoken; why it is a dilemma explained in s5, the name's origin on the s5 source line)", "dominant strategy (on screen only, defined on its card in s3)"],
+    "named_studies_or_events": [],
+    "citation_names_not_counted": ["Merrill Flood", "Melvin Dresher", "RAND", "Albert Tucker"],
+    "within_budget": true,
+    "cut_or_split": [
+      "Axelrod's 1980 tournament, the second tournament and tit for tat -> part 2, a [long-reel] idea (main-session decision).",
+      "'Game theory' as an on-screen label: dropped, because research has no definition for it; it stays in the packaging only.",
+      "'Nash equilibrium': not used; it would be a third term the story does not need.",
+      "'Questioned alone' (separate rooms): not said, because research does not state it (request r3)."
+    ]
+  },
+  "emotional_goal": "satisfying unease: the check closes like a trap, and the last line makes the trap the point",
+  "goal": {
+    "aim": "shares",
+    "secondary_aim": "saves",
+    "platform": "instagram-reels",
+    "share_reason": "A viewer forwards it to a friend, flatmate or group chat with 'this is why nobody cooperates', or saves it as the clearest explanation of a term they keep hearing.",
+    "trigger": "social currency (the sender can explain a famous idea in 45 s)",
+    "secondary_trigger": "practical value (one portable check: what is best for me whatever they do?)",
+    "emotion": "awe at an airtight paradox, after mild anxiety while the check closes"
+  },
+  "hook": {
+    "chosen": "Two prisoners play it smart. Both serve an extra year.",
+    "formula": "nobody-did (inverted: the right move, the bad result)",
+    "card": "Smart move. Extra year in prison.",
+    "spoken_sec_estimate": 2.8,
+    "gates": {"truth": "pass", "pull": "pass", "clear": "pass"},
+    "clear_reasoning": "Who: two prisoners. 'Both' has its noun in the same line. 'An extra year' is served, so it is prison time (the card says 'in prison' outright). Its open baseline, extra compared with what, is the question the film answers in s4 ('Two years each, not one').",
+    "rubric": {"gap": 2, "specificity": 2, "fit": 2, "voice": 2},
+    "lint_score": 55,
+    "lint_note": "55: the lint has no stake word for 'serve ... year' and finds no contrast word. Iteration 2's ambiguous hook scored 100, which is why the lint is not the judge (lessons L12).",
+    "reason": "Highest on the rubric, and it passes all three gates. It keeps the two-beat shape the owner called good (claim, then twist) and fixes what was wrong: it names who and what the year is. Its words return in the loop line, so a replay reads as cause and effect.",
+    "alternatives": [
+      "Neither prisoner made a mistake. Both serve an extra year. (nobody-did; all gates pass; 3.4 s, payload at word 5; lint 49)",
+      "Why do two smart prisoners both serve an extra year? (impossible-question; all gates pass; 3.4 s; lint 60)",
+      "Two prisoners. Two smart choices. One extra year each. (chain-of-small-steps; Clear borderline, the cause only implied; lint 55)",
+      "Playing smart costs two prisoners an extra year. (contrast; all gates pass; flat, no beat before the twist; lint 67)",
+      "Doing what's best for yourself can cost you both a year in prison. (the-rule; Pull weak, 4.5 s; lint 24)",
+      "Both stay silent: a year in prison each. Both play smart: two years. (number-collapse; reads as a table, 4.5 s; lint 29)",
+      "Two prisoners each pick the smartest option. Both get a longer sentence. (caller's direction; Clear borderline, 'longer' than what; 4.1 s; lint 45)",
+      "Nobody made a mistake. Both lost one year. (iteration 2; Clear FAIL, the owner's finding; lint 100)"
+    ]
+  },
+  "pace_map": [
+    {"scene": "s1", "pace": "normal", "speed": 1.05, "role": "hook", "words": 15, "est_clip_sec": 5.4, "measured_clip_sec": 5.475, "words_per_10s": 27.4, "budget": 27},
+    {"scene": "s2", "pace": "normal", "speed": 1.05, "role": "context: the seat, the moves, three outcomes", "words": 21, "est_clip_sec": 7.5, "measured_clip_sec": 6.475, "words_per_10s": 32.4, "budget": 27},
+    {"scene": "s3", "pace": "slow", "speed": 0.92, "role": "the proof: the dominance check", "words": 29, "est_clip_sec": 11.8, "measured_clip_sec": 10.775, "words_per_10s": 26.9, "budget": 24},
+    {"scene": "s4", "pace": "slow", "speed": 0.92, "role": "the outcome and key number, then a beat of silence", "words": 14, "est_clip_sec": 5.7, "measured_clip_sec": 5.275, "words_per_10s": 26.5, "budget": 24},
+    {"scene": "s5", "pace": "normal", "speed": 1.05, "role": "the dilemma named over what was just seen (a third slow scene would flatten the contrast)", "words": 15, "est_clip_sec": 5.4, "measured_clip_sec": 5.375, "words_per_10s": 27.9, "budget": 27},
+    {"scene": "s6", "pace": "fast", "speed": 1.12, "role": "recap and loop line, no new term or number", "words": 13, "est_clip_sec": 4.4, "measured_clip_sec": 4.425, "words_per_10s": 29.4, "budget": 30}
+  ],
+  "pace_notes": "Film speed 1.05 (am_adam). Estimate: 2.8 words per second at 1.05 (iteration 2's measured clips), scaled by speed. 107 words; narration about 42.6 s with five 0.5 s pauses; last word near 42.6 s; 46 s leaves about a 3.4 s live hold. The caller asked for a fast 'setup recap'. s2 introduces the numbers, so by the rule it is normal, and the recap is s6. Measured (review): narration 40.3 s, last word 39.69 s, film 45 s. The estimate was 2.3 s long overall; s2 came in 1.0 s shorter than estimated (32.4 words per 10 s) and the slow scenes ran 2.65-2.69 words per second at 0.92, not the 2.45 that scaling 1.05 linearly predicted. By syllables over the spoken span the order still follows the map: s4 3.75 and s3 4.06 are the slowest, the normal scenes 4.34-4.73. `style check` does not read pace, so its s6 warning (29 against 27) is inside the fast budget of about 30.",
+  "named_things": [
+    {"thing": "two prisoners", "named_in": "s1 narration", "explained_by": "s1 tokens; s2 'You're one of them' and the 'you' / 'partner' seat labels"},
+    {"thing": "play it smart / the smart move", "named_in": "s1 narration and card", "explained_by": "s3 check, spoken and as two tables; the 'Dominant strategy' card; s5 'Alone: best for each'"},
+    {"thing": "an extra year (in prison)", "named_in": "s1 narration and card", "explained_by": "s1 cells '2 years each' and '1 year each' with the '+1 year each' bracket; s4 spoken 'Two years each, not one' and 'instead of 1 year each'"},
+    {"thing": "prisoner's dilemma", "named_in": "s1 narration and title", "explained_by": "s5 spoken ('Alone ... Together ...') with 'Alone: best for each' / 'Together: worse for both'; the name's origin on the s5 source line 'Prison story and name: Albert Tucker'"},
+    {"thing": "stay silent / betray", "named_in": "s2 narration", "explained_by": "s2 row and column headers 'You: silent' etc., with colour roles"},
+    {"thing": "the payoffs 1, 0, 3, 2 years", "named_in": "s1-s4 cells and narration", "explained_by": "s2 cell sentences ('Both silent: 1 year each.', 'You: free. Partner: 3 years.', 'You: 3 years. Partner: free.'), s3 'Both betray: 2 years each.', the rule 'Years in prison: fewer is better', and 'Illustrative numbers, not a real case' for the whole film"},
+    {"thing": "walk free", "named_in": "s2 narration", "explained_by": "s2 cell '0 · 3' and 'You: free. Partner: 3 years.'"},
+    {"thing": "the check", "named_in": "s3", "explained_by": "s3 two-line tables, one per partner choice, each with 'Betray saves 1 year'"},
+    {"thing": "dominant strategy", "named_in": "s3 card", "explained_by": "s3 definition 'best, whatever the other player does'"},
+    {"thing": "your partner thinks the same way", "named_in": "s4 narration", "explained_by": "s4 'Partner's check: betray saves 1 year' and the partner's mirrored numbers flashing in ultramarine"},
+    {"thing": "worse off", "named_in": "s5 narration", "explained_by": "s4-s5 bracket from '2 · 2' to '1 · 1', 'instead of 1 year each', 'Together: worse for both'"},
+    {"thing": "Flood, Dresher, RAND, 1950, Albert Tucker", "named_in": "s5 source line", "explained_by": "the source line itself states each one's role: devised by, where, when; prison story and name"}
+  ],
+  "packaging": {
+    "title": "The prisoner's dilemma: why the smart move costs both a year in prison",
+    "cover": {
+      "scene": "s4",
+      "at_sec": 29.7,
+      "text": "Play smart, serve longer",
+      "notes": "Measured: inside the silence beat after 'not one' (28.79-30.29 s). By 29.7 s the 'instead of 1 year each' bracket label has landed (28.35 s), the 'not one.' caption cue has cleared (28.905 s) and the 'Partner's check' card has faded (29.2-29.6 s); s5's title re-lights only at 30.3 s. Any frame from about 29.65 to 30.25 s works; check it in the phase-3 frame review. The frame shows the marigold '2 · 2' stamp with 'Both betray: 2 years each' beside the emerald '1 · 1', joined by the bracket. Cover text: 4 words, charcoal on a backing box, upper-middle, about 25% of the frame, inside the 3:4 grid crop and clear of the bottom 15%. Hide the 'Partner's check' card for the export if it is still up. Clear gate with the picture: 'serve' is prison time, and 'longer' is read against the visible 1-year cell. Check desaturated that the marigold and emerald cells differ in luminance; if not, the numerals and bracket carry it. The title names the topic and the cost, the cover gives the paradox and the picture shows it, so none repeats another."
+    },
+    "search_phrase": "prisoner's dilemma",
+    "search_phrase_placement": "Spoken at 4.15-5.00 s (measured), right after the hook, which owns the first 3 s. On screen as the title label from about 3.5 s. First words of the caption. 'Game theory' goes in the caption body and hashtags, not in the film (no definition in research).",
+    "caption_first_line": "The prisoner's dilemma: two prisoners each make the smart move, and both serve an extra year in prison. Here's why.",
+    "caption_first_line_chars": 115,
+    "chapters": [],
+    "disclosure": [
+      "Synthetic narration (Kokoro): say 'AI voice' in the caption and apply Instagram's AI label where Meta asks for it.",
+      "The EU AI Act transparency rules (from August 2026) cover synthetic audio: keep the caption disclosure.",
+      "The year figures are illustrative, not data: 'Illustrative numbers, not a real case' is on screen from frame 1."
+    ],
+    "professional_advice_line": null,
+    "loop": "Last line 'Two prisoners played it smart, and that's why both serve the extra year.' echoes the hook's words and turns its paradox into its cause. The last frame returns the hook card over the frame-one grid.",
+    "next_film": "Part 2 (planned, not yet a project): 'Why tit for tat won: Axelrod's tournaments', [long-reel] in docs/project-ideas.md (mathematics). Needs research on how matches were scored, rounds per pairing, the rivals, and why tit for tat came first while never beating its partner in a single pairing. When it is briefed, make a sequential series (`studio.py series new <series> --kind sequential --category mathematics`, `series add <series> game-theory-trust --part 1`, the new film as part 2, --type long-reel). Not teased in this film until it exists."
+  },
+  "checklist": {
+    "1": "pass", "2": "pass", "3": "pass", "4": "pass", "5": "pass", "6": "pass", "7": "pass", "8": "pass",
+    "9": "pass", "10": "waived", "11": "pass", "12": "pass", "13": "pass", "14": "pass", "15": "pass", "16": "pass",
+    "17": "pass", "18": "pass", "19": "pass", "20": "pass", "21": "pass", "22": "pass", "23": "pass", "24": "pass",
+    "25": "n/a", "26": "pass", "27": "pass", "28": "pass", "29": "pass", "30": "waived (slow-scene word budget only; pace, speed, silence beats and fast-scene rule pass)"
+  },
+  "checklist_notes": {
+    "5": "The hook states the result (smart move, extra year) and the name lands in s1; the proof follows. `studio.py script` on a no-audio copy with the proposed brief core message (brief_issues 2) gives no value-late finding. With the current brief it warns value-never-stated, because that brief still promises tit for tat.",
+    "6": "Drop the evidence scenes s2-s3 and s1, s4 and s5 still state the value (smart for each, two years instead of one, worse for both). Drop the value scenes s1, s4 and s5 and what is left is a grid tutorial with no paradox.",
+    "10": "Measured (review), words per 10 s over the clips: s1 27.4, s2 32.4, s3 26.9, s4 26.5, s5 27.9, s6 29.4. Budgets: normal 27, slow 24, fast 30. s6 passes; s1, s2 and s5 are waived (waivers 1 and 2), s3 and s4 under rule 30 (waiver 3). Iteration 3 had planned a sentence break for a normal scene that measured over 27; it is not used, because in this audio a sentence end adds only about 0.25 s (sentence-final words run 0.44-0.58 s against 0.2-0.3 s mid-sentence) and s2 would need about 1.3 s more. Iteration-3 planning note: over storyboard spans (what `style check` reads before audio): s1 25.4, s2 26.2, s3 23.6, s4 22.6, s5 25.4, s6 16.9 words per 10 s. Budgets: normal 27, slow 24, fast 30. Over estimated clips: normal scenes about 28 (the voice's base rate at 1.05, the estimate cannot go lower), slow about 24.5, fast about 29.9. Measured audio decides. A normal scene that measures over 27 gets a sentence break, not a cut or a speed change; L16 (syllable rate) stays open. On the real project `style check` currently compares the new text with iteration 2's clips (stale audio), so its s3/s4 numbers are meaningless until audio is rebuilt.",
+    "11": "Measured (review): 40 beats in film time. Longest gap 2.6 s (23.35 -> 25.95 s, across the s3/s4 cut, filled in the composition by the grid's return at 24.35-25.35 s); s4 lead-in 1.7 s; s5 2.05 s (31.35 -> 33.4 s); s6 tail 1.4 s after this review added the 43.6 beat (it was 3.4 s from the last real event). All under the template's 3 s.",
+    "12": "No run of three sentences without a figure, date or name (`studio.py script`, no abstract-run).",
+    "13": "No ask.",
+    "14": "The hook's promise (both serve an extra year) is paid in s4 at 27.5-28.8 s (measured) by the heaviest stamp and the thud: 'Two years each, not one', with the 'instead of 1 year each' bracket. It is the film's biggest visual move: the outlines cross, then the heavy stamp.",
+    "15": "The loop line shares 'two', 'prisoners', 'smart', 'serve', 'extra', 'year' with the hook and reframes it as cause and effect. The script lint finds no loop issue after the one-sentence merge.",
+    "16": "Measured: last word 39.69 s; the hook card returns at 40.7 s and holds 4.3 s to 45 s (the brief's minimum) over a live grid: emerald pulses at 41.6 and 43.6 s, token pulses at 42.2, 43.1 and 44.0 s. That is 5.3 s after the last word, longer than the 'last word + about 3 s' iteration 3 planned, because the narration came in 2.3 s short and the brief floor is 45 s. It passes (live, every gap under 3 s, the card reads in about 2 s). Optional, not a condition: a brief minimum of 43 s would let the film end at about 43.5 s for a tighter loop. The ending is a live bed, never a fade (video-assembler).",
+    "17": "Measured 45 s: brief 45-60, reel window 30-75. Exactly the preferred 45 s.",
+    "20": "Planned: grid drawing and tokens moving at frame 1, card up; voice measured from 0.23 s. Confirm in the phase-3 frame review.",
+    "22": "Re-hook: 'That's the dilemma' at 30.3 s, then the reversal 'Alone, each choice is the best one. Together, you're both worse off.' at 31.4-34.9 s (measured), after the payoff at 27.5-28.8 s.",
+    "23": "The payoffs are illustrative and labelled so on screen for the whole film. 1950 is exact. The source line keeps the research anti-pattern: the prison story is Tucker's, not Flood and Dresher's.",
+    "24": "Cards and labels only, in order: 'Smart move. Extra year in prison.' > 'Illustrative numbers, not a real case' > '2 years each' / '1 year each' / '+1 year each' > 'The prisoner's dilemma' > 'you' / 'partner' > 'You: silent' 'You: betray' 'Partner: silent' 'Partner: betrays' > 'Years in prison: fewer is better' > 'Both silent: 1 year each.' > 'You: free. Partner: 3 years.' > 'You: 3 years. Partner: free.' > '?' > 'If partner stays silent:' 'You stay silent → 1 year' 'You betray → 0 years' 'Betray saves 1 year' > 'If partner betrays:' 'Both betray: 2 years each.' 'You stay silent → 3 years' 'You betray → 2 years' 'Betray saves 1 year' > 'Either way, betraying saves a year' > 'Dominant strategy: best, whatever the other player does' > 'Partner's check: betray saves 1 year' > 'Both betray: 2 years each' 'instead of 1 year each' > 'Alone: best for each' 'Together: worse for both' > source line > 'Smart for each.' 'Worse for both.' > hook card. The hook, the stake (your seat) and the payoff all read.",
+    "27": "One mechanism, two new terms, no named study or event. See scope.",
+    "28": "The spoken hook and the card both pass cold; see hook.clear_reasoning.",
+    "29": "Twelve named things, each with a place where it is explained; nothing drawn is anonymous (the tokens carry seat labels from s2, every number has its sentence or table line).",
+    "30": "Every scene has `pace` and `speed`, unchanged and matching audio/timeline.json: slow s3/s4 at 0.92, fast s6 at 1.12, normal at 1.05. Both slow scenes end on their payoff line with a measured silence (s3 22.95 -> 24.52 s, s4 28.79 -> 30.29 s, silence cue now at 28.8 s). s6 adds no new term or number and measures 29.4, inside the fast budget. The slow scenes' word budget (24) is waived: waiver 3."
+  },
+  "waivers": [
+    {
+      "rule": "10",
+      "scene": "s2",
+      "measured": "32.4 words per 10 s over the clip (21 words, 6.475 s) against the normal cap of 27; the film's fastest scene by syllables too (4.73 per second over the spoken span).",
+      "reason": "No fix the rulebook allows can reach 27 on measured audio. Cutting words leaves the rate where it is (the clip shrinks with the text). A sentence break adds about 0.25 s here, and s2 would need about 1.3 s more. A lower speed is ruled out because a normal scene carries the film speed, and making s2 slow would give three slow scenes in a row (s2-s4). Understanding does not depend on catching s2 at speed: s2 is context, every number it speaks is also on screen as a cell sentence, and s3 re-takes each of your numbers (1, 0, 3, 2) slowly at 0.92 in the check tables. The same goes for `validate`'s s2 reading-floor warning (32 words in 7.0 s against about 7.6 s). The cell sentences leave at 12.95 s and return at 25.3 s for the rest of the film, and s3's tables restate each one in between. The weakest first read is the mirror cell 'You: 3 years. Partner: free.', on screen alone for about 1 s (11.9-12.95 s). If space allows, motion-graphics-designer may hold the sentences into s3's first second, but it is not required."
+    },
+    {
+      "rule": "10",
+      "scene": "s1, s5",
+      "measured": "s1 27.4 and s5 27.9 against 27.",
+      "reason": "Rounding-level: s1 is 0.2 of a word over the cap and s5 0.5 of a word, at the voice's base rate at the film speed. No word in either scene passes the cut test for removal: the hook and the dilemma line are already minimal."
+    },
+    {
+      "rule": "30",
+      "scene": "s3, s4",
+      "measured": "s3 26.9 and s4 26.5 words per 10 s at speed 0.92, against the slow budget of about 24 (90% of 27).",
+      "reason": "This is the first film made to the pace bands (rulebook 1.2.0 says they are unmeasured). At 0.92 am_adam spoke 2.65-2.69 words per second, not the 2.45 that scaling 1.05 linearly predicted, so 24 is out of reach inside the slow band: even 0.90 would give about 26.3. Cutting words would not lower a measured rate, and a speed change to meet a word count is ruled out (speed follows pace). The intent of the rule holds. By syllables over the spoken span, s4 (3.75) and s3 (4.06) are the two slowest scenes, against 4.34-4.73 for the normal ones. Both end on a measured silence of about 1.5 s, and s4, which carries the key number, is the slowest scene of the film (the inverse of iteration 2's L15 finding). Calibration data for the retro."
+    }
+  ],
+  "research_requests": [
+    {
+      "id": "r1",
+      "beat": "s5 (iteration 2)",
+      "question": "In Axelrod's 1980 tournament, how many of the top-ranked entries were 'nice' (never defected first), from a citable source?",
+      "why_the_story_needs_it": "Iteration 2's ranking. The tournament is no longer in this film.",
+      "blocking": false,
+      "answered": false,
+      "status": "withdrawn",
+      "status_reason": "Iteration 3 removed the tournament (main-session decision). Carried to the part 2 idea."
+    },
+    {
+      "id": "r2",
+      "beat": "s5 (iteration 2)",
+      "question": "How short was tit for tat's program compared with the other entries (a line count or similar), from a citable source?",
+      "why_the_story_needs_it": "Iteration 2's bare label 'the simplest entry'. Under rulebook 1.2.0 this would have been blocking.",
+      "blocking": false,
+      "answered": false,
+      "status": "withdrawn",
+      "status_reason": "Iteration 3 removed the tournament. Carried to the part 2 idea."
+    },
+    {
+      "id": "r3",
+      "beat": "s2",
+      "question": "In Albert Tucker's prison story, are the two suspects held and questioned separately, so that neither can talk to the other or know the other's choice before making their own? A citable source, ideally the SEP entry already in research.json.",
+      "why_the_story_needs_it": "A viewer's first objection is 'why don't they just agree to stay silent?'. With a sourced answer, s2 can say 'questioned alone' and show two separate rooms, closing that gap on screen. Not blocking: the s3 check holds whatever the partner does, so the argument is complete without it, and the film never says or shows separation now.",
+      "blocking": false,
+      "answered": false
+    }
+  ],
+  "brief_issues": [
+    "1. brief.json objective: drop 'and why repeating the game makes trust the winning move'. Proposed: 'After 45 seconds the viewer can say why two rational players both betray in a single round of the prisoner's dilemma, and why that leaves both worse off.'",
+    "2. brief.json message.core_message: drop the tit-for-tat half. Proposed: 'In a single round, betraying is the smart move whatever your partner does, so both prisoners betray and both serve more years than if both had stayed silent.' (Tested: with it, `studio.py script` gives no value finding.)",
+    "3. brief.json message.key_points: replace with 'Whatever your partner does, betraying saves you one year: it is a dominant strategy.', 'So both betray and serve 2 years each instead of 1: the smart move leaves both worse off.', 'That is the dilemma: alone, each choice is the best one; together, both are worse off.'",
+    "4. brief.json research.reason: mention only the one-round claims (origin, dominance, illustrative payoffs); the Axelrod facts stay in research.json for part 2.",
+    "5. brief.json creative_directions[direction-a]: concept drops 'then the grid unrolls into rows of repeated rounds where one row copies the other'; signature_moves drop 'token rows copying each other' and add 'check table lifting numbers out of the cells'.",
+    "6. Optional: brief.json title could become 'The Prisoner's Dilemma: Why Smart Players Lose'. duration_sec (45/46/60) is unchanged and fits."
+  ],
+  "handoffs": {
+    "main_session": {
+      "status_at_review": "before_phase_3 items 1-2 done (brief.json updated, proof-canvas v2 pinned). phase_3 items 1 and 2 done (audio built, storyboard re-timed, duration_sec 45). Still open: SFX to the re-timed s4 audio_cues (thud 27.5 s, silence 28.8 s), captions, cover export at 29.7 s, then the pre-render gate (`validate` + `frame-review.py`).",
+      "before_phase_3": [
+        "1. Apply brief_issues 1-5 (brief.json is outside the story-writer's files).",
+        "2. `python scripts/studio.py style adopt game-theory-trust proof-canvas` (pinned v1, current v2; v2 is the 'nothing unexplained' anti-pattern this story is written to).",
+        "3. Optional, for the researcher: research.json metadata.title and pedagogy.core_thesis still lead with tit for tat. Not blocking; the facts used here are unchanged.",
+        "4. Leftover iteration-2 notes in this file (index.html s5-s6 row labels, the 1980 caption cue, the faded second-tournament column) are void: those scenes are gone."
+      ],
+      "phase_3": [
+        "1. Audio: all six scenes changed text, and s3, s4 and s6 have their own speed. `build-audio.py game-theory-trust` re-makes every scene; timing will move, as expected.",
+        "2. Re-time storyboard.json beats and the cue times in src/ from the measured audio/timeline.json and audio/words.json (`studio.py words` snaps a beat to its word). Set project.json duration_sec to the last word + about 3 s, inside 45-46 s.",
+        "3. Rebuild src/index.html to this storyboard: the rows of rounds, the ring, the ranked column and the second-tournament column are removed. New elements: cell sentences, check tables, the definition card, the partner's mirrored check, the source line, and the frame-one return in s6.",
+        "4. Captions: regenerate src/captions.js with `studio.py captions game-theory-trust --timing words` after the audio. s1 lane lower, others lower (one lane).",
+        "5. Cover: export at the measured silence-beat frame in s4 (packaging.cover).",
+        "6. Changes to any of the three story files after this sign-off need a story-writer `review` pass; re-timing beats from measured audio is expected and only needs the review to re-sign."
+      ]
+    },
+    "voice_director": {
+      "respell": [],
+      "plain": ["prisoner's dilemma"],
+      "preset": "technical-explainer",
+      "voice_and_speed": "am_adam, film speed 1.05 (project.json audio.speed). Per-scene speed in src/narration.json: s1 1.05, s2 1.05, s3 0.92, s4 0.92, s5 1.05, s6 1.12. Tune a number only inside its band (slow 0.90-0.95, fast 1.10-1.15), never across it.",
+      "delivery_notes": "s3 is the slowest stretch: listen once that 0.92 sounds deliberate, not dragging; if it drags, 0.94 is still inside the band. s4's 'You both betray.' and 'Two years each, not one.' should land as separate beats; the silence after 'not one' is the scene pause plus a held picture, with no SFX but the thud's ring-out. No names in the narration, so no respellings."
+    },
+    "creative_director": {
+      "anchor_beat": "s3",
+      "anchors": ["s3", "s4"],
+      "notes": "The look is settled (abstract-geometric, proof-canvas). The grid is now the only hero; the tournament objects are gone. The anchor check is s3: can the eye follow the column highlight, the number lifting out of the cell into a table line, and the tag, at phone size? Colour roles stay fixed: emerald silent, vermilion betray, marigold outcome highlight, ultramarine the partner's numbers, charcoal ink. Seats: 'you' owns the rows, 'partner' the columns, for the whole film (lessons L17)."
+    },
+    "caption_designer": {
+      "lanes": {"s1": "lower", "others": "default lower"},
+      "lane_count": 1,
+      "notes": "Keep the s3 check tables and the s5 source line above the lower caption plate (about 68% of the height at most). The silence beat in s4 (measured 28.79-30.29 s) has no cue: let 'not one.' clear without lingering (its cue ends at 28.905 s in src/captions.js)."
+    }
+  },
+  "retro_candidates": [
+    "Measure this film's per-scene speeds against its creative review (pacing) to calibrate the slow/normal/fast bands and the 90% / 110% word budgets; they are unmeasured.",
+    "First film made to the Clear gate: if the hook's measured 3 s retention can ever be compared with iteration 2's, record it (no analytics source yet).",
+    "Measured pace-band data (review): at 0.92 am_adam ran 2.65-2.69 words per second, against a linear-scaling estimate of 2.45, so the slow budget (90% of the cap) is not reachable inside the 0.90-0.95 band on this voice. Words per 10 s ranked s4 < s3 < s1 < s5 < s6 < s2, syllables per second s4 < s3 < s5 < s6 < s1 < s2. Weigh with the creative review's pacing score before changing the bands or the slow budget (joins L16).",
+    "On measured audio the words-per-10 s cap is a rate check: 'cut words' cannot fix it, because the clip shrinks with the text. Consider wording `style check` and rulebook 3.5 so the cut remedy applies before audio, and after audio only through the pace (speed) or a waiver.",
+    "Stale hand-copied times: the storyboard's audio_cues were not re-timed with the beats in phase 3, and two cues sat outside their scene. A check that every audio_cue lies inside its scene span would catch it (a TODO candidate, not a story rule)."
+  ],
+  "signed": {
+    "beatmap.json": "51d01897d1835ee414e2d373585356bc07d19cc7bfb9d22f936119cb508eebe1",
+    "storyboard.json": "9298bc6cde8b3c5c252a123ab7244e6cd3e62791634ac359c3cf5a93108e30b5",
+    "src/narration.json": "933a51f019c4d18293de33a76603119c138b2ea38f567925dcf740cee2968cab"
+  },
+  "signed_history": [
+    {"iteration": 3, "at": "2026-11-07T06:16:00Z", "storyboard.json": "ac9115f7d46b263a982c818d79502f27942a5159404cbb3e510251ecc63b28ed", "note": "write sign-off, estimated timings"}
+  ]
+}

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Complete Upper-Body Workout</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Sinew upper-body workout, portrait 720x1280. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; }
+    #stage { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); font-family: 'Outfit', 'Inter', sans-serif; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="316.2">
+  <svg id="stage" viewBox="0 0 720 1280" aria-hidden="true"></svg>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/sculpt.js"></script>
+<script src="_studio/kits/fitness/exercises.js"></script>
+<script src="_studio/kits/fitness/anatomy.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/library.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * The Complete Upper-Body Workout: 12 exercises on the Cobalt Sculpt Tibi, portrait, light theme.
+ * One layout for every exercise so the viewer learns the pattern: name card (number, name, muscles),
+ * two or three cue lines that appear on the spoken word, then a tip with its evidence grade and the
+ * easier and harder swaps. Tibi repeats the movement in every frame of its two scenes; the working
+ * muscles are coloured by role (coral prime, marigold secondary, pale cobalt stabiliser).
+ * All beats snap to measured speech through at(scene, word) (src/cues.js, build_cues.py).
+ */
+Studio.build(function (tl, f, S) {
+  var K = S.kit.fitness, G = K.graphics, P = K.palette;
+  var CU = window.CUES, W = 720, H = 1280;
+  var st = document.getElementById('stage');
+  var LX = 60, RX = 648, CW = RX - LX;
+
+  // ------------------------------------------------------------------ time helpers
+  function norm(w) { return String(w).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  /** Film time the nth (default 1st) spoken word starting with `key` begins in scene `sid`. */
+  function at(sid, key, nth, off) {
+    var sc = CU[sid]; if (!sc) throw new Error('unknown scene ' + sid);
+    var k = norm(key), n = nth || 1;
+    for (var i = 0; i < sc.w.length; i++) {
+      if (norm(sc.w[i][0]).indexOf(k) === 0 && --n === 0) return sc.w[i][1] + (off || 0);
+    }
+    throw new Error('word "' + key + '" not spoken in ' + sid);
+  }
+  /** Like at(), but falls back to `off` seconds into the scene when the word is not spoken (muscle lines). */
+  function atOr(sid, key, off) { try { return at(sid, key); } catch (e) { return CU[sid].t0 + off; } }
+  function T0(sid) { return CU[sid].t0; }
+  function T1(sid) { return CU[sid].t1; }
+
+  // ------------------------------------------------------------------ drawing helpers
+  var FD = "'Outfit', 'Inter', sans-serif", FB = "'Inter', sans-serif", FM = "'JetBrains Mono', monospace";
+  function g(parent, attrs) { return S.svg('g', attrs || {}, parent); }
+  function txt(parent, str, a) { var t = S.svg('text', a, parent); t.textContent = str; return t; }
+  function rect(parent, x, y, w, h, fill, r, extra) { var a = { x: x, y: y, width: w, height: h, rx: r === undefined ? 12 : r, fill: fill }; for (var k in extra || {}) a[k] = extra[k]; return S.svg('rect', a, parent); }
+  function tr(x, y) { return 'translate(' + x + ' ' + y + ')'; }
+  /** Rise in: the element sits in <g transform=translate(x y)>; fades up 12 px over 0.35 s. */
+  function pop(el, x, y, t, dur) {
+    tl.fromTo(el, { opacity: 0, attr: { transform: tr(x, y + 12) } }, { opacity: 1, attr: { transform: tr(x, y) }, duration: dur || 0.35, ease: 'power2.out', immediateRender: true }, t);
+  }
+  function fadeIn(el, t, dur) { tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: dur || 0.3, ease: 'power1.out', immediateRender: true }, t); }
+  function fadeOut(el, t, dur) { tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: dur || 0.25, ease: 'power1.in', immediateRender: false }, t); }
+  function pillW(str, size) { return Math.min(CW, Math.ceil(str.length * size * 0.56 + size * 1.8)); }
+  /** A cue pill: white plate, spark tick, ink text. Returns {g, x, y}. */
+  function cuePill(parent, str, y) {
+    var size = 23, w = pillW(str, size), el = g(parent, { transform: tr(LX, y), opacity: 0 });
+    rect(el, 0, 0, w, 40, '#FFFFFF', 20, { stroke: P.paper2, 'stroke-width': 2 });
+    rect(el, 14, 12, 5, 16, P.spark, 2.5);
+    txt(el, str, { x: 30, y: 27, 'font-family': FB, 'font-weight': 600, 'font-size': size, fill: P.ink });
+    return { g: el, x: LX, y: y };
+  }
+  /** Easier / harder swap chip: a coloured dot, the label, the swap. */
+  var SWAP_COL = { Easier: P.emerald, Harder: P.violet, 'No equipment': P.cobalt, 'No bench': P.cobalt, Weight: P.cobalt, 'No weights': P.cobalt };
+  function swapChip(parent, label, str, y) {
+    var size = 21, full = label + ': ' + str, w = pillW(full, size) + 14, el = g(parent, { transform: tr(LX, y), opacity: 0 });
+    rect(el, 0, 0, w, 38, P.paper2, 19);
+    S.svg('circle', { cx: 19, cy: 19, r: 6, fill: SWAP_COL[label] || P.cobalt }, el);
+    txt(el, label + ':', { x: 34, y: 26, 'font-family': FM, 'font-weight': 700, 'font-size': 18, fill: P.ink2 });
+    txt(el, str, { x: 34 + label.length * 11.2 + 12, y: 26, 'font-family': FB, 'font-weight': 600, 'font-size': size, fill: P.ink });
+    return { g: el, x: LX, y: y };
+  }
+  /** Evidence row: grade badge, then a headline. */
+  var GRADE = { Strong: 'strong', Moderate: 'moderate', Preliminary: 'preliminary', Established: 'established' };
+  function headRow(parent, grade, head, y) {
+    var el = g(parent, { transform: tr(LX, y), opacity: 0 }), x = 0;
+    if (GRADE[grade]) {
+      var bw = grade.length * 9.2 + 38;
+      rect(el, 0, 0, bw, 34, P.paper, 17, { stroke: G.grades[GRADE[grade]].color, 'stroke-width': 2.6 });
+      S.svg('circle', { cx: 17, cy: 17, r: 6, fill: G.grades[GRADE[grade]].color }, el);
+      txt(el, grade, { x: 30, y: 23, 'font-family': FB, 'font-weight': 700, 'font-size': 16, fill: P.ink });
+      x = bw + 12;
+    } else {
+      var cw = 'Coaching tip'.length * 9.4 + 38;
+      rect(el, 0, 0, cw, 34, P.paper, 17, { stroke: P.violet, 'stroke-width': 2.6 });
+      S.svg('circle', { cx: 17, cy: 17, r: 6, fill: P.violet }, el);
+      txt(el, 'Coaching tip', { x: 30, y: 23, 'font-family': FB, 'font-weight': 700, 'font-size': 16, fill: P.ink });
+      x = cw + 12;
+    }
+    txt(el, head, { x: x, y: 25, 'font-family': FD, 'font-weight': 700, 'font-size': Math.min(24, (CW - x) / (head.length * 0.52)), fill: P.ink });
+    return { g: el, x: LX, y: y };
+  }
+  /** Source line(s): 17 px mono; wraps at ' · ' so it never shrinks below a phone-legible size. Returns {g, x, y, n}. */
+  function citeLine(parent, str, y) {
+    var el = g(parent, { transform: tr(LX, y), opacity: 0 }), maxc = Math.floor(CW / 10.3), lines = [''], parts = str.split(' · ');
+    parts.forEach(function (p) {
+      var cur = lines[lines.length - 1], cand = cur ? cur + ' · ' + p : p;
+      if (cand.length <= maxc || !cur) lines[lines.length - 1] = cand; else lines.push(p);
+    });
+    lines.forEach(function (ln, i) { txt(el, ln, { x: 2, y: i * 22, 'font-family': FM, 'font-weight': 500, 'font-size': 17, fill: P.ink2 }); });
+    return { g: el, x: LX, y: y, n: lines.length };
+  }
+
+  // ------------------------------------------------------------------ the persistent frame
+  var bg = S.svg('rect', { width: W, height: H, fill: P.paper }, st);
+  var stage = g(st);                      // Tibi and equipment
+  var ui = g(st);                         // everything written
+  // progress strip: twelve segments, one per exercise
+  var seg = [], sw = (CW - 11 * 5) / 12;
+  var strip = g(ui);
+  for (var i = 0; i < 12; i++) seg.push(rect(strip, LX + i * (sw + 5), 132, sw, 7, P.paper2, 3.5));
+  var legend = g(ui, { transform: tr(RX, 186), opacity: 0 });
+  // 14 px mono (8.4 px per character): the whole legend is 407 px wide, right-aligned
+  [['prime', P.muscle, -402, -390], ['secondary', P.spark, -330, -318], ['stabiliser', '#8CAEFA', -226, -214]].forEach(function (l) {
+    S.svg('circle', { cx: l[2], cy: -5, r: 5, fill: l[1] }, legend);
+    txt(legend, l[0], { x: l[3], y: 0, 'font-family': FM, 'font-weight': 500, 'font-size': 14, fill: P.ink2 });
+  });
+  txt(legend, '· illustrative', { x: 0, y: 0, 'text-anchor': 'end', 'font-family': FM, 'font-weight': 500, 'font-size': 14, fill: P.ink3 });
+
+  // ------------------------------------------------------------------ Tibi stations
+  var FLOOR = 826;
+  function station(opts) {
+    var grp = g(stage, { opacity: 0 });
+    var floorLine = null;
+    if (!opts.noFloor) floorLine = rect(grp, 40, opts.floor + 1, 640, 8, P.paper2, 4);
+    var t = K.sculpt(grp, { gender: opts.gender, view: opts.view, x: opts.x, y: opts.y, floor: opts.floor, scale: opts.scale });
+    return { grp: grp, t: t };
+  }
+  /** Play an exercise's reps on its station for the span [a, b] and light its muscles. */
+  function run(stn, id, a, b, actAt) {
+    var ex = K.exercise(stn.t, id);        // equipment goes behind Tibi (the helper inserts its back group before him)
+    var start = a + 0.35, rd = ex.repDuration({ pause: 0.12 }), n = Math.max(1, Math.ceil((b - start) / rd));
+    fadeIn(stn.grp, a, 0.3);
+    stn.t.activate(tl, ex.acts, actAt || start, 0.7);
+    ex.reps(tl, start, n, { pause: 0.12 });
+    fadeOut(stn.grp, b, 0.3);
+    return ex;
+  }
+  /** Loop between two named poses on a pose-only station (chapter intros, close). */
+  function loop(stn, poses, a, b, acts, per) {
+    fadeIn(stn.grp, a, 0.3);
+    stn.t.activate(tl, acts, a + 0.5, 0.7);
+    var t = a + 0.35, i = 0;
+    while (t < b) {
+      var p = poses[i % poses.length]; i++;
+      t = stn.t.to(tl, p, t, per || 1.5, { ease: 'sine.inOut', samples: 9 }) + 0.1;
+    }
+    fadeOut(stn.grp, b, 0.3);
+  }
+
+  // ------------------------------------------------------------------ exercise table
+  var CH = ['CHEST', 'BACK', 'SHOULDERS', 'ARMS'];
+  var EX = [
+    { id: 'push-up', how: 's3', tip: 's4', name: 'Push-up', mainly: 'Chest · triceps · front shoulder', mk: 'chest', ch: 0,
+      cues: [['Straight line, head to heels', 'straight'], ['Elbows back, not flared', 'elbows']],
+      grade: 'Preliminary', head: 'Push-up ≈ bench press, if equally hard', cite: 'Kikuchi 2017 · 18 men  ·  Calatayud 2015 · 30 students',
+      swaps: [['Easier', 'hands on a bench', 'easier'], ['Harder', 'feet raised', 'harder']],
+      stn: { gender: 'male', view: 'side', x: 350, floor: 730, scale: 0.8 } },
+    { id: 'dumbbell-bench-press', how: 's5', tip: 's6', name: 'Dumbbell bench press', mainly: 'Chest · triceps · front shoulder', mk: 'same', ch: 0,
+      cues: [['Shoulder blades back and down', 'shoulder'], ['Forearms vertical at the bottom', 'forearms']],
+      grade: 'Moderate', head: 'Rest 1–2+ minutes between sets', cite: 'Singer 2024 · review · 9 studies',
+      swaps: [['Easier', 'floor press (shorter range)', 'easier'], ['Harder', 'slower lowering', 'harder']],
+      stn: { gender: 'male', view: 'side', x: 372, floor: 720, scale: 1.0 } },
+    { id: 'dumbbell-fly', how: 's7', tip: 's8', name: 'Dumbbell fly', mainly: 'Chest', mk: 'mainly', ch: 0,
+      cues: [['Soft, fixed elbow bend', 'soft'], ['Open to a controlled stretch', 'open'], ['Hug a barrel', 'hug']],
+      grade: 'Moderate', head: 'Keep the stretched bottom', cite: 'Kassiano 2023 · review · 11 studies',
+      swaps: [['Easier', 'band fly', 'easier'], ['Harder', 'pause at the bottom', 'harder']],
+      stn: { gender: 'male', view: 'above', x: 320, y: 650, scale: 1.0, noFloor: true } },
+    { id: 'pull-up', how: 's10', tip: 's11', name: 'Pull-up', mainly: 'Lats · biceps', mk: 'mainly', ch: 1,
+      cues: [['Shoulders down, not shrugged', 'shoulders'], ['Elbows to ribs', 'elbows']],
+      grade: 'Coaching', head: 'Lower to a full hang, every rep', cite: null,
+      swaps: [['Easier', 'band, or slow lowering only', 'easier'], ['Harder', 'add weight', 'harder']],
+      stn: { gender: 'female', view: 'back', x: 360, floor: FLOOR, scale: 0.74 } },
+    { id: 'one-arm-row', how: 's12', tip: 's13', name: 'One-arm dumbbell row', mainly: 'Lats · shoulder-blade muscles', mk: 'lats', ch: 1,
+      cues: [['Back flat', 'flat'], ['Elbow toward hip', 'elbow']],
+      grade: 'Coaching', head: 'Blade moves with the arm', cite: null,
+      swaps: [['Easier', 'band row', 'easier'], ['Harder', 'pause at the top', 'harder']],
+      stn: { gender: 'female', view: 'side', x: 372, floor: FLOOR, scale: 0.95 } },
+    { id: 'rear-delt-fly', how: 's14', tip: 's15', name: 'Rear-delt fly', mainly: 'Back of the shoulder · upper back', mk: 'rear', ch: 1,
+      cues: [['Chest-down · light weights', 'chest'], ['Elbows lead, to shoulder height', 'elbows']],
+      grade: 'Coaching', head: 'Elbows wide, or it turns into a row', cite: null,
+      swaps: [['No bench', 'hinge forward, back flat', 'bench'], ['Easier', 'band pull-apart', 'easier']],
+      stn: { gender: 'female', view: 'top', x: 320, y: 650, scale: 1.0, noFloor: true } },
+    { id: 'overhead-press', how: 's18', tip: 's19', name: 'Seated dumbbell press', mainly: 'Front + side delts · triceps', mk: 'front', ch: 2,
+      cues: [['Forearms vertical', 'forearms'], ['Ribs down, no back arch', 'ribs']],
+      grade: 'Coaching', head: 'Press up, not forward', cite: null,
+      swaps: [['Easier', 'one arm', 'easier'], ['No weights', 'pike push-up', 'pike'], ['Harder', 'stand up', 'harder']],
+      stn: { gender: 'male', view: 'front', x: 360, floor: FLOOR, scale: 0.7 } },
+    { id: 'lateral-raise', how: 's20', tip: 's21', name: 'Dumbbell lateral raise', mainly: 'Side delts', mk: 'mainly', ch: 2,
+      cues: [['Soft elbows lead', 'soft'], ['Up to about shoulder height', 'height'], ['Lower slowly', 'lower']],
+      grade: 'Strong', head: 'Light or heavy: similar growth', cite: 'Schoenfeld 2017 · 21 studies  ·  Lopez 2021 · 28 studies',
+      swaps: [['Easier', 'sit down', 'easier'], ['Harder', 'lean away from a post', 'harder']],
+      stn: { gender: 'male', view: 'front', x: 360, floor: FLOOR, scale: 0.8 } },
+    { id: 'prone-y-raise', how: 's22', tip: 's23', name: 'Prone Y-raise', mainly: 'Lower traps · rear delts', mk: 'mainly', ch: 2,
+      cues: [['Chest-down, thumbs up', 'chest'], ['Arms up into a Y', 'arms']],
+      grade: 'Coaching', head: 'Blades glide down, away from ears', cite: null,
+      swaps: [['Weight', 'very light, or none', 'light'], ['Easier', 'on the floor', 'easier'], ['Harder', 'pause at the top', 'harder']],
+      stn: { gender: 'male', view: 'top', x: 320, y: 650, scale: 1.0, noFloor: true } },
+    { id: 'incline-curl', how: 's25', tip: 's26', name: 'Incline dumbbell curl', mainly: 'Biceps', mk: 'mainly', ch: 3,
+      cues: [['Arms hang straight down', 'arms'], ['Elbows point at the floor', 'elbows']],
+      grade: 'Preliminary', head: 'Focus on the muscle: +12.4% vs +6.9%', cite: 'Schoenfeld 2018 · 30 untrained men · biceps thickness',
+      swaps: [['Easier', 'standing curl', 'easier'], ['Harder', 'one arm', 'harder']],
+      stn: { gender: 'female', view: 'side', x: 372, floor: FLOOR, scale: 1.0 } },
+    { id: 'overhead-triceps-extension', how: 's27', tip: 's28', name: 'Overhead triceps extension', mainly: 'Triceps', mk: 'mainly', ch: 3,
+      cues: [['Upper arms by your ears', 'upper'], ['Lower to a stretch', 'lower']],
+      hk: 'why', grade: 'Preliminary', head: 'Overhead +19.9% vs at the side +13.9%', cite: 'Maeo 2023 · 21 adults · 12 weeks · not proven best',
+      swaps: [['Easier', 'band', 'easier'], ['Harder', 'one arm', 'harder']],
+      stn: { gender: 'female', view: 'side', x: 372, floor: FLOOR, scale: 0.76 } },
+    { id: 'dip', how: 's29', tip: 's30', name: 'Parallel-bar dip', mainly: 'Triceps · chest · front delts', mk: 'triceps', ch: 3,
+      cues: [['Shoulders down', 'shoulders'], ['Upper arms about level', 'level']],
+      grade: 'Coaching', head: 'Only as deep as comfortable', cite: null,
+      swaps: [['Easier', 'bench dips', 'easier'], ['Harder', 'add weight', 'harder']],
+      stn: { gender: 'female', view: 'side', x: 372, floor: FLOOR, scale: 0.8 } }
+  ];
+
+  EX.forEach(function (e, idx) {
+    var a = T0(e.how), mid = T0(e.tip), b = T1(e.tip);
+    // --- one exercise card (number, name) that lives across the how and tip scenes
+    var card = g(ui, { opacity: 0 });
+    txt(card, ('0' + (idx + 1)).slice(-2) + ' / 12', { x: LX, y: 186, 'font-family': FM, 'font-weight': 700, 'font-size': 20, fill: P.cobalt, 'letter-spacing': '0.06em' });
+    var size = Math.min(46, CW / (e.name.length * 0.54));
+    txt(card, e.name, { x: LX, y: 240, 'font-family': FD, 'font-weight': 800, 'font-size': size, fill: P.ink, 'letter-spacing': '-0.015em' });
+    fadeIn(card, a, 0.3); fadeOut(card, b, 0.3);
+    tl.fromTo(seg[idx], { attr: { fill: P.paper2 } }, { attr: { fill: P.cobalt }, duration: 0.4, immediateRender: false }, a);
+    if (idx === 0) fadeIn(legend, a, 0.4);
+    // --- how scene: muscles line and the cues on their spoken words
+    var how = g(ui);
+    var mainly = g(how, { transform: tr(LX, 276), opacity: 0 });
+    txt(mainly, 'Mainly: ' + e.mainly, { x: 0, y: 0, 'font-family': FB, 'font-weight': 600, 'font-size': 22, fill: P.ink2 });
+    pop(mainly, LX, 276, atOr(e.how, e.mk, 1.4), 0.35);
+    e.cues.forEach(function (c, i) {
+      var p = cuePill(how, c[0], 300 + i * 48);
+      pop(p.g, p.x, p.y, at(e.how, c[1]), 0.35);
+    });
+    fadeOut(how, mid - 0.05, 0.25);
+    // --- tip scene: grade + headline, source, swaps
+    var tip = g(ui);
+    var hr = headRow(tip, e.grade === 'Coaching' ? 'Coaching' : e.grade, e.head, 298);
+    var hrT = atOr(e.tip, e.hk || 'tip', 0.25);
+    pop(hr.g, hr.x, hr.y, hrT, 0.4);
+    var cl = null;
+    if (e.cite) {
+      cl = citeLine(tip, e.cite, 358);
+      pop(cl.g, cl.x, cl.y, hrT + 1.6, 0.35);
+    }
+    var y0 = e.cite ? 372 + (cl.n - 1) * 22 : 352;
+    e.swaps.forEach(function (s, i) {
+      var chip = swapChip(tip, s[0], s[1], y0 + i * 44);
+      pop(chip.g, chip.x, chip.y, at(e.tip, s[2]), 0.35);
+    });
+    fadeIn(tip, mid, 0.01); fadeOut(tip, b, 0.3);
+    // Tibi
+    var stn = station(e.stn);
+    run(stn, e.id, a, b);
+  });
+
+  // ------------------------------------------------------------------ chapter intros (front or back Tibi, one muscle group)
+  var INTRO = [
+    { sid: 's2', n: 1, title: 'Chest', sub: 'Push-up · Press · Fly', lines: [['Pectoralis major · the chest muscle', 'chest'], ['Moves the arm forward, across', 'forward']],
+      stn: { gender: 'male', view: 'front', x: 360, floor: FLOOR, scale: 0.84 }, poses: ['flex', 'relaxed'], acts: { pec: 3, delt: 2, serratus: 1, abs: 1 } },
+    { sid: 's9', n: 2, title: 'Back', sub: 'Pull-up · Row · Rear-delt fly', lines: [['Lats · latissimus dorsi', 'lats'], ['Pull the arm down and back', 'pull']],
+      stn: { gender: 'female', view: 'back', x: 360, floor: FLOOR, scale: 0.84 }, poses: ['flex', 'relaxed'], acts: { lat: 3, midtrap: 2, lowtrap: 2, rhomb: 2, teres: 2, infra: 1 } },
+    { sid: 's17', n: 3, title: 'Shoulders', sub: 'Press · Raise · Y-raise', lines: [['Deltoid · the delts', 'deltoid'], ['Lifts the arm: forward and out', 'lifts']],
+      stn: { gender: 'male', view: 'front', x: 360, floor: FLOOR, scale: 0.84 }, poses: ['lateral', 'relaxed'], acts: { delt: 3, trap: 2, serratus: 1 } },
+    { sid: 's24', n: 4, title: 'Arms', sub: 'Curl · Extension · Dip', lines: [['Biceps: bend the elbow', 'biceps'], ['Triceps: straighten it', 'triceps'], ['Arm position may matter?', 'position']],
+      stn: { gender: 'female', view: 'front', x: 360, floor: FLOOR, scale: 0.74 }, poses: ['flex', 'relaxed'], acts: { biceps: 3, triceps: 3, brach: 2, flexor: 1 } }
+  ];
+  INTRO.forEach(function (c) {
+    var a = T0(c.sid), b = T1(c.sid), el = g(ui);
+    var k = txt(el, 'CHAPTER ' + c.n, { x: LX, y: 186, 'font-family': FM, 'font-weight': 700, 'font-size': 20, fill: P.cobalt, 'letter-spacing': '0.1em', opacity: 0 });
+    var t1 = txt(el, c.title, { x: LX, y: 262, 'font-family': FD, 'font-weight': 800, 'font-size': 84, fill: P.ink, 'letter-spacing': '-0.025em', opacity: 0 });
+    var t2 = txt(el, c.sub, { x: LX, y: 308, 'font-family': FB, 'font-weight': 600, 'font-size': 24, fill: P.ink2, opacity: 0 });
+    var bar = rect(el, LX, 324, 84, 8, P.spark, 4, { opacity: 0 });
+    fadeIn([k, t1, t2, bar], a, 0.35);
+    c.lines.forEach(function (l, i) { var p = cuePill(el, l[0], 352 + i * 48); pop(p.g, p.x, p.y, at(c.sid, l[1]), 0.35); });
+    fadeOut(el, b, 0.3);
+    loop(station(c.stn), c.poses, a, b, c.acts, 1.6);
+  });
+
+  // ------------------------------------------------------------------ hook
+  (function () {
+    var a = T0('s1'), b = T1('s1'), el = g(ui);
+    var kick = g(el, { opacity: 0 });
+    rect(kick, LX, 176, 176, 30, P.cobalt, 15);
+    txt(kick, 'SINEW · UPPER BODY', { x: LX + 88, y: 196, 'text-anchor': 'middle', 'font-family': FM, 'font-weight': 700, 'font-size': 13, fill: P.paper, 'letter-spacing': '0.1em' });
+    var h1 = txt(el, '12 exercises', { x: LX, y: 282, 'font-family': FD, 'font-weight': 800, 'font-size': 78, fill: P.ink, 'letter-spacing': '-0.025em', opacity: 0 });
+    var h2 = txt(el, 'for your whole upper body', { x: LX, y: 326, 'font-family': FD, 'font-weight': 700, 'font-size': 32, fill: P.cobalt, opacity: 0 });
+    fadeIn([kick, h1, h2], a + 0.1, 0.5);
+    // four territories, lit on their words; Tibi (front, double biceps) lights the matching muscles
+    var terr = [['Chest', 'chest', { pec: 3, abs: 1 }], ['Back', 'back', { lat: 3, trap: 2 }], ['Shoulders', 'shoulders', { delt: 3 }], ['Arms', 'arms', { biceps: 3, triceps: 3, brach: 2 }]];
+    var cw = (CW - 3 * 10) / 4, chips = [];
+    terr.forEach(function (t, i) {
+      var c = g(el, { transform: tr(LX + i * (cw + 10), 352), opacity: 0 });
+      var bgc = rect(c, 0, 0, cw, 46, P.paper2, 23);
+      txt(c, t[0], { x: cw / 2, y: 30, 'text-anchor': 'middle', 'font-family': FD, 'font-weight': 700, 'font-size': 21, fill: P.ink });
+      var tt = at('s1', t[1]);
+      pop(c, LX + i * (cw + 10), 352, tt, 0.35);
+      tl.fromTo(bgc, { attr: { fill: P.paper2 } }, { attr: { fill: P.cobalt }, duration: 0.3, immediateRender: false }, tt);
+      tl.fromTo(c.querySelector('text'), { attr: { fill: P.ink } }, { attr: { fill: P.paper }, duration: 0.3, immediateRender: false }, tt);
+      chips.push({ t: tt, acts: t[2] });
+    });
+    var sub = g(el, { transform: tr(LX, 436), opacity: 0 });
+    txt(sub, 'Three each · an easier and a harder swap for every move', { x: 0, y: 0, 'font-family': FB, 'font-weight': 600, 'font-size': 19, fill: P.ink2 });
+    pop(sub, LX, 436, at('s1', 'swap', 1, -0.2), 0.35);
+    var grow = g(el, { transform: tr(LX, 470), opacity: 0 });
+    txt(grow, 'Then: what actually makes muscle grow', { x: 0, y: 0, 'font-family': FB, 'font-weight': 600, 'font-size': 19, fill: P.ink2 });
+    pop(grow, LX, 470, at('s1', 'grow', 1, -0.5), 0.35);
+    fadeOut(el, b, 0.3);
+    var stn = station({ gender: 'male', view: 'front', x: 360, floor: FLOOR, scale: 0.8 });
+    fadeIn(stn.grp, a, 0.3);
+    stn.t.to(tl, 'flex', a + 0.4, 1.0, { ease: 'power2.out', samples: 7 });
+    chips.forEach(function (c, i) { stn.t.activate(tl, c.acts, c.t + 0.05, Math.max(0.15, Math.min(0.4, (i < chips.length - 1 ? chips[i + 1].t - c.t : 1) - 0.1))); });
+    stn.t.to(tl, 'relaxed', b - 1.6, 1.0, { ease: 'sine.inOut', samples: 7 });
+    fadeOut(stn.grp, b, 0.3);
+  })();
+
+  // ------------------------------------------------------------------ posture (s16)
+  (function () {
+    var sid = 's16', a = T0(sid), b = T1(sid), el = g(ui);
+    var q1 = txt(el, 'Does a strong back', { x: LX, y: 236, 'font-family': FD, 'font-weight': 800, 'font-size': 44, fill: P.ink, 'letter-spacing': '-0.015em', opacity: 0 });
+    var q2 = txt(el, 'fix posture?', { x: LX, y: 284, 'font-family': FD, 'font-weight': 800, 'font-size': 44, fill: P.cobalt, 'letter-spacing': '-0.015em', opacity: 0 });
+    var k = txt(el, 'POSTURE', { x: LX, y: 186, 'font-family': FM, 'font-weight': 700, 'font-size': 20, fill: P.cobalt, 'letter-spacing': '0.14em', opacity: 0 });
+    fadeIn([k, q1, q2], a, 0.4);
+    var r1 = headRow(el, 'Moderate', 'Posture angles shifted a little', 312);
+    pop(r1.g, r1.x, r1.y, at(sid, 'in', 1, -0.1), 0.4);
+    var c1 = citeLine(el, 'In people with forward head · Sheikhhoseini 2018 · 7 trials · 627 people', 366);
+    pop(c1.g, c1.x, c1.y, at(sid, 'supervised', 1, 0.4), 0.35);
+    var r2 = cuePill(el, 'Pain link: not established', 414);
+    pop(r2.g, r2.x, r2.y, at(sid, 'slouching'), 0.35);
+    var c2 = citeLine(el, 'Mahmoud 2019 · 15 studies', 470);
+    pop(c2.g, c2.x, c2.y, at(sid, 'pain', 1, 0.2), 0.35);
+    var n = g(el, { transform: tr(LX, 498), opacity: 0 });
+    rect(n, 0, 0, pillW('Not a cure · not medical advice', 20) + 6, 34, P.paper2, 17);
+    txt(n, 'Not a cure · not medical advice', { x: 16, y: 23, 'font-family': FB, 'font-weight': 600, 'font-size': 20, fill: P.ink2 });
+    pop(n, LX, 498, at(sid, 'pain', 1, 0.9), 0.35);
+    fadeOut(el, b, 0.3);
+    // Tibi: head forward, then stacked over the shoulders (illustrative); plumb line through ear and shoulder
+    var stn = station({ gender: 'female', view: 'side', x: 372, floor: FLOOR, scale: 0.72 });
+    var fwd = { j: { neck: 16, head: 14, chest: 8, spine: 4, shoulderR: 22, shoulderL: 22, elbowR: 24, elbowL: 24 }, ch: { grip: 0 } };
+    var tall = { j: { neck: 0, head: 0, chest: 0, spine: 0, shoulderR: 4, shoulderL: -4, elbowR: 12, elbowL: 10 }, ch: { grip: 0 } };
+    stn.t.set(fwd);
+    fadeIn(stn.grp, a, 0.3);
+    var t = a + 0.6;
+    while (t < b - 1) { t = stn.t.to(tl, tall, t, 1.6, { ease: 'sine.inOut', samples: 9 }) + 0.9; if (t < b - 1) t = stn.t.to(tl, fwd, t, 1.6, { ease: 'sine.inOut', samples: 9 }) + 0.9; }
+    stn.t.activate(tl, { midtrap: 2, lowtrap: 2, rhomb: 2, erector: 1 }, a + 0.5, 0.6);
+    fadeOut(stn.grp, b, 0.3);
+  })();
+
+  // ------------------------------------------------------------------ make it grow (s31-s36)
+  var GROW = [
+    { sid: 's31', n: 1, title: 'Enough hard sets', grade: 'Strong', lines: [['More weekly sets → more growth', 'across'], ['No proven magic number', 'magic']], cite: 'Schoenfeld 2017 · 15 studies', ck: 'fifteen', tk: 'first' },
+    { sid: 's32', n: 2, title: 'Effort', grade: 'Moderate', lines: [['Make the last reps genuinely hard', 'last'], ['Absolute failure: not required', 'absolute']], cite: 'Refalo 2023 · 15 studies', ck: 'failure', tk: 'second' },
+    { sid: 's33', n: 3, title: 'Progress', grade: 'Established', lines: [['+1 rep  ·  +1 set  ·  a bit more weight', 'rep'], ['Progressive overload', 'progressive']], cite: 'ACSM 2009 · position stand', ck: 'overload', tk: 'third' },
+    { sid: 's35', n: 4, title: 'Protein', grade: 'Strong', lines: [['Plateau at about 1.6 g/kg/day', 'six'], ['More added no extra muscle', 'added']], cite: 'Morton 2018 · 49 trials · a finding, not a target', ck: 'trials', tk: 'protein' }
+  ];
+  var growStn = station({ gender: 'male', view: 'front', x: 360, floor: FLOOR, scale: 0.8 });
+  var gA = T0('s31'), gB = T1('s36');
+  fadeIn(growStn.grp, gA, 0.3);
+  (function () {
+    var t = gA + 0.4, i = 0, poses = ['flex', 'relaxed'];
+    growStn.t.activate(tl, { pec: 2, delt: 2, biceps: 2, lat: 2, abs: 1 }, gA + 0.5, 0.7);
+    while (t < T0('s36') - 2) { t = growStn.t.to(tl, poses[i++ % 2], t, 1.6, { ease: 'sine.inOut', samples: 9 }) + 0.2; }
+  })();
+  fadeOut(growStn.grp, T0('s36') - 0.05, 0.3);
+  // the close: Tibi steps to the right and keeps flexing under the takeaway
+  (function () {
+    var a = T0('s36'), b = T1('s36'), stn = station({ gender: 'female', view: 'front', x: 520, floor: 800, scale: 0.56 });
+    fadeIn(stn.grp, a - 0.05, 0.3);
+    stn.t.activate(tl, { pec: 2, delt: 2, biceps: 2, lat: 2, abs: 1 }, a + 0.3, 0.6);
+    var t = a + 0.3, i = 0, poses = ['flex', 'relaxed'];
+    while (t < b - 2) { t = stn.t.to(tl, poses[i++ % 2], t, 1.5, { ease: 'sine.inOut', samples: 9 }) + 0.2; }
+    fadeOut(stn.grp, b + 0.1, 0.4);
+  })();
+  var gHead = g(ui, { opacity: 0 });
+  txt(gHead, 'MAKE IT GROW', { x: LX, y: 186, 'font-family': FM, 'font-weight': 700, 'font-size': 20, fill: P.cobalt, 'letter-spacing': '0.14em' });
+  fadeIn(gHead, T0('s31'), 0.4); fadeOut(gHead, T1('s35'), 0.3);
+  fadeOut(legend, T1('s30'), 0.3);        // the role colours are not used again after the exercises
+  GROW.forEach(function (r) {
+    var a = T0(r.sid), b = T1(r.sid), el = g(ui, { opacity: 0 });
+    fadeIn(el, a, 0.3);
+    var dots = g(el, { transform: tr(RX, 186) });
+    for (var d = 0; d < 4; d++) S.svg('circle', { cx: -d * 22 - 6, cy: -6, r: 6, fill: (4 - d) === r.n ? P.cobalt : P.paper2 }, dots);
+    var num = g(el, { transform: tr(LX, 262), opacity: 0 });
+    S.svg('circle', { cx: 28, cy: -14, r: 28, fill: P.cobalt }, num);
+    txt(num, String(r.n), { x: 28, y: -2, 'text-anchor': 'middle', 'font-family': FD, 'font-weight': 800, 'font-size': 34, fill: P.paper });
+    txt(num, r.title, { x: 74, y: 0, 'font-family': FD, 'font-weight': 800, 'font-size': 46, fill: P.ink, 'letter-spacing': '-0.015em' });
+    pop(num, LX, 262, at(r.sid, r.tk), 0.4);
+    r.lines.forEach(function (l, i) { var p = cuePill(el, l[0], 296 + i * 48); pop(p.g, p.x, p.y, at(r.sid, l[1]), 0.35); });
+    var br = headRow(el, r.grade, '', 396);
+    pop(br.g, br.x, br.y, at(r.sid, r.ck, 1, -0.2), 0.35);
+    var cl = citeLine(el, r.cite, 450);
+    pop(cl.g, cl.x, cl.y, at(r.sid, r.ck, 1, 0.1), 0.35);
+    fadeOut(el, b, 0.3);
+  });
+  // close (s36)
+  (function () {
+    var sid = 's36', a = T0(sid), b = T1(sid), el = g(ui);
+    var k = txt(el, 'THAT’S THE WORKOUT', { x: LX, y: 186, 'font-family': FM, 'font-weight': 700, 'font-size': 20, fill: P.cobalt, 'letter-spacing': '0.14em', opacity: 0 });
+    var h1 = txt(el, '12 moves', { x: LX, y: 262, 'font-family': FD, 'font-weight': 800, 'font-size': 64, fill: P.ink, 'letter-spacing': '-0.02em', opacity: 0 });
+    var h2 = txt(el, 'whole upper body', { x: LX, y: 308, 'font-family': FD, 'font-weight': 700, 'font-size': 32, fill: P.cobalt, opacity: 0 });
+    fadeIn([k, h1, h2], a, 0.4);
+    [['Full range', 'full'], ['Hard sets', 'hard'], ['A bit more over time', 'time']].forEach(function (l, i) {
+      var p = cuePill(el, l[0], 336 + i * 48); pop(p.g, p.x, p.y, at(sid, l[1]), 0.35);
+    });
+    var save = g(el, { transform: tr(LX, 480), opacity: 0 });
+    var sw2 = pillW('Save this for your next upper-body day', 21);
+    rect(save, 0, 0, sw2, 44, P.cobalt, 22);
+    txt(save, 'Save this for your next upper-body day', { x: 22, y: 29, 'font-family': FD, 'font-weight': 700, 'font-size': 21, fill: P.paper });
+    pop(save, LX, 480, at(sid, 'save'), 0.4);
+    var ge = g(el, { transform: tr(LX, 852), opacity: 0 });
+    txt(ge, 'General education, not medical advice · stop if it hurts', { x: 0, y: 0, 'font-family': FB, 'font-weight': 500, 'font-size': 16, fill: P.ink2 });
+    pop(ge, LX, 852, at(sid, 'save', 1, 0.2), 0.4);
+    var logo = G.logo(el, { variant: 'lockup', size: 26, x: LX, y: 690 });
+    logo.setAttribute('opacity', 0);
+    fadeIn(logo, at(sid, 'save', 1, 0.3), 0.5);
+    fadeOut(el, b + 0.2, 0.4);
+  })();
+
+  // keep the timeline as long as the film
+  tl.fromTo({ v: 0 }, { v: 0 }, { v: 1, duration: window.CUE_TOTAL + 0.6, immediateRender: false }, 0);
+
+  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

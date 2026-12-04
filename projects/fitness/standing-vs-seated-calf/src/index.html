@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bend the Knee, Lose the Calf</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Sinew 3D short. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="50.2">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * Bend the Knee, Lose the Calf (short, portrait). Story: storyboard.json; claims: research/dossier.json (Kinoshita et al. 2023,
+ * OpenStax A&P 2e 11.6). One female Tibi in both positions, as in the study's within-subject design (one leg standing, the
+ * other seated): standing calf raise at z = +300 (screen left), seated calf raise at z = -330 (screen right).
+ * The gastrocnemius line runs origin (femur, above the knee) -> back of the knee -> heel (T3.gastroLine): taut with the knee
+ * straight, drawn slack (a wave) with the knee bent. Its length is illustrative; the numbers are the study's volume changes.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, D = 50.2, END = C.speech_end;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var stage = T3.stage(document.getElementById('gl'), { width: 720, height: 1280 });
+  var m = T3.motion();
+  var ZS = 230, ZQ = -300;
+  var ST = T3.scene(stage, 'calfraise', { figId: 's', gender: 'f', motion: m, z: ZS, at: 0.15, reps: 16, period: 3.0 }).fig;
+  var SE = T3.scene(stage, 'seatedcalf', { figId: 'q', gender: 'f', motion: m, z: ZQ, at: 0.15, reps: 16, period: 3.0 }).fig;
+
+  // camera: two-shot from the side (az ~74: the figures' left side, where T3.gastroLine('L') lies), close-ups on cues
+  // framing solved from two limits: figure top (840 units with the spark) >= y 330 and the floor <= y 895, so the heels
+  // never sit under the caption plate (px per unit = 1280 / (0.4617 * dist)). Close-ups frame the lower leg.
+  var two = { tx: 0, ty: 380, tz: -35, dist: 4150, fov: 26 }, close = { tx: 0, ty: 150, tz: ZS - 10, dist: 1650 };
+  FX.camera(m, Object.assign({ az: 64, el: 6 }, two));
+  FX.shot(m, 0.2, C.s2 - 0.4, { az: 76, el: 5 });
+  FX.shot(m, C.two - 0.1, 0, Object.assign({ az: 80, el: 4 }, close));                              // anatomy: the standing lower leg
+  // the anatomy scene: stay in profile for the line, then swing round behind the leg (the cut window opens on the back of the calf)
+  FX.shot(m, C.two, C.gastro - 0.5 - C.two, { az: 90, el: 6 });
+  FX.shot(m, C.gastro - 0.5, 1.6, { az: 158, el: 8 });
+  FX.shot(m, C.gastro + 1.1, C.s3 - C.gastro - 1.1 - 0.3, { az: 176, el: 7 });
+  // the localized cutaway on the standing leg: skin out (gastrocnemius under it), then the gastrocnemius out (soleus under it), then closed
+  m.base({ 's.cut.calf@L': 0, 's.hi.calf@L': 0, 's.hi.soleus@L': 0 });
+  m.to(C.gastro - 0.3, 1.1, { 's.cut.calf@L': 1 }, 'sine.inOut');
+  m.to(C.gastro - 0.1, 0.6, { 's.hi.calf@L': 1 }, 'sine.inOut');
+  m.to(C.soleus - 0.5, 0.8, { 's.hi.calf@L': 0 }, 'sine.inOut');
+  m.to(C.soleus - 0.35, 1.0, { 's.cut.calf@L': 2 }, 'sine.inOut');
+  m.to(C.soleus - 0.15, 0.6, { 's.hi.soleus@L': 1 }, 'sine.inOut');
+  m.to(C.s3 - 1.5, 1.0, { 's.cut.calf@L': 0, 's.hi.soleus@L': 0 }, 'sine.inOut');
+  FX.shot(m, C.s3 - 0.15, 0, Object.assign({ az: 76, el: 5 }, two));     // mechanism: both lines side by side
+  FX.shot(m, C.s4 - 0.15, 0, Object.assign({ az: 70, el: 6 }, two, { ty: 530, dist: 5700 }));     // study: figures under the 6-row panel
+  FX.shot(m, C.s4, C.s5 - C.s4 - 0.3, { az: 80 });
+  FX.shot(m, C.s5 - 0.15, 0, Object.assign({ az: 84, el: 4 }, close));                              // payoff: the standing leg again
+  FX.shot(m, C.s5, END - C.s5 + 2, { az: 66, el: 6 });
+
+  var ov = FX.overlay(root);
+  // in the close-ups the thighs sit behind the header: a soft paper plate keeps the title legible
+  var plate = S.svg('rect', { x: 0, y: 0, width: 720, height: 330, fill: '#F6F3EC', opacity: 0 }, ov);
+  var tagS = FX.pin(ov, { text: 'Standing', color: P.cobalt, center: true, dy: -10, size: 24 });
+  var tagQ = FX.pin(ov, { text: 'Seated', color: '#C8372A', center: true, dy: -10, size: 24 });
+  var kneeS = FX.pin(ov, { text: 'knee straight', color: P.cobalt, dx: 34, dy: -44, size: 20 });
+  var kneeQ = FX.pin(ov, { text: 'knee bent', color: '#C8372A', dx: 30, dy: -46, size: 20 });
+  var lineS = FX.line(ov, { color: P.cobalt, width: 6, dots: true, dotR: 7 });
+  var lineQ = FX.line(ov, { color: '#C8372A', width: 6, dots: true, dotR: 7 });
+  var solS = FX.line(ov, { color: P.emerald, width: 5, dots: true, dotR: 6 });
+  var gPin = FX.pin(ov, { text: 'Gastrocnemius', color: P.cobalt, dx: -40, dy: -50, size: 22 });
+  var sPin = FX.pin(ov, { text: 'Soleus', color: P.emerald, dx: 44, dy: 40, size: 22 });
+  var underS = FX.chip(ov, { text: 'Under the skin', color: '#7C3F45', size: 19 });
+  var oPin = FX.pin(ov, { text: 'starts above the knee', color: P.cobalt, dx: -40, dy: -46, size: 19 });
+  var bPin = FX.pin(ov, { text: 'starts below the knee', color: P.emerald, dx: 40, dy: 52, size: 19 });
+  var tautS = FX.pin(ov, { text: 'long, taut', color: P.cobalt, dx: 40, dy: 30, size: 21 });
+  var slackQ = FX.pin(ov, { text: 'short, slack', color: '#C8372A', dx: 40, dy: 36, size: 21 });
+  var longS = FX.pin(ov, { text: 'trains long', color: P.emerald, dx: -40, dy: 30, size: 22 });
+
+  var pr = function (v) { return stage.project(v); };
+  function headTop(fig) { var h = fig.world('head'); return pr(new THREE.Vector3(h.x, h.y + 175, h.z)); }
+  // a slack muscle: the same three points, drawn as a wave between them (amplitude in px)
+  function wavy(pts, amp) {
+    var out = [];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      for (var k = 0; k < 12; k++) { var s = k / 12, w = Math.sin(s * Math.PI * 3) * amp * Math.sin(s * Math.PI); out.push({ x: a.x + dx * s + nx * w, y: a.y + dy * s + ny * w }); }
+    }
+    out.push(pts[pts.length - 1]); return out;
+  }
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var close2 = t >= C.two - 0.1 && t < C.s3 - 0.15, close5 = t >= C.s5 - 0.15;
+    SE.setVisible(!close2 && !close5);
+    var both = !close2 && !close5;
+    plate.setAttribute('opacity', (close2 || close5 ? 0.88 : 0).toFixed(2));
+    // in the hook the tags carry the result; later they only name the position (hidden under the results panel)
+    var hook = t < C.two - 0.1;
+    tagS.text(hook ? 'Standing · grew' : 'Standing'); tagQ.text(hook ? 'Seated · barely grew' : 'Seated');
+    tagS.set(headTop(ST), both ? FX.win(t, C.standing - 0.2, C.two - 0.1, 0.3, 0.1) + FX.win(t, C.s3 - 0.15, C.starts3 - 0.2, 0.3, 0.2) + FX.win(t, C.s4 - 0.15, C.gastro4 - 0.3, 0.3, 0.2) : 0);
+    tagQ.set(headTop(SE), both ? FX.win(t, C.barely - 0.1, C.two - 0.1, 0.3, 0.1) + FX.win(t, C.s3 - 0.15, C.starts3 - 0.2, 0.3, 0.2) + FX.win(t, C.s4 - 0.15, C.gastro4 - 0.3, 0.3, 0.2) : 0);
+    kneeS.set(pr(ST.world('knL')), both ? FX.win(t, C.knee - 0.4, C.two - 0.1, 0.25, 0.1) : 0);
+    kneeQ.set(pr(SE.world('knL')), both ? FX.win(t, C.knee - 0.3, C.two - 0.1, 0.25, 0.1) + FX.win(t, C.bend - 0.1, C.s4 - 0.15, 0.25, 0.1) : 0);
+    // anatomy close-up: the gastrocnemius from above the knee to the heel, then the soleus from below the knee
+    var gl = T3.gastroLine(ST, 'L').map(pr);
+    var sol = [pr(ST.point('knL', 0, -36, -24)), pr(ST.point('anL', 0, -4, -30))];
+    var gA = close2 ? FX.win(t, C.above - 0.2, C.s3 - 0.15, 0.3, 0.1) : 0;
+    lineS.set(gl, gA + (both && t > C.s3 ? FX.win(t, C.gastro3 - 0.2, C.s4 - 0.15, 0.3, 0.1) : 0) + (close5 ? FX.win(t, C.straight - 0.2, END + 0.3) : 0), close2 ? FX.prog(t, C.above - 0.2, C.above + 0.8) : 1);
+    gPin.set(pr(ST.world('calf@L')), close2 ? FX.win(t, C.gastro - 0.15, C.soleus - 0.5, 0.3, 0.2) : 0);
+    underS.set({ x: 48, y: 352 }, close2 ? FX.win(t, C.gastro + 0.5, C.s3 - 1.4, 0.4, 0.4) : 0);
+    oPin.set(gl[0], close2 ? FX.win(t, C.thigh - 0.2, C.s3 - 0.15, 0.3, 0.1) : 0);
+    sPin.set(pr(ST.world('soleus@L')), close2 ? FX.win(t, C.soleus - 0.15, C.s3 - 1.4, 0.3, 0.2) : 0);
+    solS.set(sol, close2 ? FX.win(t, C.below - 0.15, C.s3 - 0.15, 0.3, 0.1) : 0, close2 ? FX.prog(t, C.below - 0.15, C.below + 0.6) : 1);
+    bPin.set(sol[0], close2 ? FX.win(t, C.below - 0.1, C.s3 - 0.15, 0.3, 0.1) : 0);
+    // mechanism two-shot: taut vs slack
+    var gq = T3.gastroLine(SE, 'L').map(pr);
+    var mech = both && t >= C.s3 - 0.15 && t < C.s4 - 0.15;
+    lineQ.set(wavy(gq, 7), mech ? FX.win(t, C.gastro3 - 0.2, C.s4 - 0.15, 0.3, 0.1) : 0);
+    tautS.set(gl[1], mech ? FX.win(t, C.short - 0.3, C.s4 - 0.15, 0.3, 0.1) : 0);
+    slackQ.set(gq[1], mech ? FX.win(t, C.slack - 0.2, C.s4 - 0.15, 0.3, 0.1) : 0);
+    longS.set(gl[1], close5 ? FX.win(t, C.long - 0.2, END + 0.3) : 0);
+  });
+
+  // ---- brand layer
+  var ui = S.svg('g', {}, ov);
+  function line(y, txt, o) {
+    o = o || {};
+    var g = S.svg('g', { opacity: 0 }, ui);
+    var e = S.svg('text', { x: o.x || 48, y: y, 'text-anchor': o.anchor || 'start', 'font-family': o.font || "'Inter', sans-serif", 'font-weight': o.weight || 600, 'font-size': o.size || 22, fill: o.fill || P.ink2 }, g);
+    e.textContent = txt; return g;
+  }
+  function inout(g, a, b) {
+    tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: true }, a);
+    tl.fromTo(g, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, b);
+  }
+  var title = G.titleCard(ui, { x: 48, y: 190, kicker: 'Calf training', title: 'Seated calf\nraises?', size: 40, align: 'left' });
+  title.show(tl, 0.0); title.hide(tl, C.s2 - 0.2);
+
+  var ana = G.titleCard(ui, { x: 48, y: 200, kicker: 'Anatomy', title: 'Two calf muscles', size: 46, align: 'left' });
+  ana.show(tl, C.s2 + 0.05); ana.hide(tl, C.s3 - 0.3);
+  var anaSrc = line(270, 'OpenStax Anatomy & Physiology 2e, 11.6', { font: "'JetBrains Mono', monospace", weight: 500, size: 15 });
+  inout(anaSrc, C.gastro, C.s3 - 0.3);
+
+  var mech = G.titleCard(ui, { x: 48, y: 196, kicker: 'Knee bent', title: 'Short and slack', size: 44, align: 'left' });
+  mech.show(tl, C.s3 + 0.05); mech.hide(tl, C.s4 - 0.3);
+  var ill = line(270, 'illustrative motion · line = gastrocnemius, not measured', { font: "'JetBrains Mono', monospace", weight: 500, size: 15 });
+  inout(ill, C.gastro3, C.s4 - 0.3);
+  var already = line(300, 'already short at the bottom of the rep', { fill: '#C8372A', weight: 700, size: 22 });   // on "starts"
+  inout(already, C.starts3 - 0.15, C.s4 - 0.3);
+
+  var study = G.lowerThird(ui, { x: 40, y: 132, title: 'Kinoshita et al. 2023', sub: '14 beginners · one leg each way · 12 weeks', size: 28 });
+  study.show(tl, C.study - 0.3);
+  var badge = G.evidenceBadge(ui, { x: 40, y: 212, grade: 'preliminary', label: 'One trial · n = 14 · 12 weeks', size: 18 });
+  badge.show(tl, C.fourteen);
+  study.hide(tl, C.gastro4 - 0.5); badge.hide(tl, C.gastro4 - 0.5);
+  var bars = FX.bars(ui, { x: 70, y: 196, width: 590, rowH: 38, labelW: 290, max: 13, title: 'Muscle volume after 12 weeks (MRI)',
+    rows: [ { label: 'Outer gastroc · standing', value: 12.4, text: '+12.4%', color: P.cobalt },
+            { label: 'Outer gastroc · seated', value: 1.7, text: '+1.7%', color: '#E8735F' },
+            { label: 'Inner gastroc · standing', value: 9.2, text: '+9.2%', color: P.cobalt },
+            { label: 'Inner gastroc · seated', value: 0.6, text: '+0.6%', color: '#E8735F' },
+            { label: 'Soleus · standing', value: 2.1, text: '+2.1%', color: P.emerald },
+            { label: 'Soleus · seated', value: 2.9, text: '+2.9%', color: P.emerald } ],
+    foot: 'Kinoshita et al. 2023 · n = 14 · outer = lateral, inner = medial' });
+  bars.show(tl, C.gastro4 - 0.3, [C.nine - 0.1, C.less - 0.6, C.nine + 0.35, C.less - 0.2, C.soleus4 + 0.1, C.same4 - 0.3]);
+  bars.hide(tl, C.s5 - 0.3);
+
+  var pay = G.titleCard(ui, { x: 48, y: 200, kicker: 'The takeaway', title: 'Knee straight,\ncalf trains long', size: 46, align: 'left', accentLast: true });
+  pay.show(tl, C.s5 + 0.05); pay.hide(tl, END - 0.2);
+
+  var endBg = S.svg('rect', { x: 0, y: 0, width: 720, height: 1280, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.5, immediateRender: true }, END - 0.1);
+  var endc = G.endCard(ui, { x: 90, y: 330, width: 540, lines: ['Gastrocnemius crosses the knee', 'Standing: grew 9 to 12%', 'Seated: under 2% · soleus similar'],
+    note: 'General education, not medical advice. One 12-week trial in beginners.' });
+  endc.show(tl, END, 0.32);
+  var logo = S.svg('g', { opacity: 0 }, ui);
+  G.logo(logo, { variant: 'lockup', size: 34, x: 236, y: 690 });
+  tl.fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, END + 1.2);
+  var src = G.citation(ui, { x: 360, y: 760, align: 'center', text: 'Kinoshita M et al. Front Physiol 2023;14:1272106', size: 14 });
+  src.show(tl, END + 1.4);
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

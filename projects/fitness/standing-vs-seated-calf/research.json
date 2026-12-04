@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "topic_id": "standing-vs-seated-calf",
+    "title": "Bend the Knee, Lose the Calf",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 60,
+      "target": 45
+    },
+    "canonical_sources": [
+      {
+        "title": "Kinoshita M, Maeo S, Kobayashi Y, et al. Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol. 2023;14:1272106.",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      },
+      {
+        "title": "Betts JG et al. Anatomy and Physiology 2e, section 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs. OpenStax, 2022.",
+        "year": 2022,
+        "source_type": "textbook",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Why did seated calf raises grow the gastrocnemius so much less than standing calf raises?",
+    "core_thesis": "The gastrocnemius starts above your knee, so a bent knee leaves it slack: in one study it grew 9 to 12 percent with standing raises and under 2 percent with seated ones.",
+    "mental_model": "A standing and a seated 3D Tibi side by side do calf raises; a cobalt line traces the gastrocnemius from above the knee to the heel and shows it long and taut when standing, short and slack when seated. The soleus glows in both. The study's volume changes close it.",
+    "key_takeaway": "Gastrocnemius +9 to 12% standing vs under 2% seated; soleus similar.",
+    "verified_claims": [
+      "Seated (knee-flexed) calf-raise training barely grew the gastrocnemius (lateral 1.7%, medial 0.6%; not significant) in one 12-week study.",
+      "The gastrocnemius originates on the femoral condyles (above the knee); the soleus originates on the tibia and fibula (below the knee); both insert on the calcaneal tendon.",
+      "Knee flexion to 90 degrees shortens the gastrocnemius (knee extension lengthens it).",
+      "14 untrained adults trained one leg standing and the other seated, 5 x 10 at 70% 1RM, twice a week for 12 weeks.",
+      "Gastrocnemius volume: lateral 12.4% vs 1.7%, medial 9.2% vs 0.6% (standing vs seated); soleus 2.1% vs 2.9% (similar).",
+      "The authors suggest training at long muscle lengths promotes hypertrophy."
+    ],
+    "anti_patterns": [
+      "That seated calf raises are useless (the soleus grew similarly; whole triceps surae still grew 2.1%).",
+      "That the soleus does not work when standing.",
+      "Activation percentages; that the line length in the animation is measured.",
+      "That long-length training is proven for every muscle (one study; the authors 'suggest')."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "gastrocnemius",
+        "symbol_latex": "G",
+        "name": "Gastrocnemius",
+        "type_or_domain": "anatomy",
+        "role": "Outer calf muscle; starts on the femur above the knee"
+      },
+      {
+        "id": "soleus",
+        "symbol_latex": "S",
+        "name": "Soleus",
+        "type_or_domain": "anatomy",
+        "role": "Deeper calf muscle; starts below the knee"
+      }
+    ],
+    "equations": [],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Stand",
+        "mathematical_operation": "Knee straight: gastrocnemius long",
+        "state_effect": "Trains at long length"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Sit",
+        "mathematical_operation": "Knee at 90 deg: gastrocnemius short and slack",
+        "state_effect": "Trains at short length"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Measure",
+        "mathematical_operation": "MRI volume after 12 weeks (Kinoshita 2023)",
+        "state_effect": "Gastrocnemius 9-12% vs <2%; soleus similar"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "muscle-line",
+      "abstract_concept": "Muscle length",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "circle",
+        "rect"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "A line from above the knee to the heel, taut standing, slack seated",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "volume-bars",
+      "abstract_concept": "Growth by leg",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "path",
+        "circle",
+        "rect"
+      ],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "Measured volume changes, standing vs seated",
+      "color_token": "gradient_error_coral"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.05,
+    "inter_scene_pause_sec": 0.5,
+    "phonetic_lexicon": [
+      {
+        "term": "gastrocnemius",
+        "phonetic_respelling": "gas-trock-nee-me-us",
+        "rationale": "Kokoro misreads the Latin"
+      },
+      {
+        "term": "soleus",
+        "phonetic_respelling": "so-lee-us",
+        "rationale": "stress on the first syllable"
+      }
+    ]
+  }
+}

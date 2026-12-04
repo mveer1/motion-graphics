@@ -1,0 +1,1072 @@
+{
+  "critic": "media-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/finance/rule-of-72/renders/portrait/final.mp4",
+    "title": "The Rule of 72",
+    "duration_seconds": 52.167,
+    "platform": "instagram-reels",
+    "video_type": "short",
+    "render_freshness": "current",
+    "version_or_fingerprint": "345ca6ee929b0a2ffa6bfbfcee04bca3b9b4ad3274236eff4bc07264dd4d5ebb"
+  },
+  "verdict": {
+    "overall_status": "usable_with_revisions",
+    "release_recommendation": "revise_before_release",
+    "confidence": "high",
+    "summary": "The Rule of 72 portrait final render is structurally viable, technically clean (-17.1 LUFS EBU R128, -1.4 dBTP, clean 720x1280 30 fps H.264), and built on a strong teaching backbone (82.4/100 narration, 71.4/100 audio), but five major visual defects (60.84/100 video) and two cross-modal friction zones require targeted revisions before release. Most harm concentrates in the s1 hook caption covering the ring clock bottom, two direct text/title collisions (s6 39.27 s and red monument rules slicing oldstyle numerals), broken match-cuts at s1->s2 and s2->s3, and multi-modal crowding across the s5-s6 24-year payoff.",
+    "rationale": [
+      "All three independent specialist reviews completed with high confidence on the current canonical render (renders/portrait/final.mp4), and every specialist returned usable_with_revisions with zero critical failures.",
+      "Narration (82.4/100) delivers an immediate, jargon-free hook and an intuitive 24-year LCM comparison, while Audio (71.4/100) achieves clean intelligibility and target loudness (-17.1 LUFS vs -16 +/- 2 LU).",
+      "Visual execution (60.84/100) carries five major defects (V-001 to V-005): s1 hook caption clipping the ring bottom, s5->s6 title overlap at 39.27 s, red monument rules cutting through Playfair oldstyle descenders ('24' and '7.5×'), broken match-cut continuity at s1->s2 and s2->s3, and large empty portrait bands with a ~3.07 s near-static YEAR 0 setup in s5.",
+      "Cross-modal synthesis identifies compounding comprehension and payoff drag where spoken omissions rely on disrupted visual cards (s3-s4) and where un-ducked bed swells, dense high-frequency SFX, flat climax prosody, and unexplained $15,179 vs $16,000 math converge on the s5-s6 climax."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 60.84,
+      "weighted_0_to_10": 6.08,
+      "confidence": "high",
+      "applicable_weight": 95,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json",
+      "findings_count": 11,
+      "critical_failure_count": 0,
+      "summary": "Clear doubling-ring metaphor, consistent data-journalism palette, and tight word-snapped reveals undercut by 5 major issues: s1 hook caption overlap (1.60-2.48 s), s6 title collision (39.27 s), red monument rules cutting oldstyle numerals ('24', '7.5×'), broken s1->s2 and s2->s3 match-cuts, and underused portrait space with a ~3.07 s static YEAR 0 stretch in s5. V10 (character/anatomy) is not_applicable (weight 5 excluded).",
+      "not_assessed": [
+        "Narration script clarity, hook wording, and pedagogical flow",
+        "Voice performance, pronunciation, and TTS pacing",
+        "Music bed, SFX timing, ducking, and EBU R128 loudness",
+        "Landscape and square formats (only 720x1280 portrait is configured and rendered)"
+      ]
+    },
+    "audio": {
+      "status": "complete",
+      "weighted_0_to_100": 71.4,
+      "weighted_0_to_10": 7.14,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+      "findings_count": 6,
+      "critical_failure_count": 0,
+      "summary": "Clean 48 kHz mono AAC mix meeting -16 +/- 2 LUFS (-17.1 LUFS EBU R128, -1.4 dBTP, 0 clips), crisp intelligible am_adam voice, and words.json-locked SFX without transition whooshes. Four moderate issues: un-ducked s6 bed swell and sub-heavy <220 Hz profile (A-001), dense s3/s5 tick-chime storms and -14 dBFS s6 SFX peak under speech (A-002), 0 ms intra-scene joins vs 1.50-1.69 s inter-scene gaps and hurried 218.7 WPM s7 closer (A-003), and narrow climax prosody (LRA 3.2 LU, A-004).",
+      "not_assessed": [
+        "Visual composition, typography, color contrast, caption legibility, and animation design (video-critic scope)",
+        "Conceptual explanation quality, factual/mathematical verification, script structure, and cognitive pacing (narration-critic scope)",
+        "Landscape or square render variants (project.json configures portrait only)",
+        "Physical playback on handheld mobile speakers or calibrated studio monitors (evaluated via direct multimodal audio ingestion)"
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 82.4,
+      "weighted_0_to_10": 8.24,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+      "findings_count": 6,
+      "critical_failure_count": 0,
+      "summary": "Delivered spoken words match src/narration.json verbatim (verified via Whisper small.en and waveform cross-correlation r=0.960-0.984). Strong hook (N2=5), tight short-form scope (N3=5), and smart 24-year LCM comparison, held back by four moderate issues: un-reconciled Rule-of-72 ($16k/8x) vs exact ($15,179/7.47x) numbers and omitted 'about' (N-F1), skipped 6% bridge in s3 (N-F2), ambiguous 'each one' opening s5 (N-F3), and unspoken compounding/scope qualifiers (N-F4).",
+      "not_assessed": [
+        "Vocal timbre, pronunciation execution (e.g. 'halve the wait', 'and twenty-four'), speaking rate execution, pause audibility, SFX, and bed mix (owned by audio-critic).",
+        "Rendered visual legibility, on-screen text accuracy/presence (e.g. 'Money has a clock.', 'interest added yearly', 'Estimate: 6% is really 11.9 years.', 'Not financial advice.'), ring/bar alignment, and caption display (owned by video-critic).",
+        "External literature or historical origins of the Rule of 72 beyond projects/finance/rule-of-72/research/figures.py and research/figures.md (brief.research.required = false; external verification not requested)."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F1",
+          "dimension": "N5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "N-F3",
+          "dimension": "N1",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "N-F4",
+          "dimension": "N11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-005",
+          "dimension": "V2",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-008",
+          "dimension": "V11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-001",
+          "dimension": "A8",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-002",
+          "dimension": "A9",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-003",
+          "dimension": "A5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-004",
+          "dimension": "A4",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 26.48,
+      "time_end_seconds": 43.42,
+      "scene_ids": ["s5", "s6"],
+      "section_ids": ["s5", "s6"],
+      "beat_ids": ["s5", "s6"],
+      "observation": "All three modalities collide across the centerpiece 24-year experiment and exponential climax: s5 opens after a 1.52 s cut pause (A-003) with an ambiguous 'each one' pronoun (N-F3) while the visual stage sits dimmed at YEAR 0 / $1,000 for ~3.07 s (V-005) and its 'interest added yearly' header scales past safe bounds (V-008, N-F4). During the 29.66-43.42 s payoff, narration pairs 'four times' (mentally $16,000 / 8x) with exact '$15,179 / over seven times' without reconciliation (N-F1) while ~60 SFX events in 8 s (-15.39 dBFS peak under 'over fifteen thousand', -14.0 dBFS raw peak under 'money', A-002), an un-ducked bed peak at 40.429 s (A-001), 0 ms clause joins (A-003), and narrow vocal prosody (LRA 3.2 LU, A-004) converge on the same numbers.",
+      "impact": "The viewer's attention is pulled across an idle opening, an unexplained $16k-vs-$15k arithmetic gap, and cluttered high-frequency audio with flat vocal emphasis, blunting the 'small surprise at the end' payoff.",
+      "recommendation": "First clarify the script (name 3%, 6%, 12% in s5, add 'about'/'almost four times', state compounding); then animate s5 setup across 26.5-29.5 s; finally add speech-reactive bed ducking, thin s5/s6 ticks and bright chimes under spoken numerals, and add short pre-climax breath pauses with stronger vocal lift.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "cross_modal",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-001",
+          "dimension": "V2",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 1.6,
+      "time_end_seconds": 2.48,
+      "scene_ids": ["s1"],
+      "section_ids": ["s1"],
+      "beat_ids": ["s1"],
+      "observation": "The mid-lane hook caption 'Divide seventy-two' (scale 1.15, bottom edge 819 px) wraps onto two lines, raising its dark plate to y≈674 px and covering the bottom of the ring clock, the 6 o'clock tick, and the sweeping black progress dot.",
+      "impact": "Obscures the primary moving visual element right as the core formula is introduced in the opening hook.",
+      "recommendation": "Split the cue into single-line phrases or raise the s1 ring clock center (e.g., HY=490 px or adjust caption lane) so a two-line 1.15x plate clears the 6 o'clock tick with margin.",
+      "likely_owner": "platform-layout",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-002",
+          "dimension": "V7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 39.2,
+      "time_end_seconds": 39.33,
+      "scene_ids": ["s6"],
+      "section_ids": ["s6"],
+      "beat_ids": ["s6"],
+      "observation": "The outgoing s5 header ('Each: $1,000 for 24 years / interest added yearly', fading out 39.00-39.30 s) directly overlaps the incoming 'rate ×4' bracket header (entering 39.20-39.65 s) in the same upper band (y≈140-215 px), visibly colliding at 39.27 s.",
+      "impact": "Creates an illegible double-exposed title clash at the start of the payoff scene.",
+      "recommendation": "Start OUT(P6.head) at 38.75 s (finishing by 39.00 s) or delay IN(br) until after P6.head reaches opacity 0.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-003",
+          "dimension": "V7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 13.2,
+      "time_end_seconds": 44.83,
+      "scene_ids": ["s3", "s6"],
+      "section_ids": ["s3", "s6"],
+      "beat_ids": ["s3", "s6"],
+      "observation": "In s3 ('24', '12', '6') and s6 ('7.5×'), .mcol shrinks gap to 6 px while .st-monument-val renders Playfair Display oldstyle figures ('4' and '5' descenders) inside line-height 0.95, causing the red .st-monument-rule bar to slice directly through the numerals.",
+      "impact": "Visibly strikes through and degrades legibility of the film's largest hero numeric takeaways.",
+      "recommendation": "Apply 'font-variant-numeric: lining-nums tabular-nums' on .st-monument-val and increase line-height / .mcol gap (14-18 px) so .st-monument-rule sits cleanly below all numerals.",
+      "likely_owner": "runtime",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F2",
+          "dimension": "N4",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "N-F5",
+          "dimension": "N7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-004",
+          "dimension": "V5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-009",
+          "dimension": "V7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-003",
+          "dimension": "V7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 12.23,
+      "time_end_seconds": 26.48,
+      "scene_ids": ["s3", "s4"],
+      "section_ids": ["s3", "s4"],
+      "beat_ids": ["s3", "s4"],
+      "observation": "In s3 and s4, spoken omissions depend on visual carriers that concurrently flicker, collide, or cut away too quickly: s3 narration jumps 4x (3% to 12%) skipping 6% (N-F2) while the 6% visual pill vanishes on cut and re-fades 0.30 s late (V-004), its counter rolls before the equation finishes (V-009), and red rules slice through '24'/'12'/'6' (V-003); s4 packs 7 divisors in 2.62 s without stating 'whole years' (N-F5), delegating that takeaway to 'whole years, no decimals', which collides with tag8 at 25.85-25.95 s and stays legible for only ~0.55 s (V-009).",
+      "impact": "Viewers lose the 2x intermediate bridge in s3 and the practical mental-math reason for divisibility in s4 because neither spoken narration nor unobstructed visuals deliver them cleanly.",
+      "recommendation": "Speak 'Six percent? Twelve.' in s3 and add a short 'whole years' clause in s4 (story-writer), while carrying the 6% pill across s2->s3, fixing .st-monument-rule spacing, and de-overlapping/extending s4's closing stamp (motion-graphics-designer).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "cross_modal",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-004",
+          "dimension": "V5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 4.8,
+      "time_end_seconds": 12.65,
+      "scene_ids": ["s1", "s2", "s3"],
+      "section_ids": ["s1", "s2", "s3"],
+      "beat_ids": ["s1", "s2", "s3"],
+      "observation": "At the s1->s2 cut (4.83 s), the coin snaps back from $2,000 to $1,000, the 25% black arc resets to 0%, and the ring sits empty without the 6% tag until 5.14 s. At s2->s3 (12.23 s), the 6% pill vanishes on cut only to fade back in 0.30 s later while the $2,000 coin fades out mid-shrink.",
+      "impact": "Contradicts both storyboarded match-cuts, making s1->s2 feel like a backward reset and s2->s3 feel redundantly rebuilt.",
+      "recommendation": "Avoid resetting mid-lap state across s1->s2 (or distinguish s2 via a deliberate reset/wipe), and carry the 6% pill directly into s3's middle column rather than deleting and fading it back in.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-005",
+          "dimension": "V2",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 26.48,
+      "time_end_seconds": 38.75,
+      "scene_ids": ["s1", "s2", "s5", "s6", "s7"],
+      "section_ids": ["s1", "s2", "s5", "s6", "s7"],
+      "beat_ids": ["s1", "s2", "s5", "s6", "s7"],
+      "observation": "Portrait layouts leave the lower third largely empty above captions (3-17% content occupancy) and create a ~300 px vertical gap (y=408-700 px) in s5/s6; additionally, s5 holds all three columns dimmed at YEAR 0 / $1,000 for ~3.07 s (26.48-29.55 s) with only faint gridlines and a 6% header bounce.",
+      "impact": "Underuses vertical portrait space and creates a visually stagnant 3-second opening stretch in the anchor payoff scene.",
+      "recommendation": "Re-scale s5/s6 plot height downward toward y≈880 px and keep rings closer to the bars; animate individual column deposits or highlights across 26.5-29.5 s instead of holding all three dimmed at YEAR 0.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F1",
+          "dimension": "N5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 29.665,
+      "time_end_seconds": 43.42,
+      "scene_ids": ["s5", "s6"],
+      "section_ids": ["s5", "s6"],
+      "beat_ids": ["s5", "s6"],
+      "observation": "In s5, src/narration.json and final.mp4 drop 'about' on $2,000 and $4,000 (present in brief.json) and pair the Rule-of-72 doubling count ('Twelve percent, four times', implying $1,000 x 2^4 = $16,000) directly with exact annual-compounding outcomes ('over fifteen thousand' = $15,179 in s5, and 'Over seven times' = 7.47x in s6 instead of 8x) without explaining why the fourth doubling stops under $16,000.",
+      "impact": "Attentive listeners checking the doubling math ($1k -> $2k -> $4k -> $8k -> $16k) encounter an unexplained $16,000 vs $15,000+ discrepancy (and 8x vs 7.5x), while '$2,000' and '$4,000' sound exact rather than Rule-of-72 estimates ($2,033 and $4,049).",
+      "recommendation": "Qualify the estimates and signal why 12% stops just shy of $16,000—e.g. 'Three percent doubles once, to about two thousand. Six percent, twice, to about four thousand. Twelve percent, almost four times—just over fifteen thousand.' and 'almost four doublings, not one' in s6.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F2",
+          "dimension": "N4",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 12.535,
+      "time_end_seconds": 16.975,
+      "scene_ids": ["s3"],
+      "section_ids": ["s3"],
+      "beat_ids": ["s3"],
+      "observation": "In s3, spoken narration says 'Three percent? Twenty-four years. Twelve percent? Just six. Double the rate, halve the wait.'—skipping 6% (12 years) in speech so the two rates stated immediately before the 'double/halve' rule are 4x apart (3% vs 12%, 24 vs 6 years).",
+      "impact": "Listeners following the spoken argument hear a 4x rate jump immediately paired with a 2x generalization, making the step-by-step induction less tight in audio.",
+      "recommendation": "Include the 6% anchor verbally between 3% and 12%: 'Three percent? Twenty-four years. Six percent? Twelve. Twelve percent? Just six. Double the rate, halve the wait.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F3",
+          "dimension": "N1",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.0,
+      "time_end_seconds": 29.255,
+      "scene_ids": ["s4", "s5"],
+      "section_ids": ["s4", "s5"],
+      "beat_ids": ["s4", "s5"],
+      "observation": "s5 opens with the bare pronoun 'Give each one a thousand dollars and twenty-four years' directly after s4 finishes listing seven divisors ('two, three, four, six, eight, nine and twelve'), rather than referring back explicitly to the three rates from s3.",
+      "impact": "Creates a momentary orientation snag across the s4->s5 cut as the listener briefly maps 'each one' onto s4's seven divisors before s5's second sentence clarifies 3%, 6%, and 12%.",
+      "recommendation": "Replace 'each one' at the opening of s5 with an explicit referent—for example: 'Now give three, six, and twelve percent a thousand dollars and twenty-four years.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F4",
+          "dimension": "N11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.22,
+      "time_end_seconds": 48.945,
+      "scene_ids": ["s1", "s2", "s5", "s7"],
+      "section_ids": ["s1", "s2", "s5", "s7"],
+      "beat_ids": ["s1", "s2", "s5", "s7"],
+      "observation": "Delivered narration never speaks the words 'compound', 'compounding', 'reinvested', or 'estimate' (beyond 'nearly exact around eight percent' in s4), and closes with the unqualified claim 'Every interest rate is a clock'. Annual compounding ('interest added yearly') and the 6% exact figure (11.9 years) appear only on screen.",
+      "impact": "Omitting the compounding precondition leaves beginners unclear why 6% doubles in 12 years instead of 16.7 years (simple interest) and weakens qualification on a rule whose error reaches -6.9% at 24%.",
+      "recommendation": "State compounding briefly in s2 ('With interest compounding, your money doubles every twelve years') and qualify s7's closing scope ('For everyday compounding rates, seventy-two is a fast clock for when your money doubles').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-001",
+          "dimension": "A8",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 38.75,
+      "time_end_seconds": 44.33,
+      "scene_ids": ["s6"],
+      "section_ids": ["s6"],
+      "beat_ids": ["s6"],
+      "observation": "The music bed has no dialogue-reactive ducking and swells to its loudest level in s6 (bed*0.6 RMS -35.22 dBFS, 13.3 dB below voice RMS; raw bed peak -20.1 dBFS at 40.429 s under 'four doublings'), while 95% of bed.wav's energy sits below 220 Hz (centroid 154 Hz, mid -28.4 dB), leaving mostly the dry 96 BPM 1900/2600 Hz shaker audible on mobile speakers.",
+      "impact": "On phone speakers, the tonal pad largely vanishes while the constant shaker competes with SFX ticks, and the un-ducked s6 swell crowds the climax.",
+      "recommendation": "Add gentle voice-triggered ducking (~3-4 dB under active speech, recovering in pauses), add warm 250-800 Hz midrange harmonic content for phone translation, and soften/thin the 1900/2600 Hz shaker under speech.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-002",
+          "dimension": "A9",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 29.66,
+      "time_end_seconds": 43.42,
+      "scene_ids": ["s3", "s5", "s6"],
+      "section_ids": ["s3", "s5", "s6"],
+      "beat_ids": ["s3", "s5", "s6"],
+      "observation": "SFX density and bright bell partials crowd numerical speech: s5 fires ~60 onset events in 8 s (24 rapid 2.3-2.9 kHz ticks + 4 overlapping C5-C6 chimes with 2.76x/5.4x partials + 4 thuds, -15.39 dBFS peak under 'Twelve percent, four times: over fifteen thousand'), s6's 26-tick ratchet hits -14.0 dBFS raw peak at 43.137 s under 'money', s3 packs 22 ticks + 4 chimes in 4.5 s, and scratch() cues (8.30 s, 27.27 s) sound synthetic.",
+      "impact": "Overlapping high-frequency ticks and ringing bell partials reduce consonant separation during dense numbers and give the foley a busy, programmed timbre.",
+      "recommendation": "Thin year_ticks cadence in s3 and s5 (e.g., 6-8 ticks max or low-passed below 1.8 kHz), tame upper bell partials and lower s5/s6 SFX peaks by 3-5 dB under speech, and replace bandpass white-noise scratch() with softer paper/pen foley.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-003",
+          "dimension": "A5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 15.15,
+      "time_end_seconds": 48.95,
+      "scene_ids": ["s2", "s3", "s4", "s5", "s6", "s7"],
+      "section_ids": ["s2", "s3", "s4", "s5", "s6", "s7"],
+      "beat_ids": ["s2", "s3", "s4", "s5", "s6", "s7"],
+      "observation": "Speech timing alternates between 0.000 s intra-scene joins ('Just six. Double', 'two thousand. Six', 'four thousand. Twelve', 'not one. Over') plus a hurried 218.7 WPM s7 closer (speed=1.12, 'seventy-two' compressed to 0.300 s), and uniform 1.50-1.69 s inter-scene gaps caused by un-trimmed Kokoro trailing silences (0.61-0.91 s) stacking onto pause.wav (0.50 s).",
+      "impact": "Sentences within scenes collide slightly while hard scene transitions (notably s3->s4 and s6->s7) stall momentarily, breaking short-form rhythmic flow.",
+      "recommendation": "Trim Kokoro leading/trailing silence buffers to ~0.10-0.15 s before pause.wav (tuning scene gaps to ~0.4-0.7 s), add 0.15-0.25 s intra-scene clause pauses before shifts, and lower s7 speed from 1.12 to ~1.00-1.05.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-004",
+          "dimension": "A4",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 36.11,
+      "time_end_seconds": 48.95,
+      "scene_ids": ["s5", "s6", "s7"],
+      "section_ids": ["s5", "s6", "s7"],
+      "beat_ids": ["s5", "s6", "s7"],
+      "observation": "Payoff lines ('over fifteen thousand' at 36.11-37.56 s and 'Over seven times the money' at 41.63-43.42 s) stay within a narrow pitch/energy envelope (narration LRA 3.2 LU) with little vocal lift or pause framing, s4 reads divisors mechanically, and s7 rushes its closing line instead of landing warmly.",
+      "impact": "The numerical reveal and closing mental model sound emotionally flatter than brief.json's 'small surprise at the end' target.",
+      "recommendation": "Re-pace/regenerate s5-s7 with pause punctuation before 'over fifteen thousand' and 'Over seven times the money', and run s7 at ~1.0x speed so the final clock line lands deliberately.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-006",
+          "dimension": "V2",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 52.167,
+      "scene_ids": ["s1", "s2", "s7"],
+      "section_ids": ["s1", "s2", "s7"],
+      "beat_ids": ["s1", "s2", "s7"],
+      "observation": "CSS text containers (.kick, .slot, #ask7, #fn7a/b) use left:43 px width:605 px (midpoint x=345.5 px), while SVG ring clocks and pills use HX=360 px, creating a consistent 14.5 px horizontal mismatch.",
+      "impact": "Produces visible optical misalignment between stacked headlines/CTAs and the ring clocks directly beneath or above them.",
+      "recommendation": "Center HX and ring pills at x=346 px (matching s3/s5/s6 column center X3[1]=346) or apply symmetric horizontal margins for centered elements.",
+      "likely_owner": "composition",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-007",
+          "dimension": "V4",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 52.167,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+      "beat_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+      "observation": "Camera framing remains on one flat front-on scale throughout all 7 scenes, using only 2-4% slow drifts and no close-up or push-in framing transitions.",
+      "impact": "Reduces visual momentum and keeps the climax ($15,179 bar and 7.5x reveal) at the same visual distance as the setup.",
+      "recommendation": "Introduce motivated framing shifts (e.g., closer coin-doubling crop or push-in toward the 12% bar breakout and 7.5x reveal).",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-008",
+          "dimension": "V11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 28.24,
+      "time_end_seconds": 44.83,
+      "scene_ids": ["s5", "s6"],
+      "section_ids": ["s5", "s6"],
+      "beat_ids": ["s5", "s6"],
+      "observation": "Outward scaling on #d5 (1.03x) and P5.head (1.06x) pushes 'Each: $1,000 for 24 years', '$0', '$2k', '$4k', and '$8k' beyond portrait safe bounds (frame-review outside_safe_area), '$2k' crowds '$1,000', and s6 fades out the $8k gridline leaving the $15,179 bar uncalibrated above $4k.",
+      "impact": "Risks clipping small axis ticks near platform right-rail UI and leaves the upper half of the tallest bar without a visual benchmark.",
+      "recommendation": "Inset s5/s6 plot x-bounds by 14-18 px inside safe margins, separate '$2k' from the 12% label, and retain a top reference line ($12k or $16k) across s5 and s6.",
+      "likely_owner": "platform-layout",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-009",
+          "dimension": "V7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 18.23,
+      "time_end_seconds": 26.48,
+      "scene_ids": ["s3", "s4"],
+      "section_ids": ["s3", "s4"],
+      "beat_ids": ["s3", "s4"],
+      "observation": "In s4, OUT(tag8) overlaps IN(stamp) at top 798 px during 25.85-25.95 s, leaving 'whole years, no decimals' legible for only ~0.55 s before s5 cuts in, while dimmed 0.34-opacity ledger pills drop low-contrast until lit; in s3, column equations are small (30 px) relative to 92 px results and the 6% counter rolls before its equation completes.",
+      "impact": "Rushes the final s4 takeaway stamp and creates a fleeting pill collision at 25.90 s.",
+      "recommendation": "Separate OUT(tag8) and IN(stamp) cleanly, reveal 'whole years, no decimals' earlier (or hold s4 slightly longer), and keep dimmed ledger rows near 0.45 opacity.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-010",
+          "dimension": "V9",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 3.65,
+      "time_end_seconds": 52.167,
+      "scene_ids": ["s1", "s2", "s5", "s7"],
+      "section_ids": ["s1", "s2", "s5", "s7"],
+      "beat_ids": ["s1", "s2", "s5", "s7"],
+      "observation": "Despite brief.json specifying coin multiplication per lap and stepped balance bars, coins remain identical-sized single circles with updated text ($1,000->$2,000) and vanish in s3-s6, while s7 ends mid-lap at ~2:24 o'clock on $2,000 instead of looping visually back to frame 0 (12:00 / $1,000).",
+      "impact": "Under-delivers on the tactile visual payoff of doubling and prevents a seamless reel-loop transition back to frame 1.",
+      "recommendation": "Visually split or stack coins on lap completions (or mark doubling steps on s5 bars) and resolve s7's ring back to 12:00 / clean loop state.",
+      "likely_owner": "storyboard",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-005",
+          "dimension": "A11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 26.53,
+      "time_end_seconds": 40.95,
+      "scene_ids": ["s5", "s6"],
+      "section_ids": ["s5", "s6"],
+      "beat_ids": ["s5", "s6"],
+      "observation": "In s6, four sequential chimes/ticks fire at 40.41, 40.59, 40.77, 40.95 s while '12% ×2 ×2 ×2 ×2' enters visually as one unified text block (40.41-40.86 s). In s5, the three column-entry taps (26.745, 26.865, 26.985 s) fire ~0.22-0.26 s after the columns start animating in (26.525, 26.625, 26.725 s).",
+      "impact": "Minor granularity and onset-offset mismatches slightly weaken tactile audio-visual lock at those two cues.",
+      "recommendation": "Either stagger the four '×2' glyphs visually in src/index.html or replace the 4-chime cascade with one crisp chord/tap, and shift the s5 column taps earlier to match 26.525, 26.625, 26.725 s.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "synchronization",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-006",
+          "dimension": "A8",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 49.15,
+      "time_end_seconds": 52.15,
+      "scene_ids": ["s7"],
+      "section_ids": ["s7"],
+      "beat_ids": ["s7"],
+      "observation": "bed.wav already fades to 0.0 from 49.15 to 52.15 s, and studio.py applies a second afade=t=out:st=50.15:d=2.0 (fade_out_sec: 2.0), dropping the final 0.643 s (51.507-52.150 s) below -45 dBFS while the closing visual hold continues.",
+      "impact": "The audio tail feels slightly cut short right before the 52.15 s visual hold finishes.",
+      "recommendation": "Let studio.py own the single 2.0 s fade-out (keep bed.wav full level until 50.15 s) or shorten fade_out_sec to ~1.2 s so the bed cushions the visual hold up to ~51.8 s.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F5",
+          "dimension": "N7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 19.215,
+      "time_end_seconds": 25.225,
+      "scene_ids": ["s4"],
+      "section_ids": ["s4"],
+      "beat_ids": ["s4"],
+      "observation": "s4 delivers both the 8% accuracy point and seven consecutive divisors ('two, three, four, six, eight, nine and twelve') inside one 19-token sentence (2.62 s for the divisor run from 22.605 s to 25.225 s) without stating the practical conclusion ('whole years, no decimals', shown only visually).",
+      "impact": "High local number density in audio without a spoken takeaway closing why clean divisibility helps mental calculation.",
+      "recommendation": "Add a brief closing clause summarizing the mental-math benefit—for example, '...cleanly by two, three, four, six, eight, nine and twelve, keeping the math in whole years.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F6",
+          "dimension": "N6",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.22,
+      "time_end_seconds": 48.945,
+      "scene_ids": ["s1", "s7"],
+      "section_ids": ["s1", "s7"],
+      "beat_ids": ["s1", "s7"],
+      "observation": "The 'clock' metaphor is reserved solely for on-screen text in s1 ('Money has a clock.') and is spoken for the first time in s7 ('Every interest rate is a clock').",
+      "impact": "The audio track alone misses the opening half of the bookend metaphor, making s7's line sound newly introduced rather than a callback unless the viewer reads s1's headline card.",
+      "recommendation": "Optional refinement: weave 'clock' into s1 or s2 speech if full audio-only bookending is desired, or keep the current split while ensuring s1's headline card stays crisp.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-011",
+          "dimension": "V12",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 26.48,
+      "time_end_seconds": 44.83,
+      "scene_ids": ["s5", "s6"],
+      "section_ids": ["s5", "s6"],
+      "beat_ids": ["s5", "s6"],
+      "observation": "frame-review.py flags 2 DOM text_overlap errors between 'YEAR' (y=-9, 19 px) and the year counter (y=25, 36 px) inside R=52 rings (though rendered glyphs show ~4 px visual separation), and studio.py validate warns _studio/studio-motion.js differs from canonical src/studio/studio-motion.js.",
+      "impact": "Minimal visual impact to viewers; causes automated Playwright pre-render QA to report failure and leaves vendored runtime slightly stale.",
+      "recommendation": "Nudge 'YEAR' up 2 px (y=-11) and numeric counter down 2 px (y=27) to clear SVG line-box overlap, and run studio.py upgrade before the next render.",
+      "likely_owner": "QA",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Immediate zero-bloat short-form hook states the question and Rule of 72 formula in 11 spoken words (0.22-4.00 s) without clickbait or preamble.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N2",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+          "evidence_reference": "final.mp4 verified transcript s1: 'When will your money double? Divide seventy-two by your interest rate.' (3.78s)"
+        }
+      ],
+      "evidence": "Verified in renders/portrait/final.mp4 ASR transcript and audio/words.json across s1 (0.22-4.00 s)."
+    },
+    {
+      "statement": "The 'doubling clock' metaphor ('one lap = money doubled') unifies the visual storytelling from single-rate proof (s2) to 1:2:4 speed comparison (s3) and 24-year bar progression (s5), echoed by the 96 BPM clock bed and ascending doubling chimes.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json",
+          "evidence_reference": "Observed across s1_hook_caption.jpg, seq-s2.jpg, s3_mid.jpg, and s5_bars.jpg (0.0-38.75s)"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A7",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+          "evidence_reference": "audio/bed.wav 96 BPM clock pulse and audio/sfx-track.wav ascending C5-E5-G5-C6 chimes (0.0-49.5s)"
+        }
+      ],
+      "evidence": "Confirmed across sampled frame sequences (0.0-38.75 s) and direct listening of bed.wav and sfx-track.wav."
+    },
+    {
+      "statement": "Crisp speech intelligibility and accurate pronunciation of all 116 words, rates, dollar amounts, and divisors across every scene.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A1",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+          "evidence_reference": "Direct listening of final.mp4 extracted PCM and audio/s1.wav..s7.wav (0.22-48.95s)"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A2",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+          "evidence_reference": "audio/narration-full.wav compared against src/narration.json (0.22-48.95s)"
+        }
+      ],
+      "evidence": "All 116 tokens remain intelligible with zero splice clicks (-21.4 to -20.9 LUFS across s1-s7)."
+    },
+    {
+      "statement": "Technical delivery meets loudness, headroom, and video stream standards cleanly (-17.1 LUFS EBU R128 within -16 +/- 2 LU, -1.4 dBTP, 0 clips, 720x1280 30 fps H.264 with zero blank or corrupted frames).",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+          "evidence_reference": "FFmpeg ebur128 (-17.1 LUFS, LRA 3.1 LU, -1.4 dBFS TP) and astats (0 clipped samples)"
+        },
+        {
+          "domain": "video",
+          "dimension": "V12",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json",
+          "evidence_reference": "ffprobe H.264 720x1280 30fps 1565 frames (52.167 s), visuals.stamp.json current"
+        }
+      ],
+      "evidence": "Verified by ffprobe, FFmpeg ebur128/astats, Earshot measure, and full-timeline frame sampling."
+    },
+    {
+      "statement": "Consistent data-journalism palette with dual color+label encoding (3% ultramarine, 6% marigold, 12% green, 72 vermilion) and mathematical honesty ($0 baseline, 9.006-year annotation, closing estimate disclaimer).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V8",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json",
+          "evidence_reference": "full_16.50s_f495.png, full_21.50s_f645.png, full_36.40s_f1092.png, full_52.13s_f1564.png"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+          "evidence_reference": "research/figures.py and research/figures.md verification (9.006 y, $2,033/$4,049/$15,179, 7.47x)"
+        }
+      ],
+      "evidence": "On-screen figures and spoken claims match research/figures.py calculations with $0 bar baseline preserved."
+    },
+    {
+      "statement": "Smart 24-year LCM comparison horizon (1, 2, and 4 doublings on $1,000), crisp 'four doublings, not one' causal payoff in s6, and disciplined short-form single-mechanism scope.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N6",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+          "evidence_reference": "s5 24-year parallel triplets (26.745-37.555s) verified against research/figures.py"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N5",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+          "evidence_reference": "s6 payoff (39.05-43.42s): 'Four times the rate means four doublings, not one. Over seven times the money.'"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N3",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+          "evidence_reference": "qa/story-review.json scope.cut_or_split"
+        }
+      ],
+      "evidence": "Verified across s5-s6 transcript, research/figures.py, and qa/story-review.json."
+    },
+    {
+      "statement": "Core visual reveals and tactile SFX cues resolve tightly from shared words.json timestamps (lap pops, equation ticks, ledger taps, 7.5x roll-up ratchet, closing CTA taps) with zero forbidden transition whooshes.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V3",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json",
+          "evidence_reference": "seq-s2.jpg, s4_ledger.jpg, s5_bars.jpg, s6_end.jpg (5.9-43.03s)"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A11",
+          "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+          "evidence_reference": "src/index.html + audio/generate_bed_and_sfx.py + sync spot frames (4.3-50.2s)"
+        }
+      ],
+      "evidence": "Both src/index.html and generate_bed_and_sfx.py resolve key cues against audio/words.json."
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "cross_domain",
+      "issue_type": "other",
+      "severity": "info",
+      "detail": "video-review.json and audio-review.json recorded target.type='studio_project' with path_or_slug='projects/finance/rule-of-72' while confirming direct inspection of current renders/portrait/final.mp4 (52.167s/52.15s, 720x1280, 30fps); narration-review.json recorded target.type='rendered_video' with path_or_slug='projects/finance/rule-of-72/renders/portrait/final.mp4'.",
+      "impact": "Metadata formatting difference only; all three reports inspected the exact same current render with no target version mismatch."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/finance/rule-of-72/qa/media-review/video-review.json",
+        "notes": "Schema-validated and arithmetic-checked (60.84/100, applicable_weight=95, V10 N/A). Inspected 150+ sampled frames across all 7 scenes and 6 seams, frame-review.py via session-guard.py, motion-qa.json, and renders/portrait/final.mp4."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/finance/rule-of-72/qa/media-review/audio-review.json",
+        "notes": "Schema-validated and arithmetic-checked (71.4/100, applicable_weight=100). Direct multimodal audio listening (final_mix_listened=true) on full extracted PCM mix + 8 slices + all 10 stems, plus ffprobe, ffmpeg ebur128/astats/silencedetect, earshot measure, and 4 sync frames."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/finance/rule-of-72/qa/media-review/narration-review.json",
+        "notes": "Schema-validated and arithmetic-checked (82.4/100, applicable_weight=100). Delivered transcript verified against renders/portrait/final.mp4 via Whisper small.en and waveform cross-correlation (r=0.960-0.984), checked against src/narration.json, words.json, storyboard.json, brief.json, and research/figures.py/figures.md."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/finance/rule-of-72/renders/portrait/final.mp4",
+      "projects/finance/rule-of-72/renders/portrait/visuals.stamp.json",
+      "projects/finance/rule-of-72/project.json",
+      "projects/finance/rule-of-72/brief.json",
+      "projects/finance/rule-of-72/storyboard.json",
+      "projects/finance/rule-of-72/beatmap.json",
+      "projects/finance/rule-of-72/qa/story-review.json",
+      "projects/finance/rule-of-72/qa/motion/motion-qa.json",
+      "projects/finance/rule-of-72/qa/motion/seams.jpg",
+      "projects/finance/rule-of-72/qa/render-review/final-sheet.png",
+      "projects/finance/rule-of-72/qa/snap/*",
+      "projects/finance/rule-of-72/src/index.html",
+      "projects/finance/rule-of-72/src/narration.json",
+      "projects/finance/rule-of-72/src/captions.js",
+      "projects/finance/rule-of-72/captions/rule-of-72.vtt",
+      "projects/finance/rule-of-72/audio/narration-full.wav",
+      "projects/finance/rule-of-72/audio/s1.wav..s7.wav",
+      "projects/finance/rule-of-72/audio/pause.wav",
+      "projects/finance/rule-of-72/audio/bed.wav",
+      "projects/finance/rule-of-72/audio/sfx-track.wav",
+      "projects/finance/rule-of-72/audio/generate_bed_and_sfx.py",
+      "projects/finance/rule-of-72/audio/timeline.json",
+      "projects/finance/rule-of-72/audio/words.json",
+      "projects/finance/rule-of-72/research/figures.py",
+      "projects/finance/rule-of-72/research/figures.md",
+      "catalogue/data/style-templates/data-ledger.json",
+      "specs/video-types.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Canonical target verified current via visuals.stamp.json SHA-256 check (0 input mismatches) and mtime audit (ffprobe: 720x1280 H.264 30fps 52.167s video / 48kHz mono AAC 52.150s audio). All three specialists ran independently in parallel before cross-modal synthesis. Note from audio-critic: Earshot integrated_lufs reads ~3.0 LU higher than FFmpeg ebur128 across mono files (-14.0 vs -17.1 LUFS on final mix); FFmpeg ebur128 aligns with the project's -16 +/- 2 LU target."
+  },
+  "not_assessed": [
+    "Landscape and square format builds/layouts (project.json configures 720x1280 portrait only).",
+    "Physical playback on handheld mobile loudspeakers or calibrated studio monitors (audio was evaluated via direct lossless PCM ingestion).",
+    "External finance literature or historical origins of the Rule of 72 beyond research/figures.py and research/figures.md (brief.research.required = false)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": ["MC-001", "MC-005", "MC-008", "MC-009", "MC-010", "MC-011", "MC-023", "MC-024"],
+      "priority": "P1",
+      "action": "Update src/narration.json (and storyboard.json) before re-synthesizing voice or re-timing visuals: add 'Six percent? Twelve.' in s3; replace 'each one' at s5 start with 'three, six, and twelve percent'; qualify '$2,000'/'$4,000' with 'about' and reconcile s5-s6 as 'almost four times—just over fifteen thousand' / 'almost four doublings'; weave compounding and everyday-rate scope into s2/s7; optionally add 'keeping the math in whole years' in s4 and an early 'clock' callback in s1/s2.",
+      "owner": "story-writer",
+      "depends_on": [],
+      "expected_effect": "Eliminates spoken arithmetic confusion ($16k vs $15,179), fixes the s3 4x->2x skip and s5 ambiguous pronoun, and restores explicit financial qualification in audio."
+    },
+    {
+      "order": 2,
+      "finding_ids": ["MC-001", "MC-014", "MC-015"],
+      "priority": "P2",
+      "action": "Re-synthesize narration clips with src/pipeline/tts.py and update audio/timeline.json and audio/words.json: trim Kokoro trailing silence buffers to ~0.10-0.15 s before pause.wav (bringing inter-scene gaps to ~0.4-0.7 s), add 0.15-0.25 s clause pauses before major shifts and payoff lines ('over fifteen thousand', 'Over seven times'), enhance vocal climax energy, and reduce s7 speed from 1.12 to ~1.00-1.05.",
+      "owner": "voice-director",
+      "depends_on": [1],
+      "expected_effect": "Removes 1.50-1.69 s scene dead spots and 0 ms sentence collisions while giving the s5-s6 payoff emphasis and a unhurried s7 closer."
+    },
+    {
+      "order": 3,
+      "finding_ids": ["MC-004", "MC-025"],
+      "priority": "P1",
+      "action": "Update style/runtime rules so .st-monument-val enforces 'font-variant-numeric: lining-nums tabular-nums' with increased line-height / .mcol gap (14-18 px), and run studio.py upgrade to sync vendored _studio/studio-motion.js.",
+      "owner": "runtime",
+      "depends_on": [],
+      "expected_effect": "Stops the red .st-monument-rule from slicing through Playfair oldstyle descenders ('24' in s3 and '7.5×' in s6) and clears runtime drift warnings."
+    },
+    {
+      "order": 4,
+      "finding_ids": ["MC-002", "MC-018"],
+      "priority": "P1",
+      "action": "Fix portrait safe-area geometry in src/index.html: split the s1 hook caption or raise the s1 ring center (e.g., HY=490 px) so the two-line 1.15x 'Divide seventy-two' plate clears the 6 o'clock tick, inset s5/s6 plot x-bounds by 14-18 px inside portrait safe bounds, separate '$2k' from '$1,000', and retain a top reference gridline ($12k or $16k) across s5 and s6.",
+      "owner": "platform-layout",
+      "depends_on": [2],
+      "expected_effect": "Unblocks the ring clock during the s1 hook, clears all frame-review outside_safe_area defects, and keeps the $15,179 climax bar calibrated."
+    },
+    {
+      "order": 5,
+      "finding_ids": ["MC-003", "MC-005", "MC-006", "MC-016", "MC-019", "MC-021", "MC-025"],
+      "priority": "P1",
+      "action": "Fix animation collisions, match-cuts, and optical alignment in src/index.html timed to the updated words.json: finish OUT(P6.head) by 39.00 s before IN(br) enters in s6; remove the s1->s2 backward $2,000->$1,000 snap and carry the 6% pill across s2->s3; de-overlap OUT(tag8) and IN(stamp) in s4 with earlier/longer 'whole years, no decimals' dwell and ~0.45 dimmed pill opacity; center HX=346 px to match text blocks; nudge 'YEAR'/'24' ring labels 2 px; and stagger '12% ×2 ×2 ×2 ×2' entry if retaining the 4-chime cascade.",
+      "owner": "motion-graphics-designer",
+      "depends_on": [2, 3, 4],
+      "expected_effect": "Eliminates title and tag collisions (39.27 s and 25.90 s), repairs match-cut continuity, aligns ring centers with headlines, and clears DOM text_overlap QA warnings."
+    },
+    {
+      "order": 6,
+      "finding_ids": ["MC-001", "MC-007", "MC-017", "MC-020"],
+      "priority": "P1",
+      "action": "Upgrade portrait stage density and visual progression: stretch s5/s6 plot vertical span downward toward y≈880 px, animate column deposits/highlights across 26.5-29.5 s instead of holding dimmed YEAR 0, add motivated framing push-ins on the 12% breakout and 7.5x reveal, visually multiply/split coins on lap completions, and resolve s7's ring back to 12:00 / clean loop.",
+      "owner": "visual-director",
+      "depends_on": [5],
+      "expected_effect": "Eliminates the 3 s stagnant setup in s5 and 300 px portrait dead zone, reinforces exponential doubling tangibly, and delivers a seamless reel loop."
+    },
+    {
+      "order": 7,
+      "finding_ids": ["MC-001", "MC-012", "MC-013", "MC-021", "MC-022"],
+      "priority": "P2",
+      "action": "Rebuild audio/bed.wav and audio/sfx-track.wav in audio/generate_bed_and_sfx.py against final timings: add ~3-4 dB voice-triggered bed ducking and 250-800 Hz warmth while softening the 1900/2600 Hz shaker; thin s3/s5 tick storms, tame bright bell partials, and drop s5/s6 SFX peaks by 3-5 dB under speech; replace noise scratch() with soft paper/pen foley; align s5 taps to 26.525/26.625/26.725 s (and match s6 chimes to visual staggering); and avoid double outro fade so bed cushions the s7 visual hold up to ~51.8 s.",
+      "owner": "audio-mix",
+      "depends_on": [2, 5, 6],
+      "expected_effect": "Prevents bed/SFX masking during the dense s5-s6 payoff numbers, improves mobile speaker translation, tightens A/V foley lock, and eliminates the premature 0.64 s silent ending."
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Brahma Begins Creation</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/mythic-paper.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Project styles. Sizes use --u (1% of the short side); per-format rules use #root[data-format]. */
+    #world { z-index: 1; }
+    .st-scene {
+      z-index: 5;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .sc-cam {
+      position: absolute;
+      inset: 0;
+    }
+    /* HyperFrames injects a bundled family only when a declaration names it in the page itself. */
+    .mx-font-display { font-family: 'Playfair Display', serif; }
+    .mx-font-text { font-family: 'EB Garamond', serif; }
+    .mx-font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Shared typography tokens adhering strictly to >= 3.1u minimum floor */
+    .c-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: calc(var(--u) * 3.2);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-accent, #c8462b);
+    }
+    .mx-cartouche .mx-k {
+      font-size: calc(var(--u) * 3.1) !important;
+      letter-spacing: 0.10em;
+      color: #6b4823;
+    }
+    .mx-cartouche .mx-t {
+      font-size: calc(var(--u) * 3.8) !important;
+      color: #1e1b16;
+      font-weight: 700;
+    }
+    .c-label {
+      font-family: 'EB Garamond', serif;
+      font-size: calc(var(--u) * 3.6);
+      font-weight: 600;
+      color: #1e1b16;
+      line-height: 1.2;
+    }
+    .c-credit-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: calc(var(--u) * 3.1);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #3a2b1f;
+      background: rgba(244, 239, 230, 0.90);
+      padding: calc(var(--u) * 0.6) calc(var(--u) * 1.4);
+      border-radius: calc(var(--u) * 0.6);
+      border: 1px solid rgba(156, 109, 30, 0.35);
+      white-space: nowrap;
+    }
+    .c-plaque-dark {
+      background: rgba(24, 20, 16, 0.88);
+      color: #f6efe2;
+      border: 1.5px solid rgba(217, 161, 59, 0.55);
+      border-radius: calc(var(--u) * 1.0);
+      padding: calc(var(--u) * 1.0) calc(var(--u) * 2.0);
+    }
+
+    /* Scene headline refinements: legible scale with crisp contrast inside safe area */
+    .c-hl-box {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      text-align: center;
+    }
+    .c-hl-box .st-hl-line {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: calc(var(--u) * 7.4);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .c-hl-build-box {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      text-align: center;
+      overflow: hidden;
+    }
+    .c-hl-build-box .st-hl-line {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: calc(var(--u) * 4.5);
+      color: #1e1b16;
+      white-space: nowrap;
+    }
+
+    /* Split stage portrait refinement so both panels fit completely above lower captions */
+    .c-split-wrap {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: calc(var(--safe-top) + var(--u) * 0.8);
+      height: calc(var(--u) * 90);
+    }
+    #root[data-format="portrait"] .c-split-wrap .st-split-stage {
+      position: relative !important;
+      inset: auto !important;
+      top: 0 !important;
+      left: 0 !important;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: calc(var(--u) * 1.4);
+      margin: 0;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+    }
+    #root[data-format="portrait"] .c-split-wrap .st-split-pane {
+      flex: 1 1 0;
+      width: 100%;
+      position: relative;
+      background: rgba(247, 241, 230, 0.88);
+      border: 1.5px solid rgba(156, 109, 30, 0.45);
+      border-radius: calc(var(--u) * 1.2);
+      padding: calc(var(--u) * 1.2);
+      overflow: hidden;
+    }
+    #root[data-format="portrait"] .c-split-wrap .st-split-divider {
+      height: calc(var(--u) * 0.4);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progression & CopySlot & Monument readability overrides */
+    .c-prog-host .st-prog-caption {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: calc(var(--u) * 4.2);
+      color: #1e1b16;
+    }
+    .c-copyslot-wrap {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 56%;
+      display: flex;
+      justify-content: center;
+    }
+    .c-copyslot-wrap .st-copyslot {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: calc(var(--u) * 3.8);
+      letter-spacing: 0.08em;
+      padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4);
+      background: rgba(24, 20, 16, 0.90);
+      color: #f7db82;
+      border: 1.5px solid #d9a13b;
+      border-radius: calc(var(--u) * 0.8);
+      min-width: calc(var(--u) * 56);
+      text-align: center;
+    }
+    .c-monument-dark .st-monument-kicker {
+      color: #f2c96b;
+      font-size: calc(var(--u) * 3.1);
+      line-height: 1.2;
+      height: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      position: static !important;
+      border: none !important;
+      background: transparent !important;
+    }
+    .c-monument-dark .st-monument-stage {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: calc(var(--u) * 0.7) !important;
+      background: #101927 !important;
+      border: 1px solid rgba(217, 161, 59, 0.45) !important;
+      border-radius: calc(var(--u) * 0.8) !important;
+      padding: calc(var(--u) * 1.1) calc(var(--u) * 1.2) !important;
+    }
+    .c-monument-dark .st-monument-val {
+      color: #fff6df;
+      font-family: 'Playfair Display', serif;
+      font-size: calc(var(--u) * 12.5);
+      line-height: 1.0;
+      position: static !important;
+    }
+    .c-monument-dark .st-monument-rule {
+      background: #d9a13b;
+      position: static !important;
+      width: 55% !important;
+      height: 2px !important;
+      margin: 0 !important;
+    }
+    .c-monument-dark .st-monument-context {
+      color: #e6dcc8;
+      font-size: calc(var(--u) * 3.1);
+      line-height: 1.25;
+      position: static !important;
+      background: transparent !important;
+      text-align: center !important;
+    }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="94.82">
+
+  <!-- Persistent layered paper world across all scenes -->
+  <div class="st-layer" id="world"></div>
+
+  <!-- Scenes s1..s8 matching storyboard.json and measured VoiceStudio narration timeline -->
+  <section class="st-scene" id="s1"><div class="sc-cam" id="cam1"></div></section>
+  <section class="st-scene" id="s2"><div class="sc-cam" id="cam2"></div></section>
+  <section class="st-scene" id="s3"><div class="sc-cam" id="cam3"></div></section>
+  <section class="st-scene" id="s4"><div class="sc-cam" id="cam4"></div></section>
+  <section class="st-scene" id="s5"><div class="sc-cam" id="cam5"></div></section>
+  <section class="st-scene" id="s6"><div class="sc-cam" id="cam6"></div></section>
+  <section class="st-scene" id="s7"><div class="sc-cam" id="cam7"></div></section>
+  <section class="st-scene" id="s8"><div class="sc-cam" id="cam8"></div></section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-explain.js"></script>
+<script src="_studio/kits/mythic/mythic.js"></script>
+<script src="_studio/kits/mythic/figures.js"></script>
+<script src="_studio/kits/mythic/figures-human.js"></script>
+<script src="_studio/kits/mythic/armoury.js"></script>
+<script src="figures-creation.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  'use strict';
+
+  var M = S.kit.mythic, CArt = Studio.CreationArt;
+  var W = f.width, H = f.height, D = f.duration, U = S.u(1);
+  var P = S.pick;
+
+  var root = document.getElementById('root');
+  var world = document.getElementById('world');
+  var el = function (id) { return document.getElementById(id); };
+
+  // Word-synced cues derived directly from VoiceStudio audio/timeline.json & words.json
+  var cue = S.cues({
+    s1: 0.00,
+    s2: 10.18,
+    s3: 22.71,
+    s4: 33.48,
+    s5: 46.80,
+    s6: 58.66,
+    s7: 72.20,
+    s8: 83.89,
+    end: D
+  });
+
+  // Captions: serif-quiet preset (hook mid-lane 0-5s, body/outro lower-lane 5s..97.84s)
+  var caps = Studio.comp.captions(root, window.STUDIO_CAPTIONS || [], {
+    preset: window.STUDIO_CAPTION_PRESET
+  });
+  caps.schedule(tl);
+
+  // =========================================================================
+  // Persistent World Frame: Lamp, Ornamental Border & Shared Stage
+  // =========================================================================
+  var stage = M.stage(world);
+  var lamp = M.lamp(world, { x: 0.5, y: 0.42, radius: 0.68 });
+  M.flicker(tl, lamp, 0, D, { fps: 6, amount: 0.16, seed: 108 });
+
+  // Outer Indian Pattachitra lotus border stays mounted on root cleanly above scenes
+  var border = M.border(root, {
+    tradition: 'indian',
+    motif: 'lotus',
+    band: P({ portrait: 2.5, landscape: 2.9, square: 2.7 })
+  });
+  M.borderIn(tl, border, 0.04, { duration: 1.15 });
+
+  // Initialize non-opening scenes cleanly hidden via GSAP
+  var scenes = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
+  scenes.forEach(function (id, idx) {
+    gsap.set(el(id), { autoAlpha: idx === 0 ? 1 : 0 });
+  });
+
+  // Helper to place responsive readable card
+  function setBox(node, css) { node.style.cssText += ';' + css; return node; }
+
+  // =========================================================================
+  // SCENE 1 (0.00 - 11.96s): INVOCATION & KAAVAD SHRINE OPENING
+  // =========================================================================
+  var cam1 = el('cam1');
+  var s1Waves = CArt.makeIndigoWaves(cam1, W, H, { yBack: H * 0.50, yMid: H * 0.58, yFore: H * 0.65 });
+  // Luminous cosmic silhouette glimpse inside the doorway before doors reveal waves
+  var s1PortalGlow = S.el('div', null, null, cam1);
+  setBox(s1PortalGlow, 'position:absolute;left:50%;top:49%;width:' + (U * 38) + 'px;height:' + (U * 38) + 'px;margin-left:-' + (U * 19) + 'px;margin-top:-' + (U * 19) + 'px;border-radius:50%;background:radial-gradient(circle, rgba(247,219,130,0.72) 0%, rgba(200,70,43,0.18) 55%, rgba(21,39,64,0) 75%);opacity:0;');
+  var s1MiniHalo = M.halo(cam1, { kind: 'lotus', x: W * 0.5, y: H * 0.49, r: U * 16 });
+  var doors = M.doors(cam1, { x: W * 0.14, y: H * 0.37, w: W * 0.72, h: H * 0.34 });
+
+  var s1Cartouche = M.cartouche(el('s1'), {
+    kicker: 'As told in',
+    title: 'Bhagavata & Vishnu Puranas',
+    x: W * 0.08,
+    y: H * 0.105,
+    plate: true
+  });
+
+  var s1HlWrap = S.el('div', 'c-hl-box', null, el('s1'));
+  setBox(s1HlWrap, 'top:' + (H * 0.22) + 'px;');
+  var s1Headline = Studio.comp.headline(s1HlWrap, {
+    line1: 'BEFORE TIME',
+    line2: 'FOUR FACES'
+  }, { preset: 'pair', tone: 'accent', lineDelay: 0.28 });
+
+  // S1 word-locked beats (active inside 0.2s window!)
+  M.cartoucheIn(tl, s1Cartouche, 0.14);
+  s1Headline.enter(tl, 0.22);
+  M.open(tl, doors, 1.85, { duration: 1.50 });
+  tl.fromTo(s1PortalGlow, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1.08, duration: 1.2, ease: 'power2.out' }, 2.10);
+  M.haloIn(tl, s1MiniHalo, 2.25, { duration: 1.1 });
+  M.turn(tl, s1MiniHalo, 2.25, 10.18, { turns: 0.45 });
+  s1Waves.layers.forEach(function (wl, idx) {
+    tl.fromTo(wl, { x: (idx % 2 ? -1 : 1) * U * 1.4 }, { x: (idx % 2 ? 1 : -1) * U * 1.8, duration: 7.8, ease: 'sine.inOut' }, 2.1);
+  });
+  Studio.space.shot(tl, cam1, 'push-in', 4.25, { duration: 5.2, intensity: 1.2 });
+  Studio.transition(tl, el('s1'), el('s2'), 9.64, { type: 'scene-reveal', duration: 0.54 });
+
+  // =========================================================================
+  // SCENE 2 (10.18 - 22.71s): PRADHANA & THE THREE GUNAS
+  // =========================================================================
+  var cam2 = el('cam2');
+  var s2Header = S.el('div', null, null, el('s2'));
+  setBox(s2Header, 'position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.112) + 'px;text-align:center;');
+  S.el('div', 'c-kicker', 'VISHNU PURANA · BOOK I CH. 2', s2Header);
+  var s2Sub = S.el('div', 'c-label', 'Silent Unmanifest Nature Stirs', s2Header);
+  setBox(s2Sub, 'font-size:calc(var(--u)*4.8);font-weight:700;margin-top:calc(var(--u)*0.5);');
+
+  var gunaBox = S.el('div', null, null, cam2);
+  var gSize = Math.round(W * 0.72);
+  setBox(gunaBox, 'position:absolute;left:50%;top:' + (H * 0.21) + 'px;width:' + gSize + 'px;height:' + gSize + 'px;margin-left:-' + Math.round(gSize / 2) + 'px;');
+  var gunaArt = CArt.makeGunaMandala(gunaBox, gSize);
+
+  var progHost = S.el('div', 'c-prog-host', null, el('s2'));
+  setBox(progHost, 'position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.625) + 'px;text-align:center;');
+  var prog = Studio.comp.progression(progHost, {
+    items: gunaArt.items,
+    steps: [
+      { focus: 0, caption: 'Pradhana · Balanced Stillness' },
+      { focus: [0, 1], caption: 'Sattva · Clarity' },
+      { focus: [1, 2], caption: 'Rajas · Motion' },
+      { focus: [2, 3], caption: 'Tamas · Shadow & 5 Elements' }
+    ]
+  }, { dim: 0.30, scale: 1.05, tracker: true });
+
+  // S2 beats locked cleanly to whispered pauses and words
+  tl.fromTo(s2Header, { autoAlpha: 0, y: -U * 1.2 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 10.24);
+  prog.enter(tl, 10.35);
+  Studio.space.shot(tl, cam2, 'orbit', 10.70, { duration: 11.0, intensity: 0.9 });
+  tl.fromTo(gunaArt.el, { rotation: 0 }, { rotation: 24, duration: 11.4, ease: 'sine.inOut' }, 10.60);
+  // Words: clarity(15.95), motion(16.97), shadow(18.40), elements(20.43)
+  prog.to(tl, 1, 15.72, { duration: 0.45 });
+  prog.to(tl, 2, 16.82, { duration: 0.45 });
+  prog.to(tl, 3, 18.27, { duration: 0.50 });
+  tl.fromTo(gunaArt.seed, { scale: 0.72 }, { scale: 1.24, duration: 1.6, ease: 'power2.inOut' }, 20.27);
+
+  // =========================================================================
+  // SCENE 3 (22.71 - 33.48s): HIRANYAGARBHA — GOLDEN COSMIC EGG
+  // =========================================================================
+  var cam3 = el('cam3');
+  var s3Waves = CArt.makeIndigoWaves(cam3, W, H, { yBack: H * 0.53, yMid: H * 0.60, yFore: H * 0.67 });
+  s3Waves.el.setAttribute('data-depth', '0.45');
+
+  var s3Header = S.el('div', null, null, el('s3'));
+  setBox(s3Header, 'position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.112) + 'px;text-align:center;');
+  S.el('div', 'c-kicker', 'HIRANYAGARBHA · BRAHMANDA', s3Header);
+  var s3Title = S.el('div', 'c-label', 'The Golden Cosmic Egg', s3Header);
+  setBox(s3Title, 'font-size:calc(var(--u)*5.4);font-weight:700;margin-top:calc(var(--u)*0.4);');
+
+  var s3Halo = M.halo(cam3, { kind: 'tejas', x: W * 0.5, y: H * 0.39, r: U * 34 });
+  var eggCard = S.el('div', null, null, cam3);
+  eggCard.setAttribute('data-depth', '1.05');
+  var eggW = Math.round(U * 56), eggH = Math.round(U * 42);
+  setBox(eggCard, 'position:absolute;left:50%;top:' + (H * 0.23) + 'px;width:' + eggW + 'px;height:' + eggH + 'px;margin-left:-' + Math.round(eggW / 2) + 'px;border-radius:50% 50% 46% 46%;padding:' + U + 'px;background:radial-gradient(circle at 42% 35%, #fff0b3 0%, #e9b44c 52%, #a66c19 100%);box-shadow:0 16px 40px rgba(24,18,12,0.28);border:2.5px solid #9c6d1e;overflow:hidden;opacity:0;');
+  var plateEgg = M.plate(eggCard, {
+    src: 'assets/plates/hiranyagarbha_the_golden_cosmic_egg_commons_69671721.jpg',
+    x: U * 1.2, y: U * 1.2, w: eggW - U * 2.4, h: eggH - U * 2.4,
+    frame: 'cutout', duotone: false, credit: ''
+  });
+  var s3CreditWrap = S.el('div', null, null, el('s3'));
+  setBox(s3CreditWrap, 'position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.61) + 'px;display:flex;justify-content:center;');
+  var s3Credit = S.el('div', 'c-credit-tag', 'Manaku · Kangra Folio c. 1740', s3CreditWrap);
+
+  tl.fromTo(el('s3'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: 'none', immediateRender: false }, 22.27);
+  Studio.fx.containerTransform(tl, gunaArt.seed, eggCard, 22.37, { duration: 0.72, color: '#F2B83C' });
+  tl.fromTo(eggCard, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: 'none', immediateRender: false }, 23.00);
+  tl.fromTo(el('s2'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25, ease: 'none', immediateRender: false }, 22.44);
+
+  tl.fromTo(s3Header, { autoAlpha: 0, y: -U }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 23.07);
+  tl.fromTo(s3CreditWrap, { autoAlpha: 0, y: U }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 23.32);
+  M.haloIn(tl, s3Halo, 23.22, { duration: 1.0 });
+  M.turn(tl, s3Halo, 23.22, 32.82, { turns: 0.35 });
+  var eggGold = M.gold(U * 30);
+  var glintEl = S.el('div', null, null, eggCard);
+  setBox(glintEl, 'position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg, rgba(255,255,255,0) 30%, rgba(255,244,195,0.68) 50%, rgba(255,255,255,0) 70%);opacity:0;');
+  tl.fromTo(glintEl, { autoAlpha: 0, x: -eggW * 0.7 }, { autoAlpha: 0.85, x: eggW * 0.7, duration: 1.15, ease: 'power2.inOut' }, 26.80);
+  s3Waves.layers.forEach(function (wl, idx) {
+    tl.fromTo(wl, { x: (idx % 2 ? 1 : -1) * U * 1.6 }, { x: (idx % 2 ? -1 : 1) * U * 2.2, duration: 9.8, ease: 'sine.inOut' }, 22.8);
+  });
+  Studio.space.shot(tl, cam3, 'pull-back', 28.75, { duration: 3.85, intensity: 1.15 });
+  Studio.transition(tl, el('s3'), el('s4'), 32.94, { type: 'push-through', duration: 0.54 });
+
+  // =========================================================================
+  // SCENE 4 (35.26 - 48.58s): NARAYANA ON SHESHA & NAVEL LOTUS (COVER 45.7s!)
+  // =========================================================================
+  var cam4 = el('cam4');
+  var s4Waves = CArt.makeIndigoWaves(cam4, W, H, { yBack: H * 0.58, yMid: H * 0.63, yFore: H * 0.68 });
+  s4Waves.el.setAttribute('data-depth', '0.35');
+  var s4Halo = M.halo(cam4, { kind: 'tejas', x: W * 0.34, y: H * 0.52, r: U * 26 });
+
+  // Rising emerald stalk from Narayana's navel anchor up to y = H * 0.305
+  var stalkObj = CArt.makeLotusStalk(cam4, W, H, { yBottom: H * 0.515, yTop: H * 0.305 });
+  stalkObj.svg.setAttribute('data-depth', '1.0');
+  gsap.set(stalkObj.corolla, { autoAlpha: 0, scale: 0.72, transformOrigin: (W * 0.5) + 'px ' + (H * 0.305) + 'px' });
+
+  // Custom Four-Armed Cloud-Dark Narayana reclining upon Five-Hooded Ananta Shesha
+  var narayanaH = U * 41;
+  var narayanaW = narayanaH * (640 / 440);
+  var narayana = M.puppet(cam4, {
+    figure: M.figures['narayana-shesha'](),
+    look: 'illustrated',
+    h: narayanaH,
+    x: W * 0.5 - narayanaW * 0.5,
+    y: H * 0.39,
+    seed: 71
+  });
+
+  // Miniature newly-born Four-Faced Brahma wrapped neatly inside its own transform container (no data-depth y conflict!)
+  var brahmaMiniOuter = S.el('div', null, null, cam4);
+  setBox(brahmaMiniOuter, 'position:absolute;inset:0;pointer-events:none;');
+  brahmaMiniOuter.setAttribute('data-depth', '1.15');
+  var brahmaMiniWrap = S.el('div', null, null, brahmaMiniOuter);
+  setBox(brahmaMiniWrap, 'position:absolute;inset:0;pointer-events:none;');
+  var brahmaMiniH = U * 26;
+  var brahmaMiniW = brahmaMiniH * (480 / 620);
+  var brahmaMini = M.puppet(brahmaMiniWrap, {
+    figure: M.figures['brahma-chaturmukha'](),
+    look: 'illustrated',
+    h: brahmaMiniH,
+    x: W * 0.5 - brahmaMiniW * 0.5,
+    y: H * 0.148,
+    seed: 83
+  });
+  gsap.set(brahmaMiniWrap, { autoAlpha: 0, scale: 0.90 });
+
+  // Centred word-build headline naming Narayana synced cleanly inside safe width
+  var s4BuildWrap = S.el('div', 'c-hl-build-box', null, el('s4'));
+  setBox(s4BuildWrap, 'top:' + (H * 0.105) + 'px;');
+  var s4Headline = Studio.comp.headline(s4BuildWrap, {
+    text: 'Garbhodakasayi Narayana'
+  }, { preset: 'build' });
+
+  var s4TagRow = S.el('div', null, null, el('s4'));
+  setBox(s4TagRow, 'position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.625) + 'px;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.2);');
+  S.el('span', 'c-credit-tag', 'Ananta Shesha', s4TagRow);
+  S.el('span', 'c-credit-tag', '4 Emblems', s4TagRow);
+
+  // S4 Choreographed Entrance & Navel Lotus Ascent
+  M.haloIn(tl, s4Halo, 33.60, { duration: 1.0 });
+  M.turn(tl, s4Halo, 33.60, 46.20, { turns: 0.35 });
+  M.rise(tl, narayana, 33.72, { duration: 1.2 });
+  M.breathe(tl, narayana, 34.92, 46.20, { amount: 0.014, period: 3.6 });
+  M.pose(tl, narayana, 37.42, { 'shesha-hoods': -4 }, { duration: 1.8 });
+  M.pose(tl, narayana, 39.42, { 'shesha-hoods': 2 }, { duration: 2.2 });
+  s4Headline.enter(tl, 37.02, { times: [37.12, 39.12] });
+  tl.fromTo(s4TagRow, { autoAlpha: 0, y: U }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 37.72);
+
+  // Word cue 40.87s: "From his navel springs one radiant lotus, cradling four-faced Brahma."
+  stalkObj.paths.forEach(function (pth) {
+    Studio.draw.stroke(tl, pth, 40.87, { duration: 2.05, ease: 'power2.out' });
+  });
+  tl.fromTo(stalkObj.corolla, { autoAlpha: 0, scale: 0.72 }, { autoAlpha: 1, scale: 1.0, duration: 0.85, ease: 'back.out(1.2)' }, 42.35);
+  tl.fromTo(brahmaMiniWrap, { autoAlpha: 0, scale: 0.90 }, { autoAlpha: 1, scale: 1.0, duration: 1.15, ease: 'power2.out' }, 42.90);
+  narayana.el.setAttribute('data-depth', '0.9');
+  Studio.space.shot(tl, cam4, 'pan', 42.02, { duration: 3.6, axis: 'vertical', dir: 1, intensity: 0.65 });
+  s4Waves.layers.forEach(function (wl, idx) {
+    tl.fromTo(wl, { x: (idx % 2 ? -1 : 1) * U * 1.4 }, { x: (idx % 2 ? 1 : -1) * U * 1.8, duration: 12.0, ease: 'sine.inOut' }, 33.6);
+  });
+  Studio.transition(tl, el('s4'), el('s5'), 46.26, { type: 'parallax-wipe', duration: 0.54 });
+
+  // =========================================================================
+  // SCENE 5 (48.58 - 60.44s): FOUR FACES & EMPTY CARDINAL SEARCH
+  // =========================================================================
+  var cam5 = el('cam5');
+  var s5DarkWaves = CArt.makeIndigoWaves(cam5, W, H, { yBack: H * 0.62, yMid: H * 0.66, yFore: H * 0.70 });
+  s5DarkWaves.el.setAttribute('data-depth', '0.35');
+
+  var s5Header = S.el('div', null, null, el('s5'));
+  setBox(s5Header, 'position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.11) + 'px;display:flex;justify-content:space-between;align-items:center;');
+  var s5TitleCol = S.el('div', null, null, s5Header);
+  S.el('div', 'c-kicker', 'SB 3.8.16 · CHATURMUKHA', s5TitleCol);
+  S.el('div', 'c-label', 'Four Faces Scanning the Deep', s5TitleCol);
+
+  // Ornamental compass overlay centered behind large Brahma figure
+  var compSize = Math.round(U * 54);
+  var compWrap = S.el('div', null, null, cam5);
+  setBox(compWrap, 'position:absolute;left:' + Math.round(W * 0.36 - compSize / 2) + 'px;top:' + Math.round(H * 0.34 - compSize / 2) + 'px;width:' + compSize + 'px;height:' + compSize + 'px;');
+  var compass = CArt.makeCompassOverlay(compWrap, compSize);
+
+  var s5Halo = M.halo(cam5, { kind: 'prabhavali', x: W * 0.36, y: H * 0.33, r: U * 19 });
+  var brahmaCloseH = U * 46;
+  var brahmaCloseW = brahmaCloseH * (480 / 620);
+  var brahmaClose = M.puppet(cam5, {
+    figure: M.figures['brahma-chaturmukha'](),
+    look: 'illustrated',
+    h: brahmaCloseH,
+    x: W * 0.36 - brahmaCloseW * 0.5,
+    y: H * 0.185,
+    seed: 95
+  });
+  brahmaClose.el.setAttribute('data-depth', '1.05');
+  compWrap.setAttribute('data-depth', '0.75');
+
+  // Cleveland Museum of Art Chola Bronze Brahma Plate cleanly framed upper-right
+  var cholaFrame = S.el('div', null, null, cam5);
+  cholaFrame.setAttribute('data-depth', '0.85');
+  var cfW = Math.round(U * 35), cfH = Math.round(U * 39);
+  setBox(cholaFrame, 'position:absolute;right:var(--safe-right);top:' + (H * 0.21) + 'px;width:' + cfW + 'px;height:' + cfH + 'px;border-radius:calc(var(--u)*1.2);border:2px solid #9c6d1e;background:#f4efe6;padding:calc(var(--u)*0.8);box-shadow:0 12px 26px rgba(24,18,12,0.22);display:flex;flex-direction:column;justify-content:space-between;align-items:center;');
+  var cholaImgHost = S.el('div', null, null, cholaFrame);
+  setBox(cholaImgHost, 'position:relative;width:100%;height:' + Math.round(cfH - U * 7.0) + 'px;overflow:hidden;border-radius:calc(var(--u)*0.6);');
+  M.plate(cholaImgHost, {
+    src: 'assets/plates/brahma_shiva_cma_2007_155.jpg',
+    x: 0, y: 0, w: cfW - U * 1.8, h: cfH - U * 7.0,
+    frame: 'rect', duotone: false, credit: ''
+  });
+  var cholaCred = S.el('div', 'c-credit-tag', 'Chola Bronze · c. 975', cholaFrame);
+  setBox(cholaCred, 'width:100%;text-align:center;font-size:calc(var(--u)*3.1);padding:2px 4px;white-space:normal;line-height:1.15;border:none;');
+
+  // CopySlot card pinned inside pause intervals below Brahma's lotus
+  var s5CopyHost = S.el('div', 'c-copyslot-wrap', null, el('s5'));
+  var copySlot = Studio.comp.copySlot(s5CopyHost, [
+    'EAST · NO SHORE',
+    'SOUTH · ONLY WATER',
+    'WEST & NORTH · DARKNESS',
+    'CHATURMUKHA · NOBODY FOUND'
+  ], { words: (window.STUDIO_CAPTIONS && []).length ? [] : [] });
+
+  // Exact s5 word-synced choreography & pause-safe CopySlot swaps
+  M.haloIn(tl, s5Halo, 46.87, { duration: 0.9 });
+  M.turn(tl, s5Halo, 46.87, 58.66, { turns: 0.28 });
+  M.breathe(tl, brahmaClose, 46.92, 58.66, { amount: 0.015, period: 3.8 });
+  copySlot.enter(tl, 0, 46.90);
+  tl.fromTo(cholaFrame, { autoAlpha: 0, x: U * 3 }, { autoAlpha: 1, x: 0, duration: 0.65, ease: 'power2.out' }, 47.17);
+
+  // Cardinal sweeps: east(49.09), south(49.67), west(50.39), north(51.52)
+  Studio.draw.stroke(tl, compass.arcs.east, 48.87, { duration: 0.6 });
+  M.pose(tl, brahmaClose, 48.87, { 'head-c': -7 }, { duration: 0.65 });
+  copySlot.swap(tl, 1, 49.65, { lead: 0.04, fadeOut: 0.09, gap: 0.03, fadeIn: 0.09 });
+  Studio.draw.stroke(tl, compass.arcs.south, 49.70, { duration: 0.6 });
+  Studio.draw.stroke(tl, compass.arcs.west, 50.42, { duration: 0.7 });
+  M.pose(tl, brahmaClose, 50.42, { 'head-c': 7 }, { duration: 0.85 });
+  Studio.draw.stroke(tl, compass.arcs.north, 51.52, { duration: 0.8 });
+  M.pose(tl, brahmaClose, 52.02, { 'head-c': 0 }, { duration: 0.75 });
+
+  copySlot.swap(tl, 2, 55.75, { lead: 0.04, fadeOut: 0.08, gap: 0.02, fadeIn: 0.08 });
+  Studio.space.shot(tl, cam5, 'focus-shift', 54.62, { focus: brahmaClose.el, blur: U * 0.65, dim: 0.55, duration: 2.8 });
+  Studio.transition(tl, el('s5'), el('s6'), 58.16, { type: 'pan', duration: 0.50 });
+
+  // =========================================================================
+  // SCENE 6 (58.66 - 72.20s): 100-YEAR DESCENT & 'TA-PA' EPIPHANY
+  // =========================================================================
+  setBox(el('s6'), 'background-color:#101927;');
+  var s6Bg = S.el('div', null, null, el('s6'));
+  setBox(s6Bg, 'position:absolute;inset:0;background-color:#101927;background-image:radial-gradient(circle at 66% 42%, #243852 0%, #101927 78%);pointer-events:none;z-index:0;');
+  var cam6 = el('cam6');
+  setBox(cam6, 'z-index:2;');
+  var s6Header = S.el('div', null, null, el('s6'));
+  setBox(s6Header, 'z-index:4;position:absolute;left:var(--safe-left);right:var(--safe-right);top:' + (H * 0.105) + 'px;display:flex;justify-content:space-between;align-items:baseline;background-color:#101927;padding:4px 8px;border-radius:6px;');
+  var s6K = S.el('div', 'c-kicker', 'SB 3.8.17-22 · SB 2.9.6', s6Header);
+  setBox(s6K, 'color:#f7db82;background-color:#101927;');
+
+  // Left-weighted descending lotus stem shaft chamber (ends cleanly at y=58% so TA·PA card never crowds captions)
+  var stemWrap = S.el('div', null, null, cam6);
+  stemWrap.setAttribute('data-depth', '1.0');
+  var stemW = Math.round(U * 35), stemH = Math.round(H * 0.42);
+  setBox(stemWrap, 'position:absolute;left:var(--safe-left);top:' + (H * 0.16) + 'px;width:' + stemW + 'px;height:' + stemH + 'px;overflow:hidden;border-radius:calc(var(--u)*1.2);');
+  var stem = CArt.makeStemShaftChamber(stemWrap, stemW, stemH);
+
+  // Upper-Right Monument Stat rolling 0 -> 100 Celestial Years (clear right lane above meditating Brahma)
+  var statWrap = S.el('div', 'c-monument-dark', null, el('s6'));
+  setBox(statWrap, 'z-index:4;position:absolute;right:var(--safe-right);top:' + (H * 0.16) + 'px;width:' + (U * 42) + 'px;');
+  var stat = Studio.comp.monumentStat(statWrap, {
+    kicker: 'STEM DESCENT',
+    from: 0,
+    to: 100,
+    suffix: '',
+    decimals: 0,
+    context: 'Celestial Years · Root not found outside'
+  });
+
+  // Meditating Brahma + Glowing Inner Heart Lotus in lower-right clear zone beside stem (y=37%..54%)
+  var brahmaMedH = U * 30;
+  var brahmaMedW = brahmaMedH * (480 / 620);
+  var brahmaMed = M.puppet(cam6, {
+    figure: M.figures['brahma-chaturmukha'](),
+    look: 'illustrated',
+    h: brahmaMedH,
+    x: W - S.u(10) - brahmaMedW - U * 2.5,
+    y: H * 0.37,
+    seed: 112
+  });
+  gsap.set(brahmaMed.el, { autoAlpha: 0 });
+  var brahmaHeart = brahmaMed.parts && brahmaMed.parts['heart-lotus'];
+  if (brahmaHeart) gsap.set(brahmaHeart, { autoAlpha: 0, scale: 0.4 });
+
+  // Glowing TA · PA harmonic plaque centered cleanly BELOW stem & Brahma (y=60.5%..67.5%), well above captions
+  var tapaBox = S.el('div', null, null, el('s6'));
+  setBox(tapaBox, 'z-index:6;position:absolute;left:50%;top:' + (H * 0.605) + 'px;width:' + (U * 66) + 'px;margin-left:-' + (U * 33) + 'px;text-align:center;opacity:0;');
+  S.el('div', 'c-plaque-dark', null, tapaBox);
+  var tapaPlaque = tapaBox.firstChild;
+  setBox(tapaPlaque, 'padding:calc(var(--u)*1.4) calc(var(--u)*2.2);background:rgba(16,25,39,0.95);border:1.5px solid #d9a13b;border-radius:calc(var(--u)*1.0);box-shadow:0 8px 28px rgba(0,0,0,0.45);');
+  var tapaMain = S.el('div', 'mx-font-display', 'TA · PA', tapaPlaque);
+  setBox(tapaMain, 'font-size:calc(var(--u)*5.8);font-weight:800;color:#f7db82;letter-spacing:0.20em;line-height:1.1;');
+  var tapaSub = S.el('div', 'c-kicker', 'MEDITATE · TURN INWARD', tapaPlaque);
+  setBox(tapaSub, 'color:#f1e8d6;margin-top:calc(var(--u)*0.5);font-size:calc(var(--u)*3.1);');
+
+  // S6 Word-locked descent -> stillness -> epiphany!
+  Studio.space.shot(tl, cam6, 'track', 58.74, { focus: stem.orb, lead: [0.30, 0.35], scale: 1.04, duration: 6.4 });
+  tl.fromTo(stem.ribs, { y: 0 }, { y: -stemH * 1.15, duration: 6.7, ease: 'power1.inOut' }, 58.74);
+  tl.fromTo(stem.orb, { y: 0 }, { y: stemH * 0.42, duration: 6.7, ease: 'sine.inOut' }, 58.74);
+  stat.enter(tl, 60.87, { duration: 2.9 });
+
+  Studio.space.hold(tl, cam6, 65.86, { why: 'Outward quest halts before inner ta-pa sound awakens', until: 68.62 });
+
+  tl.fromTo(tapaBox, { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1.0, duration: 0.75, ease: 'power3.out' }, 69.14);
+  M.lampTo(tl, lamp, 69.17, { x: 0.65, y: 0.44, duration: 1.4 });
+  tl.fromTo(brahmaMed.el, { autoAlpha: 0, y: U * 1.5 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power2.out' }, 69.37);
+  if (brahmaHeart) {
+    tl.fromTo(brahmaHeart, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1.25, duration: 1.05, ease: 'power2.out' }, 70.32);
+  }
+  Studio.transition(tl, el('s6'), el('s7'), 71.64, { type: 'crossfade', duration: 0.56 });
+
+  // =========================================================================
+  // SCENE 7 (72.20 - 83.89s): THREE WORLDS & FOURTEEN REALMS UNFOLD
+  // =========================================================================
+  M.lampTo(tl, lamp, 72.24, { x: 0.50, y: 0.40, duration: 1.2 });
+  var cam7 = el('cam7');
+  var splitWrap = S.el('div', 'c-split-wrap', null, cam7);
+  splitWrap.setAttribute('data-depth', '1.0');
+  var split = Studio.comp.splitStage(splitWrap, { badge: 'SB 3.10 · FROM CLARITY' });
+
+  var paneAHead = S.el('div', 'c-kicker', 'ORCHHA 17TH C. & KALIGHAT 1890', split.paneA);
+  setBox(paneAHead, 'margin-bottom:calc(var(--u)*0.8);color:#8a2316;');
+  var paneAGrid = S.el('div', null, null, split.paneA);
+  setBox(paneAGrid, 'position:relative;display:flex;gap:calc(var(--u)*1.6);height:calc(var(--u)*33);align-items:stretch;');
+
+  var orchhaBox = S.el('div', null, null, paneAGrid);
+  setBox(orchhaBox, 'position:relative;flex:1 1 0;min-width:0;border-radius:calc(var(--u)*0.8);overflow:hidden;border:1.5px solid #9c6d1e;background:#ede3ce;display:flex;flex-direction:column;justify-content:space-between;');
+  var orchhaImg = S.el('div', null, null, orchhaBox);
+  setBox(orchhaImg, 'position:relative;width:100%;height:calc(var(--u)*26.5);overflow:hidden;');
+  M.plate(orchhaImg, {
+    src: 'assets/plates/vishnu_reclining_on_shesha_as_brahma_is_born_on__commons_71634924.jpg',
+    x: 0, y: 0, w: U * 38, h: U * 26.5, frame: 'rect', fit: 'slice', duotone: false, credit: ''
+  });
+  var orchhaLab = S.el('div', 'c-label', 'Orchha · 17th c.', orchhaBox);
+  setBox(orchhaLab, 'width:100%;text-align:center;font-size:calc(var(--u)*3.1);font-weight:700;padding:3px 4px;background:rgba(244,239,230,0.94);');
+
+  var kaliBox = S.el('div', null, null, paneAGrid);
+  setBox(kaliBox, 'position:relative;flex:1 1 0;min-width:0;border-radius:calc(var(--u)*0.8);overflow:hidden;border:1.5px solid #9c6d1e;background:#ede3ce;display:flex;flex-direction:column;justify-content:space-between;');
+  var kaliImg = S.el('div', null, null, kaliBox);
+  setBox(kaliImg, 'position:relative;width:100%;height:calc(var(--u)*26.5);overflow:hidden;');
+  M.plate(kaliImg, {
+    src: 'assets/plates/brahma_cma_2003_148.jpg',
+    x: 0, y: 0, w: U * 38, h: U * 26.5, frame: 'rect', fit: 'meet', duotone: false, credit: ''
+  });
+  var kaliLab = S.el('div', 'c-label', 'Kalighat · c. 1890', kaliBox);
+  setBox(kaliLab, 'width:100%;text-align:center;font-size:calc(var(--u)*3.1);font-weight:700;padding:3px 4px;background:rgba(244,239,230,0.94);');
+
+  var paneBHead = S.el('div', 'c-kicker', 'THREE WORLDS · FOURTEEN REALMS', split.paneB);
+  setBox(paneBHead, 'margin-bottom:calc(var(--u)*0.6);color:#1f4e37;');
+  var paneBRow = S.el('div', null, null, split.paneB);
+  setBox(paneBRow, 'position:relative;display:flex;align-items:center;justify-content:space-between;height:calc(var(--u)*34);');
+  var worldsArt = CArt.makeThreeWorldsCosmos(paneBRow, Math.round(U * 52), Math.round(U * 32));
+  var brahmaGuideWrap = S.el('div', null, null, paneBRow);
+  setBox(brahmaGuideWrap, 'position:relative;width:' + Math.round(U * 26) + 'px;height:' + Math.round(U * 32) + 'px;flex-shrink:0;');
+  var brahmaGuideH = U * 30;
+  var brahmaGuide = M.puppet(brahmaGuideWrap, {
+    figure: M.figures['brahma-chaturmukha'](),
+    look: 'illustrated',
+    h: brahmaGuideH,
+    x: U * 1.5,
+    y: U * 1.0,
+    seed: 127
+  });
+
+  split.enter(tl, 72.24, { duration: 0.75 });
+  Studio.space.shot(tl, cam7, 'parallax', 74.42, { axis: 'vertical', duration: 8.6, intensity: 0.55 });
+  M.breathe(tl, brahmaGuide, 73.02, 83.89, { amount: 0.015, period: 3.4 });
+  M.pose(tl, brahmaGuide, 76.42, { 'arm-r': 12, 'arm2-r': -8 }, { duration: 1.1 });
+
+  worldsArt.tiers.slice().reverse().forEach(function (tierEl, idx) {
+    tl.fromTo(tierEl, { autoAlpha: 0, y: U * 2.5 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 74.07 + idx * 1.45);
+  });
+  M.shower(tl, world, 78.82, 90.00, { count: 22, kind: 'petal' });
+  Studio.transition(tl, el('s7'), el('s8'), 83.32, { type: 'cinematic-dissolve', duration: 0.57 });
+
+  // =========================================================================
+  // SCENE 8 (83.89 - 94.82s): CLOSING REFLECTION & RETURNING LAMP
+  // =========================================================================
+  var cam8 = el('cam8');
+  var s8Waves = CArt.makeIndigoWaves(cam8, W, H, { yBack: H * 0.54, yMid: H * 0.60, yFore: H * 0.66 });
+  var s8Halo = M.halo(cam8, { kind: 'lotus', x: W * 0.5, y: H * 0.48, r: U * 24 });
+  var s8Lotus = M.sheet(cam8, {
+    shape: 'lotus', petals: 11,
+    x: W * 0.5 - U * 21, y: H * 0.49, w: U * 42, h: U * 18,
+    fill: '--c-lotus', stroke: '#7a471a', strokeWidth: 0.25, seed: 141
+  });
+
+  var s8HlWrap = S.el('div', 'c-hl-box', null, el('s8'));
+  setBox(s8HlWrap, 'top:' + (H * 0.19) + 'px;');
+  var s8Headline = Studio.comp.headline(s8HlWrap, {
+    line1: 'STILLNESS FIRST',
+    line2: 'THEN WORLDS'
+  }, { preset: 'pair', tone: 'accent', lineDelay: 0.45 });
+
+  var s8Credits = S.el('div', 'c-plaque-dark', null, el('s8'));
+  setBox(s8Credits, 'position:absolute;left:50%;top:' + (H * 0.635) + 'px;width:' + (U * 76) + 'px;margin-left:-' + (U * 38) + 'px;text-align:center;opacity:0;');
+  S.el('div', 'c-kicker', 'SOURCES · BHAGAVATA & VISHNU PURANAS', s8Credits).style.color = '#f7db82';
+  var credBody = S.el('div', 'c-label', 'Art: Manaku (c. 1740) · Orchha Mural (17th c.) · Cleveland Museum (2007.155, 2003.148)', s8Credits);
+  setBox(credBody, 'color:#f1e8d6;font-size:calc(var(--u)*3.1);margin-top:calc(var(--u)*0.5);');
+
+  Studio.space.shot(tl, cam8, 'pull-back', 83.93, { duration: 5.5, intensity: 1.0 });
+  s8Waves.layers.forEach(function (wl, idx) {
+    tl.fromTo(wl, { x: (idx % 2 ? -1 : 1) * U * 1.1 }, { x: (idx % 2 ? 1 : -1) * U * 1.4, duration: 9.0, ease: 'sine.inOut' }, 84.0);
+  });
+  M.haloIn(tl, s8Halo, 84.12, { duration: 1.2 });
+  M.turn(tl, s8Halo, 84.12, D, { turns: 0.25 });
+  M.place(tl, s8Lotus, 84.42, { duration: 1.1 });
+  s8Headline.enter(tl, 86.86);
+  tl.fromTo(s8Credits, { autoAlpha: 0, y: U * 1.2 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power2.out' }, 89.82);
+  M.lampTo(tl, lamp, 91.40, { x: 0.50, y: 0.49, duration: 2.2 });
+  Studio.space.hold(tl, cam8, 92.00, { why: 'Hold lamp stillness after final sentence for closing serenity', until: D });
+});
+</script>
+</body>
+</html>

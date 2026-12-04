@@ -1,0 +1,242 @@
+{
+  "spec_version": 1,
+  "slug": "type-a-url",
+  "concept": {
+    "logline": "Before a page loads, your browser asks a chain of servers who owns the name; each stop costs about one 20 ms round trip, and a timer on every answer makes most later lookups skip most stops.",
+    "viewer_change": "The viewer can name the four stops in order, knows why each costs about 20 ms, and knows the root server is asked about .com only about once every two days.",
+    "central_metaphor": "A persistent left-to-right chain: a resolver walks a stack of three servers, and each answer is written on a timed note.",
+    "audience": "Curious non-specialists and early-career developers who use the web daily and have never seen how a name becomes a number.",
+    "research": "research.json, research.md and research/measurements-2026-11-29.json"
+  },
+  "arc": {
+    "id": "explainer-demonstration",
+    "stages": [
+      "hook",
+      "context",
+      "explanation",
+      "demonstration",
+      "conclusion"
+    ],
+    "emotional_curve": [
+      "intrigue",
+      "orientation",
+      "clarity",
+      "momentum",
+      "satisfaction",
+      "curiosity",
+      "surprise",
+      "relief",
+      "understanding",
+      "closure"
+    ],
+    "notes": "ITERATION 1 (2026-11-29). Mid-form, landscape, arc explainer-demonstration, about 2 minutes (the form's target is 150 s; under 90 s would be a short, over 180 s a long film). Hook (s1), context (s2), explanation (s3 the chain, s6 why 20 ms, s7 the timer), demonstration (s4-s5 the walk, s8-s9 asking again), conclusion (s10). Two linked mechanisms (a hierarchical walk, then TTL caching) on one worked name, www.example.com.\n\nHOOK. Candidates from four formulas: (1) nobody-did 'Nobody told your browser where example.com lives.' score 67, 2.4 s; (2) chain-of-small-steps 'One question. Four stops. About twenty milliseconds each.' 65 (fails Clear: bare numbers); (3) small-change-big-effect 'Finding one website's address takes four servers and about eighty-seven milliseconds.' 55, 3.8 s (over the 3 s window); (4) impossible-question 'How does your browser find a website it has never heard of?' 31, 4.1 s; (5) 'The pause before a page loads is a relay across four servers.' 19. Chosen: (1), the first sentence of s1; the second sentence is the stake ('So before the page can start, it asks four servers.'). Gates: Truth pass (the film shows who the browser asks); Pull pass (asks who, in what order?); Clear pass (example.com is typed on screen, 'lives' means 'is hosted', no bare pronoun, the card 'Where is example.com?' reads cold). The score's 'no concrete figure' note is the named domain, which is the subject.\n\nEMOTIONAL GOAL: clarity, with one quiet surprise (the root is asked about once every two days). RE-HOOKS: the s3 end 'Example dot com's own server holds the number' pulls into the walk (about 29 s); the s5 total 87 ms pays it (about 50 s); the s7 opening 'That's the slow way, and it's rare' is the re-hook (about 67 s, slightly past the 45-60 s landscape band: s6 answers the idea's 'why tens of milliseconds' first and cannot move later without leaving the 20 ms figures unexplained); s9's 'only the last stop' pulls into the payoff.\n\nACCURACY. Every figure is from research.json: TTLs observed with dig; per-stop medians 19/20/27/21 ms from one laptop on one evening (a sum of four medians, said so on screen); 40 ms is derived (19 + 21) and said so; 'about once every two days' is derived from the 172800 s TTL. Distances: 2,000 km costs at least 20 ms (own arithmetic from 200 km/ms)."
+  },
+  "target_duration_sec": 112.45,
+  "global_direction": {
+    "design_profile": "illustrated-explainer-2d",
+    "sound_design": "Dim minimal pulse bed under the voice; a soft tick on each packet arrival, a counter-roll tick, a note-stamp thud, a ring-drain sweep, a pen strike on the struck claim; no whooshes on scene changes.",
+    "pacing": "A visual change every 2-2.5 s; slow on the 87 ms total, the distance slider and the timer; the chain never changes, only its state."
+  },
+  "beats": [
+    {
+      "id": "s1",
+      "stage": "hook",
+      "story_function": "hook",
+      "purpose": "Ask where the site is, and promise four servers before the page can start.",
+      "viewer_takeaway": "Before a page loads there is a hidden lookup with four servers in it.",
+      "emotional_tone": "intrigue",
+      "target_duration_sec": 7.2,
+      "importance": "anchor",
+      "visual_concept": "A browser address bar already typing, the card building 'Where is example.com?' and a ghost of the chain behind it.",
+      "claims": [
+        {
+          "text": "A lookup involves four kinds of server: resolver, root, .com and the site's own.",
+          "source": "research.json pedagogy.verified_claims[1]"
+        }
+      ],
+      "narration": "Nobody told your browser where example dot com lives. So before the page can start, it asks four servers."
+    },
+    {
+      "id": "s2",
+      "stage": "context",
+      "story_function": "context",
+      "purpose": "Computers connect to numbers, so a name has to become one, and no single server holds every name.",
+      "viewer_takeaway": "The lookup turns a name into an IP address, and the answer is spread over many servers.",
+      "emotional_tone": "orientation",
+      "target_duration_sec": 10.25,
+      "importance": "supporting",
+      "visual_concept": "The name tile and the empty number tile, the IP address card, six small server tiles with different names.",
+      "claims": [
+        {
+          "text": "A browser connects to an IP address; translating a name is a DNS lookup.",
+          "source": "research.json pedagogy.verified_claims[0]"
+        },
+        {
+          "text": "No single server holds every name.",
+          "source": "research.json pedagogy.verified_claims[10]"
+        }
+      ],
+      "narration": "Computers connect to numbers, called IP addresses, not to names. So the browser needs the number behind the name. And no single server knows every name."
+    },
+    {
+      "id": "s3",
+      "stage": "explanation",
+      "story_function": "mechanism",
+      "purpose": "Draw the four stops once: resolver, root, .com, example.com's own server.",
+      "viewer_takeaway": "The chain: the resolver asks the root, then .com, then the site's own server, in that order.",
+      "emotional_tone": "clarity",
+      "target_duration_sec": 13.2,
+      "importance": "supporting",
+      "visual_concept": "The five-part diagram the film reuses: laptop, resolver and a stack of three servers joined by spokes.",
+      "claims": [
+        {
+          "text": "Resolver, root, TLD and authoritative servers each have one job.",
+          "source": "research.json pedagogy.verified_claims[1]"
+        },
+        {
+          "text": "The resolver reads the name right to left: .com first.",
+          "source": "research.json pedagogy.verified_claims[2]"
+        }
+      ],
+      "narration": "So it asks a helper, the resolver, which walks a chain. The root server knows who runs dot com. A dot com server knows who runs example dot com. Example dot com's own server holds the number."
+    },
+    {
+      "id": "s4",
+      "stage": "demonstration",
+      "story_function": "evidence",
+      "purpose": "Run the lookup on the chain: stop one (19 ms) and stop two (20 ms).",
+      "viewer_takeaway": "Each stop is a question and a reply, and each costs about 20 ms.",
+      "emotional_tone": "momentum",
+      "target_duration_sec": 10.48,
+      "importance": "supporting",
+      "visual_concept": "A packet travels the spokes; a counter rolls to 39 ms; the root's reply becomes the first note.",
+      "claims": [
+        {
+          "text": "The root answers with the .com servers, cached for two days.",
+          "source": "research.json pedagogy.verified_claims[4]"
+        },
+        {
+          "text": "Measured stops: resolver 19, root 20 ms.",
+          "source": "research.json pedagogy.verified_claims[8]"
+        }
+      ],
+      "narration": "Stop one. Your laptop asks the resolver: nineteen milliseconds. It doesn't know yet, so it asks a root server. Twenty more. The root points to the dot com servers."
+    },
+    {
+      "id": "s5",
+      "stage": "demonstration",
+      "story_function": "reveal",
+      "purpose": "Finish the walk: stops three (27 ms) and four (21 ms) and the total, 87 ms.",
+      "viewer_takeaway": "Four round trips add up to about 87 ms from one laptop.",
+      "emotional_tone": "satisfaction",
+      "target_duration_sec": 12.98,
+      "importance": "anchor",
+      "visual_concept": "The packet reaches example.com's server and returns with 104.20.23.154; the counter locks at 87 ms with its sum.",
+      "claims": [
+        {
+          "text": "The .com server answers with example.com's servers; the address record has a 300 s timer.",
+          "source": "research.json pedagogy.verified_claims[4]"
+        },
+        {
+          "text": "19 + 20 + 27 + 21 = 87 ms; sum of four medians, one laptop.",
+          "source": "research.json pedagogy.verified_claims[8]"
+        }
+      ],
+      "narration": "Stop three: a dot com server. Twenty-seven more. It points to example dot com's own server. Stop four: twenty-one more, and there's the number. Add it up: eighty-seven milliseconds, measured on one laptop."
+    },
+    {
+      "id": "s6",
+      "stage": "explanation",
+      "story_function": "mechanism",
+      "purpose": "Explain why each stop is about 20 ms: light in fibre and distance.",
+      "viewer_takeaway": "A round trip to a server 2,000 km away costs at least 20 ms; distance sets the price.",
+      "emotional_tone": "curiosity",
+      "target_duration_sec": 13.0,
+      "importance": "supporting",
+      "visual_concept": "A slider from distance to the fastest round trip, ending at 2,000 km and 20 ms, plus a measured far-root tag.",
+      "claims": [
+        {
+          "text": "Light in fibre is about 200 km a millisecond (5 microseconds a kilometre).",
+          "source": "research.json pedagogy.verified_claims[7]"
+        },
+        {
+          "text": "A far root server answered in about 120 ms from the same laptop.",
+          "source": "research.json pedagogy.verified_claims[9]"
+        }
+      ],
+      "narration": "Why twenty each? Each stop is a round trip. Light in fibre covers about two hundred kilometres a millisecond. So a server two thousand kilometres away costs twenty milliseconds there and back."
+    },
+    {
+      "id": "s7",
+      "stage": "explanation",
+      "story_function": "turn",
+      "purpose": "Re-hook: the slow way is rare; name the timer, time to live, and its two lengths.",
+      "viewer_takeaway": "Every answer carries a timer: two days for who runs what, five minutes for the address.",
+      "emotional_tone": "surprise",
+      "target_duration_sec": 9.25,
+      "importance": "supporting",
+      "visual_concept": "Three notes in the resolver's memory with timer rings, and the TTL tile opening into its card.",
+      "claims": [
+        {
+          "text": "A TTL is the time a record may be cached; observed 172800 s and 300 s.",
+          "source": "research.json pedagogy.verified_claims[5]"
+        }
+      ],
+      "narration": "That's the slow way, and it's rare. Every answer comes with a timer: time to live. Who runs what, two days. The address, five minutes."
+    },
+    {
+      "id": "s8",
+      "stage": "demonstration",
+      "story_function": "evidence",
+      "purpose": "Ask again within five minutes: the resolver answers from memory, the computer needs no trip.",
+      "viewer_takeaway": "A repeat lookup is one stop (19 ms) or none.",
+      "emotional_tone": "relief",
+      "target_duration_sec": 11.6,
+      "importance": "supporting",
+      "visual_concept": "The same chain with three servers dimmed 'skipped', the address note glowing, then the laptop's own note.",
+      "claims": [
+        {
+          "text": "A resolver serves a cached record until its TTL runs out; the OS keeps a cache too.",
+          "source": "research.json pedagogy.verified_claims[5]; research.json pedagogy.verified_claims[6]"
+        }
+      ],
+      "narration": "Ask again within five minutes, and the resolver answers from memory. One stop, about nineteen milliseconds. Your own computer remembers recent answers too, with no trip at all."
+    },
+    {
+      "id": "s9",
+      "stage": "demonstration",
+      "story_function": "consequence",
+      "purpose": "After five minutes only the address note expired: the resolver repeats only the last stop (about 40 ms).",
+      "viewer_takeaway": "Timers work per answer: only the stop whose note ran out is repeated.",
+      "emotional_tone": "understanding",
+      "target_duration_sec": 12.27,
+      "importance": "supporting",
+      "visual_concept": "The address note's ring runs out and it crosses out; the other two pulse 'still fresh'; one packet to the last stop.",
+      "claims": [
+        {
+          "text": "19 + 21 = 40 ms, derived from measured stops.",
+          "source": "research.json pedagogy.verified_claims[12]"
+        }
+      ],
+      "narration": "Wait past five minutes, and the address note expires. But the two-day notes haven't. So the resolver skips the root and the dot com server, and asks only the last stop. About forty milliseconds."
+    },
+    {
+      "id": "s10",
+      "stage": "conclusion",
+      "story_function": "resolution",
+      "purpose": "Land the point: the root is asked about .com about once every two days; the browser asks once, then remembers.",
+      "viewer_takeaway": "Nobody tells the browser where a site lives: it asks, and it remembers.",
+      "emotional_tone": "closure",
+      "target_duration_sec": 12.23,
+      "importance": "anchor",
+      "visual_concept": "The struck claim and its correction, the four-row ledger (87, 19, 0, 40 ms) and the address bar resolved.",
+      "claims": [
+        {
+          "text": "A resolver asks the root about .com about once every two days (two-day TTL).",
+          "source": "research.json pedagogy.verified_claims[11]"
+        }
+      ],
+      "narration": "A resolver asks the root about dot com once every two days. Nobody tells your browser where a website lives. It asks, and it remembers."
+    }
+  ]
+}

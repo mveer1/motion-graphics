@@ -359,7 +359,7 @@
     var body = T3.anatomy.attach({ root: root, bone: bone, bones: bones, skeleton: skeleton, S: S, g: g, joints: joints, boneBind: boneBind, boneIndex: boneIndex, profileSampling: profileSampling });
     var muscles = body.muscles;
 
-    // ---- rigid parts that really are separate objects: the spark, the ponytail, shoes
+    // ---- rigid parts / sculpted hair: optional spark, single continuous ponytail, shoes
     function ell(parentBone, color, cx, cy, cz, rx, ry, rz, rot) {
       var m = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 14), typeof color === 'string' ? mat(color) : color);
       m.position.set(cx, cy, cz); m.scale.set(rx, ry, rz);
@@ -367,26 +367,84 @@
       parentBone.add(m); return m;
     }
     var head = bone.head;
-    var spark = new THREE.Group(); head.add(spark); spark.position.set(0, 98, -4);
-    [[0, 0, 0, 13, 38, 12, 0], [14, -4, 0, 8, 24, 8, -20], [-13, -4, 0, 7, 20, 7, 22]].forEach(function (f) {
-      var cone = new THREE.Mesh(new THREE.ConeGeometry(1, 2, 14), mat(C.spark)); cone.position.set(f[0], f[1] + f[4] * 0.5, f[2]);
-      cone.scale.set(f[3], f[4], f[5]); cone.rotation.z = f[6] * D2R; spark.add(cone);
-    });
-    var pony = null, ponyMount = null, ponyTail = null, ponyTip = null;
+    if (o.spark) {
+      var spark = new THREE.Group(); head.add(spark); spark.position.set(0, 98, -4);
+      [[0, 0, 0, 13, 38, 12, 0], [14, -4, 0, 8, 24, 8, -20], [-13, -4, 0, 7, 20, 7, 22]].forEach(function (f) {
+        var cone = new THREE.Mesh(new THREE.ConeGeometry(1, 2, 14), mat(C.spark)); cone.position.set(f[0], f[1] + f[4] * 0.5, f[2]);
+        cone.scale.set(f[3], f[4], f[5]); cone.rotation.z = f[6] * D2R; spark.add(cone);
+      });
+    }
+    var pony = null, ponyMount = null, ponyTail = null, ponyTip = null, deformTail = function () {};
     if (g === 'f') {
-      // knot and band ride the head; the tail swings on its own pivot (applyPose: hair()). The mount turns the whole ponytail
-      // about the skull centre only when the knot would sink into the surface the head lies on (it rolls toward the crown).
+      // knot and hairband ride the head; the single continuous tail mesh swings on ponyTail and bends smoothly with ponyTip.quaternion
       ponyMount = new THREE.Group(); ponyMount.name = 'pony-mount'; ponyMount.position.set(0, PONY.centre[1], PONY.centre[2]); head.add(ponyMount);
       pony = new THREE.Group(); pony.name = 'pony'; pony.position.set(0, 74 - PONY.centre[1], -34 - PONY.centre[2]); ponyMount.add(pony);
-      ell(pony, C.hair, 0, -4, -10, 15, 16, 15);
-      ell(pony, C.spark, 0, 6, -6, 9, 6, 9);
+      ell(pony, C.hair, 0, -3.5, -10.5, 14, 15, 14);
+      var band = new THREE.Mesh(new THREE.TorusGeometry(8.2, 2.3, 10, 22), mat(C.spark));
+      band.position.set(0, -4, -21); band.quaternion.setFromUnitVectors(new V3(0, 0, 1), PONY.rest);
+      pony.add(band);
       ponyTail = new THREE.Group(); ponyTail.name = 'pony-tail'; ponyTail.position.set(0, PONY.pivot[1], PONY.pivot[2]); pony.add(ponyTail);
-      // 0.7.0: two pieces jointed PONY.joint below the pivot, so the free end can hang with gravity when the root has to go round the
-      // head (face down); aligned, they make the 0.6.0 silhouette (one ellipsoid 14 x 46 x 13 centred 40 below the pivot)
-      ell(ponyTail, C.hair, 0, -19.5, -4.4, 14, 25, 13, [-12, 0, 0]);   // both pieces on the 0.6.0 ellipsoid's own tilted axis
-      ell(ponyTail, C.hairLight, 0, -30 - PONY.pivot[1], -16 - PONY.pivot[2], 7, 26, 6, [-12, 0, 0]);
-      ponyTip = new THREE.Group(); ponyTip.name = 'pony-tip'; ponyTip.position.set(0, -43.9, 0.8); ponyTail.add(ponyTip);
-      ell(ponyTip, C.hair, 0, -20.5, 4.4, 13.5, 21, 12.5, [-12, 0, 0]);
+      ponyTip = new THREE.Group(); ponyTip.name = 'pony-tip'; ponyTip.position.copy(PONY.rest).multiplyScalar(PONY.joint); ponyTail.add(ponyTip);
+      var PONY_SEG = 16, PONY_RINGS = 22;
+      var ponyRows = sampleRows([[-3, 0.2, 0.2], [0, 6.6, 6.4], [8, 10.2, 9.6], [22, 12.2, 11.0], [38, 10.8, 9.8], [54, 8.8, 7.8], [70, 5.6, 5.0], [80, 2.6, 2.4], [86, 0.2, 0.2]], PONY_RINGS);
+      ponyRows[0][1] = 0.01; ponyRows[0][2] = 0.01;
+      ponyRows[PONY_RINGS - 1][1] = 0.01; ponyRows[PONY_RINGS - 1][2] = 0.01;
+      for (var ri = 1; ri < PONY_RINGS - 1; ri++) { ponyRows[ri][1] = Math.max(0.5, ponyRows[ri][1]); ponyRows[ri][2] = Math.max(0.5, ponyRows[ri][2]); }
+      var ponyPos = new Float32Array(PONY_RINGS * PONY_SEG * 3), ponyNorm = new Float32Array(PONY_RINGS * PONY_SEG * 3), ponyIdx = [];
+      for (ri = 0; ri < PONY_RINGS - 1; ri++) {
+        for (var si = 0; si < PONY_SEG; si++) {
+          var s1 = (si + 1) % PONY_SEG, a0 = ri * PONY_SEG + si, a1 = ri * PONY_SEG + s1, b0 = (ri + 1) * PONY_SEG + si, b1 = (ri + 1) * PONY_SEG + s1;
+          ponyIdx.push(a0, b0, a1, a1, b0, b1);
+        }
+      }
+      var ponyGeo = new THREE.BufferGeometry();
+      ponyGeo.setAttribute('position', new THREE.BufferAttribute(ponyPos, 3));
+      ponyGeo.setAttribute('normal', new THREE.BufferAttribute(ponyNorm, 3));
+      ponyGeo.setIndex(ponyIdx);
+      var ponyMesh = new THREE.Mesh(ponyGeo, mat(C.hair)); ponyMesh.name = 'pony-mesh';
+      ponyTail.add(ponyMesh);
+      var d0 = PONY.rest, n0 = new V3(1, 0, 0), b0v = new V3().crossVectors(n0, d0).normalize();
+      var qId = new Q(), qEnd = new Q(), qRing = new Q(), tVec = new V3(), prevT = new V3(), nVec = new V3(), bVec = new V3(), cVec = new V3(), tmpN = new V3();
+      var lastQ = [NaN, NaN, NaN, NaN], cosT = [], sinT = [];
+      for (si = 0; si < PONY_SEG; si++) { var ang = si / PONY_SEG * Math.PI * 2; cosT.push(Math.cos(ang)); sinT.push(Math.sin(ang)); }
+      deformTail = function () {
+        qEnd.copy(ponyTip.quaternion);
+        if (qEnd.w < 0) qEnd.set(-qEnd.x, -qEnd.y, -qEnd.z, -qEnd.w);
+        if (Math.abs(qEnd.x - lastQ[0]) < 1e-7 && Math.abs(qEnd.y - lastQ[1]) < 1e-7 && Math.abs(qEnd.z - lastQ[2]) < 1e-7 && Math.abs(qEnd.w - lastQ[3]) < 1e-7) return;
+        lastQ[0] = qEnd.x; lastQ[1] = qEnd.y; lastQ[2] = qEnd.z; lastQ[3] = qEnd.w;
+        var prevS = ponyRows[0][0];
+        prevT.copy(d0);
+        cVec.copy(d0).multiplyScalar(prevS);
+        for (var r = 0; r < PONY_RINGS; r++) {
+          var row = ponyRows[r], s = row[0], rx = row[1], rz = row[2];
+          var u = Math.max(0, Math.min(1, (s - 30) / 34)), w = u * u * u * (u * (u * 6 - 15) + 10);
+          qRing.copy(qId).slerp(qEnd, w);
+          tVec.copy(d0).applyQuaternion(qRing);
+          if (r > 0) {
+            tmpN.copy(prevT).add(tVec).normalize();
+            cVec.addScaledVector(tmpN, s - prevS);
+          }
+          prevS = s; prevT.copy(tVec);
+          nVec.copy(n0).applyQuaternion(qRing);
+          bVec.copy(b0v).applyQuaternion(qRing);
+          var invRx = 1 / Math.max(0.5, rx), invRz = 1 / Math.max(0.5, rz);
+          for (var j = 0; j < PONY_SEG; j++) {
+            var k = (r * PONY_SEG + j) * 3, ca = cosT[j], sa = sinT[j], dx = rx * ca, dz = rz * sa;
+            ponyPos[k] = cVec.x + nVec.x * dx + bVec.x * dz;
+            ponyPos[k + 1] = cVec.y + nVec.y * dx + bVec.y * dz;
+            ponyPos[k + 2] = cVec.z + nVec.z * dx + bVec.z * dz;
+            if (r === 0) { ponyNorm[k] = -tVec.x; ponyNorm[k + 1] = -tVec.y; ponyNorm[k + 2] = -tVec.z; }
+            else if (r === PONY_RINGS - 1) { ponyNorm[k] = tVec.x; ponyNorm[k + 1] = tVec.y; ponyNorm[k + 2] = tVec.z; }
+            else {
+              tmpN.copy(nVec).multiplyScalar(ca * invRx).addScaledVector(bVec, sa * invRz).normalize();
+              ponyNorm[k] = tmpN.x; ponyNorm[k + 1] = tmpN.y; ponyNorm[k + 2] = tmpN.z;
+            }
+          }
+        }
+        ponyGeo.attributes.position.needsUpdate = true;
+        ponyGeo.attributes.normal.needsUpdate = true;
+      };
+      deformTail();
     }
     // ---- shoes: one upper and ONE sole that bend at the ball (shoeBend), so the sole bridges heel and toe box at any toe angle.
     // The toe group is the hinge marker (its rotation is the bend; contacts read the tip through it); it carries no mesh.
@@ -663,11 +721,11 @@
      */
     var TIP_REST = PONY.rest;
     function tipHang(u) {
-      ponyTip.quaternion.identity(); ponyTip.updateMatrixWorld(true);
+      ponyTip.quaternion.identity(); ponyTip.updateMatrixWorld(true); deformTail();
       var P = new V3().setFromMatrixPosition(ponyTip.matrixWorld), D = new V3().copy(u), push = new V3(), hb = hairPoints();
       for (var it = 0; it < 12; it++) { if (!bodyPush(hb, P, D, push, TIP_S, TIP_R, 0)) break; D.multiplyScalar(40).add(push).normalize(); }
       var qT = new Q().setFromRotationMatrix(ponyTail.matrixWorld).invert(), local = D.clone().applyQuaternion(qT), q0 = new Q(), q1 = new Q().setFromUnitVectors(TIP_REST, local);
-      function at(l) { ponyTip.quaternion.copy(q0).slerp(q1, l); ponyTip.updateMatrixWorld(true); return supportDepth(ponyTip); }
+      function at(l) { ponyTip.quaternion.copy(q0).slerp(q1, l); ponyTip.updateMatrixWorld(true); deformTail(); return supportDepth(ponyTail); }
       // swing from the root's line toward the hang; stop at the first contact (scanning from the root keeps it continuous)
       var lo = 0, hi = null;
       for (var k = 1; k <= 16; k++) { if (at(k / 16) > PONY.touch) { hi = k / 16; break; } lo = k / 16; }
@@ -722,7 +780,7 @@
       // only holds while the tail is behind the neck, so beside the head it can keep falling toward the floor
       var hang = bodyHang(uSum, qPony), tmin = PONY.thetaMin;
       th = hang.th; ps = hang.ps; tmin = hang.tmin;
-      function tailDepth(t) { ponyTail.quaternion.setFromUnitVectors(PONY.rest, hairDir(t, ps)); ponyTip.quaternion.identity(); ponyTail.updateMatrixWorld(true); return Math.max(supportDepth(ponyTail), supportDepth(ponyTip)); }
+      function tailDepth(t) { ponyTail.quaternion.setFromUnitVectors(PONY.rest, hairDir(t, ps)); ponyTip.quaternion.identity(); deformTail(); ponyTail.updateMatrixWorld(true); return Math.max(supportDepth(ponyTail), supportDepth(ponyTip)); }
       var supported = tailDepth(th) > PONY.touch;
       if (supported) {
         // swing the tail off the surface the way that buries it less (a tie goes toward the back of the head, past the crown when
@@ -748,6 +806,7 @@
       }
       ponyTail.quaternion.setFromUnitVectors(PONY.rest, hairDir(th, ps)); ponyTail.updateMatrixWorld(true);
       tipHang(gSum);
+      deformTail();
       ponyTail.userData.theta = th; ponyTail.userData.psi = ps; ponyTail.userData.supported = supported; ponyMount.userData.beta = beta;
     }
 

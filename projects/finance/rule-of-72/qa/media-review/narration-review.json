@@ -1,0 +1,636 @@
+{
+  "critic": "narration-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/finance/rule-of-72/renders/portrait/final.mp4",
+    "title": "The Rule of 72",
+    "review_mode": "rendered_content",
+    "duration_seconds": 52.15,
+    "platform": "instagram-reels",
+    "video_type": "short",
+    "render_freshness": "current",
+    "transcript_status": "verified_current",
+    "source_material_available": true,
+    "timing_data_available": true,
+    "audience_basis": "project_brief",
+    "audience_description": "General social audience that saves, invests or has a loan, knows what an interest rate is, and has never seen the shortcut. No finance background assumed.",
+    "learning_objective": "Viewers leave able to estimate, in their head, how many years an interest rate takes to double money (72 divided by the rate), and with a feel for why a higher rate pays far more than proportionally."
+  },
+  "score": {
+    "weighted_0_to_100": 82.4,
+    "weighted_0_to_10": 8.24,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {
+      "id": "N1",
+      "name": "Audience context & orientation",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Well calibrated for a general social audience with no finance background: uses everyday concepts (money doubling, interest rates, percentages, $1,000 over 24 years) and avoids technical jargon like logarithms or CAGR. Two localized orientation gaps keep it from a 5: the compounding/reinvestment prerequisite is never stated in speech, and s5 opens with an ambiguous pronoun ('Give each one') immediately after s4 lists seven divisors.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.22,
+          "time_end_seconds": 4.0,
+          "section_id": "s1",
+          "beat_id": "s1",
+          "excerpt": "When will your money double? Divide seventy-two by your interest rate.",
+          "observation": "Directly matches brief.json's assumed prior knowledge (knows what an interest rate is, no finance jargon) with zero preamble.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4 (whisper small.en + correlation vs audio/narration-full.wav)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 26.745,
+          "time_end_seconds": 29.255,
+          "section_id": "s5",
+          "beat_id": "s5",
+          "excerpt": "Give each one a thousand dollars and twenty-four years.",
+          "observation": "Follows s4's list of seven divisors ('two, three, four, six, eight, nine and twelve') rather than s3's three rates, leaving 'each one' briefly orphaned in spoken context until 'Three percent... Six percent... Twelve percent...' resolves it.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; audio/words.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 4.8,
+          "time_end_seconds": 38.75,
+          "section_id": "s2",
+          "beat_id": "s2",
+          "excerpt": "Your money doubles every twelve years.",
+          "observation": "Repeated doubling relies on annual compounding / reinvested interest, which appears only in on-screen text ('interest added yearly' in s5 storyboard) and is never spoken.",
+          "source_type": "outline",
+          "source_reference": "storyboard.json (s2, s5); brief.json constraints",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "name": "Hook, curiosity & promise",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 5,
+      "rationale": "Strong, honest short-form hook: opens immediately at 0.22s with a concrete personal-finance question and delivers the usable rule in one breath without clickbait, fake urgency, or withheld context. The rest of the film delivers fully on every element promised in the opening.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.22,
+          "time_end_seconds": 4.0,
+          "section_id": "s1",
+          "beat_id": "s1",
+          "excerpt": "When will your money double? Divide seventy-two by your interest rate.",
+          "observation": "Establishes the question and core formula in 11 words (3.78s spoken span), matching brief.json's core message honestly.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; src/narration.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 4.8,
+          "section_id": "s1",
+          "beat_id": "s1",
+          "excerpt": "Money has a clock. / 72 ÷ your rate",
+          "observation": "Opening card creates visual curiosity while the spoken hook delivers the rule directly; the curiosity to see it worked, explained, and scaled carries smoothly into s2-s6.",
+          "source_type": "outline",
+          "source_reference": "storyboard.json s1; qa/story-review.json hook",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "name": "Purpose & learning objective",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 5,
+      "rationale": "Every scene directly advances one of the two objectives in brief.json—mental division (72 / rate) and intuition for why higher rates compound faster than proportionally—while keeping strict single-mechanism discipline for a 52s short.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "section_id": "s1",
+          "beat_id": null,
+          "excerpt": "When will your money double? ... Over seven times the money.",
+          "observation": "All seven scenes map one-to-one onto brief.json's objective: rule (s1), worked example (s2), inverse scaling (s3), why 72 (s4), 24-year dollar demonstration (s5), doubling-multiplier insight (s6), and closure (s7).",
+          "source_type": "brief",
+          "source_reference": "brief.json objective & key_points; storyboard.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "section_id": "s4",
+          "beat_id": null,
+          "excerpt": null,
+          "observation": "qa/story-review.json records deliberate exclusion of secondary digressions (Luca Pacioli 1494 history, inflation, Rule of 69/70, loan fees) to protect the short-form single-mechanism budget.",
+          "source_type": "outline",
+          "source_reference": "qa/story-review.json scope.cut_or_split",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "name": "Logical structure & progression",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Clear overall progression from question and formula (s1) to worked arithmetic (s2), multi-rate inverse rule (s3), rationale for 72 (s4), multi-period compounding proof (s5), exponential takeaway (s6), and closure (s7). Localized flaws appear at s3 (the spoken example jumps 4x from 3% to 12% right before stating a 2x rule) and across s4->s5 (inserting 'why 72' between s3 and s5 breaks the spoken referent for 'each one').",
+      "evidence": [
+        {
+          "time_start_seconds": 12.535,
+          "time_end_seconds": 16.975,
+          "section_id": "s3",
+          "beat_id": "s3",
+          "excerpt": "Three percent? Twenty-four years. Twelve percent? Just six. Double the rate, halve the wait.",
+          "observation": "Spoken sequence skips 6% -> 12 years (covered in s2 and present visually in the middle column) so the two adjacent spoken rates are 4x apart (3% vs 12%) right before concluding 'Double the rate, halve the wait.'",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; storyboard.json s3",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 18.475,
+          "time_end_seconds": 29.255,
+          "section_id": "s4",
+          "beat_id": "s5",
+          "excerpt": "...divides cleanly by two, three, four, six, eight, nine and twelve. Give each one a thousand dollars and twenty-four years.",
+          "observation": "Placing the seven-divisor tangent (s4) between s3 and s5 interrupts the three-rate setup and creates an ambiguous pronoun handoff ('each one') entering s5.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; audio/words.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "name": "Explanation & teaching clarity",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Teaches both the division rule and the non-linear payoff clearly and memorably: s2 steps through 72 / 6 = 12 explicitly, s5 translates wait times into doubling counts over a shared 24-year window, and s6 names the exact causal reason ('four doublings, not one'). Held back from 5 by three localized clarity frictions: unspoken compounding precondition, s3 omitting 6% verbally before 'double/halve', and s5-s6 mixing rule doubling counts ('four times' = $16,000) with exact compounded outcomes ('over fifteen thousand' / 'over seven times') without explaining the gap.",
+      "evidence": [
+        {
+          "time_start_seconds": 5.11,
+          "time_end_seconds": 11.01,
+          "section_id": "s2",
+          "beat_id": "s2",
+          "excerpt": "Earn six percent? Seventy-two divided by six is twelve. Your money doubles every twelve years.",
+          "observation": "Clean stepwise mental-math walkthrough converting percentage -> division -> tangible recurring doubling interval.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; audio/words.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 29.665,
+          "time_end_seconds": 43.42,
+          "section_id": "s5",
+          "beat_id": "s6",
+          "excerpt": "Twelve percent, four times: over fifteen thousand. Four times the rate means four doublings, not one. Over seven times the money.",
+          "observation": "Clearly communicates that rate multiplies doubling count; however, mental math of 4 doublings from $1,000 is $16,000 (and 16k/2k = 8x), leaving unexplained why exact compounding produces $15,179 ('over fifteen thousand') and 7.47x ('over seven times').",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; research/figures.md",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 19.215,
+          "time_end_seconds": 25.225,
+          "section_id": "s4",
+          "beat_id": "s4",
+          "excerpt": "It's nearly exact around eight percent, and it divides cleanly by two, three, four, six, eight, nine and twelve.",
+          "observation": "Explains both accuracy anchor and divisibility, though the practical consequence ('so answers stay in whole years') is left solely to on-screen text ('whole years, no decimals').",
+          "source_type": "caption_file",
+          "source_reference": "audio/words.json; storyboard.json s4",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "name": "Examples, analogies & application",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Strong concrete examples anchored by a smart choice of horizon: 6% gives clean whole numbers (12 years), 3% vs 12% spans realistic extremes, and 24 years on $1,000 is the exact least common multiple (1, 2, and 4 doublings) so learners can verify the doubling steps cleanly. Localized weaknesses: the 'clock' analogy is absent from speech until s7 (relying on s1 visuals), and mixing rounded rule balances ($2k, $4k) with exact $15,179 at 12% slightly blurs the $1,000-doubling mapping.",
+      "evidence": [
+        {
+          "time_start_seconds": 26.745,
+          "time_end_seconds": 37.555,
+          "section_id": "s5",
+          "beat_id": "s5",
+          "excerpt": "Give each one a thousand dollars and twenty-four years. Three percent doubles once: two thousand. Six percent, twice: four thousand. Twelve percent, four times: over fifteen thousand.",
+          "observation": "24 years aligns cleanly with 24-, 12-, and 6-year rule doubling intervals to demonstrate 1 vs 2 vs 4 doublings on one $1,000 principal.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; research/figures.py",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 45.105,
+          "time_end_seconds": 48.945,
+          "section_id": "s7",
+          "beat_id": "s7",
+          "excerpt": "Every interest rate is a clock, and seventy-two tells you when your money doubles.",
+          "observation": "Apt mental model mapping rate to clock speed, though spoken only in s7 while s1 carries 'Money has a clock.' visually.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; storyboard.json s1, s7",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "name": "Cognitive load & information density",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Overall lexical and conceptual density is well controlled for a 52.15s short (116 tokens in audio/words.json over 39.89s active speech; 22.2 words per 10s film-wide; zero financial jargon) and s5 chunks three comparisons in clean parallel triplets. The main density spike is s4, which combines an accuracy claim and seven consecutive numeric divisors inside a single 6.75s spoken sentence.",
+      "evidence": [
+        {
+          "time_start_seconds": 18.475,
+          "time_end_seconds": 25.225,
+          "section_id": "s4",
+          "beat_id": "s4",
+          "excerpt": "Why seventy-two? It's nearly exact around eight percent, and it divides cleanly by two, three, four, six, eight, nine and twelve.",
+          "observation": "Packs 21 tokens and 9 numbers (72, 8%, plus seven divisors in ~2.62s from 22.61-25.23s) into one sentence with no concluding recap of why clean division matters.",
+          "source_type": "timing_metadata",
+          "source_reference": "audio/words.json s4; studio.py script rule-of-72",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 26.745,
+          "time_end_seconds": 37.555,
+          "section_id": "s5",
+          "beat_id": "s5",
+          "excerpt": "Three percent doubles once: two thousand. Six percent, twice: four thousand. Twelve percent, four times: over fifteen thousand.",
+          "observation": "Parallel [rate + doubling count + balance] triplet structure groups 9 data points cleanly across 10.81s of speech (2.50 words/sec).",
+          "source_type": "timing_metadata",
+          "source_reference": "audio/words.json s5; audio/timeline.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "name": "Storytelling & narrative momentum",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Strong explanatory arc with genuine forward drive: question -> immediate rule -> proof -> natural skepticism ('Why seventy-two?') -> 24-year stakes experiment -> surprising multiplier reveal -> loop closure. Momentum briefly dips during the s4->s5 transition when s4 pauses the rate comparison before s5 re-launches it.",
+      "evidence": [
+        {
+          "time_start_seconds": 18.475,
+          "time_end_seconds": 43.42,
+          "section_id": "s4",
+          "beat_id": "s6",
+          "excerpt": "Why seventy-two? ... Give each one a thousand dollars and twenty-four years. ... Over seven times the money.",
+          "observation": "Anticipates the viewer's 'why 72' question and then re-hooks with a 24-year race that escalates cleanly to the >7x payoff.",
+          "source_type": "outline",
+          "source_reference": "beatmap.json arc.notes; src/narration.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N9",
+      "name": "Verbal personality & audience rapport",
+      "weight": 6,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Consistent, calm, confident editorial voice well aligned with the data-ledger / data-journalism tone ('precise, quick', 'calm confidence' in brief.json). Direct second-person questions ('When will your money double?', 'Earn six percent?') and aphoristic phrasing ('Double the rate, halve the wait', 'Every interest rate is a clock') engage without hype or forced humor.",
+      "evidence": [
+        {
+          "time_start_seconds": 15.275,
+          "time_end_seconds": 48.945,
+          "section_id": "s3",
+          "beat_id": "s7",
+          "excerpt": "Double the rate, halve the wait. ... Four times the rate means four doublings, not one. ... Every interest rate is a clock",
+          "observation": "Crisp, economical phrasing acts as a coherent, trustworthy guide tailored to the ledger aesthetic.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; brief.json tone",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "name": "Conceptual pacing & beat rhythm",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Alternates purposefully between brisk hook/contrast beats (s1, s3) and spacious teaching beats (s2 gives 7.425s to a single worked division, s5 gives 12.275s across three parallel examples, and s7 leaves 3.20s post-speech hold). Localized compression appears in s3 (covering two rates, a 4x leap, and an inverse law in 4.44s of speech) and s4 (seven divisors without a spoken summary pause).",
+      "evidence": [
+        {
+          "time_start_seconds": 4.8,
+          "time_end_seconds": 12.225,
+          "section_id": "s2",
+          "beat_id": "s2",
+          "excerpt": "Earn six percent? Seventy-two divided by six is twelve. Your money doubles every twelve years.",
+          "observation": "Devotes 7.425s (5.90s speech) to one single division example and repeats the 12-year meaning cleanly before generalizing.",
+          "source_type": "timing_metadata",
+          "source_reference": "audio/timeline.json; audio/words.json; storyboard.json s2",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 12.225,
+          "time_end_seconds": 18.225,
+          "section_id": "s3",
+          "beat_id": "s3",
+          "excerpt": "Three percent? Twenty-four years. Twelve percent? Just six. Double the rate, halve the wait.",
+          "observation": "Packs two new rates and a general rule into 4.44s active speech while omitting the 6% intermediate bridge.",
+          "source_type": "timing_metadata",
+          "source_reference": "audio/words.json s3; storyboard.json s3",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "name": "Accuracy, qualification & source fidelity",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "All computed figures match research/figures.py and research/figures.md (8% exact doubling = 9.006 years; 24-year balances = $2,033, $4,049, $15,179; 7.47x ratio; exact divisors of 72), and 'over fifteen thousand' / 'over seven times' are mathematically true and avoid overclaiming $16,000 / 8x. However, for a finance piece under strict qualification standards, spoken narration omits the compounding/reinvestment condition and high-rate drift limits, drops 'about' on $2,000/$4,000, and conflates 4 rule doublings ($16,000) with $15,179 without explaining the approximation discrepancy.",
+      "evidence": [
+        {
+          "time_start_seconds": 18.475,
+          "time_end_seconds": 25.225,
+          "section_id": "s4",
+          "beat_id": "s4",
+          "excerpt": "It's nearly exact around eight percent, and it divides cleanly by two, three, four, six, eight, nine and twelve.",
+          "observation": "Verified against research/figures.py: ln(2)/ln(1.08) = 9.006 years vs 72/8 = 9 (-0.1% error), and all seven values divide 72 evenly.",
+          "source_type": "research_source",
+          "source_reference": "research/figures.md; research/figures.py",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 29.665,
+          "time_end_seconds": 43.42,
+          "section_id": "s5",
+          "beat_id": "s6",
+          "excerpt": "Three percent doubles once: two thousand. Six percent, twice: four thousand. Twelve percent, four times: over fifteen thousand. ... Over seven times the money.",
+          "observation": "Underqualified / internally tense relative to brief.constraints ('estimates are labelled as estimates') and research/figures.md (exact FV = $2,033, $4,049, $15,179 vs rule P*2^k = $2,000, $4,000, $16,000; ratio = 7.47x): drops 'about' on $2,000 and $4,000 and leaves unexplained why four doublings of $1,000 stop short of $16,000.",
+          "source_type": "research_source",
+          "source_reference": "research/figures.md; brief.json; src/narration.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 45.105,
+          "time_end_seconds": 48.945,
+          "section_id": "s7",
+          "beat_id": "s7",
+          "excerpt": "Every interest rate is a clock, and seventy-two tells you when your money doubles.",
+          "observation": "Underqualified sweeping claim in speech: holds approximately for compound rates near typical ranges (2-12% within ~3% error per figures.md, but -6.9% error at 24%), while 'Estimate: 6% is really 11.9 years.' and 'Not financial advice.' are visual-only in storyboard.json.",
+          "source_type": "outline",
+          "source_reference": "storyboard.json s7; research/figures.md",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "name": "Synthesis, payoff & closure",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Resolves the opening question cleanly in s6-s7 with a concise causal takeaway ('four doublings, not one. Over seven times the money.') and a memorable closing mental model ('Every interest rate is a clock'), stopping cleanly at 48.95s with a 3.2s hold and no preachy CTA. Slightly relies on s1's silent headline for the 'clock' bookend and on s7's visual card for the estimate footnote.",
+      "evidence": [
+        {
+          "time_start_seconds": 39.05,
+          "time_end_seconds": 48.945,
+          "section_id": "s6",
+          "beat_id": "s7",
+          "excerpt": "Four times the rate means four doublings, not one. Over seven times the money. Every interest rate is a clock, and seventy-two tells you when your money doubles.",
+          "observation": "Connects the 24-year numbers back to the multiplicative principle and returns to the opening question before holding cleanly to 52.15s.",
+          "source_type": "verified_transcript",
+          "source_reference": "renders/portrait/final.mp4; timeline.json",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "N-F1",
+      "severity": "moderate",
+      "dimension": "N5",
+      "time_start_seconds": 29.665,
+      "time_end_seconds": 43.42,
+      "section_ids": ["s5", "s6"],
+      "beat_ids": ["s5", "s6"],
+      "observation": "In s5, src/narration.json and final.mp4 drop 'about' on $2,000 and $4,000 (present in brief.json) and pair the Rule-of-72 doubling count ('Twelve percent, four times', which implies $1,000 x 2^4 = $16,000) directly with exact annual-compounding outcomes ('over fifteen thousand' = $15,179 in s5, and 'Over seven times' = 7.47x in s6 instead of 8x) without explaining why the fourth doubling stops under $16,000.",
+      "impact": "Attentive listeners checking the doubling math in their heads ($1,000 -> $2,000 -> $4,000 -> $8,000 -> $16,000) encounter an unexplained $16,000 vs $15,000+ discrepancy (and 8x vs 7.5x), while '$2,000' and '$4,000' sound exact rather than Rule-of-72 estimates ($2,033 and $4,049).",
+      "recommendation": "Qualify the Rule-of-72 estimates explicitly and signal why 12% stops just shy of $16,000—for example in s5: 'Three percent doubles once, to about two thousand. Six percent, twice, to about four thousand. Twelve percent, almost four times—just over fifteen thousand.' (and adjust s6 to 'almost four doublings, not one').",
+      "likely_owner": "story-writer",
+      "confidence": "high"
+    },
+    {
+      "id": "N-F2",
+      "severity": "moderate",
+      "dimension": "N4",
+      "time_start_seconds": 12.535,
+      "time_end_seconds": 16.975,
+      "section_ids": ["s3"],
+      "beat_ids": ["s3"],
+      "observation": "In s3, the spoken narration says 'Three percent? Twenty-four years. Twelve percent? Just six. Double the rate, halve the wait.'—skipping 6% (12 years) in speech so the two rates stated immediately before the 'double/halve' rule are 4x apart (3% vs 12%, 24 vs 6 years).",
+      "impact": "While 6% appeared in s2 and remains in the center visual column, listeners following the spoken argument hear a 4x rate jump immediately paired with a 2x generalization, making the step-by-step induction less tight in audio.",
+      "recommendation": "Include the 6% anchor verbally between 3% and 12% so the spoken sequence mirrors the 2x -> /2 progression: 'Three percent? Twenty-four years. Six percent? Twelve. Twelve percent? Just six. Double the rate, halve the wait.'",
+      "likely_owner": "story-writer",
+      "confidence": "high"
+    },
+    {
+      "id": "N-F3",
+      "severity": "moderate",
+      "dimension": "N1",
+      "time_start_seconds": 25.0,
+      "time_end_seconds": 29.255,
+      "section_ids": ["s4", "s5"],
+      "beat_ids": ["s4", "s5"],
+      "observation": "s5 opens with the bare pronoun 'Give each one a thousand dollars and twenty-four years' directly after s4 finishes listing seven divisors ('two, three, four, six, eight, nine and twelve'), rather than referring back explicitly to the three rates from s3.",
+      "impact": "Creates a momentary orientation snag across the s4->s5 cut as the listener briefly maps 'each one' onto s4's seven rates before s5's second sentence clarifies 3%, 6%, and 12%.",
+      "recommendation": "Replace 'each one' at the opening of s5 with an explicit referent—for example: 'Now give three, six, and twelve percent a thousand dollars and twenty-four years.'",
+      "likely_owner": "story-writer",
+      "confidence": "high"
+    },
+    {
+      "id": "N-F4",
+      "severity": "moderate",
+      "dimension": "N11",
+      "time_start_seconds": 0.22,
+      "time_end_seconds": 48.945,
+      "section_ids": ["s1", "s2", "s5", "s7"],
+      "beat_ids": ["s1", "s2", "s5", "s7"],
+      "observation": "The delivered narration never speaks the words 'compound', 'compounding', 'reinvested', or 'estimate' (beyond 'nearly exact around eight percent' in s4), and closes with the unqualified statement 'Every interest rate is a clock'. Annual compounding ('interest added yearly' in s5) and the 6% estimate correction ('Estimate: 6% is really 11.9 years.') appear only as planned on-screen text in storyboard.json.",
+      "impact": "For a general audience with no finance background assumed (brief.json), omitting the compounding precondition in speech leaves unclear why 6% doubles in 12 years instead of 16.7 years (simple interest) or why money keeps doubling, and weakens qualification on a financial mental-math rule whose accuracy drifts at extreme rates (-6.9% at 24% per research/figures.md).",
+      "recommendation": "State the compounding condition briefly in s2 ('With interest compounding, your money doubles every twelve years') and qualify the rule's scope in s7 ('For everyday compounding rates, seventy-two is a fast clock for when your money doubles').",
+      "likely_owner": "story-writer",
+      "confidence": "high"
+    },
+    {
+      "id": "N-F5",
+      "severity": "polish",
+      "dimension": "N7",
+      "time_start_seconds": 19.215,
+      "time_end_seconds": 25.225,
+      "section_ids": ["s4"],
+      "beat_ids": ["s4"],
+      "observation": "s4 delivers both the 8% accuracy point and seven consecutive divisors ('two, three, four, six, eight, nine and twelve') inside one 19-token sentence (2.62s for the divisor run from 22.605s to 25.225s) without stating the practical conclusion ('whole years, no decimals', shown only visually).",
+      "impact": "High local number density in audio without a spoken takeaway closing why clean divisibility helps mental calculation.",
+      "recommendation": "Add a brief closing clause summarizing the mental-math benefit—for example, '...cleanly by two, three, four, six, eight, nine and twelve, keeping the math in whole years.'",
+      "likely_owner": "story-writer",
+      "confidence": "high"
+    },
+    {
+      "id": "N-F6",
+      "severity": "polish",
+      "dimension": "N6",
+      "time_start_seconds": 0.22,
+      "time_end_seconds": 48.945,
+      "section_ids": ["s1", "s7"],
+      "beat_ids": ["s1", "s7"],
+      "observation": "The 'clock' metaphor is reserved solely for on-screen text in s1 ('Money has a clock.') and is spoken for the first time in s7 ('Every interest rate is a clock').",
+      "impact": "The audio track alone misses the opening half of the bookend metaphor, making s7's line sound newly introduced rather than a callback unless the viewer reads s1's headline card.",
+      "recommendation": "Optional refinement: weave 'clock' into s1 or s2 speech if full audio-only bookending is desired, or keep the current division while confirming s1's headline card prominence visually.",
+      "likely_owner": "story-writer",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Zero-bloat hook opens immediately with the core question and usable formula in 11 words without clickbait or throat-clearing.",
+      "time_start_seconds": 0.22,
+      "time_end_seconds": 4.0,
+      "section_id": "s1",
+      "evidence": "final.mp4 verified transcript: 'When will your money double? Divide seventy-two by your interest rate.' (3.78s spoken span)."
+    },
+    {
+      "statement": "Stepwise worked example at 6% translates abstract division into tangible recurring doubling periods with zero finance jargon.",
+      "time_start_seconds": 5.11,
+      "time_end_seconds": 11.01,
+      "section_id": "s2",
+      "evidence": "final.mp4 verified transcript: 'Earn six percent? Seventy-two divided by six is twelve. Your money doubles every twelve years.'"
+    },
+    {
+      "statement": "Choice of a 24-year comparison horizon on $1,000 aligns cleanly as the least common multiple of 3%, 6%, and 12% doubling times (1, 2, and 4 doublings), structured in crisp parallel triplets.",
+      "time_start_seconds": 26.745,
+      "time_end_seconds": 37.555,
+      "section_id": "s5",
+      "evidence": "research/figures.py and final.mp4 s5 transcript: 'Three percent doubles once: two thousand. Six percent, twice: four thousand. Twelve percent, four times: over fifteen thousand.'"
+    },
+    {
+      "statement": "s6 isolates the exact exponential intuition ('four doublings, not one') in 14 clear words without falling back on technical jargon.",
+      "time_start_seconds": 39.05,
+      "time_end_seconds": 43.42,
+      "section_id": "s6",
+      "evidence": "final.mp4 verified transcript: 'Four times the rate means four doublings, not one. Over seven times the money.'"
+    },
+    {
+      "statement": "Strict single-mechanism scope discipline documented in qa/story-review.json keeps the 52.15s short focused and free of tangential history or secondary applications.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 52.15,
+      "section_id": "s4",
+      "evidence": "qa/story-review.json scope.cut_or_split excludes Luca Pacioli 1494, inflation, Rule of 69/70, and loan-fee examples."
+    }
+  ],
+  "handoff_notes": [
+    "To video-critic (s1, 0.0-4.8s): Confirm 'Money has a clock.', '72 ÷ your rate', and 'One lap = money doubled' appear legibly and on cue, because the spoken hook relies on the visual card to establish the 'clock' metaphor (spoken only in s7) and ring-lap definition.",
+    "To video-critic (s3, 12.225-18.225s): Verify that the middle '6% / 12 years' column stays prominent alongside 3% and 12%, since the spoken narration omits 6% and jumps straight from 3% to 12% before stating 'Double the rate, halve the wait.'",
+    "To video-critic (s4, 18.225-26.475s): Verify readability and dwell time of 'exact: 9.006 years' and 'whole years, no decimals', as the spoken narration omits the 'whole years' takeaway.",
+    "To video-critic (s5, 26.475-38.750s): Verify legibility of 'interest added yearly' (the only explicit statement of the compounding assumption) and dollar labels ($2,033, $4,049, $15,179), and check whether 4 full ring laps at 12% alongside $15,179 (rather than $16,000) reads coherently.",
+    "To video-critic (s7, 44.825-52.150s): Confirm the closing disclaimers/footnotes ('Estimate: 6% is really 11.9 years.' and 'Not financial advice.') are visibly rendered and held readably during 48.95-52.15s, since neither is spoken.",
+    "To audio-critic (s3, 16.1-17.0s): Whisper small.en transcribed 'halve the wait' as 'have the weight' on both clean s3.wav and final.mp4; inspect audible consonant articulation of 'halve' and 'wait' in the final mix.",
+    "To audio-critic (s4, 22.61-25.23s & s7, 45.10-48.95s): Inspect pacing and intelligibility of the rapid seven-divisor list in s4 and the 1.12x speed delivery in s7.",
+    "To audio-critic (s5, 27.7-29.3s): Whisper small.en transcribed 'and twenty-four years' as 'in 24 years' on both clean s5.wav and final.mp4; verify whether 'and' is clearly distinguishable from 'in' in the delivered audio."
+  ],
+  "coverage": {
+    "materials_inspected": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "specs/video-types.json",
+      "catalogue/data/style-templates/data-ledger.json",
+      "projects/finance/rule-of-72/project.json",
+      "projects/finance/rule-of-72/brief.json",
+      "projects/finance/rule-of-72/beatmap.json",
+      "projects/finance/rule-of-72/storyboard.json",
+      "projects/finance/rule-of-72/qa/story-review.json",
+      "projects/finance/rule-of-72/src/narration.json",
+      "projects/finance/rule-of-72/audio/timeline.json",
+      "projects/finance/rule-of-72/audio/words.json",
+      "projects/finance/rule-of-72/captions/rule-of-72.vtt",
+      "projects/finance/rule-of-72/src/captions.js",
+      "projects/finance/rule-of-72/renders/portrait/visuals.stamp.json",
+      "projects/finance/rule-of-72/renders/portrait/final.mp4",
+      "projects/finance/rule-of-72/research/figures.md",
+      "projects/finance/rule-of-72/research/figures.py"
+    ],
+    "sections_reviewed": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 4.8,
+        "section_id": "s1",
+        "purpose": "Hook: ask when money doubles and state the Rule of 72."
+      },
+      {
+        "start_seconds": 4.8,
+        "end_seconds": 12.225,
+        "section_id": "s2",
+        "purpose": "Stake / worked proof: compute 72 / 6 = 12 years."
+      },
+      {
+        "start_seconds": 12.225,
+        "end_seconds": 18.225,
+        "section_id": "s3",
+        "purpose": "Inverse mechanism: compare 3% (24y) and 12% (6y); double the rate, halve the wait."
+      },
+      {
+        "start_seconds": 18.225,
+        "end_seconds": 26.475,
+        "section_id": "s4",
+        "purpose": "Why 72: near-exact at 8% and cleanly divisible by 2, 3, 4, 6, 8, 9, and 12."
+      },
+      {
+        "start_seconds": 26.475,
+        "end_seconds": 38.75,
+        "section_id": "s5",
+        "purpose": "Concrete 24-year demonstration on $1,000 across 3%, 6%, and 12%."
+      },
+      {
+        "start_seconds": 38.75,
+        "end_seconds": 44.825,
+        "section_id": "s6",
+        "purpose": "Payoff synthesis: 4x rate means 4 doublings vs 1, yielding over 7x the money."
+      },
+      {
+        "start_seconds": 44.825,
+        "end_seconds": 52.15,
+        "section_id": "s7",
+        "purpose": "Loop and closure: reframe interest rates as clocks read by 72, followed by hold."
+      }
+    ],
+    "sources_checked": [
+      "projects/finance/rule-of-72/research/figures.md",
+      "projects/finance/rule-of-72/research/figures.py",
+      "projects/finance/rule-of-72/brief.json"
+    ],
+    "tools_used": [
+      "ffprobe (stream & duration check on final.mp4 and audio/*.wav)",
+      "ffmpeg (mono 24kHz PCM extraction from final.mp4 for cross-correlation)",
+      "hyperframes transcribe --model small.en (ASR verification on renders/portrait/final.mp4 under session-guard.py)",
+      "python3.12 (figures.py execution, SHA-256 verification of story-review/words/visuals.stamp, waveform correlation vs narration-full.wav, jsonschema validation)",
+      "scripts/studio.py script rule-of-72",
+      "scripts/studio.py validate rule-of-72"
+    ],
+    "spoken_content_verified": true,
+    "transcript_or_script_reviewed": true,
+    "timing_data_inspected": true,
+    "notes": "Transcript provenance: audio/words.json, captions/rule-of-72.vtt, and src/captions.js align word-for-word to src/narration.json (116 script tokens over 39.89s speech) and match SHA-256 hashes of audio/s1.wav-s7.wav (via studio.py sha256_file). Independent verification of renders/portrait/final.mp4 via Whisper small.en + waveform correlation against audio/narration-full.wav confirms r=0.960-0.984 at lag=+0.000s across all 7 scenes, followed by a 2.60s bed-only hold (49.55-52.15s; ffprobe reports 52.150s audio / 52.167s video). All src/ inputs match visuals.stamp.json; studio.py validate prints only a non-blocking warning that vendored _studio/studio-motion.js differs from canonical src/studio/."
+  },
+  "not_assessed": [
+    "Vocal timbre, pronunciation execution (e.g. 'halve the wait', 'and twenty-four'), speaking rate execution, pause audibility, SFX, and bed mix (owned by audio-critic).",
+    "Rendered visual legibility, on-screen text accuracy/presence (e.g. 'Money has a clock.', 'interest added yearly', 'Estimate: 6% is really 11.9 years.', 'Not financial advice.'), ring/bar alignment, and caption display (owned by video-critic).",
+    "External literature or historical origins of the Rule of 72 beyond projects/finance/rule-of-72/research/figures.py and research/figures.md (brief.research.required = false; external verification not requested)."
+  ],
+  "summary": "Rendered-content narration review of projects/finance/rule-of-72/renders/portrait/final.mp4 scores 82.4/100 (usable_with_revisions, high confidence). Delivered spoken wording was independently verified against final.mp4 via Whisper transcription and waveform cross-correlation (r=0.960-0.984 at zero lag) and matches src/narration.json, audio/words.json, and src/captions.js in full. The script teaches effectively within its 52.15s short-form budget: an immediate question-and-rule hook (s1), jargon-free worked division (s2), an LCM-aligned 24-year $1,000 comparison (s5), and a crisp exponential payoff ('four doublings, not one', s6). Four localized moderate revisions would remove the main comprehension and precision seams: (1) qualify Rule-of-72 estimates ('about $2,000/$4,000') and clarify why 'four times' at 12% yields 'over fifteen thousand' exact ($15,179) rather than $16,000 (N-F1); (2) include 6% verbally in s3 before stating 'Double the rate, halve the wait' (N-F2); (3) replace the ambiguous pronoun 'each one' at the start of s5 after s4's seven-divisor list (N-F3); and (4) state the compounding precondition and scope limit in speech rather than delegating them solely to on-screen text (N-F4)."
+}

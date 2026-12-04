@@ -1,0 +1,1133 @@
+{
+  "critic": "media-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/history/noahs-ark/renders/portrait/final.mp4",
+    "title": "Noah's Ark",
+    "duration_seconds": 38.0,
+    "platform": "instagram-reels",
+    "video_type": "short",
+    "render_freshness": "current",
+    "version_or_fingerprint": "cac323255eddab470e06ce133f2b9839cdbce6ebe4c6b1edadafa717194c3780"
+  },
+  "verdict": {
+    "overall_status": "needs_substantial_work",
+    "release_recommendation": "revise_before_release",
+    "confidence": "medium",
+    "summary": "Noah's Ark (38.0 s portrait short, current render of projects/history/noahs-ark) has clean technical encoding, intelligible mono narration at target loudness (-17.0 LUFS), legible word-timed captions, and an effective rising-floodwater visual in s4, with zero confirmed P0 blockers. However, the piece needs substantial revision before release across both visual execution (40.0/100) and narration structure (56.42/100), plus targeted audio pacing/stream fixes (71.2/100): systemic immediateRender:false bugs flicker elements on cue and cover s5's raven with a white dove for 2.63 s; missing paper-cut textures, dark-overridden waves, absent Noah/scale references, and multi-second freezes undermine the paper-cut storybook brief; five 1.34-1.44 s dead-air gaps create abrupt halts; and scenes s2-s6 compress underexplained plot headlines without paying off the opening premise. Overall confidence is medium because Genesis 6-9 primary-text fidelity (N11, 5% weight) could not be assessed without a project research dossier.",
+    "rationale": [
+      "Visual execution scores 40.0/100 (needs_substantial_work, high confidence) due to 6 major defects: pervasive immediateRender:false pre-visibility/blink glitches and a 420px single-frame water drop (V-001), a white dove obscuring the black raven during s5's raven beat (V-002), single-frame snapping floating rainbow arcs in s6 (V-003), speech-time stage freezes and a 2.73 s dead end frame (V-004), missing paper-cut textures/shadows with dark-overridden wave lines (V-005), and absent Noah/scale references plus identical smiling cat-head icons (V-006).",
+      "Narration scores 56.42/100 over 95% applicable weight (needs_substantial_work, medium confidence) due to 4 major issues: bare underexplained assertions across s2-s6 (N-F001), a generic teaser hook followed by familiar cartoon plot recap (N-F002), missing causal bridges for receding floodwaters and s3's sacrifice setup (N-F003), and a closing rainbow line that fails to resolve the opening thesis (N-F004).",
+      "Audio scores 71.2/100 over 75% applicable weight with A7-A9 N/A per project.json (usable_with_revisions, high confidence): intelligibility, pronunciation, and loudness (-17.0 LUFS, -1.4 dBTP) are strong, but five 1.34-1.44 s dead-air gaps (A-001), flat 1.15x prosody (A-002), digital-zero vacuums (A-003), and a 36.10 s AAC stream ending 1.90 s before video EOF (A-004) degrade rhythm.",
+      "Cross-modal inspection shows that rendered visual bugs defeat intended word-snapped animation cues, silent cuts coincide with frozen visual starts/endings, and combined verbal and visual omissions undermine the brief's 'readable with sound off' and 'no religious knowledge assumed' requirements.",
+      "No specialist triggered a critical failure override, so overall verdict is conservative at needs_substantial_work / revise_before_release, with confidence capped at medium because Genesis 6-9 primary-text accuracy (N11) was not_assessed."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 40.0,
+      "weighted_0_to_10": 4.0,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json",
+      "findings_count": 11,
+      "critical_failure_count": 0,
+      "summary": "Noah's Ark (720x1280, 30fps, 38.0s portrait reel) renders cleanly at the container level and includes legible paper-label word-timed captions plus one effective visual demonstration of rising translucent floodwater submerging mountains (s4). However, visual execution needs substantial work (40.0/100): systemic immediateRender:false bugs leave elements pre-visible at scene start before blinking out and re-entering across all six scenes—most critically causing a white dove to sit over the raven during s5's 'raven' beat, snapping s4's water/ark 420px downward in a single frame at 19.20s, and popping s6's rainbow arcs in instantaneously in single frames. Combined with missing paper-cut texture/shadows, CSS overrides turning white waves black, absent Noah/scale references, identical cat-like icons for all animals, frozen rain and multi-second static holds, and right-rail safe-area intrusions, the visual layer requires a compositional and animation pass before release.",
+      "not_assessed": [
+        "Audio quality, loudness, speech prosody, SFX, and music mix (audio-critic scope)",
+        "Narration script clarity, hook strength, pedagogical progression, and Genesis textual accuracy (narration-critic scope)",
+        "Landscape and square formats (not configured or rendered in project.json)"
+      ]
+    },
+    "audio": {
+      "status": "complete",
+      "weighted_0_to_100": 71.2,
+      "weighted_0_to_10": 7.12,
+      "confidence": "high",
+      "applicable_weight": 75,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+      "findings_count": 5,
+      "critical_failure_count": 0,
+      "summary": "Direct listening and signal measurements of projects/history/noahs-ark/renders/portrait/final.mp4 indicate usable_with_revisions audio (71.2/100, 7.12/10, high confidence, applicable weight 75/100 with A7-A9 N/A per project.json). Speech intelligibility, terminology/number pronunciation, vocal level consistency (-21.6 to -21.1 LUFS across stems), and EBU R128 loudness (-17.0 LUFS within -16 +/- 2 LU, -1.4 dBTP, 0 clips) are solid, and visual cues align closely with spoken narration. However, un-trimmed Kokoro lead/tail silences stacked onto pause.wav produce five 1.34-1.44 s dead-air halts across the 38 s reel (15.53% digital zero), raw 1.15x TTS prosody under-emphasizes key numerical contrasts and rushes s5 (233.4 WPM), and the AAC audio stream terminates 1.90 s before video EOF (36.10 s vs 38.00 s).",
+      "not_assessed": [
+        "Visual design, animation quality, typography, and layout readability (owned by video-critic)",
+        "Narrative arc, script accuracy, hook craft, and cognitive information density (owned by narration-critic)",
+        "Music suitability and mix balance (A7 and A8 marked not_applicable; music.enabled is false in project.json)",
+        "SFX quality, placement, and restraint (A9 marked not_applicable; sfx is false in project.json)"
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 56.42,
+      "weighted_0_to_10": 5.64,
+      "confidence": "medium",
+      "applicable_weight": 95,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json",
+      "findings_count": 8,
+      "critical_failure_count": 0,
+      "summary": "Noah's Ark (38.0 s portrait short) has an immediate, conversational hook premise and clean chronological sequence, plus helpful conversion of 300 cubits into ~135 m and a sharp twos-vs-sevens contrast in s3. However, across s2-s6 it compresses 11 facts into a rapid chronological summary without explaining what key details mean or why they matter (one door, ritual 'clean' animals and 'sevens', 150 days vs 40 days of rain, raven vs dove/olive leaf, who makes the 'never again' promise), drops transitions around receding water and Noah's sacrifice, and closes on the cliché rainbow beat rather than paying off the opening promise about skipped Genesis details.",
+      "not_assessed": [
+        "Dimension N11 (Accuracy, qualification & source fidelity against Genesis 6-9): no research.json, research.md, glossary, or primary-text excerpt exists in the project (brief.json set research.required=false), so claims such as 'sevens' vs seven pairs, 150-day timeline, and ~0.45 m cubit conversion remain unverified against primary text.",
+        "Vocal quality, prosody, articulation, pronunciation execution, physical speaking rate, and audible pause quality; owned by audio-critic.",
+        "Visual design, on-screen Genesis 6-9 citations, sound-off card legibility, visual dwell time, and visual-to-speech alignment; owned by video-critic."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F001",
+          "dimension": "N5",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "N-F003",
+          "dimension": "N4",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "N-F006",
+          "dimension": "N1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-006",
+          "dimension": "V1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-007",
+          "dimension": "V2",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.18,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Under a brief requiring 'Readable with sound off' and 'no religious knowledge assumed', spoken omissions and uninformative or missing visuals reinforce one another rather than compensating: s2 omits 'one door' significance and a 135 m scale anchor in speech while showing only the same small houseboat with a blank ruler and no human figure; s3 leaves ritual 'clean' and 'sevens' ambiguous verbally while rendering identical smiling cat-head circles for both pairs and sevens; and s6 drops the sacrifice payoff and covenant subject verbally while omitting Noah entirely on screen. Only s4 partially compensates visually by displaying '150 days / UNDER WATER' when speech omits 'days', yet diagonal rain strokes cross those numerals.",
+      "impact": "General viewers cannot extract why the skipped Genesis details matter or disambiguate key distinctions ('clean' vs ordinary, 'sevens' vs pairs, 135 m scale, covenant referent) whether watching with sound on or muted.",
+      "recommendation": "Coordinate story-writer and visual-director passes before re-timing: clarify 'ritually clean', 'sevens', '150 days', receding waters, bird outcomes, and covenant subject in narration while designing concrete visual equivalents (human scale beside the 135 m ark, distinct sacrificial vs non-clean animal silhouettes, Noah stepping ashore, and unobstructed s4 text).",
+      "likely_owner": "story-writer, visual-director",
+      "root_cause_category": "cross_modal",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-001",
+          "dimension": "V3",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-002",
+          "dimension": "V1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-004",
+          "dimension": "A11",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 35.43,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Although programmed cue timestamps in src/index.html align closely with spoken word onsets (verified by audio-critic from source code), rendered frames of final.mp4 break A/V synchronization in delivery: immediateRender:false without initial hidden states exposes deferred elements on scene entry and blinks them out at the spoken cue (including 'ONE DOOR' at 11.30 s, s3's 7 gold animals at 16.4 s, and 'Never again.' at 34.80 s), the white dove (#b2) sits over the black raven (#b1) for 2.63 s while speech says 'Noah sends a raven first', and s2's partial Whisper alignment starts 'The ark' caption ~0.19 s early (7.35 s vs 7.54 s acoustic onset) across the #age/#size overlap.",
+      "impact": "Viewers see upcoming labels prematurely, experience visual blinks exactly on emphasized words, and see a white dove contradicting the spoken 'raven first' line.",
+      "recommendation": "Hide deferred SVG/HTML elements prior to timeline registration so GSAP reveals align cleanly with spoken cues, keep #b2 hidden until 27.70 s after #b1 launches on 'To find land', and tighten s2/s4 Whisper word-alignment boundaries.",
+      "likely_owner": "motion-graphics-designer, audio-pipeline",
+      "root_cause_category": "synchronization",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-001",
+          "dimension": "A5",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-004",
+          "dimension": "A11",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-004",
+          "dimension": "V3",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "video",
+          "finding_id": "V-008",
+          "dimension": "V4",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 3.3,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "With music and SFX disabled in project.json, five 1.34-1.44 s digital-zero audio silences coincide with mechanical S.cut scene boundaries and delayed static visual starts (s5 frozen 25.03-26.57 s; s6 frozen 31.00-32.73 s), followed at the end by 1.90 s missing audio packets / 2.57 s silent tail (35.43-38.00 s) over a 2.73 s completely frozen end frame (35.27-38.00 s, lag_energy=0.000).",
+      "impact": "Repeatedly drops both audible signal and visual progression to zero at scene boundaries and at the loop point, creating jarring dead zones in a 38 s short-form reel.",
+      "recommendation": "Trim Kokoro clip silences so inter-scene pauses are a crisp 0.35-0.50 s, pad final muxed audio with apad to exact video length, bridge scene cuts with paper wipes or continuous motion across boundaries, and add continuous ambient drift across the 2+ s closing hold.",
+      "likely_owner": "audio-pipeline, motion-graphics-designer",
+      "root_cause_category": "cross_modal",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-001",
+          "dimension": "V3",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 34.967,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "IN() and tl.fromTo() tweens set immediateRender:false on SVG/HTML elements lacking initial opacity='0' or starting offsets, causing elements to render visibly on scene cut, blink out at cue start, and animate back in (ark1 at 0.200 s, #age at 4.567 s, #ruler/'300 cubits'/'ONE DOOR' at 7.60-11.30 s, s3 gold animals/headers at 13.10-17.12 s, #wat dropping 420px in one frame at 19.200->19.233 s, #b2 dove blinking at 27.700 s, and 'Never again.' blinking at 34.800 s).",
+      "impact": "Every scene flickers and spoils later visual beats before narration reaches them, while the 420px single-frame water drop at 19.20 s looks like a broken render jump.",
+      "recommendation": "Set initial hidden/pre-tween CSS/SVG states (opacity: 0; visibility: hidden; initial #wat transform y=420) before timeline registration, or use immediateRender: true selectively for non-conflicting per-scene properties.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-002",
+          "dimension": "V1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 25.033,
+      "time_end_seconds": 27.767,
+      "scene_ids": ["s5"],
+      "section_ids": ["s5"],
+      "beat_ids": [],
+      "observation": "In s5, white dove #b2 sits visibly at (300, 560) directly over black raven #b1 from 25.033 s to 27.667 s while the top-left label reads 'raven'; #b1 separates upward-left at 26.867 s, then #b2 blinks off at 27.700 s before re-entering at 27.767 s.",
+      "impact": "Contradicts the 'raven' title and spoken beat for 2.63 s and creates visual confusion when a second bird appears from behind the white bird.",
+      "recommendation": "Initialize #b2 with opacity: 0 until its 27.70 s cue, launch #b1 clearly from the ark on 'To find land', and add wing-flap motion to both birds.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F001",
+          "dimension": "N5",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 4.45,
+      "time_end_seconds": 36.025,
+      "scene_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Across s2-s6, narration states facts as bare headline assertions without explaining significance or resolving ambiguity: 'with one door' (s2) is tacked on unexplained; 'clean ones... come in sevens' (s3) leaves ritual 'clean' and 'sevens' (seven individuals vs seven pairs) ambiguous; 'stays for a hundred and fifty' (s4) drops 'days' and omits the contrast against 40 days of rain; s5 skips what happened to the raven and what the olive leaf signified; and s6 omits who makes the promise and what 'never again' covers.",
+      "impact": "Viewers without biblical background hear underexplained plot headlines rather than understanding why these Genesis details matter.",
+      "recommendation": "Use available headroom toward the 45 s target (currently 38 s) to clarify 'sevens' (animals vs pairs) in s3, restore 'a hundred and fifty days' and contrast it against the 40-day storm in s4, explain that the raven kept flying out while the olive leaf proved emerging trees in s5, and state who makes the promise ('never again destroy the earth by flood') in s6.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F002",
+          "dimension": "N2",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "scene_ids": ["s1", "s2", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "s1's hook ('But Genesis has details the cartoons skip') uses a generic meta-teaser without surfacing a concrete anomaly, and s4-s6 spend roughly half the runtime reciting familiar cartoon beats (40 days rain, dove with olive leaf, dry land and rainbow) without explicitly contrasting them against Genesis.",
+      "impact": "The opening curiosity gap feels non-specific and the second half only partially delivers on the promise that Genesis is stranger and more specific than popular retellings.",
+      "recommendation": "Anchor s1 in a concrete contrast from the text (e.g., Noah at age 600 and animals not all boarding in twos) and explicitly frame s4-s5 around details retellings skip (150 days of lingering floodwaters; sending a raven before the dove).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F003",
+          "dimension": "N4",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 13.075,
+      "time_end_seconds": 36.025,
+      "scene_ids": ["s3", "s4", "s5", "s6"],
+      "section_ids": ["s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Two causal transitions break across scenes: s4 ends with floodwaters covering the mountains and s5 immediately states 'To find land, Noah sends a raven first' without bridging to receding water; s3 justifies sevens as 'fit for sacrifice' but s6 never closes that sacrifice thread before jumping to the rainbow.",
+      "impact": "Listeners unfamiliar with the text lose causal continuity between mountain submergence and scouting for land, and the sacrifice setup in s3 becomes an abandoned thread.",
+      "recommendation": "Add a brief transition opening s5 ('Months later, as the water drops, Noah tests for land') and briefly link Noah's exit in s6 to the sacrifice before the covenant, or remove 'fit for sacrifice' if s6 stays minimal.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F004",
+          "dimension": "N12",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 30.975,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s1", "s6"],
+      "section_ids": ["s1", "s6"],
+      "beat_ids": [],
+      "observation": "s6 closes solely with a plot beat ('Then Noah steps onto dry land, and a rainbow becomes the promise: never again.') without echoing or synthesizing s1's premise about details the cartoons skip.",
+      "impact": "Ending on the single most familiar cartoon emblem undermines the piece's central thesis and leaves no memorable synthesis.",
+      "recommendation": "Preserve a 2+ s closing visual hold, but reshape the final line to tie back to s1's contrast (contrasting the simple rainbow emblem everyone remembers with the stranger survival details recorded in Genesis).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-001",
+          "dimension": "A5",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 3.3,
+      "time_end_seconds": 31.25,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "All five scene transitions drop into 1.34-1.44 s of digital silence (3.30-4.74 s, 11.98-13.35 s, 17.83-19.21 s, 23.93-25.28 s, 29.91-31.25 s; ~6.89 s total across a 36.025 s track) because un-trimmed Kokoro leading (0.26-0.29 s) and trailing (0.56-0.65 s) silences stack with the 0.50 s pause.wav buffer.",
+      "impact": "In a narration-only reel with no music bed or SFX, five ~1.4 s dead-air halts create a choppy stop-start cadence resembling audio dropouts.",
+      "recommendation": "Trim leading/trailing silence on s1-s6 clips in scripts/build-audio.py (preserving subtle breath/room decay) so total inter-scene pause is a deliberate 0.35-0.50 s, then re-derive timeline.json and scene cues.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-004",
+          "dimension": "V3",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 4.97,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Stage visuals (excluding captions) freeze completely or near-completely during speech and at the ending: 4.97-7.40 s (2.43 s), 9.07-11.27 s (2.20 s), 25.03-26.57 s (1.53 s), 31.00-32.73 s (1.73 s), frozen rain streaks over '150 days' (24.60-25.00 s), and a 2.73 s completely dead end frame (35.27-38.00 s, lag_energy=0.000) that does not echo s1.",
+      "impact": "Violates the Anti-Laziness Mandate and storybook v3 template rules (max_beat_gap_sec=3.0 and altered-opening ending with continuous drift).",
+      "recommendation": "Add progressive micro-beats every 1.5-2.5 s (e.g., animated 600 counter, ruler ticks, continuous looped rain fade-out), add ambient parallax/wave drift via Studio.space.drift, and return to the calmed sea/ark under the rainbow with ongoing drift at the end.",
+      "likely_owner": "storyboard",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-006",
+          "dimension": "V1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 4.45,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s2", "s3", "s5", "s6"],
+      "section_ids": ["s2", "s3", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "No human Noah figure appears in any scene (despite 'Noah is 600' and 'Then Noah steps onto dry land'); s2's '300 cubits / ≈ 135 METRES' shows only the generic houseboat with a blank line and no scale comparison object; s3 depicts both 'most animals' and 'clean animals, fit for sacrifice' with identical smiling cat-like circles.",
+      "impact": "Leaves viewers without concrete visual anchors for 135 m scale, clean-vs-unclean animals, or Noah stepping ashore.",
+      "recommendation": "Design distinct paper-cut silhouettes for clean sacrificial animals (e.g., sheep/cattle/doves) vs ordinary pairs, place a human/landmark scale anchor next to the 135 m hull in s2, and stage Noah's figure stepping onto dry land in s6.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-003",
+          "dimension": "V3",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 32.5,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s6"],
+      "section_ids": ["s6"],
+      "beat_ids": [],
+      "observation": "All five .bow rainbow arcs (pathLength='1', stroke-dasharray='1') snap instantaneously from 0% to 100% in single frames at each tween midpoint (32.767-33.500 s) instead of drawing smoothly, and terminate with rounded caps hovering in mid-air above the green hill at y=800.",
+      "impact": "The climactic rainbow payoff pops in crudely as discrete bars and looks detached from the landscape.",
+      "recommendation": "Use true arc pixel path lengths (or Studio.draw) for stroke-dasharray/stroke-dashoffset so GSAP interpolates smoothly, and extend rainbow endpoints behind the foreground green hillside layer so they ground cleanly.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-005",
+          "dimension": "V8",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Visuals render as flat untextured vectors with uniform 5px #222 strokes—omitting the brief's 'paper grain, layered cutouts' and paper-cut.css shadows/deckle edges—while CSS '.ink { stroke: #222; }' overrides SVG 'stroke=\"#fff\"' on wave paths in s1, s4, and s5, turning intended white waves dark charcoal on dark blue water.",
+      "impact": "Fails the selected paper-cut diorama art direction and cuts wave highlight legibility across three water scenes.",
+      "recommendation": "Remove '.ink' from white wave paths (use a dedicated '.wave' class with stroke: #fff), apply #st-deckle/paper grain and layered cast shadows from paper-cut.css, and unify s6 rainbow stroke treatment with the rest of the film.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F005",
+          "dimension": "N7",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 4.45,
+      "time_end_seconds": 30.475,
+      "scene_ids": ["s2", "s4", "s5"],
+      "section_ids": ["s2", "s4", "s5"],
+      "beat_ids": [],
+      "observation": "Although runtime (38.0 s) sits 7 s below brief.json's 45 s target, s2 compresses four numeric/structural facts (600 years, 300 cubits, ~135 m, one door) into 7.42 s of speech, and every scene exceeds storybook v3's 26 words/10 s ceiling (27.7-33.0 words/10 s).",
+      "impact": "Key numbers arrive back-to-back like rapid trivia without conceptual separation for retention.",
+      "recommendation": "Use the available headroom up to ~45 s to separate Noah's age from the ark dimensions (or drop unexplained trivia) and keep every scene within ~26 words/10 s.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F006",
+          "dimension": "N1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.18,
+      "time_end_seconds": 18.425,
+      "scene_ids": ["s1", "s3"],
+      "section_ids": ["s1", "s3"],
+      "beat_ids": [],
+      "observation": "Under a brief stating 'no religious knowledge assumed', s1 cites 'Genesis' without clarifying that it is the biblical text, and s3 uses 'the clean ones' without explaining that 'clean' denotes ritually approved sacrificial categories.",
+      "impact": "Viewers lacking biblical familiarity may interpret 'clean' literally or miss why Genesis is the contrast source.",
+      "recommendation": "Clarify 'the book of Genesis' in s1 and rephrase s3 as 'ritually clean animals, fit for sacrifice' (or 'animals approved for sacrifice').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F007",
+          "dimension": "N6",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 4.45,
+      "time_end_seconds": 12.575,
+      "scene_ids": ["s2"],
+      "section_ids": ["s2"],
+      "beat_ids": [],
+      "observation": "s2 converts 'three hundred cubits' into 'about a hundred and thirty-five metres' without providing a familiar everyday scale comparison.",
+      "impact": "Mobile viewers hear the metric number without an intuitive mental image of 135 metres.",
+      "recommendation": "Add a brief concrete anchor after metres (e.g., 'longer than a football pitch').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-002",
+          "dimension": "A4",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 4.74,
+      "time_end_seconds": 29.91,
+      "scene_ids": ["s2", "s3", "s4", "s5"],
+      "section_ids": ["s2", "s3", "s4", "s5"],
+      "beat_ids": [],
+      "observation": "Kokoro am_adam (prosody: raw, speed 1.15x) delivers numerical twists in s2 (4.74-12.14 s) and s4 (19.21-23.93 s) with relatively flat pitch contour and uniform stress, and rushes s5 active speech (25.28-29.91 s) at 233.4 WPM (216.7 WPM overall active speech).",
+      "impact": "Flattens narrative surprises ('600', '300 cubits', '40 days', '150') and slightly clashes with brief.json's 'warm', 'curious', 'storybook' tone.",
+      "recommendation": "Test slightly slower pacing (1.05x-1.10x) or smart-prosody breath phrasing (especially in s2 and s5) and evaluate a warmer storyteller voice (e.g., am_michael or af_bella) for stronger pitch lift.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-003",
+          "dimension": "A3",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "mix.wav drops to literal digital zero (15.53% digital_silence_frac, -200.0 dBFS noise floor) between scenes and to -87/-90 dBFS during internal sentence pauses (7.08-7.53 s, 20.67-21.02 s, 34.47-34.78 s), with tight synthetic clip attacks at 0.28 s, 25.28 s, and 31.25 s.",
+      "impact": "Hard drops into an acoustic vacuum with zero breath or room tone expose synthetic TTS clip assembly between phrases.",
+      "recommendation": "Add subtle natural room tone (-55 to -60 dBFS) across voice pauses or enable a very dim warm ambient bed (-26 to -28 dBFS per AGENTS.md) if brief constraints permit.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-004",
+          "dimension": "A11",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 7.35,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s2", "s4", "s6"],
+      "section_ids": ["s2", "s4", "s6"],
+      "beat_ids": [],
+      "observation": "Audio stream #0:1 terminates at 36.100 s while video stream #0:0 runs to 38.000 s (leaving 1.90 s without audio packets and 2.57 s silent end tail), and partial Whisper alignment in s2/s4 (words.json coverage 0.65/0.71) assigns pause time to 'begins.' (6.81-7.35 s) and triggers 'The ark' caption at 7.35 s before acoustic onset at 7.54 s.",
+      "impact": "Early audio EOF can cause player end-of-loop quirks on social feeds, and 'The ark' caption pops ~0.19 s before speech.",
+      "recommendation": "Append apad=whole_dur=<duration_sec> before -t in scripts/studio.py's mux filtergraph so audio packet duration equals video duration, and tighten numeric-scene word alignment in captions/words generation.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-007",
+          "dimension": "V2",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 19.233,
+      "time_end_seconds": 25.0,
+      "scene_ids": ["s4"],
+      "section_ids": ["s4"],
+      "beat_ids": [],
+      "observation": "In s4, the dropped ark sits at y≈940-1080 px directly behind the lower-lane caption plate ('Rain falls' / 'for forty days.') from 19.233 s to 20.300 s, while diagonal blue rain dashes cut across '40 days / OF RAIN' and '150 days / UNDER WATER' headlines.",
+      "impact": "Captions obscure the main ark subject during the rain beat and rain streaks clutter headline legibility.",
+      "recommendation": "Raise the initial #wat start position above the lower caption band (or route s4 caption_lane to upper) and mask/offset rain strokes clear of the headline bounding box.",
+      "likely_owner": "composition",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-008",
+          "dimension": "V4",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "All six scenes share one locked 720x1280 orthographic camera with zero close-ups on detail beats ('ONE DOOR', 'olive leaf'), 5 of 5 identical S.cut hard cuts despite brief.json calling for 'paper wipes on the turns', 14 of 20 'from-below' entrances, and identical 0.20 s median entrance speed across all scenes.",
+      "impact": "Creates a repetitive, slide-deck visual cadence and fails to punch in on tiny story details.",
+      "recommendation": "Add camera/group scale punch-ins for 'ONE DOOR' and 'olive leaf', vary entrance directions/eases per beat meaning, add layered parallax drift, and replace mechanical hard cuts with tactile paper wipes or shared-horizon match cuts.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-009",
+          "dimension": "V11",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 7.6,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s2", "s3", "s6"],
+      "section_ids": ["s2", "s3", "s6"],
+      "beat_ids": [],
+      "observation": "In s6, ark6 occupies x=539-700 px, y=832-929 px (97.2% width inside Instagram Reels' lower-right UI button rail x>633.6 px, y>665.6 px and past safe-right 648 px); in s2, 'ONE DOOR' reaches x=681 px; in s3, the 7th gold animal reaches x=658 px at y=744-837 px.",
+      "impact": "Key graphics and callouts risk occlusion by Reels/Shorts right-edge action icons or edge cropping on mobile.",
+      "recommendation": "Move ark6 inside x<=630 px, tighten the s3 7-animal row within x=60-630 px, and tuck 'ONE DOOR' inside x<=640 px.",
+      "likely_owner": "platform-layout",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-010",
+          "dimension": "V7",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 38.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "src/index.html declares unbundled 'Georgia, Times New Roman' and 'Helvetica Neue, Arial' (triggering HyperFrames font substitution warnings instead of paper-cut.css's bundled Archivo Black / Nunito), and s5 places 'raven' off-center at x=150 before switching 'dove' and 'olive leaf' to x=360.",
+      "impact": "Weakens typographic cohesion with the paper-cut caption system and introduces an unmotivated horizontal label jump in s5.",
+      "recommendation": "Use paper-cut.css typography tokens (--font-display / --font-text) or bundled @font-face declarations, and align s5 labels on a consistent grid.",
+      "likely_owner": "composition",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-011",
+          "dimension": "V2",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.9,
+      "time_end_seconds": 7.7,
+      "scene_ids": ["s1", "s2"],
+      "section_ids": ["s1", "s2"],
+      "beat_ids": [],
+      "observation": "In s1, 'WHAT THE CARTOONS SKIP' (y=380-421 px) touches the bobbing ark1 roof peak (y=424 px minus 10 px bob) at 1.967 s; in s2, outgoing '#age' overlaps incoming '#size' at 7.600 s.",
+      "impact": "Produces a minor roof-text tangency in s1 and one muddy cross-overlap frame in s2.",
+      "recommendation": "Raise s1's title block ~35 px above the bobbing roof crest and finish '#age' exit by 7.55 s before '#size' enters.",
+      "likely_owner": "composition",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-005",
+          "dimension": "A10",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "section_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "beat_ids": [],
+      "observation": "Final audio is exported as 1-channel mono AAC at -17.0 LUFS (ffmpeg ebur128) with true peak -1.4 dBTP, slightly exceeding loudnorm's TP=-1.5 target.",
+      "impact": "Meets the -16 +/- 2 LU loudness target cleanly without clipping, though two-pass stereo output is cleaner for social-platform ingestion.",
+      "recommendation": "Use two-pass loudnorm targeting -16.0 LUFS / <= -1.5 dBTP and export dual-mono stereo (-ac 2) in studio.py muxing.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-027",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F008",
+          "dimension": "N9",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.025,
+      "time_end_seconds": 36.025,
+      "scene_ids": ["s5", "s6"],
+      "section_ids": ["s5", "s6"],
+      "beat_ids": [],
+      "observation": "Consecutive narrative turns in s5 and s6 start with 'Then...' ('Then a dove...' at 27.76 s; 'Then Noah steps...' at 31.25 s), diluting the curious storyteller voice set in s1.",
+      "impact": "Gives the final two scenes a flat chronological-list feel.",
+      "recommendation": "Replace at least one 'Then' with a causal or contrasting bridge that maintains the narrator's point of view.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Crisp vocal articulation, accurate term/number pronunciation, consistent stem loudness, and clean AAC encoding within target LUFS.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+          "evidence_reference": "Direct listening on /tmp/mc-noahs-ark-audio/mix.wav (0.28-35.43 s) and per-scene ebur128 (-21.6 to -21.1 LUFS)"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A2",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+          "evidence_reference": "Listening across seg_s1..seg_s6 ('Genesis', 'cubits', 'sacrifice', 'sevens', 'olive leaf')"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A6",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+          "evidence_reference": "ffprobe AAC 48 kHz 155.9 kbps, astats 0 clipped samples, DC offset 0.000104"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+          "evidence_reference": "ffmpeg ebur128 I=-17.0 LUFS (within -16 +/- 2 LU), LRA=3.3 LU, True Peak=-1.4 dBFS"
+        }
+      ],
+      "evidence": "0.0-36.025 s: All 102 spoken words are cleanly intelligible and accurately pronounced, stems stay within 0.5 LU, and final loudness sits at -17.0 LUFS with 0 clips."
+    },
+    {
+      "statement": "Direct no-filler opening premise, immediate cubit-to-metre conversion, and crisp misconception reversal in s1-s3.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N2",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json",
+          "evidence_reference": "0.18-3.36 s s1 hook verified in final.mp4 ASR and captions/noahs-ark.vtt"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N6",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json",
+          "evidence_reference": "8.56-11.02 s s2 conversion ('three hundred cubits long, about a hundred and thirty-five metres')"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N8",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json",
+          "evidence_reference": "13.29-17.96 s s3 contrast ('The animals don't all come in twos...')"
+        }
+      ],
+      "evidence": "0.18-17.96 s: s1 establishes the premise in 3.2 s without preamble, s2 translates archaic cubits with honest hedging, and s3 cleanly reverses the two-by-two misconception."
+    },
+    {
+      "statement": "Clear visual demonstration of rising translucent floodwater submerging two mountain peaks in s4.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json",
+          "evidence_reference": "/tmp/mc-noahs-ark-video/frames/f_0640.jpg and strip_s4.jpg (#651-#739, 21.7-24.4 s)"
+        }
+      ],
+      "evidence": "21.7-24.4 s (s4): Semi-transparent #wat water band steadily climbs past both mountain peaks while keeping ark4 floating on the wave line."
+    },
+    {
+      "statement": "Legible word-timed captions clear of the bottom platform UI bar paired with explicit Genesis verse citations on a warm cream palette.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V11",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json",
+          "evidence_reference": "dom-probe & f_0030/f_0500/f_1060.jpg (Nunito 49-56.3 px captions at 62.5%/75.4% bottom vs 76.6% UI limit)"
+        },
+        {
+          "domain": "video",
+          "dimension": "V7",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json",
+          "evidence_reference": "f_0285/f_0500/f_1060.jpg showing high-contrast paper-label captions and Genesis 7:6..9:13 headers"
+        },
+        {
+          "domain": "video",
+          "dimension": "V8",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json",
+          "evidence_reference": "overview_sheet.jpg consistent warm cream (#F7EFD8) ground and #222 ink hierarchy"
+        }
+      ],
+      "evidence": "0.33-35.47 s: High-contrast paper-label captions sit safely above the bottom Reels UI bar and explicit Genesis citations orient chapters s2-s6."
+    },
+    {
+      "statement": "Clean pre-resolution pause and CTA-free spoken ending cadence.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N12",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json",
+          "evidence_reference": "30.98-38.0 s s6 closing speech ending 35.38 s without promotional CTA clutter"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A4",
+          "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+          "evidence_reference": "seg_s6.wav listening confirming clean pause at 34.46-34.78 s before 'never again.'"
+        }
+      ],
+      "evidence": "34.46-36.025 s (s6): Spoken cadence inserts a deliberate pause before 'never again.' and finishes cleanly without 'like and subscribe' filler."
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "narration",
+      "issue_type": "coverage_gap",
+      "severity": "info",
+      "detail": "Dimension N11 (Accuracy, qualification & source fidelity against Genesis 6-9, weight 5/100) was marked not_assessed because brief.json set research.required=false and no research.json, research.md, or primary-text source exists in the project; narration-critic excluded N11 from applicable_weight (95/100) and set confidence='medium'.",
+      "impact": "Primary-text factual fidelity (e.g., 'sevens' vs seven pairs, 150-day timeline, ~0.45 m cubit conversion) remains unverified; overall synthesis confidence is held at medium."
+    },
+    {
+      "domain": "audio",
+      "issue_type": "other",
+      "severity": "info",
+      "detail": "audio-critic (A11 / Strength #4) compared src/index.html programmed cue timestamps (4.72 s, 11.30 s, 26.4-29.4 s, 34.78 s) against speech and praised A/V alignment without inspecting rendered frames, whereas video-critic (V-001, V-002) inspected final.mp4 frames and found that immediateRender:false causes those elements to appear prematurely and blink at the cue timestamps.",
+      "impact": "Direct rendered-frame evidence from video-critic supersedes code-level cue intent per synthesis rules; rendered A/V cue synchronization is recorded as broken in MC-002 rather than listed as a strength."
+    },
+    {
+      "domain": "cross_domain",
+      "issue_type": "other",
+      "severity": "info",
+      "detail": "video-critic and audio-critic logged target.type='studio_project' ('projects/history/noahs-ark') while inspecting renders/portrait/final.mp4, whereas narration-critic logged target.type='rendered_video' ('projects/history/noahs-ark/renders/portrait/final.mp4'). All three inspected the exact same 38.0 s current render matching visuals.stamp.json fingerprint cac32325.",
+      "impact": "No target or version mismatch; cross-domain synthesis refers to one identical deliverable."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/history/noahs-ark/qa/media-review/video-review.json",
+        "notes": "Schema-validated and score-verified (40.0/100, applicable_weight=100). Inspected all 1140 extracted frames of renders/portrait/final.mp4 (128 sampled timestamps, 6 motion sequences), DOM/tween probes via session-guard, videoscan/tweens/colorscience, and studio.py validate/renders/script."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/history/noahs-ark/qa/media-review/audio-review.json",
+        "notes": "Schema-validated and score-verified (71.2/100, applicable_weight=75, A7-A9 N/A per project.json). Multimodal listening succeeded across full 36.025 s extracted mix.wav and s1-s6 segments, plus ffprobe, ffmpeg ebur128/astats/silencedetect, earshot measure, and stem edge analysis."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/history/noahs-ark/qa/media-review/narration-review.json",
+        "notes": "Schema-validated and score-verified (56.42/100, applicable_weight=95, N11 not_assessed). Verified delivered wording directly against final.mp4 via Whisper small.en ASR + audio PCM correlation (0.9925), captions/noahs-ark.vtt, audio/words.json, audio/timeline.json, brief.json, storyboard.json, and storybook.json."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/history/noahs-ark/renders/portrait/final.mp4",
+      "projects/history/noahs-ark/renders/portrait/visuals.stamp.json",
+      "projects/history/noahs-ark/project.json",
+      "projects/history/noahs-ark/brief.json",
+      "projects/history/noahs-ark/storyboard.json",
+      "projects/history/noahs-ark/src/index.html",
+      "projects/history/noahs-ark/src/narration.json",
+      "projects/history/noahs-ark/src/captions.js",
+      "projects/history/noahs-ark/captions/noahs-ark.vtt",
+      "projects/history/noahs-ark/audio/narration-full.wav",
+      "projects/history/noahs-ark/audio/s1.wav..s6.wav",
+      "projects/history/noahs-ark/audio/pause.wav",
+      "projects/history/noahs-ark/audio/timeline.json",
+      "projects/history/noahs-ark/audio/words.json",
+      "catalogue/data/style-templates/storybook.json",
+      "projects/history/noahs-ark/qa/media-review/video-review.json",
+      "projects/history/noahs-ark/qa/media-review/audio-review.json",
+      "projects/history/noahs-ark/qa/media-review/narration-review.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Orchestrator verified canonical target freshness (all 48 visuals.stamp.json hashes match src/; final.mp4 mtime is current), validated all 3 specialist JSONs against their schemas and rubric math, reconciled source-cue timing vs rendered-frame evidence, and synthesized cross-modal findings without modifying project source or renders."
+  },
+  "not_assessed": [
+    "Genesis 6-9 primary-text accuracy and source fidelity (Dimension N11, weight 5/100): no research.json, research.md, glossary, or primary-text excerpt exists in the project because brief.json set research.required=false.",
+    "Storybook creative review gate (qa/story-review.json) and beatmap.json: absent from projects/history/noahs-ark/.",
+    "Music suitability/ducking and SFX quality/placement (Dimensions A7-A9, weight 25/100): marked not_applicable because project.json configures music.enabled=false and sfx=false.",
+    "Landscape (16:9) and square (1:1) formats: brief.json and project.json only target portrait (720x1280); no other formats were rendered."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001",
+        "MC-006",
+        "MC-007",
+        "MC-008",
+        "MC-009",
+        "MC-015",
+        "MC-016",
+        "MC-017",
+        "MC-027"
+      ],
+      "priority": "P1",
+      "action": "Run a technical-researcher check on Genesis 6-9 claims (sevens vs seven pairs, 150-day timeline, ~0.45 m cubit factor) and revise src/narration.json and storyboard.json up toward brief.json's 45 s target: open s1 with a concrete Genesis anomaly and biblical framing; clarify 'ritually clean', 'sevens', 'one door', and a 135 m scale comparison; restore 'days' and the 40-vs-150-day contrast in s4; bridge receding waters into s5 and explain why the raven gave way to the dove/olive leaf; resolve the sacrifice/covenant thread and pay off s1's thesis in s6 while keeping each scene <= 26 words/10 s and varying 'Then...' phrasing; then record qa/story-review.json sign-off.",
+      "owner": "story-writer, technical-researcher",
+      "depends_on": [],
+      "expected_effect": "Establishes verified factual grounding, fixes all N1/N2/N4/N5/N6/N7/N9/N12 narrative gaps, and provides stabilized script timing before re-voicing and visual re-timing."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002",
+        "MC-003",
+        "MC-010",
+        "MC-018",
+        "MC-019",
+        "MC-020",
+        "MC-026"
+      ],
+      "priority": "P1",
+      "action": "Re-synthesize narration from the revised script at 1.05x-1.10x (or evaluate a warmer storyteller voice/prosody) to emphasize numerical contrasts and ease s5 speed; trim Kokoro leading/trailing silences in scripts/build-audio.py so inter-scene gaps are a deliberate 0.35-0.50 s rather than 1.34-1.44 s; add subtle natural room tone (-55 to -60 dBFS) or an optional dim warm bed (-26 to -28 dBFS) across pauses; tighten s2/s4 words.json alignment; and update studio.py muxing with apad=whole_dur, two-pass -16.0 LUFS / <= -1.5 dBTP loudnorm, and dual-mono stereo (-ac 2).",
+      "owner": "voice-director, audio-pipeline, audio-mix",
+      "depends_on": [
+        1
+      ],
+      "expected_effect": "Eliminates the five 1.4 s dead-air halts, sterile -200 dBFS vacuums, rushed s5 delivery, early caption pop, and 1.90 s missing trailing audio packets, yielding accurate audio/timeline.json and words.json timestamps."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-001",
+        "MC-012",
+        "MC-014",
+        "MC-021",
+        "MC-022",
+        "MC-023",
+        "MC-024",
+        "MC-025"
+      ],
+      "priority": "P1",
+      "action": "Redesign visual assets, styling, and portrait composition in src/index.html: restore paper-cut grain (#st-deckle), cast shadows, and bundled paper-cut.css typography tokens; fix CSS .ink override on white wave paths; replace identical smiling cat icons with distinct clean vs ordinary animal silhouettes; add a Noah figure (s2, s6) and 135 m scale anchor (s2); align s6 rainbow strokes with the scene and ground arcs behind the foreground hill; clear s4's ark and '40/150 days' headlines from caption and rain collisions; move ark6, 'ONE DOOR', and the 7th animal inside x<=630-640 px clear of Reels right-rail UI and safe-right; raise s1's title block above the bobbing roof; and align s5 labels cleanly.",
+      "owner": "visual-director, composition, platform-layout",
+      "depends_on": [
+        1
+      ],
+      "expected_effect": "Delivers the intended tactile paper-cut diorama aesthetic, legible safe-area framing, unobstructed text/captions, and accurate visual storytelling for sound-off viewers."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-002",
+        "MC-003",
+        "MC-004",
+        "MC-005",
+        "MC-011",
+        "MC-013",
+        "MC-022",
+        "MC-025"
+      ],
+      "priority": "P1",
+      "action": "Fix GSAP choreography and re-snap all beats to the regenerated audio/words.json: set initial hidden/pre-tween states (opacity: 0; initial #wat y=420; #b2 dove hidden until its cue) before timeline registration so no element pre-appears or blinks; fix #age->#size exit timing by 7.55 s; animate true-length .bow rainbow stroke drawing and bird wing flaps; add progressive 1.5-2.5 s micro-beats, camera/group punch-ins ('ONE DOOR', 'olive leaf'), tactile paper-wipe or match-cut transitions across scene boundaries, and continuous ambient drift (Studio.space.drift) extending through a calmed-sea/rainbow altered-opening closing hold.",
+      "owner": "motion-graphics-designer, storyboard",
+      "depends_on": [
+        2,
+        3
+      ],
+      "expected_effect": "Eliminates all single-frame blinks, the 420px water jump, the dove-over-raven contradiction, rainbow snapping, and dead visual holds while ensuring true frame-accurate A/V synchronization."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-001",
+        "MC-002",
+        "MC-003",
+        "MC-004",
+        "MC-005",
+        "MC-006",
+        "MC-010",
+        "MC-011",
+        "MC-012",
+        "MC-013",
+        "MC-014"
+      ],
+      "priority": "P1",
+      "action": "After executing Steps 1-4, run the Motion Lab verification gate under session-guard (studio.py validate noahs-ark, frame-review.py, motion-qa.py composition, studio.py build noahs-ark, and post-build QA) to confirm zero static speech gaps, font/safe-area compliance, and loudness/stream alignment.",
+      "owner": "qa, video-assembler",
+      "depends_on": [
+        4
+      ],
+      "expected_effect": "Verifies that all visual, audio, narration, and cross-modal P1/P2 defects are resolved in the newly rendered final.mp4 before release."
+    }
+  ]
+}

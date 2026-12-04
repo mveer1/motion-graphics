@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Knees Past Your Toes</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Sinew 3D short. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="52.6">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * Knees Past Your Toes (short, portrait). Story: storyboard.json; claims: research/dossier.json (Fry et al. 2003).
+ * Two 3D Tibis on one stage: A squats with the knees free (z = +320), B squats behind a board at the toes (z = -320).
+ * Both rep in sync for the whole film (nothing ever freezes). In the side view the camera looks along -x, so +z is
+ * screen-left: A on the left, B on the right. Every beat is keyed to a measured word in cues.js.
+ * The squat poses are SOLVED (bar over the midfoot, knees over the feet), labelled illustrative; only the torque
+ * numbers are measured, and they sit in their own panel with the source.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, D = 52.6, END = C.speech_end;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var stage = T3.stage(document.getElementById('gl'), { width: 720, height: 1280 });
+  var m = T3.motion();
+  var ZA = 320, ZB = -320, PER = 3.4, AT = 0.25, REPS = 16;
+  var A = T3.scene(stage, 'squat', { figId: 'a', gender: 'm', motion: m, z: ZA, at: AT, reps: REPS, period: PER }).fig;
+  var B = T3.scene(stage, 'squat-blocked', { figId: 'b', gender: 'm', motion: m, z: ZB, at: AT, reps: REPS, period: PER }).fig;
+
+  // ---- camera: one move or one cut per spoken cue (never an orbit and a cut together)
+  // framing is set by the STANDING height (top of a rep, ~840 units with the spark), not the squat: header ends ~y 300,
+  // the caption plate starts ~y 915. px per unit = 1280 / (0.4617 * dist).
+  var onA = { tx: 0, ty: 390, tz: ZA, dist: 3900, fov: 26 }, two = { tx: 0, ty: 405, tz: 0, dist: 4600, fov: 26 }, onB = { tx: 0, ty: 400, tz: ZB, dist: 3650, fov: 26 };
+  // side shots sit at az ~72, not 90: at 90 the near barbell plate lands on the head (seen in the first snapshots)
+  FX.camera(m, Object.assign({ az: 50, el: 9 }, onA));
+  FX.shot(m, 0.2, C.s1_end - 0.2, { az: 74, el: 6 });                                 // hook: slow orbit toward the side
+  FX.shot(m, C.board, 0, Object.assign({ az: 72, el: 6 }, two));                     // "once with a board": cut to the two-shot
+  FX.shot(m, C.s3 - 0.15, 0, Object.assign({ az: 80, el: 7 }, onB));                 // "Blocked": cut in on B
+  FX.shot(m, C.s3, C.s3_end - C.s3, { az: 72, el: 5, dist: 3400 });                 // slow push while the trunk tips
+  FX.shot(m, C.s4 - 0.15, 0, Object.assign({ az: 72, el: 6 }, two, { ty: 440 }));   // lower, under the torque panel                 // numbers: both again
+  FX.shot(m, C.s5 - 0.15, 0, Object.assign({ az: 58, el: 8 }, onA));   // payoff: free squat, side-ish so the toe line means something
+  FX.shot(m, C.s5, END - C.s5 + 1.2, { az: 76, el: 6 });
+
+  // ---- overlay: everything that follows the skeleton is a pure function of t (onFrame)
+  var ov = FX.overlay(root);
+  var tagA = FX.pin(ov, { text: 'Knees free', color: P.cobalt, center: true, dy: -10, size: 24 });
+  var tagB = FX.pin(ov, { text: 'Knees blocked', color: '#C8372A', center: true, dy: -10, size: 24 });
+  var toeA = FX.line(ov, { color: P.ink, width: 3, dash: '9 9', text: 'toe line', size: 20, mono: true, labelAt: 1, lx: 10, ly: 6 });
+  var barB = FX.line(ov, { color: P.cobalt, width: 4, dash: '12 10', text: 'bar over the feet', size: 21, labelAt: 1, lx: 16, ly: -96 });
+  var trunkB = FX.line(ov, { color: '#C8372A', width: 5, dots: true });
+  var kneeB = FX.pin(ov, { text: 'Stopped', color: '#C8372A', dx: -40, dy: 34, size: 22 });
+  var hipB = FX.pin(ov, { text: 'Hips back', color: '#C8372A', dx: 40, dy: 58, size: 22 });
+  var chestB = FX.pin(ov, { text: 'Chest forward', color: '#C8372A', dx: 26, dy: -52, size: 22 });
+  var pins = { kA: FX.pin(ov, { text: 'Knee', color: P.cobalt, dx: 30, dy: 40, size: 20 }), hA: FX.pin(ov, { text: 'Hip', color: P.cobalt, dx: -30, dy: -40, size: 20 }),
+               kB: FX.pin(ov, { text: 'Knee', color: '#C8372A', dx: 30, dy: 40, size: 20 }), hB: FX.pin(ov, { text: 'Hip', color: '#C8372A', dx: -30, dy: -40, size: 20 }) };
+  var kneeOK = FX.pin(ov, { text: 'Past the toes: normal', color: P.emerald, dx: 34, dy: -44, size: 22 });
+  var hipOK = FX.pin(ov, { text: 'Hip', color: P.emerald, dx: 40, dy: -40, size: 22 });
+
+  var V3 = THREE.Vector3;
+  function pr(v) { return stage.project(v); }
+  function headTop(fig) { var h = fig.world('head'); return pr(new V3(h.x, h.y + 175, h.z)); }
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    // who is on screen: A alone for the hook and payoff, both for the study and the numbers, B alone for the mechanism
+    var both = (t >= C.board && t < C.s3 - 0.15) || (t >= C.s4 - 0.15 && t < C.s5 - 0.15);
+    var bOnly = t >= C.s3 - 0.15 && t < C.s4 - 0.15;
+    A.setVisible(!bOnly);
+    B.setVisible(both || bOnly);
+    // condition tags over the heads in the two-shots
+    // (only in the study two-shot: in the numbers two-shot the panel sits there, and the pins are colour-coded like its rows)
+    tagA.set(headTop(A), both ? FX.win(t, C.without - 0.1, C.s3 - 0.15, 0.3, 0.12) : 0);
+    tagB.set(headTop(B), both ? FX.win(t, C.board + 0.2, C.s3 - 0.15, 0.3, 0.12) : 0);
+    // the toe line on A: up from the toe tip in the hook ("past your toes") and again in the payoff
+    var toe = A.point('anL', 0, -26, 96), toeTop = toe.clone(); toeTop.y = 280;
+    toeA.set([pr(toe), pr(toeTop)], !bOnly && !both ? FX.win(t, C.toes, C.s1_end + 0.4) + FX.win(t, C.s5 + 0.2, END + 1.2) : 0, Math.min(1, FX.prog(t, C.toes, C.toes + 0.6) + (t > C.s5 ? 1 : 0)));
+    // mechanism on B: knee stopped at the board, bar stays over the feet, hips back, chest forward
+    if (bOnly) {
+      kneeB.set(pr(B.point('knL', 0, 0, 27)), FX.win(t, C.travel - 0.2, C.s3_end + 0.3));
+      var bar = B.point('chest', 0, 86, -47), floor = bar.clone(); floor.y = 0;
+      barB.set([pr(bar), pr(floor)], FX.win(t, C.bar - 0.1, C.s3_end + 0.3), FX.prog(t, C.bar - 0.1, C.bar + 0.6));
+      hipB.set(pr(B.world('hips')), FX.win(t, C.hips - 0.1, C.s3_end + 0.3));
+      var neck = B.world('neck'), hip = B.world('hips');
+      trunkB.set([pr(hip), pr(neck)], FX.win(t, C.chest - 0.15, C.s3_end + 0.3));
+      chestB.set(pr(neck), FX.win(t, C.chest - 0.1, C.s3_end + 0.3));
+    } else { kneeB.set({ x: 0, y: 0 }, 0); barB.set([], 0); hipB.set({ x: 0, y: 0 }, 0); trunkB.set([], 0); chestB.set({ x: 0, y: 0 }, 0); }
+    // numbers: the joints the panel talks about, ringed on both lifters
+    var nWin = t >= C.s4 - 0.15 && t < C.s5 - 0.15;
+    pins.kA.set(pr(A.world('knL')), nWin ? FX.win(t, C.joint - 0.1, C.s5 - 0.15, 0.3, 0.12) : 0);     // rings appear on "joint"
+    pins.kB.set(pr(B.world('knL')), nWin ? FX.win(t, C.joint - 0.1, C.s5 - 0.15, 0.3, 0.12) : 0);
+    pins.hA.set(pr(A.world('hips')), nWin ? FX.win(t, C.hip - 0.2, C.s5 - 0.15, 0.3, 0.12) : 0);
+    pins.hB.set(pr(B.world('hips')), nWin ? FX.win(t, C.hip - 0.2, C.s5 - 0.15, 0.3, 0.12) : 0);
+    // payoff: knees past the toes is normal, the work is shared
+    kneeOK.set(pr(A.point('knL', 0, 0, 27)), FX.win(t, C.normal - 0.3, END - 0.2));
+    hipOK.set(pr(A.world('hips')), FX.win(t, C.shares, END - 0.2));
+  });
+
+  // ---- static brand layer (GSAP)
+  var ui = S.svg('g', {}, ov);
+  var title = G.titleCard(ui, { x: 48, y: 200, kicker: 'Squat myth', title: 'Knees past\nyour toes?', size: 46, align: 'left' });
+  title.show(tl, 0.0);
+  title.hide(tl, C.s2 - 0.1);
+  // the rule, quoted, while it is spoken
+  var rule = S.svg('g', { opacity: 0 }, ui);
+  var rt = S.svg('text', { x: 48, y: 304, 'font-family': "'Inter', sans-serif", 'font-weight': 600, 'font-size': 22, fill: P.ink2 }, rule); rt.textContent = '"Never let your knees go past your toes."';
+  tl.fromTo(rule, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, 0.5);
+  var under = S.svg('rect', { x: 48, y: 313, width: 0, height: 5, rx: 2.5, fill: '#C8372A' }, rule);
+  tl.fromTo(under, { attr: { width: 0 } }, { attr: { width: 418 }, duration: 0.5, ease: 'power2.out', immediateRender: true }, C.rule - 0.05);   // "that squat rule"
+  tl.fromTo(rule, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.vanish);
+  var moves = S.svg('g', { opacity: 0 }, ui);
+  var mv = S.svg('text', { x: 48, y: 312, 'font-family': "'Outfit', sans-serif", 'font-weight': 800, 'font-size': 40, fill: '#C8372A' }, moves); mv.textContent = 'The load moves.';
+  tl.fromTo(moves, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: true }, C.moves - 0.1);
+  tl.fromTo(moves, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.s2 - 0.1);
+
+  // the study, named with who, what and n
+  var study = G.lowerThird(ui, { x: 40, y: 150, title: 'Fry et al. 2003', sub: '7 trained men · barbell squat to parallel', size: 30 });
+  study.show(tl, C.study - 0.4);
+  var badge = G.evidenceBadge(ui, { x: 40, y: 262, grade: 'preliminary', label: 'One small study · n = 7', size: 19 });
+  badge.show(tl, C.seven);
+  var load = S.svg('g', { opacity: 0 }, ui);
+  var lt = S.svg('text', { x: 40, y: 335, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 500, 'font-size': 17, fill: P.ink2 }, load); lt.textContent = 'bar load = body weight · board at the toes vs none';
+  tl.fromTo(load, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, C.parallel);
+  [study, badge].forEach(function (x) { x.hide(tl, C.s3 - 0.25); });
+  tl.fromTo(load, { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, C.s3 - 0.25);
+
+  // mechanism header
+  var mech = G.titleCard(ui, { x: 48, y: 200, kicker: 'Knees blocked', title: 'Hips back,\nchest forward', size: 46, align: 'left' });
+  mech.show(tl, C.s3 + 0.1);
+  mech.hide(tl, C.s4 - 0.3);
+  var ill = S.svg('g', { opacity: 0 }, ui);
+  var il = S.svg('text', { x: 48, y: 302, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 500, 'font-size': 16, fill: P.ink2 }, ill); il.textContent = 'illustrative motion · poses solved from the lift, not mocap';
+  tl.fromTo(ill, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, C.s3 + 0.4);
+  tl.fromTo(ill, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.s4 - 0.3);
+
+  // the measured numbers: torque definition, then knee rows on "knee", hip rows on "hip"
+  var def = S.svg('g', { opacity: 0 }, ui);
+  var d1 = S.svg('text', { x: 360, y: 190, 'text-anchor': 'middle', 'font-family': "'Outfit', sans-serif", 'font-weight': 800, 'font-size': 34, fill: P.ink }, def); d1.textContent = 'Torque';
+  var d2 = S.svg('text', { x: 360, y: 226, 'text-anchor': 'middle', 'font-family': "'Inter', sans-serif", 'font-weight': 600, 'font-size': 22, fill: P.ink2 }, def); d2.textContent = 'the twisting load on a joint';
+  tl.fromTo(def, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: true }, C.torque);
+  tl.fromTo(def, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.knee - 0.5);
+  var bars = FX.bars(ui, { x: 80, y: 168, width: 560, rowH: 46, labelW: 200, max: 320, title: 'Torque at the bottom (N·m)',
+    rows: [ { label: 'Knee · free', value: 150.1, text: '150', color: P.cobalt },
+            { label: 'Knee · blocked', value: 117.3, text: '117', color: '#E8735F' },
+            { label: 'Hip · free', value: 28.2, text: '28', color: P.cobalt },
+            { label: 'Hip · blocked', value: 302.7, text: '303', color: '#C8372A' } ],
+    foot: 'Mean static torque · Fry et al. 2003 · n = 7' });
+  bars.show(tl, C.knee - 0.35, [C.knee - 0.1, C.fifth - 0.2, C.h28 - 0.1, C.h300 - 0.1]);
+  var ten = S.svg('g', { opacity: 0 }, ui);
+  var tt = S.svg('text', { x: 360, y: 452, 'text-anchor': 'middle', 'font-family': "'Outfit', sans-serif", 'font-weight': 900, 'font-size': 44, fill: '#C8372A' }, ten); tt.textContent = '× 10 at the hip';
+  tl.fromTo(ten, { opacity: 0, scale: 0.8, transformOrigin: '360px 440px' }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2.4)', immediateRender: true }, C.ten - 0.05);
+  bars.hide(tl, C.s5 - 0.3);
+  tl.fromTo(ten, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.s5 - 0.3);
+
+  // payoff header and the end card
+  var pay = G.titleCard(ui, { x: 48, y: 200, kicker: 'The takeaway', title: 'Knees past toes:\nnormal', size: 46, align: 'left', accentLast: true });
+  pay.show(tl, C.s5 + 0.1);
+  pay.hide(tl, END - 0.2);
+  var shared = S.svg('g', { opacity: 0 }, ui);
+  var sh1 = S.svg('text', { x: 48, y: 306, 'font-family': "'Inter', sans-serif", 'font-weight': 700, 'font-size': 26, fill: P.emerald }, shared); sh1.textContent = 'Shared, not piled on the hips';
+  tl.fromTo(shared, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', immediateRender: true }, C.piling - 0.1);
+  tl.fromTo(shared, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, END - 0.2);
+  var endBg = S.svg('rect', { x: 0, y: 0, width: 720, height: 1280, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.5, immediateRender: true }, END - 0.1);
+  var endc = G.endCard(ui, { x: 110, y: 330, width: 500, lines: ['Knees past toes: normal', 'Blocked knees: more hip torque', 'One small study · n = 7'],
+    note: 'General education, not medical advice.' });
+  endc.show(tl, END, 0.32);
+  var logo = S.svg('g', { opacity: 0 }, ui);
+  G.logo(logo, { variant: 'lockup', size: 34, x: 236, y: 690 });
+  tl.fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, END + 1.2);
+  var src = G.citation(ui, { x: 360, y: 760, align: 'center', text: 'Fry AC et al. J Strength Cond Res 2003;17(4):629-33', size: 14 });
+  src.show(tl, END + 1.4);
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

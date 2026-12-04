@@ -1,0 +1,596 @@
+{
+  "critic": "audio-critic",
+  "status": "complete",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/finance/rule-of-72",
+    "title": "The Rule of 72",
+    "duration_seconds": 52.15,
+    "audio_streams": 1,
+    "final_mix_inspected": true,
+    "render_freshness": "current",
+    "platform": "instagram-reels",
+    "video_type": "short"
+  },
+  "score": {
+    "weighted_0_to_100": 71.4,
+    "weighted_0_to_10": 7.14,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {
+      "id": "A1",
+      "name": "Speech intelligibility and articulation",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Voice narration (am_adam) is crisp, dry, and consistently intelligible across all seven scenes, including the rapid 7-divisor list in s4 and numerical amounts in s5. Mild upper-mid competition from bright climbing chimes and rapid year-ticks in s5/s6 and fast compression on 'seventy-two' in s7 prevent a 5.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.22,
+          "time_end_seconds": 48.95,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "All 116 spoken words across s1-s7 remain intelligible without listener strain in direct full-mix and per-section listening.",
+          "source_type": "listening",
+          "source_reference": "renders/portrait/final.mp4 (0:1, extracted PCM)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 34.07,
+          "time_end_seconds": 37.56,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "During 'Twelve percent, four times: over fifteen thousand', rapid high-frequency year-ticks and four overlapping chimes sit in the consonant presence band, slightly crowding articulation.",
+          "source_type": "listening",
+          "source_reference": "renders/portrait/final.mp4 (0:1, 27.4-38.0s)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 47.08,
+          "time_end_seconds": 47.38,
+          "stream_or_stem": "audio/s7.wav",
+          "observation": "At speed=1.12, 'seventy-two' is compressed into 0.300s (vs 0.49s in s1, 0.66s in s2, 0.67s in s4), reducing syllable separation slightly.",
+          "source_type": "source_file",
+          "source_reference": "audio/words.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Pronunciation execution and terminology clarity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "All numerals, percentages, dollar figures, and mathematical terms in src/narration.json are pronounced accurately and consistently. Minor casual phonetic reduction occurs on connective 'and' in s5 and standard silent-L US pronunciation on 'halve' in s3.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.22,
+          "time_end_seconds": 48.95,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "All recurring numbers and units ('seventy-two', 'six percent', 'twenty-four years', 'twelve percent', '$1,000', '$2,000', '$4,000', '$15,000', 'four doublings') match src/narration.json accurately.",
+          "source_type": "listening",
+          "source_reference": "src/narration.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 28.08,
+          "time_end_seconds": 28.24,
+          "stream_or_stem": "audio/s5.wav",
+          "observation": "'and' in 'a thousand dollars and twenty-four years' reduces softly to an unstressed schwa/nasal ('n), which Whisper ASR transcribed as 'in 24 years' in words.json; intelligible in context.",
+          "source_type": "listening",
+          "source_reference": "audio/words.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 16.12,
+          "time_end_seconds": 16.37,
+          "stream_or_stem": "audio/s3.wav",
+          "observation": "'halve' in 'halve the wait' is spoken with standard American silent-L (/hæv/), acoustically homophonous with 'have' (transcribed 'have the weight' by Whisper ASR).",
+          "source_type": "listening",
+          "source_reference": "audio/words.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Voice naturalness, consistency and artifact control",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Consistent am_adam baritone voice identity and level across all seven clips with zero boundary clicks, vocoder glitches, or noise. Mild synthetic/assembly artifacts come from per-scene speed shifts (0.90-1.12x) and un-trimmed trailing clip silences concatenated with pause.wav.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 49.55,
+          "stream_or_stem": "audio/s1.wav..s7.wav",
+          "observation": "Per-scene EBU R128 integrated loudness stays tight between -21.4 and -20.9 LUFS, and all clip edges have 0.00000 amplitude in the first/last 10ms with no audible splice pops.",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg ebur128 + Python edge amplitude check",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 49.55,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Voice timbre stays coherent with no robotic warbling or metallic artifacts; slight cadence tightness appears when speed shifts up to 1.12x in s7 after 0.90x in s6.",
+          "source_type": "listening",
+          "source_reference": "audio/timeline.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Vocal expression, prosody and emphasis",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Clean interrogative and explanatory inflection in s1-s3 gives a credible, calm-confident tone, but vocal energy remains narrow (LRA 3.2 LU) through the s5/s6 payoff ('over fifteen thousand', 'Over seven times the money'), s4 lists divisors mechanically, and s7 rushes the closing line.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.22,
+          "time_end_seconds": 16.98,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Questions ('double?', 'Earn six percent?', 'Three percent?') rise naturally and contrast cleanly with declarative answers in s1-s3.",
+          "source_type": "listening",
+          "source_reference": "audio/s1.wav, audio/s2.wav, audio/s3.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 36.11,
+          "time_end_seconds": 43.42,
+          "stream_or_stem": "audio/s5.wav, audio/s6.wav",
+          "observation": "The climax lines ('over fifteen thousand' and 'Over seven times the money') lack lifted emphasis or pause framing, sounding nearly identical in energy to the preceding setup.",
+          "source_type": "listening",
+          "source_reference": "renders/portrait/final.mp4 (0:1, 27.4-44.5s)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 49.55,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "FFmpeg ebur128 and Earshot measure report LRA of 3.2 LU across the full voice track, confirming narrow phrase-level dynamic variation.",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg ebur128 / earshot measure",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Spoken delivery timing and pause execution",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Active spoken speech runs at 174.5 WPM (140.5 WPM across narration-full.wav, 133.5 WPM across the 52.15s film). Pacing is uneven: internal sentences in s3, s5, and s6 connect with 0ms gaps while every scene boundary has a 1.11-1.69s speech gap and s7 accelerates to 218.7 WPM.",
+      "evidence": [
+        {
+          "time_start_seconds": 15.15,
+          "time_end_seconds": 43.42,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Measured word-to-word silence is 0.000s between 'Just six.' and 'Double' (15.275s, s3), 0.000s between 'two thousand.' and 'Six' (31.745s, s5), 0.000s between 'four thousand.' and 'Twelve' (34.069s, s5), and 0.000s between 'not one.' and 'Over' (41.630s, s6).",
+          "source_type": "source_file",
+          "source_reference": "audio/words.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 16.98,
+          "time_end_seconds": 45.11,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Un-trimmed Kokoro trailing silences (0.605-0.905s in s2-s7) stack onto the fixed 0.50s pause.wav and 0.22-0.31s next-clip lead-in, yielding 1.50-1.69s voice gaps at s2->s3, s3->s4, s4->s5, s5->s6, and s6->s7.",
+          "source_type": "measurement",
+          "source_reference": "audio/words.json + audio/timeline.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 45.11,
+          "time_end_seconds": 48.95,
+          "stream_or_stem": "audio/s7.wav",
+          "observation": "s7 delivers 14 words in 3.840s spoken span (218.7 WPM spoken; 177.8 WPM over clip), sounding hurried on the final takeaway.",
+          "source_type": "listening",
+          "source_reference": "audio/words.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Recording, encoding and source quality",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Delivered 48 kHz mono AAC-LC (175.7 kbps) audio is clean, click-free, and free of clipping, distortion, hum, dropouts, or codec warbling. Source voice is 24 kHz mono TTS upsampled cleanly to 48 kHz with upper-air rolloff above ~12 kHz.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "FFprobe confirms AAC-LC, 48000 Hz, 1 channel (mono), 175737 bps, duration 52.150s; astats/earshot report 0 clipped samples, flat factor 0.0, DC offset 0.00024, peak -1.4 dBFS (-1.4 dBTP).",
+          "source_type": "measurement",
+          "source_reference": "ffprobe + ffmpeg astats + earshot measure",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "No background hiss, clicks, dropouts, or AAC pre-echo/smearing heard across the mix or isolated stems.",
+          "source_type": "listening",
+          "source_reference": "renders/portrait/final.mp4 (0:1, extracted PCM)",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Music suitability and emotional fit",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The synthesized A-minor pad and 96 BPM clock shaker align conceptually with the 'every rate is a clock' theme without distracting emotionally. However, the bed is a static 1-chord synth loop whose harmonic body sits almost entirely below 220 Hz, limiting midrange warmth on mobile phone speakers.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "stream_or_stem": "audio/bed.wav",
+          "observation": "Static A2-E3-A3-C4 sine pad, 50 Hz kick pulse (from s2), and 1900/2600 Hz 8th-note white-noise+sine shaker sound clearly synthetic and repetitive over 52s, though tonally calm and appropriate.",
+          "source_type": "listening",
+          "source_reference": "audio/bed.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "stream_or_stem": "audio/bed.wav",
+          "observation": "Earshot measure reports centroid_hz=154 Hz, rolloff95_hz=220 Hz, and bands_db={sub:-11.9, low:-0.5, lowmid:-13.6, mid:-28.4, presence:-39.2}; low-frequency dominance leaves little midrange support on small phone speakers.",
+          "source_type": "measurement",
+          "source_reference": ".venv/bin/earshot measure (audio/bed.wav)",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "Music balance, ducking and continuity",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Overall bed level stays subordinate to speech (~16-19 dB below voice in s1-s4 and s7) without loop seams. Weaknesses: zero speech-reactive ducking allows the bed to swell to 13.3 dB below voice RMS in s6, continuous shaker ticks share the SFX tick band, and double fade-out drops the last 0.64s below -45 dBFS.",
+      "evidence": [
+        {
+          "time_start_seconds": 38.75,
+          "time_end_seconds": 44.33,
+          "stream_or_stem": "audio/bed.wav + final mix",
+          "observation": "In s6, bed*0.6 RMS rises to -35.22 dBFS against voice RMS -21.90 dBFS (13.3 dB margin), with bed.wav hitting its peak (-20.1 dBFS) at 40.429s directly under 'four doublings' because no voice sidechain ducking is applied.",
+          "source_type": "measurement",
+          "source_reference": "audio/generate_bed_and_sfx.py + stem RMS comparison",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 49.0,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "The bed's continuous 96 BPM 1900/2600 Hz shaker runs identically under speech and pauses, blurring slightly into the picture-synced SFX ticks in s1, s2, and s5.",
+          "source_type": "listening",
+          "source_reference": "renders/portrait/final.mp4 (0:1, extracted PCM)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 49.15,
+          "time_end_seconds": 52.15,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "bed.wav already fades to 0 from 49.15-52.15s and studio.py applies afade=t=out:st=50.15:d=2.0 on top; silencedetect (-45 dB, d=0.25) triggers from 51.507s to 52.150s (0.643s).",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg silencedetect + scripts/studio.py",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "SFX quality, placement and restraint",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Foley cues map purposefully to doubling laps, equation builds, ledger highlights, and the 7.5x roll-up without forbidden transition whooshes. However, s3 and s5 pack too many rapid ticks and overlapping bright C5-C6 bell chimes over spoken numbers, s6's landing hit peaks aggressively over 'money', and synthesized noise scratches sound dry.",
+      "evidence": [
+        {
+          "time_start_seconds": 29.66,
+          "time_end_seconds": 37.7,
+          "stream_or_stem": "audio/sfx-track.wav + final mix",
+          "observation": "s5 packs ~60 SFX onsets into 8s (including 24 ticks + 4 overlapping C5-C6 chimes with 2.76x/5.4x partials + 4 thuds in 2.58s during the 12% run), raising sfx*0.85 peak to -15.39 dBFS (11.6 dB below voice peak) under 'Twelve percent, four times: over fifteen thousand'.",
+          "source_type": "listening",
+          "source_reference": "renders/portrait/final.mp4 (0:1, 27.4-38.0s) + audio/sfx-track.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 41.83,
+          "time_end_seconds": 43.42,
+          "stream_or_stem": "audio/sfx-track.wav + final mix",
+          "observation": "A 26-tick rising ratchet leads into sfx-track.wav's global peak (-14.0 dBFS raw at 43.137s; -15.92 dBFS post-0.85, 12.5 dB below voice peak) right across the spoken word 'money'.",
+          "source_type": "measurement",
+          "source_reference": ".venv/bin/earshot measure (audio/sfx-track.wav)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 8.3,
+          "time_end_seconds": 27.7,
+          "stream_or_stem": "audio/sfx-track.wav",
+          "observation": "Bandpass white-noise 'scratch' cues at 8.30s and 27.27-27.55s sound noticeably synthetic/static-like on stem inspection; no transition whooshes appear at any scene cut.",
+          "source_type": "listening",
+          "source_reference": "audio/sfx-track.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Overall mix, dynamics, loudness and headroom",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Final mix cleanly satisfies the project's -16 +/- 2 LUFS target (-17.1 LUFS EBU R128), maintains tight loudness range (3.1 LU) and safe true peak (-1.4 dBTP) with zero clipping or limiter pumping. Only minor spectral crowding occurs in the mono center during s5/s6 dense SFX and bed swells.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "FFmpeg ebur128 measures Integrated -17.1 LUFS, LRA 3.1 LU, True Peak -1.4 dBFS (target -16 +/- 2 LU); Earshot measures -14.0 LUFS, -1.4 dBTP (mono Earshot algorithm reads ~3.0 LU higher across all stems here).",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg ebur128 + earshot measure",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.3,
+          "time_end_seconds": 49.0,
+          "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+          "observation": "Momentary EBU R128 loudness averages -17.2 to -19.0 LUFS across all seven speech windows (S_max -16.1 to -16.9 LUFS), with quiet inter-scene pauses (-28.6 to -34.2 LUFS) showing no noise pumping.",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg ebur128 framelog",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Audio continuity and audio-visual synchronization",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Video (52.167s) and audio (52.150s) start at 0.000s with no drift, and both src/index.html and generate_bed_and_sfx.py resolve cues from the same words.json timestamps. Minor issues: s6 plays four staggered chimes while 'x2 x2 x2 x2' fades in as one element, s5 column taps lag visual fade-in by ~0.22-0.26s, and the last 0.64s drops silent while the ring still turns.",
+      "evidence": [
+        {
+          "time_start_seconds": 4.3,
+          "time_end_seconds": 50.2,
+          "stream_or_stem": "renders/portrait/final.mp4",
+          "observation": "Key audio-visual cues align accurately: s1 lap pop (4.30s), s2 circle scratch (8.30s) and pop (11.26s), s3 column settle thud (12.73s), s4 '72' settle thud (18.63s vs 18.23+0.45s), s6 '7.5x' counter ratchet (41.83-43.13s), and s7 closing pop (49.05s) + post-narration UI taps (49.55-50.20s).",
+          "source_type": "source_file",
+          "source_reference": "src/index.html + audio/generate_bed_and_sfx.py + extracted sync frames",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 40.41,
+          "time_end_seconds": 40.95,
+          "stream_or_stem": "audio/sfx-track.wav + visuals",
+          "observation": "Four staggered climbing chimes (40.41, 40.59, 40.77, 40.95s) imply four sequential reveals, whereas src/index.html (verified in frame at 40.60s) fades '12% x2 x2 x2 x2' in as a single text block.",
+          "source_type": "source_file",
+          "source_reference": "src/index.html#L526-L532 + renders/portrait/final.mp4 @ 40.60s",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 26.53,
+          "time_end_seconds": 27.0,
+          "stream_or_stem": "audio/sfx-track.wav + visuals",
+          "observation": "In s5, the three column groups begin entering at 26.525, 26.625, 26.725s while their entrance taps trigger at 26.745, 26.865, 26.985s (~0.22-0.26s late, near settle).",
+          "source_type": "source_file",
+          "source_reference": "src/index.html#L482-L484 + audio/generate_bed_and_sfx.py#L238",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "A-001",
+      "severity": "moderate",
+      "dimension": "A8",
+      "time_start_seconds": 38.75,
+      "time_end_seconds": 44.33,
+      "stream_or_stem": "audio/bed.wav + final mix",
+      "observation": "The music bed has no dialogue-reactive ducking and rises to its loudest level in s6 (bed*0.6 RMS -35.22 dBFS, 13.3 dB below voice RMS; raw bed peak -20.1 dBFS at 40.429s under 'four doublings'), while 95% of bed.wav's energy sits below 220 Hz (centroid 154 Hz, mid -28.4 dB) leaving mostly the dry 96 BPM 1900/2600 Hz shaker audible on small mobile speakers.",
+      "impact": "On mobile social playback, the tonal harmonic bed largely disappears while the persistent 8th-note shaker competes with SFX ticks, and the un-ducked s6 swell slightly crowds the climax.",
+      "recommendation": "Add gentle voice-triggered ducking (~3-4 dB reduction under active speech, recovering slightly during 0.5-1.5s pauses), add warm midrange harmonic content (250-800 Hz) so the bed translates on phone speakers, and soften or thin the 1900/2600 Hz shaker during speech.",
+      "likely_owner": "audio-mix",
+      "confidence": "high"
+    },
+    {
+      "id": "A-002",
+      "severity": "moderate",
+      "dimension": "A9",
+      "time_start_seconds": 29.66,
+      "time_end_seconds": 43.42,
+      "stream_or_stem": "audio/sfx-track.wav + final mix",
+      "observation": "SFX density and high-mid harmonic brightness crowd dense numerical narration in s5 and s6: s5 fires ~60 onset events in 8s (including 24 rapid 2.3-2.9 kHz ticks plus 4 overlapping C5-C6 bell chimes with bright 2.76x/5.4x partials during 'Twelve percent, four times: over fifteen thousand'), and s6's 26-tick ratchet hits sfx-track.wav's peak (-14.0 dBFS raw / -15.4 dBFS mixed) at 43.137s directly under 'money'. Also s3 packs 22 ticks + 4 chimes into 4.5s, and scratch() cues (8.30s, 27.27s) sound synthetic.",
+      "impact": "Overlapping high-frequency ticks and ringing bell partials reduce consonant separation during rapid figures and give the foley layer a busy, programmed sound rather than crisp ledger tactility.",
+      "recommendation": "Thin the year_ticks cadence in s3 and s5 (e.g., 6-8 ticks max or soft low-passed clock ticks below 1.8 kHz), tame upper bell partials (2.76x/5.4x) and lower s5/s6 SFX peaks by 3-5 dB relative to voice, and replace bandpass white-noise scratch() with a softer paper/pen foley transient.",
+      "likely_owner": "real-sfx",
+      "confidence": "high"
+    },
+    {
+      "id": "A-003",
+      "severity": "moderate",
+      "dimension": "A5",
+      "time_start_seconds": 15.15,
+      "time_end_seconds": 48.95,
+      "stream_or_stem": "audio/narration-full.wav",
+      "observation": "Speech timing alternates between 0.000s intra-scene sentence transitions ('Just six. Double' at 15.275s; 'two thousand. Six' at 31.745s; 'four thousand. Twelve' at 34.069s; 'not one. Over' at 41.630s) plus a hurried 218.7 WPM s7 closer (speed=1.12, 'seventy-two' compressed to 0.300s), and uniform 1.50-1.69s inter-scene voice gaps caused by un-trimmed Kokoro trailing silences (0.61-0.91s) stacking onto pause.wav (0.50s), leaving bare bed transitions in s3->s4 (17.0-18.48s) and s6->s7 (43.42-45.11s).",
+      "impact": "Sentences within scenes collide slightly while hard scene transitions feel briefly stalled, breaking short-form rhythmic flow.",
+      "recommendation": "Trim Kokoro leading/trailing silence buffers to ~0.10-0.15s before concatenating pause.wav (tuning inter-scene gaps to ~0.4-0.7s, shorter on s3->s4 and s6->s7), insert subtle 0.15-0.25s clause pauses before major shifts ('Double...', 'Six percent...', 'Over seven...'), and bring s7 speed down from 1.12 to ~1.00-1.05.",
+      "likely_owner": "voice-director",
+      "confidence": "high"
+    },
+    {
+      "id": "A-004",
+      "severity": "moderate",
+      "dimension": "A4",
+      "time_start_seconds": 36.11,
+      "time_end_seconds": 48.95,
+      "stream_or_stem": "audio/s5.wav, audio/s6.wav, audio/s7.wav",
+      "observation": "While s1-s3 establish clear question/answer prosody, the payoff lines ('over fifteen thousand' at 36.11-37.56s and 'Over seven times the money' at 41.63-43.42s) stay within a narrow pitch/energy envelope (narration LRA 3.2 LU) with little vocal lift or emphasis pause, and s7 delivers the closing clock line briskly rather than landing with warm finality.",
+      "impact": "The numerical reveal and takeaway sound slightly flat emotionally relative to the 'small surprise at the end' goal in brief.json.",
+      "recommendation": "Regenerate or re-pace s5/s6/s7 with explicit pause punctuation before 'over fifteen thousand' and 'Over seven times the money', and test s7 at 1.0x speed (or an alternative delivery take) so the closing line lands deliberately.",
+      "likely_owner": "voice-director",
+      "confidence": "high"
+    },
+    {
+      "id": "A-005",
+      "severity": "polish",
+      "dimension": "A11",
+      "time_start_seconds": 26.53,
+      "time_end_seconds": 40.95,
+      "stream_or_stem": "audio/sfx-track.wav + visuals",
+      "observation": "In s6, four sequential chimes/ticks fire at 40.41, 40.59, 40.77, 40.95s while '12% x2 x2 x2 x2' enters visually as one unified text block (40.41-40.86s). In s5, the three column-entry taps (26.745, 26.865, 26.985s) fire ~0.22-0.26s after the columns start animating in (26.525, 26.625, 26.725s).",
+      "impact": "Minor granularity and onset-offset mismatches slightly weaken the audio-visual tactile lock in those two moments.",
+      "recommendation": "Either stagger the four 'x2' glyphs visually in src/index.html or replace the 4-chime cascade with one crisp chord/tap, and shift the s5 column taps earlier to match 26.525, 26.625, 26.725s.",
+      "likely_owner": "real-sfx",
+      "confidence": "high"
+    },
+    {
+      "id": "A-006",
+      "severity": "polish",
+      "dimension": "A8",
+      "time_start_seconds": 49.15,
+      "time_end_seconds": 52.15,
+      "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+      "observation": "bed.wav already fades to 0.0 from 49.15 to 52.15s, and studio.py applies a second afade=t=out:st=50.15:d=2.0 (fade_out_sec: 2.0), dropping the final 0.643s (51.507-52.150s) below -45 dBFS while the closing ring continues sweeping visually.",
+      "impact": "The audio tail feels slightly cut short right before the 52.15s visual hold ends.",
+      "recommendation": "Let studio.py own the single 2.0s fade-out (keep bed.wav full level until 50.15s) or shorten fade_out_sec to ~1.2s so the bed cushions the visual hold up to ~51.8s.",
+      "likely_owner": "audio-mix",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Clean technical delivery, headroom, and EBU R128 compliance across the final mix.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 52.15,
+      "stream_or_stem": "renders/portrait/final.mp4 (0:1)",
+      "evidence": "FFmpeg ebur128 measures -17.1 LUFS (within -16 +/- 2 LU target), LRA 3.1 LU, true peak -1.4 dBFS, 0 clipped samples, and consistent speech loudness (-17.2 to -19.0 LUFS momentary avg across s1-s7)."
+    },
+    {
+      "statement": "Crisp speech intelligibility and accurate pronunciation of numbers, percentages, and financial terms.",
+      "time_start_seconds": 0.22,
+      "time_end_seconds": 48.95,
+      "stream_or_stem": "audio/narration-full.wav",
+      "evidence": "Direct listening confirms clear consonant separation and accurate delivery of '72', '3%', '6%', '12%', '8%', '$1,000', '$2,000', '$4,000', '$15,000', and the s4 7-divisor sequence without splice clicks."
+    },
+    {
+      "statement": "Tight word-snapped synchronization for core clock closes, equation builds, and post-narration UI reveals, with zero transition whooshes.",
+      "time_start_seconds": 4.3,
+      "time_end_seconds": 50.2,
+      "stream_or_stem": "audio/sfx-track.wav + final mix",
+      "evidence": "Both src/index.html and generate_bed_and_sfx.py resolve cues from words.json, locking s1/s2/s7 lap pops (4.30s, 11.26s, 49.05s), s2 equation ticks, s4 ledger taps/ticks, s6 7.5x counter ratchet (41.83-43.13s), and s7 hold taps/ticks (49.55-50.20s) without whoosh clichés."
+    },
+    {
+      "statement": "Thematic alignment between the 96 BPM clock bed, ascending C5-E5-G5-C6 doubling chimes, and the 'every rate is a clock' concept.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 49.5,
+      "stream_or_stem": "audio/bed.wav + audio/sfx-track.wav",
+      "evidence": "Listening confirms the climbing chime pitches map directly to 1x, 2x, 3x, and 4x doublings in s5, giving audible structural reinforcement when kept clear of speech."
+    }
+  ],
+  "handoff_notes": [
+    "narration-critic: Speech is physically intelligible, including the rapid 7-divisor list in s4 (18.48-25.23s), 3-rate proof in s5 (26.75-37.56s), and 218.7 WPM closing line in s7 (45.11-48.95s); narration-critic should assess cognitive pacing, information density, and whether 'Over fifteen thousand' vs on-screen '$15,179' or the reduced 'and' in s5 needs script/editorial adjustment.",
+    "video-critic: In s6 (40.41-40.95s), sfx-track.wav plays four staggered chimes for the 12% doublings while src/index.html fades '12% x2 x2 x2 x2' in as one block; video-critic should check whether stepping the visual glyphs individually is preferred. Also in s7 (51.51-52.15s), audio fades below -45 dBFS while the visual ring continues turning."
+  ],
+  "coverage": {
+    "listened_intervals": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 52.15,
+        "purpose": "Full final-mix pass on extracted PCM copy of renders/portrait/final.mp4 (0:1)"
+      },
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 12.225,
+        "purpose": "Detailed listening of s1 hook, s1->s2 transition, and s2 worked example"
+      },
+      {
+        "start_seconds": 12.225,
+        "end_seconds": 26.475,
+        "purpose": "Detailed listening of s3 comparison, s3->s4 pause, and s4 7-divisor ledger"
+      },
+      {
+        "start_seconds": 26.475,
+        "end_seconds": 38.75,
+        "purpose": "Detailed listening of s5 24-year simulation, ring chimes, and ticks under speech"
+      },
+      {
+        "start_seconds": 38.75,
+        "end_seconds": 52.15,
+        "purpose": "Detailed listening of s6 7.5x reveal, s6->s7 pause, s7 closer, and outro fade"
+      },
+      {
+        "start_seconds": 12.2,
+        "end_seconds": 17.2,
+        "purpose": "Targeted zoom replay of s3 'Just six. Double the rate, halve the wait' and rapid ticks"
+      },
+      {
+        "start_seconds": 27.4,
+        "end_seconds": 38.0,
+        "purpose": "Targeted zoom replay of s5 'and' reduction, clause gaps, and 12% chime overlap"
+      },
+      {
+        "start_seconds": 38.7,
+        "end_seconds": 44.5,
+        "purpose": "Targeted zoom replay of s6 bed swell, 4x chimes, and 7.5x ratchet/peak"
+      },
+      {
+        "start_seconds": 44.8,
+        "end_seconds": 52.15,
+        "purpose": "Targeted zoom replay of s7 rapid delivery, post-narration taps, and fade tail"
+      }
+    ],
+    "streams_inspected": [
+      "renders/portrait/final.mp4 stream 0:1 (aac LC, 48000 Hz, mono, 175.7 kbps, 52.150s)",
+      "renders/portrait/final.mp4 stream 0:0 (h264, 720x1280, 30 fps, 52.167s, metadata & sync spot frames)"
+    ],
+    "stems_inspected": [
+      "audio/narration-full.wav (24 kHz mono, 49.550s, listened & measured)",
+      "audio/s1.wav..s7.wav (24 kHz mono, listened & measured individually)",
+      "audio/pause.wav (24 kHz mono, 0.500s, probed)",
+      "audio/bed.wav (44.1 kHz mono, 52.150s, listened & measured)",
+      "audio/sfx-track.wav (44.1 kHz mono, 52.150s, listened & measured)"
+    ],
+    "tools_used": [
+      "read_file (direct multimodal audio listening on full mix, 8 mix slices, and all 10 voice/bed/sfx stems; plus 4 A/V sync PNG spot frames)",
+      "ffprobe",
+      "ffmpeg (ebur128, astats, silencedetect, diagnostic PCM extraction)",
+      ".venv/bin/earshot measure",
+      "python3 (speech rate, per-scene RMS, edge amplitude, and cue alignment inspection)"
+    ],
+    "final_mix_listened": true,
+    "metrics": [
+      "final.mp4 audio stream (ffprobe): AAC-LC, 48000 Hz, mono, 175.7 kbps, 52.150s (start_time 0.000s)",
+      "mix.wav (ffmpeg ebur128): Integrated -17.1 LUFS, LRA 3.1 LU, True Peak -1.4 dBFS",
+      "mix.wav (ffmpeg astats): Peak -1.42 dBFS, RMS -17.83 dBFS, Crest factor 6.61, DC 0.000238, Flat factor 0.0",
+      "mix.wav (ffmpeg silencedetect -45dB/0.25s): 51.507-52.150s (0.643s tail fade)",
+      "mix.wav (earshot measure): -14.0 LUFS, -1.4 dBTP, LRA 3.1 LU, centroid 717 Hz, brightness 1278 Hz, 279 onsets (5.35/s), 0 clipped samples",
+      "narration-full.wav: -21.1 LUFS (ffmpeg ebur128) / -18.1 LUFS (earshot), true peak -2.8 dBFS, LRA 3.2 LU, spoken speech rate 174.5 WPM (140.5 WPM over 49.55s)",
+      "bed.wav: -35.0 LUFS (ffmpeg ebur128) / -32.0 LUFS (earshot), peak -20.1 dBFS at 40.429s, centroid 154 Hz, rolloff95 220 Hz",
+      "sfx-track.wav: -36.4 LUFS (ffmpeg ebur128) / -33.3 LUFS (earshot), peak -14.0 dBFS at 43.137s, 165 onsets (3.16/s)"
+    ],
+    "notes": "Earshot integrated_lufs reports ~3.0 LU higher than FFmpeg ebur128 across all mono files here (mix -14.0 vs -17.1; narration -18.1 vs -21.1; bed -32.0 vs -35.0; sfx -33.3 vs -36.4). Both measurements are recorded with their tool name; FFmpeg ebur128 matches the project's -16 +/- 2 LUFS QA target. Direct audio listening was performed on lossless 24-bit PCM extracts and source WAVs rather than external phone/studio loudspeakers."
+  },
+  "not_assessed": [
+    "Visual composition, typography, color contrast, caption legibility, and animation design (video-critic scope)",
+    "Conceptual explanation quality, factual/mathematical verification, script structure, and cognitive pacing (narration-critic scope)",
+    "Landscape or square render variants (project.json configures portrait only)",
+    "Physical playback on handheld mobile speakers or calibrated studio monitors (evaluated via direct multimodal audio ingestion)"
+  ],
+  "summary": "The Rule of 72 portrait final mix (renders/portrait/final.mp4, 52.15s mono AAC) is technically clean, meets its -16 +/- 2 LUFS target (-17.1 LUFS EBU R128, -1.4 dBTP, 0 clips), keeps all 116 narrated words intelligible and accurately pronounced, and locks core SFX tightly to words.json cues without transition whooshes, earning 71.4/100 (7.14/10, usable_with_revisions). Three moderate revisions would markedly elevate polish: (1) adding speech-reactive ducking and midrange warmth to the sub-heavy music bed so it stops swelling under s6 and translates on phone speakers, (2) thinning the rapid s3/s5 tick-and-chime storms and taming s6's -14 dBFS landing peak under speech, and (3) trimming Kokoro trailing silences before pause.wav while adding brief clause breathers, climax lift in s5/s6, and a slightly slower s7 closer."
+}

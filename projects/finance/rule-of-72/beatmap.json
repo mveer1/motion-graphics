@@ -1,0 +1,167 @@
+{
+  "spec_version": 1,
+  "slug": "rule-of-72",
+  "concept": {
+    "logline": "Divide 72 by an interest rate and you have the years your money takes to double: a rate is a clock you can read in your head.",
+    "viewer_change": "The viewer can estimate a doubling time from any rate in their head, knows the rule is an estimate that is nearly exact around 8%, and has seen that four times the rate gives over seven times the money.",
+    "central_metaphor": "A ring clock where one lap is one doubling: its speed is the rate, and each lap pops the coin to twice its size.",
+    "audience": "General social audience that saves or invests, knows what an interest rate is, and has never seen the shortcut.",
+    "research": "research/figures.md (computed arithmetic; no external claim)"
+  },
+  "arc": {
+    "id": "reel-loop",
+    "stages": [
+      "hook",
+      "stake",
+      "body",
+      "payoff",
+      "loop"
+    ],
+    "emotional_curve": [
+      "intrigue",
+      "orientation",
+      "momentum",
+      "satisfaction: the money gap",
+      "closure"
+    ],
+    "notes": "ITERATION 1 (2026-11-29). 46-50 s portrait short, arc reel-loop, reason for the length over 45 s: the brief asks for three rates side by side and the film also owes the viewer 'why 72' and the 24-year result, which need beats rather than words (every added second is a clock lap or a bar rising, not narration). Beats: hook (s1), stake (s2 the worked rate), body (s3 three rates, s4 why 72), payoff (s5 the 24-year bars, s6 the 7.5x reveal), loop (s7). One mechanism: years to double = 72 / rate, shown as laps of a ring.\n\nHOOK. Five candidates from five formulas: (1) impossible-question 'When will your money double? Divide seventy-two by your interest rate.' score 72 (first sentence only); (2) the-rule 'Divide seventy-two by your interest rate. That's how many years until your money doubles.' 27; (3) number-collapse 'Compound interest takes a calculator. Doubling takes one division.' 47; (4) small-change-big-effect 'Change one number, six to twelve, and your money doubles in half the time.' 45; (5) human-scale 'A thousand dollars becomes fifteen thousand at twelve percent, but only two thousand at three.' 60. Chosen: (1). Gates: Truth pass (the film delivers when money doubles and how to read it); Pull pass (the viewer needs the next beat to see the rule worked); Clear pass (money, double, interest rate, seventy-two all have their referent in the line; the card 'Money has a clock.' / '72 ÷ your rate' reads cold: the ring beside it is tagged 'One lap = money doubled' within a second). (4) and (5) are kept as the payoff's own lines. Spoken hook is two short sentences, about 3.5 s.\n\nEMOTIONAL GOAL: quiet surprise, then competence ('I can do this in my head'). RE-HOOK near 35 s: the s5 opening 'Now give each one a thousand dollars and twenty-four years' reopens the question (what do the rates add up to?), paid at s6 with the 7.5x.\n\nACCURACY. Every figure is computed (research/figures.py). The rule is an estimate and the film says so: 'nearly exact around eight percent' (spoken), 'exact: 9.006 years' (on screen, s4), the footnote 'Estimate: 6% really takes 11.9 years' (s7). Balances are exact compound interest ($2,033, $4,049, $15,179); the 12% ring completes four laps by the rule at year 24 while the exact balance is $15,179, under the $16,000 a fourth doubling would give: the film never shows a $16k line and says 'over fifteen thousand'."
+  },
+  "target_duration_sec": 52.15,
+  "global_direction": {
+    "design_profile": "data-journalism-infographic",
+    "sound_design": "Dim ticking bed under the voice; a soft tick per ring quarter, a coin chime on every doubling, a low thud on the 7.5x; no whooshes.",
+    "pacing": "A visual change every 2-3 s; slow on 72 / 6 = 12, on the 24-year bars and on 7.5x; fast on the closing line."
+  },
+  "beats": [
+    {
+      "id": "s1",
+      "stage": "hook",
+      "story_function": "hook",
+      "purpose": "Ask the question, give the rule, and let the viewer watch one lap of money doubling.",
+      "viewer_takeaway": "Dividing 72 by an interest rate gives years to double; a lap of the ring is one doubling.",
+      "emotional_tone": "intrigue",
+      "target_duration_sec": 4.8,
+      "importance": "supporting",
+      "visual_concept": "A charcoal ring clock around a $1,000 coin completes one lap; the coin pops to $2,000.",
+      "claims": [
+        {
+          "text": "Years to double is about 72 divided by the interest rate.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "When will your money double? Divide seventy-two by your interest rate."
+    },
+    {
+      "id": "s2",
+      "stage": "stake",
+      "story_function": "context",
+      "purpose": "One worked rate: 72 / 6 = 12, the time of one lap.",
+      "viewer_takeaway": "At 6%, money doubles about every 12 years; I can do 72 / 6 in my head.",
+      "emotional_tone": "orientation",
+      "target_duration_sec": 7.42,
+      "importance": "anchor",
+      "visual_concept": "The equation builds beside a marigold ring; the year counter runs 0 to 12 and the coin doubles.",
+      "claims": [
+        {
+          "text": "At 6%, 72 / 6 = 12 years; the exact doubling time is 11.90 years.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "Earn six percent? Seventy-two divided by six is twelve. Your money doubles every twelve years."
+    },
+    {
+      "id": "s3",
+      "stage": "body",
+      "story_function": "mechanism",
+      "purpose": "Three rates side by side: 3% takes 24 years, 6% takes 12, 12% takes 6.",
+      "viewer_takeaway": "Double the rate and the wait is halved.",
+      "emotional_tone": "momentum",
+      "target_duration_sec": 6.0,
+      "importance": "supporting",
+      "visual_concept": "Three columns of ring, equation and result number; arrows x2 for rate and /2 for wait.",
+      "claims": [
+        {
+          "text": "72/3 = 24, 72/6 = 12, 72/12 = 6 years (exact 23.45, 11.90, 6.12).",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "Three percent? Twenty-four years. Twelve percent? Just six. Double the rate, halve the wait."
+    },
+    {
+      "id": "s4",
+      "stage": "body",
+      "story_function": "context",
+      "purpose": "Why 72: near-exact around 8% and divisible by 2, 3, 4, 6, 8, 9 and 12.",
+      "viewer_takeaway": "72 is chosen because the maths stays in whole years, and it is right at about 8%.",
+      "emotional_tone": "orientation",
+      "target_duration_sec": 8.25,
+      "importance": "supporting",
+      "visual_concept": "A ledger of seven rows lights one row per spoken divisor; the 8% row shows the exact 9.006 years.",
+      "claims": [
+        {
+          "text": "At 8%, the exact doubling time is 9.006 years against 72/8 = 9.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        },
+        {
+          "text": "72 divides evenly by 2, 3, 4, 6, 8, 9 and 12.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "Why seventy-two? It's nearly exact around eight percent, and it divides cleanly by two, three, four, six, eight, nine and twelve."
+    },
+    {
+      "id": "s5",
+      "stage": "payoff",
+      "story_function": "reveal",
+      "purpose": "$1,000 for 24 years at the three rates: one, two and four laps; the balances are $2,033, $4,049 and $15,179.",
+      "viewer_takeaway": "The 12% account ends far above the others because it doubles four times.",
+      "emotional_tone": "satisfaction",
+      "target_duration_sec": 12.27,
+      "importance": "anchor",
+      "visual_concept": "Three bars rise from a $0 baseline while three year-rings run their laps; the 12% bar towers.",
+      "claims": [
+        {
+          "text": "$1,000 at 3%, 6% and 12% for 24 years, compounded yearly, becomes $2,033, $4,049 and $15,179.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "Give each one a thousand dollars and twenty-four years. Three percent doubles once: two thousand. Six percent, twice: four thousand. Twelve percent, four times: over fifteen thousand."
+    },
+    {
+      "id": "s6",
+      "stage": "payoff",
+      "story_function": "reveal",
+      "purpose": "Four times the rate is four doublings against one, so over seven times the money (7.47x).",
+      "viewer_takeaway": "Doublings multiply, so rate and money are not proportional.",
+      "emotional_tone": "satisfaction",
+      "target_duration_sec": 6.08,
+      "importance": "supporting",
+      "visual_concept": "A bracket on the rate tags (x4) and one on the bar tops; 7.5x rolls up under four x2 badges against one.",
+      "claims": [
+        {
+          "text": "$15,179 / $2,033 = 7.47; 12% / 3% = 4.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "Four times the rate means four doublings, not one. Over seven times the money."
+    },
+    {
+      "id": "s7",
+      "stage": "loop",
+      "story_function": "resolution",
+      "purpose": "Close the loop: every interest rate is a clock, and 72 reads it.",
+      "viewer_takeaway": "A rate is a clock I can read in my head.",
+      "emotional_tone": "closure",
+      "target_duration_sec": 7.32,
+      "importance": "supporting",
+      "visual_concept": "The s1 layout returns: headline pair, ring and coin; footnote, the ask, and a hold.",
+      "claims": [
+        {
+          "text": "72 / rate is an estimate: exact at 6% is 11.90 years.",
+          "source": "research/figures.md (computed: FV = P(1+r)^n, years = ln 2 / ln(1+r), annual compounding)"
+        }
+      ],
+      "narration": "Every interest rate is a clock, and seventy-two tells you when your money doubles."
+    }
+  ]
+}

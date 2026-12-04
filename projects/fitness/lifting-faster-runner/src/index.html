@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Does Lifting Make Runners Faster?</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew long-form film. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #stage { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); font-family: 'Outfit', 'Inter', sans-serif; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="361.6">
+  <svg id="stage" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-film.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/sculpt.js"></script>
+<script src="_studio/kits/fitness/exercises.js"></script>
+<script src="_studio/kits/fitness/anatomy.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/library.js"></script>
+<script src="captions.js"></script>
+<script src="scenes.js"></script>
+<script src="lib.js"></script>
+<script src="ch1.js"></script>
+<script src="ch2.js"></script>
+<script src="ch3.js"></script>
+<script src="ch4.js"></script>
+<script src="ch5.js"></script>
+<script>
+/*
+ * Does Lifting Make Runners Faster? (long-form, landscape). Story: storyboard.json (signed, qa/story-review.json);
+ * claims: research/dossier.json (c1-c12). One chapter file per chapter (ch1.js ... ch5.js); shared helpers in lib.js.
+ * Figures: runner A (male Cobalt Sculpt, jog), runner B (the second runner, paler), a squatting Tibi in the gym
+ * (back-squat). 2D throughout: the film never mixes 2D and 3D. Devices from storyboard.json are drawn as SVG
+ * equivalents of the runtime devices (same job and timing), not the DOM components, which are unrendered on this host.
+ */
+Studio.build(function (tl, f, S) {
+  var K = S.kit.fitness, G = K.graphics, A = K.anatomy, P = K.palette;
+  var L = makeLib(S, tl, K, G, P);
+  var stage = document.getElementById('stage');
+  var SC = window.SCENES, D = f.duration, FLOOR = 560;
+  var CH = window.CH;
+
+  // ---- cues: snap to spoken words inside a scene, else a fraction of the scene
+  function cues(sid, spec) {
+    var t0 = SC[sid][0], t1 = SC[sid][1], d = t1 - t0, s = {};
+    Object.keys(spec).forEach(function (k) {
+      var e = spec[k];
+      if (typeof e === 'number') s[k] = t0 + e * d;
+      else s[k] = { say: e[0], within: [t0 - 0.05, t1 + 0.3], nth: e[2] || 1, fallback: t0 + e[1] * d };
+    });
+    return S.cues.fromWords(s);
+  }
+
+  // ---- layers
+  var bgL = L.g(stage);
+  var track = G.env.track(bgL, { w: 1280, h: 720, floor: FLOOR });
+  var gymL = L.g(stage, { opacity: 0 });
+  G.env.gym(gymL, { w: 1280, h: 720, floor: FLOOR, rackX: 1245, dumbbellX: 30 });
+  var plateL = L.g(stage, { opacity: 0 });
+  S.svg('rect', { x: 470, y: 56, width: 770, height: 510, rx: 30, fill: '#FFFFFF', stroke: P.paper2, 'stroke-width': 3 }, plateL);
+  var figL = L.g(stage);
+  var ui = L.g(stage);
+
+  // ---- figures
+  var wrapA = L.g(figL, { transform: 'translate(430 168) scale(0.7)' });
+  var TA = K.sculpt(wrapA, { gender: 'male', view: 'side', x: 0, floor: FLOOR, scale: 1.0 });
+  var jogA = K.exercise(TA, 'jog');
+  var wrapB = L.g(figL, { transform: 'translate(930 168) scale(0.7)', opacity: 0.0 });
+  var TB = K.sculpt(wrapB, { gender: 'male', view: 'side', x: 0, floor: FLOOR, scale: 1.0 });
+  var jogB = K.exercise(TB, 'jog');
+  var wrapS = L.g(figL, { transform: 'translate(300 0)', opacity: 0 });
+  var TS = K.sculpt(wrapS, { gender: 'male', view: 'side', x: 0, floor: FLOOR, scale: 1.0 });
+  var squat = K.exercise(TS, 'back-squat');
+
+  // the whole film is jogging on a moving track: A runs throughout (hidden in the gym), B only in the opening
+  jogA.run(tl, 0, D);
+  jogB.run(tl, 0.37, SC.s3[0] - 0.37);   // half a stride behind A so the two do not move in lockstep
+  track.scroll(tl, 0, D, jogA.speed);
+
+  var X = {
+    S: S, tl: tl, K: K, G: G, A: A, P: P, L: L, stage: stage, SC: SC, D: D, f: f, FLOOR: FLOOR, cues: cues, ui: ui,
+    wrapA: wrapA, wrapB: wrapB, wrapS: wrapS, TA: TA, TB: TB, TS: TS, squat: squat, jogA: jogA, jogB: jogB, plateL: plateL, gymL: gymL,
+    scene: function (sid, o) { return L.scene(ui, SC[sid][0], SC[sid][1], o); }
+  };
+
+  // ---- backgrounds and the panel follow the scene list
+  // panel on from s3 to the end; gym (squatting Tibi) in s4 and s13
+  L.fadeIn(plateL, SC.s3[0] + 0.1, 0.5);
+  function gymOn(sid) {
+    var a = SC[sid][0], b = SC[sid][1];
+    tl.fromTo(gymL, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, a);
+    tl.fromTo(wrapS, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, a);
+    tl.fromTo(wrapA, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, a);
+    tl.fromTo(gymL, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, b - 0.2);
+    tl.fromTo(wrapS, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, b - 0.2);
+    tl.fromTo(wrapA, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, b - 0.1);
+  }
+  gymOn('s4'); gymOn('s13');
+  // runner A slides left when the panel arrives, B leaves
+  tl.fromTo(wrapA, { attr: { transform: 'translate(430 168) scale(0.7)' } }, { attr: { transform: 'translate(250 0) scale(1)' }, duration: 0.7, ease: 'power3.inOut', immediateRender: false }, SC.s3[0]);
+  tl.fromTo(wrapB, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, SC.s3[0] - 0.05);
+  tl.fromTo(wrapB, { opacity: 0 }, { opacity: 0.62, duration: 0.5, immediateRender: false }, 0.45);
+
+  // ---- shared: the plan card (s5 and again, checked off, in s27)
+  X.planCard = function (g, x, y) {
+    var rows = [['1', 'What a stride asks of your leg'], ['2', 'What the trials found'], ['3', 'Which kind of lifting'], ['4', 'How far to trust it']];
+    L.card(g, { x: x, y: y, w: 640, h: 330, r: 26, stroke: P.cobalt, at: undefined });
+    var out = { rows: [], marks: [] };
+    rows.forEach(function (r, i) {
+      var yy = y + 50 + i * 68;
+      var row = L.g(g, { opacity: 0.28 });
+      S.svg('circle', { cx: x + 52, cy: yy, r: 24, fill: P.cobalt }, row);
+      L.txt(row, r[0], { x: x + 52, y: yy + 9, 'text-anchor': 'middle', 'font-family': L.F.head, 'font-weight': 800, 'font-size': 26, fill: P.paper });
+      L.txt(row, r[1], { x: x + 96, y: yy + 10, 'font-family': L.F.head, 'font-weight': 700, 'font-size': 32, fill: P.ink });
+      var mark = L.g(g, { opacity: 0 });
+      S.svg('path', { d: 'M' + (x + 590) + ' ' + yy + ' l12 13 l24 -28', fill: 'none', stroke: L.green, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, mark);
+      out.rows.push(row); out.marks.push(mark);
+    });
+    out.light = function (i, at) { tl.fromTo(out.rows[i], { opacity: 0.28 }, { opacity: 1, duration: 0.35, immediateRender: false }, at); };
+    out.check = function (i, at) { L.fadeIn(out.marks[i], at, 0.3); };
+    out.all = function (at) { out.rows.forEach(function (r) { tl.fromTo(r, { opacity: 0.28 }, { opacity: 1, duration: 0.3, immediateRender: false }, at); }); };
+    return out;
+  };
+
+  // ---- the chapters
+  CH.c1(X); CH.c2(X); CH.c3(X); CH.c4(X); CH.c5(X);
+
+  S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

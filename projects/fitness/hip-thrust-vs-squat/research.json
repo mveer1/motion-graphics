@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "topic_id": "hip-thrust-vs-squat",
+    "title": "Hip Thrust or Squat?",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 60,
+      "target": 45
+    },
+    "canonical_sources": [
+      {
+        "title": "Plotkin DL, Rodas MA, Vigotsky AD, et al. Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift. Front Physiol. 2023;14:1279170.",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37877099/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Do hip thrusts, which light up the glutes more, grow them more than back squats?",
+    "core_thesis": "Hip thrusts lit up the glutes more, but over nine weeks squats grew them about as much, and grew more thigh muscle: how hard a muscle lights up didn't predict how much it grew.",
+    "mental_model": "Two 3D Tibis stacked in portrait: a hip thrust on top, a back squat below, glutes glowing through the shorts in both. The glow is our own activation colour, so the twist lands on the film's own visual language: brighter glow, same growth. MRI-style result bars from the abstract close it.",
+    "key_takeaway": "Activation in one set didn't predict growth.",
+    "verified_claims": [
+      "In the first session, surface EMG of the gluteus maximus and medius was higher during the hip thrust than the squat at all measured sites.",
+      "34 untrained college-aged adults were randomised to hip thrust (18) or back squat (16) for 9 weeks with set volume equated.",
+      "MRI glute cross-sectional area grew similarly in both groups (between-group estimates near zero, wide CIs, modestly favouring the hip thrust).",
+      "The squat group grew more quadriceps (+3.6 cm2, CI 0.7 to 6.4) and adductors (+2.5 cm2, CI 1.2 to 3.9).",
+      "Higher first-session gluteal sEMG did not consistently predict gluteal hypertrophy."
+    ],
+    "anti_patterns": [
+      "That squats are better for glutes, or that hip thrusts are useless (similar growth; small, uncertain differences).",
+      "Any EMG or activation percentage, or that the colour intensity in the animation is measured EMG.",
+      "That the result holds for trained lifters (untrained only).",
+      "That EMG never relates to growth (one study, 'did not consistently predict')."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "semg",
+        "symbol_latex": "\\mathrm{sEMG}",
+        "name": "Surface EMG",
+        "type_or_domain": "measurement",
+        "role": "Electrical activity read by skin sensors"
+      },
+      {
+        "id": "mcsa",
+        "symbol_latex": "\\mathrm{mCSA}",
+        "name": "Muscle cross-sectional area",
+        "type_or_domain": "measurement",
+        "role": "Muscle size on MRI"
+      }
+    ],
+    "equations": [],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Train",
+        "mathematical_operation": "9 weeks, hip thrust or squat, equal sets",
+        "state_effect": "Training stimulus"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Activity",
+        "mathematical_operation": "First-session sEMG higher in the hip thrust",
+        "state_effect": "More glute activity"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Growth",
+        "mathematical_operation": "MRI after 9 weeks",
+        "state_effect": "Similar glute growth; more quads and adductors in squats"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "split-screen",
+      "abstract_concept": "Two lifts, same muscle",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "circle",
+        "rect"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "Hip thrust over squat, glutes glowing in both",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "growth-bars",
+      "abstract_concept": "Activity vs growth",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "path",
+        "circle",
+        "rect"
+      ],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "Activity meter vs equal growth bars",
+      "color_token": "gradient_error_coral"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.05,
+    "inter_scene_pause_sec": 0.5,
+    "phonetic_lexicon": [
+      {
+        "term": "MRI",
+        "phonetic_respelling": "M R I",
+        "rationale": "spell the acronym"
+      }
+    ]
+  }
+}

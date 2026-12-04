@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>bake-off diagram-stage</title>
+<link rel="stylesheet" href="_studio/studio-base.css"><link rel="stylesheet" href="_studio/styles/editorial-light.css">
+<style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}
+html,body{margin:0;background:var(--c-paper)}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--c-paper);color:var(--c-ink);font-family:'Inter', sans-serif}
+#root *{box-sizing:border-box}
+
+.bo-h{position:absolute;left:0;width:1280px;top:44px;text-align:center;font-family:'Playfair Display', serif;font-size:64px;line-height:1.04}
+svg.dg{position:absolute;left:0;top:0;width:1280px;height:720px}
+.bo-l{position:absolute;width:300px;text-align:center;font-size:27px;font-weight:700;line-height:1.15}
+.bo-fig{position:absolute;left:490px;top:300px;width:300px;text-align:center;font-family:'Playfair Display', serif;font-size:64px;color:var(--c-paper);line-height:1}
+.bo-fig small{display:block;font-family:'Inter', sans-serif;font-size:19px;font-weight:700;margin-top:4px}
+.bo-msg{position:absolute;left:0;width:1280px;bottom:42px;text-align:center;font-size:27px;color:var(--c-ink-2)}
+</style>
+<script src="_studio/vendor/gsap.min.js"></script></head>
+<body><div id="root" data-composition-id="root" data-format="landscape" data-width="1280" data-height="720" data-fps="30" data-duration="4.0">
+
+<div class="bo-h" id="h">Garbhodakasayi Narayana</div>
+<svg class="dg" viewBox="0 0 1280 720"><path class="cn" d="M250,420 Q445.0,220 640,330" fill="none" stroke="var(--c-ink)" stroke-width="5" stroke-linecap="round"/><path class="cn" d="M640,330 Q830.0,220 1020,450" fill="none" stroke="var(--c-ink)" stroke-width="5" stroke-linecap="round"/><g class="nd" id="nd0"><circle cx="250" cy="420" r="74" fill="var(--c-accent-2)" stroke="var(--c-ink)" stroke-width="5"/></g><g class="nd" id="nd1"><circle cx="640" cy="330" r="92" fill="var(--c-accent)" stroke="var(--c-ink)" stroke-width="5"/></g><g class="nd" id="nd2"><circle cx="1020" cy="450" r="74" fill="var(--c-accent-3)" stroke="var(--c-ink)" stroke-width="5"/></g><circle id="pk" r="13" fill="var(--c-ink)"/></svg>
+<div class="bo-fig" id="fig">Padma-Nabhi<small>Lotus rising from the navel of Narayana</small></div><div class="bo-l" id="lb0" style="left:100px;top:516px">Conch, discus, mace, lotus</div><div class="bo-l" id="lb1" style="left:490px;top:442px">Five-hooded Ananta Shesha</div><div class="bo-l" id="lb2" style="left:870px;top:546px">Chaturmukha Brahma above</div>
+<div class="bo-msg" id="msg">From endless Ananta Shesha reclines cloud-dark Narayana, raising a single radiant navel lotus that cradles four-faced Brahma.</div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script>Studio.build(function(tl,f,S){
+
+var P=[[250, 420], [640, 330], [1020, 450]];
+tl.fromTo('#h',{opacity:0,y:-20},{opacity:1,y:0,duration:.5,ease:'power3.out',immediateRender:true},0);
+document.querySelectorAll('.cn').forEach(function(p,i){var l=p.getTotalLength();tl.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:.8,ease:'power2.inOut',immediateRender:true},.5+i*.55);});
+tl.fromTo('.nd',{scale:0,transformOrigin:'center'},{scale:1,duration:.45,ease:'back.out(1.6)',stagger:.35,immediateRender:true,transformOrigin:'center center'},.3);
+tl.fromTo(['#lb0','#lb1','#lb2'],{opacity:0,y:10},{opacity:1,y:0,duration:.4,stagger:.35,immediateRender:true},.7);
+tl.fromTo('#fig',{opacity:0},{opacity:1,duration:.4,immediateRender:true},1.0);
+tl.fromTo('#pk',{attr:{cx:P[0][0],cy:P[0][1]},opacity:0},{attr:{cx:P[1][0],cy:P[1][1]-60},opacity:1,duration:.9,ease:'power2.inOut',immediateRender:true},1.5);
+tl.to('#pk',{attr:{cx:P[2][0],cy:P[2][1]},duration:.9,ease:'power2.inOut'},2.4);
+tl.fromTo('#msg',{opacity:0},{opacity:1,duration:.5,immediateRender:true},1.8);
+});</script></body></html>

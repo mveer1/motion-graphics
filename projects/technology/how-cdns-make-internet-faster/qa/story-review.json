@@ -1,0 +1,238 @@
+{
+  "rulebook_version": "1.5.0",
+  "at": "2026-11-30T20:00:00Z",
+  "iteration": 1,
+  "mode": "write (main session, following the story-writer rulebook inline; the subagent was not run)",
+  "verdict": "complete",
+  "verdict_conditions": "None open. Scene spans and beats are measured.",
+  "core_message": "The internet is slow because light needs time to travel; a CDN makes it fast by keeping copies in cities near you.",
+  "arc": "reel-loop",
+  "arc_shape": "hook (s1) > stake (s2) > body (s3 fix, s4 miss/hit) > payoff (s5) > loop (s6).",
+  "scope": {
+    "type": "short",
+    "budget": "one mechanism, about three new terms",
+    "mechanisms": [
+      "Serving from a nearby copy turns a long round trip into a short one."
+    ],
+    "new_terms": [
+      "CDN (card: content delivery network)",
+      "edge server (legend: a copy, in a city)",
+      "cache miss / cache hit (big MISS and HIT words)"
+    ],
+    "named_studies_or_events": [],
+    "citation_names_not_counted": [],
+    "within_budget": true,
+    "cut_or_split": [
+      "HTTP/3 and QUIC saving a round trip: cut (a second mechanism).",
+      "Cache expiry (TTL) and purging: cut (another film).",
+      "Named CDN vendors: cut."
+    ]
+  },
+  "goal": {
+    "aim": "saves and sends",
+    "platform": "instagram-reels",
+    "share_reason": "Sent to anyone who asks why a far-away site is slow.",
+    "trigger": "social currency",
+    "emotion": "an 'oh, that's clever'"
+  },
+  "hook": {
+    "chosen": "Light is too slow for the internet. So websites cheat.",
+    "formula": "counter-intuitive claim",
+    "card": "THE SPEED LIMIT · MUMBAI → NEW YORK with a running ms clock",
+    "gates": {
+      "truth": "pass",
+      "pull": "pass",
+      "clear": "pass"
+    },
+    "chosen_why": "A: the claim sounds wrong, the proof (a running clock on a moving packet) is on frame 1, and the last line takes it back. B is a stronger number but needs the viewer to know what a round trip is; C is a plain question with no picture.",
+    "directions": [
+      {
+        "id": "A",
+        "chosen": true,
+        "mechanism": "counterintuitive-claim",
+        "line": "Light is too slow for the internet. So websites cheat.",
+        "visual_event": "A light packet already crosses the cable while a ms clock counts to 61.",
+        "curiosity_gap": "How can light be too slow, and what is the cheat?",
+        "promise": "s3 and s4 show the cheat; s5 puts a number on it.",
+        "personality_moment": "'So websites cheat.' and the green copy that pops up on 'cheat'."
+      },
+      {
+        "id": "B",
+        "mechanism": "unexpected-fact",
+        "line": "Loading one page from New York takes at least a third of a second, and that is just physics.",
+        "visual_event": "A 368 ms stopwatch fills while three packets bounce.",
+        "curiosity_gap": "If it is physics, how is it ever fast?",
+        "promise": "The fix in s3 and s4.",
+        "personality_moment": "'just physics' delivered flat."
+      },
+      {
+        "id": "C",
+        "mechanism": "provocative-question",
+        "line": "Why does a site from the other side of the world open instantly?",
+        "visual_event": "A phone tap and a globe flash.",
+        "curiosity_gap": "It should be slow, so what is happening?",
+        "promise": "The copy next door.",
+        "personality_moment": "None until the last line."
+      }
+    ],
+    "alternatives": [
+      "Light takes 368 milliseconds to load a website. Too slow. (number-collapse, 55)",
+      "Your website is waiting on light. (20)",
+      "Why is light too slow for a website? (impossible-question, 35)"
+    ]
+  },
+  "personality": {
+    "id": "curious-wit",
+    "how": "dry claim in the hook, taken back in the last line; the green copy 'cheats' on frame 3 s."
+  },
+  "ending": {
+    "echo": "light",
+    "last_line": "You can't speed up light. So move the file next door.",
+    "takeaway": "The fix is distance, not speed.",
+    "callback": "Light, from the hook, is struck out and replaced by SAME CITY.",
+    "end_card": "No card: the resolved diagram holds with pings for 2.6 s."
+  },
+  "pace_map": [
+    {
+      "scene": "s1",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "hook"
+    },
+    {
+      "scene": "s2",
+      "pace": "slow",
+      "speed": 1.0,
+      "role": "the cost"
+    },
+    {
+      "scene": "s3",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "the fix"
+    },
+    {
+      "scene": "s4",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "miss and hit"
+    },
+    {
+      "scene": "s5",
+      "pace": "slow",
+      "speed": 1.0,
+      "role": "the number"
+    },
+    {
+      "scene": "s6",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "the loop line"
+    }
+  ],
+  "named_things": [
+    {
+      "thing": "CDN",
+      "named_in": "s3 narration and card",
+      "explained_by": "s3 card 'content delivery network' and the fan-out of copies"
+    },
+    {
+      "thing": "edge server",
+      "named_in": "s3 narration, EDGE labels",
+      "explained_by": "s3 legend 'a copy, in a city' and the green node beside you"
+    },
+    {
+      "thing": "origin",
+      "named_in": "s4 narration, ORIGIN label",
+      "explained_by": "the black server in New York from s1"
+    },
+    {
+      "thing": "cache miss / hit",
+      "named_in": "s4",
+      "explained_by": "the empty then full slot, MISS then HIT words"
+    },
+    {
+      "thing": "1 CONNECT, 2 SECURE, 3 REQUEST",
+      "named_in": "s2 ledger",
+      "explained_by": "each row is one 123 ms round trip, summed to 368 ms"
+    },
+    {
+      "thing": "5 ms",
+      "named_in": "s5",
+      "explained_by": "footnote: in-city round trip, typical"
+    }
+  ],
+  "packaging": {
+    "title": "How CDNs make the internet faster",
+    "cover": {
+      "scene": "s4",
+      "at_sec": 29.6,
+      "text": "MISS then HIT"
+    },
+    "search_phrase": "how CDN works",
+    "caption_first_line": "Light is too slow for the internet, so websites cheat: they keep a copy next door.",
+    "chapters": [],
+    "disclosure": [
+      "synthetic narration (Kokoro); label as AI-generated audio where a platform or the EU AI Act asks"
+    ],
+    "next_film": "Why HTTP/3 saves a round trip (technology, short)"
+  },
+  "checklist": {
+    "1": "pass",
+    "2": "pass",
+    "3": "pass",
+    "4": "pass",
+    "5": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "pass",
+    "10": "pass",
+    "11": "pass",
+    "12": "pass",
+    "13": "pass",
+    "14": "pass",
+    "15": "pass",
+    "16": "pass",
+    "17": "pass",
+    "18": "pass",
+    "19": "pass",
+    "20": "pass",
+    "21": "pass",
+    "22": "pass",
+    "23": "pass",
+    "24": "pass",
+    "25": "pass",
+    "26": "pass",
+    "27": "pass",
+    "28": "pass",
+    "29": "pass",
+    "30": "pass",
+    "31": "pass"
+  },
+  "waivers": [
+    {
+      "rule": "hook score",
+      "scene": "s1",
+      "reason": "The hook lint scores 20/100 on the spoken line; the number sits on the card at frame 1 and the line is a deliberate claim that sounds wrong."
+    }
+  ],
+  "research_requests": [],
+  "brief_issues": [],
+  "handoffs": {
+    "voice_director": {
+      "respell": [
+        "CDN -> IPA [CDN](/ˌsiːdiːˈɛn/), captions patched by qa/fix_captions.py"
+      ],
+      "preset": "am_adam at 1.05, per-scene speeds in src/narration.json"
+    },
+    "creative_director": {
+      "anchor_beat": "s4"
+    }
+  },
+  "signed": {
+    "beatmap.json": "28a4abff55879e65e9a7f0e967000e33a3639b701034a699561dcfe34dfb1df3",
+    "storyboard.json": "62786407b54184643b4f957bb42d7fd8b83aa15b558e12f8fa5b11c947b876a9",
+    "src/narration.json": "26f3d0ab4d6523b7c73a3bdb6ecd54ff28e767fd665f277f1d028f5055449385"
+  }
+}

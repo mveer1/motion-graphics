@@ -1,0 +1,120 @@
+{
+  "project": "how-muscles-grow",
+  "reviewer": "Claude (main session), frames inspected from out/how-muscles-grow-landscape.mp4 v3",
+  "reviewed_on": "2026-11-08",
+  "renders_reviewed": [
+    "projects/how-muscles-grow/renders/landscape/final.mp4 (v3, 2026-11-08)"
+  ],
+  "criteria": [
+    {
+      "id": "visual_hierarchy",
+      "question": "One clear focal point per beat; reading order is obvious.",
+      "score": 4,
+      "notes": "One hero per beat: Tibi in the gym, then the lab panel with a single plate, flow, chart or week track.",
+      "evidence": [
+        "v3 frames 5 s, 38 s, 72 s, 90 s"
+      ]
+    },
+    {
+      "id": "typography",
+      "question": "Type roles are consistent; sizes respect the floor; no orphans or awkward breaks.",
+      "score": 4,
+      "notes": "Outfit/Inter/JetBrains Mono roles hold; source chips at 12-13 px mono are small but over the floor; no orphans.",
+      "evidence": [
+        "v3 38 s, 72 s"
+      ]
+    },
+    {
+      "id": "composition",
+      "question": "Layouts are intentional in every format (not stretched or cropped landscape).",
+      "score": 4,
+      "notes": "Landscape only (mid-form, one format). Tibi left third plus a right panel; caption lane kept clear of content.",
+      "evidence": [
+        "contact sheet v2"
+      ]
+    },
+    {
+      "id": "pacing",
+      "question": "Holds match reading time; rhythm varies; nothing drags or rushes.",
+      "score": 4,
+      "notes": "Beats every 1-2.5 s (template gap rule passes); s3 and s5 slow by design; end hold about 6 s with the sting.",
+      "evidence": [
+        "studio.py validate: no gap warnings"
+      ]
+    },
+    {
+      "id": "readability",
+      "question": "All text is legible at delivery size with sufficient contrast.",
+      "score": 4,
+      "notes": "All cards legible at 1280x720; source chips readable at full size, small on a phone.",
+      "evidence": [
+        "v2 frames 50.5 s, 76.5 s"
+      ]
+    },
+    {
+      "id": "colour_and_style",
+      "question": "Palette and texture follow the chosen style system and direction.",
+      "score": 5,
+      "notes": "sinew-lab palette throughout; coral only for muscle, emerald for evidence, cobalt for building.",
+      "evidence": [
+        "all frames"
+      ]
+    },
+    {
+      "id": "transitions",
+      "question": "Each transition carries meaning or continuity; none are decorative filler.",
+      "score": 4,
+      "notes": "Glass-body reveal and lens line carry continuity into the lab; one 0.6 s cross-dissolve gym to lab with brief overlap.",
+      "evidence": [
+        "v1 10.5 s frame"
+      ]
+    },
+    {
+      "id": "visual_language",
+      "question": "Motion vocabulary is consistent across scenes.",
+      "score": 5,
+      "notes": "One vocabulary: callouts, lower thirds, badges and source chips used the same way in every scene.",
+      "evidence": [
+        "all frames"
+      ]
+    },
+    {
+      "id": "no_filler_motion",
+      "question": "No repetitive looping filler or motion without purpose.",
+      "score": 4,
+      "notes": "Tibi curls throughout; repetitive across 90 s but tied to the subject (the curl is the film's example).",
+      "evidence": [
+        "contact sheets"
+      ]
+    },
+    {
+      "id": "no_dead_time",
+      "question": "No unintended static stretches; intentional holds are marked.",
+      "score": 4,
+      "notes": "No static stretch over 2.5 s planned; s3 first second after the flow appears is sparse.",
+      "evidence": [
+        "storyboard beats"
+      ]
+    },
+    {
+      "id": "no_collisions",
+      "question": "No accidental overlaps, clipping or safe-area violations.",
+      "score": 4,
+      "notes": "v1 collisions fixed (chart labels, see-saw, hook rack); v3 clean at the checked frames.",
+      "evidence": [
+        "v1/v2/v3 frames"
+      ]
+    },
+    {
+      "id": "arc",
+      "question": "Clear opening, progression and ending; the last frame holds long enough; the value claim lands by scene 2 and the film survives the delete test (docs/short-form-lessons.md).",
+      "score": 4,
+      "notes": "Myth hook, scale dive, signal, catch, weeks, return to the hook word; the last frame holds for about 4 s.",
+      "evidence": [
+        "qa/story-review.json"
+      ]
+    }
+  ],
+  "verdict": null,
+  "pass_rule": "Every criterion scored 1-5 with evidence (frame or contact-sheet paths); all >= 3 and mean >= 3.5."
+}

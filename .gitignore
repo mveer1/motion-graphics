@@ -65,14 +65,10 @@ snapshots/
 **/.render.hf-transaction*
 
 # --- Render Outputs & Ephemeral Media (Domain 5 Placement Policy) ---
-# Video and synthesized audio renders are ephemeral build outputs.
-*.mp4
-*.mov
-*.webm
-*.avi
-*.mkv
-# Renders, narration audio and QA frames live inside projects/, which is ignored as a whole (see
-# "Personal content" below), so they need no rules of their own.
+# Test scratch outputs and historical/archived renders stay ignored; active out/, projects/, and assets/audio/ are tracked.
+out/storytelling/
+out/**/archive/
+projects/**/renders/history/
 tests/_work/
 tests/sfx_test/
 tests/*.wav
@@ -127,23 +123,12 @@ reference/design-dna/
 reference/design-kb/
 
 # ==============================================================================
-# Personal content (produced with the tool, not part of it)
+# Personal content
 # ==============================================================================
 
-# Policy: git holds the tool (runtime, scripts, specs, catalogue, templates, skills, tests),
-# reference material, design assets and sample videos. It never holds a project, a series, a
-# finished file in out/, or a prompt file, and there is no exception for a "sample" or
-# "fixture" project. Each folder keeps a .gitkeep so a fresh clone has it.
-
-# --- Your films: projects/<slug>/, series/<slug>/ and finished files in out/ ---
-projects/*
-!projects/.gitkeep
-
+# --- Series: series/<slug>/ ---
 series/*
 !series/.gitkeep
-
-out/*
-!out/.gitkeep
 
 # --- Prompt files: briefs and mission prompts written for an agent ---
 # They hold personal instructions, not tool code. Keep new ones in prompts/.
@@ -157,10 +142,9 @@ out/*
 # catalogue/data/ and catalogue/schemas/ are the tool's component library and stay tracked.
 catalogue/project-progress.md
 
-# --- Your asset library and downloaded media (provenance, third-party licences) ---
+# --- Your asset library (provenance, third-party licences) ---
 assets/library/*
 !assets/library/.gitkeep
-assets/audio/
 
 # --- Local agent / editor state ---
 .claude/settings.local.json

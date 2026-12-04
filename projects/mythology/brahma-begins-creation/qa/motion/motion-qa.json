@@ -1,0 +1,589 @@
+{
+  "spec_version": 1,
+  "target": {
+    "kind": "project",
+    "path": "projects/mythology/brahma-begins-creation",
+    "slug": "brahma-begins-creation",
+    "format": "portrait",
+    "sha256": "df7312fde449e8bfc0aabc6e0f5bcb86dc98dc0424dd861fdf36fd6c5e7c6d8d"
+  },
+  "generated_at": "2026-12-03T05:05:45+00:00",
+  "tool": {
+    "name": "motion-qa",
+    "version": "1.0",
+    "host": "darwin"
+  },
+  "expectations": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_sec": 94.82,
+    "audio": true
+  },
+  "checks_run": [
+    {
+      "id": "dom-probe",
+      "status": "ran",
+      "reason": "16 samples",
+      "elapsed_sec": 1.92
+    },
+    {
+      "id": "composition-lint",
+      "status": "ran"
+    },
+    {
+      "id": "tween-probe",
+      "status": "ran",
+      "reason": "1797 tweens",
+      "elapsed_sec": 0.74
+    },
+    {
+      "id": "narration-gaps",
+      "status": "ran"
+    },
+    {
+      "id": "tween-summary",
+      "status": "ran",
+      "reason": "{\"tweens\": 1797, \"entrances\": 144, \"exits\": 105, \"entrance_eases\": {\"none\": 103, \"power2.out\": 20, \"power3.out\": 14, \"power1.out\": 3, \"power2.inOut\": 1, \"back.out(1.2)\": 1, \"back.out(1.5)\": 1, \"back.out(2)\": 1}}"
+    },
+    {
+      "id": "video-decode",
+      "status": "ran",
+      "elapsed_sec": 1.26
+    },
+    {
+      "id": "spec-compliance",
+      "status": "ran"
+    },
+    {
+      "id": "black-and-flat-frames",
+      "status": "ran"
+    },
+    {
+      "id": "static-holds",
+      "status": "ran"
+    },
+    {
+      "id": "repeated-composition",
+      "status": "ran"
+    },
+    {
+      "id": "transition-variety",
+      "status": "ran"
+    },
+    {
+      "id": "scene-durations",
+      "status": "ran"
+    },
+    {
+      "id": "audio-levels",
+      "status": "ran",
+      "elapsed_sec": 0.44
+    },
+    {
+      "id": "audio-cut-alignment",
+      "status": "skipped",
+      "reason": "not implemented: no onset detector is wired in (hyperframes audio could supply onsets)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "platform-ui-zone",
+      "class": "measured",
+      "severity": "note",
+      "message": "8 text item(s) reach the top band that reel apps cover with their own interface (deepest: 'SB 3.8.17-22 \u00b7 SB 2.9.6' at 11.0% against the 12.0% reference line). Reference margins, not certified.",
+      "evidence": {
+        "zone": "top",
+        "count": 8,
+        "reference_line": 0.12,
+        "deepest_reach": 0.11,
+        "examples": [
+          "As told in",
+          "VISHNU PURANA \u00b7 BOOK I CH. 2",
+          "HIRANYAGARBHA \u00b7 BRAHMANDA",
+          "Garbhodakasayi"
+        ]
+      },
+      "t_sec": 4.072,
+      "beat": "s1",
+      "suggestion": "a caption band that ends below the reference line can sit under the app's caption and handle; keep key words above it for reel delivery. Ignore for a landscape-first film."
+    },
+    {
+      "id": "text-echoes-narration",
+      "class": "measured",
+      "severity": "warn",
+      "message": "on-screen text in s2 repeats 73% of its own words from the narration",
+      "evidence": {
+        "scene": "s2"
+      },
+      "beat": "s2",
+      "suggestion": "show what is said instead of captioning it, unless this is a caption band",
+      "waived_by": {
+        "intent": "capability:caption-band",
+        "source": "runtime"
+      }
+    },
+    {
+      "id": "text-echoes-narration",
+      "class": "measured",
+      "severity": "warn",
+      "message": "on-screen text in s7 repeats 75% of its own words from the narration",
+      "evidence": {
+        "scene": "s7"
+      },
+      "beat": "s7",
+      "suggestion": "show what is said instead of captioning it, unless this is a caption band"
+    },
+    {
+      "id": "ease-monotony",
+      "class": "measured",
+      "severity": "note",
+      "message": "1 scene(s) put 75% or more of their distinct entrance recipes on one ease (s3: 4 of 5 on power2.out). Entrance ease carries tone: confident, dreamy and playful are different eases.",
+      "evidence": {
+        "scenes": [
+          "s3"
+        ],
+        "threshold_share": 0.75,
+        "min_recipes": 4
+      },
+      "suggestion": "thresholds are adopted from HyperFrames motion-principles and calibrated on three films only; read the timeline before acting"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "2.1s of slow drift (per-frame change tiny, but the picture moves: lag energy 0.91)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.906,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.04,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        4.267,
+        6.367
+      ],
+      "beat": "s1"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "2.1s of slow drift (per-frame change tiny, but the picture moves: lag energy 0.97)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.965,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.037,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        7.6,
+        9.667
+      ],
+      "beat": "s1"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "3.7s of slow drift (per-frame change tiny, but the picture moves: lag energy 1.00)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 1.005,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.065,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        23.633,
+        27.3
+      ],
+      "beat": "s3"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "2.1s of slow drift (per-frame change tiny, but the picture moves: lag energy 1.06)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 1.057,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.022,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        30.833,
+        32.967
+      ],
+      "beat": "s3"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "only 3% of the frame changes for 2.83s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.681,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.032,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        34.367,
+        37.2
+      ],
+      "beat": "s4",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "3.3s of slow drift (per-frame change tiny, but the picture moves: lag energy 0.83)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.826,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.02,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        39.4,
+        42.667
+      ],
+      "beat": "s4"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "picture low-energy for 1.37s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.516,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.008,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        44.733,
+        46.1
+      ],
+      "beat": "s4",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "only 2% of the frame changes for 1.47s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.321,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.023,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        49.767,
+        51.233
+      ],
+      "beat": "s5",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "picture frozen for 1.40s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.231,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.01,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        51.3,
+        52.7
+      ],
+      "beat": "s5",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "2.0s of slow drift (per-frame change tiny, but the picture moves: lag energy 0.90)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.9,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.021,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        58.967,
+        61.0
+      ],
+      "beat": "s6"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "only 6% of the frame changes for 7.90s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.588,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.057,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        63.5,
+        71.4
+      ],
+      "beat": "s6",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "7.9s of slow drift (per-frame change tiny, but the picture moves: lag energy 0.80)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.802,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.055,
+        "localized_at": 0.02,
+        "limit_sec": 3.0,
+        "limit_from": "style template mythic-tale",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        86.967,
+        94.833
+      ],
+      "beat": "s8"
+    },
+    {
+      "id": "repeat-composition",
+      "class": "measured",
+      "severity": "warn",
+      "message": "7 of 8 scenes share one composition (s1, s2, s3, s4, s5, s7, s8)",
+      "evidence": {
+        "ink_map_distance_below": 0.05,
+        "calibration": "re-skin control 0.023, unrelated layouts >= 0.15"
+      },
+      "suggestion": "vary hero position, scale and structure, or declare the repetition as a deliberate system"
+    },
+    {
+      "id": "end-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "the picture is unchanged for the last 7.8s",
+      "evidence": {
+        "threshold_sec": 1.4,
+        "source": "Motionmaxxing G3, adopted-unverified"
+      }
+    },
+    {
+      "id": "motion-energy",
+      "class": "measured",
+      "severity": "note",
+      "message": "median frame-to-frame luma change 0.101/255, 80% of frames static, median shot 47.417s",
+      "evidence": {
+        "motion_mean_luma_diff": 0.459,
+        "motion_median": 0.101,
+        "motion_p90": 0.85,
+        "static_share": 0.8041,
+        "cut_count": 1,
+        "cuts_per_min": 0.63
+      }
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s1: does the picture show 'Warm oil lamp flickers over cream rag paper, indigo Pattachitra border draws round the edg' and does it deliver 'Set the storyteller's lamp-lit shrine frame, attribute the Bhagavata Purana in the first b'?",
+      "range_sec": [
+        0.0,
+        10.18
+      ],
+      "beat": "s1"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s2: does the picture show 'Overhead paper diorama builds a tri-stranded mandala (ivory Sattva, vermilion Rajas, charc' and does it deliver 'Present the Vishnu Purana 1.2 mechanism: unmanifest Pradhana stirred into the three gunas '?",
+      "range_sec": [
+        10.18,
+        22.715
+      ],
+      "beat": "s2"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s3: does the picture show 'FX.containerTransform expands the condensed seed into Manaku's c. 1740 Hiranyagarbha plate' and does it deliver 'Morph the gathered elements into the Golden Cosmic Egg (Hiranyagarbha / Brahmanda) rocking'?",
+      "range_sec": [
+        22.715,
+        33.483
+      ],
+      "beat": "s3"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s4: does the picture show 'Custom illustrated SVG figure of four-armed cloud-dark Narayana (conch, discus, mace, lotu' and does it deliver 'Re-hook at ~39s with Garbhodakasayi Narayana reclining upon coiled five-hooded Ananta Shes'?",
+      "range_sec": [
+        33.483,
+        46.8
+      ],
+      "beat": "s4"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s5: does the picture show 'Close-up of four-faced Brahma framed beside Cleveland Museum of Art's Chola bronze sculptu' and does it deliver 'Show how looking out across East, South, West, and North gave Brahma four faces (Chaturmuk'?",
+      "range_sec": [
+        46.8,
+        58.662
+      ],
+      "beat": "s5"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s6: does the picture show 'Layered depth ridges of the hollow lotus stalk occupy the left shaft as camera tracks Brah' and does it deliver 'Re-hook #2: Brahma descends inside the lotus stem for 100 celestial years, fails outwardly'?",
+      "range_sec": [
+        58.662,
+        72.197
+      ],
+      "beat": "s6"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s7: does the picture show 'C.splitStage pairs historical museum plates (Orchha 17th c. Bir Singh Dev palace mural + C' and does it deliver 'Illumined by tapas, Brahma returns to shape the cosmic lotus into three planetary realms a'?",
+      "range_sec": [
+        72.197,
+        83.885
+      ],
+      "beat": "s7"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s8: does the picture show 'Camera pulls smoothly back out to the full Pattachitra border and parted Kaavad doors surr' and does it deliver 'Deliver the attributed philosophical lesson cleanly, pull back symmetrically to the openin'?",
+      "range_sec": [
+        83.885,
+        94.82
+      ],
+      "beat": "s8"
+    }
+  ],
+  "summary": {
+    "objective_failures": 0,
+    "measured_warnings": 2,
+    "judgment_questions": 8,
+    "waived": 1,
+    "technical_pass": true
+  },
+  "artifacts": {
+    "scene_sheet": "projects/mythology/brahma-begins-creation/qa/motion/scene-sheet.jpg",
+    "seams": "projects/mythology/brahma-begins-creation/qa/motion/seams.jpg",
+    "critique_template": "projects/mythology/brahma-begins-creation/qa/motion/critique.template.json"
+  },
+  "critique_prompts": [
+    "Describe each frame on the scene sheet in one sentence before judging: what is on screen, what is the hero, would it pass as a slide?",
+    "Does each beat make the viewer see the idea, or only read a description of it? Name the visual event that carries it.",
+    "Is emphasis spent or spread? Which beat is the point of the film, and does it get the hardest visual work?",
+    "At each seam (seams.jpg): what carries the eye across the transition (shape, position, colour, motion)? Is the transition motivated or decorative?",
+    "Is stillness anywhere designed (a reason you can state) or accidental? Is any motion decoration with no job?",
+    "Does the sound support pacing, with silence before what matters? (listen; the audio-cut-alignment check did not run)",
+    "Does the ending feel designed, and does it end smaller or quieter than it began?"
+  ]
+}

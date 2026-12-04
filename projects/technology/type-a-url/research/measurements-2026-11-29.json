@@ -1,0 +1,25 @@
+{
+  "what": "DNS round-trip times measured with dig 9.10.6 from one laptop on one home network, 2026-11-29 evening (IST). Directional, not a survey: one machine, one network, one evening. Raw scripts sit beside this file.",
+  "query": "www.example.com A, +norec (iterative) unless noted",
+  "stops_ms_median_of_12": {
+    "resolver_1.1.1.1_answer_from_cache": 18.5,
+    "root_k.root-servers.net": 19.5,
+    "tld_a.gtld-servers.net": 26.5,
+    "authoritative_hera.ns.cloudflare.com": 21
+  },
+  "displayed_rounding": {"resolver": 19, "root": 20, "tld": 27, "authoritative": 21, "sum": 87},
+  "root_letters_ms_median_of_7": {
+    "a": 120, "b": 55, "c": 147, "d": 19, "e": 20, "f": 22, "g": 118, "h": 148.5,
+    "i": 156, "j": 27, "k": 20, "l": 55, "m": 18
+  },
+  "root_letters_summary": {"fastest": 18, "slowest": 156, "median": 55},
+  "ttl_seconds_observed": {
+    "root_answer_for_com_NS": 172800,
+    "tld_answer_for_example.com_NS": 172800,
+    "authoritative_answer_www.example.com_A": 300,
+    "same_record_from_public_resolvers_remaining": {"1.1.1.1": 134, "9.9.9.9": 123, "8.8.8.8": 300}
+  },
+  "root_priming_ns_ttl_remaining_seen": 513542,
+  "answer_seen": "www.example.com A 104.20.23.154 and 172.66.147.243 (hosted by a CDN; may change)",
+  "cold_walk_from_laptop_random_servers_total_ms": {"runs": 10, "median": 219, "min": 111, "max": 386, "note": "dig +trace picks servers at random and walks from the laptop; a resolver would not. Not used in the film."}
+}

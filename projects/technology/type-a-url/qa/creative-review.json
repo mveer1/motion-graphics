@@ -1,0 +1,173 @@
+{
+  "project": "type-a-url",
+  "reviewer": "Claude (main session, from frames and QA numbers only)",
+  "reviewed_on": "2026-11-30",
+  "renders_reviewed": [
+    "renders/landscape/final.mp4"
+  ],
+  "criteria": [
+    {
+      "id": "visual_hierarchy",
+      "question": "One clear focal point per beat; reading order is obvious.",
+      "score": 4,
+      "notes": "One chain reused for every scene; counter and dialogue line give a clear reading order. Frame 50.4 s: sum text near the root label.",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "typography",
+      "question": "Type roles are consistent; sizes respect the floor; no orphans or awkward breaks.",
+      "score": 4,
+      "notes": "Playfair/Inter/JetBrains Mono roles consistent; most labels 21 px or more; note text at 18.7 px is the floor.",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "composition",
+      "question": "Layouts are intentional in every format (not stretched or cropped landscape).",
+      "score": 3,
+      "notes": "Landscape-composed, but low occupancy at 5.8, 15.4, 28, 39 s (23-29%) and 110 s (10%); s2/s4/s5/s7-s9 are a pile of rounded cards (motion-qa).",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "pacing",
+      "question": "Holds match reading time; rhythm varies; nothing drags or rushes.",
+      "score": 3,
+      "notes": "Static holds of 2.5-3.3 s under speech at 3.3, 49.8, 83.4 and 88.4 s; otherwise an event every 2-2.5 s.",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "readability",
+      "question": "All text is legible at delivery size with sufficient contrast.",
+      "score": 3,
+      "notes": "Captions and labels read; motion-qa flags 'skipped' and 'still fresh' contrast and 'timer 0 s' collision at 92.9 s. Not fixed.",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "colour_and_style",
+      "question": "Palette and texture follow the chosen style system and direction.",
+      "score": 4,
+      "notes": "editorial-light tokens only: blue live path, vermilion cost, marigold timers.",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "transitions",
+      "question": "Each transition carries meaning or continuity; none are decorative filler.",
+      "score": 4,
+      "notes": "Camera transitions carry meaning: zoom-through into the counter (s5 to s6), push-through into the timer (s6 to s7), pan right into the chain (s2 to s3), container transforms for the IP and TTL cards. motion-qa still counts 'cut' at 9 of 9 boundaries (its detector does not see zoom/pan).",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "visual_language",
+      "question": "Motion vocabulary is consistent across scenes.",
+      "score": 4,
+      "notes": "Packet, lit node, counter roll and note pop recur in every walk scene.",
+      "evidence": [
+        "qa/snap/a-d contact sheets",
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "no_filler_motion",
+      "question": "No repetitive looping filler or motion without purpose.",
+      "score": 3,
+      "notes": "Judged from snapshots and motion-qa numbers only; not watched or listened to.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "no_dead_time",
+      "question": "No unintended static stretches; intentional holds are marked.",
+      "score": 3,
+      "notes": "Judged from snapshots and motion-qa numbers only; not watched or listened to.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "no_collisions",
+      "question": "No accidental overlaps, clipping or safe-area violations.",
+      "score": 3,
+      "notes": "Judged from snapshots and motion-qa numbers only; not watched or listened to.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "arc",
+      "question": "Clear opening, progression and ending; the last frame holds long enough; the value claim lands by scene 2 and the film survives the delete test (docs/short-form-lessons.md).",
+      "score": 3,
+      "notes": "Judged from snapshots and motion-qa numbers only; not watched or listened to.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "hook_and_personality",
+      "question": "The opening is specific, creates a curiosity gap and is backed by a visual event; the narrator, character, camera and sound share one recognisable personality; the payoff keeps the promise and nothing is clickbait or fabricated (rubric: docs/personality-and-hooks.md).",
+      "score": 4,
+      "notes": "Frame 1: address bar already typing, card building, 0 ms counter up (snapshots 0.5-3 s).",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "composition_variety",
+      "question": "Composition archetype, subject placement and shot size change where the story changes; no single layout carries the film; the character appears only where it contributes (evidence: studio.py direction, motion-qa direction findings).",
+      "score": 3,
+      "notes": "Judged from snapshots and motion-qa numbers only; not watched or listened to.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "camera_and_transitions",
+      "question": "Camera moves are chosen (a push-in on a detail, a track on a mover) and static shots are deliberate; each transition keeps conceptual continuity; none is decoration; no whoosh on educational dissolves.",
+      "score": 4,
+      "notes": "Zoom-through, pan and push-through hand-offs seen mid-transition at 7.4 and 17.6 s.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "mechanism_shown",
+      "question": "Where a mechanism is explained, the process itself is animated state by state, not a labelled picture; motion is meaning, not particles or glow; one scene carries one primary idea.",
+      "score": 4,
+      "notes": "The walk runs on one persistent chain with measured ms per stop; the repeat runs dim skipped stops.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "ending_and_share",
+      "question": "A memorable takeaway, a callback to the opening where fitting, readable references and credits, a branded end card; the viewer leaves with something worth sending.",
+      "score": 4,
+      "notes": "Bookend: the address bar returns resolved, holds 2.8 s (111.9 s frame). No ask.",
+      "evidence": [
+        "qa/motion/motion-qa.json"
+      ]
+    }
+  ],
+  "verdict": null,
+  "pass_rule": "Every criterion scored 1-5 with evidence (frame or contact-sheet paths); all >= 3 and mean >= 3.5."
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>bake-off archive-document</title>
+<link rel="stylesheet" href="_studio/studio-base.css"><link rel="stylesheet" href="_studio/styles/archival.css">
+<style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}
+html,body{margin:0;background:var(--c-paper)}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--c-paper);color:var(--c-ink);font-family:'EB Garamond', sans-serif}
+#root *{box-sizing:border-box}
+
+.bo-tbl{position:absolute;inset:0;background:var(--c-paper-2)}
+#stage{position:absolute;inset:0;transform-origin:40% 50%}
+.bo-sheet{position:absolute;left:96px;top:56px;width:640px;height:610px;background:var(--c-paper);transform:rotate(-1.6deg);box-shadow:0 14px 38px rgba(40,30,15,.35);padding:42px 52px}
+.bo-sheet h1{font-family:'EB Garamond', sans-serif;font-size:52px;line-height:1.05;font-weight:500;margin:0 0 20px;border-bottom:2px solid var(--c-ink);padding-bottom:16px}
+.bo-sheet p{font-family:'IBM Plex Mono', monospace;font-size:22px;line-height:1.45;margin:0 0 14px}
+.bo-sheet .f{font-family:'IBM Plex Mono', monospace;font-size:64px;color:var(--c-accent);margin:16px 0 0;font-weight:600}
+.bo-stamp{position:absolute;left:520px;top:548px;padding:6px 16px;border:5px solid var(--c-accent);color:var(--c-accent);font-family:'IBM Plex Mono', monospace;font-size:30px;font-weight:700;transform:rotate(-12deg);letter-spacing:.12em;text-transform:uppercase}
+.bo-photo{position:absolute;left:800px;top:120px;width:380px;height:300px;background:linear-gradient(135deg,#9d8f72,#52483a);border:14px solid var(--c-paper);box-shadow:0 10px 26px rgba(40,30,15,.35);transform:rotate(2.4deg)}
+.bo-photo i{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(30,20,10,.55) 1.6px,transparent 2.2px);background-size:9px 9px}
+.bo-cap{position:absolute;left:800px;top:440px;width:380px;font-family:'IBM Plex Mono', monospace;font-size:21px;line-height:1.35;transform:rotate(2.4deg)}
+.bo-grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;background-image:radial-gradient(rgba(60,40,20,.8) .7px,transparent .8px);background-size:4px 4px}
+</style>
+<script src="_studio/vendor/gsap.min.js"></script></head>
+<body><div id="root" data-composition-id="root" data-format="landscape" data-width="1280" data-height="720" data-fps="30" data-duration="4.0">
+
+<div class="bo-tbl"></div><div id="stage">
+<div class="bo-sheet" id="sheet"><h1>Garbhodakasayi Narayana</h1><p>From endless Ananta Shesha reclines cloud-dark Narayana, raising a single radiant navel lotus that cradles four-faced Brahma.</p><p>Conch, discus, mace, lotus</p><p>Five-hooded Ananta Shesha</p><div class="f">Padma-Nabhi</div><p>Lotus rising from the navel of Narayana</p></div>
+<div class="bo-stamp" id="stamp">WARM LAMP-LIT </div>
+<div class="bo-photo" id="photo"><i></i></div><div class="bo-cap" id="cap">Chaturmukha Brahma above</div></div><div class="bo-grain"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script>Studio.build(function(tl,f,S){
+
+tl.fromTo('#stage',{scale:1},{scale:1.05,duration:4,ease:'sine.inOut',immediateRender:true},0);
+tl.fromTo('#sheet',{y:60,opacity:0},{y:0,opacity:1,duration:1.1,ease:'power2.out',immediateRender:true},0);
+tl.fromTo('#photo',{x:80,opacity:0},{x:0,opacity:1,duration:1.1,ease:'power2.out',immediateRender:true},.5);
+tl.fromTo('#cap',{opacity:0},{opacity:1,duration:.8,immediateRender:true},1.2);
+tl.fromTo('#stamp',{scale:2.4,opacity:0,rotation:-24},{scale:1,opacity:1,rotation:-12,duration:.28,ease:'power4.in',immediateRender:true},1.9);
+});</script></body></html>

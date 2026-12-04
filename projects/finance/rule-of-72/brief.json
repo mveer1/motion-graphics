@@ -1,0 +1,133 @@
+{
+  "spec_version": 1,
+  "slug": "rule-of-72",
+  "title": "The Rule of 72",
+  "categories": [
+    "finance",
+    "mathematics"
+  ],
+  "objective": "Viewers leave able to estimate, in their head, how many years an interest rate takes to double money (72 divided by the rate), and with a feel for why a higher rate pays far more than proportionally.",
+  "audience": "General social audience that saves, invests or has a loan, knows what an interest rate is, and has never seen the shortcut. No finance background assumed.",
+  "platforms": [
+    "instagram-reels",
+    "youtube-shorts"
+  ],
+  "deliverables": {
+    "video_type": "short",
+    "formats": [
+      "portrait"
+    ],
+    "duration_sec": {
+      "min": 20,
+      "target": 45,
+      "max": 60
+    }
+  },
+  "message": {
+    "core_message": "Divide 72 by the interest rate and you have the years your money takes to double, so a rate is a clock you can read in your head.",
+    "key_points": [
+      "72 / rate = years to double: 72 / 6 = 12 years",
+      "Three rates, one rule: 3% takes 24 years, 6% takes 12, 12% takes 6 (double the rate, half the wait)",
+      "Why 72: it is nearly exact near 8% and divides evenly by 2, 3, 4, 6, 8, 9 and 12",
+      "Same $1,000 for 24 years: about $2,000 at 3%, $4,000 at 6%, over $15,000 at 12%; four times the rate, over seven times the money"
+    ]
+  },
+  "tone": {
+    "emotional_response": [
+      "clarity",
+      "a small surprise at the end",
+      "calm confidence"
+    ],
+    "keywords": [
+      "ledger",
+      "clock",
+      "ink on cream",
+      "precise",
+      "quick"
+    ],
+    "avoid": [
+      "dark backgrounds by default",
+      "progress bars",
+      "pie charts, dual axes, legend boxes",
+      "stock-photo money",
+      "filler motion"
+    ]
+  },
+  "constraints": [
+    "Readable with sound off",
+    "Every format needs its own layout, not a crop",
+    "Every on-screen number is computed from FV = 1000 x (1 + r)^n, annual compounding; estimates are labelled as estimates",
+    "One visual space per concept: the doubling clock stays the same object in every scene; only the value changes"
+  ],
+  "assets_provided": [],
+  "references": [],
+  "audio": {
+    "narration": "required",
+    "music": "optional",
+    "sfx": "optional",
+    "captions": true
+  },
+  "research": {
+    "required": false,
+    "reason": "Pure arithmetic, no external claim. Every figure is reproduced by research/figures.py (FV = P(1+r)^n, years = ln 2 / ln(1+r)) and printed to research/figures.md; the on-screen source line states the formula and the annual-compounding assumption."
+  },
+  "complexity": "standard",
+  "creative_directions": [
+    {
+      "id": "direction-a",
+      "name": "Doubling clocks",
+      "concept": "A dial where one full lap equals one doubling. Scene 1 sets a single clock on a $1,000 coin with the rule printed large; the same dial then appears three times side by side (3%, 6%, 12%) so the viewer sees the hand speed double with the rate. In the finale all three run for 24 years at once: every lap pops the coin to twice its size and steps a balance bar up, so the 12% bar towers over the 3% bar. The number is the hero and the clock is the proof.",
+      "visual_identity": {
+        "style_system": "data-journalism",
+        "palette": "cream ledger paper, charcoal ink, ultramarine for 3%, marigold for 6%, vermilion for 12%",
+        "typography": "heavy sans numerals for results, small-caps labels, tabular figures",
+        "texture": "flat ink and faint ledger rules, no glows"
+      },
+      "motion_language": {
+        "personality": "precise, quick, ticking",
+        "signature_moves": [
+          "clock hand sweeps one lap per doubling",
+          "coin splits into two on every lap",
+          "balance bars climb in steps, not smoothly",
+          "equation terms land on the spoken numbers"
+        ],
+        "transitions": "hard cuts on the narration turns; the clock group persists between scenes 2 and 3 and 5"
+      },
+      "composition": {
+        "approach": "Portrait: headline band in the top safe area, the clock stage in the middle two thirds, captions in the lower lane above the safe-bottom, the equation or result line between."
+      },
+      "pacing": "visual change every 2-3 s; about 45 s; a slow beat on '72 / 6 = 12' and on the final number",
+      "why_it_fits": "A rate is abstract; a hand sweeping around a dial is something anyone can read at a glance, and the three-up comparison makes 'double the rate, half the wait' visible instead of asserted."
+    },
+    {
+      "id": "direction-b",
+      "name": "Doubling ladder",
+      "concept": "A log-scale ladder with rungs at $1k, $2k, $4k, $8k, $16k; three climbers move up it at three speeds.",
+      "visual_identity": {
+        "style_system": "swiss-minimal",
+        "palette": "cream, charcoal, one accent per climber",
+        "typography": "light sans",
+        "texture": "flat"
+      },
+      "motion_language": {
+        "personality": "calm, geometric",
+        "signature_moves": [
+          "climber steps one rung per lap"
+        ],
+        "transitions": "slide"
+      },
+      "composition": {
+        "approach": "Portrait ladder fills the stage."
+      },
+      "pacing": "slower",
+      "why_it_fits": "Elegant, but a log axis is itself a concept the viewer has to learn; it would need its own explanation inside 45 s."
+    }
+  ],
+  "selected_direction": "direction-a",
+  "success_criteria": [
+    "A viewer can compute 72 / 9 = 8 years after one watch",
+    "Each step is readable at phone size",
+    "Every number shown matches research/figures.md",
+    "The ending holds for at least 2 seconds"
+  ]
+}

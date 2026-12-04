@@ -1,0 +1,483 @@
+{
+  "spec_version": 1,
+  "target": {
+    "kind": "project",
+    "path": "projects/technology/how-cdns-make-internet-faster",
+    "slug": "how-cdns-make-internet-faster",
+    "format": "portrait",
+    "sha256": "d9572d049f4d7970f078743877042f84c52f3794793140e5d8d2f0488f3f7866"
+  },
+  "generated_at": "2026-11-30T17:24:23+00:00",
+  "tool": {
+    "name": "motion-qa",
+    "version": "1.0",
+    "host": "darwin"
+  },
+  "expectations": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_sec": 45.4,
+    "audio": true
+  },
+  "checks_run": [
+    {
+      "id": "dom-probe",
+      "status": "ran",
+      "reason": "12 samples",
+      "elapsed_sec": 1.77
+    },
+    {
+      "id": "composition-lint",
+      "status": "ran"
+    },
+    {
+      "id": "tween-probe",
+      "status": "ran",
+      "reason": "645 tweens",
+      "elapsed_sec": 0.6
+    },
+    {
+      "id": "narration-gaps",
+      "status": "ran"
+    },
+    {
+      "id": "tween-summary",
+      "status": "ran",
+      "reason": "{\"tweens\": 645, \"entrances\": 123, \"exits\": 85, \"entrance_eases\": {\"none\": 54, \"custom\": 29, \"back.out(2.2)\": 22, \"power3.out\": 14, \"back.out(2.4)\": 2, \"back.out(2)\": 2}}"
+    },
+    {
+      "id": "video-decode",
+      "status": "ran",
+      "elapsed_sec": 0.48
+    },
+    {
+      "id": "spec-compliance",
+      "status": "ran"
+    },
+    {
+      "id": "black-and-flat-frames",
+      "status": "ran"
+    },
+    {
+      "id": "static-holds",
+      "status": "ran"
+    },
+    {
+      "id": "repeated-composition",
+      "status": "ran"
+    },
+    {
+      "id": "transition-variety",
+      "status": "ran"
+    },
+    {
+      "id": "scene-durations",
+      "status": "ran"
+    },
+    {
+      "id": "audio-levels",
+      "status": "ran",
+      "elapsed_sec": 0.27
+    },
+    {
+      "id": "audio-cut-alignment",
+      "status": "skipped",
+      "reason": "not implemented: no onset detector is wired in (hyperframes audio could supply onsets)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "hud-label",
+      "class": "measured",
+      "severity": "warn",
+      "message": "small text '1' sits in a corner (1.9% of height): HUD-style label",
+      "evidence": {
+        "fs_px": 24
+      },
+      "t_sec": 8.5,
+      "beat": "s2",
+      "suggestion": "keep it only if it carries information the narration does not"
+    },
+    {
+      "id": "hud-label",
+      "class": "measured",
+      "severity": "warn",
+      "message": "small text '0 ms' sits in a corner (2.2% of height): HUD-style label",
+      "evidence": {
+        "fs_px": 28
+      },
+      "t_sec": 8.5,
+      "beat": "s2",
+      "suggestion": "keep it only if it carries information the narration does not"
+    },
+    {
+      "id": "low-contrast",
+      "class": "measured",
+      "severity": "warn",
+      "message": "'1' contrast 1.0:1 (needs 3.0:1 at this size); estimated against the nearest flat background shape",
+      "evidence": {
+        "ratio": 1.0,
+        "estimated": true
+      },
+      "t_sec": 8.5,
+      "beat": "s2"
+    },
+    {
+      "id": "hud-label",
+      "class": "measured",
+      "severity": "warn",
+      "message": "small text '123 ms' sits in a corner (2.2% of height): HUD-style label",
+      "evidence": {
+        "fs_px": 28
+      },
+      "t_sec": 12.8,
+      "beat": "s2",
+      "suggestion": "keep it only if it carries information the narration does not"
+    },
+    {
+      "id": "low-contrast",
+      "class": "measured",
+      "severity": "warn",
+      "message": "'2' contrast 1.0:1 (needs 3.0:1 at this size); estimated against the nearest flat background shape",
+      "evidence": {
+        "ratio": 1.0,
+        "estimated": true
+      },
+      "t_sec": 12.8,
+      "beat": "s2"
+    },
+    {
+      "id": "platform-ui-zone",
+      "class": "measured",
+      "severity": "note",
+      "message": "17 text item(s) reach the top band that reel apps cover with their own interface (deepest: 'CDN' at 9.5% against the 12.0% reference line). Reference margins, not certified.",
+      "evidence": {
+        "zone": "top",
+        "count": 17,
+        "reference_line": 0.12,
+        "deepest_reach": 0.095,
+        "examples": [
+          "THE SPEED LIMIT \u00b7 MUMBAI \u2192 NEW YORK",
+          "DISTANCE",
+          "1",
+          "CONNECT"
+        ]
+      },
+      "t_sec": 1.68,
+      "beat": "s1",
+      "suggestion": "a caption band that ends below the reference line can sit under the app's caption and handle; keep key words above it for reel delivery. Ignore for a landscape-first film."
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 6% of the frame",
+      "evidence": {
+        "occupancy": 0.065,
+        "grid": "32x18"
+      },
+      "t_sec": 3.36,
+      "beat": "s1",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 9% of the frame",
+      "evidence": {
+        "occupancy": 0.087,
+        "grid": "32x18"
+      },
+      "t_sec": 12.8,
+      "beat": "s2",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 10% of the frame",
+      "evidence": {
+        "occupancy": 0.096,
+        "grid": "32x18"
+      },
+      "t_sec": 20.53,
+      "beat": "s3",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 9% of the frame",
+      "evidence": {
+        "occupancy": 0.093,
+        "grid": "32x18"
+      },
+      "t_sec": 29.605,
+      "beat": "s4",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 16% of the frame",
+      "evidence": {
+        "occupancy": 0.162,
+        "grid": "32x18"
+      },
+      "t_sec": 37.645,
+      "beat": "s5",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 9% of the frame",
+      "evidence": {
+        "occupancy": 0.091,
+        "grid": "32x18"
+      },
+      "t_sec": 44.155,
+      "beat": "s6",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "text-echoes-narration",
+      "class": "measured",
+      "severity": "warn",
+      "message": "on-screen text in s4 repeats 83% of its own words from the narration",
+      "evidence": {
+        "scene": "s4"
+      },
+      "beat": "s4",
+      "suggestion": "show what is said instead of captioning it, unless this is a caption band",
+      "waived_by": {
+        "intent": "capability:caption-band",
+        "source": "runtime"
+      }
+    },
+    {
+      "id": "scene-speed-uniformity",
+      "class": "measured",
+      "severity": "note",
+      "message": "every scene enters at nearly the same speed: slowest scene median 0.35s vs fastest 0.30s (1.2x, threshold 1.5x).",
+      "evidence": {
+        "scene_medians": {
+          "s2": 0.35,
+          "s3": 0.3,
+          "s4": 0.3,
+          "s5": 0.3
+        }
+      },
+      "suggestion": "thresholds are adopted from HyperFrames motion-principles and calibrated on three films only; read the timeline before acting"
+    },
+    {
+      "id": "tween-conflict",
+      "class": "measured",
+      "severity": "warn",
+      "message": "3 pair(s) of tweens animate the same property of one element at the same time, so one overwrites the other (text opacity at 8.6s overlaps by 0.28s; #nodeE scale at 29.6s overlaps by 0.18s; #nodeE scale at 29.9s overlaps by 0.18s). Put the second on a parent or child wrapper, or make them sequential.",
+      "evidence": {
+        "pairs": 3,
+        "first_t_sec": 8.64,
+        "examples": [
+          {
+            "label": "text",
+            "prop": "opacity",
+            "t_sec": 8.64,
+            "overlap_sec": 0.28
+          },
+          {
+            "label": "#nodeE",
+            "prop": "scale",
+            "t_sec": 29.575,
+            "overlap_sec": 0.18
+          },
+          {
+            "label": "#nodeE",
+            "prop": "scale",
+            "t_sec": 29.855,
+            "overlap_sec": 0.18
+          }
+        ]
+      },
+      "suggestion": "thresholds are adopted from HyperFrames motion-principles and calibrated on three films only; read the timeline before acting"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "picture frozen for 1.30s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.049,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.007,
+        "localized_at": 0.02,
+        "limit_sec": 2.5,
+        "limit_from": "style template systems-blueprint",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        13.9,
+        15.2
+      ],
+      "beat": "s2",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "picture low-energy for 3.00s while narration speaks at the end of the film",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.3,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.008,
+        "localized_at": 0.02,
+        "limit_sec": 2.5,
+        "limit_from": "style template systems-blueprint",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        42.4,
+        45.4
+      ],
+      "beat": "s6",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "repeat-composition",
+      "class": "measured",
+      "severity": "warn",
+      "message": "3 of 6 scenes share one composition (s2, s3, s5)",
+      "evidence": {
+        "ink_map_distance_below": 0.05,
+        "calibration": "re-skin control 0.023, unrelated layouts >= 0.15"
+      },
+      "suggestion": "vary hero position, scale and structure, or declare the repetition as a deliberate system"
+    },
+    {
+      "id": "end-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "the picture is unchanged for the last 3.0s",
+      "evidence": {
+        "threshold_sec": 1.4,
+        "source": "Motionmaxxing G3, adopted-unverified"
+      }
+    },
+    {
+      "id": "motion-energy",
+      "class": "measured",
+      "severity": "note",
+      "message": "median frame-to-frame luma change 0.335/255, 51% of frames static, median shot 45.4s",
+      "evidence": {
+        "motion_mean_luma_diff": 0.729,
+        "motion_median": 0.335,
+        "motion_p90": 1.864,
+        "static_share": 0.507,
+        "cut_count": 0,
+        "cuts_per_min": 0.0
+      }
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s1: does the picture show 'Frame 1: the card 'THE SPEED LIMIT \u00b7 MUMBAI \u2192 NEW YORK' and a ms clock already counting; a' and does it deliver 'Hook: a claim that sounds wrong, with the proof already moving.'?",
+      "range_sec": [
+        0.0,
+        4.2
+      ],
+      "beat": "s1"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s2: does the picture show 'A km ruler and bracket grow beside the cable with the number counting to 12,538. The packe' and does it deliver 'Make the distance and the round trips felt: 12,538 km, 123 ms each way and back, three tri'?",
+      "range_sec": [
+        4.2,
+        14.95
+      ],
+      "beat": "s2"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s3: does the picture show 'The 368 ms total is struck and the cable is crossed out. The camera pushes in on you, then' and does it deliver 'State the fix: copies of the site on edge servers in hundreds of cities.'?",
+      "range_sec": [
+        14.95,
+        21.925
+      ],
+      "beat": "s3"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s4: does the picture show 'Focus on you, the edge and the origin. MISS: the first visitor's request reaches the empty' and does it deliver 'Show a cache miss and a cache hit on the one diagram.'?",
+      "range_sec": [
+        21.925,
+        31.525
+      ],
+      "beat": "s4"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s5: does the picture show 'Two bars: New York origin 123 ms against Mumbai edge 5 ms; on 'roughly twenty-five times f' and does it deliver 'Land the number: a hit is about 5 ms against 123 ms, 25 times faster over three round trip'?",
+      "range_sec": [
+        31.525,
+        39.175
+      ],
+      "beat": "s5"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s6: does the picture show 'The diagram returns resolved: the origin dim and far, the edge copy next to you. '204,218 ' and does it deliver 'Close the loop: the claim is taken back; the file moved next door.'?",
+      "range_sec": [
+        39.175,
+        45.4
+      ],
+      "beat": "s6"
+    }
+  ],
+  "summary": {
+    "objective_failures": 0,
+    "measured_warnings": 13,
+    "judgment_questions": 6,
+    "waived": 1,
+    "technical_pass": true
+  },
+  "artifacts": {
+    "scene_sheet": "projects/technology/how-cdns-make-internet-faster/qa/motion/scene-sheet.jpg",
+    "seams": "projects/technology/how-cdns-make-internet-faster/qa/motion/seams.jpg",
+    "critique_template": "projects/technology/how-cdns-make-internet-faster/qa/motion/critique.template.json"
+  },
+  "critique_prompts": [
+    "Describe each frame on the scene sheet in one sentence before judging: what is on screen, what is the hero, would it pass as a slide?",
+    "Does each beat make the viewer see the idea, or only read a description of it? Name the visual event that carries it.",
+    "Is emphasis spent or spread? Which beat is the point of the film, and does it get the hardest visual work?",
+    "At each seam (seams.jpg): what carries the eye across the transition (shape, position, colour, motion)? Is the transition motivated or decorative?",
+    "Is stillness anywhere designed (a reason you can state) or accidental? Is any motion decoration with no job?",
+    "Does the sound support pacing, with silence before what matters? (listen; the audio-cut-alignment check did not run)",
+    "Does the ending feel designed, and does it end smaller or quieter than it began?"
+  ]
+}

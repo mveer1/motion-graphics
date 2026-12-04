@@ -1,0 +1,447 @@
+Formats written:
+  index.html (landscape 1280x720)
+======================================================================
+STUDIO PROJECT VALIDATION: lifting-faster-runner
+======================================================================
+  [INFO] motion QA: 34 measured warning(s), 14 waiver(s); technical_pass is not a quality verdict.
+  [WARN] devices: scene 's1' declares device 'headline-pair' but src/index.html never calls Studio.comp.headline.
+  [WARN] devices: scene 's2' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's3' declares device 'highlight' but src/index.html never calls Studio.type.highlight.
+  [WARN] devices: scene 's4' declares device 'headline-build' but src/index.html never calls Studio.comp.headline.
+  [WARN] devices: scene 's5' declares device 'progression' but src/index.html never calls Studio.comp.progression.
+  [WARN] devices: scene 's6' declares device 'slider' but src/index.html never calls Studio.comp.slider.
+  [WARN] devices: scene 's7' declares device 'timeline' but src/index.html never calls Studio.comp.timeline.
+  [WARN] devices: scene 's8' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's9' declares device 'progression' but src/index.html never calls Studio.comp.progression.
+  [WARN] devices: scene 's10' declares device 'headline-build' but src/index.html never calls Studio.comp.headline.
+  [WARN] devices: scene 's11' declares device 'monument-stat' but src/index.html never calls Studio.comp.monumentStat.
+  [WARN] devices: scene 's12' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's13' declares device 'timeline' but src/index.html never calls Studio.comp.timeline.
+  [WARN] devices: scene 's14' declares device 'monument-stat' but src/index.html never calls Studio.comp.monumentStat.
+  [WARN] devices: scene 's15' declares device 'strike-correct' but src/index.html never calls Studio.type.strikeCorrect.
+  [WARN] devices: scene 's16' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's17' declares device 'container-transform' but src/index.html never calls Studio.fx.containerTransform.
+  [WARN] devices: scene 's18' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's19' declares device 'highlight' but src/index.html never calls Studio.type.highlight.
+  [WARN] devices: scene 's20' declares device 'slider' but src/index.html never calls Studio.comp.slider.
+  [WARN] devices: scene 's21' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's22' declares device 'timeline' but src/index.html never calls Studio.comp.timeline.
+  [WARN] devices: scene 's23' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's24' declares device 'headline-pair' but src/index.html never calls Studio.comp.headline.
+  [WARN] devices: scene 's25' declares device 'progression' but src/index.html never calls Studio.comp.progression.
+  [WARN] devices: scene 's26' declares device 'copy-slot' but src/index.html never calls Studio.comp.copySlot.
+  [WARN] devices: scene 's27' declares device 'split-stage' but src/index.html never calls Studio.comp.splitStage.
+  [WARN] devices: scene 's28' declares device 'headline-pair' but src/index.html never calls Studio.comp.headline.
+  [WARN] style template body-lab: scene s4 narration is 29 words per 10 s over 11.2s (measured clips (audio/timeline.json)); budget 28. Cut words, do not raise the speed.
+  [WARN] style template body-lab: scene s5 narration is 32 words per 10 s over 8.9s (measured clips (audio/timeline.json)); budget 30.8 (fast pace: 1.1x the 28 cap). Cut words, do not raise the speed.
+  [WARN] style template body-lab: scene s7 narration is 28 words per 10 s over 11.3s (measured clips (audio/timeline.json)); budget 28. Cut words, do not raise the speed.
+  [WARN] style template body-lab: scene s26 narration is 29 words per 10 s over 8.7s (measured clips (audio/timeline.json)); budget 28. Cut words, do not raise the speed.
+----------------------------------------------------------------------
+[PASS] Project is consistent.
+◆  Linting src/index.html
+
+  ⚠ negative_z_index: `z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.
+    Fix: Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one.
+
+◇  0 error(s), 1 warning(s)
+lifting-faster-runner landscape: 10848 frames (361.6 s at 30 fps) in 4 segment(s)
+  seg-001.mp4      0.00-   94.00 s  2820 frames
+  seg-002.mp4     94.00-  188.93 s  2848 frames
+  seg-003.mp4    188.93-  278.33 s  2682 frames
+  seg-004.mp4    278.33-  361.60 s  2498 frames
+[skip] seg-001.mp4: finished in an earlier attempt
+[skip] seg-002.mp4: finished in an earlier attempt
+$ hyperframes render . --composition index.html --fps 30 --quality looks --low-memory-mode --start 188.9333 --end 278.3333 --output /Users/mahavir/Downloads/Repo/motion graphics/projects/lifting-faster-runner/renders/landscape/chunks/seg-003.partial.mp4
+
+◆  Rendering src/index.html → /Users/mahavir/Downloads/Repo/motion graphics/projects/lifting-faster-runner/renders/landscape/chunks/seg-003.partial.mp4
+   30fps · standard · auto workers (8 cores detected)
+   GPU: browser GPU (auto-detect)
+
+
+  Lint: 0 error(s), 1 warning(s) — run `hyperframes lint` for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+Checking browser...
+Browser: cache
+[INFO] [plan] stage {"stage":"copy","ms":13}
+[INFO] [Compiler] Fetched 9 font face(s) for "Outfit" from Google Fonts (cached to /Users/mahavir/.cache/hyperframes/fonts/outfit)
+[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /Users/mahavir/.cache/hyperframes/fonts/inter)
+[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families
+[INFO] Compiled composition metadata {"entryFile":"index.html","staticDuration":361.6,"width":1280,"height":720,"videoCount":0,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [plan] stage {"stage":"compile","ms":44}
+[INFO] [plan] stage {"stage":"probe","ms":7}
+[INFO] [plan] stage {"stage":"extract","ms":1}
+[INFO] [plan] stage {"stage":"audio","ms":1}
+[INFO] [plan] stage {"stage":"prehash","ms":23}
+[INFO] [plan] stage {"stage":"freeze","ms":1}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":12,"chunkIndex":8}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (0ms)
+[Browser:WARN] [.WebGL-0x124005b1800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (170ms)
+[initSession:screenshot] page.goto complete (96ms)
+[initSession:screenshot] GSAP proxy flush complete (180ms)
+[initSession:screenshot] GSAP proxy flush complete (106ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (2420ms)
+[initSession:screenshot] pollHfReady complete (2346ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (2424ms)
+[initSession:screenshot] applyVideoMetadataHints complete (2424ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (2351ms)
+[initSession:screenshot] applyVideoMetadataHints complete (2351ms)
+[initSession:screenshot] media + fonts + tailwind ready (2426ms)
+[initSession:screenshot] media + fonts + tailwind ready (2352ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (2450ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (2378ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":20622,"durationMs":20610,"chunkIndex":8}
+[INFO] [Render] Encoded frames while capturing {"framesFed":293,"totalFrames":434}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":32,"chunkIndex":9}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (2ms)
+[Browser:WARN] [.WebGL-0x10c005b1800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (128ms)
+[initSession:screenshot] page.goto complete (77ms)
+[initSession:screenshot] GSAP proxy flush complete (84ms)
+[initSession:screenshot] GSAP proxy flush complete (136ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (554ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (556ms)
+[initSession:screenshot] applyVideoMetadataHints complete (556ms)
+[initSession:screenshot] media + fonts + tailwind ready (556ms)
+[initSession:screenshot] pollHfReady complete (511ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (513ms)
+[initSession:screenshot] applyVideoMetadataHints complete (513ms)
+[initSession:screenshot] media + fonts + tailwind ready (513ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (570ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (530ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":28082,"durationMs":28050,"chunkIndex":9}
+[INFO] [Render] Encoded frames while capturing {"framesFed":353,"totalFrames":678}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":31,"chunkIndex":10}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (0ms)
+[Browser:WARN] [.WebGL-0x13c00811800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (107ms)
+[initSession:screenshot] GSAP proxy flush complete (109ms)
+[initSession:screenshot] page.goto complete (77ms)
+[initSession:screenshot] GSAP proxy flush complete (83ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (484ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (486ms)
+[initSession:screenshot] applyVideoMetadataHints complete (486ms)
+[initSession:screenshot] media + fonts + tailwind ready (487ms)
+[initSession:screenshot] pollHfReady complete (432ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (433ms)
+[initSession:screenshot] applyVideoMetadataHints complete (433ms)
+[initSession:screenshot] media + fonts + tailwind ready (434ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (500ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (451ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":28416,"durationMs":28385,"chunkIndex":10}
+[INFO] [Render] Encoded frames while capturing {"framesFed":352,"totalFrames":678}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":20,"chunkIndex":11}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (0ms)
+[Browser:WARN] [.WebGL-0x11400871800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (107ms)
+[initSession:screenshot] GSAP proxy flush complete (110ms)
+[initSession:screenshot] page.goto complete (80ms)
+[initSession:screenshot] GSAP proxy flush complete (84ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (494ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (496ms)
+[initSession:screenshot] applyVideoMetadataHints complete (496ms)
+[initSession:screenshot] media + fonts + tailwind ready (497ms)
+[initSession:screenshot] pollHfReady complete (445ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (446ms)
+[initSession:screenshot] applyVideoMetadataHints complete (446ms)
+[initSession:screenshot] media + fonts + tailwind ready (447ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (509ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (460ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":27389,"durationMs":27369,"chunkIndex":11}
+[INFO] [Render] Encoded frames while capturing {"framesFed":434,"totalFrames":678}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":20,"chunkIndex":12}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (0ms)
+[Browser:WARN] [.WebGL-0x13c00812400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (103ms)
+[initSession:screenshot] GSAP proxy flush complete (106ms)
+[initSession:screenshot] page.goto complete (72ms)
+[initSession:screenshot] GSAP proxy flush complete (77ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (476ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (478ms)
+[initSession:screenshot] applyVideoMetadataHints complete (478ms)
+[initSession:screenshot] media + fonts + tailwind ready (478ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (491ms)
+[initSession:screenshot] pollHfReady complete (444ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (445ms)
+[initSession:screenshot] applyVideoMetadataHints complete (445ms)
+[initSession:screenshot] media + fonts + tailwind ready (446ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (458ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":9603,"durationMs":9583,"chunkIndex":12}
+[INFO] [Render] Encoded frames while capturing {"framesFed":152,"totalFrames":214}
+(node:53249) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [WriteStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53249) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [WriteStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+
+◇  /Users/mahavir/Downloads/Repo/motion graphics/projects/lifting-faster-runner/renders/landscape/chunks/seg-003.partial.mp4
+   13.5 MB · rendered in 1m 59.0s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+[done] seg-003.mp4 in 123.2 s (3/4)
+$ hyperframes render . --composition index.html --fps 30 --quality looks --low-memory-mode --start 278.3333 --end 361.6000 --output /Users/mahavir/Downloads/Repo/motion graphics/projects/lifting-faster-runner/renders/landscape/chunks/seg-004.partial.mp4
+
+◆  Rendering src/index.html → /Users/mahavir/Downloads/Repo/motion graphics/projects/lifting-faster-runner/renders/landscape/chunks/seg-004.partial.mp4
+   30fps · standard · auto workers (8 cores detected)
+   GPU: browser GPU (auto-detect)
+
+
+  Lint: 0 error(s), 1 warning(s) — run `hyperframes lint` for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+Checking browser...
+Browser: cache
+[INFO] [plan] stage {"stage":"copy","ms":14}
+[INFO] [Compiler] Fetched 9 font face(s) for "Outfit" from Google Fonts (cached to /Users/mahavir/.cache/hyperframes/fonts/outfit)
+[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /Users/mahavir/.cache/hyperframes/fonts/inter)
+[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families
+[INFO] Compiled composition metadata {"entryFile":"index.html","staticDuration":361.6,"width":1280,"height":720,"videoCount":0,"audioCount":0,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [plan] stage {"stage":"compile","ms":47}
+[INFO] [plan] stage {"stage":"probe","ms":8}
+[INFO] [plan] stage {"stage":"extract","ms":0}
+[INFO] [plan] stage {"stage":"audio","ms":1}
+[INFO] [plan] stage {"stage":"prehash","ms":23}
+[INFO] [plan] stage {"stage":"freeze","ms":1}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":13,"chunkIndex":12}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (1ms)
+[Browser:WARN] [.WebGL-0x13c00841800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (157ms)
+[initSession:screenshot] page.goto complete (102ms)
+[initSession:screenshot] GSAP proxy flush complete (165ms)
+[initSession:screenshot] GSAP proxy flush complete (109ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (544ms)
+[initSession:screenshot] pollHfReady complete (600ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (546ms)
+[initSession:screenshot] applyVideoMetadataHints complete (546ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (603ms)
+[initSession:screenshot] applyVideoMetadataHints complete (603ms)
+[initSession:screenshot] media + fonts + tailwind ready (548ms)
+[initSession:screenshot] media + fonts + tailwind ready (604ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (621ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (566ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":20533,"durationMs":20520,"chunkIndex":12}
+[INFO] [Render] Encoded frames while capturing {"framesFed":252,"totalFrames":464}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":21,"chunkIndex":13}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (0ms)
+[Browser:WARN] [.WebGL-0x10c00811800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (105ms)
+[initSession:screenshot] GSAP proxy flush complete (106ms)
+[initSession:screenshot] page.goto complete (75ms)
+[initSession:screenshot] GSAP proxy flush complete (80ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (482ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (484ms)
+[initSession:screenshot] applyVideoMetadataHints complete (484ms)
+[initSession:screenshot] pollHfReady complete (428ms)
+[initSession:screenshot] media + fonts + tailwind ready (485ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (430ms)
+[initSession:screenshot] applyVideoMetadataHints complete (430ms)
+[initSession:screenshot] media + fonts + tailwind ready (431ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (501ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (446ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":28810,"durationMs":28789,"chunkIndex":13}
+[INFO] [Render] Encoded frames while capturing {"framesFed":364,"totalFrames":678}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":20,"chunkIndex":14}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (0ms)
+[Browser:WARN] [.WebGL-0x11c00871800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (0ms)
+[initSession:screenshot] page.goto complete (104ms)
+[initSession:screenshot] GSAP proxy flush complete (107ms)
+[initSession:screenshot] page.goto complete (83ms)
+[initSession:screenshot] GSAP proxy flush complete (84ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (496ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (498ms)
+[initSession:screenshot] applyVideoMetadataHints complete (498ms)
+[initSession:screenshot] media + fonts + tailwind ready (499ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (511ms)
+[initSession:screenshot] pollHfReady complete (460ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (462ms)
+[initSession:screenshot] applyVideoMetadataHints complete (462ms)
+[initSession:screenshot] media + fonts + tailwind ready (463ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (476ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":29975,"durationMs":29955,"chunkIndex":14}
+[INFO] [Render] Encoded frames while capturing {"framesFed":678,"totalFrames":678}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"start","elapsedMs":20,"chunkIndex":15}
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[BrowserManager] Browser launched (HeadlessChrome/152.0.7977.30, screenshot, gl=--use-gl=angle --use-angle=swiftshader, headlessShell=true, platform=darwin)
+[initSession:screenshot] page.goto start (1ms)
+[Browser:WARN] [.WebGL-0x114008a1800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[initSession:screenshot] page.goto start (1ms)
+[initSession:screenshot] page.goto complete (104ms)
+[initSession:screenshot] GSAP proxy flush complete (106ms)
+[initSession:screenshot] page.goto complete (77ms)
+[initSession:screenshot] GSAP proxy flush complete (82ms)
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[HyperFrames] render runtime fps {"canonicalFps":30,"source":"render-options","rawFpsSource":"render-options","rawFps":30}
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[Browser:WARN] [studio] timeline (361.860s) runs past data-duration (361.6s); the tail never renders.
+[initSession:screenshot] pollHfReady complete (480ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (482ms)
+[initSession:screenshot] applyVideoMetadataHints complete (482ms)
+[initSession:screenshot] media + fonts + tailwind ready (482ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (495ms)
+[initSession:screenshot] pollHfReady complete (462ms)
+[initSession:screenshot] pollSubCompositionTimelines complete (ready) (464ms)
+[initSession:screenshot] applyVideoMetadataHints complete (464ms)
+[initSession:screenshot] media + fonts + tailwind ready (464ms)
+[initSession:screenshot] static-frame dedup: disabled (eligible) (477ms)
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"checkpoint","elapsedMs":30020,"message":"stage still running","chunkIndex":15,"heartbeatIndex":1,"stageElapsedMs":30000}
+[INFO] [Render:trace] {"phase":"capture_chunk","status":"end","elapsedMs":33177,"durationMs":33157,"chunkIndex":15}
+[INFO] [Render] Encoded frames while capturing {"framesFed":590,"totalFrames":678}
+
+◇  /Users/mahavir/Downloads/Repo/motion graphics/projects/lifting-faster-runner/renders/landscape/chunks/seg-004.partial.mp4
+   13.4 MB · rendered in 1m 55.7s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+[done] seg-004.mp4 in 119.9 s (4/4)
+[joined] projects/lifting-faster-runner/renders/landscape/visuals.partial.mp4: 10848 frames from 4 segments
+ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers
+  built with Apple clang version 21.0.0 (clang-2100.3.34.2)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.2_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'renders/landscape/visuals.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:06:01.60, start: 0.000000, bitrate: 1279 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], 1278 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[aist#1:0/pcm_s16le @ 0x85700c480] Guessed Channel Layout: mono
+Input #1, wav, from 'audio/narration-full.wav':
+  Duration: 00:06:01.60, bitrate: 384 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#2:0/pcm_s16le @ 0x85700c600] Guessed Channel Layout: mono
+Input #2, wav, from 'audio/bed.wav':
+  Duration: 00:06:01.60, bitrate: 705 kb/s
+  Stream #2:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+[aist#3:0/pcm_s16le @ 0x85700c780] Guessed Channel Layout: mono
+Input #3, wav, from 'audio/sfx-track.wav':
+  Duration: 00:06:01.60, bitrate: 705 kb/s
+  Stream #3:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+Stream mapping:
+  Stream #1:0 (pcm_s16le) -> volume:default
+  Stream #2:0 (pcm_s16le) -> volume:default
+  Stream #3:0 (pcm_s16le) -> volume:default
+  Stream #0:0 -> #0:0 (copy)
+  aresample:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'renders/landscape/final.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 1278 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+frame=  590 fps=0.0 q=-1.0 size=    3584KiB time=00:00:19.66 bitrate=1492.9kbits/s speed=38.9x elapsed=0:00:00.50    frame= 1208 fps=1196 q=-1.0 size=    7168KiB time=00:00:40.26 bitrate=1458.3kbits/s speed=39.9x elapsed=0:00:01.01    frame= 1781 fps=1176 q=-1.0 size=   10240KiB time=00:00:59.36 bitrate=1413.0kbits/s speed=39.2x elapsed=0:00:01.51    frame= 2390 fps=1183 q=-1.0 size=   13824KiB time=00:01:19.66 bitrate=1421.5kbits/s speed=39.4x elapsed=0:00:02.02    frame= 2995 fps=1186 q=-1.0 size=   17664KiB time=00:01:39.83 bitrate=1449.5kbits/s speed=39.5x elapsed=0:00:02.52    frame= 3603 fps=1189 q=-1.0 size=   21248KiB time=00:02:00.10 bitrate=1449.3kbits/s speed=39.6x elapsed=0:00:03.03    frame= 4218 fps=1193 q=-1.0 size=   24832KiB time=00:02:20.60 bitrate=1446.8kbits/s speed=39.8x elapsed=0:00:03.53    frame= 4828 fps=1195 q=-1.0 size=   27904KiB time=00:02:40.93 bitrate=1420.4kbits/s speed=39.8x elapsed=0:00:04.04    frame= 5453 fps=1200 q=-1.0 size=   31744KiB time=00:03:01.76 bitrate=1430.7kbits/s speed=  40x elapsed=0:00:04.54    frame= 6068 fps=1202 q=-1.0 size=   35072KiB time=00:03:22.26 bitrate=1420.5kbits/s speed=40.1x elapsed=0:00:05.05    frame= 6686 fps=1204 q=-1.0 size=   38912KiB time=00:03:42.86 bitrate=1430.3kbits/s speed=40.1x elapsed=0:00:05.55    frame= 7295 fps=1204 q=-1.0 size=   42240KiB time=00:04:03.16 bitrate=1423.0kbits/s speed=40.1x elapsed=0:00:06.06    frame= 7911 fps=1205 q=-1.0 size=   46080KiB time=00:04:23.70 bitrate=1431.5kbits/s speed=40.2x elapsed=0:00:06.56    frame= 8519 fps=1205 q=-1.0 size=   49664KiB time=00:04:43.96 bitrate=1432.7kbits/s speed=40.2x elapsed=0:00:07.07    frame= 9136 fps=1206 q=-1.0 size=   53248KiB time=00:05:04.53 bitrate=1432.4kbits/s speed=40.2x elapsed=0:00:07.57    frame= 9749 fps=1206 q=-1.0 size=   56832KiB time=00:05:24.96 bitrate=1432.7kbits/s speed=40.2x elapsed=0:00:08.08    frame=10361 fps=1207 q=-1.0 size=   60928KiB time=00:05:45.36 bitrate=1445.2kbits/s speed=40.2x elapsed=0:00:08.58    [out#0/mp4 @ 0x856c20000] video:56431KiB audio:7750KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.476848%
+frame=10848 fps=1207 q=-1.0 Lsize=   64488KiB time=00:06:01.60 bitrate=1461.0kbits/s speed=40.2x elapsed=0:00:08.98    
+[aac @ 0x85701a300] Qavg: 56858.863
+==========================================================
+Running QA Gates: final.mp4
+==========================================================
+
+[Gate 1/5] Stream Verification:
+  • Stream 0: video (h264) 1280x720 @ 30/1 fps | 361.600000s
+  • Stream 1: audio (aac) x @ 0/0 fps | 361.600000s
+
+[Gate 2/5] Integrated Loudness (EBU R128), target -16 LUFS ±2 LU:
+    Integrated loudness:
+      I:         -17.0 LUFS
+      Threshold: -27.7 LUFS
+  ✅ Within target.
+
+[Gate 3/5] Black Screen Gap Audit:
+  ✅ Zero unintended black frames detected.
+
+[Gate 4/5] Container Metrics:
+  • Duration: 361.60s
+  • Size: 64487.7 KB
+  • Bitrate: 1461.0 kbps
+
+[Gate 5/5] Earshot Acoustic & Spectral Verification:
+  final.mp4: 361.600 s, peak -1.4 dBFS (true peak -1.4 dBTP); -14.0 LUFS, LRA 3.0 LU; noise floor -31.8 dBFS, attack 290 ms, decay 20695 ms, brightness 1436 Hz, bandwidth 12901 Hz; bands sub -25.9 low -3.8 lowmid -3.5 mid -11.1 presence -12.8 air -24.6 top -86.5 dB.
+
+==========================================================
+✅ QA Verification Complete.
+==========================================================
+  [made] projects/lifting-faster-runner/poster.jpg  from projects/lifting-faster-runner/renders/landscape/final.mp4 at 361.567s of 361.6s
+1 poster(s) ready, 0 failed, 0 without a film.
+[SessionGuard] 🔒 Lock 'render' acquired for project 'lifting-faster-runner' (PID 53200).
+[formats] /Users/mahavir/Downloads/Repo/motion graphics/.venv/bin/python scripts/studio.py formats lifting-faster-runner
+[validate] /Users/mahavir/Downloads/Repo/motion graphics/.venv/bin/python scripts/studio.py validate lifting-faster-runner
+[skip] narration: audio/narration-full.wav matches src/narration.json, voice and speed
+[lint] hyperframes lint .
+[render:landscape] /Users/mahavir/Downloads/Repo/motion graphics/.venv/bin/python scripts/render-segments.py projects/lifting-faster-runner --format landscape --quality looks --output projects/lifting-faster-runner/renders/landscape/visuals.partial.mp4
+[mux:landscape] ffmpeg -y -i renders/landscape/visuals.mp4 -i audio/narration-full.wav -stream_loop -1 -i audio/bed.wav -i audio/sfx-track.wav -filter_complex [1:a]volume=1.0[a1];[2:a]volume=0.6,afade=t=out:st=359.6:d=2[a2];[3:a]volume=0.85[a3];[a1][a2][a3]amix=inputs=3:duration=longest:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout] -map 0:v -map [aout] -c:v copy -c:a aac -b:a 192k -t 361.6 renders/landscape/final.mp4
+[qa:landscape] bash .claude/skills/video-assembler/scripts/run-qa-gates.sh projects/lifting-faster-runner/renders/landscape/final.mp4 --expect-width 1280 --expect-height 720 --expect-fps 30 --expect-duration 361.6 --expect-lufs -16 --lufs-tolerance 2
+[deliver:landscape] copy projects/lifting-faster-runner/renders/landscape/final.mp4 out/lifting-faster-runner-landscape.mp4
+[cover:landscape] ffmpeg -y -v error -ss 342.250 -i projects/lifting-faster-runner/renders/landscape/final.mp4 -frames:v 1 -update 1 out/lifting-faster-runner-landscape-cover.png
+[poster] /Users/mahavir/Downloads/Repo/motion graphics/.venv/bin/python scripts/poster.py projects/lifting-faster-runner --force
+Build complete. Technical QA ran per format; creative review is separate: python scripts/studio.py review lifting-faster-runner
+[SessionGuard] 🔓 Lock 'render' released.

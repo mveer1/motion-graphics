@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Rule of 72</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/data-journalism.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* The Rule of 72. Data Ledger: cream paper, charcoal ink, one colour per rate:
+       3% ultramarine, 6% marigold, 12% green; 72 is always vermilion. */
+    :root { --rate3: #1d5a8a; --rate6: #e0a100; --rate12: #1c7a4a; --rate6-text: #8a6200; }
+    .st-scene { background: var(--c-paper); }
+    .t-disp { font-family: 'Playfair Display', serif; font-weight: 800; }
+    .t-sans { font-family: 'Inter', sans-serif; font-weight: 700; }
+    .t-mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .sv { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+    .slot { position: absolute; left: 43px; width: 605px; display: flex; justify-content: center; }
+    .kick { position: absolute; left: 43px; width: 605px; top: 130px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; letter-spacing: 0.18em; color: var(--c-ink-2); }
+    #hl1, #hl7 { top: 168px; }
+    #hl1 .st-hl, #hl7 .st-hl { font-size: 44px; text-align: center; }
+    #eq2 { top: 150px; }
+    #eq2 .st-eq { font-size: 80px; gap: 16px; }
+    .t-r6 { color: var(--rate6-text); }
+    /* three-rate columns */
+    .col-eq { position: absolute; width: 200px; display: flex; justify-content: center; top: 508px; }
+    .col-eq .st-eq { font-size: 30px; gap: 7px; }
+    .mcol { position: absolute; top: 552px; bottom: auto; right: auto; width: 200px; height: auto; justify-content: flex-start; gap: 6px; }
+    .mcol .st-monument-val { font-size: 92px; }
+    .mcol .st-monument-context { font-size: 26px; }
+    .mcol .st-monument-rule { width: 64px; }
+    /* why 72 */
+    #big72 { position: absolute; left: 43px; width: 605px; top: 138px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 150px; line-height: 1; color: var(--c-accent); }
+    #sub72 { position: absolute; left: 43px; width: 605px; top: 300px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 22px; letter-spacing: 0.06em; color: var(--c-ink-2); }
+    #ledger { position: absolute; left: 90px; top: 352px; width: 540px; }
+    .rowW { height: 62px; }
+    .row { height: 62px; display: flex; align-items: center; gap: 22px; padding: 0 18px; box-sizing: border-box; border-bottom: 2px solid var(--c-rule); font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
+    .row .chip { width: 96px; height: 42px; border-radius: 21px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; border: 3px solid var(--c-ink-2); color: var(--c-ink); }
+    .row .chip.c3 { background: var(--rate3); border-color: var(--rate3); color: #fff; }
+    .row .chip.c6 { background: var(--rate6); border-color: var(--rate6); color: var(--c-ink); }
+    .row .chip.c12 { background: var(--rate12); border-color: var(--rate12); color: #fff; }
+    .row .eqt { font-weight: 800; font-size: 36px; flex: 1; color: var(--c-ink); }
+    .row .eqt b { color: var(--c-accent); font-weight: 800; }
+    .row .unit { font-weight: 600; font-size: 24px; color: var(--c-ink-2); }
+    #progHost { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+    .noteline { position: absolute; left: 43px; width: 605px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 700; }
+    #tag8 { top: 798px; font-size: 26px; }
+    #stamp { top: 798px; font-size: 26px; }
+    .pillbox { display: inline-block; padding: 8px 22px; border-radius: 999px; border: 3px solid var(--c-ink); background: var(--c-paper); color: var(--c-ink); }
+    .pillbox.dark { background: var(--c-ink); color: var(--c-paper); }
+    #ask7 { top: 756px; font-size: 28px; }
+    #fn7a { top: 826px; font-size: 22px; font-weight: 600; color: var(--c-ink-2); }
+    #fn7b { top: 856px; font-size: 22px; font-weight: 600; color: var(--c-ink-2); }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="52.15">
+
+  <!-- s1: the hook -->
+  <section class="st-scene" id="s1">
+    <div class="kick" id="k1">THE RULE OF 72</div>
+    <div class="slot" id="hl1"></div>
+    <svg class="sv" id="v1" viewBox="0 0 720 1280"></svg>
+  </section>
+
+  <!-- s2: six percent, 72 / 6 = 12 -->
+  <section class="st-scene" id="s2">
+    <div class="slot" id="eq2"></div>
+    <svg class="sv" id="v2" viewBox="0 0 720 1280"></svg>
+  </section>
+
+  <!-- s3: three rates side by side -->
+  <section class="st-scene" id="s3">
+    <svg class="sv" id="v3" viewBox="0 0 720 1280"></svg>
+  </section>
+
+  <!-- s4: why 72 -->
+  <section class="st-scene" id="s4">
+    <div id="big72">72</div>
+    <div id="sub72">÷ rate = years to double</div>
+    <div id="ledger"></div>
+    <div id="progHost"></div>
+    <div class="noteline" id="tag8"></div>
+    <div class="noteline" id="stamp"></div>
+  </section>
+
+  <!-- s5: $1,000 for 24 years -->
+  <section class="st-scene" id="s5">
+    <svg class="sv" id="v5" viewBox="0 0 720 1280"></svg>
+  </section>
+
+  <!-- s6: four times the rate, seven times the money (the s5 plot at its last frame, then the reveal) -->
+  <section class="st-scene" id="s6">
+    <svg class="sv" id="v6" viewBox="0 0 720 1280"></svg>
+  </section>
+
+  <!-- s7: every rate is a clock -->
+  <section class="st-scene" id="s7">
+    <div class="kick" id="k7">THE RULE OF 72</div>
+    <div class="slot" id="hl7"></div>
+    <svg class="sv" id="v7" viewBox="0 0 720 1280"></svg>
+    <div class="noteline" id="ask7"></div>
+    <div class="noteline" id="fn7a">Estimate: 6% is really 11.9 years.</div>
+    <div class="noteline" id="fn7b">Not financial advice.</div>
+  </section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-explain.js"></script>
+<script src="_studio/studio-film.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  var C = S.comp, T = S.type;
+  var ROOT = document.getElementById('root');
+
+  // ------------------------------------------------------------------ cues, snapped to the spoken words
+  // Scene starts are from audio/timeline.json; every other cue is the onset of the word that names the picture
+  // (src/captions.js carries the measured word times from `studio.py captions --timing words`). The fallback
+  // is the measured time, so the film still builds if the words file is missing.
+  var SC = { s1: [0, 4.8], s2: [4.8, 12.225], s3: [12.225, 18.225], s4: [18.225, 26.475], s5: [26.475, 38.75], s6: [38.75, 44.83], s7: [44.83, 52.15] };
+  function w(say, scene, fb, o) { o = o || {}; return { say: say, within: SC[scene], nth: o.nth, edge: o.edge, offset: o.offset, fallback: fb }; }
+  var c = S.cues.fromWords({
+    s1: 0, s2: 4.8, s3: 12.225, s4: 18.225, s5: 26.475, s6: 38.75, s7: 44.83, end: 52.15,
+    // s1
+    a_divide: w('divide', 's1', 1.6), a_72: w('seventy-two', 's1', 1.99), a_rate: w('interest rate', 's1', 3.65, { edge: 'end' }),
+    // s2
+    b_earn: w('earn', 's2', 5.11), b_six: w('six', 's2', 5.24), b_72: w('seventy-two', 's2', 5.9), b_div: w('divided', 's2', 6.56),
+    b_six2: w('six', 's2', 7.55, { nth: 2 }), b_is: w('is', 's2', 7.88), b_twelve: w('twelve', 's2', 8.1), b_your: w('your', 's2', 9.09),
+    b_years: w('years', 's2', 10.55, { edge: 'end' }),
+    // s3
+    c_three: w('three', 's3', 12.54), c_24: w('twenty-four', 's3', 13.2), c_twelve: w('twelve', 's3', 14.2), c_just: w('just', 's3', 14.77),
+    c_six: w('six', 's3', 15.14), c_double: w('double', 's3', 15.28), c_halve: w('halve', 's3', 16.11),
+    // s4
+    d_why: w('why', 's4', 18.48), d_its: w('its', 's4', 19.21), d_eight: w('eight', 's4', 21.0), d_two: w('two', 's4', 22.61),
+    d_three: w('three', 's4', 22.87), d_four: w('four', 's4', 23.3), d_six: w('six', 's4', 23.66), d_eight2: w('eight', 's4', 23.92, { nth: 2 }),
+    d_nine: w('nine', 's4', 24.36), d_twelve: w('twelve', 's4', 25.05),
+    // s5
+    e_give: w('give', 's5', 26.75), e_thousand: w('thousand', 's5', 27.27), e_24: w('twenty-four', 's5', 28.24), e_three: w('three', 's5', 29.66),
+    e_two: w('two', 's5', 30.98), e_six: w('six', 's5', 31.75), e_twice: w('twice', 's5', 32.45), e_twelve: w('twelve', 's5', 34.07),
+    e_fourtimes: w('four times', 's5', 35.17), e_over: w('over', 's5', 36.1), e_fifteen: w('fifteen', 's5', 36.34),
+    // s6
+    f_four: w('four', 's6', 39.05), f_four2: w('four', 's6', 40.31, { nth: 2 }), f_doublings: w('doublings', 's6', 40.65), f_not: w('not', 's6', 41.3),
+    f_over: w('over', 's6', 41.58), f_money: w('money', 's6', 42.94),
+    // s7
+    g_every: w('every', 's7', 45.01), g_clock: w('clock', 's7', 46.3), g_72: w('seventy-two', 's7', 46.98), g_doubles: w('doubles', 's7', 48.35, { edge: 'end' })
+  });
+  var caps = S.comp.captions(ROOT, window.STUDIO_CAPTIONS || []);
+
+  // ------------------------------------------------------------------ palette
+  var INK = S.token('--c-ink', '#17171a'), INK2 = S.token('--c-ink-2', '#5b5b63'), RULE = S.token('--c-rule', '#d9d8d4');
+  var PAPER = S.token('--c-paper', '#fbfbfa'), PAPER2 = S.token('--c-paper-2', '#f0efec');
+  var RED = S.token('--c-accent', '#c1272d'), BLUE = '#1d5a8a', GOLD = '#e0a100', GREEN = '#1c7a4a';
+  var RATES = [3, 6, 12], RCOL = [BLUE, GOLD, GREEN], RTXT = ['#fff', INK, '#fff'];
+
+  // ------------------------------------------------------------------ small helpers
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /** Seek-safe state: a proxy whose `v` setter renders; go() chains tweens from where the last one ended. */
+  function proxy(render, v0) {
+    var o = {}, cur = v0;
+    Object.defineProperty(o, 'v', { get: function () { return cur; }, set: function (x) { cur = x; render(x); }, enumerable: true, configurable: true });
+    o.last = v0;
+    o.go = function (t, to, at, dur, ease) {
+      t.fromTo(o, { v: o.last }, { v: to, duration: Math.max(dur, 0.001), ease: ease || 'none', immediateRender: false }, at);
+      o.last = to;
+      return at + dur;
+    };
+    o.v = v0;
+    return o;
+  }
+  function txt(parent, x, y, str, cls, size, fill, anchor) {
+    var t = S.svg('text', { x: x, y: y, class: cls, 'font-size': size, fill: fill || INK, 'text-anchor': anchor || 'middle' }, parent);
+    t.textContent = str;
+    return t;
+  }
+  function pill(parent, cx, cy, wd, ht, fill, str, tfill, size, cls) {
+    var g = S.svg('g', {}, parent);
+    S.svg('rect', { x: cx - wd / 2, y: cy - ht / 2, width: wd, height: ht, rx: ht / 2, fill: fill }, g);
+    var t = txt(g, cx, cy + size * 0.35, str, cls || 't-sans', size, tfill, 'middle');
+    t.style.fontWeight = 800;
+    return g;
+  }
+  /** Entrance that keeps its hidden state until its time (fromTo, immediateRender). */
+  function IN(sel, at, from, dur, ease) {
+    tl.fromTo(sel, Object.assign({ autoAlpha: 0 }, from || { y: 24 }), { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: dur || 0.4, ease: ease || 'power3.out', immediateRender: true }, at);
+  }
+  function OUT(sel, at, dur) { tl.fromTo(sel, { autoAlpha: 1 }, { autoAlpha: 0, duration: dur || 0.3, ease: 'power2.in', immediateRender: false }, at); }
+
+  /**
+   * The doubling clock: a ring whose arc fills once per doubling. set(p) takes laps (1.0 = one lap = one doubling);
+   * go() tweens it; pop() is the lap-closed flash. Everything in it is a function of p, so it is seek-safe.
+   */
+  function ring(parent, id, cx, cy, R, color, o) {
+    o = o || {};
+    var wd = o.w || Math.max(8, Math.round(R * 0.12));
+    var L = Math.ceil(2 * Math.PI * R);
+    var wrap = S.svg('g', { id: id + '-w' }, parent);
+    var g = S.svg('g', { id: id, transform: 'translate(' + cx + ' ' + cy + ')' }, wrap);
+    var spin = S.svg('g', {}, g);
+    if (o.ticks) {
+      for (var i = 0; i < 12; i++) {
+        var tk = S.svg('line', { x1: 0, x2: 0, y1: -(R + wd / 2 + 7), y2: -(R + wd / 2 + (i % 3 === 0 ? 24 : 15)), stroke: i % 3 === 0 ? INK : INK2, 'stroke-width': i % 3 === 0 ? 4 : 3, 'stroke-linecap': 'round', opacity: i % 3 === 0 ? 0.9 : 0.55, transform: 'rotate(' + (i * 30) + ')' }, spin);
+        tk.setAttribute('data-tick', i);
+      }
+    }
+    S.svg('circle', { r: R, fill: 'none', stroke: RULE, 'stroke-width': wd }, spin);
+    var arc = S.svg('circle', { r: R, fill: 'none', stroke: color, 'stroke-width': wd, 'stroke-linecap': 'round', 'stroke-dasharray': L, 'stroke-dashoffset': L, transform: 'rotate(-90)' }, spin);
+    var head = S.svg('g', {}, spin);
+    S.svg('circle', { cx: 0, cy: -R, r: wd * 0.85, fill: color, stroke: PAPER, 'stroke-width': 3 }, head);
+    var rip = S.svg('circle', { r: R, fill: 'none', stroke: color, 'stroke-width': Math.max(3, wd * 0.5), opacity: 0 }, g);
+    var center = S.svg('g', {}, g);
+    var api = { wrap: wrap, g: g, spin: spin, center: center, R: R, color: color, p: 0 };
+    api.set = function (p) {
+      var fr = p - Math.floor(p);
+      if (p > 0 && (fr < 1e-6 || fr > 1 - 1e-6)) fr = 1;
+      arc.setAttribute('stroke-dashoffset', (L * (1 - fr)).toFixed(2));
+      head.setAttribute('transform', 'rotate(' + (fr * 360).toFixed(2) + ')');
+      api.p = p;
+    };
+    api.state = proxy(api.set, 0);
+    api.go = function (t, to, at, dur, ease) { return api.state.go(t, to, at, dur, ease); };
+    api.pop = function (t, at) {
+      t.fromTo(spin, { scale: 1 }, { scale: 1.07, duration: 0.12, ease: 'power2.out', immediateRender: false }, at);
+      t.fromTo(spin, { scale: 1.07 }, { scale: 1, duration: 0.32, ease: 'back.out(2.2)', immediateRender: false }, at + 0.12);
+      t.fromTo(rip, { attr: { r: R }, opacity: 0.55 }, { attr: { r: R * 1.32 }, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, at);
+    };
+    api.set(0);
+    return api;
+  }
+  /** A coin at the ring centre whose amount counts. */
+  function coin(ringObj, r, amount) {
+    var g = S.svg('g', {}, ringObj.center);
+    S.svg('circle', { r: r, fill: PAPER2, stroke: INK, 'stroke-width': 4 }, g);
+    S.svg('circle', { r: r - 9, fill: 'none', stroke: INK2, 'stroke-width': 2, 'stroke-dasharray': '3 7', opacity: 0.6 }, g);
+    var t = txt(g, 0, r * 0.16, '$' + fmt(amount), 't-sans', Math.round(r * 0.46), INK, 'middle');
+    t.style.fontWeight = 800;
+    var api = { g: g, t: t };
+    api.amount = proxy(function (v) { t.textContent = '$' + fmt(v); }, amount);
+    api.pop = function (tt, at, to) {
+      tt.fromTo(g, { scale: 1 }, { scale: 1.24, duration: 0.16, ease: 'power2.out', immediateRender: false }, at);
+      tt.fromTo(g, { scale: 1.24 }, { scale: 1, duration: 0.34, ease: 'back.out(2.4)', immediateRender: false }, at + 0.16);
+      api.amount.go(tt, to, at, 0.34, 'power2.out');
+    };
+    return api;
+  }
+  /** A floating "x2" badge: pops up at (x, y), drifts up and is gone. */
+  function badge(parent, x, y, cid) {
+    var o = S.svg('g', { transform: 'translate(' + x + ' ' + y + ')' }, parent);
+    var g = S.svg('g', { id: cid, opacity: 0 }, o);
+    S.svg('rect', { x: -33, y: -19, width: 66, height: 38, rx: 19, fill: INK }, g);
+    var t = txt(g, 0, 10, '×2', 't-sans', 28, PAPER, 'middle');
+    t.style.fontWeight = 800;
+    return {
+      at: function (t0) {
+        tl.fromTo(g, { autoAlpha: 0, y: 10, scale: 0.6 }, { autoAlpha: 1, y: -6, scale: 1, duration: 0.2, ease: 'back.out(2)', immediateRender: false }, t0);
+        tl.fromTo(g, { autoAlpha: 1, y: -6 }, { autoAlpha: 0, y: -22, duration: 0.26, ease: 'power1.in', immediateRender: false }, t0 + 0.3);
+      }
+    };
+  }
+
+  // ================================================================== S1: the hook
+  var v1 = document.getElementById('v1');
+  var d1 = S.svg('g', { id: 'd1' }, v1);
+  var HX = 360, HY = 540, HR = 165;
+  var r1 = ring(d1, 'r1', HX, HY, HR, INK, { w: 20, ticks: true });
+  var coin1 = coin(r1, 66, 1000);
+  var tag1 = pill(d1, HX, HY - HR - 62, 352, 40, INK, 'ONE LAP = MONEY DOUBLED', PAPER, 20, 't-mono');
+  var hl1 = C.headline('#hl1', { line1: 'Money has a clock.', line2: '72 ÷ your rate' }, { line2At: 0.42 });
+  S.show(tl, '#s1', c('s1'));
+  // the hook card is up on frame 1: line 1 starts visible and settles, line 2 follows
+  tl.fromTo(hl1.words.slice(0, 4), { autoAlpha: 1, y: S.u(1.2) }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.08, immediateRender: true }, 0);
+  tl.fromTo(hl1.words.slice(4), { autoAlpha: 0, y: S.u(1.2) }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.08, immediateRender: true }, 0.3);
+  // hero already moving on frame 1: one lap, closing as "interest rate" ends
+  r1.go(tl, 1, 0, c('a_rate', 0.3), 'none');
+  IN(tag1, 0.9, { y: -14 }, 0.4);
+  // "seventy-two": the 72 in the headline pulses
+  var h72 = hl1.words[hl1.words.length - 4];
+  tl.fromTo(h72, { scale: 1 }, { scale: 1.28, duration: 0.18, ease: 'power2.out', immediateRender: false }, c('a_72'));
+  tl.fromTo(h72, { scale: 1.28 }, { scale: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, c('a_72') + 0.18);
+  // half way round the dial the 6 o'clock tick lights
+  tl.fromTo('#r1 [data-tick="6"]', { stroke: INK }, { stroke: RED, duration: 0.2, immediateRender: false }, c('a_72') + 0.6);
+  // the lap closes: flash, the coin doubles, a second lap starts
+  var tClose1 = c('a_rate', 0.3);
+  r1.pop(tl, tClose1);
+  coin1.pop(tl, tClose1, 2000);
+  r1.go(tl, 1.3, tClose1 + 0.2, c('s2') - tClose1 - 0.2, 'none');
+  tl.fromTo('#d1', { scale: 1, svgOrigin: '360 600' }, { scale: 1.04, svgOrigin: '360 600', duration: c('s2') - 0.2, ease: 'none', immediateRender: false }, 0.2);
+
+  // ================================================================== S2: six percent, 72 / 6 = 12
+  var v2 = document.getElementById('v2');
+  var d2 = S.svg('g', { id: 'd2' }, v2);
+  var r2 = ring(d2, 'r2', HX, HY, HR, GOLD, { w: 20, ticks: true });
+  var coin2 = coin(r2, 66, 1000);
+  var tag2 = pill(d2, HX, HY - HR - 62, 120, 54, GOLD, '6%', INK, 38);
+  var yr2 = txt(d2, HX, HY + HR + 92, 'YEAR 0 OF 12', 't-mono', 30, INK, 'middle');
+  var lab2 = txt(d2, HX, HY + HR + 138, 'years to double', 't-sans', 30, INK2, 'middle');
+  var eq2 = C.equation('#eq2', { terms: [{ text: '72', tone: 'accent' }, { text: '÷', tone: 'muted' }, { text: '6', className: 't-r6' }, { text: '=', tone: 'muted' }, { text: '12' }] });
+  var yearProxy2 = proxy(function (v) { yr2.textContent = 'YEAR ' + Math.round(v) + ' OF 12'; }, 0);
+  S.cut(tl, '#s1', '#s2', c('s2'));
+  tl.fromTo(tag2, { autoAlpha: 0, y: -26, scale: 0.7, svgOrigin: HX + ' ' + (HY - HR - 62) }, { autoAlpha: 1, y: 0, scale: 1, svgOrigin: HX + ' ' + (HY - HR - 62), duration: 0.45, ease: 'back.out(2)', immediateRender: true }, c('b_six') - 0.1);
+  eq2.build(tl, [c('b_72'), c('b_div'), c('b_six2'), c('b_is'), c('b_twelve')]);
+  eq2.ring(tl, 4, c('b_twelve') + 0.2);
+  IN(lab2, c('b_twelve') + 0.1, { y: 14 }, 0.4);
+  IN(yr2, c('b_twelve') + 0.1, { y: 14 }, 0.4);
+  // the lap: 12 years round the dial, closing on "years"
+  var lap2 = c('b_your'), lap2End = c('b_years', 0.25);
+  r2.go(tl, 1, lap2, lap2End - lap2, 'none');
+  yearProxy2.go(tl, 12, lap2, lap2End - lap2, 'none');
+  tl.fromTo('#r2 [data-tick="6"]', { stroke: INK2 }, { stroke: RED, duration: 0.2, immediateRender: false }, lap2 + (lap2End - lap2) / 2);
+  r2.pop(tl, lap2End);
+  coin2.pop(tl, lap2End, 2000);
+  var bd2 = badge(d2, HX + HR + 4, HY - HR + 10, 'bd2');
+  bd2.at(lap2End);
+  r2.go(tl, 1.4, lap2End + 0.25, c('s3') - lap2End - 0.25, 'none');
+  tl.fromTo('#d2', { scale: 1, svgOrigin: '360 600' }, { scale: 1.035, svgOrigin: '360 600', duration: c('s3') - c('s2') - 0.2, ease: 'none', immediateRender: false }, c('s2') + 0.2);
+  // the ring shrinks into the middle column of s3 (the s3 section starts from this frame)
+  // (done in s3: the 6% ring there starts big and settles)
+
+  // ================================================================== S3: three rates side by side
+  var v3 = document.getElementById('v3');
+  var X3 = [146, 346, 546], CY3 = 400, R3 = 78, PY3 = 262;
+  var cols3 = [];
+  var eqs3 = [], mon3 = [];
+  var yearsOf = [24, 12, 6];
+  RATES.forEach(function (rate, i) {
+    var cg = S.svg('g', { id: 'c3-' + i }, v3);
+    var pl = pill(cg, X3[i], PY3, 132, 58, RCOL[i], rate + '%', RTXT[i], 38);
+    var rg = ring(cg, 'r3-' + i, X3[i], CY3, R3, RCOL[i], { w: 13 });
+    var host = document.getElementById('s3');
+    var eqHost = S.el('div', 'col-eq', null, host);
+    eqHost.style.left = (X3[i] - 100) + 'px';
+    var eq = C.equation(eqHost, { terms: [{ text: '72', tone: 'accent' }, { text: '÷', tone: 'muted' }, { text: String(rate), className: i === 1 ? 't-r6' : null, tone: i === 0 ? 'accent-2' : null }, { text: '=', tone: 'muted' }, { text: String(yearsOf[i]) }] });
+    if (i === 2) { eq.terms[2].style.color = GREEN; }
+    var mon = C.monumentStat(host, { value: yearsOf[i], to: yearsOf[i], from: 0, context: 'years' }, { className: 'mcol' });
+    mon.el.style.left = (X3[i] - 100) + 'px';
+    cols3.push({ g: cg, pill: pl, ring: rg, eq: eq, mon: mon });
+  });
+  S.cut(tl, '#s2', '#s3', c('s3'));
+  // arrows between columns (rate doubles; wait halves)
+  function arrow(parent, x1, x2, y, bend, label, ly, color) {
+    var g = S.svg('g', {}, parent);
+    var mx = (x1 + x2) / 2, cy2 = y + bend;
+    S.svg('path', { d: 'M' + x1 + ' ' + y + ' Q' + mx + ' ' + cy2 + ' ' + x2 + ' ' + y, fill: 'none', stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+    var ang = Math.atan2(y - cy2, x2 - mx) * 180 / Math.PI;
+    var hd = S.svg('path', { d: 'M-17 -13 L0 0 L-17 13', fill: 'none', stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(' + x2 + ' ' + y + ') rotate(' + ang.toFixed(1) + ')' }, g);
+    var t = txt(g, mx, ly, label, 't-sans', 34, color, 'middle');
+    t.style.fontWeight = 800;
+    return g;
+  }
+  var up1 = arrow(v3, X3[0] + 30, X3[1] - 30, 212, -46, '×2 rate', 150, INK);
+  var up2 = arrow(v3, X3[1] + 30, X3[2] - 30, 212, -46, '×2 rate', 150, INK);
+  var dn1 = arrow(v3, X3[0] + 30, X3[1] - 30, 756, 46, '÷2 wait', 828, RED);
+  var dn2 = arrow(v3, X3[1] + 30, X3[2] - 30, 756, 46, '÷2 wait', 828, RED);
+  // middle column: starts as the big s2 ring, shrinks into place
+  var m = cols3[1];
+  var shrink = proxy(function (v) {
+    var e = v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;           // ease in-out cubic
+    var sc = HR / R3 + (1 - HR / R3) * e;
+    m.ring.wrap.setAttribute('transform', 'translate(' + (X3[1] + (HX - X3[1]) * (1 - e)) + ' ' + (CY3 + (HY - CY3) * (1 - e)) + ') scale(' + sc.toFixed(4) + ') translate(' + (-X3[1]) + ' ' + (-CY3) + ')');
+  }, 0);
+  shrink.go(tl, 1, c('s3'), 0.5, 'none');
+  m.ring.state.v = 1.4; m.ring.state.last = 1.4;                       // the arc and coin the s2 ring ended on
+  var coin3 = coin(m.ring, 31, 2000);
+  tl.fromTo(coin3.g, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in', immediateRender: false }, c('s3') + 0.12);
+  IN(m.pill, c('s3') + 0.3, { y: -20 }, 0.35);
+  m.eq.build(tl, [c('s3') + 0.3, c('s3') + 0.38, c('s3') + 0.46, c('s3') + 0.54, c('s3') + 0.62]);
+  m.mon.enter(tl, c('s3') + 0.4, { duration: 0.5 });
+  // the three rings turn at 1 : 2 : 4 (periods 4.8 s, 2.4 s, 1.2 s) from the moment each column appears
+  var T3 = [4.8, 2.4, 1.2], start3 = [c('c_three'), c('s3'), c('c_twelve')];
+  var end3 = c('s4');
+  cols3.forEach(function (col, i) {
+    var t0 = i === 1 ? c('s3') + 0.5 : start3[i];
+    col.ring.go(tl, (i === 1 ? 1.4 : 0) + (end3 - t0) / T3[i], t0, end3 - t0, 'none');
+  });
+  // left column: "Three percent? Twenty-four years."
+  var L = cols3[0];
+  IN(L.g, c('c_three') - 0.05, { y: -30 }, 0.4);
+  L.eq.build(tl, [c('c_three') + 0.35, c('c_three') + 0.45, c('c_three') + 0.55, c('c_24') - 0.1, c('c_24')]);
+  L.mon.enter(tl, c('c_24') - 0.1, { duration: 0.55 });
+  // right column: "Twelve percent? Just six."
+  var Rr = cols3[2];
+  IN(Rr.g, c('c_twelve') - 0.05, { y: -30 }, 0.4);
+  Rr.eq.build(tl, [c('c_twelve') + 0.3, c('c_twelve') + 0.4, c('c_just') - 0.1, c('c_just') + 0.1, c('c_six')]);
+  Rr.mon.enter(tl, c('c_six') - 0.1, { duration: 0.5 });
+  // "double the rate, halve the wait"
+  IN(up1, c('c_double'), { y: 16 }, 0.4); IN(up2, c('c_double') + 0.25, { y: 16 }, 0.4);
+  IN(dn1, c('c_halve'), { y: -16 }, 0.4); IN(dn2, c('c_halve') + 0.25, { y: -16 }, 0.4);
+
+  // ================================================================== S4: why 72 (a ledger, one row per rate)
+  var LEDGER = [2, 3, 4, 6, 8, 9, 12];
+  var ledger = document.getElementById('ledger');
+  var rowEls = [], rowW = [];
+  LEDGER.forEach(function (r) {
+    var wrapR = S.el('div', 'rowW', null, ledger);
+    var row = S.el('div', 'row', null, wrapR);
+    var chip = S.el('span', 'chip' + (r === 3 ? ' c3' : r === 6 ? ' c6' : r === 12 ? ' c12' : ''), r + '%', row);
+    var e = S.el('span', 'eqt', null, row);
+    e.innerHTML = '<b>72</b> ÷ ' + r + ' = ' + (72 / r);
+    S.el('span', 'unit', 'years', row);
+    rowEls.push(row); rowW.push(wrapR);
+  });
+  var prog = C.progression('#progHost', { items: rowEls, steps: [
+    { focus: [], caption: '' }, { focus: [4], caption: '' }, { focus: [0], caption: '' }, { focus: [1], caption: '' }, { focus: [2], caption: '' },
+    { focus: [3], caption: '' }, { focus: [4], caption: '' }, { focus: [5], caption: '' }, { focus: [6], caption: '' }, { focus: [0, 1, 2, 3, 4, 5, 6], caption: '' }
+  ] }, { dim: 0.34, scale: 1.04, tracker: false });
+  var tag8 = document.getElementById('tag8'), stamp = document.getElementById('stamp');
+  tag8.innerHTML = '<span class="pillbox">8%: exact answer is 9.006 years</span>';
+  stamp.innerHTML = '<span class="pillbox dark">whole years, no decimals</span>';
+  S.cut(tl, '#s3', '#s4', c('s4'));
+  tl.fromTo('#big72', { autoAlpha: 0, scale: 1.7, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(1.5)', immediateRender: true }, c('s4'));
+  IN('#sub72', c('s4') + 0.4, { y: 14 }, 0.4, 'power2.out');
+  tl.fromTo(rowW, { autoAlpha: 0, x: -34 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.1, ease: 'power2.out', immediateRender: true }, c('d_its'));
+  IN(tag8, c('d_eight') + 0.1, { y: 14 }, 0.4, 'back.out(1.6)');
+  prog.to(tl, 1, c('d_eight'), { duration: 0.3 });           // the 8% row
+  prog.to(tl, 2, c('d_two') - 0.05, { duration: 0.25 });     // 2
+  prog.to(tl, 3, c('d_three') - 0.05, { duration: 0.2 });
+  prog.to(tl, 4, c('d_four') - 0.05, { duration: 0.2 });
+  prog.to(tl, 5, c('d_six') - 0.05, { duration: 0.2 });
+  prog.to(tl, 6, c('d_eight2') - 0.05, { duration: 0.2 });
+  prog.to(tl, 7, c('d_nine') - 0.05, { duration: 0.2 });
+  prog.to(tl, 8, c('d_twelve') - 0.05, { duration: 0.2 });
+  prog.to(tl, 9, c('d_twelve') + 0.7, { duration: 0.5 });    // all rows lit
+  OUT(tag8, c('d_twelve') + 0.6, 0.3);
+  IN(stamp, c('d_twelve') + 0.8, { y: 14, scale: 0.9 }, 0.4, 'back.out(1.8)');
+
+  // ================================================================== S5 / S6: $1,000 for 24 years
+  var X5 = [146, 346, 546], Y0 = 800, K = 330 / 15179, RY5 = 356, R5 = 52;
+  function bal(rate, yrs) { return 1000 * Math.pow(1 + rate / 100, yrs); }
+  function plot(tag, svg, final) {
+    var P = { cols: [] };
+    var bg = S.svg('g', {}, svg);
+    // faint gridlines at the doubling values, labelled on the line; and the $0 baseline
+    P.grid = [];
+    [2000, 4000, 8000].forEach(function (val) {
+      var gy = Y0 - K * val;
+      var gl = S.svg('g', {}, bg);
+      S.svg('line', { x1: 43, x2: 648, y1: gy, y2: gy, stroke: RULE, 'stroke-width': 2 }, gl);
+      txt(gl, 648, gy - 7, '$' + (val / 1000) + 'k', 't-mono', 19, INK2, 'end');
+      P.grid.push(gl);
+    });
+    P.base = S.svg('g', {}, bg);
+    S.svg('line', { x1: 43, x2: 648, y1: Y0, y2: Y0, stroke: INK, 'stroke-width': 3 }, P.base);
+    txt(P.base, 43, Y0 + 26, '$0', 't-mono', 19, INK2, 'start');
+    P.head = S.svg('g', {}, svg);
+    var h1 = txt(P.head, 346, 168, 'Each: $1,000 for 24 years', 't-sans', 38, INK, 'middle'); h1.style.fontWeight = 800;
+    txt(P.head, 346, 204, 'interest added yearly', 't-sans', 24, INK2, 'middle').style.fontWeight = 600;
+    RATES.forEach(function (rate, i) {
+      var cg = S.svg('g', {}, svg);
+      var pl = pill(cg, X5[i], 262, 124, 54, RCOL[i], rate + '%', RTXT[i], 36);
+      var rg = ring(cg, tag + 'r' + i, X5[i], RY5, R5, RCOL[i], { w: 9 });
+      var yl = txt(rg.center, 0, -9, 'YEAR', 't-mono', 19, INK2, 'middle');
+      var yn = txt(rg.center, 0, 25, '0', 't-mono', 36, INK, 'middle'); yn.style.fontWeight = 800;
+      var bar = S.svg('rect', { x: X5[i] - 55, y: Y0 - K * 1000, width: 110, height: K * 1000, fill: RCOL[i], opacity: 0.92 }, cg);
+      var lab = txt(cg, X5[i], Y0 - K * 1000 - 12, '$1,000', 't-sans', 34, INK, 'middle'); lab.style.fontWeight = 800;
+      var bd = badge(cg, i < 2 ? X5[i] + R5 + 46 : X5[i] - R5 - 46, RY5, tag + 'bd' + i);
+      var st = proxy(function (v) {
+        rg.set(v * rate / 72);
+        yn.textContent = String(Math.round(v));
+        var b = bal(rate, v), h = K * b;
+        bar.setAttribute('y', (Y0 - h).toFixed(2)); bar.setAttribute('height', h.toFixed(2));
+        lab.setAttribute('y', (Y0 - h - 12).toFixed(2)); lab.textContent = '$' + fmt(b);
+      }, final ? 24 : 0);
+      P.cols.push({ g: cg, pill: pl, ring: rg, bar: bar, lab: lab, badge: bd, state: st, yl: yl, yn: yn });
+    });
+    return P;
+  }
+  var d5 = S.svg('g', { id: 'd5' }, document.getElementById('v5'));
+  var P5 = plot('p5', d5, false);
+  S.cut(tl, '#s4', '#s5', c('s5'));
+  IN(P5.head, c('s5'), { y: -16 }, 0.45, 'power2.out');
+  P5.cols.forEach(function (col, i) {
+    tl.fromTo(col.g, { autoAlpha: 0, y: 20 }, { autoAlpha: 0.42, y: 0, duration: 0.4, ease: 'back.out(1.4)', immediateRender: true }, c('s5') + 0.05 + i * 0.1);
+  });
+  P5.grid.forEach(function (gl, i) { IN(gl, c('e_thousand') + i * 0.14, { y: 0 }, 0.45); });
+  IN(P5.base, c('e_thousand') - 0.1, { y: 0 }, 0.3);
+  // "twenty-four years": the header number pulses
+  tl.fromTo(P5.head, { scale: 1, svgOrigin: '346 190' }, { scale: 1.06, svgOrigin: '346 190', duration: 0.2, ease: 'power2.out', immediateRender: false }, c('e_24'));
+  tl.fromTo(P5.head, { scale: 1.06 }, { scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, c('e_24') + 0.2);
+  function run(i, t0, dur) {
+    var col = P5.cols[i], laps = 24 * RATES[i] / 72;
+    tl.fromTo(col.g, { autoAlpha: 0.42 }, { autoAlpha: 1, duration: 0.25, immediateRender: false }, t0 - 0.1);
+    col.state.go(tl, 24, t0, dur, 'none');
+    for (var k = 1; k <= laps; k++) {
+      var tk = t0 + dur * k / laps;
+      col.ring.pop(tl, tk);
+      col.badge.at(tk);
+    }
+    // the final balance label lands with a small bounce
+    tl.fromTo(col.lab, { scale: 1, svgOrigin: X5[i] + ' ' + (Y0 - K * bal(RATES[i], 24) - 12) }, { scale: 1.22, svgOrigin: X5[i] + ' ' + (Y0 - K * bal(RATES[i], 24) - 12), duration: 0.18, ease: 'power2.out', immediateRender: false }, t0 + dur);
+    tl.fromTo(col.lab, { scale: 1.22 }, { scale: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, t0 + dur + 0.18);
+  }
+  run(0, c('e_three'), c('e_six') - c('e_three') - 0.15);                   // 3%: one lap, "once"
+  run(1, c('e_six'), c('e_twelve') - c('e_six') - 0.15);                    // 6%: two laps, "twice"
+  run(2, c('e_twelve'), c('e_fifteen') + 0.3 - c('e_twelve'));              // 12%: four laps, "four times", lands on "fifteen"
+  P5.cols.forEach(function (col) { col.ring.pop(tl, c('e_fifteen') + 1.35); });   // all three rings close together: 24 years
+  tl.fromTo('#d5', { scale: 1, svgOrigin: '346 560' }, { scale: 1.03, svgOrigin: '346 560', duration: c('s6') - c('e_give'), ease: 'none', immediateRender: false }, c('e_give'));
+
+  // ---- s6: the same plot at its last frame, then the reveal
+  var v6 = S.svg('g', { id: 'd6' }, document.getElementById('v6'));
+  var P6 = plot('p6', v6, true);
+  P6.cols.forEach(function (col, i) { col.g.setAttribute('opacity', 1); });
+  S.cut(tl, '#s5', '#s6', c('s6'));
+  // header gives way to the bracket on the two rate tags
+  OUT(P6.head, c('f_four') - 0.05, 0.3);
+  OUT(P6.cols[1].g, c('f_four') + 0.1, 0.4);
+  OUT(P6.grid[2], c('f_four') + 0.1, 0.4);
+  var br = S.svg('g', {}, v6);
+  S.svg('path', { d: 'M146 236 V212 H546 V236', fill: 'none', stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, br);
+  var brT = txt(br, 346, 178, 'rate ×4', 't-sans', 46, INK, 'middle'); brT.style.fontWeight = 800;
+  IN(br, c('f_four') + 0.15, { y: -14 }, 0.45, 'expo.out');
+  // the doubling chains in the middle column: 12% = four, 3% = one
+  var ch = S.svg('g', {}, v6);
+  var chip12 = pill(ch, 262, 330, 78, 40, GREEN, '12%', '#fff', 24);
+  var chip3 = pill(ch, 262, 392, 78, 40, BLUE, '3%', '#fff', 24);
+  var t12 = txt(ch, 310, 340, '×2 ×2 ×2 ×2', 't-sans', 26, INK, 'start'); t12.style.fontWeight = 800;
+  var t3 = txt(ch, 310, 402, '×2', 't-sans', 26, INK, 'start'); t3.style.fontWeight = 800;
+  var cap6 = txt(ch, 346, 292, '4 doublings vs 1', 't-sans', 26, INK2, 'middle'); cap6.style.fontWeight = 700;
+  IN(cap6, c('f_four2') - 0.05, { y: 10 }, 0.3);
+  IN(chip12, c('f_four2'), { x: -16, y: 0 }, 0.3, 'back.out(1.8)');
+  var t12parts = t12;
+  IN(t12parts, c('f_doublings') - 0.2, { y: 8 }, 0.45, 'power2.out');
+  IN(chip3, c('f_not') + 0.05, { x: -16, y: 0 }, 0.3, 'back.out(1.8)');
+  IN(t3, c('f_not') + 0.2, { y: 8 }, 0.35);
+  // bracket between the two bar tops, then the 7.5x
+  var top12 = Y0 - K * bal(12, 24), top3 = Y0 - K * bal(3, 24);
+  var bb = S.svg('g', {}, v6);
+  S.svg('path', { d: 'M491 ' + top12 + ' H232 V' + top3 + ' H206', fill: 'none', stroke: INK, 'stroke-width': 4, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, bb);
+  IN(bb, c('f_over') - 0.1, { x: 0, y: 0 }, 0.5);
+  var mon6 = C.monumentStat('#s6', { from: 1, to: 7.5, decimals: 1, suffix: '×', context: '$15,179 vs $2,033' }, { className: 'mcol' });
+  mon6.el.style.left = '238px'; mon6.el.style.top = '510px'; mon6.el.style.width = '250px';
+  mon6.el.querySelector('.st-monument-val').style.fontSize = '104px';
+  mon6.el.querySelector('.st-monument-context').style.fontSize = '24px';
+  mon6.enter(tl, c('f_over'), { duration: 1.3 });
+  tl.fromTo('#d6', { scale: 1, svgOrigin: '346 560' }, { scale: 1.02, svgOrigin: '346 560', duration: c('s7') - c('s6'), ease: 'none', immediateRender: false }, c('s6'));
+
+  // ================================================================== S7: every rate is a clock (the s1 layout again)
+  var v7 = document.getElementById('v7');
+  var d7 = S.svg('g', { id: 'd7' }, v7);
+  var r7 = ring(d7, 'r7', HX, HY, HR, INK, { w: 20, ticks: true });
+  var coin7 = coin(r7, 66, 1000);
+  var hl7 = C.headline('#hl7', { line1: 'Every rate is a clock.', line2: '72 ÷ rate = years' }, { line2At: c('g_clock') - 0.05 });
+  document.getElementById('ask7').innerHTML = '<span class="pillbox dark">Save it for your next rate.</span>';
+  S.cut(tl, '#s6', '#s7', c('s7'));
+  IN('#k7', c('s7') + 0.05, { y: -10 }, 0.4);
+  hl7.enter(tl, c('g_every'));
+  var lap7 = c('g_every') + 0.05, lap7End = c('g_doubles', 0.1);
+  r7.go(tl, 1, lap7, lap7End - lap7, 'none');
+  var h7 = hl7.words[hl7.words.length - 5];
+  tl.fromTo(h7, { scale: 1 }, { scale: 1.28, duration: 0.18, ease: 'power2.out', immediateRender: false }, c('g_72'));
+  tl.fromTo(h7, { scale: 1.28 }, { scale: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, c('g_72') + 0.18);
+  tl.fromTo('#r7 [data-tick="6"]', { stroke: INK }, { stroke: RED, duration: 0.2, immediateRender: false }, c('g_72') + 0.3);
+  r7.pop(tl, lap7End);
+  coin7.pop(tl, lap7End, 2000);
+  r7.go(tl, 2.2, lap7End + 0.25, c('end') - lap7End - 0.25, 'none');   // the ring keeps running through the hold
+  IN('#ask7', lap7End + 0.5, { y: 16, scale: 0.92 }, 0.45, 'back.out(1.6)');
+  IN('#fn7a', lap7End + 0.85, { y: 10 }, 0.4, 'power1.out');
+  IN('#fn7b', lap7End + 1.15, { y: 10 }, 0.4, 'power1.out');
+  tl.fromTo('#d7', { scale: 1, svgOrigin: '360 600' }, { scale: 1.04, svgOrigin: '360 600', duration: c('end') - c('s7') - 0.2, ease: 'none', immediateRender: false }, c('s7') + 0.2);
+
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

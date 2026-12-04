@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calf Training Ranked</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew 3D mid-form, landscape. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="116.5">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * Calf Training Ranked (mid-form, landscape, 116.5 s). Story: storyboard.json; claims: research/dossier.json
+ * (Kinoshita 2023, OpenStax A&P 2e 11.6, Larsen 2025, Goli 2026, Schoenfeld 2017/2019). Scale (1 Okayish to 5 Epic)
+ * is Sinew's judgement; sets/reps/frequency are practical weekly guides.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, END = C.speech_end, D = 116.5;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film, EQ = T3.equipment;
+  var W = 1280, H = 720, D2R = Math.PI / 180;
+  var stage = T3.stage(document.getElementById('gl'), { width: W, height: H, grid: false });
+  stage.camera.far = 24000;
+  var m = T3.motion();
+  var Z = [0, -1200, -2400, -3600, -4800, -6000];            // station z, 1200 apart
+  var INK = '#1B1D29', INK2 = '#4A4E60', GOLD = '#F5A524', RED = '#C8372A';
+
+  // ------------------------------------------------------------------ the corridor: floor pads, a back wall, giant numerals
+  function canvasTex(w, h, draw) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; }
+  var floorTex = canvasTex(512, 512, function (x, w, h) {
+    x.strokeStyle = 'rgba(80,70,50,0.20)'; x.lineWidth = 2;
+    for (var i = 0; i <= 10; i++) { var q = i * w / 10; x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke(); x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke(); }
+    x.globalCompositeOperation = 'destination-in';
+    var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256); rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.6, 'rgba(0,0,0,0.8)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+  });
+  var wallMat = new THREE.MeshBasicMaterial({ color: 0xEDE6D6 });
+  var wall = new THREE.Mesh(new THREE.PlaneGeometry(16000, 5200), wallMat); wall.rotation.y = Math.PI / 2; wall.position.set(-760, 2000, -3000); stage.world.add(wall);
+  var base = new THREE.Mesh(new THREE.BoxGeometry(14, 60, 16000), new THREE.MeshBasicMaterial({ color: 0xD9D0BC })); base.position.set(-753, 30, -3000); stage.world.add(base);
+  var NUMCOL = ['#2F56E0', '#2F56E0', '#2F56E0', '#12A36E', '#E89A1A', '#8A8FA3'];
+  Z.forEach(function (z, i) {
+    var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+    fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+    var tex = canvasTex(256, 256, function (x, w, h) { x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.30; x.font = '800 230px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(i + 1), w / 2, h / 2 + 6); });
+    var num = new THREE.Mesh(new THREE.PlaneGeometry(640, 640), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); num.rotation.y = Math.PI / 2; num.position.set(-745, 520, z); stage.world.add(num);
+    var blob = stage.blob(520, 320, 0, z, 0);
+  });
+  function plain(color) { return new THREE.MeshLambertMaterial({ color: color }); }
+
+  // ------------------------------------------------------------------ helpers shared by the custom rigs
+  function pref(p, o) { var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+  function mergeAll() { var r = {}; for (var i = 0; i < arguments.length; i++) for (var k in arguments[i]) r[k] = arguments[i][k]; return r; }
+  function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function lerp(a, b, s) { return a + (b - a) * s; }
+  var ARMS0 = T3.sym({ sh: 4, pl: 40, el: 8, wr: 0, rt: 0 });
+  /** a sequence of eased moves of a pose function's parameter: legs = [[at, dur, from, to, ease], ...] */
+  function moves(pose, legs) { legs.forEach(function (l) { m.path(l[0], l[1], function (u) { return pose(lerp(l[2], l[3], u)); }, l[4] || 'sine.inOut'); }); }
+  /** reps of one parameter between lo and hi: lower (slow), pause, rise, pause */
+  function repSet(pose, at, per, n, lo, hi) {
+    for (var r = 0; r < n; r++) {
+      var t0 = at + r * per;
+      m.path(t0 + 0.06 * per, 0.38 * per, function (u) { return pose(lerp(lo, hi, u)); }, 'power2.inOut');
+      m.path(t0 + 0.54 * per, 0.38 * per, function (u) { return pose(lerp(hi, lo, u)); }, 'sine.inOut');
+    }
+    return at + n * per;
+  }
+  function act(p, peaks, at, per, n) { T3.envelope(m, p, peaks, at, per, n); }
+
+  // ------------------------------------------------------------------ station 1 and 4: the kit rigs
+  var HOOK = C.which - 0.1;            // the wide hook shot: every station moves once
+  var s1 = T3.scene(stage, 'calfraise', { figId: 'a', gender: 'f', motion: m, z: Z[0], at: 0.2, reps: 2, period: 3.0 });
+  var ST1 = s1.fig;
+  var RH = { down: [0.08, 0.46], up: [0.56, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' };
+  var set1 = C.s2_end + 0.15, per1 = 3.2;
+  T3.reps(m, set1, per1, 6, ST1.pose, RH); act('a.', T3.exercises.calfraise.peaks, set1, per1, 6);
+  var s4 = T3.scene(stage, 'seatedcalf', { figId: 'd', gender: 'm', motion: m, z: Z[3], at: HOOK, reps: 1, period: 3.0 });
+  var ST4 = s4.fig, set4 = C.s6 + 0.35, per4 = 3.4;
+  T3.reps(m, set4, per4, 5, ST4.pose, RH); act('d.', T3.exercises.seatedcalf.peaks, set4, per4, 5);
+
+  // ------------------------------------------------------------------ station 2: single-leg raise on a step (heel drops below the step)
+  var ST2 = stage.tibi({ gender: 'm', id: 'b' });
+  var single = (function () {
+    var p = 'b.', z0 = Z[1], yb = 70, HM = 36, DM = 15;
+    var step = new THREE.Mesh(new THREE.BoxGeometry(220, yb, 320), plain(0x6B7188)); step.position.set(44, yb / 2, z0 + 20 + 160); stage.world.add(step); ST2.props.push(step);
+    var cap = new THREE.Mesh(new THREE.BoxGeometry(220, 6, 320), plain(0x8E94AA)); cap.position.set(44, yb - 3, z0 + 20 + 160); stage.world.add(cap); ST2.props.push(cap);
+    ST2.roles({ 'calf@L': 3, 'soleus@L': 3 });
+    /** e in [-1, 1]: -1 deepest stretch (heel below the step edge), 0 flat, 1 top. The ball of the foot never leaves the step. */
+    function pose(e) {
+      var hl, fy, fz;
+      if (e >= 0) { hl = HM * e; fy = yb; fz = z0; }
+      else { var a = DM * -e, r = a * D2R; hl = -a; fy = yb - 88 * Math.sin(r); fz = z0 + 88 - 88 * Math.cos(r); }     // rigid foot about the ball: heel down
+      var roll = T3.footRoll(hl, 0);
+      return pref(p, { hlL: hl, fyL: fy, fzL: fz, x: 44, y: 372 + fy + roll.up, z: fz + roll.fwd });
+    }
+    ST2.pose = pose;
+    var stance = { fxL: 44, fyawL: 5, kfL: 5, fxR: 6, fyR: yb + 175, fzR: z0 - 120, hlR: 24, fyawR: -5, kfR: 5, lean: 0, neckF: 0 };
+    var arms = { shL: 22, plL: 30, elL: 12, shR: 30, plR: 20, elR: 14, wrL: 0, wrR: 0 };
+    m.base(pref(p, mergeAll(stance, arms)));
+    m.base(pose(0));
+    return { pose: pose };
+  })();
+  var PK1 = { 'calf@L': 1, 'soleus@L': 0.85 };
+
+  // ------------------------------------------------------------------ station 3: donkey raise
+  var ST3 = stage.tibi({ gender: 'f', id: 'c' });
+  var donkey = (function () {
+    var p = 'c.', z0 = Z[2], HM = 34, PITCH = 76, LEAN = 0;
+    var box = new THREE.Mesh(new THREE.BoxGeometry(280, 360, 220), plain(0x6B7188)); box.position.set(0, 180, z0 + 560); stage.world.add(box); ST3.props.push(box);
+    var cap = new THREE.Mesh(new THREE.BoxGeometry(280, 8, 220), plain(0x8E94AA)); cap.position.set(0, 358, z0 + 560); stage.world.add(cap); ST3.props.push(cap);
+    ST3.roles({ calf: 3, soleus: 3 });
+    // a plate resting on the lower back (child of the pelvis: it rides the hinge)
+    var plate = EQ.dumbbell(1.2); plate.position.set(0, 52, -42); plate.rotation.y = 0; ST3.bone.hips.add(plate);
+    function pose(h) {
+      var hl = HM * h, lift = T3.heelLift(hl), y = 372 + lift.up, z = z0 + lift.fwd, out = { hlL: hl, hlR: hl, x: 0, y: y, z: z };
+      var tp = T3.trunkPt(PITCH, LEAN, 78, -2);
+      ['L', 'R'].forEach(function (s) {
+        var sg = s === 'L' ? 1 : -1;
+        out['hx' + s] = sg * 104 - sg * 88; out['hy' + s] = 372 - (y + tp[0]); out['hz' + s] = z0 + 470 - (z + tp[1]);
+      });
+      return pref(p, out);
+    }
+    var stance = { fxL: 44, fzL: z0, fyawL: 5, kfL: 5, fxR: -44, fzR: z0, fyawR: -5, kfR: 5, pitch: PITCH, lean: LEAN, neckF: -40 };
+    var arms = { ikL: 1, ikR: 1, pxL: 0.9, pyL: -0.3, pzL: -0.3, pxR: -0.9, pyR: -0.3, pzR: -0.3, elL: 8, elR: 8 };
+    m.base(pref(p, mergeAll(stance, arms)));
+    m.base(pose(0));
+    return { pose: pose };
+  })();
+
+  // ------------------------------------------------------------------ station 5: skipping (a rope that is a pure function of time)
+  var ST5 = stage.tibi({ gender: 'f', id: 'e' });
+  var skip = (function () {
+    var p = 'e.', z0 = Z[4], PER = 0.72, HOP = 62;
+    ST5.roles({ calf: 3, soleus: 3 });
+    function u0(t) { var x = t / PER; return x - Math.floor(x); }
+    /** hop phase u: airborne 0.12..0.58; lift of both feet, heel-up pointing in the air, a soft knee on landing */
+    function lift(u) { return u > 0.12 && u < 0.58 ? HOP * Math.sin(Math.PI * (u - 0.12) / 0.46) : 0; }
+    function pose(t) {
+      var u = u0(t), L = lift(u), hl = u > 0.08 && u < 0.62 ? 30 * Math.sin(Math.PI * smooth((u - 0.08) / 0.54)) : 0;
+      var dip = u > 0.58 ? 14 * Math.sin(Math.PI * Math.min(1, (u - 0.58) / 0.36)) : 0;
+      var roll = T3.footRoll(hl, 0), a = 2 * Math.PI * u;
+      var out = { hlL: hl, hlR: hl, fyL: L, fyR: L, x: 0, y: 372 + L + roll.up - dip, z: z0 + roll.fwd };
+      ['L', 'R'].forEach(function (s) { var sg = s === 'L' ? 1 : -1; out['hx' + s] = sg * 78; out['hy' + s] = -170 + 26 * Math.sin(a); out['hz' + s] = 70 + 30 * Math.cos(a); });
+      // the calves fire on take-off
+      var pk = u > 0.0 && u < 0.5 ? Math.sin(Math.PI * u / 0.5) : 0;
+      out['act.calf'] = 0.8 * pk; out['act.soleus'] = 0.7 * pk;
+      return pref(p, out);
+    }
+    var stance = { fxL: 40, fzL: z0, fyawL: 3, kfL: 4, fxR: -40, fzR: z0, fyawR: -3, kfR: 4, lean: 0, neckF: 0 };
+    var arms = { ikL: 1, ikR: 1, pxL: 1, pyL: -0.2, pzL: -0.6, pxR: -1, pyR: -0.2, pzR: -0.6, elL: 40, elR: 40 };
+    m.base(pref(p, mergeAll(stance, arms, { 'act.calf': 0, 'act.soleus': 0 }))); m.base(pose(0));
+    function run(a, b) { m.path(a, b - a, function (q) { return pose(a + q * (b - a)); }, 'none'); }
+    // the rope: a tube rebuilt each frame from the hands, circling about the line between them
+    var ropeMat = new THREE.MeshLambertMaterial({ color: 0xE23B4E }), rope = new THREE.Mesh(new THREE.BufferGeometry(), ropeMat); stage.world.add(rope); ST5.props.push(rope);
+    function ropeAt(t) {
+      var hl = ST5.world('handL'), hr = ST5.world('handR'), u = u0(t), ph = 2 * Math.PI * (u - 0.35) + Math.PI;
+      var pts = [], n = 22, R = 300;
+      for (var i = 0; i <= n; i++) {
+        var s = i / n, r = R * Math.pow(Math.sin(Math.PI * s), 0.55);
+        pts.push(new THREE.Vector3(lerp(hl.x, hr.x, s), lerp(hl.y, hr.y, s) + r * Math.cos(ph), lerp(hl.z, hr.z, s) + r * Math.sin(ph)));
+      }
+      var g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 3.4, 6, false);
+      rope.geometry.dispose(); rope.geometry = g;
+    }
+    return { pose: pose, run: run, rope: ropeAt };
+  })();
+
+  // ------------------------------------------------------------------ station 6: walking on an incline treadmill
+  var ST6 = stage.tibi({ gender: 'm', id: 'f' });
+  var walk = (function () {
+    var p = 'f.', z0 = Z[5], T = 1.1, A = 92, SL = 0.10;
+    ST6.roles({ 'calf@L': 3, 'soleus@L': 3, 'calf@R': 3, 'soleus@R': 3 });
+    var belt = new THREE.Group(); belt.position.set(0, 0, z0); belt.rotation.x = -Math.atan(SL); stage.world.add(belt); ST6.props.push(belt);
+    var slab = new THREE.Mesh(new THREE.BoxGeometry(300, 22, 760), plain(0x4C516A)); slab.position.set(0, -12, 0); belt.add(slab);
+    var stripes = [], pitch = 76;
+    for (var i = 0; i < 11; i++) { var sp = new THREE.Mesh(new THREE.BoxGeometry(280, 2, 10), plain(0x8E94AA)); sp.position.set(0, 0.5, 0); belt.add(sp); stripes.push(sp); }
+    [-1, 1].forEach(function (sd) { var rail = new THREE.Mesh(new THREE.BoxGeometry(10, 12, 760), plain(0x2D3148)); rail.position.set(sd * 155, -2, 0); belt.add(rail); });
+    function setBelt(t) { var v = 2 * A / (0.6 * T), off = (v * t) % pitch; stripes.forEach(function (s, i) { var zz = -380 + ((i * pitch - off) % (11 * pitch) + 11 * pitch) % (11 * pitch); s.position.z = zz - 0; s.visible = zz < 380; }); }
+    function leg(ph) {
+      var s, z, y, hl;
+      if (ph < 0.6) { s = ph / 0.6; z = A * (1 - 2 * s); y = 0; hl = ph < 0.12 ? -10 * (1 - ph / 0.12) : ph < 0.4 ? 0 : 32 * smooth((ph - 0.4) / 0.2); }
+      else { s = (ph - 0.6) / 0.4; z = -A + 2 * A * smooth(s); y = 48 * Math.pow(Math.sin(Math.PI * s), 1.2); hl = s < 0.35 ? 32 * (1 - smooth(s / 0.35)) : s > 0.8 ? -10 * smooth((s - 0.8) / 0.2) : 0; }
+      return { z: z, y: y + SL * z, hl: hl };
+    }
+    function pose(t) {
+      var ph = (t / T) % 1, phR = (ph + 0.5) % 1, l = leg(ph), r = leg(phR), a = 2 * Math.PI * ph;
+      var bob = 366 - 8 * Math.cos(4 * Math.PI * (ph - 0.05)), out = { x: 0, y: bob, z: z0, pitch: 3, lean: 6, neckF: -4 };
+      out.fzL = z0 + l.z; out.fyL = l.y; out.hlL = l.hl; out.fzR = z0 + r.z; out.fyR = r.y; out.hlR = r.hl;
+      out.shL = 6 + 26 * Math.cos(a + Math.PI); out.plL = 90; out.elL = 24; out.shR = 6 + 26 * Math.cos(a); out.plR = 90; out.elR = 24;
+      function bump(q) { return q > 0.32 && q < 0.64 ? Math.sin(Math.PI * (q - 0.32) / 0.32) : 0; }
+      var bl = bump(ph), br = bump(phR);
+      out['act.calf@L'] = 0.5 * bl; out['act.soleus@L'] = 0.55 * bl; out['act.calf@R'] = 0.5 * br; out['act.soleus@R'] = 0.55 * br;
+      return pref(p, out);
+    }
+    var stance = { fxL: 36, fyawL: 4, kfL: 4, fxR: -36, fyawR: -4, kfR: 4 };
+    m.base(pref(p, mergeAll(stance, { 'act.calf@L': 0, 'act.soleus@L': 0, 'act.calf@R': 0, 'act.soleus@R': 0, ikL: 0, ikR: 0 }))); m.base(pose(0));
+    function run(a, b) { m.path(a, b - a, function (q) { return pose(a + q * (b - a)); }, 'none'); }
+    return { pose: pose, run: run, belt: setBelt };
+  })();
+
+  // ------------------------------------------------------------------ motion scripts per station
+  // the hook: each station moves once so the wide shot is alive
+  moves(single.pose, [[HOOK, 0.9, 0, -1], [HOOK + 0.9, 0.5, -1, -1], [HOOK + 1.4, 1.2, -1, 1]]);
+  moves(donkey.pose, [[HOOK, 1.4, 0, 0], [HOOK + 0.2, 1.3, 0, 1], [HOOK + 1.6, 1.4, 1, 0]]);
+  skip.run(HOOK, C.s2 + 0.2);
+  walk.run(HOOK, C.s2 + 0.2);
+  // station 2 on its own words (s4: single-leg), then the tricks (s9)
+  var set2 = C.s4 + 0.35, per2 = 3.2;
+  repSet(single.pose, set2, per2, 4, -1, 1);
+  act('b.', PK1, set2, per2, 4);
+  // station 3 (s5: donkey)
+  var set3 = C.s5 + 0.35, per3 = 3.1;
+  T3.reps(m, set3, per3, 4, donkey.pose, RH); act('c.', T3.exercises.calfraise.peaks, set3, per3, 4);
+  // station 5 (s7: skipping) and station 6 (s8: walking)
+  skip.run(C.s7 - 0.2, C.s7_end + 0.4);
+  walk.run(C.s8 - 0.2, C.s8_end + 0.4);
+  // tricks at station 2 (s9): trick 1 holds the stretch and shows the bounce; trick 2 finishes in the stretch
+  var t1 = C.one9 - 0.2;
+  moves(single.pose, [[t1, 1.3, 0, -1], [t1 + 1.3, 1.2, -1, -1]]);
+  moves(single.pose, [[C.bounce - 0.15, 0.16, -1, -0.78, 'sine.inOut'], [C.bounce + 0.01, 0.16, -0.78, -1, 'sine.inOut'], [C.bounce + 0.17, 0.16, -1, -0.78, 'sine.inOut'], [C.bounce + 0.33, 0.16, -0.78, -1, 'sine.inOut']]);
+  var full = C.two9 - 0.1;                                    // trick 2: one full rep to failure, then small reps in the stretch
+  moves(single.pose, [[full, 1.0, -1, 1, 'power2.inOut'], [full + 1.0, 0.7, 1, 1], [full + 1.7, 1.2, 1, -1, 'sine.inOut']]);
+  var pt = C.small - 0.1, pp = 0.72;
+  for (var q = 0; q < 6; q++) moves(single.pose, [[pt + q * pp, pp * 0.5, -1, -0.45, 'sine.inOut'], [pt + q * pp + pp * 0.5, pp * 0.5, -0.45, -1, 'sine.inOut']]);
+  var tail = pt + 6 * pp + 0.2;                                // after small reps: slow full reps while trials display
+  moves(single.pose, [[tail, 0.9, -1, 0.2, 'sine.inOut'], [tail + 0.9, 1.5, 0.2, 1, 'power2.inOut'], [tail + 2.4, 1.6, 1, -1, 'sine.inOut'], [tail + 4.0, 1.0, -1, 1, 'power2.inOut'], [tail + 5.0, 1.4, 1, -1, 'sine.inOut']]);
+  m.base({ 'b.act.calf@L': 0, 'b.act.soleus@L': 0 });
+  m.to(t1, 1.0, { 'b.act.calf@L': 0.9, 'b.act.soleus@L': 0.7 }, 'sine.inOut');
+  m.to(C.three9 - 0.9, 1.0, { 'b.act.calf@L': 0, 'b.act.soleus@L': 0 }, 'sine.inOut');
+  // station 1 keeps moving gently while s2 knee bend transitions and through s9 station tag
+  // station 1 and station 4 reps on s9 upgrade 3 (pair straight + seated)
+  T3.reps(m, C.stand9 - 0.4, 2.8, 2, ST1.pose, RH); act('a.', T3.exercises.calfraise.peaks, C.stand9 - 0.4, 2.8, 2);
+  T3.reps(m, C.sit9 - 0.5, 2.8, 2, ST4.pose, RH); act('d.', T3.exercises.seatedcalf.peaks, C.sit9 - 0.5, 2.8, 2);
+  // station 1 stands still and bends its knees on "bend the knee": the quarter squat is the same pose key the squat uses
+  m.path(C.bend - 0.1, 1.3, function (u) { return { 'a.y': lerp(372, 292, u), 'a.z': lerp(0, -46, u), 'a.pitch': lerp(0, 16, u) }; }, 'sine.inOut');
+  m.path(C.slack + 0.9, 1.1, function (u) { return { 'a.y': lerp(292, 372, u), 'a.z': lerp(-46, 0, u), 'a.pitch': lerp(16, 0, u) }; }, 'sine.inOut');
+  // the cutaway on the standing leg: skin out (gastrocnemius under it), the gastrocnemius out (soleus under it), closed
+  m.base({ 'a.cut.calf@L': 0, 'a.hi.calf@L': 0, 'a.hi.soleus@L': 0 });
+  m.to(C.gastro - 0.2, 1.1, { 'a.cut.calf@L': 1 }, 'sine.inOut');
+  m.to(C.gastro + 0.05, 0.6, { 'a.hi.calf@L': 1 }, 'sine.inOut');
+  m.to(C.soleus - 0.5, 0.8, { 'a.hi.calf@L': 0 }, 'sine.inOut');
+  m.to(C.soleus - 0.35, 1.0, { 'a.cut.calf@L': 2 }, 'sine.inOut');
+  m.to(C.soleus - 0.15, 0.6, { 'a.hi.soleus@L': 1 }, 'sine.inOut');
+  m.to(C.bend - 0.6, 1.0, { 'a.cut.calf@L': 0, 'a.hi.soleus@L': 0 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ the camera: one continuous move through the corridor
+  function st(k, o) { return Object.assign({ az: 90, el: 5, dist: 3100, tx: 0, ty: 365, tz: Z[k] + 300, fov: 26 }, o || {}); }
+  FX.camera(m, { az: 66, el: -3, dist: 1450, tx: 0, ty: 150, tz: Z[0] + 190, fov: 26 });
+  // s1 hook: low push-in on the calves, then a crane pull-back that reveals all six stations (no agenda text)
+  FX.shot(m, 0.15, Math.max(0.8, C.which - 0.25), { az: 82, el: 2, dist: 1250, ty: 165 }, 'sine.inOut');
+  FX.shot(m, Math.max(1.2, C.which - 0.2), Math.max(1.8, C.s1_end - C.which - 0.4), { az: 58, el: 16, dist: 8300, tx: 0, ty: 430, tz: -3000 }, 'power2.inOut');
+  // s1 -> s2: dive straight back to station 1's leg (push-through)
+  FX.shot(m, C.s1_end - 0.45, 1.35, { az: 80, el: 5, dist: 1700, tx: 0, ty: 155, tz: Z[0] + 180 }, 'power3.inOut');
+  // s2 anatomy: profile for the muscle origin lines, swing behind the leg for cutaway, pull back for knee bend
+  FX.shot(m, C.above, Math.max(0.8, C.soleus - C.above - 0.2), { az: 118, el: 6 }, 'sine.inOut');
+  FX.shot(m, C.soleus - 0.7, 1.5, { az: 160, el: 8 }, 'sine.inOut');
+  FX.shot(m, C.bend - 0.9, 1.5, st(0, { az: 78, dist: 2750, ty: 335, tz: Z[0] + 270 }), 'power2.inOut');
+  // s3 standing (station 1): orbit cleanly into push-in on straight knee, widen for trial bars + Epic rx
+  FX.shot(m, C.s3 - 0.2, Math.max(1.0, C.straight - C.s3), st(0, { az: 102, el: 4, dist: 3000 }), 'sine.inOut');
+  FX.shot(m, C.straight - 0.1, 1.9, st(0, { az: 88, el: 3, dist: 2050, ty: 230, tz: Z[0] + 200 }), 'power2.inOut');
+  FX.shot(m, C.trial3 - 0.1, Math.max(2.0, C.s3_end - C.trial3 - 0.45), st(0, { az: 76, el: 7, dist: 3050 }), 'sine.inOut');
+  // glides between stations
+  function glideFrom(tzFrom, k, at, dur, o) {
+    var to = st(k, o);
+    FX.shot(m, at, dur * 0.5, { az: to.az + 8, el: to.el + 2, dist: to.dist + 700, tz: (tzFrom + to.tz) / 2 }, 'power2.in');
+    FX.shot(m, at + dur * 0.5, dur * 0.5, to, 'power2.out');
+  }
+  // s4 single-leg (station 2)
+  glideFrom(Z[0] + 300, 1, C.s3_end - 0.05, 1.0, { az: 84 });
+  FX.shot(m, C.s4 + 0.9, Math.max(0.8, C.drop - C.s4 - 1.0), st(1, { az: 100, el: 4 }), 'sine.inOut');
+  FX.shot(m, C.heel4 - 0.4, 1.8, st(1, { az: 92, el: 2, dist: 1900, ty: 200, tz: Z[1] + 200 }), 'power2.inOut');
+  FX.shot(m, C.stretch4 + 0.3, Math.max(1.2, C.s4_end - C.stretch4 - 0.45), st(1, { az: 88, el: 4 }), 'sine.inOut');
+  // s5 donkey (station 3)
+  glideFrom(Z[1] + 300, 2, C.s4_end - 0.05, 1.0, { az: 102 });
+  FX.shot(m, C.s5 + 1.0, Math.max(1.5, C.s5_end - C.s5 - 1.15), st(2, { az: 70, el: 6 }), 'sine.inOut');
+  // s6 seated (station 4)
+  glideFrom(Z[2] + 300, 3, C.s5_end - 0.05, 1.0, { az: 84 });
+  FX.shot(m, C.s6 + 0.8, Math.max(2.0, C.s6_end - C.s6 - 0.95), st(3, { az: 108, el: 5 }), 'sine.inOut');
+  // s7 skipping (station 5)
+  glideFrom(Z[3] + 300, 4, C.s6_end - 0.05, 1.0, { az: 80 });
+  FX.shot(m, C.s7 + 0.9, Math.max(1.5, C.s7_end - C.s7 - 1.0), st(4, { az: 98, el: 5, dist: 3900, ty: 400 }), 'sine.inOut');
+  // s8 walking (station 6)
+  glideFrom(Z[4] + 300, 5, C.s7_end - 0.05, 1.0, { az: 78 });
+  FX.shot(m, C.s8 + 0.9, Math.max(1.5, C.s8_end - C.s8 - 1.0), st(5, { az: 102, el: 4, dist: 2200, ty: 250, tz: Z[5] + 210 }), 'sine.inOut');
+  // s8 -> s9: whip back along the corridor to station 2 (4000 units in 1.2 s)
+  var wh = C.s8_end - 0.1;
+  FX.shot(m, wh, 0.55, { az: 86, el: 4, dist: 5200, tz: -3700 }, 'power3.in');
+  FX.shot(m, wh + 0.55, 0.65, st(1, { az: 92, el: 4 }), 'power3.out');
+  // s9 upgrades: 1 (heel low), 2 (failure + half-reps), 3 (pair standing + seated)
+  FX.shot(m, C.low - 0.3, 1.6, st(1, { az: 92, el: 2, dist: 1700, ty: 180, tz: Z[1] + 190 }), 'power2.inOut');
+  FX.shot(m, C.two9 - 0.3, 1.0, st(1, { az: 96, el: 4, dist: 2600, ty: 300, tz: Z[1] + 250 }), 'sine.inOut');
+  FX.shot(m, C.small - 0.4, 1.5, st(1, { az: 88, el: 3, dist: 1800, ty: 190, tz: Z[1] + 190 }), 'power2.inOut');
+  FX.shot(m, C.trial9 - 0.1, 1.0, st(1, { az: 96, el: 5 }), 'sine.inOut');
+  FX.shot(m, C.half - 0.3, Math.max(0.8, C.three9 - 0.35 - C.half), st(1, { az: 84, el: 6, dist: 2900 }), 'sine.inOut');
+  FX.shot(m, C.three9 - 0.35, 0.6, { az: 90, el: 4, dist: 3500, tz: (Z[0] + Z[1]) / 2 + 300 }, 'power3.in');
+  FX.shot(m, C.three9 + 0.25, 0.6, st(0, { az: 80 }), 'power3.out');
+  FX.shot(m, C.sit9 - 0.35, 0.6, { az: 90, el: 4, dist: 4700, tz: (Z[0] + Z[3]) / 2 + 300 }, 'power3.in');
+  FX.shot(m, C.sit9 + 0.25, 0.7, st(3, { az: 74 }), 'power3.out');
+  // s10: pull back to full corridor, climb and settle over the ranked row (all 6 stations comfortably inside frame)
+  FX.shot(m, C.standtall - 0.2, 3.4, { az: 68, el: 18, dist: 10200, tx: 0, ty: 430, tz: -2950 }, 'power2.inOut');
+  FX.shot(m, C.jumps10 - 0.3, END - C.jumps10 + 3.5, { az: 64, el: 22, dist: 10600, tx: 0, ty: 440, tz: -2950 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ overlay (SVG over the canvas)
+  var ov = FX.overlay(root, { width: W, height: H });
+  var ui = S.svg('g', {}, ov);
+  var NS = 'http://www.w3.org/2000/svg';
+  var STAR = (function () { var pts = []; for (var i = 0; i < 10; i++) { var r = i % 2 ? 0.42 : 1, a = -Math.PI / 2 + i * Math.PI / 5; pts.push((Math.cos(a) * r).toFixed(3) + ',' + (Math.sin(a) * r).toFixed(3)); } return pts.join(' '); })();
+  /** a row of five stars; fill(n) lights the first n. Returns {g, fills[]} */
+  function stars(parent, o) {
+    var g = S.svg('g', { transform: 'translate(' + (o.x || 0) + ' ' + (o.y || 0) + ')' }, parent), fills = [], s = o.size || 20;
+    for (var i = 0; i < 5; i++) {
+      var cx = i * (s * 2.35) + s;
+      S.svg('polygon', { points: STAR, transform: 'translate(' + cx + ' ' + s + ') scale(' + s + ')', fill: 'none', stroke: o.stroke || INK2, 'stroke-width': 0.1, 'stroke-linejoin': 'round' }, g);
+      fills.push(S.svg('polygon', { points: STAR, transform: 'translate(' + cx + ' ' + s + ') scale(0)', fill: GOLD, stroke: '#B8741A', 'stroke-width': 0.08, 'stroke-linejoin': 'round' }, g));
+    }
+    return { g: g, fills: fills, s: s, at: function (t, i, a) { fills[i] && tl.fromTo(fills[i], { attr: { transform: 'translate(' + (i * s * 2.35 + s) + ' ' + s + ') scale(0)' } }, { attr: { transform: 'translate(' + (i * s * 2.35 + s) + ' ' + s + ') scale(' + s + ')' }, duration: 0.32, ease: 'back.out(2.4)', immediateRender: true }, t + (a || 0)); } };
+  }
+  function text(parent, x, y, str, o) {
+    o = o || {};
+    var e = S.svg('text', { x: x, y: y, 'text-anchor': o.anchor || 'start', 'font-family': o.font || "'Outfit', 'Inter', sans-serif", 'font-weight': o.weight || 700, 'font-size': o.size || 22, fill: o.fill || INK, 'letter-spacing': o.ls || 0 }, parent);
+    e.textContent = str; return e;
+  }
+  function inout(g, a, b, d) { tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: d || 0.35, immediateRender: true }, a); tl.fromTo(g, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, b); }
+
+  /** The exercise card in the left column: stars + 1-5 tier label + weekly sets/reps/frequency pill. */
+  var CARDS = [
+    { n: '01', name: ['Standing', 'calf raise'], shortName: 'Standing calf raise', rate: 5, label: '5/5 · EPIC', rx: '3–4 sets · 10–14 reps · 2×/wk', tag: 'Straight knees stretch outer calf long', chip: 'trial: +12.4% outer calf (12 wks)', color: '#2F56E0' },
+    { n: '02', name: ['Single-leg', 'step raise'], shortName: 'Single-leg step raise', rate: 4, label: '4/5 · STRENGTHMAXXING', rx: '3 sets · 10–14 reps/leg · 2×/wk', tag: 'Heel drops low below the step edge', chip: 'mechanics rating · no direct trial', color: '#2F56E0' },
+    { n: '03', name: ['Donkey', 'calf raise'], shortName: 'Donkey calf raise', rate: 4, label: '4/5 · STRENGTHMAXXING', rx: '3 sets · 10–15 reps · 2×/wk', tag: 'Hip-hinged, straight knees, heavy load', chip: 'mechanics rating · no direct trial', color: '#2F56E0' },
+    { n: '04', name: ['Seated', 'calf raise'], shortName: 'Seated calf raise', rate: 3, label: '3/5 · GREAT', rx: '3 sets · 12–16 reps · 2×/wk', tag: 'Bent knees focus on deeper lower soleus', chip: 'trial: upper slack, deeper calf grew', color: '#12A36E' },
+    { n: '05', name: ['Jumps and', 'skipping'], shortName: 'Jumps & skipping', rate: 2, label: '2/5 · AVERAGE', rx: '2–3 sets · 20–30 hops · 1–2×/wk', tag: 'Great for bounce, light time under tension', chip: 'mechanics rating · warmup/power', color: '#E89A1A' },
+    { n: '06', name: ['Walking, stairs', 'and hills'], shortName: 'Walking & stairs', rate: 1, label: '1/5 · OKAYISH', rx: 'Daily · 20–40 min cardio', tag: 'Great heart health, low hypertrophy load', chip: 'mechanics rating · daily movement', color: '#6E7488' }
+  ];
+  var cardWin = [
+    [C.s3 - 0.1, C.s3_end + 0.2, C.five3 - 0.1, C.rx3 - 0.1],
+    [C.s4 - 0.1, C.s4_end + 0.2, C.four4 - 0.1, C.rx4 - 0.1],
+    [C.s5 - 0.1, C.s5_end + 0.2, C.four5 - 0.1, C.rx5 - 0.1],
+    [C.s6 - 0.1, C.s6_end + 0.2, C.three6 - 0.1, C.rx6 - 0.1],
+    [C.s7 - 0.1, C.s7_end + 0.2, C.two7 - 0.1, C.rx7 - 0.1],
+    [C.s8 - 0.1, C.s8_end + 0.2, C.one8 - 0.1, C.rx8 - 0.1]
+  ];
+  var cardStars = [];
+  CARDS.forEach(function (c, i) {
+    var g = S.svg('g', { opacity: 0 }, ui), x = 40, y = 36;
+    S.svg('rect', { x: x, y: y, width: 404, height: 270, rx: 22, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2.4 }, g);
+    S.svg('rect', { x: x, y: y, width: 10, height: 270, rx: 5, fill: c.color }, g);
+    text(g, x + 28, y + 36, 'EXERCISE ' + c.n + ' / 06', { font: "'JetBrains Mono', monospace", size: 15, weight: 600, fill: INK2, ls: 1.5 });
+    text(g, x + 28, y + 76, c.name[0], { size: 37, weight: 800 }); text(g, x + 28, y + 115, c.name[1], { size: 37, weight: 800, fill: c.color });
+    var sr = stars(g, { x: x + 28, y: y + 130, size: 14.5 });
+    var tierG = S.svg('g', { opacity: 0 }, g);
+    S.svg('rect', { x: x + 218, y: y + 129, width: 170, height: 29, rx: 14.5, fill: c.color }, tierG);
+    text(tierG, x + 303, y + 148, c.label, { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 10.8, weight: 800, fill: '#FFFFFF' });
+    text(g, x + 28, y + 186, c.tag, { font: "'Inter', sans-serif", size: 15, weight: 600, fill: INK2 });
+    var rxG = S.svg('g', { opacity: 0 }, g);
+    S.svg('rect', { x: x + 24, y: y + 204, width: 364, height: 46, rx: 14, fill: 'rgba(47,86,224,0.08)', stroke: c.color, 'stroke-width': 1.8 }, rxG);
+    text(rxG, x + 206, y + 233, c.rx, { anchor: 'middle', font: "'Outfit', 'Inter', sans-serif", size: 19, weight: 800, fill: c.color });
+    cardStars.push(sr);
+    var w = cardWin[i];
+    tl.fromTo(g, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out', immediateRender: true }, w[0]);
+    tl.fromTo(g, { opacity: 1, x: 0 }, { opacity: 0, x: -24, duration: 0.35, ease: 'power2.in', immediateRender: false }, w[1]);
+    for (var k = 0; k < c.rate; k++) sr.at(w[2], k, k * 0.14);
+    tl.fromTo(tierG, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.7)', immediateRender: true }, w[2]);
+    tl.fromTo(rxG, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', immediateRender: true }, w[3]);
+    // evidence strip under the card
+    var ev = S.svg('g', { opacity: 0 }, ui);
+    S.svg('rect', { x: x, y: y + 280, width: 404, height: 30, rx: 15, fill: c.chip.indexOf('trial:') === 0 ? 'rgba(18,163,110,0.16)' : 'rgba(74,78,96,0.12)' }, ev);
+    text(ev, x + 202, y + 300, c.chip, { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 13.5, weight: 600, fill: INK2 });
+    inout(ev, w[0] + 0.6, w[1]);
+  });
+
+  // s1 hook: punchy mistake + question WITHOUT table of contents or agenda preview
+  var title = S.svg('g', { opacity: 0 }, ui);
+  text(title, 52, 82, 'SINEW  ·  CALF TRAINING RANKED', { font: "'JetBrains Mono', monospace", size: 17, weight: 600, fill: INK2, ls: 2 });
+  text(title, 52, 148, 'Most people pick', { size: 54, weight: 800 });
+  text(title, 52, 210, 'the wrong calf move', { size: 54, weight: 800, fill: '#2F56E0' });
+  inout(title, 0.05, C.which - 0.25, 0.35);
+  var rank = S.svg('g', { opacity: 0 }, ui);
+  text(rank, 640, 108, 'Which exercise actually builds real size?', { anchor: 'middle', size: 38, weight: 800 });
+  inout(rank, C.which - 0.05, C.s1_end - 0.2, 0.4);
+  var tagPin = [];
+  for (var tp = 0; tp < 6; tp++) tagPin.push(FX.pin(ov, { text: '' + (tp + 1), color: CARDS[tp].color, center: true, dy: -14, size: 26 }));
+
+  // s2 anatomy: plain-English explanations anchored right to gastrocnemius & soleus
+  function cased(color, width, dotR) {
+    var under = FX.line(ov, { color: '#FFFFFF', width: width + 6, dots: false }), top = FX.line(ov, { color: color, width: width, dots: true, dotR: dotR });
+    return { set: function (pts, a, draw) { under.set(pts, a, draw); top.set(pts, a, draw); } };
+  }
+  var gLine = cased('#2F56E0', 6, 7);
+  var sLine = cased(P.emerald, 5, 6);
+  var gPin = FX.pin(ov, { text: 'Gastrocnemius (big upper calf)', color: '#2F56E0', dx: 46, dy: -52, size: 21 });
+  var sPin = FX.pin(ov, { text: 'Soleus (deeper lower muscle)', color: P.emerald, dx: 50, dy: 44, size: 21 });
+  var oPin = FX.pin(ov, { text: 'starts above the knee', color: '#2F56E0', dx: 44, dy: -50, size: 20 });
+  var bPin = FX.pin(ov, { text: 'starts below the knee', color: P.emerald, dx: 46, dy: 50, size: 20 });
+  var slackPin = FX.pin(ov, { text: 'knee bent: upper calf goes slack', color: RED, dx: 48, dy: -42, size: 21 });
+  var underS = FX.chip(ov, { text: 'Under the skin', color: '#7C3F45', size: 19 });
+  var anaHead = S.svg('g', { opacity: 0 }, ui);
+  text(anaHead, 52, 92, 'YOUR CALF', { font: "'JetBrains Mono', monospace", size: 16, weight: 600, fill: INK2, ls: 2 });
+  text(anaHead, 52, 144, 'Two muscles', { size: 48, weight: 800 });
+  text(anaHead, 52, 182, 'OpenStax Anatomy & Physiology 2e, 11.6', { font: "'JetBrains Mono', monospace", size: 13, weight: 500, fill: INK2 });
+  inout(anaHead, C.s2 + 0.4, C.bend - 0.15, 0.4);
+
+  // s3 / s6: measured numbers from the standing-vs-seated trial (Kinoshita 2023), below card 01 / 04 with clean vertical gap
+  var barsStand = FX.bars(ui, { x: 58, y: 406, width: 368, rowH: 30, labelW: 146, max: 13, title: 'Standing leg, 12 weeks',
+    rows: [{ label: 'Outer calf', value: 12.4, text: '+12.4%', color: '#2F56E0' }, { label: 'Inner calf', value: 9.2, text: '+9.2%', color: '#2F56E0' }, { label: 'Soleus', value: 2.1, text: '+2.1%', color: P.emerald }],
+    foot: 'preliminary · Kinoshita 2023 · n=14' });
+  barsStand.show(tl, C.trial3 - 0.1, [C.twelve - 0.2, C.twelve + 0.15, C.twelve + 0.5]); barsStand.hide(tl, C.s3_end);
+  var barsSeat = FX.bars(ui, { x: 58, y: 406, width: 368, rowH: 30, labelW: 146, max: 13, title: 'Seated leg, same trial',
+    rows: [{ label: 'Outer calf', value: 1.7, text: '+1.7%', color: '#E8735F' }, { label: 'Inner calf', value: 0.6, text: '+0.6%', color: '#E8735F' }, { label: 'Soleus', value: 2.9, text: '+2.9%', color: P.emerald }],
+    foot: 'preliminary · Kinoshita 2023 · n=14' });
+  barsSeat.show(tl, C.barely - 0.2, [C.barely + 0.1, C.barely + 0.4, C.lower6 + 0.2]); barsSeat.hide(tl, C.s6_end);
+  // s3: machines and leg presses count too
+  var mach = S.svg('g', { opacity: 0 }, ui);
+  ['dumbbell', 'machine', 'leg press'].forEach(function (s, i) {
+    var g = S.svg('g', { transform: 'translate(' + (1262 - 3 * 150 + i * 150) + ' 70)' }, mach);
+    S.svg('rect', { x: 0, y: 0, width: 136, height: 38, rx: 19, fill: 'rgba(255,255,255,0.94)', stroke: INK, 'stroke-width': 2 }, g);
+    text(g, 68, 26, s, { anchor: 'middle', font: "'Inter', sans-serif", size: 16, weight: 700 });
+  });
+  inout(mach, C.machines - 0.1, C.five3 - 0.2, 0.35);
+
+  // s4/s5/s6 pins
+  var heelPin = FX.pin(ov, { text: 'heel below the step', color: '#2F56E0', dx: -48, dy: 56, size: 21 });
+  var stepPin = FX.pin(ov, { text: 'all weight on one leg', color: INK2, dx: 48, dy: -46, size: 20 });
+  var hingePin = FX.pin(ov, { text: 'hinge at the hips', color: '#2F56E0', dx: 50, dy: -48, size: 21 });
+  var plPin = FX.pin(ov, { text: 'weight on lower back', color: '#E89A1A', dx: 50, dy: -46, size: 21 });
+  var slackSeat = FX.pin(ov, { text: 'upper calf slack', color: RED, dx: 50, dy: -40, size: 21 });
+  var soleusSeat = FX.pin(ov, { text: 'deeper lower muscle works', color: P.emerald, dx: 50, dy: 40, size: 20 });
+  var sLineSeat = cased(RED, 5, 6);
+
+  // s9 upgrades: clear labels ("after failure = 0 full reps left")
+  var trick = [];
+  [['UPGRADE 1', 'Pause in the stretch', C.one9 - 0.3, C.two9 - 0.5], ['UPGRADE 2', 'Half-reps after failure', C.two9 - 0.3, C.three9 - 0.45], ['UPGRADE 3', 'Pair straight + seated', C.three9 - 0.3, C.s9_end + 0.3]].forEach(function (t) {
+    var g = S.svg('g', { opacity: 0 }, ui);
+    S.svg('rect', { x: 40, y: 40, width: 396, height: 92, rx: 22, fill: 'rgba(255,255,255,0.95)', stroke: INK, 'stroke-width': 2.4 }, g);
+    S.svg('rect', { x: 40, y: 40, width: 10, height: 92, rx: 5, fill: GOLD }, g);
+    text(g, 68, 76, t[0] + '  ·  TIP', { font: "'JetBrains Mono', monospace", size: 15, weight: 600, fill: INK2, ls: 1.5 });
+    text(g, 68, 114, t[1], { size: 32, weight: 800 });
+    tl.fromTo(g, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'back.out(1.5)', immediateRender: true }, t[2]);
+    tl.fromTo(g, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, t[3]);
+    trick.push(g);
+  });
+  var low = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 40, y: 146, width: 396, height: 64, rx: 16, fill: 'rgba(47,86,224,0.10)' }, low);
+  text(low, 58, 174, 'pause low, stop bouncing', { size: 24, weight: 800, fill: '#2F56E0' });
+  text(low, 58, 198, 'slow bottom hold grows more than elastic rebound', { font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
+  inout(low, C.low - 0.1, C.two9 - 0.5, 0.35);
+  var noBounce = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 40, y: 226, width: 210, height: 40, rx: 20, fill: 'rgba(200,55,42,0.14)', stroke: RED, 'stroke-width': 2 }, noBounce);
+  text(noBounce, 145, 253, 'no bouncing', { anchor: 'middle', size: 21, weight: 800, fill: RED });
+  inout(noBounce, C.bounce - 0.15, C.two9 - 0.5, 0.2);
+  var failDef = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 40, y: 146, width: 396, height: 54, rx: 14, fill: 'rgba(255,255,255,0.94)', stroke: INK, 'stroke-width': 2 }, failDef);
+  text(failDef, 58, 171, 'Failure = can\'t push one more full rep', { font: "'Inter', sans-serif", size: 15.5, weight: 700, fill: INK });
+  text(failDef, 58, 191, 'Then add small half-reps in the bottom stretch', { font: "'Inter', sans-serif", size: 13.5, weight: 600, fill: '#2F56E0' });
+  inout(failDef, C.failure - 0.2, C.trial9 - 0.2, 0.35);
+  var gauge = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 44, y: 232, width: 28, height: 220, rx: 14, fill: 'rgba(74,78,96,0.14)', stroke: INK, 'stroke-width': 2 }, gauge);
+  S.svg('rect', { x: 44, y: 342, width: 28, height: 110, rx: 14, fill: 'rgba(47,86,224,0.55)' }, gauge);
+  text(gauge, 86, 258, 'top', { font: "'JetBrains Mono', monospace", size: 14, weight: 600, fill: INK2 });
+  text(gauge, 86, 448, 'bottom stretch', { font: "'JetBrains Mono', monospace", size: 14, weight: 700, fill: '#2F56E0' });
+  var mark = S.svg('circle', { cx: 58, cy: 440, r: 9, fill: GOLD, stroke: INK, 'stroke-width': 2 }, gauge);
+  inout(gauge, C.small - 0.35, C.trial9 - 0.1, 0.35);
+  var barsPart = FX.bars(ui, { x: 58, y: 246, width: 356, rowH: 40, labelW: 136, max: 10.5, title: 'Inner calf thickness, 10 weeks',
+    rows: [{ label: 'To failure', value: 6.7, text: '+6.7%', color: '#8A8FA3' }, { label: '+ stretch halves', value: 9.6, text: '+9.6%', color: '#2F56E0' }],
+    foot: 'preliminary · Larsen 2025 · n=23' });
+  barsPart.show(tl, C.trial9 - 0.1, [C.seven - 0.25, C.ten - 0.25]); barsPart.hide(tl, C.half - 0.35);
+  var half = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 40, y: 246, width: 396, height: 128, rx: 20, fill: 'rgba(255,255,255,0.95)', stroke: INK, 'stroke-width': 2.2 }, half);
+  text(half, 60, 284, 'Same growth, half the sets', { size: 27, weight: 800, fill: '#2F56E0' });
+  text(half, 60, 314, 'about +8% upper calf thickness in both', { font: "'Inter', sans-serif", size: 14.5, weight: 600, fill: INK2 });
+  text(half, 60, 338, '2–3 sets + stretch halves vs 4–6 full sets', { font: "'Inter', sans-serif", size: 14.5, weight: 600, fill: INK2 });
+  text(half, 60, 362, 'Goli et al. 2026 · n = 16 men · 10 weeks', { font: "'JetBrains Mono', monospace", size: 12.5, weight: 500, fill: INK2 });
+  inout(half, C.half - 0.25, C.three9 - 0.4, 0.4);
+  var pair = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 40, y: 146, width: 396, height: 120, rx: 18, fill: 'rgba(255,255,255,0.95)', stroke: INK, 'stroke-width': 2.2 }, pair);
+  text(pair, 60, 186, 'Straight knee', { size: 28, weight: 800, fill: '#2F56E0' }); text(pair, 250, 186, 'outer upper calf', { font: "'Inter', sans-serif", size: 16, weight: 700 });
+  text(pair, 60, 234, 'Seated', { size: 28, weight: 800, fill: P.emerald }); text(pair, 168, 234, 'deeper lower muscle', { font: "'Inter', sans-serif", size: 16, weight: 700 });
+  inout(pair, C.stand9 - 0.15, C.s9_end + 0.2, 0.4);
+  var tagStand = FX.pin(ov, { text: 'Straight knee: upper calf', color: '#2F56E0', center: true, dy: -16, size: 22 });
+  var tagSit = FX.pin(ov, { text: 'Seated: deeper soleus', color: P.emerald, center: true, dy: -16, size: 22 });
+
+  // s10: corridor stars + complete summary end card (stars + Epic-to-Okayish tier + sets/reps/frequency)
+  var rankStars = CARDS.map(function (c, i) { var g = S.svg('g', { opacity: 0 }, ui), sr = stars(g, { x: 0, y: 0, size: 11 }); for (var k = 0; k < c.rate; k++) sr.at(C.standtall + 0.9 + i * 0.26, k, k * 0.07); return { g: g, w: 5 * 11 * 2.35 - 11 * 0.35 }; });
+  var rankNames = ['1 · Epic', '2 · Strengthmaxxing', '3 · Strengthmaxxing', '4 · Great', '5 · Average', '6 · Okayish'];
+  var rankTags = CARDS.map(function (c, i) { return FX.pin(ov, { text: rankNames[i], color: c.color, center: true, dy: 30, size: 15.5 }); });
+  var endBg = S.svg('rect', { x: 0, y: 0, width: W, height: H, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.97, duration: 0.6, immediateRender: true }, END + 0.1);
+  var end = S.svg('g', { opacity: 0 }, ui);
+  text(end, 640, 96, 'Calf training, ranked with weekly targets', { anchor: 'middle', size: 40, weight: 800 });
+  CARDS.forEach(function (c, i) {
+    var y = 136 + i * 58, g = S.svg('g', { transform: 'translate(150 ' + y + ')', opacity: 0 }, end);
+    tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.45, immediateRender: true }, END + 0.45 + i * 0.24);
+    S.svg('rect', { x: 0, y: 0, width: 980, height: 50, rx: 14, fill: 'rgba(255,255,255,0.94)', stroke: 'rgba(27,29,41,0.25)', 'stroke-width': 1.6 }, g);
+    S.svg('rect', { x: 0, y: 0, width: 8, height: 50, rx: 4, fill: c.color }, g);
+    text(g, 24, 32, c.n, { font: "'JetBrains Mono', monospace", size: 16, weight: 700, fill: INK2 });
+    text(g, 62, 33, c.shortName, { size: 22, weight: 800 });
+    text(g, 336, 32, c.rx, { font: "'Inter', sans-serif", size: 16.5, weight: 700, fill: c.color });
+    var sr = stars(g, { x: 642, y: 13, size: 11 }); for (var k = 0; k < c.rate; k++) { sr.fills[k].setAttribute('transform', 'translate(' + (k * 11 * 2.35 + 11) + ' 11) scale(11)'); }
+    S.svg('rect', { x: 790, y: 11, width: 172, height: 28, rx: 14, fill: c.color }, g);
+    text(g, 876, 30, c.label, { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 10.8, weight: 800, fill: '#FFFFFF' });
+  });
+  text(end, 640, 514, "1 Okayish · 2 Average · 3 Great · 4 Strengthmaxxing · 5 Epic — sets & reps are practical starting targets.", { anchor: 'middle', font: "'Inter', sans-serif", size: 14.5, weight: 600, fill: INK2 });
+  text(end, 640, 538, 'Kinoshita 2023 · Larsen 2025 · Goli 2026 · Schoenfeld 2017/2019 · General education, not medical advice · Music: Sunsai (CC BY 4.0)', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 11.5, weight: 500, fill: INK2 });
+  tl.fromTo(end, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', immediateRender: true }, END + 0.3);
+  tl.fromTo(end, { y: 0 }, { y: -8, duration: D - END - 1.0, ease: 'none', immediateRender: false }, END + 0.9);
+  var logo = S.svg('g', { opacity: 0 }, ui); G.logo(logo, { variant: 'lockup', size: 28, x: 552, y: 584 });
+  tl.fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, END + 1.15);
+
+  // speed streaks
+  var streaks = S.svg('g', { opacity: 0 }, ui), ST = [];
+  for (var sk = 0; sk < 16; sk++) { var yy = 40 + sk * 43 + (sk % 3) * 9; ST.push({ e: S.svg('rect', { x: 0, y: yy, width: 240 + (sk * 53) % 260, height: 3 + sk % 3, rx: 2, fill: 'rgba(47,86,224,0.45)' }, streaks), w: 240 + (sk * 53) % 260, sp: 1.2 + (sk % 5) * 0.35 }); }
+
+  // ------------------------------------------------------------------ the frame function
+  var pr = function (v) { return stage.project(v); };
+  function head(fig, up) { var h = fig.world('head'); return pr(new THREE.Vector3(h.x, h.y + (up || 120), h.z)); }
+  function wavy(pts, amp) {
+    var out = [];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      for (var k = 0; k < 12; k++) { var s = k / 12, w = Math.sin(s * Math.PI * 3) * amp * Math.sin(s * Math.PI); out.push({ x: a.x + dx * s + nx * w, y: a.y + dy * s + ny * w }); }
+    }
+    out.push(pts[pts.length - 1]); return out;
+  }
+  var figs = [ST1, ST2, ST3, ST4, ST5, ST6];
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var tz = v['cam.tz'], near = function (k) { return Math.abs(tz - (Z[k] + 300)) < 1100 || v['cam.dist'] > 4900; };
+    figs.forEach(function (fg, k) { fg.setVisible(near(k)); });
+    skip.rope(t); walk.belt(t);
+    var vz = Math.abs(tz - m.at(Math.max(0, t - 0.05))['cam.tz']) / 0.05, sa = Math.max(0, Math.min(1, (vz - 700) / 2200));
+    streaks.setAttribute('opacity', (sa * 0.9).toFixed(2));
+    if (sa > 0) ST.forEach(function (s, i) { s.e.setAttribute('x', (((1280 + s.w) - ((t * 900 * s.sp + i * 97) % (1280 + s.w))) - s.w).toFixed(1)); });
+    // s1: numbered tags over stations in wide pull-back
+    var wide = t > C.which + 0.9 && t < C.s1_end - 0.35;
+    tagPin.forEach(function (pn, k) { pn.set(head(figs[k], 110), wide ? FX.win(t, C.which + 1.1 + k * 0.16, C.s1_end - 0.35, 0.25, 0.3) : 0); });
+    // s2 anatomy cutaway
+    var gl = T3.gastroLine(ST1, 'L').map(pr), sol = [pr(ST1.point('knL', 0, -36, -24)), pr(ST1.point('anL', 0, -4, -30))];
+    var kn = T3.jointAngle(ST1, 'thL', 'knL', 'anL'), slackAmt = Math.max(0, Math.min(1, (163 - kn) / 40));
+    var inAna = t >= C.s2 + 0.4 && t < C.s2_end - 0.2, bendT = t >= C.bend - 0.3 && t < C.s2_end - 0.2;
+    var gA = inAna && t < C.bend - 0.2 ? FX.win(t, C.above - 0.4, C.bend - 0.2, 0.3, 0.2) : 0;
+    gLine.set(slackAmt > 0.04 && inAna ? wavy(gl, 9 * slackAmt) : gl, gA + (bendT ? FX.win(t, C.bend - 0.3, C.s2_end - 0.2, 0.3, 0.3) : 0), inAna ? FX.prog(t, C.above - 0.4, C.above + 0.7) : 1);
+    gPin.set(pr(ST1.world('calf@L')), inAna ? FX.win(t, C.gastro - 0.1, C.soleus - 0.55, 0.3, 0.2) : 0);
+    oPin.set(gl[0], inAna ? FX.win(t, C.above - 0.2, C.soleus - 0.4, 0.3, 0.2) : 0);
+    underS.set({ x: 880, y: 380 }, inAna ? FX.win(t, C.gastro + 0.6, C.bend - 0.9, 0.4, 0.4) : 0);
+    sPin.set(pr(ST1.world('soleus@L')), inAna ? FX.win(t, C.soleus - 0.1, C.bend - 1.0, 0.3, 0.2) : 0);
+    sLine.set(sol, inAna ? FX.win(t, C.below - 0.15, C.bend - 0.9, 0.3, 0.2) : 0, inAna ? FX.prog(t, C.below - 0.15, C.below + 0.6) : 1);
+    bPin.set(sol[0], inAna ? FX.win(t, C.below - 0.1, C.bend - 1.0, 0.3, 0.2) : 0);
+    slackPin.set(gl[1], bendT ? FX.win(t, C.slack - 0.7, C.s2_end - 0.2, 0.3, 0.3) : 0);
+    // s3 standing line stays taut under "Straight knees..."
+    if (t >= C.straight - 0.3 && t < C.s3_end - 0.2) gLine.set(gl, FX.win(t, C.straight - 0.3, C.s3_end - 0.2, 0.3, 0.3), 1);
+    // s4 single-leg pins
+    heelPin.set(pr(ST2.point('anL', 0, -26, -26)), FX.win(t, C.drop - 0.1, C.stretch4 + 0.5, 0.3, 0.3));
+    stepPin.set(pr(ST2.world('knL')), FX.win(t, C.onelegs - 0.1, C.drop - 0.3, 0.3, 0.3));
+    // s5 donkey pins
+    hingePin.set(pr(ST3.world('hips')), FX.win(t, C.hinge - 0.1, C.load5 - 0.2, 0.3, 0.2));
+    plPin.set(pr(ST3.point('hips', 0, 60, -45)), FX.win(t, C.load5 - 0.1, C.same5 - 0.2, 0.3, 0.2));
+    // s6 seated pins & slack line
+    var gq = T3.gastroLine(ST4, 'L').map(pr);
+    sLineSeat.set(wavy(gq, 7), FX.win(t, C.bend6 - 0.1, C.s6_end - 0.2, 0.3, 0.3));
+    slackSeat.set(gq[1], FX.win(t, C.slack6 - 0.5, C.barely + 0.8, 0.3, 0.3));
+    soleusSeat.set(pr(ST4.world('soleus@L')), FX.win(t, C.lower6 - 0.1, C.three6 - 0.2, 0.3, 0.3));
+    // s9 gauge marker + station tags
+    mark.setAttribute('cy', (Math.max(250, Math.min(440, 440 - (v['b.hlL'] + 15) / 51 * 190))).toFixed(1));
+    tagStand.set(head(ST1, 100), FX.win(t, C.stand9 - 0.1, C.sit9 - 0.45, 0.3, 0.2));
+    tagSit.set(head(ST4, 100), FX.win(t, C.sit9 + 0.3, C.s9_end + 0.1, 0.3, 0.3));
+    // s10 stars & named rank tags over corridor
+    rankStars.forEach(function (r, i) { var hp = head(figs[i], 190), a = FX.win(t, C.standtall + 0.9 + i * 0.26, END + 0.2, 0.3, 0.35); r.g.setAttribute('opacity', a.toFixed(2)); r.g.setAttribute('transform', 'translate(' + (hp.x - r.w / 2).toFixed(1) + ' ' + (hp.y - 18).toFixed(1) + ')'); rankTags[i].set(hp, FX.win(t, C.standtall + 1.05 + i * 0.26, END + 0.2, 0.3, 0.35), 0, 40); });
+  });
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

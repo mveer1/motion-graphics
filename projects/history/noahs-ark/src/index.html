@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Noah's Ark</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/paper-cut.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    .st-scene { background: var(--c-paper); }
+    .st-scene svg { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+    .ink { fill: none; stroke: #222; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .inkf { stroke: #222; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .t { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; fill: #222; text-anchor: middle; }
+    .tl { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #222; text-anchor: middle; letter-spacing: 2px; }
+    .cart { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 30px; fill: #5a5148; text-anchor: middle; letter-spacing: 3px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="38">
+
+  <section class="st-scene" id="s1"><svg viewBox="0 0 720 1280" id="v1"></svg></section>
+  <section class="st-scene" id="s2"><svg viewBox="0 0 720 1280" id="v2"></svg></section>
+  <section class="st-scene" id="s3"><svg viewBox="0 0 720 1280" id="v3"></svg></section>
+  <section class="st-scene" id="s4"><svg viewBox="0 0 720 1280" id="v4"></svg></section>
+  <section class="st-scene" id="s5"><svg viewBox="0 0 720 1280" id="v5"></svg></section>
+  <section class="st-scene" id="s6"><svg viewBox="0 0 720 1280" id="v6"></svg></section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-explain.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  // Cues: scene starts from audio/timeline.json, beats snapped to spoken words (studio.py words).
+  var cue = S.cues({ s1: 0, s2: 4.45, s3: 13.07, s4: 18.93, s5: 25.02, s6: 30.98, end: 38 });
+  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
+
+  var BLUE = '#2B4CB3', GOLD = '#F2B134', RED = '#E4572E', GREEN = '#3E8E5A', PAPER2 = '#EFE8DA', SKY = '#F7EFD8';
+
+  function ark(id, extra) {
+    return '<g id="' + id + '" ' + (extra || '') + '>' +
+      '<path class="inkf" fill="' + GOLD + '" d="M-190 -10 L190 -10 L150 70 L-150 70 Z"/>' +
+      '<rect class="inkf" fill="' + PAPER2 + '" x="-150" y="-92" width="300" height="82"/>' +
+      '<path class="inkf" fill="' + RED + '" d="M-170 -92 L0 -156 L170 -92 Z"/>' +
+      '<rect id="' + id + '-door" class="inkf" fill="#8a5a2b" x="108" y="-64" width="30" height="54"/>' +
+      '<rect class="inkf" fill="#fff" x="-110" y="-70" width="34" height="30"/><rect class="inkf" fill="#fff" x="-50" y="-70" width="34" height="30"/>' +
+      '</g>';
+  }
+  function cart(txt) { return '<text class="cart" x="360" y="170">' + txt + '</text>'; }
+  function animal(x, y, fill) {
+    return '<g class="an"><g transform="translate(' + x + ' ' + y + ')">' +
+      '<path class="inkf" fill="' + fill + '" d="M-24 -26 L-14 -50 L-4 -28 Z M24 -26 L14 -50 L4 -28 Z"/>' +
+      '<circle class="inkf" fill="' + fill + '" r="34"/><circle cx="-12" cy="-6" r="4" fill="#222"/><circle cx="12" cy="-6" r="4" fill="#222"/>' +
+      '<path class="ink" stroke-width="4" d="M-8 12 Q0 20 8 12"/></g></g>';
+  }
+  function bird(id, fill) {
+    return '<g id="' + id + '"><ellipse class="inkf" fill="' + fill + '" rx="22" ry="14"/>' +
+      '<path class="inkf" fill="' + fill + '" d="M-6 -4 Q-30 -46 -52 -26 Q-30 -12 -6 6 Z"/><path class="inkf" fill="' + fill + '" d="M6 -4 Q30 -46 52 -26 Q30 -12 6 6 Z"/>' +
+      '<circle cx="16" cy="-4" r="3" fill="#222"/></g>';
+  }
+
+  // ---------- Scene 1: hook ----------
+  document.getElementById('v1').innerHTML =
+    '<rect width="720" height="1280" fill="' + SKY + '"/>' +
+    '<text class="t" id="h1a" x="360" y="330" font-size="104">Noah’s Ark</text>' +
+    '<text class="tl" id="h1b" x="360" y="410" font-size="40">WHAT THE CARTOONS SKIP</text>' +
+    '<rect x="0" y="600" width="720" height="680" fill="' + BLUE + '"/>' +
+    '<g id="a1w">' + ark('ark1', 'transform="translate(360 580)"') + '</g>' +
+    '<path class="ink" stroke="#fff" opacity=".8" d="M20 650 q30 -22 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>' +
+    '<path class="ink" stroke="#fff" opacity=".6" d="M60 720 q30 -22 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>';
+
+  // ---------- Scene 2: age, size, door ----------
+  document.getElementById('v2').innerHTML =
+    '<rect width="720" height="1280" fill="' + SKY + '"/>' + cart('GENESIS 7:6 · 6:15') +
+    '<g id="age"><text class="tl" x="360" y="330" font-size="44">NOAH IS</text>' +
+    '<text class="t" id="n600" x="360" y="570" font-size="270" fill="' + RED + '" style="fill:' + RED + '">600</text>' +
+    '<text class="tl" x="360" y="650" font-size="44">YEARS OLD</text></g>' +
+    '<g id="size" opacity="0">' + ark('ark2', 'transform="translate(360 470)"') +
+    '<g id="ruler"><path class="ink" d="M170 640 H550 M170 620 V660 M550 620 V660"/></g>' +
+    '<text class="t" id="len" x="360" y="730" font-size="64">300 cubits</text>' +
+    '<text class="tl" id="len2" x="360" y="790" font-size="40">≈ 135 METRES</text>' +
+    '<text class="tl" id="door" x="560" y="330" font-size="44" style="fill:' + RED + '">ONE DOOR</text>' +
+    '<path class="ink" id="doorArrow" style="stroke:' + RED + '" d="M552 345 Q548 380 520 420"/></g>';
+
+  // ---------- Scene 3: sevens ----------
+  var h3 = '<rect width="720" height="1280" fill="' + SKY + '"/>' + cart('GENESIS 7:2') +
+    '<text class="t" id="r1l" x="360" y="330" font-size="58">Most animals: pairs</text>' +
+    '<g id="row1">' + animal(280, 440, '#9db4e8') + animal(440, 440, '#9db4e8') + '</g>' +
+    '<text class="t" id="r2l" x="360" y="640" font-size="58">Clean animals: sevens</text>' +
+    '<text class="tl" id="r2s" x="360" y="696" font-size="34">FIT FOR SACRIFICE</text><g id="row2">';
+  for (var i = 0; i < 7; i++) h3 += animal(96 + i * 88, 800, GOLD).replace('r="34"', 'r="32"');
+  h3 += '</g>';
+  document.getElementById('v3').innerHTML = h3;
+
+  // ---------- Scene 4: the water ----------
+  var rain = '';
+  for (var r = 0; r < 12; r++) rain += '<path class="rain ink" style="stroke:' + BLUE + ';stroke-width:4" d="M' + (40 + r * 58) + ' ' + (210 + (r % 3) * 40) + ' l-14 50"/>';
+  document.getElementById('v4').innerHTML =
+    '<rect width="720" height="1280" fill="#DDE3EE"/>' + cart('GENESIS 7:12 · 7:24') + rain +
+    '<path class="inkf" fill="#8a7d6b" d="M-20 1100 L170 700 L330 1100 Z"/><path class="inkf" fill="#6e6354" d="M240 1100 L520 660 L760 1100 Z"/>' +
+    '<g id="wat"><rect x="-10" y="640" width="740" height="900" fill="' + BLUE + '" opacity=".92"/>' +
+    '<path class="ink" stroke="#fff" opacity=".8" d="M10 640 q30 -22 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>' +
+    '<g transform="translate(360 600) scale(.5)">' + ark('ark4') + '</g></g>' +
+    '<text class="t" id="d40" x="360" y="330" font-size="120">40 days</text><text class="tl" id="d40s" x="360" y="390" font-size="38">OF RAIN</text>' +
+    '<text class="t" id="d150" x="360" y="330" font-size="120" opacity="0">150 days</text><text class="tl" id="d150s" x="360" y="390" font-size="38" opacity="0">UNDER WATER</text>';
+
+  // ---------- Scene 5: raven and dove ----------
+  document.getElementById('v5').innerHTML =
+    '<rect width="720" height="1280" fill="' + SKY + '"/>' + cart('GENESIS 8:7–11') +
+    '<path class="inkf" fill="#8a7d6b" d="M500 760 L610 640 L720 760 Z"/>' +
+    '<rect x="0" y="740" width="720" height="540" fill="' + BLUE + '"/>' +
+    '<path class="ink" stroke="#fff" opacity=".8" d="M0 750 q30 -22 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>' +
+    '<g transform="translate(300 700) scale(.55)">' + ark('ark5') + '</g>' +
+    '<g id="b1" transform="translate(300 560)">' + bird('raven', '#222') + '</g>' +
+    '<g id="b2" transform="translate(300 560)">' + bird('dove', '#fff') +
+    '<path id="leaf" class="inkf" fill="' + GREEN + '" d="M24 -2 Q46 -22 66 -8 Q46 12 24 -2 Z" opacity="0"/></g>' +
+    '<text class="t" id="lab1" x="150" y="300" font-size="64">raven</text>' +
+    '<text class="t" id="lab2" x="360" y="300" font-size="64" opacity="0">dove</text>' +
+    '<text class="t" id="lab3" x="360" y="400" font-size="52" opacity="0" style="fill:' + GREEN + '">olive leaf</text>';
+
+  // ---------- Scene 6: the promise ----------
+  var bows = [RED, '#F28A30', GOLD, GREEN, BLUE], bw = '';
+  for (var b = 0; b < 5; b++) bw += '<path class="bow ink" pathLength="1" style="stroke:' + bows[b] + ';stroke-width:26" d="M' + (110 + b * 26) + ' 800 A' + (250 - b * 26) + ' ' + (250 - b * 26) + ' 0 0 1 ' + (610 - b * 26) + ' 800" stroke-dasharray="1" stroke-dashoffset="1"/>';
+  document.getElementById('v6').innerHTML =
+    '<rect width="720" height="1280" fill="' + SKY + '"/>' + cart('GENESIS 9:13') + bw +
+    '<path class="inkf" fill="' + GREEN + '" d="M-20 1280 L-20 880 Q200 800 400 860 Q600 800 740 860 L740 1280 Z"/>' +
+    '<g id="ark6"><g transform="translate(620 900) scale(.45)">' + ark('ark6s') + '</g></g>' +
+    '<text class="t" id="never" x="360" y="360" font-size="112">Never again.</text>';
+
+  // ---------- Timeline ----------
+  function IN(sel, t, from, dur) {
+    tl.fromTo(sel, Object.assign({ autoAlpha: 0 }, from || { y: 40 }), { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: dur || 0.45, ease: 'back.out(1.6)', immediateRender: false }, t);
+  }
+  function bob(sel, t, n) { tl.to(sel, { y: '-=10', rotation: 2, transformOrigin: '50% 50%', duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: n }, t); }
+
+  // S1
+  S.show(tl, '#s1', cue('s1'));
+  IN('#h1a', cue('s1', 0), { y: 60, scale: 0.9 });
+  IN('#h1b', cue('s1', 0.9), { y: 30 });
+  IN('#a1w', cue('s1', 0.2), { x: -200, y: 0 }, 0.9);
+  bob('#ark1', cue('s1', 1.1), 3);
+
+  // S2
+  S.cut(tl, '#s1', '#s2', cue('s2'));
+  IN('#age', cue('s2', 0.1), { y: 30 });
+  tl.fromTo('#n600', { scale: 1.5, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.35, ease: 'power3.out', immediateRender: false }, 4.72);
+  tl.to('#age', { autoAlpha: 0, y: -60, duration: 0.35, ease: 'power2.in' }, 7.35);
+  IN('#size', 7.6, { y: 60 }, 0.5);
+  tl.fromTo('#ruler', { scaleX: 0, transformOrigin: '50% 50%' }, { scaleX: 1, duration: 0.7, ease: 'power2.out', immediateRender: false }, 7.9);
+  IN('#len', 8.0, { y: 20 }); IN('#len2', 8.9, { y: 20 });
+  IN('#door', 11.3, { y: -20 }); IN('#doorArrow', 11.35, { y: 0 });
+  tl.fromTo('#ark2-door', { fill: '#8a5a2b' }, { fill: RED, duration: 0.3, yoyo: true, repeat: 3, immediateRender: false }, 11.3);
+
+  // S3
+  S.cut(tl, '#s2', '#s3', cue('s3'));
+  IN('#r1l', cue('s3', 0.1), { y: 30 });
+  IN('#row1 .an', cue('s3', 0.3), { y: 50 }, 0.4);
+  IN('#r2l', 15.3, { y: 30 }); IN('#r2s', 15.9, { y: 20 });
+  tl.fromTo('#row2 .an', { autoAlpha: 0, scale: 0.4, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 0.3, stagger: 0.12, ease: 'back.out(2)', immediateRender: false }, 16.4);
+
+  // S4
+  S.cut(tl, '#s3', '#s4', cue('s4'));
+  tl.fromTo('.rain', { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 160, duration: 0.5, stagger: 0.06, repeat: 5, ease: 'none', immediateRender: false }, 19.1);
+  tl.fromTo('#wat', { y: 420 }, { y: -50, duration: 5.2, ease: 'sine.inOut', immediateRender: false }, 19.2);
+  IN('#d40', 20.0, { y: 30, scale: 1.3 }, 0.35); IN('#d40s', 20.2, { y: 20 });
+  tl.to(['#d40', '#d40s'], { autoAlpha: 0, duration: 0.25 }, 21.75);
+  IN('#d150', 22.0, { y: 30, scale: 1.3 }, 0.35); IN('#d150s', 22.3, { y: 20 });
+
+  // S5
+  S.cut(tl, '#s4', '#s5', cue('s5'));
+  tl.fromTo('#b1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 26.4);
+  tl.to('#b1', { x: 80, y: 260, duration: 1.4, ease: 'power1.in' }, 26.66);
+  tl.to('#b1', { autoAlpha: 0, duration: 0.2 }, 27.8);
+  IN('#lab1', 26.6, { y: 20 });
+  tl.to('#lab1', { autoAlpha: 0, duration: 0.2 }, 27.7);
+  tl.fromTo('#b2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 27.7);
+  IN('#lab2', 27.9, { y: 20 });
+  tl.to('#b2', { x: 540, y: 320, duration: 0.9, ease: 'power1.out' }, 27.9);
+  tl.to('#b2', { x: 340, y: 600, duration: 1.0, ease: 'power1.inOut' }, 28.8);
+  tl.fromTo('#leaf', { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.3, immediateRender: false }, 29.3);
+  tl.to('#lab2', { autoAlpha: 0, duration: 0.2 }, 29.2);
+  IN('#lab3', 29.4, { y: 20 });
+
+  // S6
+  S.cut(tl, '#s5', '#s6', cue('s6'));
+  tl.fromTo('.bow', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.18, ease: 'power1.inOut', immediateRender: false }, 32.5);
+  IN('#ark6', cue('s6', 0.2), { y: 40 });
+  IN('#never', 34.78, { y: 30, scale: 1.2 }, 0.5);
+
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

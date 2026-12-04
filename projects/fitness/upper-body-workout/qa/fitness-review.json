@@ -1,0 +1,104 @@
+{
+  "slug": "upper-body-workout",
+  "render": "out/upper-body-workout-portrait.mp4 (renders/portrait/visuals.stamp.json, final build 2026-11-09 20:43)",
+  "reviewed_at": "2026-11-09",
+  "reviewer": "Claude (main session; no human or expert review yet)",
+  "method": [
+    "Frames from the final render inspected on contact sheets and consecutive-frame strips (pull-up, dip); qa/final-contact-sheet.jpg",
+    "Every spoken and shown claim cross-checked against research/dossier.json (claims c1-c26, do_not_claim list) by the story-writer review (qa/story-review.json claim_audit) and again against on-screen text in the composition",
+    "EBU R128 measured on the delivered file: -17.0 LUFS, LRA 3.5 LU, no black frames, 720x1280 30 fps, 316.2 s",
+    "Narration checked by recogniser match per scene (81-100 %, lowest on the Y-raise and rear-delt scenes); not listened to by a human",
+    "Pixel comparison of every Tibi pose against the generator and seek-order determinism tests (tests/test-fitness.py, 27 tests)"
+  ],
+  "scores": {
+    "scientific_accuracy": {
+      "score": 9,
+      "evidence": "All numbers on screen match the dossier at the grade shown: push-up vs bench (c13, Preliminary, \"small studies hint\"), rest (c8, Moderate), full range (c7, Moderate), light vs heavy (c3, Strong), mind-muscle +12.4% vs +6.9% (c4, Preliminary, 30 untrained men), overhead +19.9% vs +13.9% (c5, Preliminary, \"not proven best\"), weekly sets (c1, Strong, \"no proven magic number\"), effort (c2, Moderate, \"failure not required\"), overload (c10, Established), protein (c9, Strong, a finding not a target), posture (c11/c12, Moderate, \"not a cure\"). Coaching cues are labelled Coaching tip, not evidence. Nothing in do_not_claim is said."
+    },
+    "anatomical_accuracy": {
+      "score": 8,
+      "evidence": "Muscles are coloured on the generator's own planes (pec, lats, mid/lower trap, rhomboids, deltoid, biceps, triceps) and named only at the level of the dossier (c14); no percentages and no \"isolates\". Stylised planes are not an atlas and no attachment sites are taught. Not checked by an anatomist."
+    },
+    "biomechanical_accuracy": {
+      "score": 8,
+      "evidence": "Joint angles are conceptual (legend says illustrative): push-up pivots on the toes, bench press with feet planted, pull-up hang to chin over bar, row with back flat and knee on bench, incline curl with arms hanging behind the torso, overhead extension with elbows by the ears, dips with straight arms to level upper arms. Views from above use foreshortening, not 3D. No expert review."
+    },
+    "visual_consistency": {
+      "score": 8,
+      "evidence": "Sinew palette, type roles and layout are identical across all 12 exercises; light theme as asked; portrait bands consistent. Minor: some intros and the close use their own layouts."
+    },
+    "character_consistency": {
+      "score": 8,
+      "evidence": "One Tibi design (faceless Cobalt Sculpt) in five views, male for chest and shoulders, female for back and arms, on model throughout; two-hand grips and equipment fit both genders."
+    },
+    "storytelling": {
+      "score": 8,
+      "evidence": "Clear cold open, a learnable per-exercise pattern, a posture answer that is honest about weak evidence, four growth rules and a resolution that answers the opening. At 316 s it holds attention through repetition mostly by pattern; the exercise block is the least varied part."
+    },
+    "animation_quality": {
+      "score": 8,
+      "evidence": "Reps are smooth and continuous with planted contacts (checked on pull-up and dip frame strips); light stays top-left during swings. Known approximations: top-down arm foreshortening and the one-piece far limbs in side views."
+    },
+    "information_density": {
+      "score": 7,
+      "evidence": "About 700 words and up to 8 text items per exercise; every one is tied to a spoken word, but several tip scenes carry a headline, a source, and two or three swaps at once. Dense but legible; could be lighter for a casual viewer."
+    },
+    "audio_quality": {
+      "score": 7,
+      "evidence": "Measured: -17.0 LUFS (target -16 +/-2), LRA 3.5, true peak -1.4 dBTP, no clipping or black gaps; recogniser matches the script 81-100 % per scene. Not listened to by a human; Y-raise, rear-delt and lats pronunciations are unconfirmed, and there is no music bed (narration only, by choice)."
+    },
+    "production_efficiency": {
+      "score": 8,
+      "evidence": "Built from the shared kit (rig, 12 exercises, equipment, graphics) with one composition file and one cue file; research and story ran as background agents. Two re-renders (25 min each) were needed after readability fixes that the template should have prevented. One TTS pass, one caption pass."
+    }
+  },
+  "issues": [
+    {
+      "id": "i1",
+      "scene": "all",
+      "time": "0-316",
+      "problem": "Narration has not been listened to by a human; Y-raise (\"Y-rays\" heard by the recogniser at 189 s), rear-delt, lats and pull-apart pronunciations unconfirmed.",
+      "severity": "minor",
+      "dimension": "audio_quality",
+      "fix": "Listen on phone and speakers; respell in narration.json and re-run build-audio.py (only changed scenes re-synthesise) if wrong.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "i2",
+      "scene": "s14, s15, s22",
+      "time": "109-127, 182-199",
+      "problem": "Four-word caption phrases can wrap to two lines and sit on the floor line for a moment.",
+      "severity": "minor",
+      "dimension": "visual_consistency",
+      "fix": "Cap caption phrases at three words (studio.py captions --max-words 3) and re-render.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "i3",
+      "scene": "s4, s6, s8, s21, s26, s28",
+      "time": "25-35, 42-51, 59-70, 171-182, 213-227, 235-250",
+      "problem": "First render: legend 12 px and sources 14 px too small for a phone; chapter label touched the legend; swap chips touched the lateral-raise head.",
+      "severity": "major",
+      "dimension": "visual_consistency",
+      "fix": "Legend 14 px, sources 17 px with wrapping, chapter label shortened, lateral-raise scale 0.8, intro Tibis smaller.",
+      "rerender": true,
+      "status": "fixed",
+      "fixed_in": "final render 2026-11-09 20:43"
+    },
+    {
+      "id": "i4",
+      "scene": "s1",
+      "time": "0-11",
+      "problem": "The cold open is 11 s against the long-form guide of 30-60 s (waived in the story review).",
+      "severity": "minor",
+      "dimension": "storytelling",
+      "fix": "None needed for a tutorial; consider a longer cold open in a series.",
+      "rerender": false,
+      "status": "wontfix"
+    }
+  ],
+  "verdict": "pass",
+  "notes": "A scientific, anatomical or biomechanical error is a critical issue: the film fails until it is fixed and re-rendered, whatever the other scores. Passed with two open minor issues (i1 human listen, i2 caption wrap) that need a re-render only if the listen or a closer look finds a problem."
+}

@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "topic_id": "knees-past-toes",
+    "title": "Knees Past Your Toes",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 60,
+      "target": 45
+    },
+    "canonical_sources": [
+      {
+        "title": "Fry AC, Smith JC, Schilling BK. Effect of knee position on hip and knee torques during the barbell squat. J Strength Cond Res. 2003;17(4):629-633.",
+        "year": 2003,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14636100/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "If you stop your knees from passing your toes in a barbell squat, where does the load go?",
+    "core_thesis": "Blocking your knees at your toes doesn't remove the squat's load; in one small study it cut knee torque by about a fifth and multiplied hip torque about tenfold.",
+    "mental_model": "Tibi squats a barbell in 3D with the knees free, then again behind a translucent board at the toes. The camera holds a side angle so the trunk tipping forward is obvious; joint pins glow on the knee and hip, and a measured-number panel (Fry 2003) shows where the torque went. Ends back on the free squat, now understood.",
+    "key_takeaway": "Knees slightly past the toes shares the work.",
+    "verified_claims": [
+      "A common coaching cue says the knees should not travel past the toes in a squat; restricting it is the condition Fry et al. tested with a wooden barrier.",
+      "Seven weight-trained men did parallel barbell squats with body-weight load, once with a barrier stopping the knees at the toes and once without.",
+      "Restricted squats produced more anterior lean of the trunk (hips back, chest forward).",
+      "Knee torque: 150.1 N.m unrestricted vs 117.3 N.m restricted (about a fifth lower); hip torque: 28.2 vs 302.7 N.m (about ten times higher). Means, n = 7.",
+      "The authors concluded that appropriate joint loading may require the knees to move slightly past the toes; restricting them likely transfers forces to the hips (and low back)."
+    ],
+    "anti_patterns": [
+      "That knees past the toes is always safe for everyone, or any claim about injury risk (not measured).",
+      "That the barrier causes back injury (Fry measured hip torque; the low back is the authors' inference).",
+      "Exact torque percentages beyond the reported means, or that the 3D poses are measured kinematics.",
+      "That trunk lean angles in the animation are Fry's numbers (they are illustrative)."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "torque",
+        "symbol_latex": "\\tau",
+        "name": "Joint torque",
+        "type_or_domain": "biomechanics",
+        "role": "Twisting load on a joint (N.m)"
+      },
+      {
+        "id": "knee-travel",
+        "symbol_latex": "d",
+        "name": "Forward knee travel",
+        "type_or_domain": "kinematics",
+        "role": "How far the knee moves past the toes"
+      }
+    ],
+    "equations": [],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Descend",
+        "mathematical_operation": "Hips and knees bend; the bar stays over the midfoot",
+        "state_effect": "Load shared by knees and hips"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Block the knees",
+        "mathematical_operation": "A board stops forward knee travel",
+        "state_effect": "Hips go back, trunk tips forward"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Measure",
+        "mathematical_operation": "Static joint torques at parallel (Fry 2003)",
+        "state_effect": "Knee 150 -> 117 N.m, hip 28 -> 303 N.m"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "blocked-vs-free",
+      "abstract_concept": "Same squat, knees blocked vs free",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "circle",
+        "rect"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "3D side view, board at the toes, trunk angle changes",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "torque-bars",
+      "abstract_concept": "Where the torque went",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "path",
+        "circle",
+        "rect"
+      ],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "Measured bars, knee vs hip, free vs blocked",
+      "color_token": "gradient_error_coral"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.05,
+    "inter_scene_pause_sec": 0.5,
+    "phonetic_lexicon": []
+  }
+}

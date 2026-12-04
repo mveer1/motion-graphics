@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Sinew sound identity: the brand bed, the sonic logo and the micro-SFX, synthesised (numpy, no samples).
+"""Sinew sound identity: multi-mood BGM beds from assets/audio/bgm/ plus synthesized micro-SFX.
 
-Original and deterministic (seeded): project-owned audio, no licence or attribution needed. A project's
-audio/generate_bed_and_sfx.py imports this module, lists its events from the composition's cue times and calls
-build(). Levels follow the workspace mix rules (AGENTS.md section 3): the bed sits about 17 dB under the voice after
-the studio mux (which applies x0.6 to the bed and x0.85 to SFX), SFX peaks about 12 dB under the voice, no whooshes on
-cross-dissolves.
+The legacy synthesized Dmaj7 pad (`bed()`) has been retired: background music now comes from
+the curated CC0/CC-BY multi-mood library in `assets/audio/bgm/` (`playful`, `quiet`,
+`warm-acoustic`, `lofi-chill`, `electronic`, `cinematic`), matched to exact duration via
+FFmpeg crossfade looping and fades, and leveled against `audio/narration-full.wav`.
+Micro-SFX remain synthesized deterministically (seeded numpy, mono 44.1 kHz).
 
-Sound identity (brand guidelines, "Sound"):
-  bed      warm major-seventh pad (D - F# - A - C#) over a soft 96 bpm pulse; it lifts to the IV chord in
-           mechanism scenes and resolves home on the logo. No melody, so it never competes with narration.
+Sound palette:
+  bgm_bed  selected from `assets/audio/bgm/<mood>/` (`playful`, `quiet`, `warm-acoustic`, etc.),
+           crossfade-looped/trimmed to duration and ducked under narration.
   spark    the sonic logo: two marimba-like notes a fifth apart (A5 then E6) with a shimmer tail.
   rep      a soft rubber thud for each lifted rep (concentric start).
   tick     a dry click for chart points and labels.
@@ -19,14 +19,16 @@ Sound identity (brand guidelines, "Sound"):
   pulse    a low heartbeat-like double thump for signal moments.
 
 Usage (from a project script):
-  import importlib.util, sys
+  import importlib.util
   spec = importlib.util.spec_from_file_location('sinew_sound', ROOT/'.claude/skills/fitness/scripts/sinew_sound.py')
   ss = importlib.util.module_from_spec(spec); spec.loader.exec_module(ss)
-  ss.build(project_dir, duration=97.5, events=[(0.2, 'pop'), ...], sections=[(0, 'home'), (21, 'lift'), (92.8, 'home')])
+  ss.build(project_dir, duration=97.5, events=[(0.2, 'pop'), ...], mood='playful', bgm_track='menu-playful')
 """
 
 from __future__ import annotations
 
+import json
+import subprocess
 import wave
 from pathlib import Path
 from typing import Iterable, Optional, Sequence, Tuple
@@ -34,6 +36,8 @@ from typing import Iterable, Optional, Sequence, Tuple
 import numpy as np
 
 SR = 44100
+ROOT = Path(__file__).resolve().parents[4]
+BGM_ROOT = ROOT / 'assets' / 'audio' / 'bgm'
 
 
 def _t(sec: float) -> np.ndarray:
@@ -112,49 +116,92 @@ def sfx(kind: str, rng: np.random.Generator) -> np.ndarray:
     raise ValueError(f'unknown sfx kind {kind!r}')
 
 
-# --------------------------------------------------------------------------- bed
-CHORDS = {
-    'home': [146.83, 185.00, 220.00, 277.18],   # Dmaj7
-    'lift': [196.00, 246.94, 293.66, 369.99],   # Gmaj7 (IV)
-    'turn': [164.81, 196.00, 246.94, 293.66],   # Em7 (ii), for complications
-}
+# --------------------------------------------------------------------------- BGM catalog (retired old synth bed)
+def bed(*_args, **_kwargs) -> np.ndarray:
+    raise RuntimeError(
+        'The synthesized Dmaj7 Sinew bed is retired. Use build(..., mood=..., bgm_track=...) '
+        'or assets/audio/bgm/ via scripts/sfx-openverse.py / .claude/skills/bg-music/.'
+    )
 
 
-def bed(duration: float, sections: Sequence[Tuple[float, str]], bpm: float = 96.0, seed: int = 7) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    n = int(duration * SR)
-    out = np.zeros(n)
-    k = np.arange(n) / SR
-    # pad: each section's chord, cross-faded over 1.5 s; slow detuned sines with gentle tremolo
-    secs = list(sections) + [(duration, sections[-1][1])]
-    for (start, name), (stop, _) in zip(secs[:-1], secs[1:]):
-        a, b = int(max(0, start - 0.75) * SR), int(min(duration, stop + 0.75) * SR)
-        seg = k[a:b]
-        w = np.ones(b - a)
-        fade = int(1.5 * SR)
-        w[:fade] = np.linspace(0, 1, min(fade, len(w)))[:len(w[:fade])]
-        w[-fade:] = np.minimum(w[-fade:], np.linspace(1, 0, len(w[-fade:])))
-        for i, f in enumerate(CHORDS[name]):
-            det = 1 + (i - 1.5) * 0.0012
-            out[a:b] += w * (np.sin(2 * np.pi * f * det * seg + i) + 0.35 * np.sin(2 * np.pi * f * 2 * seg + i * 0.7)) * (0.9 if i else 1.1)
-    out *= 0.6 + 0.4 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.08 * k))
-    out = _lowpass(out, 1400)
-    # soft pulse on the beat (felt more than heard)
-    beat = 60.0 / bpm
-    kick = np.sin(2 * np.pi * np.cumsum(50 + 40 * np.exp(-_t(0.25) / 0.02)) / SR) * _env(0.25, 0.004, 0.08)
-    t0 = sections[0][0] + 0.25
-    while t0 < duration - 0.5:
-        i = int(t0 * SR)
-        seg = kick[: max(0, min(len(kick), n - i))]
-        out[i:i + len(seg)] += seg * 1.6
-        t0 += beat
-    # air: very quiet filtered noise
-    out += _lowpass(rng.standard_normal(n), 900) * 0.15
-    # fade in and out
-    fi, fo = int(1.2 * SR), int(2.5 * SR)
-    out[:fi] *= np.linspace(0, 1, fi)
-    out[-fo:] *= np.linspace(1, 0, fo)
-    return out
+def bgm_catalog() -> list[dict]:
+    cat_path = BGM_ROOT / 'catalog.json'
+    if not cat_path.exists():
+        raise FileNotFoundError(f'BGM catalog missing at {cat_path}')
+    return json.loads(cat_path.read_text()).get('tracks', [])
+
+
+def pick_bgm(mood: str = 'playful', track: Optional[str] = None) -> dict:
+    tracks = bgm_catalog()
+    if track:
+        for tr in tracks:
+            if tr.get('id') == track or tr.get('file') == track:
+                return tr
+        raise KeyError(f'Unknown BGM track {track!r} in {BGM_ROOT / "catalog.json"}')
+    for tr in tracks:
+        if tr.get('mood') == mood:
+            return tr
+    raise KeyError(f'No BGM tracks found for mood {mood!r} in {BGM_ROOT / "catalog.json"}')
+
+
+def prepare_bgm(out_wav: Path, duration: float, target_rms_db: float,
+                mood: str = 'playful', track: Optional[str] = None,
+                bed_file: Optional[Path] = None, crossfade: float = 1.5,
+                fade_in: float = 1.0, fade_out: float = 2.0) -> dict:
+    """Loop/trim and gain-match a curated BGM track into 48kHz stereo PCM WAV."""
+    meta = {'id': 'custom', 'title': 'Custom bed', 'creator': 'Unknown', 'license': 'Verified'}
+    src_path = Path(bed_file) if bed_file else None
+    if src_path is None:
+        meta = pick_bgm(mood=mood, track=track)
+        src_path = BGM_ROOT / meta['file']
+    if not src_path.exists():
+        raise FileNotFoundError(f'BGM file missing: {src_path}')
+    src_dur = float(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+        '-of', 'default=nw=1:nk=1', str(src_path)
+    ], text=True).strip())
+    # Concatenate with acrossfade until merged duration safely exceeds target duration
+    step = max(2.0, src_dur - crossfade)
+    copies = 1
+    while src_dur + (copies - 1) * step < duration + 1.0:
+        copies += 1
+    tmp_raw = out_wav.with_suffix('.raw.wav')
+    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error']
+    for _ in range(copies):
+        cmd.extend(['-i', str(src_path)])
+    if copies == 1:
+        flt = f'[0:a]atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d={fade_in:.2f},afade=t=out:st={max(0.0, duration - fade_out):.3f}:d={fade_out:.2f}[out]'
+    else:
+        chains = []
+        prev = '[0:a]'
+        for idx in range(1, copies):
+            lbl = f'[m{idx}]'
+            chains.append(f'{prev}[{idx}:a]acrossfade=d={crossfade:.2f}:c1=tri:c2=tri{lbl}')
+            prev = lbl
+        chains.append(
+            f'{prev}atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,'
+            f'afade=t=in:st=0:d={fade_in:.2f},afade=t=out:st={max(0.0, duration - fade_out):.3f}:d={fade_out:.2f}[out]'
+        )
+        flt = ';'.join(chains)
+    cmd.extend(['-filter_complex', flt, '-map', '[out]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', str(tmp_raw)])
+    subprocess.run(cmd, check=True)
+    # Match RMS to target_rms_db so studio.py mux / amix sits cleanly at -14..-20 dB below voice
+    raw_mono, _ = read_wav(tmp_raw)
+    gain_db = target_rms_db - rms_db(raw_mono, 0.001)
+    subprocess.run([
+        'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', str(tmp_raw),
+        '-af', f'volume={gain_db:.2f}dB,alimiter=limit=-6dB',
+        '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', str(out_wav)
+    ], check=True)
+    tmp_raw.unlink(missing_ok=True)
+    leveled, _ = read_wav(out_wav)
+    return {
+        'bgm_id': meta.get('id'),
+        'bgm_title': meta.get('title'),
+        'bgm_creator': meta.get('creator'),
+        'bgm_license': meta.get('license'),
+        'bgm_rms_db': round(rms_db(leveled, 0.0), 1),
+    }
 
 
 # --------------------------------------------------------------------------- io and levels
@@ -184,16 +231,20 @@ def rms_db(x: np.ndarray, gate: float = 0.01) -> float:
     return 20 * np.log10(np.sqrt(np.mean(v ** 2)) + 1e-12)
 
 
-def build(project_dir: Path, duration: float, events: Iterable[Tuple[float, str]], sections: Sequence[Tuple[float, str]],
-          bed_under_voice_db: float = 12.6, sfx_peak: float = 0.16, seed: int = 11, gains: Optional[dict] = None) -> dict:
-    """Write audio/bed.wav and audio/sfx-track.wav for a project. Returns the levels it set."""
+def build(project_dir: Path, duration: float, events: Iterable[Tuple[float, str]],
+          sections: Optional[Sequence[Tuple[float, str]]] = None,
+          bed_under_voice_db: float = 15.0, sfx_peak: float = 0.16, seed: int = 11,
+          gains: Optional[dict] = None, mood: str = 'playful',
+          bgm_track: Optional[str] = None, bed_file: Optional[Path] = None) -> dict:
+    """Write audio/bgm.wav (from assets/audio/bgm/) and audio/sfx-track.wav for a project."""
     project_dir = Path(project_dir)
     rng = np.random.default_rng(seed)
     voice, _ = read_wav(project_dir / 'audio' / 'narration-full.wav')
     v_db = rms_db(voice)
-    b = bed(duration, sections, seed=seed)
-    b *= 10 ** ((v_db - bed_under_voice_db - rms_db(b, 0.0)) / 20)
-    write_wav(project_dir / 'audio' / 'bed.wav', b)
+    bgm_info = prepare_bgm(
+        project_dir / 'audio' / 'bgm.wav', duration=duration,
+        target_rms_db=v_db - bed_under_voice_db, mood=mood, track=bgm_track, bed_file=bed_file
+    )
     n = int(duration * SR)
     track = np.zeros(n)
     g = {'spark': 1.0, 'rep': 0.8, 'tick': 0.5, 'pop': 0.7, 'stamp': 1.0, 'swell': 0.8, 'pulse': 0.8}
@@ -210,4 +261,11 @@ def build(project_dir: Path, duration: float, events: Iterable[Tuple[float, str]
     peak = np.max(np.abs(track)) or 1.0
     track *= sfx_peak / peak
     write_wav(project_dir / 'audio' / 'sfx-track.wav', track)
-    return {'voice_rms_db': round(v_db, 1), 'bed_rms_db': round(rms_db(b, 0.0), 1), 'sfx_events': count, 'sfx_peak': sfx_peak}
+    return {
+        'voice_rms_db': round(v_db, 1),
+        'bgm_rms_db': bgm_info['bgm_rms_db'],
+        'bgm_track': bgm_info['bgm_id'],
+        'bgm_license': bgm_info['bgm_license'],
+        'sfx_events': count,
+        'sfx_peak': sfx_peak,
+    }

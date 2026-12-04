@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Lab catalogue</title>
+<style>
+:root {
+  --bg: #fbfbfa; --paper: #ffffff; --ink: #1d1d1b; --muted: #6b6760; --line: #e6e2da; --line-2: #cfc9bd;
+  --sheet: #f5f3ef; --accent: #2740c8; --emerald: #12805c; --amber: #b87a0c; --danger: #c23a22;
+  --bar-h: 52px; --r: 6px;
+  --m-in: 140ms; --m-out: 200ms; --m-press: 90ms; --m-image: 600ms; --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scrollbar-gutter: stable; }
+body { overflow-wrap: anywhere; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { width: 100%; max-width: 2400px; margin: 0 auto; padding: 0 24px; }
+
+/* top bar: one row, no hero */
+.bar { position: sticky; top: 0; z-index: 30; height: var(--bar-h); background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar-in { height: 100%; display: flex; align-items: center; gap: 28px; }
+.brand { font-weight: 700; letter-spacing: -.01em; font-size: 15px; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; height: 100%; }
+.tab { position: relative; display: flex; align-items: center; gap: 7px; padding: 0 14px; border: 0; background: none; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14px; transition: color var(--m-in) var(--ease); }
+.tab span { font: 500 11px var(--mono); color: var(--muted); }
+.tab::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform var(--m-out) var(--ease); }
+.tab:hover { color: var(--ink); }
+.tab:hover::after { transform: scaleX(1); }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after { transform: scaleX(1); background: var(--accent); }
+.stats { margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px 16px; justify-content: flex-end; font: 12px var(--mono); color: var(--muted); }
+.stats b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.stats i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--c); }
+.panel[hidden] { display: none; }
+
+/* buttons: one style. hover steps the fill and lifts 1px; press sinks 1px */
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--paper); cursor: pointer; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background-color var(--m-out) var(--ease), border-color var(--m-out) var(--ease), transform var(--m-out) var(--ease); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #f1eee8; border-color: var(--ink); transform: translateY(-1px); transition-duration: var(--m-in); }
+  .btn.primary:hover { background: #3a3a37; }
+}
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+.field { height: 30px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--paper); font-size: 13px; transition: border-color var(--m-in) var(--ease), box-shadow var(--m-in) var(--ease); }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(39, 64, 200, .14); }
+input.field { width: 220px; }
+
+/* catalogue toolbar */
+.tools { position: sticky; top: var(--bar-h); z-index: 20; background: var(--bg); padding: 10px 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; border-bottom: 1px solid var(--line); }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flabel { font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chip { font-size: 12px; font-weight: 500; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; transition: background-color var(--m-out) var(--ease), border-color var(--m-out) var(--ease), transform var(--m-out) var(--ease); }
+.chip b { font: 500 10.5px var(--mono); color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { border-color: var(--ink); transform: translateY(-1px); transition-duration: var(--m-in); } }
+.chip:active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip.on b { color: #ddd; }
+.chip.typechip.on { background: var(--c); border-color: var(--c); }
+.chip.typechip.on b { color: #fff; }
+
+.chip .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 12px; margin-top: 14px; }
+
+/* project tiles: poster first */
+.card { position: relative; background: color-mix(in srgb, var(--c) 5%, #fff); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line)); border-top: 4px solid var(--c); border-radius: var(--r); padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: transform 180ms var(--ease), border-color var(--m-out) var(--ease), box-shadow 180ms var(--ease); }
+.card.hide { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-2px); border-color: var(--line-2); border-top-color: var(--c); box-shadow: 0 8px 24px rgba(29, 29, 27, .09); }
+  .card:hover .poster img { transform: scale(1.03); }
+}
+.pwrap { position: relative; }
+.poster { display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; background: #f1eee8; border: 1px solid var(--line); }
+.poster::before { content: ""; position: absolute; inset: -12px; background: var(--img) center / cover; filter: blur(14px) saturate(.85); opacity: .5; }
+.poster img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; transition: transform var(--m-image) var(--ease); }
+.poster.none { display: grid; place-items: center; color: var(--muted); font: 10.5px var(--mono); }
+.poster.none::before { display: none; }
+.play { position: absolute; left: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(20, 20, 20, .78); color: #fff; display: grid; place-items: center; font-size: 9px; padding-left: 1px; pointer-events: none; }
+.vt { position: absolute; top: 6px; left: 6px; font: 700 9px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--t); padding: 2px 7px; border-radius: 99px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.len { position: absolute; right: 6px; bottom: 6px; font: 600 10.5px var(--mono); color: #fff; background: rgba(20, 20, 20, .78); padding: 1px 6px; border-radius: 4px; }
+.prog { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; white-space: nowrap; font: 600 10.5px var(--mono); }
+.prog i { width: 8px; height: 8px; border-radius: 50%; background: var(--p); flex: none; }
+.stale { color: var(--amber); font-weight: 600; }
+.score { margin-left: auto; color: var(--emerald); font-weight: 700; }
+.card h3 { font-size: 13.5px; line-height: 1.25; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 8px; font: 10.5px var(--mono); color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.tag { position: relative; font-size: 10px; padding: 1px 7px 1px 15px; border-radius: 99px; border: 1px solid var(--line); }
+.tag::before { content: ""; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--c); }
+.tag.primary { background: color-mix(in srgb, var(--c) 14%, #fff); border-color: color-mix(in srgb, var(--c) 40%, var(--line)); font-weight: 600; }
+.files { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 11px var(--mono); }
+.files a { color: var(--accent); text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat, linear-gradient(var(--line-2), var(--line-2)) left bottom / 100% 1px no-repeat; padding-bottom: 1px; transition: background-size var(--m-out) var(--ease); }
+.files a:hover { background-size: 100% 1px, 100% 1px; }
+details { font-size: 12px; border-top: 1px solid var(--line); padding-top: 5px; }
+summary { cursor: pointer; color: var(--muted); font: 500 10.5px var(--mono); }
+details ul { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
+details li b { font: 600 11px var(--mono); margin-right: 6px; }
+details li small { display: block; color: var(--muted); font: 11px var(--mono); }
+details li.arch { color: var(--muted); font: 11px var(--mono); }
+.empty { color: var(--muted); font-size: 13px; border: 1px dashed var(--line-2); border-radius: var(--r); padding: 14px 16px; margin-top: 18px; }
+.empty[hidden] { display: none; }
+footer { margin: 36px 0 28px; color: var(--muted); font-size: 12px; }
+
+/* ideas workbook */
+.wb { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h) - 24px); min-height: 420px; margin-top: 12px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--paper); overflow: hidden; }
+.wb-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.wb-tools .sp { flex: 1; }
+.wb-status { font: 11.5px var(--mono); color: var(--muted); }
+.wb-status.dirty { color: var(--amber); }
+.wb-grid { flex: 1; overflow: auto; }
+.wb table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 920px; table-layout: fixed; }
+.wb th { position: sticky; top: 0; z-index: 2; background: var(--sheet); text-align: left; font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 7px 10px; border-bottom: 1px solid var(--line-2); border-right: 1px solid var(--line); user-select: none; white-space: nowrap; }
+.wb th.sortable { cursor: pointer; }
+.wb th.sortable:hover { color: var(--ink); }
+.wb th .arr { margin-left: 4px; color: var(--accent); }
+.wb td { position: relative; vertical-align: top; padding: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.wb td.n { text-align: center; font: 11px var(--mono); color: var(--muted); background: var(--sheet); padding-top: 11px; }
+.wb tr:hover td:not(.n) { background: #fcfbf9; }
+.cell { padding: 9px 10px; min-height: 38px; outline: none; white-space: pre-wrap; line-height: 1.4; }
+.cell:empty::before { content: attr(data-ph); color: #a8a39a; }
+.cell:focus, .wb td select:focus, .also-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); background: #fff; }
+.wb tr.bad .c-title .cell { box-shadow: inset 0 0 0 1px var(--danger); }
+.wb td select { appearance: none; width: 100%; height: 100%; min-height: 38px; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b6760' stroke-width='1.5'/%3E%3C/svg%3E") right 9px center no-repeat; padding: 9px 24px 9px 26px; cursor: pointer; }
+.wb td.dot::before { content: ""; position: absolute; left: 10px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); pointer-events: none; }
+.also-btn { display: flex; flex-wrap: wrap; gap: 3px 10px; width: 100%; min-height: 38px; padding: 9px 10px; border: 0; background: transparent; cursor: pointer; text-align: left; font-size: 12.5px; }
+.also-btn .dim { color: #a8a39a; }
+.dotname { position: relative; padding-left: 12px; white-space: nowrap; }
+.dotname::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--c); }
+.x { width: 100%; height: 38px; border: 0; background: none; color: #a8a39a; font-size: 17px; cursor: pointer; transition: color var(--m-in) var(--ease), background-color var(--m-in) var(--ease); }
+.x:hover { color: var(--danger); background: #fbeeea; }
+.addrow td { padding: 0; }
+.addrow button { width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; color: var(--muted); font-weight: 600; cursor: pointer; transition: color var(--m-in) var(--ease), background-color var(--m-in) var(--ease); }
+.addrow button:hover { color: var(--ink); background: #fcfbf9; }
+.sheets { display: flex; align-items: stretch; gap: 0; background: var(--sheet); border-top: 1px solid var(--line-2); }
+.sheet { position: relative; display: flex; align-items: center; gap: 7px; padding: 9px 16px; border: 0; border-right: 1px solid var(--line-2); background: none; cursor: pointer; font-weight: 600; font-size: 12.5px; color: var(--muted); transition: color var(--m-in) var(--ease), background-color var(--m-in) var(--ease); }
+.sheet i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink)); }
+.sheet b { font: 500 11px var(--mono); }
+.sheet:hover { color: var(--ink); background: #efece5; }
+.sheet[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: inset 0 2px 0 var(--c, var(--ink)); }
+.sheets .hint { margin-left: auto; align-self: center; padding: 0 14px; font: 11px var(--mono); color: var(--muted); }
+#pop { position: fixed; z-index: 60; min-width: 200px; padding: 6px; background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: 0 8px 24px rgba(29, 29, 27, .14); }
+#pop[hidden] { display: none; }
+#pop label { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+#pop label:hover { background: var(--sheet); }
+#pop input { accent-color: var(--accent); }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; display: flex; gap: 14px; align-items: center; padding: 9px 14px; background: var(--ink); color: #fff; border-radius: var(--r); font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.toast[hidden] { display: none; }
+.toast button { background: none; border: 0; color: #fff; font-weight: 700; text-decoration: underline; cursor: pointer; }
+dialog { margin: auto; padding: 18px; width: min(560px, 92vw); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 16px 48px rgba(0, 0, 0, .22); }
+dialog::backdrop { background: rgba(29, 29, 27, .35); }
+dialog h3 { font-size: 15px; margin-bottom: 6px; }
+dialog p { color: var(--muted); font-size: 12.5px; margin-bottom: 10px; }
+dialog textarea { width: 100%; height: 180px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r); font: 12px var(--mono); resize: vertical; }
+dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+@media (max-width: 720px) { .wrap { padding: 0 14px; } .stats { display: none; } input.field { width: 150px; } .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; transition-duration: 1ms !important; } .card:hover, .chip:hover, .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <div class="brand">Motion Lab</div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-panel="catalogue" aria-selected="true">Catalogue <span>37</span></button>
+    <button class="tab" role="tab" data-panel="ideas" aria-selected="false">Ideas <span>68</span></button>
+  </div>
+  <div class="stats"><span><b>37</b>projects</span><span><i style="--c:#d9432b"></i><b>24</b>Short</span><span><i style="--c:#2740c8"></i><b>10</b>Mid</span><span><i style="--c:#12805c"></i><b>3</b>Long</span></div>
+</div></header>
+<main class="wrap">
+  <div class="panel" id="catalogue" role="tabpanel"><div class="tools"><input class="field search" type="search" placeholder="Search projects" aria-label="Search projects"><select class="field" id="sort" aria-label="Sort projects"><option value="topic">Sort: topic</option><option value="title">Sort: A to Z</option><option value="len-asc">Sort: shortest first</option><option value="len-desc">Sort: longest first</option><option value="prog">Sort: progress</option></select><div class="fgroup"><span class="flabel">Type</span><button class="chip on" data-type="all">All types <b>37</b></button><button class="chip typechip" data-type="short" style="--c:#d9432b" title="portrait, 20-60 s, +-15 s">Short-form <b>24</b></button><button class="chip typechip" data-type="mid" style="--c:#2740c8" title="landscape, 60-180 s, +-15 s">Mid-form <b>10</b></button><button class="chip typechip" data-type="long" style="--c:#12805c" title="landscape, 300-720 s, +-15 s">Long-form <b>3</b></button></div><div class="fgroup"><span class="flabel">Progress</span><button class="chip on" data-progress="all">All progress <b>37</b></button><button class="chip typechip" data-progress="in-production" style="--c:#9a958b" title="No finished film yet">In production <b>0</b></button><button class="chip typechip" data-progress="rendered" style="--c:#2740c8" title="A finished film exists; no passing creative review yet">Rendered <b>31</b></button><button class="chip typechip" data-progress="reviewed" style="--c:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)">Reviewed <b>6</b></button><button class="chip typechip" data-progress="rerender" style="--c:#d99a1a" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">Re-render due <b>34</b></button></div><div class="fgroup"><span class="flabel">Topic</span><button class="chip on" data-cat="all">All topics <b>37</b></button><button class="chip" data-cat="technology" style="--c:#2740c8"><i class="cdot"></i>Technology &amp; software <b>12</b></button><button class="chip" data-cat="finance" style="--c:#12805c"><i class="cdot"></i>Business &amp; finance <b>2</b></button><button class="chip" data-cat="science" style="--c:#d99a1a"><i class="cdot"></i>Science &amp; research <b>15</b></button><button class="chip" data-cat="history" style="--c:#d9432b"><i class="cdot"></i>History <b>6</b></button><button class="chip" data-cat="mathematics" style="--c:#2b2b2b"><i class="cdot"></i>Mathematics <b>4</b></button><button class="chip" data-cat="news" style="--c:#0f7c8a"><i class="cdot"></i>News <b>4</b></button><button class="chip" data-cat="fitness" style="--c:#e0552f"><i class="cdot"></i>Fitness &amp; exercise science <b>8</b></button><button class="chip" data-cat="mythology" style="--c:#7c4d99"><i class="cdot"></i>Mythology &amp; sacred stories <b>1</b></button><button class="chip" data-cat="storytelling" style="--c:#b5456b"><i class="cdot"></i>Storytelling <b>3</b></button></div></div><p class="empty nomatch" hidden>No projects match these filters.</p><div class="grid" id="tiles">
+      <article class="card item" data-cats="technology" data-types="short" data-progress="rendered rerender" data-q="binary search in 20 checks motion-quality-v1-baseline show that binary search finds an item among 1,000,000 sorted items in at most 20 checks, because each check discards half." data-title="binary search in 20 checks" data-topic="0" data-len="14" data-prog="3" style="--c:#2740c8" title="motion-quality-v1-baseline: Show that binary search finds an item among 1,000,000 sorted items in at most 20 checks, because each check discards half.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/motion-quality-v1-baseline/renders/history/landscape/20261102T101458Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/motion-quality-v1-baseline/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/motion-quality-v1-baseline/poster.jpg" alt="Poster for Binary Search in 20 Checks" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:14 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:14</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Binary Search in 20 Checks</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/motion-quality-v1-baseline/renders/history/landscape/20261102T101458Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology" data-types="short" data-progress="rendered rerender" data-q="binary search in 20 checks motion-quality-v2-directed show that binary search finds an item among 1,000,000 sorted items in at most 20 checks, because each check discards half." data-title="binary search in 20 checks" data-topic="0" data-len="14" data-prog="3" style="--c:#2740c8" title="motion-quality-v2-directed: Show that binary search finds an item among 1,000,000 sorted items in at most 20 checks, because each check discards half.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/motion-quality-v2-directed/renders/history/landscape/20261102T101523Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/motion-quality-v2-directed/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/motion-quality-v2-directed/poster.jpg" alt="Poster for Binary Search in 20 Checks" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:14 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:14</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Binary Search in 20 Checks</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/motion-quality-v2-directed/renders/history/landscape/20261102T101523Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology" data-types="short" data-progress="rendered rerender" data-q="how cdns make the internet faster how-cdns-make-internet-faster viewers leave knowing why a website from far away loads slowly (light needs time to travel, and a page needs several round trips) and how a cdn fixes it: copies of the site sit on edge servers in cities near them, so almost every request is a short trip." data-title="how cdns make the internet faster" data-topic="0" data-len="45" data-prog="3" style="--c:#2740c8" title="how-cdns-make-internet-faster: Viewers leave knowing why a website from far away loads slowly (light needs time to travel, and a page needs several round trips) and how a CDN fixes it: copies of the site sit on edge servers in cities near them, so almost every request is a short trip.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/how-cdns-make-internet-faster/renders/history/portrait/20261130T172410Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/how-cdns-make-internet-faster/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/how-cdns-make-internet-faster/poster.jpg" alt="Poster for How CDNs Make the Internet Faster" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:45</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>How CDNs Make the Internet Faster</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/how-cdns-make-internet-faster/renders/history/portrait/20261130T172410Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology" data-types="short" data-progress="reviewed rerender" data-q="how does a neural network learn? neural-network-learning explain the fundamental feedback loop of neural network learning — forward prediction, loss calculation, backpropagation, and gradient descent convergence — in an engaging, cinematic, portrait-native motion explainer." data-title="how does a neural network learn?" data-topic="0" data-len="25" data-prog="5" style="--c:#2740c8" title="neural-network-learning: Explain the fundamental feedback loop of neural network learning — forward prediction, loss calculation, backpropagation, and gradient descent convergence — in an engaging, cinematic, portrait-native motion explainer.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/neural-network-learning/v3-studio/renders/history/portrait/20261031T211259Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/neural-network-learning/v3-studio/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/neural-network-learning/v3-studio/poster.jpg" alt="Poster for How Does a Neural Network Learn?" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:25 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:25</span>
+        </div>
+        <div class="prog" style="--p:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)"><i></i>Reviewed<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span><span class="score" title="Creative review passed, mean score 5.0">★ 5</span></div>
+        <h3>How Does a Neural Network Learn?</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/neural-network-learning/v3-studio/renders/history/portrait/20261031T211259Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        <details><summary>2 versions</summary><ul><li><b>v1-baseline</b> How Does a Neural Network Learn?<small>0:25</small></li><li><b>v3-studio</b> How Does a Neural Network Learn?<small>0:25 · editorial-light</small></li></ul></details>
+      </article>
+      <article class="card item" data-cats="technology" data-types="short" data-progress="rendered" data-q="how does raft reach consensus? distributed-consensus-raft raft achieves consensus by decomposing the problem into leader election and log replication: a single leader elected by a majority quorum broadcasts append-only log entries to followers." data-title="how does raft reach consensus?" data-topic="0" data-len="27" data-prog="2" style="--c:#2740c8" title="distributed-consensus-raft: Raft achieves consensus by decomposing the problem into leader election and log replication: a single leader elected by a majority quorum broadcasts append-only log entries to followers.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/distributed-consensus-raft/v1/renders/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/distributed-consensus-raft/v1/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/distributed-consensus-raft/v1/poster.jpg" alt="Poster for How Does Raft Reach Consensus?" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:27 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:27</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered</div>
+        <h3>How Does Raft Reach Consensus?</h3>
+        <div class="meta"></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/distributed-consensus-raft/v1/renders/final.mp4" target="_blank" rel="noopener" title="Current render">▶ film</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology" data-types="short" data-progress="rendered rerender" data-q="style sample: systems-blueprint style-sample-systems-blueprint show what a systems-blueprint film looks like: one diagram drawn once whose parts change state." data-title="style sample: systems-blueprint" data-topic="0" data-len="22" data-prog="3" style="--c:#2740c8" title="style-sample-systems-blueprint: Show what a systems-blueprint film looks like: one diagram drawn once whose parts change state.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/style-sample-systems-blueprint/renders/history/portrait/20261104T210735Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/style-sample-systems-blueprint/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/style-sample-systems-blueprint/poster.jpg" alt="Poster for Style sample: systems-blueprint" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: systems-blueprint</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/style-sample-systems-blueprint/renders/history/portrait/20261104T210735Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology news" data-types="mid" data-progress="reviewed rerender" data-q="the cloud has an address cloud-physical-infrastructure-india show that the cloud is a physical place: when a fire at one third-party data center facility in india forced an emergency shutdown in 2026, google cloud network traffic in india was disrupted, and an intangible-feeling digital service was shown to depend on one building." data-title="the cloud has an address" data-topic="0" data-len="70" data-prog="5" style="--c:#2740c8" title="cloud-physical-infrastructure-india: Show that the cloud is a physical place: when a fire at one third-party data center facility in India forced an emergency shutdown in 2026, Google Cloud network traffic in India was disrupted, and an intangible-feeling digital service was shown to depend on one building.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/cloud-physical-infrastructure-india/renders/history/portrait/20261102T200047Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/cloud-physical-infrastructure-india/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/cloud-physical-infrastructure-india/poster.jpg" alt="Poster for The Cloud Has an Address" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (tagged by its 1:10 length)">Mid*</span><span class="len">1:10</span>
+        </div>
+        <div class="prog" style="--p:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)"><i></i>Reviewed<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span><span class="score" title="Creative review passed, mean score 3.8">★ 3.8</span></div>
+        <h3>The Cloud Has an Address</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span><span class="tag" style="--c:#0f7c8a">News</span></div>
+        <div class="files"><a href="../projects/technology/cloud-physical-infrastructure-india/renders/history/portrait/20261102T200047Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology news" data-types="mid" data-progress="rendered rerender" data-q="the night the fridges warmed up fridge-hack-europe explain how attackers spoiled food across european supermarkets in october and november 2026 without malware or a break-in: they used the internet to force refrigeration controllers into defrost mode. the viewer should leave knowing what happened, why defrost was enough, why old internet-facing controllers were the weak point, and what is still unknown." data-title="the night the fridges warmed up" data-topic="0" data-len="92" data-prog="3" style="--c:#2740c8" title="fridge-hack-europe: Explain how attackers spoiled food across European supermarkets in October and November 2026 without malware or a break-in: they used the internet to force refrigeration controllers into defrost mode. The viewer should leave knowing what happened, why defrost was enough, why old internet-facing controllers were the weak point, and what is still unknown.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/fridge-hack-europe/renders/history/portrait/20261102T195554Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/fridge-hack-europe/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/fridge-hack-europe/poster.jpg" alt="Poster for The Night the Fridges Warmed Up" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (tagged by its 1:32 length)">Mid*</span><span class="len">1:32</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>The Night the Fridges Warmed Up</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span><span class="tag" style="--c:#0f7c8a">News</span></div>
+        <div class="files"><a href="../projects/technology/fridge-hack-europe/renders/history/portrait/20261102T195554Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology science" data-types="long" data-progress="rendered rerender" data-q="weights that read like code weight-space-programming the viewer understands what mit csail&#x27;s &#x27;sparks of weight-space programming&#x27; (2 november 2026) showed: a frontier llm read raw neural network weights, fixed and wrote networks, and removed a loop direction from 0.016% of qwen3.5-0.8b&#x27;s weights, all without gradient descent. they also know where it failed and that it is an early, unreviewed result on small models." data-title="weights that read like code" data-topic="0" data-len="240" data-prog="3" style="--c:#2740c8" title="weight-space-programming: The viewer understands what MIT CSAIL&#x27;s &#x27;Sparks of Weight-Space Programming&#x27; (2 November 2026) showed: a frontier LLM read raw neural network weights, fixed and wrote networks, and removed a loop direction from 0.016% of Qwen3.5-0.8B&#x27;s weights, all without gradient descent. They also know where it failed and that it is an early, unreviewed result on small models.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/weight-space-programming/renders/history/portrait/20261104T214115Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/weight-space-programming/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/weight-space-programming/poster.jpg" alt="Poster for Weights That Read Like Code" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#12805c" title="Long-form (tagged by its 4:00 length)">Long*</span><span class="len">4:00</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Weights That Read Like Code</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/technology/weight-space-programming/renders/history/portrait/20261104T214115Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology" data-types="mid" data-progress="rendered rerender" data-q="what happens when you type a url type-a-url after watching, the viewer can picture the hidden lookup that runs before every page loads: who the browser asks, in what order, why each stop costs about 20 milliseconds, and why a timer on every answer means most lookups skip most stops." data-title="what happens when you type a url" data-topic="0" data-len="112" data-prog="3" style="--c:#2740c8" title="type-a-url: After watching, the viewer can picture the hidden lookup that runs before every page loads: who the browser asks, in what order, why each stop costs about 20 milliseconds, and why a timer on every answer means most lookups skip most stops.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/type-a-url/renders/history/landscape/20261130T172231Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/type-a-url/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/type-a-url/poster.jpg" alt="Poster for What happens when you type a URL" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (set in the brief)">Mid</span><span class="len">1:52</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>What happens when you type a URL</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/type-a-url/renders/history/landscape/20261130T172231Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="technology" data-types="short" data-progress="rendered" data-q="why do databases use b-trees? btree-database-indexing b-trees solve the disk bottleneck by packing hundreds of ordered keys into page-sized nodes, drastically increasing fan-out and reducing tree height so any record in billions requires only 3 to 4 disk page fetches." data-title="why do databases use b-trees?" data-topic="0" data-len="46" data-prog="2" style="--c:#2740c8" title="btree-database-indexing: B-Trees solve the disk bottleneck by packing hundreds of ordered keys into page-sized nodes, drastically increasing fan-out and reducing tree height so any record in billions requires only 3 to 4 disk page fetches.">
+        <div class="pwrap"><a class="poster" href="../projects/technology/btree-database-indexing/v1/renders/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/technology/btree-database-indexing/v1/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/technology/btree-database-indexing/v1/poster.jpg" alt="Poster for Why Do Databases Use B-Trees?" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:46 length)">Short*</span><span class="len">0:46</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered</div>
+        <h3>Why Do Databases Use B-Trees?</h3>
+        <div class="meta"></div>
+        <div class="tags"><span class="tag primary" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/technology/btree-database-indexing/v1/renders/final.mp4" target="_blank" rel="noopener" title="Current render">▶ film</a></div>
+        
+      </article>
+      <article class="card item" data-cats="finance history" data-types="mid" data-progress="rendered rerender" data-q="china&#x27;s 2015 market crash: how a bubble became a feedback loop china-market-crash explain the mechanics of china&#x27;s 2015 equity crash as a compact, factual vertical story: a policy-fuelled rally, leveraged buying, forced selling, and a rescue that could slow but not reverse a confidence shock." data-title="china&#x27;s 2015 market crash: how a bubble became a feedback loop" data-topic="1" data-len="63" data-prog="3" style="--c:#12805c" title="china-market-crash: Explain the mechanics of China&#x27;s 2015 equity crash as a compact, factual vertical story: a policy-fuelled rally, leveraged buying, forced selling, and a rescue that could slow but not reverse a confidence shock.">
+        <div class="pwrap"><a class="poster" href="../projects/finance/china-market-crash/v5-leverage-feedback/renders/history/portrait/20261101T095348Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/finance/china-market-crash/v5-leverage-feedback/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/finance/china-market-crash/v5-leverage-feedback/poster.jpg" alt="Poster for China&#x27;s 2015 Market Crash: How a Bubble Became a Feedback Loop" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (tagged by its 1:03 length)">Mid*</span><span class="len">1:03</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>China&#x27;s 2015 Market Crash: How a Bubble Became a Feedback Loop</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#12805c">Business &amp; finance</span><span class="tag" style="--c:#d9432b">History</span></div>
+        <div class="files"><a href="../projects/finance/china-market-crash/v5-leverage-feedback/renders/history/portrait/20261101T095348Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        <details><summary>2 versions</summary><ul><li><b>recreation-v2</b> China Market Crash: Anatomy of a Liquidity Meltdown<small>0:42 · editorial-light</small></li><li><b>v5-leverage-feedback</b> China&#x27;s 2015 Market Crash: How a Bubble Became a Feedback Loop<small>1:03 · editorial-light</small></li><li class="arch">+ 5 archived</li></ul></details>
+      </article>
+      <article class="card item" data-cats="finance mathematics" data-types="short" data-progress="rendered rerender" data-q="the rule of 72 rule-of-72 viewers leave able to estimate, in their head, how many years an interest rate takes to double money (72 divided by the rate), and with a feel for why a higher rate pays far more than proportionally." data-title="the rule of 72" data-topic="1" data-len="52" data-prog="3" style="--c:#12805c" title="rule-of-72: Viewers leave able to estimate, in their head, how many years an interest rate takes to double money (72 divided by the rate), and with a feel for why a higher rate pays far more than proportionally.">
+        <div class="pwrap"><a class="poster" href="../projects/finance/rule-of-72/renders/history/portrait/20261129T160009Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/finance/rule-of-72/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/finance/rule-of-72/poster.jpg" alt="Poster for The Rule of 72" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:52</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>The Rule of 72</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#12805c">Business &amp; finance</span><span class="tag" style="--c:#2b2b2b">Mathematics</span></div>
+        <div class="files"><a href="../projects/finance/rule-of-72/renders/history/portrait/20261129T160009Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="science" data-types="short" data-progress="reviewed rerender" data-q="paper plane field notes paper-plane-field-notes show, in one calm sequence, the four folds of a classic dart paper plane and why a heavy nose glides, so the viewer can fold one right after watching." data-title="paper plane field notes" data-topic="2" data-len="22" data-prog="5" style="--c:#d99a1a" title="paper-plane-field-notes: Show, in one calm sequence, the four folds of a classic dart paper plane and why a heavy nose glides, so the viewer can fold one right after watching.">
+        <div class="pwrap"><a class="poster" href="../projects/science/paper-plane-field-notes/v1/renders/history/portrait/20261031T203551Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/science/paper-plane-field-notes/v1/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/science/paper-plane-field-notes/v1/poster.jpg" alt="Poster for Paper Plane Field Notes" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)"><i></i>Reviewed<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span><span class="score" title="Creative review passed, mean score 5.0">★ 5</span></div>
+        <h3>Paper Plane Field Notes</h3>
+        <div class="meta"><span>portrait · landscape · square</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/science/paper-plane-field-notes/v1/renders/history/portrait/20261031T203551Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a><a href="../projects/science/paper-plane-field-notes/v1/renders/history/landscape/20261031T203835Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a><a href="../projects/science/paper-plane-field-notes/v1/renders/history/square/20261031T203902Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ square (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="science" data-types="short" data-progress="rendered rerender" data-q="style sample: data-ledger style-sample-data-ledger show what a data-ledger film looks like: one chart that draws itself, labelled on the line." data-title="style sample: data-ledger" data-topic="2" data-len="22" data-prog="3" style="--c:#d99a1a" title="style-sample-data-ledger: Show what a data-ledger film looks like: one chart that draws itself, labelled on the line.">
+        <div class="pwrap"><a class="poster" href="../projects/science/style-sample-data-ledger/renders/history/portrait/20261104T210853Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/science/style-sample-data-ledger/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/science/style-sample-data-ledger/poster.jpg" alt="Poster for Style sample: data-ledger" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: data-ledger</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/science/style-sample-data-ledger/renders/history/portrait/20261104T210853Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="science" data-types="short" data-progress="rendered rerender" data-q="style sample: science-atlas style-sample-science-atlas show what a science-atlas film looks like: one specimen at true scale, opened rather than swapped, with a live scale bar." data-title="style sample: science-atlas" data-topic="2" data-len="22" data-prog="3" style="--c:#d99a1a" title="style-sample-science-atlas: Show what a science-atlas film looks like: one specimen at true scale, opened rather than swapped, with a live scale bar.">
+        <div class="pwrap"><a class="poster" href="../projects/science/style-sample-science-atlas/renders/history/portrait/20261104T211116Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/science/style-sample-science-atlas/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/science/style-sample-science-atlas/poster.jpg" alt="Poster for Style sample: science-atlas" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: science-atlas</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/science/style-sample-science-atlas/renders/history/portrait/20261104T211116Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="science" data-types="short" data-progress="reviewed rerender" data-q="the craft &amp; chemistry of masala chai masala-chai explain the scientific principles and culinary technique behind authentic masala chai: coarse spice crushing, water decoction kinetics, milk casein tannin binding, and rolling aeration." data-title="the craft &amp; chemistry of masala chai" data-topic="2" data-len="57" data-prog="5" style="--c:#d99a1a" title="masala-chai: Explain the scientific principles and culinary technique behind authentic masala chai: coarse spice crushing, water decoction kinetics, milk casein tannin binding, and rolling aeration.">
+        <div class="pwrap"><a class="poster" href="../projects/science/masala-chai/v3-chemistry-v2/renders/history/portrait/20261031T210835Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/science/masala-chai/v3-chemistry-v2/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/science/masala-chai/v3-chemistry-v2/poster.jpg" alt="Poster for The Craft &amp; Chemistry of Masala Chai" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:57 length)">Short*</span><span class="len">0:57</span>
+        </div>
+        <div class="prog" style="--p:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)"><i></i>Reviewed<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span><span class="score" title="Creative review passed, mean score 5.0">★ 5</span></div>
+        <h3>The Craft &amp; Chemistry of Masala Chai</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/science/masala-chai/v3-chemistry-v2/renders/history/portrait/20261031T210835Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        <details><summary>2 versions</summary><ul><li><b>v1-recipe</b> v1-recipe<small></small></li><li><b>v3-chemistry-v2</b> The Craft &amp; Chemistry of Masala Chai<small>0:57 · editorial-light</small></li><li class="arch">+ 1 archived</li></ul></details>
+      </article>
+      <article class="card item" data-cats="science" data-types="short" data-progress="rendered rerender" data-q="where the light goes ocean-descent-documentary show, in under a minute, how sunlight fades with depth in the ocean, how pressure builds, and that the dark deep sea is not dark of light." data-title="where the light goes" data-topic="2" data-len="50" data-prog="3" style="--c:#d99a1a" title="ocean-descent-documentary: Show, in under a minute, how sunlight fades with depth in the ocean, how pressure builds, and that the dark deep sea is not dark of light.">
+        <div class="pwrap"><a class="poster" href="../projects/science/ocean-descent-documentary/renders/history/landscape/20261102T101123Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/science/ocean-descent-documentary/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/science/ocean-descent-documentary/poster.jpg" alt="Poster for Where the Light Goes" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:50 length)">Short*</span><span class="len">0:50</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Where the Light Goes</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/science/ocean-descent-documentary/renders/history/landscape/20261102T101123Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="history storytelling" data-types="short" data-progress="rendered rerender" data-q="noah&#x27;s ark noahs-ark viewers leave knowing the genesis flood story in order, plus the odd details popular retellings skip (age 600, ark size, sevens of clean animals, raven before dove, 150 days)." data-title="noah&#x27;s ark" data-topic="3" data-len="38" data-prog="3" style="--c:#d9432b" title="noahs-ark: Viewers leave knowing the Genesis flood story in order, plus the odd details popular retellings skip (age 600, ark size, sevens of clean animals, raven before dove, 150 days).">
+        <div class="pwrap"><a class="poster" href="../projects/history/noahs-ark/renders/history/portrait/20261129T152051Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/history/noahs-ark/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/history/noahs-ark/poster.jpg" alt="Poster for Noah&#x27;s Ark" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:38</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Noah&#x27;s Ark</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d9432b">History</span><span class="tag" style="--c:#b5456b">Storytelling</span></div>
+        <div class="files"><a href="../projects/history/noahs-ark/renders/history/portrait/20261129T152051Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="history" data-types="short" data-progress="rendered rerender" data-q="style sample: chronicle style-sample-chronicle show what a chronicle film looks like: a camera over one document, pushing into a detail and pulling back." data-title="style sample: chronicle" data-topic="3" data-len="22" data-prog="3" style="--c:#d9432b" title="style-sample-chronicle: Show what a chronicle film looks like: a camera over one document, pushing into a detail and pulling back.">
+        <div class="pwrap"><a class="poster" href="../projects/history/style-sample-chronicle/renders/history/portrait/20261104T210933Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/history/style-sample-chronicle/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/history/style-sample-chronicle/poster.jpg" alt="Poster for Style sample: chronicle" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: chronicle</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d9432b">History</span></div>
+        <div class="files"><a href="../projects/history/style-sample-chronicle/renders/history/portrait/20261104T210933Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="history" data-types="short" data-progress="rendered rerender" data-q="the fire that rebuilt london great-fire-london-collage explain in under a minute what the great fire of london was, how big the loss was, what is still uncertain, and how the rebuilding changed the city." data-title="the fire that rebuilt london" data-topic="3" data-len="45" data-prog="3" style="--c:#d9432b" title="great-fire-london-collage: Explain in under a minute what the Great Fire of London was, how big the loss was, what is still uncertain, and how the rebuilding changed the city.">
+        <div class="pwrap"><a class="poster" href="../projects/history/great-fire-london-collage/renders/history/landscape/20261102T095426Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/history/great-fire-london-collage/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/history/great-fire-london-collage/poster.jpg" alt="Poster for The Fire That Rebuilt London" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:45 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:45</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>The Fire That Rebuilt London</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d9432b">History</span></div>
+        <div class="files"><a href="../projects/history/great-fire-london-collage/renders/history/landscape/20261102T095426Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="history storytelling" data-types="mid" data-progress="rendered rerender" data-q="the night bhopal didn&#x27;t wake up bhopal-gas-tragedy tell the story of the bhopal gas leak of 2-3 december 1984 as a human tragedy: what happened that night, why the safeguards failed, how many died (and why nobody agrees), and what the survivors are still living with." data-title="the night bhopal didn&#x27;t wake up" data-topic="3" data-len="104" data-prog="3" style="--c:#d9432b" title="bhopal-gas-tragedy: Tell the story of the Bhopal gas leak of 2-3 December 1984 as a human tragedy: what happened that night, why the safeguards failed, how many died (and why nobody agrees), and what the survivors are still living with.">
+        <div class="pwrap"><a class="poster" href="../projects/history/bhopal-gas-tragedy/renders/history/portrait/20261102T152656Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/history/bhopal-gas-tragedy/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/history/bhopal-gas-tragedy/poster.jpg" alt="Poster for The Night Bhopal Didn&#x27;t Wake Up" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (tagged by its 1:44 length)">Mid*</span><span class="len">1:44</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>The Night Bhopal Didn&#x27;t Wake Up</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#d9432b">History</span><span class="tag" style="--c:#b5456b">Storytelling</span></div>
+        <div class="files"><a href="../projects/history/bhopal-gas-tragedy/renders/history/portrait/20261102T152656Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="mathematics" data-types="mid" data-progress="rendered rerender" data-q="pólya&#x27;s recurrence theorem polya-recurrence the viewer understands why a randomly wandering walker is certain to return to its start in two dimensions, yet has only about a one-in-three chance of ever returning in three, and sees the one-line reason (the return probabilities sum to infinity in 2d and to a finite number in 3d)." data-title="pólya&#x27;s recurrence theorem" data-topic="4" data-len="73" data-prog="3" style="--c:#2b2b2b" title="polya-recurrence: The viewer understands why a randomly wandering walker is certain to return to its start in two dimensions, yet has only about a one-in-three chance of ever returning in three, and sees the one-line reason (the return probabilities sum to infinity in 2D and to a finite number in 3D).">
+        <div class="pwrap"><a class="poster" href="../projects/mathematics/polya-recurrence/renders/history/portrait/20261102T151101Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/mathematics/polya-recurrence/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/mathematics/polya-recurrence/poster.jpg" alt="Poster for Pólya&#x27;s Recurrence Theorem" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (tagged by its 1:13 length)">Mid*</span><span class="len">1:13</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Pólya&#x27;s Recurrence Theorem</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2b2b2b">Mathematics</span></div>
+        <div class="files"><a href="../projects/mathematics/polya-recurrence/renders/history/portrait/20261102T151101Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="mathematics" data-types="short" data-progress="rendered rerender" data-q="style sample: proof-canvas style-sample-proof-canvas show what a proof-canvas film looks like: one object constructed, then transformed so the reason is visible." data-title="style sample: proof-canvas" data-topic="4" data-len="22" data-prog="3" style="--c:#2b2b2b" title="style-sample-proof-canvas: Show what a proof-canvas film looks like: one object constructed, then transformed so the reason is visible.">
+        <div class="pwrap"><a class="poster" href="../projects/mathematics/style-sample-proof-canvas/renders/history/portrait/20261104T210813Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/mathematics/style-sample-proof-canvas/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/mathematics/style-sample-proof-canvas/poster.jpg" alt="Poster for Style sample: proof-canvas" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: proof-canvas</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2b2b2b">Mathematics</span></div>
+        <div class="files"><a href="../projects/mathematics/style-sample-proof-canvas/renders/history/portrait/20261104T210813Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="mathematics science" data-types="short" data-progress="rendered rerender" data-q="the prisoner&#x27;s dilemma: why smart players lose game-theory-trust after 45 seconds the viewer can say why two rational players both betray in a single round of the prisoner&#x27;s dilemma, and why that leaves both worse off." data-title="the prisoner&#x27;s dilemma: why smart players lose" data-topic="4" data-len="45" data-prog="3" style="--c:#2b2b2b" title="game-theory-trust: After 45 seconds the viewer can say why two rational players both betray in a single round of the prisoner&#x27;s dilemma, and why that leaves both worse off.">
+        <div class="pwrap"><a class="poster" href="../projects/mathematics/game-theory-trust/renders/history/portrait/20261107T063605Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/mathematics/game-theory-trust/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/mathematics/game-theory-trust/poster.jpg" alt="Poster for The Prisoner&#x27;s Dilemma: Why Smart Players Lose" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:45</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>The Prisoner&#x27;s Dilemma: Why Smart Players Lose</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#2b2b2b">Mathematics</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/mathematics/game-theory-trust/renders/history/portrait/20261107T063605Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="news" data-types="short" data-progress="rendered rerender" data-q="style sample: news-brief style-sample-news-brief show what a news-brief film looks like: one object that changes state, and every claim drawn with how sure it is." data-title="style sample: news-brief" data-topic="5" data-len="22" data-prog="3" style="--c:#0f7c8a" title="style-sample-news-brief: Show what a news-brief film looks like: one object that changes state, and every claim drawn with how sure it is.">
+        <div class="pwrap"><a class="poster" href="../projects/news/style-sample-news-brief/renders/history/portrait/20261104T211043Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/news/style-sample-news-brief/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/news/style-sample-news-brief/poster.jpg" alt="Poster for Style sample: news-brief" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: news-brief</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#0f7c8a">News</span></div>
+        <div class="files"><a href="../projects/news/style-sample-news-brief/renders/history/portrait/20261104T211043Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="news technology" data-types="mid" data-progress="rendered rerender" data-q="the day south korea lost its digital memory south-korea-data-center-fire explain what happened when a battery fire at a south korean government data center in september 2025 took down hundreds of public systems and permanently destroyed the 858 tb g-drive, and what the episode shows about backups and putting everything in one building." data-title="the day south korea lost its digital memory" data-topic="5" data-len="98" data-prog="3" style="--c:#0f7c8a" title="south-korea-data-center-fire: Explain what happened when a battery fire at a South Korean government data center in September 2025 took down hundreds of public systems and permanently destroyed the 858 TB G-Drive, and what the episode shows about backups and putting everything in one building.">
+        <div class="pwrap"><a class="poster" href="../projects/news/south-korea-data-center-fire/renders/history/portrait/20261102T184034Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/news/south-korea-data-center-fire/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/news/south-korea-data-center-fire/poster.jpg" alt="Poster for The Day South Korea Lost Its Digital Memory" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (tagged by its 1:38 length)">Mid*</span><span class="len">1:38</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>The Day South Korea Lost Its Digital Memory</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#0f7c8a">News</span><span class="tag" style="--c:#2740c8">Technology &amp; software</span></div>
+        <div class="files"><a href="../projects/news/south-korea-data-center-fire/renders/history/portrait/20261102T184034Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="short" data-progress="rendered rerender" data-q="bend the knee, lose the calf standing-vs-seated-calf after 45 seconds the viewer can say that the gastrocnemius starts above the knee, so bending the knee leaves it short and slack, and in one 12-week study it barely grew with seated raises while the soleus grew either way." data-title="bend the knee, lose the calf" data-topic="6" data-len="50" data-prog="3" style="--c:#e0552f" title="standing-vs-seated-calf: After 45 seconds the viewer can say that the gastrocnemius starts above the knee, so bending the knee leaves it short and slack, and in one 12-week study it barely grew with seated raises while the soleus grew either way.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/standing-vs-seated-calf/renders/history/portrait/20261113T161124Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/standing-vs-seated-calf/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/standing-vs-seated-calf/poster.jpg" alt="Poster for Bend the Knee, Lose the Calf" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:50</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Bend the Knee, Lose the Calf</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/standing-vs-seated-calf/renders/history/portrait/20261113T161124Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="mid" data-progress="rendered" data-q="calf training ranked calf-training-ranked in roughly two minutes the viewer sees six ways to train calves ranked 1-5 (okayish to epic), understands gastrocnemius vs soleus in plain english, knows practical weekly sets/reps/frequency targets for each move, and leaves with three upgrades." data-title="calf training ranked" data-topic="6" data-len="116" data-prog="2" style="--c:#e0552f" title="calf-training-ranked: In roughly two minutes the viewer sees six ways to train calves ranked 1-5 (Okayish to Epic), understands gastrocnemius vs soleus in plain English, knows practical weekly sets/reps/frequency targets for each move, and leaves with three upgrades.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/calf-training-ranked/renders/landscape/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/calf-training-ranked/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/calf-training-ranked/poster.jpg" alt="Poster for Calf Training Ranked" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (set in the brief)">Mid</span><span class="len">1:56</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered</div>
+        <h3>Calf Training Ranked</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/calf-training-ranked/renders/landscape/final.mp4" target="_blank" rel="noopener" title="Current render">▶ landscape</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="long" data-progress="rendered rerender" data-q="does lifting make runners faster? lifting-faster-runner after watching, a runner can say what lifting did for running economy in the trials, which kinds of lifting the evidence favours, and how far to trust it." data-title="does lifting make runners faster?" data-topic="6" data-len="362" data-prog="3" style="--c:#e0552f" title="lifting-faster-runner: After watching, a runner can say what lifting did for running economy in the trials, which kinds of lifting the evidence favours, and how far to trust it.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/lifting-faster-runner/renders/history/landscape/20261129T105419Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/lifting-faster-runner/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/lifting-faster-runner/poster.jpg" alt="Poster for Does Lifting Make Runners Faster?" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#12805c" title="Long-form (set in the brief)">Long</span><span class="len">6:02</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Does Lifting Make Runners Faster?</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/lifting-faster-runner/renders/history/landscape/20261129T105419Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="short" data-progress="rendered rerender" data-q="hip thrust or squat? hip-thrust-vs-squat after 45 seconds the viewer can say that in a nine-week trial, hip thrusts showed more glute activity but grew the glutes about as much as squats, and squats grew more thigh muscle; activity in one set did not predict growth." data-title="hip thrust or squat?" data-topic="6" data-len="46" data-prog="3" style="--c:#e0552f" title="hip-thrust-vs-squat: After 45 seconds the viewer can say that in a nine-week trial, hip thrusts showed more glute activity but grew the glutes about as much as squats, and squats grew more thigh muscle; activity in one set did not predict growth.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/hip-thrust-vs-squat/renders/history/portrait/20261113T160847Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/hip-thrust-vs-squat/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/hip-thrust-vs-squat/poster.jpg" alt="Poster for Hip Thrust or Squat?" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:46</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Hip Thrust or Squat?</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/hip-thrust-vs-squat/renders/history/portrait/20261113T160847Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="mid" data-progress="rendered rerender" data-q="how your muscles actually grow how-muscles-grow after two minutes the viewer can explain, in their own words, that muscle grows because tension signals the fibres to build protein faster than they break it down, over weeks, and that muscle damage is not the growth signal." data-title="how your muscles actually grow" data-topic="6" data-len="98" data-prog="3" style="--c:#e0552f" title="how-muscles-grow: After two minutes the viewer can explain, in their own words, that muscle grows because tension signals the fibres to build protein faster than they break it down, over weeks, and that muscle damage is not the growth signal.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/how-muscles-grow/renders/history/landscape/20261107T204241Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/how-muscles-grow/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/how-muscles-grow/poster.jpg" alt="Poster for How Your Muscles Actually Grow" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (set in the brief)">Mid</span><span class="len">1:38</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>How Your Muscles Actually Grow</h3>
+        <div class="meta"><span>landscape</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/how-muscles-grow/renders/history/landscape/20261107T204241Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ landscape (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="short" data-progress="rendered rerender" data-q="knees past your toes knees-past-toes after 45 seconds the viewer can say that blocking the knees at the toes in a squat lowered knee torque a little but multiplied hip torque in one small study, so knees drifting slightly past the toes is normal." data-title="knees past your toes" data-topic="6" data-len="53" data-prog="3" style="--c:#e0552f" title="knees-past-toes: After 45 seconds the viewer can say that blocking the knees at the toes in a squat lowered knee torque a little but multiplied hip torque in one small study, so knees drifting slightly past the toes is normal.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/knees-past-toes/renders/history/portrait/20261113T161007Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/knees-past-toes/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/knees-past-toes/poster.jpg" alt="Poster for Knees Past Your Toes" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:53</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Knees Past Your Toes</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/knees-past-toes/renders/history/portrait/20261113T161007Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="long" data-progress="reviewed rerender" data-q="the complete upper-body workout upper-body-workout after five minutes the viewer can run a complete upper-body session of twelve exercises (three each for chest, back, shoulders and arms), knows what each one trains, one or two cues and an easier and a harder version of each, and knows which growth and posture tips have evidence behind them, and how much." data-title="the complete upper-body workout" data-topic="6" data-len="316" data-prog="5" style="--c:#e0552f" title="upper-body-workout: After five minutes the viewer can run a complete upper-body session of twelve exercises (three each for chest, back, shoulders and arms), knows what each one trains, one or two cues and an easier and a harder version of each, and knows which growth and posture tips have evidence behind them, and how much.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/upper-body-workout/renders/history/portrait/20261109T151306Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/upper-body-workout/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/upper-body-workout/poster.jpg" alt="Poster for The Complete Upper-Body Workout" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#12805c" title="Long-form (set in the brief)">Long</span><span class="len">5:16</span>
+        </div>
+        <div class="prog" style="--p:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)"><i></i>Reviewed<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span><span class="score" title="Creative review passed, mean score 4.0">★ 4</span></div>
+        <h3>The Complete Upper-Body Workout</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/upper-body-workout/renders/history/portrait/20261109T151306Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="fitness science" data-types="short" data-progress="rendered rerender" data-q="three lifts, one body lab-3d-motion show how to perform a standing dumbbell curl, a dumbbell bench press and a lateral raise: the movement phases, the working muscles and the one cue that matters in each." data-title="three lifts, one body" data-topic="6" data-len="33" data-prog="3" style="--c:#e0552f" title="lab-3d-motion: Show how to perform a standing dumbbell curl, a dumbbell bench press and a lateral raise: the movement phases, the working muscles and the one cue that matters in each.">
+        <div class="pwrap"><a class="poster" href="../projects/fitness/lab-3d-motion/renders/history/portrait/20261113T160724Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/fitness/lab-3d-motion/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/fitness/lab-3d-motion/poster.jpg" alt="Poster for Three lifts, one body" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (set in the brief)">Short</span><span class="len">0:33</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Three lifts, one body</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#e0552f">Fitness &amp; exercise science</span><span class="tag" style="--c:#d99a1a">Science &amp; research</span></div>
+        <div class="files"><a href="../projects/fitness/lab-3d-motion/renders/history/portrait/20261113T160724Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="mythology" data-types="mid" data-progress="reviewed rerender" data-q="brahma begins creation brahma-begins-creation retell the puranic cosmogony of how the golden egg brahmanda and the navel-born brahma on the cosmic lotus initiate creation — as narrated in the bhagavata purana (book 3, chapters 8-10; book 2, chapter 9.6) and vishnu purana (book 1, chapter 2) — so the viewer leaves able to retell brahma&#x27;s journey inside the lotus stem, recognise narayana on shesha and four-faced brahma by their emblems, and name both puranic sources." data-title="brahma begins creation" data-topic="7" data-len="95" data-prog="5" style="--c:#7c4d99" title="brahma-begins-creation: Retell the Puranic cosmogony of how the golden egg Brahmanda and the navel-born Brahma on the cosmic lotus initiate creation — as narrated in the Bhagavata Purana (Book 3, Chapters 8-10; Book 2, Chapter 9.6) and Vishnu Purana (Book 1, Chapter 2) — so the viewer leaves able to retell Brahma&#x27;s journey inside the lotus stem, recognise Narayana on Shesha and four-faced Brahma by their emblems, and name both Puranic sources.">
+        <div class="pwrap"><a class="poster" href="../projects/mythology/brahma-begins-creation/renders/history/portrait/20261203T050510Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/mythology/brahma-begins-creation/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/mythology/brahma-begins-creation/poster.jpg" alt="Poster for Brahma Begins Creation" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#2740c8" title="Mid-form (set in the brief)">Mid</span><span class="len">1:35</span>
+        </div>
+        <div class="prog" style="--p:#12805c" title="A finished film and a passing creative review (qa/creative-review.json)"><i></i>Reviewed<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span><span class="score" title="Creative review passed, mean score 4.6">★ 4.6</span></div>
+        <h3>Brahma Begins Creation</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#7c4d99">Mythology &amp; sacred stories</span></div>
+        <div class="files"><a href="../projects/mythology/brahma-begins-creation/renders/history/portrait/20261203T050510Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article>
+      <article class="card item" data-cats="storytelling history" data-types="short" data-progress="rendered rerender" data-q="style sample: storybook style-sample-storybook show what a storybook film looks like: layered cut paper whose acts change through palette and light." data-title="style sample: storybook" data-topic="8" data-len="22" data-prog="3" style="--c:#b5456b" title="style-sample-storybook: Show what a storybook film looks like: layered cut paper whose acts change through palette and light.">
+        <div class="pwrap"><a class="poster" href="../projects/storytelling/style-sample-storybook/renders/history/portrait/20261104T211007Z/final.mp4" target="_blank" rel="noopener" style="--img:url('../projects/storytelling/style-sample-storybook/poster.jpg')" title="Play the film (opens in a new tab)"><img src="../projects/storytelling/style-sample-storybook/poster.jpg" alt="Poster for Style sample: storybook" loading="lazy"><span class="play">▶</span></a>
+          <span class="vt" style="--t:#d9432b" title="Short-form (tagged by its 0:22 length), shorter than the 45 s a reel normally runs">Short*</span><span class="len">0:22</span>
+        </div>
+        <div class="prog" style="--p:#2740c8" title="A finished film exists; no passing creative review yet"><i></i>Rendered<span class="stale" title="The finished film is superseded (it sits in renders/history/); the runtime or composition has moved on">↻ re-render</span></div>
+        <h3>Style sample: storybook</h3>
+        <div class="meta"><span>portrait</span></div>
+        <div class="tags"><span class="tag primary" style="--c:#b5456b">Storytelling</span><span class="tag" style="--c:#d9432b">History</span></div>
+        <div class="files"><a href="../projects/storytelling/style-sample-storybook/renders/history/portrait/20261104T211007Z/final.mp4" target="_blank" rel="noopener" title="Finished film (superseded; the next build makes a new one)">▶ portrait (old)</a></div>
+        
+      </article></div><footer>Poster = the last non-black frame of the film. Type: the brief's video_type, else by the film's length (* = by length). Generated by scripts/build-catalogue.py.</footer>
+  </div>
+  <div class="panel" id="ideas" role="tabpanel" hidden>
+    <div class="wb">
+      <div class="wb-tools">
+        <button class="btn primary" id="wb-add" type="button">+ Add idea</button>
+        <button class="btn" id="wb-paste" type="button" title="Paste rows copied from Excel or Google Sheets">Paste rows</button>
+        <select class="field" id="wb-topic" aria-label="Filter by topic"><option value="all">All topics</option><option value="technology">Technology &amp; software</option><option value="finance">Business &amp; finance</option><option value="science">Science &amp; research</option><option value="history">History</option><option value="mathematics">Mathematics</option><option value="news">News</option><option value="fitness">Fitness &amp; exercise science</option><option value="mythology">Mythology &amp; sacred stories</option><option value="storytelling">Storytelling</option></select>
+        <input class="field" id="wb-q" type="search" placeholder="Search ideas" aria-label="Search ideas">
+        <span class="sp"></span>
+        <span class="wb-status" id="wb-status"></span>
+        <button class="btn" id="wb-copy" type="button" title="Copy the sheet as tab-separated text">Copy for Excel</button>
+        <button class="btn" id="wb-csv" type="button">Download .csv</button>
+        <button class="btn" id="wb-md" type="button" title="Saves docs/project-ideas.md in its own format">Download .md</button>
+        <button class="btn" id="wb-reset" type="button" title="Throw away this browser's edits">Reset</button>
+      </div>
+      <div class="wb-grid">
+        <table>
+          <colgroup><col style="width:46px"><col style="width:22%"><col><col style="width:210px"><col style="width:190px"><col style="width:190px"><col style="width:42px"></colgroup>
+          <thead><tr><th>#</th><th class="sortable" data-sort="title">Idea<span class="arr"></span></th><th class="sortable" data-sort="pitch">Pitch<span class="arr"></span></th><th class="sortable" data-sort="topic">Topic<span class="arr"></span></th><th class="sortable" data-sort="type">Length<span class="arr"></span></th><th>Also in</th><th></th></tr></thead>
+          <tbody id="wb-body"></tbody>
+        </table>
+      </div>
+      <div class="sheets" id="sheets" role="tablist" aria-label="Sheets by video length"><button class="sheet" role="tab" data-sheet="all" aria-selected="true">All ideas <b>0</b></button><button class="sheet" role="tab" data-sheet="short" style="--c:#d9432b" title="portrait, 20-60 s, +-15 s"><i></i>Short-form <b>0</b></button><button class="sheet" role="tab" data-sheet="mid" style="--c:#2740c8" title="landscape, 60-180 s, +-15 s"><i></i>Mid-form <b>0</b></button><button class="sheet" role="tab" data-sheet="long" style="--c:#12805c" title="landscape, 300-720 s, +-15 s"><i></i>Long-form <b>0</b></button><span class="hint">Click a cell to edit. Enter moves down, Esc undoes. Sheets split the ideas by video length.</span></div>
+    </div>
+    <div id="pop" hidden role="dialog" aria-label="Secondary topics"></div>
+    <div id="toast" class="toast" hidden role="status"></div>
+    <dialog id="paste"><h3>Paste rows from Excel</h3>
+      <p>Columns, tab-separated: Idea, Pitch, Topic, Length, Also. Topic and Length can be names or ids; blank ones use the current sheet and topic.</p>
+      <textarea aria-label="Rows to paste" placeholder="Idea&#9;Pitch&#9;Topic&#9;Length&#9;Also"></textarea>
+      <div class="row"><button class="btn" id="paste-cancel" type="button">Cancel</button><button class="btn primary" id="paste-go" type="button">Add rows</button></div>
+    </dialog>
+  </div>
+</main>
+<script type="application/json" id="ideas-seed">{"categories": [{"id": "technology", "name": "Technology & software", "color": "#2740c8"}, {"id": "finance", "name": "Business & finance", "color": "#12805c"}, {"id": "science", "name": "Science & research", "color": "#d99a1a"}, {"id": "history", "name": "History", "color": "#d9432b"}, {"id": "mathematics", "name": "Mathematics", "color": "#2b2b2b"}, {"id": "news", "name": "News", "color": "#0f7c8a"}, {"id": "fitness", "name": "Fitness & exercise science", "color": "#e0552f"}, {"id": "mythology", "name": "Mythology & sacred stories", "color": "#7c4d99"}, {"id": "storytelling", "name": "Storytelling", "color": "#b5456b"}], "types": [{"id": "short", "name": "Short-form", "short": "Short", "nominal": "20-60 s", "color": "#d9432b"}, {"id": "mid", "name": "Mid-form", "short": "Mid", "nominal": "60-180 s", "color": "#2740c8"}, {"id": "long", "name": "Long-form", "short": "Long", "nominal": "300-720 s", "color": "#12805c"}], "ideas": [{"id": "s0", "title": "What happens when you type a URL", "pitch": "Follow one DNS lookup from the browser to the root servers and back, and show why it takes tens of milliseconds.", "topic": "technology", "also": [], "type": "mid"}, {"id": "s1", "title": "The padlock handshake", "pitch": "How TLS lets two strangers agree on a secret in the open. Pairs with the Raft and B-tree explainers as an \"internals\" run.", "topic": "technology", "also": [], "type": "mid"}, {"id": "s2", "title": "Consistent hashing", "pitch": "Why adding one server should not reshuffle every key, shown as a ring that only moves a little.", "topic": "technology", "also": [], "type": "short"}, {"id": "s3", "title": "How a bank run works", "pitch": "Why a healthy bank can fail in days once enough people want their money at once. The 2023 Silicon Valley Bank run is the worked example.", "topic": "finance", "also": ["news"], "type": "mid"}, {"id": "s4", "title": "The rule of 72", "pitch": "Compound interest as a doubling clock, with three rates side by side.", "topic": "finance", "also": [], "type": "short"}, {"id": "s5", "title": "Why most stock pickers lose to an index", "pitch": "Fees, averages and the arithmetic of beating the market, with the numbers sourced.", "topic": "finance", "also": [], "type": "mid"}, {"id": "s6", "title": "Why the sky is blue and sunsets are red", "pitch": "Rayleigh scattering as light travelling through more or less air.", "topic": "science", "also": [], "type": "short"}, {"id": "s7", "title": "Why ice floats", "pitch": "The hydrogen-bond lattice that makes frozen water less dense, and what that means for lakes in winter.", "topic": "science", "also": [], "type": "short"}, {"id": "s8", "title": "How a vaccine teaches the immune system", "pitch": "The first exposure, the memory cells and the second exposure, with no jargon.", "topic": "science", "also": [], "type": "mid"}, {"id": "s9", "title": "The Broad Street pump", "pitch": "John Snow's 1854 cholera map and the argument that water, not \"bad air\", carried the disease.", "topic": "history", "also": ["science"], "type": "mid"}, {"id": "s10", "title": "The Salt March, 1930", "pitch": "Twenty-four days on foot to a pinch of salt, and why a tax became a turning point.", "topic": "history", "also": [], "type": "long"}, {"id": "s11", "title": "What we actually know about the Library of Alexandria", "pitch": "Separating the record from the legend.", "topic": "history", "also": [], "type": "long"}, {"id": "s12", "title": "The birthday paradox", "pitch": "Why 23 people give better than even odds of a shared birthday.", "topic": "mathematics", "also": [], "type": "short"}, {"id": "s13", "title": "Why 0.999… equals 1", "pitch": "Three short arguments, from fractions, from limits and from the number line.", "topic": "mathematics", "also": [], "type": "mid"}, {"id": "s14", "title": "Fourier series: drawing with circles", "pitch": "Stacked rotating circles trace any closed curve. Visual-first, little narration.", "topic": "mathematics", "also": [], "type": "mid"}, {"id": "s15", "title": "Why tit for tat won: Axelrod's tournaments", "pitch": "Part 2 of the game-theory-trust reel: play the prisoner's dilemma again and again, and the simplest entry, start nice then copy, won Axelrod's 1980 tournament and the second one. Needs research on how matches were scored, how many rounds each pairing played, who the rivals were, and why tit for tat came first while never beating its partner in a single pairing.", "topic": "mathematics", "also": [], "type": "mid"}, {"id": "s16", "title": "How a power grid blackout cascades", "pitch": "Why one failure spreads and what grid operators do to stop it. Needs a recent, well-sourced event to anchor it.", "topic": "news", "also": ["technology"], "type": "mid"}, {"id": "s17", "title": "Undersea cables and the internet", "pitch": "Most international traffic crosses the sea floor, so a cut changes what loads. Natural follow-up to the Korea, cloud and fridge films.", "topic": "news", "also": ["technology"], "type": "mid"}, {"id": "s18", "title": "The lifting that makes you a faster runner", "pitch": "Runner's strength: three reviews agree that heavy resistance work (roughly 70-90% of 1RM, 2-3 sessions a week, 10+ weeks) improves running economy. Open on one stride as a single-leg hop, end on a two-day plan. Thumb: \"LIFT → RUN\", barbell ghost over a mid-stride Tibi. Kit: jog, split-squat, romanian-deadlift, calf-raise. About 8 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s19", "title": "Running is a one-leg hop. Train it like one.", "pitch": "Runner's strength: why split squats, step-ups and single-leg hinges match the job better than a leg press. Matched-phase split screen of a jog stride beside a split squat. Thumb: \"ONE LEG\", one leg lit, the other ghosted. Kit: jog, split-squat. About 2.5 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s20", "title": "A two-day lifting plan for runners. Or skip it.", "pitch": "Runner's strength: a minimal weekly template (squat pattern, hinge, single leg, calf, trunk), 30 minutes, placed away from key runs, with a number to hit before moving up each stage. Thumb: \"2 DAYS\", a week strip with two dumbbell ticks. Angle from foreign reference videos' \"Start with this calisthenics workout. Or don't.\" About 8 min.", "topic": "fitness", "also": [], "type": "long"}, {"id": "s21", "title": "The slow fix for sore Achilles and calves", "pitch": "Runner's strength: heavy slow resistance and isometric holds against eccentric-only work. What the trials show and what they do not (prevention evidence is thin, and the film must say so). A 12-week ladder with a pain rule, no diagnosis. Thumb: \"SLOW FIX\", an Achilles drawn as a cable with one frayed strand. Kit: calf-raise, seated-calf-raise. Angle from foreign reference videos' \"The boring fix that rebuilds tendons\". About 8 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s22", "title": "Can you lift and run in the same week?", "pitch": "Runner's strength: the interference effect. Reviews find that running, not cycling, blunts strength and size gains, with the clearest interference in trained people and in same-session work. Tests the popular \"six hours apart\" rule, which has no peer-reviewed support in what was found so far. Thumb: \"RUN vs LIFT\", a tug of war. About 3 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s23", "title": "Do jumps make you a better runner?", "pitch": "Runner's strength: plyometrics against heavy lifting. A 2023 meta-analysis found jumps helped economy at speeds up to about 12 km/h while heavy loads helped more at higher speeds. The tendon shown as a spring. Thumb: \"POGO\", Tibi on a coil. About 2.5 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s24", "title": "Why your legs got stronger but your pace did not", "pitch": "Runner's strength: gym strength does not transfer by magic. Specificity, speed of force and where the gains actually show up. Needs research on transfer. Angle from foreign reference videos' blog \"Why your muscles grow but your strength doesn't\". Thumb: \"NO TRANSFER\", a strong leg that does not reach the ground. About 2.5 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s25", "title": "If you only lift once a week as a runner", "pitch": "Runner's strength: one session, one hinge, one single-leg move, one calf move, and why that order. Thumb: \"ONLY 1\", a single dumbbell. Kit: romanian-deadlift, split-squat, calf-raise. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s26", "title": "How many one-leg calf raises is enough?", "pitch": "Runner's strength: a 60-second self-test and a standard to beat. Needs published norms; do not invent a number. Thumb: \"TEST IT\", a calf with a rep counter. Kit: calf-raise. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s27", "title": "Sore does not mean it worked", "pitch": "Muscle: why soreness is a poor progress signal, and the other ways to make a lift harder than one more rep (load, range, tempo, rest, sets, frequency). Thumb: \"SORE ≠ GROWN\", a crossed-out ouch on an arm. Angle from foreign reference videos' \"Being wrecked doesn't mean you're getting stronger\". About 8 min.", "topic": "fitness", "also": [], "type": "long"}, {"id": "s28", "title": "Three ways your sets do not count", "pitch": "Muscle: proximity to failure, junk volume and short rests. A meta-regression found training at or near failure improved growth; shown with a rep counter and a reps-in-reserve dial. Thumb: \"NOT COUNTED\", a counter stuck at zero. Angle from foreign reference videos' \"If you train like this, you won't grow muscle\". About 8 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s29", "title": "Two dumbbells, no gym, real muscle", "pitch": "Muscle: a push, pull and squat ladder with a number to hit at each rung, and what the load-and-failure research says about light against heavy. Angle from foreign reference videos' most-viewed recent upload, \"Try this at home and tell me you still need a gym\" (about 620k views). Thumb: \"2 DUMBBELLS\", a pair beside a greyed-out rack. Kit: dumbbell-bench-press, one-arm-row, split-squat. About 8 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s30", "title": "What happens to your body in your first 6 weeks of lifting", "pitch": "Muscle: five systems on five clocks (nerves, strength, muscle, tendon, bone), why week two feels flat, and which signal to trust. Angle from foreign reference videos' \"first 6 weeks of exercise\" (about 187k views). Thumb: \"WEEK 2\", a flat line under a rising nerve curve. About 8 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s31", "title": "Do partial reps past failure build muscle?", "pitch": "Muscle: a 2026 ten-week calf-raise study (16 untrained men) found equal growth, about 8% each, from full-range sets and from sets with partials past failure. Reviews keep full range as the default and lengthened partials as a targeted tool. Thumb: \"HALF REPS?\", a calf split in two. Kit: calf-raise. About 2.5 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s32", "title": "How many sets per muscle per week?", "pitch": "Muscle: more weekly sets tend to mean more growth, with diminishing returns. A muscle fills as 5, 10 then 20 sets pass. Some key papers are preprints, so the dossier must grade them. Thumb: \"HOW MANY?\", a curve flattening. About 3 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s33", "title": "Is a chin-up just a heavy curl?", "pitch": "Muscle: what the biceps do in a chin-up against a curl, across grips. Needs primary EMG evidence before any claim. Angle from foreign reference videos' \"The heaviest dumbbell you'll ever curl is you\" (about 59k views). Thumb: \"HEAVY CURL\", a dumbbell beside a bar hang. Kit: pull-up, dumbbell-curl, incline-curl. About 2.5 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s34", "title": "How much protein, in actual food?", "pitch": "Muscle: the roughly 1.6 g per kg a day plateau in the meta-analyses, turned into one real day of meals for a 70 kg person. Thumb: \"1.6\", a huge number on a plate. About 2.5 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s35", "title": "Creatine, without the hype", "pitch": "Muscle: what a daily dose does for strength and size, who it helps (including runners) and what is myth. Needs research. Thumb: \"WORTH IT?\", a scoop. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s36", "title": "Does muscle memory exist?", "pitch": "Muscle: how fast size comes back after a layoff, and why. The human evidence is debated, so grade it. Thumb: \"IT REMEMBERS\", an arm with a ghost of its old size. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s37", "title": "What a bad week of sleep costs your gains", "pitch": "Muscle: what the sleep-restriction studies show for strength, recovery and appetite. Needs research. Thumb: \"3 AM\", a clock beside a flat bicep. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s38", "title": "Run slower to run faster? Zone 2, sub-threshold and the Norwegian hype", "pitch": "Run faster: Zone 2 went mainstream, then drew pushback. Norwegian singles (sub-threshold running) is the new craze, and most of its evidence is coaching blogs and anecdote, so the film grades each claim. Thumb: \"TOO SLOW?\", a heart-rate dial at easy pace. About 9 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s39", "title": "It looks like an easy jog. Your aerobic engine disagrees.", "pitch": "Run faster: the talk test and what conversational pace actually trains. Angle from foreign reference videos' \"It looks like a push-up. Your hips disagree.\" Thumb: \"TALK TEST\", a speech bubble on a runner. Kit: jog. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s40", "title": "The 80/20 rule in plain numbers", "pitch": "Run faster: a randomised trial of 30 recreational runners saw 5% against 3.6% 10K gains for polarised against moderate-intensity training. Small sample, so show the arithmetic and the doubt. Thumb: \"80/20\", a pie of easy and hard. About 2.5 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s41", "title": "Just run slower and stop overthinking pace", "pitch": "Run faster: the beginner pace trap and one rule, finish able to talk. Angle from foreign reference videos' \"Just squat and stop overthinking\". Thumb: \"SLOWER\", a snail-pace pace chart. Kit: jog, walk. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s42", "title": "VO2 max or lactate threshold: which one sets your pace?", "pitch": "Run faster: two numbers, one picture each, and which to train when. Thumb: \"WHICH ONE?\", two gauges. About 3 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s43", "title": "Strides: the 20-second habit", "pitch": "Run faster: short fast reps after an easy run, what they train and how to start. Thumb: \"20 SEC\", a stopwatch. Kit: sprint. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s44", "title": "Hill sprints in eight seconds", "pitch": "Run faster: why very short, very hard climbs build speed with little mileage. Needs research. Thumb: \"8 SEC\", a hill and a stopwatch. Kit: sprint. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s45", "title": "Is 180 steps a minute a myth?", "pitch": "Run faster: where the cadence target came from, what preferred cadence does, and when changing it helps. Needs research. Thumb: \"180?\", a metronome. Kit: jog. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s46", "title": "Super shoes: how much faster, really?", "pitch": "Run faster: foam, plate and the size of the effect, against what runners actually wear (Strava's most-used shoe in 2025 was the ASICS Novablast, not a racing shoe). Thumb: \"THE SHOE\", a shoe cut open. About 2.5 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s47", "title": "Why you are out of breath in the first mile", "pitch": "Run faster: warm-up, going out too fast and what is happening in the lungs and legs. Needs research. Thumb: \"MILE 1\", a gasping lung gauge. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s48", "title": "What happens to your body in your first 6 weeks of running", "pitch": "Run longer: aerobic gains arrive fast, tendons and bone more slowly, the shin-splint window, and run-walk as a bridge. Angle from foreign reference videos' \"first 6 weeks of exercise\". Thumb: \"WEEK 3\", a lung bar racing ahead of a bone bar. Kit: jog, walk. About 8 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s49", "title": "How to run your first 10K without stopping", "pitch": "Run longer: a run-walk progression with a number to hit before each step up, for the beginner pulled in by run clubs and a race date. Thumb: \"0 → 10K\", a route line. Kit: walk, jog. About 8 min.", "topic": "fitness", "also": [], "type": "long"}, {"id": "s50", "title": "Eating on the run: how many grams of carbs?", "pitch": "Run longer: 60, 90 and 120 g an hour. One study cut gut discomfort 44% with ten days of practice, and the 120 g figure is lab data with race benefit unproven. Thumb: \"GUT TRAINING\", a stomach as a gauge. About 3 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s51", "title": "The wall is a fuel gauge", "pitch": "Run longer: glycogen, pacing and fuelling told as one marathon in chapters. Needs research and a sourced timeline. Thumb: \"THE WALL\", a fuel gauge at E. Kit: jog. About 10 min.", "topic": "fitness", "also": ["science"], "type": "long"}, {"id": "s52", "title": "Side stitches: what we know and what we do not", "pitch": "Run longer: the leading explanations, how weak the evidence is, and what runners try. Needs research. Thumb: \"STITCH?\", a rib-cage cutaway. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s53", "title": "The 10-minute block after every run", "pitch": "Recovery: a minimum-dose strength finisher, and what a short daily dose can and cannot do. Angle from foreign reference videos' blog \"Why 9 minutes is enough to build real strength\". Thumb: \"10 MIN\", a timer. Kit: calf-raise, plank. About 2.5 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s54", "title": "Three boring exercises, 30 days, runners only", "pitch": "Recovery: a 30-day challenge (calf raise, split squat, side plank) with a single-leg test before and after. Angle from foreign reference videos' \"I dare you to do these 3 boring exercises for 30 days\" (about 318k views). Thumb: \"BORING\", a yawn beside a strong leg. Kit: calf-raise, split-squat, plank. About 3 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s55", "title": "Rest days: what gets repaired, and when", "pitch": "Recovery: a 24, 48 and 72 hour timeline for muscle, tendon and energy stores. Needs research. Thumb: \"DAY 2\", a calendar. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s56", "title": "Should you stretch before you run?", "pitch": "Recovery: what static stretching does to the next effort and what a dynamic warm-up does instead. Needs research. Thumb: \"STRETCH?\", a crossed-out hamstring pull. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s57", "title": "Is walking enough?", "pitch": "Recovery: Strava's 2025 report put walking second to running as the most-recorded activity. What a daily walk buys, and what it does not. Thumb: \"JUST WALK?\", a pace dial. Kit: walk. About 45 s.", "topic": "fitness", "also": [], "type": "short"}, {"id": "s58", "title": "Coming back after a month off", "pitch": "Recovery: what you lose, how fast it returns and a ramp that does not hurt, for runners and lifters. Needs research. Thumb: \"WEEK 1\", a restart arrow. About 3 min.", "topic": "fitness", "also": ["science"], "type": "mid"}, {"id": "s59", "title": "Hybrid training for beginners: Hyrox without wrecking your legs", "pitch": "Runner's strength: run clubs and Hyrox are driving a new crowd to lift and run in the same week. Ties to the interference-effect film; evidence specific to Hyrox is thin. Thumb: \"HYBRID\", a sled and a shoe. About 3 min.", "topic": "fitness", "also": [], "type": "mid"}, {"id": "s60", "title": "The race to the end of a pillar of fire", "pitch": "Brahma and Vishnu race up and down an endless column of fire; one lies, a ketaki flower backs him up, and Shiva steps out of the pillar. Why the ketaki is kept out of Shiva worship. Shiva Purana (Vidyeshvara Samhita) and Linga Purana; Mahagatha tale 11, index in docs/sources/mahagatha/.", "topic": "mythology", "also": [], "type": "short"}, {"id": "s61", "title": "Why the moon waxes and wanes", "pitch": "Chandra favours Rohini over her twenty-six sisters, their father Daksha curses him to fade, and Shiva turns the curse into a monthly cycle at Somnath. Shiva Purana and Skanda Purana (Prabhasa Khanda); Mahagatha tale 19.", "topic": "mythology", "also": [], "type": "short"}, {"id": "s62", "title": "The day Vishnu lost his head", "pitch": "The gods send termites to gnaw the bowstring of the sleeping Vishnu; it snaps and beheads him, and he returns as horse-headed Hayagriva. Devi Bhagavata Purana, Book 1; Mahagatha tale 53.", "topic": "mythology", "also": [], "type": "short"}, {"id": "s63", "title": "Why we blink", "pitch": "King Nimi and sage Vashishtha curse each other out of their bodies; offered his body back, Nimi chooses to live in the eyelids of every creature. Bhagavata and Vishnu Puranas; Mahagatha tale 69.", "topic": "mythology", "also": [], "type": "short"}, {"id": "s64", "title": "The mountain that is still waiting", "pitch": "The Vindhya grows until it blocks the sun; Agastya asks it to bow until he returns from the south, and never comes back. Devi Bhagavata Purana, Book 10; Mahagatha tale 76.", "topic": "mythology", "also": [], "type": "short"}, {"id": "s65", "title": "The Voyager Golden Record", "pitch": "What was put on a record meant for someone else, and who chose it.", "topic": "storytelling", "also": ["science"], "type": "long"}, {"id": "s66", "title": "One raindrop, one monsoon", "pitch": "A narrative-first journey from sea to cloud to a street in July. Mood over explanation.", "topic": "storytelling", "also": [], "type": "mid"}, {"id": "s67", "title": "The tea stall at 1 a.m.", "pitch": "A quiet portrait piece built around one scene and one sound bed. Builds on the masala-chai look.", "topic": "storytelling", "also": [], "type": "short"}], "preamble": "# Next project ideas\n\nBacklog of video ideas. The project catalogue (`out/catalogue.html`, tab \"Ideas\") reads this file and shows it as an editable sheet. Add, edit or delete ideas there, then use \"Download .md\" and save the file over this one (or edit it here), and rebuild with `python3 scripts/build-catalogue.py`.\n\nFormat: one `## <category id>` heading per category (ids are in `specs/categories.json`), then one bullet per idea: `- **Title** — one-line pitch (also: id, id) [length]`. `(also: ...)` is optional and lists secondary categories. `[length]` is required and is one of the video types in `specs/video-types.json`: `short` (short-form micro explainer, 20-60 s), `mid` (mid-form focused explainer, 60-180 s) or `long` (long-form documentary or deep dive, 5-12 min), each with a 15 s margin. The pre-2.0 tags `reel`, `long-reel` and `youtube` are still read. Every idea needs research before it is briefed.\n\nThe `fitness` section (Sinew) was built from a study of foreign reference videos' titles, thumbnails and hooks plus running and muscle-growth trend research: see `docs/fitness-ideas-research.md`. Its titles are working hooks, to be re-chosen after the evidence draft; \"Angle from\" names the structure borrowed, never a title or script to copy.\n", "hash": "01849919"}</script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* tabs */
+const tabs = $$('.tab');
+function show(id, remember) {
+  tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.panel === id)));
+  $$('.panel').forEach(p => { p.hidden = p.id !== id; });
+  if (remember) { try { history.replaceState(null, '', '#tab-' + id); } catch (_) {} }
+}
+tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.panel, true)));
+const start = location.hash.replace('#tab-', '');
+show(tabs.some(t => t.dataset.panel === start) ? start : tabs[0].dataset.panel, false);
+
+/* catalogue filters: type, progress, topic and a text search, combined */
+(() => {
+  const panel = $('#catalogue');
+  const state = { cat: 'all', type: 'all', progress: 'all', q: '' };
+  const apply = () => {
+    $$('.item', panel).forEach(i => {
+      const ok = (state.cat === 'all' || i.dataset.cats.split(' ').includes(state.cat))
+        && (state.type === 'all' || i.dataset.types === state.type)
+        && (state.progress === 'all' || i.dataset.progress.split(' ').includes(state.progress))
+        && (!state.q || i.dataset.q.includes(state.q));
+      i.classList.toggle('hide', !ok);
+    });
+    $('.nomatch', panel).hidden = !!$('.item:not(.hide)', panel);
+  };
+  [['cat', '[data-cat]'], ['type', '[data-type]'], ['progress', '[data-progress]']].forEach(([key, sel]) => {
+    const chips = $$('.chip' + sel, panel);
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      state[key] = chip.dataset[key];
+      chips.forEach(c => c.classList.toggle('on', c === chip));
+      apply();
+    }));
+  });
+  const tiles = $('#tiles'), orig = $$('.item', tiles);
+  const byTitle = (a, b) => a.dataset.title.localeCompare(b.dataset.title);
+  const keys = {
+    topic: (a, b) => a.dataset.topic - b.dataset.topic || byTitle(a, b),
+    title: byTitle,
+    'len-asc': (a, b) => a.dataset.len - b.dataset.len || byTitle(a, b),
+    'len-desc': (a, b) => b.dataset.len - a.dataset.len || byTitle(a, b),
+    prog: (a, b) => a.dataset.prog - b.dataset.prog || byTitle(a, b),
+  };
+  $('#sort').addEventListener('change', ev => { tiles.append(...[...orig].sort(keys[ev.target.value])); });
+  $('.search', panel).addEventListener('input', ev => { state.q = ev.target.value.trim().toLowerCase(); apply(); });
+})();
+
+/* ideas workbook: an editable sheet, kept in this browser, exported back to docs/project-ideas.md */
+(() => {
+  const seed = JSON.parse($('#ideas-seed').textContent);
+  const cats = seed.categories, types = seed.types;
+  const catById = Object.fromEntries(cats.map(c => [c.id, c]));
+  const typeById = Object.fromEntries(types.map(t => [t.id, t]));
+  const catIdx = id => cats.findIndex(c => c.id === id);
+  const typeIdx = id => types.findIndex(t => t.id === id);
+  const KEY = 'motionlab.ideas.' + seed.hash;   // a rebuilt page with a changed ideas file starts from that file
+  let storageOk = true;
+  const read = () => { try { const t = localStorage.getItem(KEY); return t ? JSON.parse(t) : null; } catch (_) { storageOk = false; return null; } };
+  let saveTimer = 0;
+  const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (_) { storageOk = false; status(); } }, 200); };
+  let rows = read() || seed.ideas.map(x => ({ ...x, also: [...x.also] }));
+  let uid = 0;
+  const newId = () => 'n' + Date.now().toString(36) + (uid++);
+  let sheet = 'all', topic = 'all', q = '', sort = { key: null, dir: 1 };
+  const root = $('#ideas'), tbody = $('#wb-body'), tabsEl = $('#sheets');
+
+  function el(tag, props = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+    }
+    kids.forEach(c => n.append(c));
+    return n;
+  }
+
+  /* which rows, in what order */
+  const visible = () => rows.filter(r =>
+    (sheet === 'all' || r.type === sheet) &&
+    (topic === 'all' || r.topic === topic || r.also.includes(topic)) &&
+    (!q || (r.title + ' ' + r.pitch + ' ' + catById[r.topic].name).toLowerCase().includes(q)));
+  function ordered(list, lastId) {
+    const base = new Map(rows.map((r, i) => [r.id, i]));
+    const cmp = (a, b) => {
+      if (sort.key) {
+        const f = sort.key;
+        const va = f === 'topic' ? catIdx(a.topic) : f === 'type' ? typeIdx(a.type) : a[f].toLowerCase();
+        const vb = f === 'topic' ? catIdx(b.topic) : f === 'type' ? typeIdx(b.type) : b[f].toLowerCase();
+        if (va < vb) return -sort.dir; if (va > vb) return sort.dir;
+      } else {
+        const d = (sheet === 'all' ? typeIdx(a.type) - typeIdx(b.type) : 0) || catIdx(a.topic) - catIdx(b.topic);
+        if (d) return d;
+      }
+      return base.get(a.id) - base.get(b.id);
+    };
+    const rest = list.filter(r => r.id !== lastId).sort(cmp);
+    const last = list.find(r => r.id === lastId);
+    return last ? [...rest, last] : rest;
+  }
+
+  /* cells */
+  function textCell(tr, r, f, label, ph) {
+    const d = el('div', { class: 'cell', contenteditable: 'plaintext-only', role: 'textbox', 'aria-label': label, 'data-f': f, 'data-ph': ph, spellcheck: 'true' });
+    d.textContent = r[f];
+    d.addEventListener('input', () => { r[f] = d.textContent.replace(/\s*\n+\s*/g, ' '); tr.classList.toggle('bad', !r.title.trim()); changed(); });
+    d.addEventListener('paste', ev => { ev.preventDefault(); document.execCommand('insertText', false, (ev.clipboardData.getData('text/plain') || '').replace(/\s*\n+\s*/g, ' ')); });
+    d.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter') { ev.preventDefault(); const next = tr.nextElementSibling && $('.cell[data-f="' + f + '"]', tr.nextElementSibling); next ? next.focus() : d.blur(); }
+      if (ev.key === 'Escape') { d.textContent = r[f]; d.blur(); }
+    });
+    return d;
+  }
+  function selectCell(td, r, f, options, label) {
+    const s = el('select', { 'aria-label': label });
+    options.forEach(o => s.append(el('option', { value: o.id, text: o.name })));
+    s.value = r[f];
+    const paint = () => td.style.setProperty('--c', (f === 'type' ? typeById : catById)[r[f]].color);
+    paint();
+    s.addEventListener('change', () => { r[f] = s.value; if (f === 'topic') r.also = r.also.filter(a => a !== r.topic); paint(); if (f === 'topic') td.parentElement._paintAlso(); changed(); });
+    td.append(s);
+  }
+  const pop = $('#pop');
+  function closePop() { pop.hidden = true; pop._for = null; }
+  function openPop(r, btn, paint) {
+    if (pop._for === r.id) return closePop();
+    pop.replaceChildren(...cats.filter(c => c.id !== r.topic).map(c => {
+      const cb = el('input', { type: 'checkbox' }); cb.checked = r.also.includes(c.id);
+      cb.addEventListener('change', () => { r.also = cats.map(x => x.id).filter(id => id !== r.topic && (id === c.id ? cb.checked : r.also.includes(id))); paint(); changed(); });
+      return el('label', {}, cb, el('span', { class: 'dotname', style: '--c:' + c.color, text: c.name }));
+    }));
+    const b = btn.getBoundingClientRect();
+    pop.hidden = false; pop._for = r.id;
+    pop.style.left = Math.min(b.left, innerWidth - pop.offsetWidth - 8) + 'px';
+    pop.style.top = Math.min(b.bottom + 2, innerHeight - pop.offsetHeight - 8) + 'px';
+  }
+  document.addEventListener('mousedown', ev => { if (!pop.hidden && !pop.contains(ev.target) && !ev.target.closest('.also-btn')) closePop(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePop(); });
+  $('.wb-grid').addEventListener('scroll', closePop);
+
+  function rowEl(r) {
+    const tr = el('tr', { 'data-id': r.id });
+    tr.classList.toggle('bad', !r.title.trim());
+    const tdN = el('td', { class: 'n' });
+    const tdTitle = el('td', { class: 'c-title' }); tdTitle.append(textCell(tr, r, 'title', 'Idea title', 'Idea title'));
+    const tdPitch = el('td'); tdPitch.append(textCell(tr, r, 'pitch', 'One-line pitch', 'One-line pitch'));
+    const tdTopic = el('td', { class: 'dot' }); selectCell(tdTopic, r, 'topic', cats, 'Topic');
+    const tdType = el('td', { class: 'dot' }); selectCell(tdType, r, 'type', types.map(t => ({ id: t.id, name: t.short + ' · ' + t.nominal, color: t.color })), 'Video length');
+    const tdAlso = el('td');
+    const btn = el('button', { class: 'also-btn', type: 'button', 'aria-haspopup': 'true', 'aria-label': 'Secondary topics' });
+    const paint = () => {
+      btn.replaceChildren(...(r.also.length ? r.also.map(a => el('span', { class: 'dotname', style: '--c:' + catById[a].color, text: catById[a].name })) : [el('span', { class: 'dim', text: 'none' })]));
+    };
+    paint(); tr._paintAlso = () => { paint(); if (pop._for === r.id) closePop(); };
+    btn.addEventListener('click', () => openPop(r, btn, paint));
+    tdAlso.append(btn);
+    const tdX = el('td'); tdX.append(el('button', { class: 'x', type: 'button', 'aria-label': 'Delete idea', title: 'Delete this idea', text: '×', onclick: () => remove(r.id) }));
+    tr.append(tdN, tdTitle, tdPitch, tdTopic, tdType, tdAlso, tdX);
+    return tr;
+  }
+
+  function render(lastId) {
+    closePop();
+    const list = ordered(visible(), lastId);
+    tbody.replaceChildren(...list.map(rowEl));
+    const add = el('tr', { class: 'addrow' }, el('td', { colspan: 7 }, el('button', { type: 'button', text: '+ Add idea', onclick: () => addRow() })));
+    tbody.append(add);
+    renumber(); counts();
+    $$('th.sortable', root).forEach(th => { const a = $('.arr', th); a.textContent = sort.key === th.dataset.sort ? (sort.dir > 0 ? '▲' : '▼') : ''; });
+  }
+  const renumber = () => $$('tr[data-id] td.n', tbody).forEach((td, i) => { td.textContent = i + 1; });
+
+  function counts() {
+    const n = t => rows.filter(r => t === 'all' || r.type === t).length;
+    $$('.sheet', tabsEl).forEach(b => { $('b', b).textContent = n(b.dataset.sheet); b.setAttribute('aria-selected', String(b.dataset.sheet === sheet)); });
+    const tab = $('.tab[data-panel="ideas"] span'); if (tab) tab.textContent = rows.length;
+    status();
+  }
+  function status() {
+    const seedBy = new Map(seed.ideas.map(x => [x.id, x]));
+    const sig = r => [r.title, r.pitch, r.topic, r.type, r.also.join(',')].join('|');
+    const added = rows.filter(r => !seedBy.has(r.id)).length;
+    const removed = seed.ideas.filter(x => !rows.some(r => r.id === x.id)).length;
+    const edited = rows.filter(r => seedBy.has(r.id) && sig(r) !== sig(seedBy.get(r.id))).length;
+    const el_ = $('#wb-status');
+    const parts = [added && '+' + added + ' added', edited && edited + ' edited', removed && removed + ' removed'].filter(Boolean);
+    el_.classList.toggle('dirty', parts.length > 0);
+    el_.textContent = (parts.length ? parts.join(' · ') + ' · not in the workspace yet: Download .md and save it over docs/project-ideas.md' : 'Matches docs/project-ideas.md')
+      + (storageOk ? '' : ' · this browser will not keep edits across reloads, so download before closing');
+  }
+  const changed = () => { save(); counts(); };
+
+  /* add, delete, undo */
+  function addRow(preset = {}) {
+    const r = { id: newId(), title: '', pitch: '', topic: topic !== 'all' ? topic : 'technology', also: [], type: sheet !== 'all' ? sheet : 'short', ...preset };
+    rows.push(r); save(); render(r.id);
+    const tr = $('tr[data-id="' + r.id + '"]', tbody);
+    if (tr) { tr.scrollIntoView({ block: 'nearest' }); $('.cell', tr).focus(); }
+    return r;
+  }
+  let toastTimer = 0;
+  function toast(msg, undo) {
+    const t = $('#toast'); t.replaceChildren(el('span', { text: msg }), ...(undo ? [el('button', { type: 'button', text: 'Undo', onclick: () => { undo(); t.hidden = true; } })] : []));
+    t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 7000);
+  }
+  function remove(id) {
+    const i = rows.findIndex(r => r.id === id); if (i < 0) return;
+    const [r] = rows.splice(i, 1);
+    const tr = $('tr[data-id="' + id + '"]', tbody); if (tr) tr.remove();
+    renumber(); changed();
+    toast('Deleted "' + (r.title.trim() || 'untitled idea') + '"', () => { rows.splice(i, 0, r); save(); render(); });
+  }
+
+  /* export and import */
+  const named = id => (typeById[id] || {}).name;
+  function exportMd() {
+    const by = id => rows.filter(r => r.topic === id && r.title.trim());
+    const body = cats.filter(c => by(c.id).length).map(c => '## ' + c.id + '\n' + by(c.id).map(r =>
+      '- **' + r.title.replace(/\*\*/g, '*').trim() + '** — ' + (r.pitch.replace(/\s+/g, ' ').trim() || 'TODO: one-line pitch')
+      + (r.also.length ? ' (also: ' + r.also.join(', ') + ')' : '') + ' [' + r.type + ']').join('\n')).join('\n\n');
+    return seed.preamble.trimEnd() + '\n\n' + body + '\n';
+  }
+  const grid = () => [['Idea', 'Pitch', 'Topic', 'Length', 'Also']].concat(rows.filter(r => r.title.trim()).map(r =>
+    [r.title, r.pitch, catById[r.topic].name, named(r.type), r.also.map(a => catById[a].name).join(', ')]));
+  const csv = () => grid().map(row => row.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n') + '\r\n';
+  function download(name, text, mime) {
+    const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {
+      const ta = el('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; document.body.append(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    }
+  }
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const findCat = s => cats.find(c => norm(c.id) === norm(s) || norm(c.name) === norm(s) || norm(c.name).startsWith(norm(s)) && norm(s).length > 3);
+  const findType = s => types.find(t => norm(t.id) === norm(s) || norm(t.name) === norm(s) || norm(t.short) === norm(s)) || (/youtube|long.?form|^long$/i.test(s) ? typeById.long : /mid|long.?reel|focused/i.test(s) ? typeById.mid : /reel|short|micro/i.test(s) ? typeById.short : null);
+  function pasteRows(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length && /^idea\b/i.test(lines[0].split('\t')[0])) lines.shift();
+    let n = 0;
+    lines.forEach(l => {
+      const [title = '', pitch = '', t = '', len = '', also = ''] = l.split('\t').map(s => s.trim());
+      if (!title) return;
+      const c = findCat(t), ty = findType(len);
+      rows.push({ id: newId(), title, pitch, topic: c ? c.id : (topic !== 'all' ? topic : 'technology'), type: ty ? ty.id : (sheet !== 'all' ? sheet : 'short'),
+        also: also.split(/[,;]/).map(s => findCat(s.trim())).filter(x => x && (!c || x.id !== c.id)).map(x => x.id) });
+      n++;
+    });
+    save(); render(); toast(n ? 'Added ' + n + ' idea' + (n === 1 ? '' : 's') + ' from the pasted rows' : 'No rows found: paste tab-separated columns Idea, Pitch, Topic, Length, Also');
+  }
+
+  /* wiring */
+  $$('.sheet', tabsEl).forEach(b => b.addEventListener('click', () => { sheet = b.dataset.sheet; render(); }));
+  $('#wb-topic').addEventListener('change', ev => { topic = ev.target.value; render(); });
+  $('#wb-q').addEventListener('input', ev => { q = ev.target.value.trim().toLowerCase(); render(); });
+  $$('th.sortable', root).forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.sort; sort = sort.key === k ? (sort.dir > 0 ? { key: k, dir: -1 } : { key: null, dir: 1 }) : { key: k, dir: 1 }; render();
+  }));
+  $('#wb-add').addEventListener('click', () => addRow());
+  $('#wb-md').addEventListener('click', () => { download('project-ideas.md', exportMd(), 'text/markdown'); toast('Saved project-ideas.md: replace docs/project-ideas.md with it, then rebuild the catalogue'); });
+  $('#wb-csv').addEventListener('click', () => download('project-ideas.csv', csv(), 'text/csv'));
+  $('#wb-copy').addEventListener('click', async () => { const ok = await copy(grid().map(r => r.join('\t')).join('\n')); toast(ok ? 'Copied the sheet: paste it into Excel or Google Sheets' : 'Copy was blocked by the browser'); });
+  const dlg = $('#paste');
+  $('#wb-paste').addEventListener('click', () => { $('textarea', dlg).value = ''; dlg.showModal(); $('textarea', dlg).focus(); });
+  $('#paste-go').addEventListener('click', () => { pasteRows($('textarea', dlg).value); dlg.close(); });
+  $('#paste-cancel').addEventListener('click', () => dlg.close());
+  $('#wb-reset').addEventListener('click', () => {
+    if (!confirm('Discard every edit made in this browser and go back to docs/project-ideas.md?')) return;
+    rows = seed.ideas.map(x => ({ ...x, also: [...x.also] })); try { localStorage.removeItem(KEY); } catch (_) {} render(); toast('Back to docs/project-ideas.md');
+  });
+  window.__ideas = { rows: () => rows, exportMd };   // handle for tests
+  render();
+})();
+</script>
+</body>
+</html>

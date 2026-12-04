@@ -89,7 +89,7 @@ All three are HyperFrames-bundled (OFL). Name them literally in compositions (`f
 
 ## 9. Sound identity (`scripts/sinew_sound.py`)
 
-- **Bed:** warm Dmaj7 pad over a soft 96 bpm pulse; IV (Gmaj7) in mechanism scenes, ii (Em7) for complications, home on the logo. About 17 dB under the voice after the mux.
+- **BGM Bed (`assets/audio/bgm/`):** Varied instrumental CC0/CC-BY tracks selected by project tone (`playful`, `quiet`, `warm-acoustic`, `lofi-chill`, `electronic`, `cinematic`; see `assets/audio/bgm/catalog.json` and `.claude/skills/bg-music/`), leveled ~15–20 dB under the voice after the mux. (The legacy synthesized Dmaj7 drone bed is retired — never use it.)
 - **Sonic logo ("spark"):** two marimba notes a fifth apart (A5 to E6) with a shimmer: logo only.
 - **Foley:** rubber thud on each lifted rep, dry ticks for chart points, rounded pops for badges and cards, low thump plus paper burst for the myth stamp, a filtered swell into a scale dive, a double pulse for signals.
 

@@ -1,0 +1,598 @@
+{
+  "critic": "video-critic",
+  "status": "complete",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/finance/rule-of-72",
+    "title": "The Rule of 72",
+    "duration_seconds": 52.167,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "platform": "instagram-reels",
+    "video_type": "short",
+    "render_freshness": "current"
+  },
+  "score": {
+    "weighted_0_to_100": 60.84,
+    "weighted_0_to_10": 6.08,
+    "confidence": "high",
+    "applicable_weight": 95,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {
+      "id": "V1",
+      "name": "Visual storytelling and relevance",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "The ring-clock metaphor ('one lap = money doubled'), 3-column rate comparison, 7-row divisor ledger, and synced 24-year bars directly illustrate the mathematical mechanism on cue, though s5 opens with ~3 s of near-static setup and the coin never visually multiplies in size/count as planned.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 4.8,
+          "scene_id": "s1",
+          "observation": "Ring arc sweeps 0 to 1 lap while $1,000 coin pops to $2,000 under '72 ÷ your rate'.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s1_hook_caption.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 26.48,
+          "time_end_seconds": 38.75,
+          "scene_id": "s5",
+          "observation": "Three rate columns stay dimmed at YEAR 0 / $1,000 until 29.55 s before running 1, 2, and 4 laps to $2,033, $4,049, and $15,179.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s5_bars.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 39.8,
+          "time_end_seconds": 44.8,
+          "scene_id": "s6",
+          "observation": "Compares 4 doublings (12%) vs 1 (3%) and rolls 1.0x up to 7.5x inside a bracket spanning $2,033 and $15,179.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s6_end.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Composition, framing and hierarchy",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Focal subjects and hierarchy are clear per beat, but two direct visual collisions (s1 hook caption overlapping the ring clock; s6 title collision at 39.27 s), a systematic 14.5 px horizontal offset between text slots (x=345.5) and ring clocks (x=360), and large empty vertical bands keep composition from feeling tight.",
+      "evidence": [
+        {
+          "time_start_seconds": 1.6,
+          "time_end_seconds": 2.48,
+          "scene_id": "s1",
+          "observation": "Two-line hook caption 'Divide seventy-two' rises to y≈674 px, covering the bottom ring arc, 6 o'clock tick, and progress head.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_01.80s_f54.png",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 39.2,
+          "time_end_seconds": 39.33,
+          "scene_id": "s6",
+          "observation": "Outgoing header 'Each: $1,000 for 24 years' directly overlaps incoming 'rate ×4' at 39.27 s.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_39.27s_f1178.png",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.167,
+          "scene_id": "s1,s2,s7",
+          "observation": "Headlines/CTAs center at x=345.5 px while rings and tags sit at x=360 px; lower safe third remains bare and s5/s6 show 3-4% content occupancy.",
+          "source_type": "qa_report",
+          "source_reference": "projects/finance/rule-of-72/qa/motion/motion-qa.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Animation quality and choreography",
+      "weight": 11,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Word-snapped timing, ring pops, ledger progression, and counter rolls are responsive and smooth, but s5 stalls on dimmed YEAR 0 bars for ~3.07 s before action starts, s1->s2 snaps state backward, and exit/enter timing collides in s4 (25.90 s) and s6 (39.27 s).",
+      "evidence": [
+        {
+          "time_start_seconds": 26.48,
+          "time_end_seconds": 29.55,
+          "scene_id": "s5",
+          "observation": "Three columns remain dimmed at YEAR 0 / $1,000 for ~3.07 s with only faint gridline fades and a 6% header bounce.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s5_bars.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 25.85,
+          "time_end_seconds": 25.95,
+          "scene_id": "s4",
+          "observation": "Exiting '8%: exact answer is 9.006 years' overlaps entering 'whole years, no decimals' at top 798 px.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s4_tag_swap.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 43.42,
+          "time_end_seconds": 44.83,
+          "scene_id": "s6",
+          "observation": "Final 7.5x reveal holds for ~1.4 s after speech ends at 43.42 s with only 2% drift (motion-qa flags 43.53-44.83 s as low-energy, but it follows the final spoken word).",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s6_end.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Camera language and shot variation",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The entire 52.17 s film remains on one flat front-on camera plane with only minor 2-4% scale drifts on s1, s2, s5, s6, and s7 and no close-ups or reframing pushes onto key reveals.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.167,
+          "scene_id": "s1-s7",
+          "observation": "All scenes hold a static orthographic camera plane with 0% movement in s3/s4 and 2-4% slow scale drifts elsewhere.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/mc-rule-of-72-video/overview-1_5s.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 12.225,
+          "time_end_seconds": 13.0,
+          "scene_id": "s3",
+          "observation": "Only spatial scale change is the s3 ring shrinking from HR=165 to R3=78 while the frame plane stays fixed.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/seam_s2_s3.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Transitions and visual continuity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Both storyboarded match-cuts break continuity—s1->s2 snaps the coin back from $2,000 to $1,000 and resets the ring arc, while s2->s3 deletes the 6% pill only to fade it back in 0.3 s later—and 4 of 6 seams are hard cuts, three of which briefly show near-empty canvases.",
+      "evidence": [
+        {
+          "time_start_seconds": 4.77,
+          "time_end_seconds": 5.2,
+          "scene_id": "s1-s2",
+          "observation": "At 4.83 s, $2,000 reverts to $1,000, the 25% black arc resets to 0%, and the ring sits unlabeled until 6% enters at 5.14 s.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_04.83s_f145.png",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 12.2,
+          "time_end_seconds": 12.7,
+          "scene_id": "s2-s3",
+          "observation": "6% pill and equation cut off at 12.23 s, $2,000 coin fades out mid-shrink, and the 6% pill re-enters at 12.53 s.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/seam_s2_s3.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 51.83,
+          "time_end_seconds": 52.13,
+          "scene_id": "s7",
+          "observation": "Ending frame freezes the ring at ~2:24 o'clock on $2,000 rather than looping visually back to 12:00 / $1,000 at 0.00 s.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/last10.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Visual variety and visual rhythm",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Scene archetypes alternate productively across comparison columns (s3), tabular ledger (s4), dual ring-and-bar chart (s5), and multiplier reveal (s6), though s1, s2, and s7 repeat virtually the same centered single-ring composition and s5 drags at the start.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.167,
+          "scene_id": "s1-s7",
+          "observation": "Four distinct data layouts (single ring, 3 columns, 7-row ledger, bars+multiplier) appear across 7 scenes; s1, s2, s7 occupy identical regions.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/mc-rule-of-72-video/overview-1_5s.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.15,
+          "scene_id": "s1,s2,s7",
+          "observation": "motion-qa reports repeat-layout-dom across s1, s2, and s7 (coverage distance below 0.05).",
+          "source_type": "qa_report",
+          "source_reference": "projects/finance/rule-of-72/qa/motion/motion-qa.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Typography, diagrams and information design",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Strong typeface roles, zero-baseline bars, direct series labelling, and honest exact-value annotations are undercut by the red monument underline cutting through oldstyle Playfair numerals (24 and 7.5x), the 39.27 s title overlap, brief 0.6 s stamp visibility in s4, and the missing upper gridline above $4k in s6.",
+      "evidence": [
+        {
+          "time_start_seconds": 15.4,
+          "time_end_seconds": 18.23,
+          "scene_id": "s3",
+          "observation": "Red .st-monument-rule cuts straight across the descending 4 and lower loop of 2 in '24' and touches '12' and '6'.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_16.50s_f495.png",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 42.9,
+          "time_end_seconds": 44.83,
+          "scene_id": "s6",
+          "observation": "Red .st-monument-rule slices through the bottom curve of the oldstyle '5' in '7.5x'; $8k gridline is removed, leaving only $2k and $4k lines below $15,179.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_43.80s_f1314.png",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 25.85,
+          "time_end_seconds": 26.48,
+          "scene_id": "s4",
+          "observation": "'whole years, no decimals' collides with exiting tag8 at 25.90 s and stays clear for ~0.55 s before s5 cuts in.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/s4_tag_swap.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Art direction and visual consistency",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Disciplined cream-paper editorial identity, consistent vermilion 72 accent, and fixed color-plus-label encoding for 3%, 6%, and 12% persist coherently from start to finish without style drift or stock clutter.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.167,
+          "scene_id": "s1-s7",
+          "observation": "Paper #fbfbfa, charcoal #17171a, vermilion 72, ultramarine 3%, marigold 6%, and green 12% remain consistent across all scenes.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/mc-rule-of-72-video/overview-1_5s.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Creativity and originality",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Mapping interest rate to angular speed of a doubling ring and linking its laps directly to stepped balances is a smart, domain-authentic idea, though execution remains conservative because coins only change text rather than visually doubling or splitting.",
+      "evidence": [
+        {
+          "time_start_seconds": 3.65,
+          "time_end_seconds": 12.2,
+          "scene_id": "s1,s2",
+          "observation": "Coin circle remains the exact same size on doubling; only its inner text changes from $1,000 to $2,000.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_12.20s_f366.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Character, anatomy and physical plausibility",
+      "weight": 5,
+      "applicability": "not_applicable",
+      "score_1_to_5": null,
+      "rationale": "No character, mascot, human anatomy, or physical simulation is present in this 2D data-journalism infographic; geometric and typographic integrity are evaluated under V7 and V12.",
+      "evidence": []
+    },
+    {
+      "id": "V11",
+      "name": "Platform fit, format and safe areas",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Natively composed for 720x1280 portrait with body captions and closing CTA clearing the 300 px bottom UI band, but compromised by the s1 hook caption colliding with the ring and s5 plot drift pushing axis labels beyond left/right safe margins.",
+      "evidence": [
+        {
+          "time_start_seconds": 1.6,
+          "time_end_seconds": 2.48,
+          "scene_id": "s1",
+          "observation": "Two-line scale-1.15 mid-lane caption overlaps the lower ring arc.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_02.20s_f66.png",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 28.43,
+          "time_end_seconds": 36.5,
+          "scene_id": "s5",
+          "observation": "frame-review.py flags outside_safe_area on 'Each: $1,000 for 24 years', '$0', '$2k', '$4k', and '$8k' as #d5 scales outward.",
+          "source_type": "qa_report",
+          "source_reference": "/tmp/mc-rule-of-72-video/frame-review/report.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 49.5,
+          "time_end_seconds": 52.13,
+          "scene_id": "s7",
+          "observation": "CTA pill and footnotes sit at y=756-880 px, staying clear of the 980-1280 px bottom unsafe zone.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_52.13s_f1564.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Technical visual integrity",
+      "weight": 2,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Exported H.264 720x1280 30 fps stream (1565 frames, 52.167 s) decodes cleanly with zero blank frames, flicker, or artifacts and matches current source stamps, with only minor SVG bounding-box overlap warnings ('YEAR'/'24') and a vendored _studio/studio-motion.js sync warning.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 52.167,
+          "scene_id": "whole_video",
+          "observation": "ffprobe confirms 720x1280 h264 yuv420p at 30/1 fps, 1565 frames, 52.166667 s; studio.py renders confirms current stamp.",
+          "source_type": "metadata",
+          "source_reference": "projects/finance/rule-of-72/renders/portrait/visuals.stamp.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 33.17,
+          "time_end_seconds": 35.8,
+          "scene_id": "s5",
+          "observation": "frame-review.py reports SVG DOM box overlap between 'YEAR' and '24'/'16', though full-res rendered frame shows ~4 px visual glyph gap.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/mc-rule-of-72-video/exact/full_35.80s_f1074.png",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "V-001",
+      "severity": "major",
+      "dimension": "V2",
+      "time_start_seconds": 1.6,
+      "time_end_seconds": 2.48,
+      "scene_ids": ["s1"],
+      "observation": "The mid-lane hook caption 'Divide seventy-two' (scale 1.15, bottom edge 819 px) wraps onto two lines, raising its dark plate to y≈674 px and covering the bottom of the ring clock, the 6 o'clock tick, and the sweeping black progress dot.",
+      "impact": "Obscures the primary moving visual element right as the core formula is introduced in the opening hook.",
+      "recommendation": "Split the cue into single-line phrases or raise the s1 ring clock center (e.g., HY=490 px or move caption lane) so a two-line 1.15x plate clears the 6 o'clock tick with margin.",
+      "likely_owner": "platform-layout",
+      "confidence": "high"
+    },
+    {
+      "id": "V-002",
+      "severity": "major",
+      "dimension": "V7",
+      "time_start_seconds": 39.2,
+      "time_end_seconds": 39.33,
+      "scene_ids": ["s6"],
+      "observation": "The outgoing s5 header ('Each: $1,000 for 24 years / interest added yearly', fading out 39.00-39.30 s) directly overlaps the incoming 'rate ×4' bracket header (entering 39.20-39.65 s) in the same upper band (y≈140-215 px), visibly colliding at 39.27 s.",
+      "impact": "Creates an illegible double-exposed title clash at the start of the payoff scene.",
+      "recommendation": "Start OUT(P6.head) at 38.75 s (finishing by 39.00 s) or delay IN(br) until after P6.head reaches opacity 0.",
+      "likely_owner": "motion-graphics-designer",
+      "confidence": "high"
+    },
+    {
+      "id": "V-003",
+      "severity": "major",
+      "dimension": "V7",
+      "time_start_seconds": 13.2,
+      "time_end_seconds": 44.83,
+      "scene_ids": ["s3", "s6"],
+      "observation": "In s3 ('24', '12', '6') and s6 ('7.5×'), .mcol shrinks gap to 6 px while .st-monument-val renders Playfair Display oldstyle figures ('4' and '5' descenders) inside line-height 0.95, causing the red .st-monument-rule bar to slice directly through the numerals.",
+      "impact": "Visibly strikes through and degrades legibility of the film's largest hero numeric takeaways.",
+      "recommendation": "Apply 'font-variant-numeric: lining-nums tabular-nums' on .st-monument-val and increase line-height / .mcol gap (14-18 px) so .st-monument-rule sits cleanly below all numerals.",
+      "likely_owner": "runtime",
+      "confidence": "high"
+    },
+    {
+      "id": "V-004",
+      "severity": "major",
+      "dimension": "V5",
+      "time_start_seconds": 4.8,
+      "time_end_seconds": 12.65,
+      "scene_ids": ["s1", "s2", "s3"],
+      "observation": "At the s1->s2 cut (4.83 s), the coin snaps back from $2,000 to $1,000, the 25% black arc resets to 0%, and the ring sits empty without the 6% tag until 5.14 s. At s2->s3 (12.23 s), the 6% pill vanishes on cut only to fade back in 0.30 s later while the $2,000 coin fades out mid-shrink.",
+      "impact": "Contradicts both storyboarded match-cuts, making s1->s2 feel like a backward reset and s2->s3 feel redundantly rebuilt.",
+      "recommendation": "Avoid resetting mid-lap state across s1->s2 (or distinguish s2 via a deliberate reset/wipe), and carry the 6% pill directly into s3's middle column rather than deleting and fading it back in.",
+      "likely_owner": "motion-graphics-designer",
+      "confidence": "high"
+    },
+    {
+      "id": "V-005",
+      "severity": "major",
+      "dimension": "V2",
+      "time_start_seconds": 26.48,
+      "time_end_seconds": 38.75,
+      "scene_ids": ["s1", "s2", "s5", "s6", "s7"],
+      "observation": "Portrait layouts leave the lower third largely empty above captions (3-17% content occupancy) and create a ~300 px vertical gap (y=408-700 px) in s5/s6; additionally, s5 holds all three columns dimmed at YEAR 0 / $1,000 for ~3.07 s (26.48-29.55 s) with only faint gridlines and a 6% header bounce.",
+      "impact": "Underuses vertical portrait space and creates a visually stagnant 3-second opening stretch in the anchor payoff scene.",
+      "recommendation": "Re-scale s5/s6 plot height downward toward y≈880 px and keep rings closer to the bars; animate individual column deposits or highlights across 26.5-29.5 s instead of holding all three dimmed at YEAR 0.",
+      "likely_owner": "visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "V-006",
+      "severity": "moderate",
+      "dimension": "V2",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 52.167,
+      "scene_ids": ["s1", "s2", "s7"],
+      "observation": "CSS text containers (.kick, .slot, #ask7, #fn7a/b) use left:43 px width:605 px (midpoint x=345.5 px), while SVG ring clocks and pills use HX=360 px, creating a consistent 14.5 px horizontal mismatch.",
+      "impact": "Produces visible optical misalignment between stacked headlines/CTAs and the ring clocks directly beneath or above them.",
+      "recommendation": "Center HX and ring pills at x=346 px (matching s3/s5/s6 column center X3[1]=346) or apply symmetric horizontal margins for centered elements.",
+      "likely_owner": "composition",
+      "confidence": "high"
+    },
+    {
+      "id": "V-007",
+      "severity": "moderate",
+      "dimension": "V4",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 52.167,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+      "observation": "Camera framing remains on one flat front-on scale throughout all 7 scenes, using only 2-4% slow drifts and no close-up or push-in framing transitions.",
+      "impact": "Reduces visual momentum and keeps the climax ($15,179 bar and 7.5x reveal) at the same emotional distance as the setup.",
+      "recommendation": "Introduce motivated framing shifts (e.g., closer coin-doubling crop or push-in toward the 12% bar breakout and 7.5x reveal).",
+      "likely_owner": "visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "V-008",
+      "severity": "moderate",
+      "dimension": "V11",
+      "time_start_seconds": 28.24,
+      "time_end_seconds": 44.83,
+      "scene_ids": ["s5", "s6"],
+      "observation": "Outward scaling on #d5 (1.03x) and P5.head (1.06x) pushes 'Each: $1,000 for 24 years', '$0', '$2k', '$4k', and '$8k' beyond portrait safe bounds (frame-review outside_safe_area), '$2k' crowds '$1,000', and s6 fades out the $8k gridline leaving the $15,179 bar uncalibrated above $4k.",
+      "impact": "Risks clipping small axis ticks near platform right-rail UI and leaves the upper half of the tallest bar without a visual benchmark.",
+      "recommendation": "Inset s5/s6 plot x-bounds by 14-18 px inside safe margins, separate '$2k' from the 12% label, and retain a top reference line ($12k or $16k) across s5 and s6.",
+      "likely_owner": "platform-layout",
+      "confidence": "high"
+    },
+    {
+      "id": "V-009",
+      "severity": "moderate",
+      "dimension": "V7",
+      "time_start_seconds": 18.23,
+      "time_end_seconds": 26.48,
+      "scene_ids": ["s3", "s4"],
+      "observation": "In s4, OUT(tag8) overlaps IN(stamp) at top 798 px during 25.85-25.95 s, leaving 'whole years, no decimals' legible for only ~0.55 s before s5 cuts in, while dimmed 0.34-opacity ledger pills drop low-contrast until lit; in s3, column equations are small (30 px) relative to 92 px results and the 6% counter rolls before its equation completes.",
+      "impact": "Rushes the final s4 takeaway stamp and creates a fleeting pill collision at 25.90 s.",
+      "recommendation": "Separate OUT(tag8) and IN(stamp) cleanly, reveal 'whole years, no decimals' earlier (or hold s4 slightly longer), and keep dimmed ledger rows near 0.45 opacity.",
+      "likely_owner": "motion-graphics-designer",
+      "confidence": "high"
+    },
+    {
+      "id": "V-010",
+      "severity": "moderate",
+      "dimension": "V9",
+      "time_start_seconds": 3.65,
+      "time_end_seconds": 52.167,
+      "scene_ids": ["s1", "s2", "s5", "s7"],
+      "observation": "Despite brief.json specifying coin multiplication per lap and stepped balance bars, coins remain identical-sized single circles with updated text ($1,000->$2,000) and vanish in s3-s6, while s7 ends mid-lap at ~2:24 o'clock on $2,000 instead of looping visually back to frame 0 (12:00 / $1,000).",
+      "impact": "Under-delivers on the tactile visual payoff of doubling and prevents a seamless reel-loop transition back to frame 1.",
+      "recommendation": "Visually split or stack coins on lap completions (or mark doubling steps on s5 bars) and resolve s7's ring back to 12:00 / clean loop state.",
+      "likely_owner": "storyboard",
+      "confidence": "high"
+    },
+    {
+      "id": "V-011",
+      "severity": "polish",
+      "dimension": "V12",
+      "time_start_seconds": 26.48,
+      "time_end_seconds": 44.83,
+      "scene_ids": ["s5", "s6"],
+      "observation": "frame-review.py flags 2 DOM text_overlap errors between 'YEAR' (y=-9, 19 px) and the year counter (y=25, 36 px) inside R=52 rings (though rendered glyphs show ~4 px visual separation), and studio.py validate warns _studio/studio-motion.js differs from canonical src/studio/studio-motion.js.",
+      "impact": "Minimal visual impact to viewers; causes automated Playwright pre-render QA to report failure.",
+      "recommendation": "Nudge 'YEAR' up 2 px (y=-11) and numeric counter down 2 px (y=27) to clear SVG line-box overlap, and run studio.py upgrade before the next render.",
+      "likely_owner": "QA",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "The doubling-ring metaphor ('one lap = money doubled') integrates cleanly across single-rate proof (s2), 1:2:4 speed comparison (s3), and synced 24-year compounding bars (s5).",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 38.75,
+      "evidence": "Observed across s1_hook_caption.jpg, seq-s2.jpg, s3_mid.jpg, and s5_bars.jpg."
+    },
+    {
+      "statement": "Consistent data-journalism palette and dual color+label encoding (3% ultramarine, 6% marigold, 12% green, 72 vermilion) ensure clarity without relying on color alone.",
+      "time_start_seconds": 4.8,
+      "time_end_seconds": 44.83,
+      "evidence": "Observed in full_16.50s_f495.png, full_21.50s_f645.png, full_35.80s_f1074.png, and full_43.80s_f1314.png."
+    },
+    {
+      "statement": "Word-snapped visual progression keeps equation terms (s2), divisor ledger highlights (s4), bar completions (s5), and the 7.5x roll-up (s6) tightly aligned to spoken beats.",
+      "time_start_seconds": 5.9,
+      "time_end_seconds": 43.03,
+      "evidence": "Observed in seq-s2.jpg, s4_ledger.jpg, s5_bars.jpg, and s6_end.jpg."
+    },
+    {
+      "statement": "Mathematical honesty and zero-baseline bar integrity are preserved via the explicit $0 baseline, exact 9.006-year annotation (s4), and closing estimate disclaimer (s7).",
+      "time_start_seconds": 21.0,
+      "time_end_seconds": 52.13,
+      "evidence": "Observed in full_21.50s_f645.png, full_36.40s_f1092.png, and full_52.13s_f1564.png."
+    }
+  ],
+  "handoff_notes": [
+    "Confirm with narration-critic whether the 26.48-29.55 s opening setup narration in s5 ('Give each one a thousand dollars and twenty-four years') should be tightened or re-beat, as the visual stage waits ~3.07 s at dimmed YEAR 0 before bars animate.",
+    "Confirm with narration-critic whether the 0.55 s unobstructed read window on 'whole years, no decimals' at 25.95-26.48 s (s4) matches spoken pacing.",
+    "Audio quality, voice synthesis, SFX synchronization, and background bed loudness were not assessed by video-critic; refer to audio-critic."
+  ],
+  "coverage": {
+    "sampled_timestamps_seconds": [
+      0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.8, 3.9, 4.2, 4.5, 4.6, 4.7, 4.77, 4.8, 4.83, 4.9, 5.0, 5.1, 5.2, 5.3, 5.4,
+      12.0, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 13.0,
+      14.5, 14.8, 15.1, 15.4, 15.7, 16.0, 16.3, 16.5, 16.6, 16.9, 17.2, 17.5, 17.8,
+      18.2, 19.0, 19.8, 20.6, 21.4, 21.5, 22.2, 23.0, 23.8, 24.6, 25.4, 25.5, 25.6, 25.7, 25.8, 25.9, 26.0, 26.1, 26.2,
+      26.5, 27.5, 28.5, 29.5, 30.5, 31.5, 32.5, 33.5, 34.5, 35.5, 35.8, 36.4, 36.5, 37.5, 38.5,
+      38.6, 38.7, 38.8, 38.9, 39.0, 39.1, 39.13, 39.17, 39.2, 39.23, 39.27, 39.3, 39.33, 39.37, 39.4, 39.43, 39.47, 39.5, 39.6, 39.7,
+      39.8, 40.2, 40.6, 41.0, 41.4, 41.8, 42.2, 42.6, 43.0, 43.4, 43.8, 44.2, 44.6, 44.7, 44.8,
+      44.9, 45.0, 45.1, 45.2, 45.3, 45.4, 45.5, 45.6, 46.0, 46.6, 47.2, 47.8, 48.4, 49.0, 49.6, 50.2, 50.8, 51.0, 51.4, 51.83, 52.0, 52.13
+    ],
+    "scenes_inspected": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+    "motion_sequences_inspected": [
+      "0.0-4.9 s s1 hook sweep & caption overlap",
+      "4.6-5.4 s s1->s2 seam",
+      "12.0-13.0 s s2->s3 match-cut shrink",
+      "14.5-17.8 s s3 three-rate rings & arrows",
+      "18.2-26.5 s s4 divisor ledger progression & 25.5-26.2 s tag swap",
+      "26.5-38.7 s s5 24-year rings & bar growth",
+      "38.6-39.7 s s5->s6 seam & 39.10-39.50 s frame-by-frame title overlap",
+      "39.8-44.8 s s6 doubling chains & 7.5x roll-up",
+      "44.6-52.13 s s6->s7 seam, closing coin pop & end hold"
+    ],
+    "tools_used": [
+      "ffprobe",
+      "ffmpeg",
+      "Pillow",
+      "python3 scripts/studio.py validate",
+      "python3 scripts/studio.py script",
+      "python3 scripts/studio.py renders",
+      ".venv/bin/python scripts/frame-review.py (via session-guard.py)",
+      "existing qa/motion/motion-qa.json, qa/motion/seams.jpg, qa/render-review/final-sheet.png, qa/snap/*"
+    ],
+    "rendered_output_inspected": true,
+    "notes": "Inspected actual exported renders/portrait/final.mp4 across all 7 scenes, 6 transition seams, and full-res 720x1280 frames, corroborated by Playwright frame-review.py (--out /tmp) and cached motion-qa.json. Renders are current relative to src/, though studio.py validate notes _studio/studio-motion.js differs from canonical src/studio/studio-motion.js."
+  },
+  "not_assessed": [
+    "Narration script clarity, hook wording, and pedagogical flow",
+    "Voice performance, pronunciation, and TTS pacing",
+    "Music bed, SFX timing, ducking, and EBU R128 loudness",
+    "Landscape and square formats (only 720x1280 portrait is configured and rendered)"
+  ],
+  "summary": "Usable with revisions (60.84/100, confidence high). The film establishes a clear, visually honest 'doubling clock' metaphor with consistent data-journalism color and label craft, word-snapped reveals, and clean technical encoding. However, five major visual defects require fixing before delivery: the hook caption colliding with the ring clock (1.60-2.48 s), the outgoing s5 title overlapping 'rate ×4' (39.20-39.30 s), red monument underlines cutting through Playfair Display oldstyle numerals ('24' in s3 and '7.5×' in s6), abrupt resets/re-draws at both claimed match-cuts (s1->s2 and s2->s3), and large empty vertical bands paired with a ~3 s nearly static setup in s5 (26.48-29.55 s)."
+}

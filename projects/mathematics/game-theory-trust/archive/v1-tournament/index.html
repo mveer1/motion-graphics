@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Game Theory: Why Two Smart Players Both Lose</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/abstract-geometric.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Project styles. Sizes use --u (1% of the short side); per-format rules use #root[data-format]. */
+    .st-scene { background: transparent; z-index: 6; }
+    #stage { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); z-index: 2; overflow: hidden; }
+    #dots { position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle, rgba(20,20,26,0.10) 1.4px, transparent 1.8px);
+      background-size: 36px 36px; }
+    #wash { position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse at 85% 8%, rgba(242,178,26,0.16), transparent 55%),
+                  radial-gradient(ellipse at 8% 92%, rgba(31,61,209,0.07), transparent 55%); }
+
+    .card { position: absolute; left: var(--safe-left); right: var(--safe-right); text-align: center;
+      opacity: 0; visibility: hidden; line-height: 1.08; color: var(--c-ink); }
+    .disp { font-family: 'Archivo Black', sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+    .txt  { font-family: 'Inter', sans-serif; font-weight: 700; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    #h1b { display: inline-block; }
+    #rnw { display: inline-grid; } #rnw .n { grid-area: 1 / 1; opacity: 0; visibility: hidden; } #rnw .n:first-child { opacity: 1; visibility: inherit; }
+    .v { color: var(--c-accent); }
+    .g { color: var(--c-positive); }
+    .b { color: var(--c-accent-2); }
+
+    #h1 { top: 150px; font-family: 'Archivo Black', sans-serif; font-weight: 400; letter-spacing: -0.02em; font-size: calc(var(--u) * 7.4); }
+    #h2 { top: 160px; }
+    #h2 .kick { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: calc(var(--u) * 2.4);
+      letter-spacing: 0.22em; color: var(--c-accent-2); margin-bottom: calc(var(--u) * 1.6); }
+    #h2 .big { font-family: 'Archivo Black', sans-serif; font-size: calc(var(--u) * 6.4); letter-spacing: -0.02em; }
+
+    #r1 { top: 160px; }
+    #r1 span { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      font-size: calc(var(--u) * 3.6); letter-spacing: 0.08em; padding: calc(var(--u) * 1) calc(var(--u) * 2.6);
+      border: 3px solid var(--c-ink); border-radius: 999px; background: var(--c-paper); }
+    #r2 { top: 232px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: calc(var(--u) * 4.4); color: var(--c-ink-2); }
+
+    #p1, #p2, #p3, #q0, #q2 { top: 170px; font-family: 'Archivo Black', sans-serif; font-size: calc(var(--u) * 6.6); letter-spacing: -0.02em; }
+    #p1 small, #p2 small { display: block; font-family: 'JetBrains Mono', monospace; font-size: calc(var(--u) * 2.8);
+      letter-spacing: 0.2em; margin-bottom: calc(var(--u) * 1.2); color: var(--c-ink-2); }
+    #q1 { top: 150px; }
+    #q1 .big { font-family: 'Archivo Black', sans-serif; font-size: calc(var(--u) * 9.6); color: var(--c-ink); letter-spacing: -0.02em; }
+    #q1 .sub { font-family: 'Inter', sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.6); color: var(--c-accent); margin-top: calc(var(--u) * 1); }
+
+    #c-count { top: 318px; font-family: 'Archivo Black', sans-serif; font-size: calc(var(--u) * 6); }
+    #c-src  { top: 322px; font-family: 'Archivo Black', sans-serif; font-size: calc(var(--u) * 5.4); letter-spacing: -0.02em; }
+    #c-src2 { top: 388px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: calc(var(--u) * 3.2); color: var(--c-ink-2); }
+    #c-copy { top: 590px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.8); }
+
+    #m1 { left: 352px; right: var(--safe-right); top: 232px; text-align: left; font-family: 'Archivo Black', sans-serif;
+      font-size: calc(var(--u) * 5.6); letter-spacing: -0.02em; }
+    #m2 { top: 500px; font-family: 'Archivo Black', sans-serif; font-size: calc(var(--u) * 4.9); letter-spacing: -0.01em; }
+    #m3 { left: 43px; right: auto; width: 300px; top: 446px; text-align: left; font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: calc(var(--u) * 2.6); letter-spacing: 0.08em; color: var(--c-ink-2); }
+
+    .tnum { font-family: 'Archivo Black', sans-serif; font-size: 54px; text-anchor: middle; }
+    .hdr  { font-family: 'Archivo Black', sans-serif; font-size: 30px; }
+    .lbl  { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 21px; fill: #4c4c58; }
+    .tag  { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; fill: #4c4c58; letter-spacing: 0.06em; }
+    .pilltxt { font-family: 'Archivo Black', sans-serif; font-size: 21px; text-anchor: middle; }
+    .toktxt { font-family: 'Archivo Black', sans-serif; font-size: 13px; text-anchor: middle; }
+    .rank { font-family: 'Archivo Black', sans-serif; font-size: 19px; text-anchor: middle; fill: #14141a; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="46">
+
+  <div id="dots"></div>
+  <div id="wash"></div>
+  <svg id="stage" viewBox="0 0 720 1280" aria-hidden="true"></svg>
+
+  <section class="st-scene" id="s1">
+    <div class="card" id="h1"><span>Both played smart.</span><br><span class="v" id="h1b">Both lost.</span></div>
+    <div class="card" id="h2"><div class="kick">GAME THEORY</div><div class="big">The prisoner&rsquo;s dilemma</div></div>
+  </section>
+  <section class="st-scene" id="s2">
+    <div class="card" id="r1"><span>Round 1 of 1</span></div>
+    <div class="card" id="r2">Years in prison: fewer is better</div>
+  </section>
+  <section class="st-scene" id="s3">
+    <div class="card" id="p1"><small>PARTNER</small>stays <span class="g">silent</span></div>
+    <div class="card" id="p2"><small>PARTNER</small><span class="v">betrays</span></div>
+    <div class="card" id="p3">Either way: <span class="v">betray</span></div>
+  </section>
+  <section class="st-scene" id="s4">
+    <div class="card" id="q0">Either way: <span class="v">betray</span></div>
+    <div class="card" id="q1"><div class="big">2 years each</div></div>
+    <div class="card" id="q2">Worse for <span class="v">both</span></div>
+  </section>
+  <section class="st-scene" id="s5">
+    <div class="card" id="c-count">Round <span id="rnw"><span class="n">2</span><span class="n">3</span><span class="n">4</span></span>&hellip;</div>
+    <div class="card" id="c-src">Axelrod&rsquo;s tournament, <span class="b">1980</span></div>
+    <div class="card" id="c-src2">14 entries + 1 random</div>
+    <div class="card" id="c-copy">copy the <span class="g">last move</span></div>
+  </section>
+  <section class="st-scene" id="s6">
+    <div class="card" id="m1">One round:<br><span class="v">betray.</span></div>
+    <div class="card" id="m3">Round 1 of 1</div>
+    <div class="card" id="m2">Many rounds:<br><span class="g">nice, then copy.</span></div>
+  </section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  // Scene cues mirror storyboard.json (timing_source: narration, measured in audio/timeline.json).
+  var cue = S.cues({ s1: 0, s2: 6.825, s3: 15.375, s4: 21.75, s5: 26.8, s6: 37.8, end: 46 });
+
+  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
+
+  var INK = S.token('--c-ink', '#14141a'), INK2 = S.token('--c-ink-2', '#4c4c58'), RULE = S.token('--c-rule', '#cfc7b6');
+  var PAPER = S.token('--c-paper', '#f4efe6'), PAPER2 = S.token('--c-paper-2', '#e8e1d3');
+  var VERM = S.token('--c-accent', '#e8421e'), BLUE = S.token('--c-accent-2', '#1f3dd1');
+  var GOLD = S.token('--c-accent-3', '#f2b21a'), GREEN = S.token('--c-positive', '#1c8a5a');
+  var EO = 'expo.out', EIO = 'power2.inOut';
+
+  var stage = document.getElementById('stage');
+  function mk(tag, attrs, parent) { return S.svg(tag, attrs || {}, parent || stage); }
+  function txt(parent, str, x, y, cls, extra) {
+    var a = { x: x, y: y, 'class': cls }; if (extra) for (var k in extra) a[k] = extra[k];
+    var t = mk('text', a, parent); t.textContent = str; return t;
+  }
+  function grp(parent) { return mk('g', {}, parent); }
+
+  // ---- layout (portrait 720x1280; safe area x 43-648, y 128-980) ----
+  var GX = 215, GY = 400, CW = 215, CH = 190;
+  function cx(c) { return GX + CW * c + CW / 2; }
+  function cy(r) { return GY + CH * r + CH / 2; }
+
+  // ---- helpers ----
+  function draw(el, at, dur, from) {
+    var L = Math.ceil(el.getTotalLength());
+    el.setAttribute('stroke-dasharray', L);
+    tl.fromTo(el, { strokeDashoffset: Math.round(L * (from === undefined ? 1 : from)) },
+      { strokeDashoffset: 0, duration: dur, ease: 'power2.out', immediateRender: true }, at);
+  }
+  function fadeIn(el, at, dur, o) {                    // first entrance
+    o = o || {};
+    var to = { autoAlpha: o.alpha === undefined ? 1 : o.alpha, duration: dur || 0.4, ease: o.ease || 'power2.out', immediateRender: true };
+    var from = { autoAlpha: 0 };
+    if (o.scale !== undefined) { from.scale = o.scale; to.scale = 1; }
+    if (o.dy !== undefined) { from.y = o.dy; to.y = 0; }
+    tl.fromTo(el, from, to, at);
+  }
+  function reIn(el, at, dur, o) {                      // later entrance of an element already used
+    o = o || {};
+    var to = { autoAlpha: o.alpha === undefined ? 1 : o.alpha, duration: dur || 0.4, ease: o.ease || 'power2.out', immediateRender: false };
+    var from = { autoAlpha: 0 };
+    if (o.scale !== undefined) { from.scale = o.scale; to.scale = 1; }
+    tl.fromTo(el, from, to, at);
+  }
+  function out(el, at, dur) { tl.to(el, { autoAlpha: 0, duration: dur || 0.3, ease: 'power1.in', immediateRender: false }, at); }
+  function cardIn(sel, at, dur) {
+    tl.fromTo(sel, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: dur || 0.5, ease: EO, immediateRender: true }, at);
+  }
+  function cardOut(sel, at, dur) { tl.to(sel, { autoAlpha: 0, y: -12, duration: dur || 0.3, ease: 'power1.in', immediateRender: false }, at); }
+  function pulse(el, at, amt, origin) {
+    tl.to(el, { scale: amt || 1.12, duration: 0.18, ease: 'power2.out', immediateRender: false }, at);
+    tl.to(el, { scale: 1, duration: 0.3, ease: 'power2.inOut', immediateRender: false }, at + 0.18);
+  }
+
+  // ---- layers ----
+  var cam = grp(stage);          // slow drift for the whole film
+  var gridPos = grp(cam);        // fold / dock transform (svgOrigin 0 0)
+  var rowsFx = grp(cam);         // fade and scale for the rounds
+  var rowsPos = grp(rowsFx);     // vertical move only
+  var ringPos = grp(cam);
+  var gp = { x: 0, y: 0, s: 1 };
+  function applyGp() { gridPos.setAttribute('transform', 'translate(' + gp.x + ' ' + gp.y + ') scale(' + gp.s + ')'); }
+
+  // ===================================================== GRID (s1 - s4)
+  var bgM = mk('rect', { x: GX + CW, y: GY + CH, width: CW, height: CH, fill: GOLD }, gridPos);     // (1,1) marigold stamp
+  var bgE = mk('rect', { x: GX, y: GY, width: CW, height: CH, fill: GREEN }, gridPos);               // (0,0) emerald
+  var hl = mk('rect', { x: GX, y: GY, width: CW, height: 2 * CH, fill: GOLD, 'fill-opacity': 1 }, gridPos);   // column sweep
+  var gOuter = mk('path', { d: 'M' + GX + ' ' + GY + ' H' + (GX + 2 * CW) + ' V' + (GY + 2 * CH) + ' H' + GX + ' Z', fill: 'none', stroke: INK, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }, gridPos);
+  var gV = mk('path', { d: 'M' + (GX + CW) + ' ' + GY + ' V' + (GY + 2 * CH), fill: 'none', stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, gridPos);
+  var gH = mk('path', { d: 'M' + GX + ' ' + (GY + CH) + ' H' + (GX + 2 * CW), fill: 'none', stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, gridPos);
+
+  // value texts: A (row player, "you") in charcoal, B (column player, partner) in ultramarine
+  var VAL = { '00': [1, 1], '01': [3, 0], '10': [0, 3], '11': [2, 2] };
+  var V = {};
+  Object.keys(VAL).forEach(function (k) {
+    var r = +k[0], c = +k[1], X = cx(c), Y = cy(r);
+    var g = grp(gridPos);
+    V[k] = {
+      a: txt(g, VAL[k][0], X - 46, Y + 19, 'tnum', { fill: INK }),
+      d: mk('circle', { cx: X, cy: Y + 2, r: 5, fill: INK2 }, g),
+      b: txt(g, VAL[k][1], X + 46, Y + 19, 'tnum', { fill: BLUE }),
+      o: { a: [X - 46, Y], b: [X + 46, Y], d: [X, Y] }
+    };
+  });
+  function origin(k, part) { return V[k].o[part][0] + ' ' + V[k].o[part][1]; }
+  function popVal(k, part, at, o) {
+    o = o || {};
+    tl.fromTo(V[k][part], { autoAlpha: 0, scale: o.from || 1.7 },
+      { autoAlpha: 1, scale: 1, duration: o.dur || 0.45, ease: o.ease || 'back.out(2.2)', immediateRender: o.re ? false : true }, at);
+  }
+  function showCell(k, at, o) { popVal(k, 'a', at, o); popVal(k, 'd', at + 0.05, o); popVal(k, 'b', at + 0.1, o); }
+  function hideCell(k, at) { ['a', 'd', 'b'].forEach(function (p) { tl.to(V[k][p], { autoAlpha: 0, duration: 0.35, ease: 'power1.in', immediateRender: false }, at); }); }
+
+  // headers (s2)
+  var hdr = grp(gridPos);
+  var cH0 = txt(hdr, 'Silent', cx(0), GY - 18, 'hdr', { 'text-anchor': 'middle', fill: GREEN });
+  var cH1 = txt(hdr, 'Betray', cx(1), GY - 18, 'hdr', { 'text-anchor': 'middle', fill: VERM });
+  var rH0 = txt(hdr, 'Silent', GX - 16, cy(0) + 10, 'hdr', { 'text-anchor': 'end', fill: GREEN });
+  var rH1 = txt(hdr, 'Betray', GX - 16, cy(1) + 10, 'hdr', { 'text-anchor': 'end', fill: VERM });
+  var seatLblY = txt(gridPos, 'you', 140, 337, 'lbl', {});
+  var seatLblP = txt(gridPos, 'partner', 460, 337, 'lbl', {});
+  var tagIll = txt(gridPos, 'ILLUSTRATIVE NUMBERS', GX + 2 * CW, GY + 2 * CH + 30, 'tag', { 'text-anchor': 'end' });
+
+  // overlays
+  var rowOut = mk('path', { d: 'M' + GX + ' ' + (GY + CH) + ' H' + (GX + 2 * CW) + ' V' + (GY + 2 * CH) + ' H' + GX + ' Z', fill: 'none', stroke: VERM, 'stroke-width': 7, 'stroke-linejoin': 'round' }, gridPos);
+  var colOut = mk('path', { d: 'M' + (GX + CW) + ' ' + GY + ' H' + (GX + 2 * CW) + ' V' + (GY + 2 * CH) + ' H' + (GX + CW) + ' Z', fill: 'none', stroke: VERM, 'stroke-width': 7, 'stroke-linejoin': 'round' }, gridPos);
+  var diag1 = mk('path', { d: 'M' + cx(0) + ' ' + (cy(0) + 30) + ' L' + (cx(1) - 30) + ' ' + (cy(1) - 40), fill: 'none', stroke: GOLD, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '2 11' }, gridPos);
+  var diag4 = mk('path', { d: 'M' + (cx(1) - 30) + ' ' + (cy(1) - 40) + ' L' + cx(0) + ' ' + (cy(0) + 30), fill: 'none', stroke: VERM, 'stroke-width': 6, 'stroke-linecap': 'round' }, gridPos);
+  function pill(parent, X, Y, w, str, fill, ink) {
+    var g = grp(parent);
+    mk('rect', { x: X - w / 2, y: Y - 20, width: w, height: 40, rx: 20, fill: fill, stroke: INK, 'stroke-width': 2.4 }, g);
+    txt(g, str, X, Y + 8, 'pilltxt', { fill: ink || INK });
+    return g;
+  }
+  var pillPlus = pill(gridPos, GX + CW, GY + CH, 196, '+1 year each', GOLD);
+  var pillM0 = pill(gridPos, cx(0), GY + CH, 132, '−1 year', GOLD);
+  var pillM1 = pill(gridPos, cx(1), GY + CH, 132, '−1 year', GOLD);
+  var pillInst = pill(gridPos, GX + CW, GY + CH, 190, 'instead of 1', PAPER, VERM);
+  var ringA0 = mk('circle', { cx: V['00'].o.a[0], cy: V['00'].o.a[1] + 2, r: 36, fill: 'none', stroke: GOLD, 'stroke-width': 5 }, gridPos);
+  var ringA1 = mk('circle', { cx: V['10'].o.a[0], cy: V['10'].o.a[1] + 2, r: 36, fill: 'none', stroke: GOLD, 'stroke-width': 5 }, gridPos);
+  var ringA2 = mk('circle', { cx: V['01'].o.a[0], cy: V['01'].o.a[1] + 2, r: 36, fill: 'none', stroke: GOLD, 'stroke-width': 5 }, gridPos);
+  var ringA3 = mk('circle', { cx: V['11'].o.a[0], cy: V['11'].o.a[1] + 2, r: 36, fill: 'none', stroke: GOLD, 'stroke-width': 5 }, gridPos);
+  var qmark = txt(gridPos, '?', cx(1), cy(1) + 24, 'tnum', { fill: VERM, 'font-size': '86px' });
+
+  // tokens
+  function token(parent, X, Y, r, fill, label, stroke) {
+    var g = grp(parent);
+    mk('circle', { cx: 0, cy: 0, r: r, fill: fill, stroke: stroke || 'none', 'stroke-width': stroke ? 3.4 : 0 }, g);
+    if (label) txt(g, label, 0, 5, 'toktxt', { fill: stroke ? INK : PAPER });
+    gsap.set(g, { x: X, y: Y });
+    return g;
+  }
+  var tokX = token(gridPos, 140, 752, 18, INK, '');
+  var tokP = token(gridPos, 690, 752, 18, BLUE, '');
+  var tokY = token(gridPos, 512, 250, 22, PAPER, 'you', INK);
+
+  // ===================================================== SCENE 1 (0 - 6.8)
+  S.show(tl, '#s1', cue('s1'));
+  S.show(tl, '#h1', 0);                                     // hook card up on frame 1
+  draw(gOuter, 0, 0.7, 0.3); draw(gV, 0.05, 0.6, 0.3); draw(gH, 0.1, 0.6, 0.3);
+  fadeIn(tagIll, 0.5, 0.5);
+  tl.fromTo(tokX, { x: 140 }, { x: 456, duration: 1.1, ease: 'power3.out', immediateRender: true }, 0);
+  tl.fromTo(tokP, { x: 690 }, { x: 570, duration: 1.0, ease: 'power3.out', immediateRender: true }, 0);
+  // "mistake" -> the betray cell stamps
+  fadeIn(bgM, 1.15, 0.35, { alpha: 0.9, scale: 1.25, origin: (GX + CW * 1.5) + ' ' + (GY + CH * 1.5), ease: 'back.out(2)' });
+  showCell('11', 1.2);
+  tl.to('#h1b', { scale: 1.08, duration: 0.2, ease: 'power2.out', immediateRender: false }, 1.7);
+  tl.to('#h1b', { scale: 1, duration: 0.35, ease: 'power2.inOut', immediateRender: false }, 1.9);
+  // "lost one year" -> the silent cell and the one-year gap
+  fadeIn(bgE, 2.1, 0.35, { alpha: 0.28 });
+  showCell('00', 2.15);
+  draw(diag1, 2.45, 0.5);
+  fadeIn(pillPlus, 2.7, 0.4, { scale: 0.7, origin: (GX + CW) + ' ' + (GY + CH), ease: 'back.out(2)' });
+  // "So would you" -> a third token drops in
+  tl.fromTo(tokY, { y: 250, autoAlpha: 0 }, { y: 752, autoAlpha: 1, duration: 0.75, ease: 'bounce.out', immediateRender: true }, 2.7);
+  pulse(tokY, 3.45, 1.15, '512 752');
+  // "Game theory calls it ..." -> title replaces the hook
+  cardOut('#h1', 3.15, 0.35);
+  cardIn('#h2', 3.4, 0.9);
+  // hand over to the build: values out, tokens to their seats
+  hideCell('11', 5.85); hideCell('00', 5.9);
+  out(bgM, 5.9, 0.35); out(bgE, 5.9, 0.35); out(diag1, 5.85, 0.3); out(pillPlus, 5.85, 0.3);
+  out(tokX, 5.95, 0.35);
+  tl.to(tokY, { x: 110, y: 330, duration: 0.75, ease: EIO, immediateRender: false }, 6.0);
+  tl.to(tokP, { x: 430, y: 330, duration: 0.75, ease: EIO, immediateRender: false }, 6.05);
+  cardOut('#h2', 6.2, 0.4);
+
+  // ===================================================== SCENE 2 (6.8 - 15.4)
+  S.cut(tl, '#s1', '#s2', cue('s2'));
+  cardIn('#r1', 7.0, 0.5);                                   // "Two suspects, one round"
+  fadeIn(seatLblY, 7.15, 0.35); fadeIn(seatLblP, 7.3, 0.35);
+  // "Stay silent, or betray?"
+  [cH0, rH0].forEach(function (e, i) { tl.fromTo(e, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: EO, immediateRender: true }, 8.7 + i * 0.1); });
+  [cH1, rH1].forEach(function (e, i) { tl.fromTo(e, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: EO, immediateRender: true }, 9.3 + i * 0.1); });
+  // "Both silent: one year each"
+  cardIn('#r2', 9.85, 0.5);
+  reIn(bgE, 10.3, 0.4, { alpha: 0.28 });
+  showCell('00', 10.6, { re: true });
+  // "Betray alone, and you walk free" -> 0 for you
+  popVal('10', 'a', 12.4, { re: false });
+  tl.to(tokY, { y: 312, duration: 0.2, ease: 'power2.out', immediateRender: false }, 12.45);
+  tl.to(tokY, { y: 330, duration: 0.35, ease: 'bounce.out', immediateRender: false }, 12.65);
+  // "Your partner gets three"
+  popVal('10', 'd', 13.2); popVal('10', 'b', 13.85);
+  showCell('01', 14.1);
+  // the last cell is still open
+  fadeIn(qmark, 14.5, 0.4, { scale: 0.4, origin: cx(1) + ' ' + cy(1), ease: 'back.out(2)' });
+  tl.to(qmark, { scale: 1.14, duration: 0.45, ease: 'sine.inOut', repeat: 3, yoyo: true, immediateRender: false }, 14.9);
+
+  // ===================================================== SCENE 3 (15.4 - 21.8)
+  S.cut(tl, '#s2', '#s3', cue('s3'));
+  cardIn('#p1', 15.5, 0.5);                                  // "If your partner stays silent"
+  tl.fromTo(hl, { autoAlpha: 0.3, scaleY: 0, svgOrigin: cx(0) + ' ' + GY }, { autoAlpha: 0.3, scaleY: 1, svgOrigin: cx(0) + ' ' + GY, duration: 0.7, ease: 'power3.out', immediateRender: true }, 15.5);
+  // "betraying saves one year"
+  fadeIn(ringA0, 17.2, 0.3, { scale: 0.6, origin: V['00'].o.a[0] + ' ' + (V['00'].o.a[1] + 2) });
+  fadeIn(ringA1, 17.4, 0.3, { scale: 0.6, origin: V['10'].o.a[0] + ' ' + (V['10'].o.a[1] + 2) });
+  fadeIn(pillM0, 17.75, 0.4, { scale: 0.7, origin: cx(0) + ' ' + (GY + CH), ease: 'back.out(2)' });
+  // "If they betray"
+  cardOut('#p1', 18.5, 0.3); cardIn('#p2', 18.65, 0.5);
+  tl.to(hl, { x: CW, duration: 0.6, ease: EIO, immediateRender: false }, 18.55);
+  out(ringA0, 18.6, 0.25); out(ringA1, 18.6, 0.25);
+  out(qmark, 18.7, 0.2);
+  showCell('11', 18.85, { re: true });
+  // "it still saves one"
+  fadeIn(ringA2, 19.9, 0.3, { scale: 0.6, origin: V['01'].o.a[0] + ' ' + (V['01'].o.a[1] + 2) });
+  fadeIn(ringA3, 20.05, 0.3, { scale: 0.6, origin: V['11'].o.a[0] + ' ' + (V['11'].o.a[1] + 2) });
+  fadeIn(pillM1, 20.4, 0.4, { scale: 0.7, origin: cx(1) + ' ' + (GY + CH), ease: 'back.out(2)' });
+  // the row is the answer
+  cardOut('#p2', 20.75, 0.3); cardIn('#p3', 20.9, 0.75);
+  draw(rowOut, 20.8, 0.7);
+  pulse(pillM0, 21.0, 1.1, cx(0) + ' ' + (GY + CH)); pulse(pillM1, 21.0, 1.1, cx(1) + ' ' + (GY + CH));
+
+  // ===================================================== SCENE 4 (21.75 - 26.8)
+  S.cut(tl, '#s3', '#s4', cue('s4'));
+  S.show(tl, '#q0', cue('s4'));                              // same words as the last s3 card, so the cut reads as one
+  out(hl, 21.9, 0.35); out(ringA2, 21.9, 0.3); out(ringA3, 21.9, 0.3);
+  out(pillM0, 22.2, 0.3); out(pillM1, 22.2, 0.3);
+  draw(colOut, 22.2, 0.7);                                   // the partner runs the same check
+  tl.to(tokY, { x: 456, y: 752, duration: 0.6, ease: 'power3.in', immediateRender: false }, 24.0);
+  tl.to(tokP, { x: 570, y: 752, duration: 0.6, ease: 'power3.in', immediateRender: false }, 24.0);
+  // "Both do it" -> heavy stamp
+  reIn(bgM, 24.55, 0.3, { alpha: 0.95, scale: 1.5, origin: (GX + CW * 1.5) + ' ' + (GY + CH * 1.5), ease: 'back.out(2)' });
+  cardOut('#q0', 24.0, 0.3);
+  tl.fromTo('#q1', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: EO, immediateRender: true }, 24.4);
+  // "not one" -> the gap to the silent cell
+  draw(diag4, 25.1, 0.5);
+  fadeIn(pillInst, 25.3, 0.4, { scale: 0.7, origin: (GX + CW) + ' ' + (GY + CH), ease: 'back.out(2)' });
+  pulse(V['11'].b, 24.9, 1.2, origin('11', 'b')); pulse(V['11'].a, 24.9, 1.2, origin('11', 'a'));
+  cardOut('#q1', 25.75, 0.3); cardIn('#q2', 25.95, 0.8);
+  // fold the grid into a chip: overlays go, the grid shrinks to the top-left
+  [rowOut, colOut, diag4, pillInst, qmark, hdr, seatLblY, seatLblP, tokY, tokP, tagIll].forEach(function (e, i) { out(e, 26.3 + i * 0.02, 0.4); });
+  cardOut('#q2', 26.5, 0.3);
+
+  // ===================================================== SCENE 5 (26.8 - 37.8)
+  S.cut(tl, '#s4', '#s5', cue('s5'));
+  tl.fromTo(gp, { x: 0, y: 0, s: 1 }, { x: 40, y: 69, s: 0.14, duration: 0.9, ease: EIO, onUpdate: applyGp, immediateRender: false }, 26.85);
+
+  // rows of rounds: "them" on top, "you" below, each of your moves copies their previous one
+  var RX = function (i) { return 100 + i * 70; }, RY0 = 440, RY1 = 540;
+  var themMoves = ['C', 'C', 'D', 'C', 'C', 'D', 'C', 'C'];
+  var youMoves  = ['C', 'C', 'C', 'D', 'C', 'C', 'D', 'C'];
+  var colorOf = function (m) { return m === 'C' ? GREEN : VERM; };
+  var lblThem = txt(rowsPos, 'you', 80, RY0 - 40, 'lbl', {});
+  var lblYou = txt(rowsPos, 'partner', 80, RY1 - 40, 'lbl', {});
+  var lblTft = txt(rowsPos, 'tit for tat', 80, RY1 - 40, 'lbl', { fill: GREEN });
+  var tTok = [], yTok = [], arrows = [];
+  for (var i = 0; i < 8; i++) {
+    tTok.push(token(rowsPos, RX(i), RY0, 20, colorOf(themMoves[i]), ''));
+    yTok.push(token(rowsPos, RX(i), RY1, 20, colorOf(youMoves[i]), ''));
+  }
+  for (var j = 0; j < 7; j++) {
+    var sx = RX(j) + 4, sy = RY0 + 24, ex = RX(j + 1) - 5, ey = RY1 - 26;
+    var dx = ex - sx, dy = ey - sy, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+    var h1x = ex - ux * 11 - uy * 6, h1y = ey - uy * 11 + ux * 6, h2x = ex - ux * 11 + uy * 6, h2y = ey - uy * 11 - ux * 6;
+    arrows.push(mk('path', { d: 'M' + sx + ' ' + sy + ' L' + ex + ' ' + ey + ' M' + h1x + ' ' + h1y + ' L' + ex + ' ' + ey + ' L' + h2x + ' ' + h2y,
+      fill: 'none', stroke: INK2, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, rowsPos));
+  }
+  fadeIn(lblThem, 27.3, 0.4); fadeIn(lblYou, 27.45, 0.4);
+  for (var q = 0; q < 8; q++) {
+    tl.fromTo(tTok[q], { autoAlpha: 0, scale: 0.2}, { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'back.out(2)', immediateRender: true }, 27.35 + q * 0.11);
+    tl.fromTo(yTok[q], { autoAlpha: 0, scale: 0.2}, { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'back.out(2)', immediateRender: true }, 27.5 + q * 0.11);
+  }
+  // round counter: "Round 2, 3, 4..."
+  cardIn('#c-count', 27.2, 0.45);
+  tl.to('#rnw .n:nth-child(1)', { autoAlpha: 0, duration: 0.15, immediateRender: false }, 27.8);
+  tl.fromTo('#rnw .n:nth-child(2)', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: EO, immediateRender: true }, 27.8);
+  tl.to('#rnw .n:nth-child(2)', { autoAlpha: 0, duration: 0.15, immediateRender: false }, 28.4);
+  tl.fromTo('#rnw .n:nth-child(3)', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: EO, immediateRender: true }, 28.4);
+  // "and the smart move changes" -> your token copies their previous one
+  cardIn('#c-copy', 28.6, 0.5);
+  arrows.forEach(function (a, k) { draw(a, 28.65 + k * 0.17, 0.3); });
+  yTok.forEach(function (t, k) { if (k > 0) pulse(t, 28.85 + (k - 1) * 0.17, 1.2, RX(k) + ' ' + RY1); });
+
+  // "In nineteen eighty ..." -> the rows compress to one chip, which joins a ring of fifteen
+  cardOut('#c-count', 29.75, 0.3); cardOut('#c-copy', 29.75, 0.3);
+  tl.to(rowsFx, { autoAlpha: 0, scale: 0.35, svgOrigin: '330 700', duration: 0.6, ease: 'power2.in', immediateRender: false }, 29.85);
+  // while the rows are hidden, restage them for the closing scene: all emerald
+  [tTok, yTok].forEach(function (arr) { arr.forEach(function (t) { tl.set(t.firstChild, { fill: GREEN }, 30.4); }); });
+  tl.set(rowsFx, { scale: 1, svgOrigin: '330 700' }, 30.5);
+  tl.set(rowsPos, { y: 250 }, 30.5);
+  S.hide(tl, lblYou, 30.5);
+  S.show(tl, lblTft, 30.5);
+  arrows.forEach(function (a) { tl.set(a, { strokeDashoffset: 0, autoAlpha: 0 }, 30.5); });
+
+  var CXR = 330, CYR = 700, RR = 165, chips = [], ringPts = [];
+  for (var n = 0; n < 15; n++) {
+    var ang = (-90 + n * 24) * Math.PI / 180;
+    ringPts.push([Math.round((CXR + RR * Math.cos(ang)) * 10) / 10, Math.round((CYR + RR * Math.sin(ang)) * 10) / 10]);
+  }
+  var chordG = grp(ringPos), chords = [];
+  [4, 6].forEach(function (k) {
+    for (var a = 0; a < 15; a++) {
+      var b2 = (a + k) % 15;
+      chords.push(mk('line', { x1: ringPts[a][0], y1: ringPts[a][1], x2: ringPts[b2][0], y2: ringPts[b2][1], stroke: INK2, 'stroke-width': 1.6 }, chordG));
+    }
+  });
+  var RANDOM_CHIP = 7;
+  for (n = 0; n < 15; n++) {
+    var isT = n === 0, isR = n === RANDOM_CHIP;
+    var cg = grp(ringPos);
+    mk('circle', { cx: 0, cy: 0, r: isT ? 22 : 17, fill: isT ? GREEN : PAPER2, stroke: INK, 'stroke-width': isT ? 3.4 : 2.6, 'stroke-dasharray': isR ? '5 4' : '' }, cg);
+    if (isR) txt(cg, '?', 0, 6, 'toktxt', { fill: INK, 'font-size': '17px' });
+    gsap.set(cg, { x: ringPts[n][0], y: ringPts[n][1] });
+    chips.push(cg);
+  }
+  // tit for tat label on its chip
+  var tftLbl = txt(ringPos, 'tit for tat', ringPts[0][0], ringPts[0][1] - 36, 'lbl', { 'text-anchor': 'middle', fill: GREEN });
+  tl.fromTo(chips[0], { autoAlpha: 0, scale: 0.2}, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', immediateRender: true }, 30.15);
+  fadeIn(tftLbl, 30.4, 0.4);
+  for (n = 1; n < 15; n++) {
+    tl.fromTo(chips[n], { autoAlpha: 0, scale: 0.2}, { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: true }, 30.35 + n * 0.075);
+  }
+  cardIn('#c-src', 30.6, 0.85);
+  // "ran a computer tournament" -> everyone plays everyone
+  tl.fromTo(chords, { autoAlpha: 0 }, { autoAlpha: 0.5, duration: 0.14, stagger: { each: 0.03 }, ease: 'none', immediateRender: true }, 32.0);
+  tl.to(chords, { autoAlpha: 0, duration: 0.5, stagger: { each: 0.015 }, ease: 'power1.in', immediateRender: false }, 33.15);
+  // "Of fourteen entries"
+  cardIn('#c-src2', 33.3, 0.45);
+  out(tftLbl, 34.1, 0.2);
+  // sort into a ranked column; tit for tat sits mid-pack, then climbs
+  var COLX = 150, slotY = function (s) { return 470 + 36 * s; };
+  var slotOf = function (c) { return c === 0 ? 7 : (c <= 7 ? c - 1 : c); };
+  for (n = 0; n < 15; n++) {
+    tl.to(chips[n], { x: COLX, y: slotY(slotOf(n)), duration: 0.8, ease: EIO, immediateRender: false }, 34.1 + n * 0.02);
+  }
+  cardOut('#c-src2', 34.3, 0.3);
+  // "the simplest won" -> it climbs to first place
+  tl.to(chips[0], { y: slotY(0), duration: 0.65, ease: 'power3.inOut', immediateRender: false }, 34.95);
+  for (n = 1; n <= 7; n++) tl.to(chips[n], { y: slotY(n), duration: 0.5, ease: 'power2.inOut', immediateRender: false }, 35.0 + n * 0.03);
+  var badge = grp(ringPos);
+  mk('circle', { cx: 0, cy: 0, r: 26, fill: GOLD, stroke: INK, 'stroke-width': 3 }, badge);
+  txt(badge, '1st', 0, 7, 'rank', {});
+  gsap.set(badge, { x: 96, y: slotY(0) });
+  var simplest = txt(ringPos, 'the simplest entry', 190, slotY(0) + 7, 'lbl', { fill: INK, 'font-size': '23px' });
+  tl.fromTo(badge, { autoAlpha: 0, scale: 2.2}, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2.4)', immediateRender: true }, 35.5);
+  fadeIn(simplest, 35.7, 0.4);
+  // "tit for tat" -> second tournament, won again
+  var c2 = grp(ringPos), colX2 = 470, dots = [];
+  var chip2 = mk('circle', { cx: colX2, cy: slotY(0), r: 22, fill: GREEN, stroke: INK, 'stroke-width': 3.4 }, c2);
+  var lbl2 = txt(c2, '2nd tournament', colX2, slotY(0) - 36, 'lbl', { 'text-anchor': 'middle' });
+  var lbl3 = txt(c2, 'won again', colX2 + 64, slotY(0) + 7, 'lbl', { fill: GREEN, 'font-size': '21px' });
+  var dotG = grp(c2);
+  for (var d = 1; d <= 22; d++) dots.push(mk('circle', { cx: colX2, cy: slotY(0) + 26 + d * 22, r: 5, fill: INK2 }, dotG));
+  tl.fromTo(chip2, { autoAlpha: 0, scale: 0.2}, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', immediateRender: true }, 36.2);
+  fadeIn(lbl2, 36.3, 0.4); fadeIn(lbl3, 36.55, 0.4);
+  dots.forEach(function (dt, di) { tl.fromTo(dt, { autoAlpha: 0 }, { autoAlpha: Math.max(0.03, 0.34 * (1 - di / 20)), duration: 0.2, ease: 'none', immediateRender: true }, 36.3 + di * 0.025); });
+  cardOut('#c-src', 36.9, 0.3);
+
+  // ===================================================== SCENE 6 (37.8 - 46)
+  S.cut(tl, '#s5', '#s6', cue('s6'));
+  tl.to(ringPos, { autoAlpha: 0, duration: 0.5, ease: 'power1.in', immediateRender: false }, 37.3);
+  // the column folds back into the rows
+  tl.fromTo(rowsFx, { autoAlpha: 0, scale: 0.6, svgOrigin: '330 700' }, { autoAlpha: 1, scale: 1, svgOrigin: '330 700', duration: 0.7, ease: EO, immediateRender: false }, 37.45);
+  // "It starts nice" -> the first token glows emerald
+  var glow = mk('circle', { cx: RX(0), cy: RY1, r: 27, fill: 'none', stroke: GREEN, 'stroke-width': 4 }, rowsPos);
+  var nice = txt(rowsPos, 'nice first', RX(0), RY1 + 56, 'lbl', { 'text-anchor': 'middle', fill: GREEN, 'font-size': '22px' });
+  tl.fromTo(glow, { autoAlpha: 0, scale: 0.6}, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', immediateRender: true }, 37.95);
+  fadeIn(nice, 38.05, 0.4);
+  // "then copies your last move" -> they play one bad token, you answer once, both go back
+  tl.to(tTok[3].firstChild, { fill: VERM, duration: 0.2, immediateRender: false }, 38.75);
+  pulse(tTok[3], 38.75, 1.25, RX(3) + ' ' + RY0);
+  tl.set(arrows[3], { stroke: VERM }, 39.0);
+  tl.fromTo(arrows[3], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, immediateRender: false }, 39.15);
+  tl.to(yTok[4].firstChild, { fill: VERM, duration: 0.2, immediateRender: false }, 39.5);
+  pulse(yTok[4], 39.5, 1.25, RX(4) + ' ' + RY1);
+  tl.to(tTok[3].firstChild, { fill: GREEN, duration: 0.3, immediateRender: false }, 39.95);
+  tl.to(yTok[4].firstChild, { fill: GREEN, duration: 0.3, immediateRender: false }, 40.2);
+  tl.to(arrows[3], { autoAlpha: 0, duration: 0.3, immediateRender: false }, 40.2);
+  out(nice, 40.1, 0.3); out(glow, 40.1, 0.3);
+  // "Nobody made a mistake" -> the one-round grid comes back, still stamped
+  tl.set(gridPos, { autoAlpha: 1 }, 40.3);
+  tl.fromTo(gp, { x: 40, y: 69, s: 0.14 }, { x: -73.3, y: -58, s: 0.62, duration: 0.85, ease: EO, onUpdate: applyGp, immediateRender: false }, 40.3);
+  cardIn('#m3', 40.65, 0.45);
+  cardIn('#m1', 41.0, 0.5);
+  cardIn('#m2', 41.8, 0.9);
+  // dim the stamped cell while the rows keep going
+  tl.to([V['11'].a, V['11'].b, V['11'].d], { autoAlpha: 0.45, duration: 0.8, immediateRender: false }, 42.9);
+  tl.to(bgM, { autoAlpha: 0.4, duration: 0.8, immediateRender: false }, 42.9);
+  // the rows keep adding rounds: a pulse runs along both rows, twice
+  [0, 1].forEach(function (pass) {
+    for (var z = 0; z < 8; z++) {
+      pulse(tTok[z], 41.9 + pass * 1.7 + z * 0.14, 1.18, RX(z) + ' ' + RY0);
+      pulse(yTok[z], 42.0 + pass * 1.7 + z * 0.14, 1.18, RX(z) + ' ' + RY1);
+    }
+  });
+
+  // continuous drift under everything (one origin, one transform)
+  tl.fromTo(cam, { scale: 1, svgOrigin: '360 640' }, { scale: 1.02, svgOrigin: '360 640', duration: 46, ease: 'none', immediateRender: true }, 0);
+  tl.fromTo('#dots', { backgroundPosition: '0px 0px' }, { backgroundPosition: '-36px -72px', duration: 46, ease: 'none', immediateRender: true }, 0);
+
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "slug": "lifting-faster-runner",
+  "render": "out/lifting-faster-runner-<format>.mp4",
+  "reviewed_at": "2026-11-28",
+  "reviewer": "Claude (frames, QA output and dossier cross-check only; no watch-through, no listen). Human G1 and G3 sign-off pending.",
+  "method": [
+    "contact sheets of 28 scenes at three points (snapshots)",
+    "frames pulled from the final render",
+    "fitness-qa.py and motion-qa.py output",
+    "dossier-to-screen number cross-check"
+  ],
+  "scores": {
+    "scientific_accuracy": {
+      "score": 8,
+      "evidence": "Every spoken claim and on-screen number was cross-checked against research/dossier.json c1-c12 (10 Europe PMC abstracts): 53/74 and 62/75 percent, 2 to 8 percent, 5.0 and 21.3 percent, 1.2 to 2.5 body weights at 6 m/s, 16 and 4 percent, 22 studies, 5 trials / 93 runners, 652 runners, 90 and 80 percent of 1RM, 12 km/h, 1.23 and 0.85, 6 to 24 weeks. Grades are stated conservatively; independent story-writer review signed. Open: four plain-word glosses (research request r1) and full texts not read."
+    },
+    "anatomical_accuracy": {
+      "score": 7,
+      "evidence": "The calf and Achilles plate is a labelled schematic (calf muscle, tendon as a spring, heel), tagged illustrative; gastrocnemius and soleus appear only as bar labels. Adequate for the claim, but not a human G3 review. Scored 7: below the critical 8 until a human reviews the plate (G3) or it is replaced by the kit's cutaway anatomy."
+    },
+    "biomechanical_accuracy": {
+      "score": 6,
+      "evidence": "The jog is the kit gait; the force arrow pulses at the stride period, not at a measured foot strike; the half-squat trial is shown as a back squat and tagged illustrative; spring stretch phases are illustrative. Needs the human G3 review. Scored 6: below the critical 8 until the force pulse is tied to the gait's contact phase and the half-squat is shown as a half-squat or a back squat is stated on screen throughout."
+    },
+    "visual_consistency": {
+      "score": 8,
+      "evidence": "Sinew palette, type and badge/citation system followed throughout."
+    },
+    "character_consistency": {
+      "score": 8,
+      "evidence": "Cobalt Sculpt Tibi in side view only, on model in jog and squat; the second runner is the same figure drawn paler."
+    },
+    "storytelling": {
+      "score": 6,
+      "evidence": "UNVERIFIED without a watch-through, held at the pass line. Structure is sound (question, mechanism, evidence, kinds, limits, return to the opening); engagement is unverified without a watch-through."
+    },
+    "animation_quality": {
+      "score": 6,
+      "evidence": "UNVERIFIED in motion (stills only), so held at the pass line, not above it. UNVERIFIED in motion: stills only. fitness-qa reports frozen=0 and motion=0.99; contact and loop quality need a human watch."
+    },
+    "information_density": {
+      "score": 5,
+      "evidence": "Every scene carries one claim, but motion-qa shows low occupancy (4 to 10 percent of the frame) and the same panel layout in 27 of 28 scenes."
+    },
+    "audio_quality": {
+      "score": 6,
+      "evidence": "UNVERIFIED by ear, held at the pass line. Loudness -17.0 LUFS (target -16 +/-2) and Whisper recognised every narrated word; the bed and the 108 sound effects were not listened to."
+    },
+    "production_efficiency": {
+      "score": 8,
+      "evidence": "Built from the kit (2D Tibi, brand graphics) in one build loop; the full render takes 8.4 minutes at about 290 MB."
+    }
+  },
+  "issues": [
+    {
+      "id": "i1",
+      "scene": "all",
+      "time": "0-361 s",
+      "problem": "Text is small and the frame is under-used: motion-qa low-occupancy in all 28 scenes (4 to 10 percent of the frame), the same panel layout in 27 of 28, labels and sources at 14-17 px against the 18.7 px floor.",
+      "severity": "major",
+      "dimension": "information_density",
+      "fix": "Raise text to the floor, fill the panel, vary the frame between chapters (layout, hero object), then rebuild (about 9 minutes).",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "i2",
+      "scene": "s6, s7, s13",
+      "time": "53-82 s, 147-159 s",
+      "problem": "The force-arrow pulse follows the stride period, not the gait's contact phase; the half-squat trial is drawn as a back squat (tagged illustrative in s13 only).",
+      "severity": "major",
+      "dimension": "biomechanical_accuracy",
+      "fix": "Tie the pulse to the contact phase of the jog keys; keep the illustrative tag visible through s13 or show a shallower squat.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "i3",
+      "scene": "s7, s8, s14, s23, s25",
+      "time": "70-94 s",
+      "problem": "Four plain-word glosses are not yet backed by the dossier: positive work as push-off work, top aerobic speed, quality score, effect size direction.",
+      "severity": "minor",
+      "dimension": "scientific_accuracy",
+      "fix": "Human G1: confirm each against the primary paper, or replace with the paper's own wording on screen.",
+      "rerender": false,
+      "status": "open"
+    },
+    {
+      "id": "i4",
+      "scene": "all",
+      "time": "0-361 s",
+      "problem": "Not watched or listened to end to end: stride contact, squat loop, bed and the 108 sound effects.",
+      "severity": "minor",
+      "dimension": "animation_quality",
+      "fix": "A human watch with sound; log findings here.",
+      "rerender": false,
+      "status": "open"
+    }
+  ],
+  "verdict": "fail",
+  "notes": "A scientific, anatomical or biomechanical error is a critical issue: the film fails until it is fixed and re-rendered, whatever the other scores."
+}

@@ -1,0 +1,130 @@
+{
+  "spec_version": 1,
+  "slug": "how-cdns-make-internet-faster",
+  "concept": {
+    "logline": "Light is too slow for the internet, so a CDN moves a copy of the site next door.",
+    "viewer_change": "The viewer knows distance and round trips are why far sites are slow, and what a cache miss and a cache hit are.",
+    "central_metaphor": "One blueprint: you, a long cable to the origin, then copies in cities near you.",
+    "audience": "General social audience that uses the web daily.",
+    "research": "research/figures.md (computed physics and arithmetic)"
+  },
+  "arc": {
+    "id": "reel-loop",
+    "stages": [
+      "hook",
+      "stake",
+      "body",
+      "payoff",
+      "loop"
+    ],
+    "emotional_curve": [
+      "intrigue",
+      "weight",
+      "relief",
+      "satisfaction",
+      "closure"
+    ],
+    "notes": "ITERATION 1. 45 s. Hook: 'Light is too slow for the internet. So websites cheat.' (claim that sounds wrong, taken back in the last line 'You can't speed up light. So move the file next door'). One mechanism: serve from a nearby copy. Terms: CDN, edge server, cache miss/hit. Accuracy: 12,538 km great circle, n=1.468, 3 round trips, the 5 ms in-city round trip is labelled typical."
+  },
+  "target_duration_sec": 45.4,
+  "global_direction": {
+    "design_profile": "illustrated-explainer-2d",
+    "sound_design": "Dim hum and pulse; ticks while packets travel; chimes on copies; no whooshes.",
+    "pacing": "A visual change every 2-3 s; slow on 123 ms and 25x."
+  },
+  "beats": [
+    {
+      "id": "s1",
+      "stage": "hook",
+      "story_function": "hook",
+      "purpose": "Make the claim and start the clock.",
+      "viewer_takeaway": "Even light needs 61 ms one way.",
+      "emotional_tone": "intrigue",
+      "target_duration_sec": 4.2,
+      "importance": "anchor",
+      "visual_concept": "Packet on the cable, clock counting.",
+      "claims": [
+        {
+          "text": "Mumbai-New York great circle 12,538 km; light in fibre n=1.468 gives 61.4 ms one way.",
+          "source": "research/figures.md"
+        }
+      ],
+      "narration": "Light is too slow for the internet. So websites cheat."
+    },
+    {
+      "id": "s2",
+      "stage": "stake",
+      "story_function": "complication",
+      "purpose": "Show why distance hurts: 123 ms a round trip, several per page.",
+      "viewer_takeaway": "A page waits 368 ms before the first byte.",
+      "emotional_tone": "weight",
+      "target_duration_sec": 10.75,
+      "importance": "supporting",
+      "visual_concept": "Ruler, packet out and back, ledger of three trips.",
+      "claims": [
+        {
+          "text": "3 round trips x 122.8 ms = 368 ms (TCP, TLS 1.3, request).",
+          "source": "research/figures.md"
+        }
+      ],
+      "narration": "Mumbai to a server in New York is twelve thousand kilometres. Even at light speed in glass, one round trip takes over a tenth of a second, and a page needs several."
+    },
+    {
+      "id": "s3",
+      "stage": "body",
+      "story_function": "turn",
+      "purpose": "State the fix.",
+      "viewer_takeaway": "A CDN keeps copies in cities near you.",
+      "emotional_tone": "relief",
+      "target_duration_sec": 6.98,
+      "importance": "supporting",
+      "visual_concept": "Struck total, fan-out of copies.",
+      "claims": [],
+      "narration": "The cheat: don't make the trip. A [CDN](/ˌsiːdiːˈɛn/) keeps copies of the site on edge servers, in hundreds of cities."
+    },
+    {
+      "id": "s4",
+      "stage": "body",
+      "story_function": "mechanism",
+      "purpose": "Explain miss and hit.",
+      "viewer_takeaway": "First request fills the copy, the rest hit it.",
+      "emotional_tone": "clarity",
+      "target_duration_sec": 9.6,
+      "importance": "anchor",
+      "visual_concept": "Slot fills, three instant answers.",
+      "claims": [],
+      "narration": "The first visitor causes a cache miss. The edge fetches the file from the origin and keeps a copy. Everyone after gets a cache hit, from down the road."
+    },
+    {
+      "id": "s5",
+      "stage": "payoff",
+      "story_function": "reveal",
+      "purpose": "Land the number.",
+      "viewer_takeaway": "About 25 times faster.",
+      "emotional_tone": "satisfaction",
+      "target_duration_sec": 7.65,
+      "importance": "anchor",
+      "visual_concept": "Bars 123/5 morph to 368/15, 25x.",
+      "claims": [
+        {
+          "text": "368 / 15 = 25; the 5 ms in-city round trip is typical, assumed.",
+          "source": "research/figures.md"
+        }
+      ],
+      "narration": "A hit is a round trip of about five milliseconds, not a hundred and twenty. Roughly twenty-five times faster."
+    },
+    {
+      "id": "s6",
+      "stage": "loop",
+      "story_function": "resolution",
+      "purpose": "Resolve the hook.",
+      "viewer_takeaway": "The fix is distance, not speed.",
+      "emotional_tone": "closure",
+      "target_duration_sec": 6.23,
+      "importance": "supporting",
+      "visual_concept": "Resolved diagram, struck claim, SAME CITY.",
+      "claims": [],
+      "narration": "You can't speed up light. So move the file next door."
+    }
+  ]
+}

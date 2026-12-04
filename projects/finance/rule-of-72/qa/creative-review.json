@@ -1,0 +1,123 @@
+{
+  "project": "rule-of-72",
+  "reviewer": "Claude (main session), from frames, contact sheets and measurements only; not watched or listened to",
+  "reviewed_on": "2026-11-29",
+  "renders_reviewed": [
+    "projects/rule-of-72/renders/portrait/final.mp4"
+  ],
+  "criteria": [
+    {
+      "id": "visual_hierarchy",
+      "question": "One clear focal point per beat; reading order is obvious.",
+      "score": 4,
+      "notes": "One focal object per beat: the ring clock (s1, s2, s7), three columns (s3, s5), the red 72 over a ledger (s4), the 7.5x (s6). s6 carries three groups at once (rate bracket, doubling chains, 7.5x) and is the busiest frame.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "typography",
+      "question": "Type roles are consistent; sizes respect the floor; no orphans or awkward breaks.",
+      "score": 4,
+      "notes": "Three fixed roles: Playfair for 72, headlines and results; Inter for labels and money; JetBrains Mono for kickers and axis. 72 is vermilion everywhere. Smallest text is the 19 px axis and YEAR labels, at the floor; the 30 px equations in s3 are small beside the 92 px results.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "composition",
+      "question": "Layouts are intentional in every format (not stretched or cropped landscape).",
+      "score": 3,
+      "notes": "Portrait is composed for the format, but every scene leaves the lower third empty above the captions, and s5/s6 have a wide gap between the year-rings and the bars. motion-qa low-occupancy fires on 7 frames (3-17% content).",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png",
+        "projects/rule-of-72/qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "pacing",
+      "question": "Holds match reading time; rhythm varies; nothing drags or rushes.",
+      "score": 3,
+      "notes": "Beats land on the spoken words (word-snapped cues) and the style check finds no beat gap over 2.5 s. Scenes alternate slow (s2, s5, s6) and fast (s7). At 52 s it runs past the 45 s preference. Not judged by playback: nobody has watched it.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "readability",
+      "question": "All text is legible at delivery size with sufficient contrast.",
+      "score": 4,
+      "notes": "All text is legible at 720x1280; ledger rows dim to 34% on purpose until their divisor is spoken (motion-qa flags these as low contrast, a false positive for an intended dim).",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png",
+        "projects/rule-of-72/qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "colour_and_style",
+      "question": "Palette and texture follow the chosen style system and direction.",
+      "score": 4,
+      "notes": "Data-journalism light canvas; one colour per rate (3% blue, 6% marigold, 12% green) used the same way in every scene, each also labelled so colour is never the only cue.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "transitions",
+      "question": "Each transition carries meaning or continuity; none are decorative filler.",
+      "score": 4,
+      "notes": "The ring carries s1 to s2 (same place and size) and shrinks into the middle column of s3 (hand-off checked on frames at 12.3 and 12.6 s). s4, s5 and s7 are hard cuts on narration turns; motion-qa notes 4 of 6 boundaries are cuts.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png",
+        "projects/rule-of-72/qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "visual_language",
+      "question": "Motion vocabulary is consistent across scenes.",
+      "score": 4,
+      "notes": "One object (the ring, one lap = one doubling) and one number system run through all seven scenes, and the devices recur with meaning (headline-pair bookends, equation-build, monument-stat twice).",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "no_filler_motion",
+      "question": "No repetitive looping filler or motion without purpose.",
+      "score": 4,
+      "notes": "Every moving thing is data: arcs are laps, bars are balances, ticks and chimes are years and doublings. The only slow drift is a 3-4% scale on the stage.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "no_dead_time",
+      "question": "No unintended static stretches; intentional holds are marked.",
+      "score": 4,
+      "notes": "studio.py script --probe reports no narration stretch without a visual event; motion-qa flat-frame and tween-conflict findings were fixed and no longer fire. The closing hold (2.6 s) keeps the ring running.",
+      "evidence": [
+        "projects/rule-of-72/qa/motion/motion-qa.json"
+      ]
+    },
+    {
+      "id": "no_collisions",
+      "question": "No accidental overlaps, clipping or safe-area violations.",
+      "score": 4,
+      "notes": "No overlaps found on the contact sheets; the caption plate sits just under the s5 baseline label and under the s4 note with a few pixels to spare. frame-review.py was not run (it needs Playwright, absent on this host), so safe areas are checked by eye only.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    },
+    {
+      "id": "arc",
+      "question": "Clear opening, progression and ending; the last frame holds long enough; the value claim lands by scene 2 and the film survives the delete test (docs/short-form-lessons.md).",
+      "score": 4,
+      "notes": "Question and rule by 4 s, worked example by 12 s, the payoff (7.5x) lands at 42 s and the last line reframes the opening ('Money has a clock' returns as 'Every rate is a clock'). Delete test: removing s3 and s4 leaves the rule and the payoff standing. The end holds 2.6 s.",
+      "evidence": [
+        "projects/rule-of-72/qa/render-review/final-sheet.png"
+      ]
+    }
+  ],
+  "verdict": "pass (provisional): mean 3.83, lowest 3; needs a human to watch and listen with sound before it ships",
+  "pass_rule": "Every criterion scored 1-5 with evidence (frame or contact-sheet paths); all >= 3 and mean >= 3.5."
+}

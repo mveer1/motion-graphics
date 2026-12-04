@@ -1,0 +1,153 @@
+{
+  "spec_version": 1,
+  "slug": "type-a-url",
+  "title": "What happens when you type a URL",
+  "categories": [
+    "technology"
+  ],
+  "objective": "After watching, the viewer can picture the hidden lookup that runs before every page loads: who the browser asks, in what order, why each stop costs about 20 milliseconds, and why a timer on every answer means most lookups skip most stops.",
+  "audience": "Curious non-specialists and early-career developers who use the web daily, know what a website address and an IP address are in outline, and have never seen how a name becomes a number. YouTube viewers who search 'what happens when you type a URL'.",
+  "platforms": [
+    "youtube"
+  ],
+  "deliverables": {
+    "video_type": "mid",
+    "formats": [
+      "landscape"
+    ],
+    "duration_sec": {
+      "min": 60,
+      "target": 120,
+      "max": 180
+    }
+  },
+  "message": {
+    "core_message": "Before a page loads, your browser asks a chain of servers who owns a name; each stop is one network round trip of about 20 milliseconds, and a timer on every answer means most later lookups skip most stops.",
+    "key_points": [
+      "A browser connects to numbers (IP addresses), not names, and no single server knows every name.",
+      "A resolver walks a chain: a root server (who runs .com), a .com server (who runs example.com), then example.com's own server (the number).",
+      "Each stop costs one round trip, about 20 ms from one laptop: 19 + 20 + 27 + 21 = 87 ms. Light in fibre covers about 200 km a millisecond, so distance sets the price.",
+      "Every answer carries a timer (TTL): two days for who-runs-what, five minutes for the address. Asked again, the resolver answers from memory (about 19 ms) and the computer itself needs no trip; after the address expires only the last stop is repeated (about 40 ms).",
+      "So a resolver asks the root about .com about once every two days.",
+      "Call to action: none in the film; the description names the next film, the padlock handshake."
+    ]
+  },
+  "tone": {
+    "emotional_response": [
+      "clarity",
+      "quiet surprise",
+      "calm confidence"
+    ],
+    "keywords": [
+      "blueprint",
+      "editorial",
+      "precise",
+      "light"
+    ],
+    "avoid": [
+      "dark backgrounds",
+      "glowing node diagrams",
+      "decorative particles",
+      "filler motion",
+      "whoosh sounds"
+    ]
+  },
+  "constraints": [
+    "Readable with sound off",
+    "Every format needs its own layout, not a crop"
+  ],
+  "assets_provided": [],
+  "references": [],
+  "audio": {
+    "narration": "optional",
+    "music": "optional",
+    "sfx": "optional",
+    "captions": true
+  },
+  "research": {
+    "required": true,
+    "reason": "Technical claims about DNS roles, root-server counts, TTLs, fibre latency and own timings: see research.json (validated) and research/measurements-2026-11-29.json."
+  },
+  "complexity": "standard",
+  "creative_directions": [
+    {
+      "id": "direction-a",
+      "name": "Blueprint chain",
+      "concept": "One persistent left-to-right chain of five parts (laptop, resolver, root, .com server, example.com's own server) drawn once in ink on warm paper. A packet travels it; the active part lights, the others dim; a millisecond counter rolls at each arrival. The same drawing is reused for every scene: the walk, the physics of one stop, the timers, the memory runs. The film ends by returning to the address bar it opened on, with the answer in place.",
+      "visual_identity": {
+        "style_system": "editorial-light",
+        "palette": "Warm paper #F4EFE6, charcoal ink, one ultramarine for the live path, vermilion for cost (milliseconds), marigold for timers.",
+        "typography": "Display serif for hooks, Inter for labels, JetBrains Mono for addresses, servers and counters.",
+        "texture": "Flat paper with a faint grain; thin ink strokes with round caps."
+      },
+      "motion_language": {
+        "personality": "Precise, unhurried, mechanical: things travel along lines and land.",
+        "signature_moves": [
+          "Packet travels a connector and the stop it reaches lights up",
+          "Counter rolls up by the measured milliseconds on arrival",
+          "A timer ring drains on each remembered answer",
+          "Dimmed stops stay in place so the diagram never changes"
+        ],
+        "transitions": "Cuts on the persistent diagram; a short empty-stage dip at the two section turns."
+      },
+      "composition": {
+        "approach": "Landscape 1280x720: headline band at the top, the chain across the middle (y about 190-470), per-stop labels under it, the millisecond counter at the right of the headline band, source line above the lower caption lane."
+      },
+      "pacing": "A visual event every 2-2.5 s; slow, held beats on the 87 ms sum, the distance slider and the timer.",
+      "why_it_fits": "The systems-blueprint template: the viewer should leave able to trace what happens from input to output and name the part that limits it. The persistent chain makes 'skip the stops' visible as dimmed parts."
+    },
+    {
+      "id": "direction-b",
+      "name": "Post-office route",
+      "concept": "A letter is passed from sorting office to sorting office with postmarks. Familiar, but the metaphor breaks on caching and on milliseconds, and it hides the real part names.",
+      "visual_identity": {
+        "style_system": "editorial-light",
+        "palette": "Paper and ink with postmark red",
+        "typography": "Serif",
+        "texture": "Paper"
+      },
+      "motion_language": {
+        "personality": "Playful",
+        "signature_moves": [
+          "Stamp"
+        ],
+        "transitions": "Wipe"
+      },
+      "composition": {
+        "approach": "Map of offices"
+      },
+      "pacing": "Medium",
+      "why_it_fits": "Rejected: a metaphor on top of a mechanism the viewer will meet again under its real names; the diagram itself is already simple."
+    },
+    {
+      "id": "direction-c",
+      "name": "Typographic relay",
+      "concept": "No diagram: big type relays the question and the answer from line to line. Strong for sound-off reading, but the dimming of skipped stops and the distance cost are spatial ideas.",
+      "visual_identity": {
+        "style_system": "swiss-minimal",
+        "palette": "Black on white",
+        "typography": "Grotesque",
+        "texture": "None"
+      },
+      "motion_language": {
+        "personality": "Crisp",
+        "signature_moves": [
+          "Kinetic type"
+        ],
+        "transitions": "Cuts"
+      },
+      "composition": {
+        "approach": "Full-frame type"
+      },
+      "pacing": "Fast",
+      "why_it_fits": "Rejected: cannot show which stops are skipped."
+    }
+  ],
+  "selected_direction": "direction-a",
+  "success_criteria": [
+    "The viewer can name the four stops in order after one watch",
+    "Each label and the millisecond counter are readable at laptop size",
+    "Every number on screen has its measurement or derivation named in a source line",
+    "The ending holds for at least 2 seconds"
+  ]
+}

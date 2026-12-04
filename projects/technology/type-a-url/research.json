@@ -1,0 +1,305 @@
+{
+  "$schema": "../../specs/research-spec.json",
+  "metadata": {
+    "topic_id": "type-a-url",
+    "title": "What happens when you type a URL: the DNS lookup",
+    "domain": "networking",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 60,
+      "max": 180,
+      "target": 140
+    },
+    "canonical_sources": [
+      {
+        "title": "RFC 1034: Domain Names - Concepts and Facilities",
+        "authors": "P. Mockapetris",
+        "year": 1987,
+        "source_type": "rfc_spec",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034"
+      },
+      {
+        "title": "RFC 1035: Domain Names - Implementation and Specification (TTL: the time interval a record may be cached)",
+        "authors": "P. Mockapetris",
+        "year": 1987,
+        "source_type": "rfc_spec",
+        "url": "https://www.rfc-editor.org/rfc/rfc1035"
+      },
+      {
+        "title": "DNS server types: recursive resolver, root, TLD and authoritative nameserver (consulted 2026-11-29)",
+        "authors": "Cloudflare Learning Center",
+        "year": 2025,
+        "source_type": "official_doc",
+        "url": "https://www.cloudflare.com/learning/dns/dns-server-types/"
+      },
+      {
+        "title": "What is DNS? Life of a DNS query (consulted 2026-11-29)",
+        "authors": "Cloudflare Developers, Learning paths",
+        "year": 2025,
+        "source_type": "official_doc",
+        "url": "https://developers.cloudflare.com/learning-paths/cybersafe/concepts/what-is-dns/"
+      },
+      {
+        "title": "Root Servers: 13 root name servers, 12 operators, operational instances (2046 on 2026-11-29)",
+        "authors": "Root Server System, root-servers.org",
+        "year": 2026,
+        "source_type": "official_doc",
+        "url": "https://root-servers.org/"
+      },
+      {
+        "title": "Root Servers (IANA root zone database)",
+        "authors": "IANA",
+        "year": 2026,
+        "source_type": "official_doc",
+        "url": "https://www.iana.org/domains/root/servers"
+      },
+      {
+        "title": "Latency in Optical Fiber Systems (light travels about 1.5 times slower in fibre than in a vacuum: about 5 microseconds per kilometre)",
+        "authors": "CommScope",
+        "year": 2023,
+        "source_type": "official_doc",
+        "url": "https://www.commscope.com/globalassets/digizuite/2799-latency-in-optical-fiber-systems-wp-111432-en.pdf"
+      },
+      {
+        "title": "Caching and Time to Live (a cached record is served until its TTL runs out; the TTL counts down)",
+        "authors": "Microsoft Learn (Windows 2000 Server DNS)",
+        "year": 2000,
+        "source_type": "official_doc",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-2000-server/cc958972(v=technet.10)"
+      },
+      {
+        "title": "Own measurements with dig 9.10.6, 2026-11-29: per-stop round trips, 13 root letters, observed TTLs (scripts and raw numbers in projects/type-a-url/research/)",
+        "authors": "Motion Lab, from one laptop on one home network",
+        "year": 2026,
+        "source_type": "benchmark_report",
+        "url": "projects/type-a-url/research/measurements-2026-11-29.json"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "A browser cannot open www.example.com from the name alone: it needs a number, an IP address. No single server holds every name, so a hidden lookup has to find the right server before any page can start loading. The viewer sees a short pause and nothing else.",
+    "core_thesis": "A resolver finds an address by asking up to four stops in order: the resolver itself, then a root server (who runs .com), then a .com server (who runs example.com), then example.com's own server (the address). Each stop costs one network round trip of about 20 ms when the server is near, so a cold lookup is roughly 85 ms. Every answer carries a timer (TTL), so most later lookups skip most stops.",
+    "mental_model": "A chain of four desks. Your laptop asks the first desk, the resolver, 'where is www.example.com?'. The resolver walks down the chain: the root desk points to .com, the .com desk points to example.com's own desk, which holds the address. Each walk between desks takes about 20 ms because the signal has to travel. Every desk writes the answer on a sticky note with a timer, and the next time it reads the note instead of walking.",
+    "key_takeaway": "The lookup is four short round trips, not one slow one. You pay for it only when no desk has a fresh note: the timer on each answer is why the root servers are almost never asked.",
+    "verified_claims": [
+      "A browser connects to an IP address, not a name. Translating a domain name into an IP address is called a DNS lookup, performed by DNS resolvers; the router is usually set to the resolver of the ISP, and public ones include Cloudflare 1.1.1.1 and Google 8.8.8.8 [Cloudflare Developers, Life of a DNS query].",
+      "A lookup involves four kinds of server: the recursive resolver (first stop, a go-between for the client), a root nameserver (points the resolver toward the right TLD server by the domain's extension), a TLD nameserver (holds the information for every name with one extension, such as .com) and an authoritative nameserver (the last stop, holding the actual record with the IP address) [Cloudflare Learning Center, DNS server types].",
+      "The resolver reads the name from right to left: the top-level domain (.com) first and the subdomain (www) last [Cloudflare Developers, Life of a DNS query].",
+      "There are 13 root server names, a through m, run by 12 independent organisations. As of 2026-11-29T15:35Z the system had 2046 operational instances, so '13' counts names, not machines [root-servers.org; Cloudflare Learning Center]. The count changes daily; the film says 'about two thousand copies'.",
+      "Measured 2026-11-29 with dig against a root server: the root answers a question about www.example.com not with the address but with the 13 .com servers (AUTHORITY: 13, with their addresses in the ADDITIONAL section), TTL 172800 s (two days) [own measurement]. The .com server answers with the example.com name servers, also TTL 172800 s [own measurement]. The example.com name server answers with the address, TTL 300 s (five minutes) [own measurement].",
+      "A TTL is a time interval in seconds for which a record may be cached before it should be discarded [RFC 1035]. A resolver that holds a record serves it from its cache until the TTL runs out, counting down each second, and only then repeats the walk [Microsoft Learn, Caching and Time to Live]. Measured: the same www.example.com record came back from three public resolvers with 134 s, 123 s and 300 s left, so the countdown is visible [own measurement 2026-11-29].",
+      "The operating system also keeps a cache: a fresh record is returned with no network query at all. Browsers can keep their own cache on top [vendor DNS-caching guides; the film says only 'your computer remembers recent answers'].",
+      "Light in optical fibre travels about 1.5 times slower than in a vacuum: about 5 microseconds per kilometre, roughly 200 km every millisecond [CommScope]. Real routes are longer than the straight line, so measured latency is higher. Consequence (own arithmetic): a server 2000 km away costs at least 20 ms for the round trip, 10 ms each way.",
+      "Measured round trips from one laptop, medians over 12 queries per stop, 2026-11-29: the resolver 18.5 ms, a nearby root server (k) 19.5 ms, a .com server (a.gtld-servers.net) 26.5 ms, example.com's name server 21 ms [own measurement]. Rounded for display: 19 + 20 + 27 + 21 = 87 ms. This is the sum of four separate medians from one machine, not one end-to-end timing, and it assumes the resolver is as close to the servers as this laptop was. The film says 'eighty-seven milliseconds, measured on one laptop' and shows the four stops that add up to it.",
+      "Measured round trips to all 13 root names, median of 7 queries each: from 18 ms (m) to 156 ms (i), median across letters 55 ms; five letters answered in about 20 ms or less, and five took over 115 ms [own measurement 2026-11-29]. The same question costs very different amounts depending on which copy is nearest; this is distance, not difficulty.",
+      "The domain name system is a distributed, hierarchical database: names form a tree, and different servers are responsible for different parts of it, so no single server holds every name [RFC 1034, sections 2-3].",
+      "Derived from the TTLs above: once a resolver holds the .com servers' names with a 172800 s (two-day) timer, it has no reason to ask a root server about .com again until the timer runs out, so it asks the root about .com about once every two days [own arithmetic from the measured TTL; RFC 1035 TTL semantics]. Resolvers can restart or evict entries early; the film says 'about'.",
+      "Derived from the measured stops: when the five-minute address note has expired but the two-day notes about the .com and example.com servers have not, the resolver needs only the last stop: 19 ms (laptop to resolver) + 21 ms (resolver to example.com's server) = 40 ms [own arithmetic from the measured medians; assumes the resolver is as close to the servers as the laptop was]."
+    ],
+    "anti_patterns": [
+      "Saying a lookup 'takes 20 ms' as a fixed constant: it is one round trip per uncached stop, and the figures here are one laptop on one evening.",
+      "Saying the root servers are asked every time: they are asked rarely, because their answer is cached for two days.",
+      "Saying there are only 13 root machines: there are 13 names and about two thousand instances.",
+      "Summing the four stops and calling it an end-to-end measurement: it is the sum of four medians.",
+      "Letting the film become 'everything that happens when you type a URL': TCP, TLS and HTTP are out of scope (the padlock handshake is its own film).",
+      "Naming vendors or showing a real person's resolver location.",
+      "Claiming the 40 ms or the 87 ms as measured end-to-end: both are sums of measured per-stop medians."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "laptop",
+        "symbol_latex": "\\text{laptop}",
+        "name": "Your laptop and browser",
+        "type_or_domain": "client",
+        "role": "Asks one question: what is the address of www.example.com?"
+      },
+      {
+        "id": "resolver",
+        "symbol_latex": "\\text{resolver}",
+        "name": "Recursive resolver (ISP, 1.1.1.1 or 8.8.8.8)",
+        "type_or_domain": "server",
+        "role": "Does the legwork: walks the chain for the laptop and keeps answers in a cache"
+      },
+      {
+        "id": "root",
+        "symbol_latex": "\\text{root}",
+        "name": "Root server (13 names, about 2000 copies)",
+        "type_or_domain": "server",
+        "role": "Knows which servers run each ending such as .com"
+      },
+      {
+        "id": "tld",
+        "symbol_latex": "\\text{.com}",
+        "name": ".com server (top-level domain server)",
+        "type_or_domain": "server",
+        "role": "Knows which server runs each .com name"
+      },
+      {
+        "id": "auth",
+        "symbol_latex": "\\text{auth}",
+        "name": "example.com's own server (authoritative server)",
+        "type_or_domain": "server",
+        "role": "Holds the real record: the IP address"
+      },
+      {
+        "id": "ttl",
+        "symbol_latex": "\\text{TTL}",
+        "name": "TTL, time to live: the timer on every answer",
+        "type_or_domain": "field",
+        "role": "Says how many seconds an answer may be reused before it must be asked again"
+      },
+      {
+        "id": "answer",
+        "symbol_latex": "104.20.23.154",
+        "name": "www.example.com is at 104.20.23.154 (seen 2026-11-29; it can change)",
+        "type_or_domain": "record",
+        "role": "The answer the laptop was waiting for"
+      }
+    ],
+    "equations": [
+      {
+        "id": "round-trip-floor",
+        "latex": "t_{\\text{round trip}} \\ge \\frac{2d}{v}, \\quad v \\approx 200\\ \\text{km per ms}",
+        "spoken_form": "A round trip takes at least twice the distance divided by the speed of light in fibre, about two hundred kilometres every millisecond.",
+        "context": "A server 2000 km away costs at least 20 ms there and back, before any processing."
+      },
+      {
+        "id": "cold-lookup-sum",
+        "latex": "19 + 20 + 27 + 21 = 87\\ \\text{ms}",
+        "spoken_form": "Nineteen plus twenty plus twenty-seven plus twenty-one is eighty-seven milliseconds.",
+        "context": "Four measured stops from one laptop, rounded. The film says about eighty-five."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Ask the resolver",
+        "mathematical_operation": "laptop -> resolver: A? www.example.com",
+        "state_effect": "Resolver has no fresh answer cached; it starts at the top of the chain. About 19 ms."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Ask a root server",
+        "mathematical_operation": "resolver -> root: A? www.example.com",
+        "state_effect": "Root replies with the .com servers (referral), cache 2 days. About 20 ms."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Ask a .com server",
+        "mathematical_operation": "resolver -> .com server: A? www.example.com",
+        "state_effect": "The .com server replies with example.com's own servers (referral), cache 2 days. About 27 ms."
+      },
+      {
+        "step_number": 4,
+        "phase_name": "Ask example.com's own server",
+        "mathematical_operation": "resolver -> authoritative: A? www.example.com",
+        "state_effect": "Replies with the address 104.20.23.154, cache 300 s. About 21 ms."
+      },
+      {
+        "step_number": 5,
+        "phase_name": "Answer returns",
+        "mathematical_operation": "resolver -> laptop: 104.20.23.154, TTL 300",
+        "state_effect": "The browser can now open a connection. The laptop and the resolver both remember the answer until the timer runs out."
+      },
+      {
+        "step_number": 6,
+        "phase_name": "Ask again before the timer runs out",
+        "mathematical_operation": "laptop -> cache hit",
+        "state_effect": "Served from a cache: from the resolver in one stop (about 20 ms), from the computer itself with no network trip."
+      },
+      {
+        "step_number": 7,
+        "phase_name": "Ask after the address expired",
+        "mathematical_operation": "resolver -> authoritative only",
+        "state_effect": "The 300 s note is gone, but the two-day notes about .com and example.com's servers are not: the resolver skips the root and the .com server and asks only the last stop."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "four-stop-chain",
+      "abstract_concept": "The lookup as one persistent chain of four stops across the frame, drawn once and lit stop by stop",
+      "visual_archetype": "node_network_graph",
+      "svg_primitives": [
+        "rect",
+        "line",
+        "path",
+        "text",
+        "circle"
+      ],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "a packet travels the connectors; the active stop lights and the others dim; a millisecond counter rolls up at each arrival",
+      "color_token": "accent_primary_blue"
+    },
+    {
+      "concept_id": "timer-on-the-answer",
+      "abstract_concept": "Each answer wears a countdown that decides whether a later lookup must walk again",
+      "visual_archetype": "geometric_gauge_meter",
+      "svg_primitives": [
+        "circle",
+        "path",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "a ring drains from full to empty; when full the stop is skipped (dimmed), when empty the packet walks again",
+      "color_token": "warning_amber"
+    },
+    {
+      "concept_id": "thirteen-roots-near-and-far",
+      "abstract_concept": "The same question to all 13 root names, priced by distance",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "rect",
+        "text",
+        "line"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "thirteen bars grow to their measured milliseconds, shortest and longest labelled",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_adam",
+    "speech_rate": 1.15,
+    "inter_scene_pause_sec": 0.5,
+    "phonetic_lexicon": [
+      {
+        "term": "DNS",
+        "phonetic_respelling": "dee en ess",
+        "rationale": "Say the letters; Kokoro may read it as one word."
+      },
+      {
+        "term": "TTL",
+        "phonetic_respelling": "tee tee el",
+        "rationale": "Letters, with the words 'time to live' said once beside it."
+      },
+      {
+        "term": "IP",
+        "phonetic_respelling": "eye pee",
+        "rationale": "Letters."
+      },
+      {
+        "term": "ms",
+        "phonetic_respelling": "milliseconds",
+        "rationale": "Write the word out in narration, never the abbreviation."
+      },
+      {
+        "term": "example.com",
+        "phonetic_respelling": "example dot com",
+        "rationale": "Read the dot."
+      },
+      {
+        "term": ".com",
+        "phonetic_respelling": "dot com",
+        "rationale": "Read the dot."
+      },
+      {
+        "term": "1.1.1.1",
+        "phonetic_respelling": "one dot one dot one dot one",
+        "rationale": "Only if spoken; the film shows it on screen instead."
+      }
+    ]
+  }
+}

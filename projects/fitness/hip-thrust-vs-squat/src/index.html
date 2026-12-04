@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hip Thrust or Squat?</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Sinew 3D short. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="45.8">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * Hip Thrust or Squat? (short, portrait). Story: storyboard.json; claims: research/dossier.json (Plotkin et al. 2023).
+ * One canvas, two VIEWS (stage.views): the hip thrust (female Tibi) on top, the back squat (male Tibi) below, each with its
+ * own camera and only its own figure. Both figures stand at the world origin; a view never shows the other one.
+ * Colour is activity (the kit's convention). The squatter's glutes are deliberately dimmer (peak 0.55 vs 1.0) because
+ * first-session sEMG was higher in the hip thrust (claim c1) - and the film's point is that this glow did not predict growth.
+ *
+ * Visual language (anatomy3d.js, 2026-11-13): the body is ONE skin; the glow is a gradient ON the skin. An sEMG electrode is drawn as an
+ * electrode (a pair of discs on the skin with a lead wire) and its reading as a GRAPH on a small card, never as a muscle shape.
+ * Where the film shows what lies under the sensor, one glute is opened with an anatomical cutaway (cut.glute@L) and the electrode
+ * stays on the intact side. The cutaway is labelled "Under the skin" so skin, anatomy and data never read as the same thing.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, D = 45.8, END = C.speech_end;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var stage = T3.stage(document.getElementById('gl'), { width: 720, height: 1280 });
+  var m = T3.motion();
+  var HT = T3.scene(stage, 'hipthrust', { figId: 'h', gender: 'f', motion: m, at: 0.2, reps: 13, period: 3.4 }).fig;
+  var SQ = T3.scene(stage, 'squat', { figId: 'q', gender: 'm', motion: m, at: 0.2, reps: 13, period: 3.4,
+    peaks: { quad: 1, glute: 0.55, adductor: 0.7, erector: 0.5, abs: 0.4, soleus: 0.35, calf: 0.3 } }).fig;
+  stage.views = [
+    // vertical budget: header 128-266, hip thrust 276-516, squat 516-900, captions 915-980 (never over the glutes)
+    { rect: [0, 276, 720, 240], cam: { az: 6, el: 5, dist: 1030, fov: 20, tx: 55, ty: 165, tz: 0 }, figs: [HT] },
+    { rect: [0, 516, 720, 384], cam: { az: 150, el: 8, dist: 1720, fov: 26, tx: 0, ty: 425, tz: 0 }, figs: [SQ] }
+  ];
+  // views as motion tracks: a slow orbit in each, and the layout makes room for the result panel in s4
+  m.base({ 'cam1.dist': 1720, 'cam1.ty': 425, 'cam0.az': 6, 'cam1.az': 150, 'view0.y': 276, 'view0.h': 240, 'view1.y': 516, 'view1.h': 384, 'q.cut.glute@L': 0 });
+  // the cutaway opens on the left glute while the sensors are named, then closes: first the skin goes, then the superficial layer
+  m.to(C.sensors - 0.1, 1.0, { 'q.cut.glute@L': 1.6 }, 'sine.inOut');
+  m.to(C.thrust3 - 0.55, 0.8, { 'q.cut.glute@L': 0 }, 'sine.inOut');
+  // move the squat camera in on the hips while the glute is open, then back out (view tracks, cam1.*)
+  m.to(C.sensors - 0.2, 1.0, { 'cam1.dist': 1180, 'cam1.ty': 262 }, 'sine.inOut');
+  m.to(C.thrust3 - 0.55, 0.8, { 'cam1.dist': 1720, 'cam1.ty': 425 }, 'sine.inOut');
+  m.to(0, C.s4 - 0.2, { 'cam0.az': 22, 'cam1.az': 196 }, 'sine.inOut');
+  m.to(C.but - 0.1, 0.6, { 'view0.y': 396, 'view0.h': 190, 'view1.y': 586, 'view1.h': 314 }, 'power2.inOut');
+  m.to(C.s5 - 0.2, 0.6, { 'view0.y': 276, 'view0.h': 240, 'view1.y': 516, 'view1.h': 384 }, 'power2.inOut');
+  m.to(C.s4, D - C.s4, { 'cam0.az': 4, 'cam1.az': 160 }, 'sine.inOut');
+
+  var ov = FX.overlay(root);
+  // view frames and names (follow the animated rects)
+  var frame = S.svg('line', { x1: 24, x2: 696, stroke: '#1B1D29', 'stroke-width': 1.5, 'stroke-dasharray': '4 6', opacity: 0.45 }, ov);
+  function tag(text, color) {
+    var g = S.svg('g', {}, ov), w = text.length * 12.6 + 26;
+    var r = S.svg('rect', { x: 0, y: -24, width: w, height: 34, rx: 17, fill: color }, g);
+    var t = S.svg('text', { x: 13, y: 0, 'font-family': "'Outfit', sans-serif", 'font-weight': 700, 'font-size': 22, fill: '#FFFFFF' }, g); t.textContent = text;
+    return { g: g, w: w };
+  }
+  var tagH = tag('Hip thrust', '#C8372A'), tagQ = tag('Back squat', P.cobalt);
+  var emgH = FX.sensor(ov, { color: '#C8372A', title: 'sEMG higher', dx: -150, dy: -34, label: 'illustrative' });
+  var emgQ = FX.sensor(ov, { color: P.cobalt, title: 'sEMG lower', dx: -205, dy: -84, label: 'illustrative' });
+  var underQ = FX.chip(ov, { text: 'Under the skin', color: '#7C3F45', size: 19 });
+  var quadQ = FX.pin(ov, { text: 'Quads', color: P.cobalt, dx: -40, dy: -34, size: 20 });
+  var addQ = FX.pin(ov, { text: 'Adductors', color: P.cobalt, dx: 44, dy: 30, size: 20 });
+  var sameH = FX.pin(ov, { text: 'grew about the same', color: P.emerald, dx: 40, dy: 46, size: 21 });
+  var sameQ = FX.pin(ov, { text: 'grew about the same', color: P.emerald, dx: 40, dy: -40, size: 21 });
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var r0 = stage.views[0].rect, r1 = stage.views[1].rect;
+    frame.setAttribute('y1', r1[1]); frame.setAttribute('y2', r1[1]);
+    // tags at the bottom-left of each view (top-left is the hip thruster's head, the header sits above)
+    tagH.g.setAttribute('transform', 'translate(28 ' + (r0[1] + r0[3] - 16) + ')');
+    tagQ.g.setAttribute('transform', 'translate(28 ' + (r1[1] + r1[3] - 16) + ')');
+    var gH = stage.project(HT.world('glute@R'), 0), gQ = stage.project(SQ.world('glute@L'), 1);
+    var gQL = stage.project(SQ.world('glute@L'), 1), gQR = stage.project(SQ.world('glute@R'), 1);
+    emgH.set(gH, FX.win(t, C.activity - 0.2, C.s4 - 0.3), t, 1.0);
+    emgQ.set(gQR, FX.win(t, C.thrust3 - 0.1, C.s4 - 0.3), t, 0.4);
+    underQ.set({ x: Math.max(26, gQL.x - 236), y: gQL.y - 36 }, FX.win(t, C.sensors + 0.6, C.thrust3 - 0.5));
+    quadQ.set(stage.project(SQ.world('quad@R'), 1), FX.win(t, C.thigh - 0.2, C.s5 - 0.3));
+    addQ.set(stage.project(SQ.world('adductor@L'), 1), FX.win(t, C.thigh, C.s5 - 0.3));
+    sameH.set(gH, FX.win(t, C.glutes5 - 0.4, END + 0.1));
+    sameQ.set(gQ, FX.win(t, C.glutes5 - 0.3, END + 0.1));
+  });
+  // group sizes appear on the view tags when each half is named
+  var nH = S.svg('text', { x: 0, y: 0, opacity: 0, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 700, 'font-size': 18, fill: '#C8372A' }, tagH.g); nH.textContent = 'n = 18';
+  nH.setAttribute('transform', 'translate(' + (tagH.w + 10) + ' 1)');
+  var nQ = S.svg('text', { x: 0, y: 0, opacity: 0, 'font-family': "'JetBrains Mono', monospace", 'font-weight': 700, 'font-size': 18, fill: P.cobalt }, tagQ.g); nQ.textContent = 'n = 16';
+  nQ.setAttribute('transform', 'translate(' + (tagQ.w + 10) + ' 1)');
+  tl.fromTo(nH, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, C.half1);
+  tl.fromTo(nQ, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, C.half2);
+  tl.fromTo([nH, nQ], { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.s3 - 0.3);
+
+  // ---- brand layer
+  var ui = S.svg('g', {}, ov);
+  function line(y, txt, o) {
+    o = o || {};
+    var g = S.svg('g', { opacity: 0 }, ui);
+    var e = S.svg('text', { x: o.x || 48, y: y, 'text-anchor': o.anchor || 'start', 'font-family': o.font || "'Inter', sans-serif", 'font-weight': o.weight || 600, 'font-size': o.size || 22, fill: o.fill || P.ink2 }, g);
+    e.textContent = txt; return g;
+  }
+  function inout(g, a, b) {
+    tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: true }, a);
+    tl.fromTo(g, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, b);
+  }
+  var title = G.titleCard(ui, { x: 48, y: 188, kicker: 'Hip thrust vs squat', title: 'More glow,\nmore growth?', size: 36, align: 'left' });
+  title.show(tl, 0.0); title.hide(tl, C.s2 - 0.15);
+  var nine = line(266, '9 weeks later: no extra glute growth', { fill: '#C8372A', weight: 800, size: 24, font: "'Outfit', sans-serif" });
+  inout(nine, C.nine - 0.1, C.s2 - 0.15);
+
+  var study = G.lowerThird(ui, { x: 40, y: 132, title: 'Plotkin et al. 2023', sub: '34 beginners · 9 weeks · equal sets', size: 28 });
+  study.show(tl, C.trial - 0.4);
+  var badge = G.evidenceBadge(ui, { x: 40, y: 212, grade: 'preliminary', label: 'One trial · n = 34 beginners', size: 19 });
+  badge.show(tl, C.beginners - 0.2);
+  var key = line(268, 'illustrative motion · colour = activity, not growth', { font: "'JetBrains Mono', monospace", weight: 500, size: 16 });
+  tl.fromTo(key, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: true }, C.same - 0.3);
+  [study, badge].forEach(function (x) { x.hide(tl, C.s3 - 0.3); });
+  tl.fromTo(key, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, C.s3 - 0.3);
+
+  var act = G.titleCard(ui, { x: 48, y: 188, kicker: 'First session', title: 'More glute activity\nin the hip thrust', size: 36, align: 'left' });
+  act.show(tl, C.s3 + 0.05); act.hide(tl, C.but - 0.2);
+  var semg = line(266, 'surface EMG: electrodes on the skin read the signal beneath', { font: "'JetBrains Mono', monospace", weight: 500, size: 16 });
+  inout(semg, C.sensors - 0.1, C.but - 0.2);
+
+  var bars = FX.bars(ui, { x: 70, y: 192, width: 590, rowH: 46, labelW: 262, max: 4.2, title: 'Extra growth with squats (MRI, cm²)',
+    rows: [ { label: 'Glutes', value: 0.08, text: '≈ 0 · about the same', color: P.emerald },
+            { label: 'Quads', value: 3.6, text: '+3.6', color: P.cobalt },
+            { label: 'Adductors (inner thigh)', value: 2.5, text: '+2.5', color: P.cobalt } ],
+    foot: 'Between-group difference · Plotkin et al. 2023 · n = 34' });
+  bars.show(tl, C.mri - 0.3, [C.glutes4 - 0.1, C.thigh - 0.15, C.thigh + 0.25]);
+  bars.hide(tl, C.s5 - 0.3);
+
+  var pay = G.titleCard(ui, { x: 48, y: 196, kicker: 'The takeaway', title: 'Glow is not growth', size: 44, align: 'left', accentLast: true });
+  pay.show(tl, C.s5 + 0.05); pay.hide(tl, END - 0.2);
+  var pl = line(262, 'Activity in one set didn\'t predict growth', { size: 22 });
+  inout(pl, C.predict - 0.2, END - 0.2);
+  var ul = S.svg('rect', { x: 48, y: 271, width: 0, height: 4, rx: 2, fill: P.emerald }, ui);          // underline on "grew"
+  tl.fromTo(ul, { attr: { width: 0 } }, { attr: { width: 430 }, duration: 0.5, ease: 'power2.out', immediateRender: true }, C.grew5 - 0.05);
+  tl.fromTo(ul, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, END - 0.2);
+
+  var endBg = S.svg('rect', { x: 0, y: 0, width: 720, height: 1280, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.5, immediateRender: true }, END - 0.1);
+  var endc = G.endCard(ui, { x: 100, y: 330, width: 520, lines: ['Hip thrust: more glute activity', 'Glutes grew about the same', 'Squats: more quads, adductors'],
+    note: 'General education, not medical advice. One 9-week trial in beginners.' });
+  endc.show(tl, END, 0.32);
+  var logo = S.svg('g', { opacity: 0 }, ui);
+  G.logo(logo, { variant: 'lockup', size: 34, x: 236, y: 690 });
+  tl.fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, END + 1.2);
+  var src = G.citation(ui, { x: 360, y: 760, align: 'center', text: 'Plotkin DL et al. Front Physiol 2023;14:1279170', size: 14 });
+  src.show(tl, END + 1.4);
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

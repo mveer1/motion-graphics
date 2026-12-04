@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>What happens when you type a URL</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/editorial-light.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Project styles. Single format (landscape 1280x720): positions are px on that frame, sizes use --u. */
+    #root { background: var(--c-paper); }
+    #bg { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; opacity: 0.55;
+      background-image: radial-gradient(var(--c-rule) 1.3px, transparent 1.6px); background-size: 38px 38px; }
+    .st-scene { background: transparent; }
+    .abs { position: absolute; }
+
+    /* ---------- HUD: address bar and the millisecond counter */
+    #hud { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+    #bar { position: absolute; left: 64px; top: 52px; width: 580px; height: 58px; box-sizing: border-box; border-radius: 14px;
+      border: 3px solid var(--c-ink); background: #fff; display: flex; align-items: center; padding: 0 18px;
+      font: 600 calc(var(--u) * 3.4) / 1 var(--font-mono); color: var(--c-ink); white-space: nowrap; }
+    #bar .scheme { color: var(--c-ink-2); margin-right: 10px; font-weight: 500; }
+    #barAns { color: var(--c-accent-2); margin-left: 14px; font-weight: 700; }
+    #key { position: absolute; right: 12px; top: 50%; width: 46px; height: 36px; margin-top: -18px; box-sizing: border-box; border-radius: 8px;
+      border: 2.5px solid var(--c-ink); background: var(--c-paper-2); display: flex; align-items: center; justify-content: center;
+      font: 700 calc(var(--u) * 3.4) / 1 var(--font-text); }
+    #ctrBox { position: absolute; right: var(--safe-right); top: 40px; width: 300px; text-align: right; }
+    #ctrLab { font: 600 calc(var(--u) * 3) / 1.1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-ink-2); }
+    #ctrVal { margin-top: 4px; font: 700 calc(var(--u) * 7.4) / 1 var(--font-mono); color: var(--c-accent); }
+    #ctrVal .st-odo { display: inline-flex; align-items: baseline; justify-content: flex-end; }
+    #ctrVal .st-odo-affix { font-size: 0.5em; margin-left: 0.15em; color: var(--c-ink-2); }
+    #sum, #sum2 { position: absolute; left: 662px; top: 80px; width: 250px; text-align: right;
+      font: 600 calc(var(--u) * 2.7) / 1.1 var(--font-mono); color: var(--c-ink); }
+    #sumsrc { position: absolute; left: var(--safe-left); width: 690px; top: 170px; text-align: left;
+      font: 500 calc(var(--u) * 3) / 1.2 var(--font-text); color: var(--c-ink-2); }
+
+    /* ---------- s1 hook */
+    #kick1 { position: absolute; left: var(--safe-left); top: var(--safe-top); }
+    #hook { position: absolute; left: var(--safe-left); right: var(--safe-right); top: 112px; }
+    #hook .st-hl { font-size: calc(var(--u) * 9.4); }
+    #ghost { position: absolute; inset: 0; }
+    .gbox { position: absolute; box-sizing: border-box; border: 3px dashed rgba(91,83,71,0.4); border-radius: 16px; }
+    .gwire { position: absolute; height: 0; border-top: 3px dashed rgba(91,83,71,0.4); transform-origin: 0 0; }
+    .gdig { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--c-accent); color: var(--c-paper);
+      display: flex; align-items: center; justify-content: center; font: 700 calc(var(--u) * 3.4) / 1 var(--font-text); }
+
+    /* ---------- s2 names and numbers */
+    .tile { position: absolute; box-sizing: border-box; height: 92px; border-radius: 16px; border: 3px solid var(--c-ink); background: #fff;
+      display: flex; align-items: center; justify-content: center; font: 600 calc(var(--u) * 4.4) / 1 var(--font-mono); color: var(--c-ink); }
+    #nameTile { left: 90px; top: 252px; width: 400px; }
+    #numTile { left: 790px; top: 252px; width: 400px; border-color: var(--c-info); }
+    #numTile .ph { position: absolute; color: var(--c-rule); letter-spacing: 0.1em; }
+    #numText { position: relative; color: var(--c-info); }
+    #arrow { position: absolute; left: 0; top: 0; }
+    #qBadge { position: absolute; left: 616px; top: 275px; width: 48px; height: 48px; border-radius: 50%; background: var(--c-accent); color: var(--c-paper);
+      display: flex; align-items: center; justify-content: center; font: 700 calc(var(--u) * 4.4) / 1 var(--font-text); }
+    #dnsLab { position: absolute; left: 470px; width: 340px; top: 336px; text-align: center; font: 500 calc(var(--u) * 3) / 1.25 var(--font-text); color: var(--c-ink-2); }
+    #dnsLab b { display: block; font: 700 calc(var(--u) * 3.8) / 1.2 var(--font-text); color: var(--c-ink); }
+    .stile { position: absolute; top: 428px; width: 176px; height: 74px; box-sizing: border-box; border-radius: 12px; border: 2.5px solid var(--c-ink);
+      background: var(--c-paper-2); font: 600 calc(var(--u) * 3) / 1 var(--font-mono); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .stile i { display: block; width: 90px; height: 6px; border-radius: 3px; background: var(--c-rule); }
+    .stile.on { border-color: var(--c-accent-2); }
+    #qHop { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--c-accent); color: var(--c-paper);
+      display: flex; align-items: center; justify-content: center; font: 700 calc(var(--u) * 3.6) / 1 var(--font-text); }
+    #noOne { position: absolute; left: var(--safe-left); right: var(--safe-right); top: 520px; text-align: center; font: 700 calc(var(--u) * 3.8) / 1.2 var(--font-text); color: var(--c-ink); }
+    #ipCard { position: absolute; left: 290px; top: 170px; width: 700px; height: 300px; box-sizing: border-box; border-radius: 22px; border: 3px solid var(--c-info);
+      background: #fff; padding: 36px 44px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    #ipCard h2 { margin: 0; font: 700 calc(var(--u) * 9) / 1 var(--font-display); color: var(--c-info); }
+    #ipCard p { margin: 0; font: 500 calc(var(--u) * 4.2) / 1.25 var(--font-text); color: var(--c-ink); }
+    #ipCard p.sub { font-size: calc(var(--u) * 3.6); color: var(--c-ink-2); }
+
+    /* ---------- the chain (walk) */
+    #stageAll { position: absolute; inset: 0; z-index: 3; }
+    #walk, #memWrap, #pkts { position: absolute; inset: 0; }
+    #wires { position: absolute; left: 0; top: 0; overflow: visible; }
+    .wire { fill: none; stroke: var(--c-rule); stroke-width: 5; stroke-linecap: round; }
+    .node { position: absolute; }
+    .nbox { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border-radius: 18px; border: 3.5px solid var(--c-ink);
+      background: var(--c-paper-2); display: flex; align-items: center; justify-content: center; color: var(--c-ink); }
+    .nbox svg { width: 62%; height: 62%; overflow: visible; }
+    .nbox .ink { fill: none; stroke: var(--c-ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+    .nbox .gold { fill: var(--c-accent-3); }
+    .nbox .glyph { font: 700 calc(var(--u) * 9) / 1 var(--font-mono); }
+    .nbox .glyph.sm { font-size: calc(var(--u) * 5.6); }
+    .nname { position: absolute; font: 700 calc(var(--u) * 3.6) / 1.15 var(--font-text); color: var(--c-ink); white-space: nowrap; }
+    .ndesc { position: absolute; font: 500 calc(var(--u) * 3) / 1.2 var(--font-text); color: var(--c-ink-2); }
+    .below .nname, .below .ndesc { text-align: center; width: 260px; }
+    .right .nname { left: 150px; top: 6px; }
+    .right .ndesc { left: 150px; top: 38px; width: 290px; }
+    #nLaptop .nname, #nLaptop .ndesc { left: -70px; }
+    #nResolver .nname, #nResolver .ndesc { left: -65px; }
+    .chev { position: absolute; font: 700 calc(var(--u) * 3) / 1 var(--font-text); color: var(--c-ink-2); white-space: nowrap; }
+    .badge { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--c-accent); color: var(--c-paper);
+      display: flex; align-items: center; justify-content: center; font: 700 calc(var(--u) * 3) / 1 var(--font-text); z-index: 2; }
+    .mstag { position: absolute; margin: -16px 0 0 -48px; width: 96px; text-align: center; font: 700 calc(var(--u) * 3.2) / 1 var(--font-mono); color: var(--c-accent); }
+    .skip { position: absolute; padding: 2px 10px; border-radius: 999px; background: var(--c-ink-2); color: var(--c-paper); font: 600 calc(var(--u) * 2.9) / 1.3 var(--font-text); white-space: nowrap; }
+    .pill { position: absolute; left: 0; top: 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap; z-index: 6;
+      font: 600 calc(var(--u) * 2.9) / 1.2 var(--font-mono); box-shadow: 0 3px 10px rgba(30,27,22,0.18); }
+    .pill.q { background: var(--c-info); color: #fff; }
+    .pill.a { background: var(--c-accent-3); color: var(--c-ink); }
+    #dlg { position: absolute; left: var(--safe-left); top: 121px; width: 690px; z-index: 6; }
+    #dlg > span { font: 600 calc(var(--u) * 3.7) / 1.25 var(--font-text); color: var(--c-ink); padding-left: 14px; border-left: 5px solid var(--c-info); }
+    #prog { position: absolute; left: 64px; top: 121px; width: 690px; z-index: 6; }
+    #prog .st-prog-caption { font-size: calc(var(--u) * 3.7); text-align: left; }
+    #prog .st-prog-caption span { left: 0; transform: none; }
+    #prog .st-prog-ui { align-items: flex-start; }
+
+    /* ---------- the resolver's memory */
+    #mem { position: absolute; left: 236px; top: 440px; width: 528px; z-index: 4; }
+    #memTitle { position: absolute; left: 0; top: 0; font: 600 calc(var(--u) * 3) / 1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-ink-2); white-space: nowrap; }
+    .note { position: absolute; top: 28px; width: 168px; height: 88px; box-sizing: border-box; border-radius: 10px; border: 2.5px solid var(--c-ink); background: #fffdf6; padding: 6px 8px; }
+    .note .nh { font: 700 calc(var(--u) * 2.8) / 1.1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-2); }
+    .note .nb { margin-top: 3px; font: 600 calc(var(--u) * 2.9) / 1.15 var(--font-text); color: var(--c-ink); }
+    .note .nb.mono { font-family: var(--font-mono); font-size: calc(var(--u) * 2.6); letter-spacing: -0.02em; }
+    .note .ring { position: absolute; right: 6px; top: 4px; width: 30px; height: 30px; }
+    .ring .rtrack { fill: none; stroke: var(--c-rule); stroke-width: 4; }
+    .ring .rfg { fill: none; stroke: var(--c-accent-3); stroke-width: 4.5; stroke-linecap: round; }
+    .ttlLab { position: absolute; top: 124px; width: 168px; text-align: center; font: 700 calc(var(--u) * 3.4) / 1 var(--font-text); color: var(--c-ink); }
+    #clock { position: absolute; left: 0; top: 0; width: 528px; text-align: right; font: 700 calc(var(--u) * 3) / 1 var(--font-mono); color: var(--c-accent); }
+    .fresh { position: absolute; top: 102px; padding: 1px 9px; border-radius: 999px; background: var(--c-accent-2); color: var(--c-paper); font: 600 calc(var(--u) * 2.8) / 1.3 var(--font-text); white-space: nowrap; }
+    #lapNote { position: absolute; left: 66px; top: 440px; width: 160px; height: 56px; box-sizing: border-box; border-radius: 10px; border: 2.5px solid var(--c-accent-2);
+      background: #fffdf6; padding: 6px 8px; z-index: 4; }
+    #lapNote .nh { font: 700 calc(var(--u) * 2.8) / 1.1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-2); }
+    #lapNote .nb { margin-top: 3px; font: 600 calc(var(--u) * 2.8) / 1.15 var(--font-mono); color: var(--c-ink); }
+
+    /* ---------- s6 why 20 ms */
+    .h2 { position: absolute; left: var(--safe-left); top: 122px; margin: 0; font: 700 calc(var(--u) * 7) / 1.05 var(--font-display); color: var(--c-ink); }
+    #h6 { left: var(--safe-left); }
+    .sbox { position: absolute; top: 205px; width: 190px; height: 64px; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--c-ink); background: var(--c-paper-2);
+      display: flex; align-items: center; justify-content: center; font: 700 calc(var(--u) * 3.4) / 1 var(--font-text); }
+    #loop { position: absolute; left: 0; top: 0; overflow: visible; }
+    .loopLab { position: absolute; font: 700 calc(var(--u) * 3) / 1 var(--font-text); color: var(--c-info); }
+    #formula { position: absolute; left: 64px; right: 64px; top: 292px; text-align: center; font: 600 calc(var(--u) * 3.6) / 1.2 var(--font-mono); color: var(--c-ink); }
+    #slider { position: absolute; left: 190px; width: 900px; top: 340px; }
+    #slider .st-slider-label { font-size: calc(var(--u) * 3); }
+    #slider .st-slider-in { font-size: calc(var(--u) * 4.4); }
+    #slider .st-slider-out { font-size: calc(var(--u) * 8.4); }
+    #slider .st-slider-track { height: calc(var(--u) * 1.4); }
+    #slider .st-slider-caveat { font-size: calc(var(--u) * 3); }
+    #farTag { position: absolute; left: 700px; right: 64px; top: 114px; text-align: right; font: 600 calc(var(--u) * 3.4) / 1.2 var(--font-text); color: var(--c-ink); }
+    #farTag b { color: var(--c-accent); font-family: var(--font-mono); }
+
+    /* ---------- s7 time to live */
+    #ttlTile { position: absolute; left: 560px; top: 196px; width: 160px; height: 72px; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--c-accent-3);
+      background: #fff; display: flex; align-items: center; justify-content: center; font: 700 calc(var(--u) * 4.6) / 1 var(--font-mono); color: var(--c-ink); }
+    #ttlCard { position: absolute; left: 250px; top: 186px; width: 780px; height: 100px; box-sizing: border-box; border-radius: 18px; border: 3px solid var(--c-accent-3);
+      background: #fff; padding: 14px 28px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    #ttlCard h3 { margin: 0; font: 700 calc(var(--u) * 5.6) / 1 var(--font-display); color: var(--c-ink); }
+    #ttlCard p { margin: 0; font: 500 calc(var(--u) * 3.6) / 1.2 var(--font-text); color: var(--c-ink-2); }
+
+    /* ---------- s10 payoff */
+    #claim { position: absolute; left: 150px; top: 150px; margin: 0; display: inline-block; white-space: nowrap; font: 700 calc(var(--u) * 5.4) / 1.1 var(--font-text); --c-strike: var(--c-negative); }
+    #fix { position: absolute; left: 150px; top: 238px; margin: 0; white-space: nowrap; font: 800 calc(var(--u) * 6.2) / 1.1 var(--font-text); color: var(--c-info); }
+    #ledger { position: absolute; left: 220px; width: 840px; top: 316px; }
+    .row { display: flex; align-items: baseline; justify-content: space-between; height: 56px; border-bottom: 2.5px solid var(--c-rule); font: 600 calc(var(--u) * 3.8) / 1 var(--font-text); color: var(--c-ink); }
+    .row b { font: 700 calc(var(--u) * 5) / 1 var(--font-mono); color: var(--c-accent); }
+    .row.z b { color: var(--c-accent-2); }
+    #remember { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font: 600 calc(var(--u) * 3.6) / 1.2 var(--font-text); color: var(--c-ink-2); }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="112.45">
+
+  <div id="bg"></div>
+
+  <!-- s1: the hook -->
+  <section class="st-scene" id="s1">
+    <div class="st-kicker" id="kick1">DNS lookup</div>
+    <div id="hook"></div>
+    <div id="ghost"></div>
+  </section>
+
+  <!-- s2: names and numbers -->
+  <section class="st-scene" id="s2a">
+    <div class="tile" id="nameTile">www.example.com</div>
+    <div class="tile" id="numTile"><span class="ph" id="numPh">? . ? . ? . ?</span><span id="numText">104.20.23.154</span></div>
+    <svg id="arrow" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
+      <path id="arrowLine" d="M498 298 L784 298" fill="none" stroke="#1e1b16" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <path id="arrowHead" d="M766 280 L788 298 L766 316" fill="none" stroke="#1e1b16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div id="qBadge">?</div>
+    <div id="dnsLab"><b>DNS lookup</b>a name becomes a number</div>
+    <div id="srvRow"></div>
+    <div id="noOne">No one server holds them all</div>
+  </section>
+  <section class="st-scene" id="s2b">
+    <div id="ipCard">
+      <h2>IP address</h2>
+      <p>The number computers connect to</p>
+      <p class="sub" id="ipSub">Names are for people.</p>
+    </div>
+  </section>
+
+  <!-- the walk: chain, packets, dialogue; and the resolver's memory -->
+  <div id="stageAll">
+    <div id="walk">
+      <svg id="wires" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+      <div id="prog"></div>
+      <div id="dlg"></div>
+      <div id="sum">19 + 20 + 27 + 21</div>
+      <div id="sum2">19 + 21</div>
+      <div id="sumsrc">Median of 12 queries per stop, one laptop, 29 Nov 2026</div>
+      <div id="pkts"></div>
+    </div>
+    <div id="memWrap">
+      <div id="mem">
+        <div id="memTitle">Resolver's memory</div>
+        <div id="clock">timer <span id="clkN">300</span> s</div>
+      </div>
+      <div id="lapNote"><div class="nh">Laptop</div><div class="nb">104.20.23.154</div></div>
+    </div>
+  </div>
+
+  <!-- s6: why about 20 ms each -->
+  <section class="st-scene" id="s6">
+    <h2 class="h2" id="h6">Why about 20 ms each?</h2>
+    <div class="sbox" id="boxA" style="left:300px">Resolver</div>
+    <div class="sbox" id="boxB" style="left:790px">Server</div>
+    <svg id="loop" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
+      <path id="loopOut" d="M500 225 L776 225" fill="none" stroke="#2d5b8c" stroke-width="5" stroke-linecap="round"/>
+      <path id="loopOutH" d="M760 211 L780 225 L760 239" fill="none" stroke="#2d5b8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="loopBack" d="M780 252 L504 252" fill="none" stroke="#b8432a" stroke-width="5" stroke-linecap="round"/>
+      <path id="loopBackH" d="M520 238 L500 252 L520 266" fill="none" stroke="#b8432a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="loopLab" id="labThere" style="left:606px; top:190px">there</div>
+    <div class="loopLab" id="labBack" style="left:606px; top:258px; color:#b8432a">back</div>
+    <div id="formula">round trip &ge; 2 &times; distance &divide; 200 km per ms</div>
+    <div id="slider"></div>
+    <div id="farTag">A far root server, measured: <b>120 ms</b> for the same question</div>
+  </section>
+
+  <!-- s7: time to live -->
+  <section class="st-scene" id="s7">
+    <h2 class="h2" id="h7">The slow way is rare</h2>
+    <div id="ttlTile">TTL</div>
+  </section>
+  <section class="st-scene" id="s7b">
+    <h2 class="h2" id="h7b" style="color:var(--c-accent)">The slow way is rare</h2>
+    <div id="ttlCard"><h3>Time to live</h3><p>How long an answer may be reused</p></div>
+  </section>
+
+  <!-- s10: the payoff -->
+  <section class="st-scene" id="s10">
+    <p id="claim">Every lookup starts at the root.</p>
+    <p id="fix">At most once every two days.</p>
+    <div id="ledger">
+      <div class="row"><span>First time, nothing remembered</span><b>87 ms</b></div>
+      <div class="row"><span>Address remembered</span><b>19 ms</b></div>
+      <div class="row z"><span>Computer remembers</span><b>0 ms</b></div>
+      <div class="row"><span>Address expired</span><b>40 ms</b></div>
+    </div>
+    <div id="remember">remembered, until the timer runs out</div>
+  </section>
+
+  <!-- HUD: persistent address bar and counter -->
+  <div id="hud">
+    <div id="bar"><span id="barText">www.example.com</span><span id="barAns">&rarr; 104.20.23.154</span><div id="key">&crarr;</div></div>
+    <div id="ctrBox"><div id="ctrLab">network time</div><div id="ctrVal"></div></div>
+  </div>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-film.js"></script>
+<script src="_studio/studio-explain.js"></script>
+<script src="words.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  var C = S.comp, TY = S.type, D = S.draw, FX = S.fx, G = window.gsap;
+  var SC = window.STUDIO_TIMELINE.scenes;
+  var FILM = f.duration || 112.45;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Cue time: the start of the nth spoken `phrase` inside scene `sc`, plus `off`.
+  function T(sc, phrase, off, nth) {
+    var hits = S.cues.findAll(phrase, S.cues.words()).filter(function (h) { return h.scene === sc; });
+    var h = hits[(nth || 1) - 1];
+    if (!h) throw new Error('cue not found: ' + sc + ' "' + phrase + '"');
+    return h.start + (off || 0);
+  }
+  function TE(sc, phrase, off, nth) {
+    var hits = S.cues.findAll(phrase, S.cues.words()).filter(function (h) { return h.scene === sc; });
+    var h = hits[(nth || 1) - 1];
+    if (!h) throw new Error('cue not found: ' + sc + ' "' + phrase + '"');
+    return h.end + (off || 0);
+  }
+
+  var INK = S.token('--c-ink', '#1e1b16'), RULE = S.token('--c-rule', '#cfc5b3'), PAPER2 = S.token('--c-paper-2', '#ebe3d4');
+  var INFO = S.token('--c-info', '#2d5b8c'), ACC = S.token('--c-accent', '#b8432a'), GOLD = S.token('--c-accent-3', '#d9a441');
+  var GREEN = S.token('--c-accent-2', '#2f5d50');
+
+  // ======================================================================== build all DOM first
+  var walk = $('walk'), wires = $('wires'), pkts = $('pkts'), mem = $('mem');
+
+  // --- wires (resolver fans out to the three servers) ---
+  var WIRE = { w1: [200, 292, 375, 292], w2: [505, 292, 765, 170], w3: [505, 292, 765, 292], w4: [505, 292, 765, 414] };
+  Object.keys(WIRE).forEach(function (k) {
+    var w = WIRE[k];
+    S.svg('path', { id: k, 'class': 'wire', d: 'M' + w[0] + ' ' + w[1] + ' L' + w[2] + ' ' + w[3] }, wires);
+  });
+
+  // --- nodes ---
+  var ICON = {
+    laptop: '<svg viewBox="0 0 80 60"><rect x="14" y="6" width="52" height="34" rx="4" class="ink"/><path d="M4 52 H76 L68 40 H12 Z" class="ink gold"/></svg>',
+    hub: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="9" class="ink gold"/><circle cx="10" cy="12" r="5" class="ink"/><circle cx="54" cy="12" r="5" class="ink"/><circle cx="32" cy="57" r="5" class="ink"/><path class="ink" d="M14 16 L25 26 M50 16 L39 26 M32 41 V52"/></svg>',
+    root: '<span class="glyph">.</span>',
+    tld: '<span class="glyph sm">.com</span>',
+    rack: '<svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="14" rx="3" class="ink"/><rect x="8" y="25" width="48" height="14" rx="3" class="ink"/><rect x="8" y="44" width="48" height="14" rx="3" class="ink gold"/><circle cx="17" cy="13" r="2" class="ink"/><circle cx="17" cy="32" r="2" class="ink"/><circle cx="17" cy="51" r="2" class="ink"/></svg>'
+  };
+  var NODE = {
+    laptop:   { id: 'nLaptop',   cx: 140, cy: 292, w: 120, h: 96,  side: 'below', icon: ICON.laptop, name: 'Your laptop', desc: 'asks once' },
+    resolver: { id: 'nResolver', cx: 440, cy: 292, w: 130, h: 130, side: 'below', icon: ICON.hub, name: 'Resolver', desc: 'does the legwork' },
+    root:     { id: 'nRoot',     cx: 830, cy: 170, w: 130, h: 92,  side: 'right', icon: ICON.root, name: 'Root server', desc: 'knows who runs .com' },
+    tld:      { id: 'nTld',      cx: 830, cy: 292, w: 130, h: 92,  side: 'right', icon: ICON.tld, name: '.com server', desc: 'knows who runs example.com' },
+    auth:     { id: 'nAuth',     cx: 830, cy: 414, w: 130, h: 92,  side: 'right', icon: ICON.rack, name: "example.com's server", desc: 'holds the number' }
+  };
+  var N = {};
+  Object.keys(NODE).forEach(function (k) {
+    var d = NODE[k];
+    var el = S.el('div', 'node ' + d.side, null, walk);
+    el.id = d.id;
+    el.style.left = (d.cx - d.w / 2) + 'px'; el.style.top = (d.cy - d.h / 2) + 'px';
+    el.style.width = d.w + 'px'; el.style.height = d.h + 'px';
+    var box = S.el('div', 'nbox', null, el); box.innerHTML = d.icon;
+    var nm = S.el('div', 'nname', d.name, el), ds = S.el('div', 'ndesc', d.desc, el);
+    if (d.side === 'below') { nm.style.top = (d.h + 10) + 'px'; ds.style.top = (d.h + 42) + 'px'; }
+    N[k] = { el: el, box: box, nm: nm, ds: ds, d: d };
+  });
+  // the "points to" chevrons between the stacked servers
+  var chev1 = S.el('div', 'chev', '▾ points to', walk); chev1.style.left = '796px'; chev1.style.top = '220px';
+  var chev2 = S.el('div', 'chev', '▾ points to', walk); chev2.style.left = '796px'; chev2.style.top = '342px';
+
+  // --- stop badges and millisecond tags ---
+  var BADGE = { b1: [288, 292, '1'], b2: [635, 231, '2'], b3: [635, 292, '3'], b4: [635, 353, '4'] };
+  var B = {};
+  Object.keys(BADGE).forEach(function (k) {
+    var b = S.el('div', 'badge', BADGE[k][2], walk); b.style.left = BADGE[k][0] + 'px'; b.style.top = BADGE[k][1] + 'px'; B[k] = b;
+  });
+  var TAGPOS = { t1: [288, 256, '+19 ms'], t2: [588, 210, '+20 ms'], t3: [635, 326, '+27 ms'], t4: [588, 376, '+21 ms'] };
+  var TG = {};
+  Object.keys(TAGPOS).forEach(function (k) {
+    var g = S.el('div', 'mstag', TAGPOS[k][2], walk); g.style.left = TAGPOS[k][0] + 'px'; g.style.top = TAGPOS[k][1] + 'px'; TG[k] = g;
+  });
+  // "skipped" tags
+  var SKIP = {};
+  [['root', 'skipped', 830, 158], ['tld', 'skipped', 830, 280], ['auth', 'skipped', 830, 402]].forEach(function (a) {
+    var s = S.el('div', 'skip', a[1], walk); s.style.left = (a[2] - 36) + 'px'; s.style.top = a[3] + 'px'; SKIP[a[0]] = s;
+  });
+  // the "ms" tags for the second run (s9)
+  var TG9a = S.el('div', 'mstag', '+19 ms', walk); TG9a.style.left = '288px'; TG9a.style.top = '256px';
+  var TG9b = S.el('div', 'mstag', '+21 ms', walk); TG9b.style.left = '588px'; TG9b.style.top = '376px';
+
+  // --- packets (one pill per leg, so every move is a seek-safe tween) ---
+  function pill(text, kind) {
+    var p = S.el('div', 'pill ' + kind, text, pkts);
+    G.set(p, { xPercent: -50, yPercent: -50, x: 0, y: 0, autoAlpha: 0 });
+    return p;
+  }
+  function leg(p, a, b, at, dur, o) {
+    o = o || {};
+    tl.fromTo(p, { x: a[0], y: a[1] }, { x: b[0], y: b[1], duration: dur, ease: o.ease || 'power2.inOut', immediateRender: true }, at);
+    tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14, ease: 'none', immediateRender: true }, at);
+    if (!o.hold) tl.fromTo(p, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.16, ease: 'none', immediateRender: false }, at + dur - 0.02);
+    return at + dur;
+  }
+  var P = {
+    q1: pill('www.example.com?', 'q'), q2: pill('www.example.com?', 'q'), q3: pill('www.example.com?', 'q'), q4: pill('www.example.com?', 'q'),
+    a2: pill('.com servers', 'a'), a3: pill("example.com's servers", 'a'), a4: pill('104.20.23.154', 'a'), a5: pill('104.20.23.154', 'a'),
+    c1: pill('www.example.com?', 'q'), c2: pill('104.20.23.154', 'a'),
+    d1: pill('www.example.com?', 'q'), d2: pill('www.example.com?', 'q'), d3: pill('104.20.23.154', 'a'), d4: pill('104.20.23.154', 'a')
+  };
+  var PT = { lap: [205, 292], res: [378, 292], resR: [508, 292], root: [762, 170], tld: [762, 292], auth: [762, 414], bar: [330, 82] };
+
+  // --- the resolver's memory: three notes with timer rings ---
+  var CIRC = 2 * Math.PI * 14;
+  function mkNote(i, head, body, mono) {
+    var n = S.el('div', 'note', null, mem); n.style.left = (i * 180) + 'px';
+    S.el('div', 'nh', head, n); S.el('div', 'nb' + (mono ? ' mono' : ''), body, n);
+    var svg = S.svg('svg', { 'class': 'ring', viewBox: '0 0 36 36', width: 30, height: 30 }, n);
+    S.svg('circle', { cx: 18, cy: 18, r: 14, 'class': 'rtrack' }, svg);
+    var fg = S.svg('circle', { cx: 18, cy: 18, r: 14, 'class': 'rfg', transform: 'rotate(-90 18 18)' }, svg);
+    fg.style.strokeDasharray = String(CIRC); fg.style.strokeDashoffset = '0';
+    var lab = S.el('div', 'ttlLab', i < 2 ? '2 days' : '5 min', mem); lab.style.left = (i * 180) + 'px';
+    return { el: n, fg: fg, lab: lab };
+  }
+  var NOTE = [mkNote(0, 'Root says', '.com servers', false), mkNote(1, '.com says', "example.com's servers", false), mkNote(2, 'Answer', '104.20.23.154', true)];
+  var FRESH = [0, 1].map(function (i) { var x = S.el('div', 'fresh', 'still fresh', mem); x.style.left = (i * 180 + 14) + 'px'; return x; });
+
+  // --- the ghost chain of the hook ---
+  var ghost = $('ghost'), GH = [];
+  Object.keys(NODE).forEach(function (k) {
+    var d = NODE[k], g = S.el('div', 'gbox', null, ghost);
+    g.style.left = (d.cx - d.w / 2) + 'px'; g.style.top = (d.cy - d.h / 2) + 'px'; g.style.width = d.w + 'px'; g.style.height = d.h + 'px'; GH.push(g);
+  });
+  var GDIG = [];
+  ['resolver', 'root', 'tld', 'auth'].forEach(function (k, i) {
+    var d = NODE[k], g = S.el('div', 'gdig', String(i + 1), ghost); g.style.left = d.cx + 'px'; g.style.top = (d.cy + d.h / 2 + 24) + 'px'; GDIG.push(g);
+  });
+  function gwire(x1, y1, x2, y2) {
+    var g = S.el('div', 'gwire', null, ghost); var dx = x2 - x1, dy = y2 - y1;
+    g.style.left = x1 + 'px'; g.style.top = y1 + 'px'; g.style.width = Math.sqrt(dx * dx + dy * dy) + 'px';
+    G.set(g, { rotation: Math.atan2(dy, dx) * 180 / Math.PI, transformOrigin: '0 0' }); GH.push(g);
+  }
+  gwire(200, 292, 375, 292); gwire(505, 292, 765, 170); gwire(505, 292, 765, 292); gwire(505, 292, 765, 414);
+
+  // --- s2 server tiles ---
+  var NAMES = ['bank.example', 'news.example', 'shop.example', 'maps.example', 'mail.example', 'cats.example'];
+  var ST = NAMES.map(function (n, i) {
+    var t = S.el('div', 'stile', null, $('srvRow')); t.style.left = (85 + i * 190) + 'px';
+    S.el('span', null, n, t); S.el('i', null, null, t); return t;
+  });
+  var qHop = S.el('div', null, '?', $('srvRow')); qHop.id = 'qHop'; qHop.style.top = '408px';
+
+  // --- split text for typing ---
+  var barChars = TY.split('#barText', { type: 'chars' });
+  var numChars = TY.split('#numText', { type: 'chars' });
+
+  // --- components ---
+  var ctr = TY.counterRoll('#ctrVal', { value: 0, digits: 1, group: '', suffix: ' ms' });
+  var hook = C.headline('#hook', { text: 'Where is example.com?' }, { preset: 'build' });
+  var prog = C.progression('#prog', {
+    items: ['#nRoot', '#nTld', '#nAuth'],
+    steps: [
+      { focus: [], caption: 'The resolver walks a chain of servers' },
+      { focus: 0, caption: 'Root server: knows who runs .com' },
+      { focus: 1, caption: '.com server: knows who runs example.com' },
+      { focus: 2, caption: "example.com's server: holds the number" },
+      { focus: [0, 1, 2], caption: 'Four stops, in order' }
+    ]
+  }, { scale: 1, dim: 0.3, tracker: false });
+  var copy = C.copySlot('#dlg', [
+    'Laptop → resolver: Where is www.example.com?',          // 0
+    "Resolver: I don't know yet.",                                 // 1
+    'Resolver → root server: Who runs .com?',                 // 2
+    'Resolver → .com server: Who runs example.com?',          // 3
+    "Resolver → example.com's server: What's the number?",    // 4
+    'Resolver: From memory: 104.20.23.154.',                       // 5
+    'Laptop: Already noted. No trip.',                             // 6
+    'Resolver: The address note expired.',                         // 7
+    'Resolver: Root and .com notes are fresh. Skip them.'          // 8
+  ]);
+  var slider = C.slider('#slider', {
+    min: 0, max: 4000, value: 0, step: 100,
+    map: function (v) { return v / 100; },                         // round trip (ms) = 2 x km / 200 km per ms
+    input: { label: 'Distance to server', suffix: ' km' },
+    output: { label: 'Fastest round trip', suffix: ' ms' },
+    caveat: 'Straight fibre; real routes are longer'
+  });
+
+  // ======================================================================== initial states
+  G.set('#bar', { x: 151, y: 248, scale: 1.5, transformOrigin: '0 0' });
+  G.set('#barAns', { autoAlpha: 0 });
+  G.set('#mem', { transformOrigin: '0 0' });
+  G.set(['#sum', '#sum2', '#sumsrc', '#wires', '#memWrap', '#lapNote'], { autoAlpha: 0 });
+  var nodeKids = [];
+  Object.keys(N).forEach(function (k) { nodeKids = nodeKids.concat([N[k].box, N[k].nm, N[k].ds]); });
+  G.set(nodeKids, { autoAlpha: 0 });
+  G.set([chev1, chev2], { autoAlpha: 0 });
+  G.set(Object.keys(B).map(function (k) { return B[k]; }).concat(Object.keys(TG).map(function (k) { return TG[k]; }), [TG9a, TG9b], Object.keys(SKIP).map(function (k) { return SKIP[k]; })), { autoAlpha: 0 });
+  G.set(NOTE.map(function (n) { return n.el; }).concat(NOTE.map(function (n) { return n.lab; }), FRESH, ['#clock']), { autoAlpha: 0 });
+  G.set(['#ctrBox', '#kick1', '#ghost'], { autoAlpha: 0 });
+  G.set(['#qBadge', '#dnsLab', '#noOne', '#arrow', '#ipSub', '#ttlTile'], { autoAlpha: 0 });
+  G.set(ST.concat([qHop]), { autoAlpha: 0 });
+  G.set(['#h6', '#boxA', '#boxB', '#loop', '#labThere', '#labBack', '#formula', '#farTag', '#h7'], { autoAlpha: 0 });
+  G.set(['#ledger', '#remember'], { autoAlpha: 0 });
+  G.set(['#nameTile', '#numTile'], { autoAlpha: 0 });
+  G.set(['#key'], { autoAlpha: 1 });
+  G.set(GH.concat(GDIG), { autoAlpha: 0 });
+
+  var OP = {};   // current opacity per node, so every dim tween has an explicit start value
+  function nodeKidsOf(k) { return [N[k].box, N[k].nm, N[k].ds]; }
+  function show(k, at, o) {            // reveal a node's box (and optionally its labels)
+    o = o || {};
+    tl.fromTo(N[k].box, { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(1.7)', immediateRender: true }, at);
+    OP[k] = 1;
+  }
+  function label(k, at, both) {
+    var els = both ? [N[k].nm, N[k].ds] : [N[k].nm];
+    tl.fromTo(els, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: 0.12, immediateRender: true }, at);
+  }
+  function dim(k, at, to, dur) {
+    var els = nodeKidsOf(k);
+    tl.fromTo(els, { opacity: OP[k] === undefined ? 1 : OP[k] }, { opacity: to, duration: dur || 0.35, ease: 'power1.inOut', immediateRender: false }, at);
+    OP[k] = to;
+  }
+  function lit(k, at) {
+    tl.fromTo(N[k].box, { borderColor: INK, backgroundColor: PAPER2, boxShadow: '0 0 0 0px rgba(45,91,140,0)' },
+      { borderColor: INFO, backgroundColor: '#ffffff', boxShadow: '0 0 0 9px rgba(45,91,140,0.22)', duration: 0.25, ease: 'power2.out', immediateRender: false }, at);
+  }
+  function unlit(k, at) {
+    tl.fromTo(N[k].box, { borderColor: INFO, backgroundColor: '#ffffff', boxShadow: '0 0 0 9px rgba(45,91,140,0.22)' },
+      { borderColor: INK, backgroundColor: PAPER2, boxShadow: '0 0 0 0px rgba(45,91,140,0)', duration: 0.3, ease: 'power2.inOut', immediateRender: false }, at);
+  }
+  function hot(w, at, off) {           // a wire carries a packet
+    tl.fromTo(w, { stroke: RULE }, { stroke: INFO, duration: 0.2, ease: 'none', immediateRender: false }, at);
+    tl.fromTo(w, { stroke: INFO }, { stroke: RULE, duration: 0.3, ease: 'none', immediateRender: false }, off);
+  }
+  function pop(el, at, o) {
+    o = o || {};
+    tl.fromTo(el, { autoAlpha: 0, scale: o.from || 0.6 }, { autoAlpha: 1, scale: 1, duration: o.dur || 0.35, ease: 'back.out(1.8)', immediateRender: true }, at);
+  }
+  function rise(el, at, o) {
+    o = o || {};
+    tl.fromTo(el, { autoAlpha: 0, y: o.y === undefined ? 10 : o.y }, { autoAlpha: 1, y: 0, duration: o.dur || 0.45, ease: 'power3.out', stagger: o.stagger || 0, immediateRender: true }, at);
+  }
+  function fade(el, at, to, dur) {
+    tl.fromTo(el, { autoAlpha: to === 0 ? 1 : 0 }, { autoAlpha: to, duration: dur || 0.3, ease: 'none', immediateRender: false }, at);
+  }
+
+  // ======================================================================== background life: the whole film
+  tl.fromTo('#bg', { x: 0, y: 0 }, { x: -44, y: -22, duration: FILM, ease: 'none', immediateRender: true }, 0);
+  S.space.drift(tl, '#stageAll', SC.s3.start, FILM, { startScale: 1, endScale: 1.025 });
+
+  // ======================================================================== s1  the hook (0 - 6.7)
+  S.show(tl, '#s1', 0);
+  tl.fromTo(['#ctrBox', '#kick1'], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'none', immediateRender: true }, 0.05);
+  TY.typewriter(tl, barChars.chars, 0.15, { cps: 12 });
+  hook.enter(tl, T('s1', 'Nobody told'), { times: [T('s1', 'Nobody told'), T('s1', 'where example'), T('s1', 'dot com')] });
+  // Enter key: press, flash
+  var tEnter = T('s1', 'lives');
+  tl.fromTo('#key', { scale: 1, backgroundColor: PAPER2 }, { scale: 0.86, backgroundColor: GOLD, duration: 0.12, ease: 'power2.in', immediateRender: false }, tEnter);
+  tl.fromTo('#key', { scale: 0.86, backgroundColor: GOLD }, { scale: 1, backgroundColor: PAPER2, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, tEnter + 0.12);
+  tl.fromTo('#bar', { boxShadow: '0 0 0 0px rgba(45,91,140,0)' }, { boxShadow: '0 0 0 16px rgba(45,91,140,0.28)', duration: 0.18, ease: 'power2.out', immediateRender: false }, tEnter);
+  tl.fromTo('#bar', { boxShadow: '0 0 0 16px rgba(45,91,140,0.28)' }, { boxShadow: '0 0 0 0px rgba(45,91,140,0)', duration: 0.5, ease: 'power2.inOut', immediateRender: false }, tEnter + 0.18);
+  // the ghost of the chain draws itself behind
+  var tGhost = T('s1', 'before the page');
+  tl.fromTo('#ghost', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'none', immediateRender: true }, tGhost - 0.05);
+  tl.fromTo(GH, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'power2.out', stagger: 0.16, immediateRender: true }, tGhost);
+  var dT = [T('s1', 'it asks'), T('s1', 'four servers'), T('s1', 'four servers', 0.42), T('s1', 'four servers', 0.84)];
+  GDIG.forEach(function (g, i) { pop(g, dT[i], { from: 0.2, dur: 0.3 }); });
+  tl.fromTo('#ghost', { scale: 1 }, { scale: 1.03, duration: SC.s1.end + 0.5 - tGhost, ease: 'none', immediateRender: false }, tGhost);
+  // end of s1: the bar shrinks to the top left, the ghost leaves
+  fade('#ghost', SC.s2.start - 0.15, 0, 0.25);
+
+  // ======================================================================== s2  names and numbers (7.2 - 16.95)
+  FX.zoomThrough(tl, '#s1', '#s2a', SC.s2.start - 0.35, { duration: 0.8, focus: [50, 42], outScale: 2.4, inScale: 0.55 });
+  tl.fromTo('#bar', { x: 151, y: 248, scale: 1.5 }, { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power3.inOut', immediateRender: false }, SC.s2.start);
+  fade('#key', SC.s2.start, 0, 0.3);
+  fade('#ctrBox', SC.s2.start, 0, 0.3);
+  fade('#kick1', SC.s2.start, 0, 0.2);
+  rise('#nameTile', SC.s2.start + 0.35, { y: 14 });
+  rise('#numTile', SC.s2.start + 0.5, { y: 14 });
+  var tNum = T('s2', 'numbers');
+  TY.typewriter(tl, numChars.chars, tNum, { cps: 15 });
+  tl.fromTo('#numPh', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'none', immediateRender: false }, tNum + 0.1);
+  var tOpen = T('s2', 'IP addresses', 0.1);
+  var opened = FX.containerTransform(tl, '#numTile', '#ipCard', tOpen, { duration: 0.7, outTarget: '#s2a', inTarget: '#s2b' });
+  rise('#ipSub', T('s2', 'not to names'), { y: 8 });
+  var tClose = T('s2', 'So the browser needs', -0.45);
+  var closed = FX.containerTransform(tl, '#ipCard', '#numTile', tClose, { duration: 0.7, outTarget: '#s2b', inTarget: '#s2a' });
+  // arrow with the missing link, then the DNS label
+  tl.fromTo('#arrow', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ease: 'none', immediateRender: true }, closed);
+  D.stroke(tl, ['#arrowLine', '#arrowHead'], closed, { duration: 0.6, stagger: 0.1 });
+  pop('#qBadge', T('s2', 'number behind'), { from: 0.3 });
+  rise('#dnsLab', T('s2', 'the name'), { y: 8 });
+  // no single server holds every name
+  ST.forEach(function (t, i) { rise(t, T('s2', 'And no single', i * 0.16), { y: 16, dur: 0.4 }); });
+  var hopStart = T('s2', 'server knows');
+  var cx = ST.map(function (t, i) { return 85 + i * 190 + 88; });
+  tl.fromTo(qHop, { autoAlpha: 0, x: cx[0], y: 0 }, { autoAlpha: 1, x: cx[0], y: 0, duration: 0.2, ease: 'none', immediateRender: true }, hopStart - 0.1);
+  for (var hi = 1; hi < 6; hi++) {
+    tl.fromTo(qHop, { x: cx[hi - 1], y: 0 }, { x: cx[hi], y: 0, duration: 0.28, ease: 'power2.inOut', immediateRender: false }, hopStart + (hi - 1) * 0.3);
+  }
+  var tAll = T('s2', 'every name');
+  fade(qHop, tAll - 0.1, 0, 0.2);
+  ST.forEach(function (t, i) {
+    tl.fromTo(t, { borderColor: INK }, { borderColor: GREEN, duration: 0.3, ease: 'none', immediateRender: false }, tAll + i * 0.08);
+  });
+  rise('#noOne', tAll + 0.1, { y: 8 });
+
+  // ======================================================================== s3  the chain of four (17.45 - 30.15)
+  var s3 = SC.s3.start;
+  FX.pan(tl, '#s2a', '#walk', s3 - 0.4, { direction: 'right', duration: 0.9 });
+  tl.fromTo('#wires', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ease: 'none', immediateRender: true }, s3);
+  show('laptop', s3 + 0.15); label('laptop', s3 + 0.45, true);
+  prog.enter(tl, s3 + 0.2);
+  var tHelper = T('s3', 'asks a helper');
+  D.stroke(tl, '#w1', tHelper, { duration: 0.5 });
+  show('resolver', tHelper + 0.25);
+  label('resolver', T('s3', 'the resolver'), true);
+  var tChain = T('s3', 'walks a chain');
+  D.stroke(tl, ['#w2', '#w3', '#w4'], tChain, { duration: 0.6, stagger: 0.2 });
+  show('root', tChain + 0.3); show('tld', tChain + 0.5); show('auth', tChain + 0.7);
+  tl.fromTo([chev1, chev2], { autoAlpha: 0, y: -4 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.15, immediateRender: true }, tChain + 0.9);
+  // focus walks down the stack, one stop per spoken name
+  var tRoot = T('s3', 'The root server'), tTld = T('s3', 'A dot com server'), tAuth = T('s3', "Example dot com's own");
+  prog.to(tl, 1, tRoot);
+  lit('root', tRoot); label('root', tRoot, false);
+  rise(N.root.ds, T('s3', 'knows who runs', 0, 1), { y: 6, dur: 0.35 });
+  tl.fromTo(N.root.ds, { color: S.token('--c-ink-2') }, { color: ACC, duration: 0.3, ease: 'none', immediateRender: false }, T('s3', 'dot com', 0, 1));
+  prog.to(tl, 2, tTld);
+  unlit('root', tTld); lit('tld', tTld); label('tld', tTld, false);
+  rise(N.tld.ds, T('s3', 'knows who runs', 0, 2), { y: 6, dur: 0.35 });
+  tl.fromTo(N.tld.ds, { color: S.token('--c-ink-2') }, { color: ACC, duration: 0.3, ease: 'none', immediateRender: false }, T('s3', 'example dot com', 0, 1));
+  prog.to(tl, 3, tAuth);
+  unlit('tld', tAuth); lit('auth', tAuth); label('auth', tAuth, false);
+  rise(N.auth.ds, T('s3', 'holds the number'), { y: 6, dur: 0.35 });
+  var tAll3 = SC.s3.start + 12.0;
+  prog.to(tl, 4, tAll3 - 0.3);
+  unlit('auth', tAll3);
+  prog.exit(tl, SC.s4.start - 0.15);
+
+  // ======================================================================== s4  stops one and two (30.65 - 40.62)
+  var s4 = SC.s4.start;
+  tl.fromTo('#ctrBox', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'none', immediateRender: false }, s4);
+  copy.enter(tl, 0, s4 + 0.05);
+  pop(B.b1, s4 + 0.1, { from: 0.3 });
+  var tQ1 = T('s4', 'Your laptop', 0.1), tArr1 = T('s4', 'nineteen milliseconds', -0.08);
+  hot('#w1', tQ1, tArr1 + 0.6);
+  leg(P.q1, PT.lap, PT.res, tQ1, tArr1 - tQ1);
+  lit('resolver', tArr1);
+  ctr.to(tl, 19, T('s4', 'nineteen milliseconds'), { duration: 0.7 });
+  pop(TG.t1, T('s4', 'nineteen milliseconds', 0.15), { from: 0.4 });
+  copy.swap(tl, 1, T('s4', "It doesn't know"));
+  var tAsk2 = T('s4', 'so it asks');
+  copy.swap(tl, 2, tAsk2);
+  pop(B.b2, tAsk2 - 0.1, { from: 0.3 });
+  var tQ2 = tAsk2 + 0.15, tArr2 = T('s4', 'root server', 0.35);
+  hot('#w2', tQ2, tArr2 + 1.0);
+  leg(P.q2, PT.resR, PT.root, tQ2, tArr2 - tQ2);
+  lit('root', tArr2);
+  var tTw = T('s4', 'Twenty more');
+  ctr.to(tl, 39, tTw, { duration: 0.7 });
+  pop(TG.t2, tTw + 0.1, { from: 0.4 });
+  leg(P.a2, PT.root, PT.resR, tTw - 0.05, 0.9);
+  var tPts = T('s4', 'The root points');
+  tl.fromTo('#memWrap', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'none', immediateRender: true }, tPts + 0.2);
+  pop(NOTE[0].el, tPts + 0.55, { from: 0.7 });
+  unlit('resolver', tPts + 0.6);
+  var tDc = T('s4', 'the dot com servers');
+  unlit('root', tDc - 0.2);
+  lit('tld', tDc + 0.3);
+
+  // ======================================================================== s5  stops three and four (41.12 - 53.6)
+  var s5 = SC.s5.start;
+  copy.swap(tl, 3, s5 + 0.3);
+  pop(B.b3, s5 + 0.25, { from: 0.3 });
+  var tQ3 = s5 + 0.45, tArr3 = T('s5', 'dot com server', 0.3);
+  hot('#w3', tQ3, tArr3 + 1.0);
+  leg(P.q3, PT.resR, PT.tld, tQ3, tArr3 - tQ3);
+  var tT7 = T('s5', 'Twenty-seven more');
+  ctr.to(tl, 66, tT7, { duration: 0.7 });
+  pop(TG.t3, tT7 + 0.1, { from: 0.4 });
+  leg(P.a3, PT.tld, PT.resR, tT7 - 0.05, 0.9);
+  pop(NOTE[1].el, tT7 + 0.7, { from: 0.7 });
+  var tPt = T('s5', 'It points to');
+  copy.swap(tl, 4, tPt);
+  unlit('tld', tPt + 0.3);
+  pop(B.b4, tPt + 0.1, { from: 0.3 });
+  var tQ4 = tPt + 0.4, tArr4 = T('s5', 'own server', 0.1);
+  hot('#w4', tQ4, tArr4 + 1.6);
+  leg(P.q4, PT.resR, PT.auth, tQ4, tArr4 - tQ4);
+  lit('auth', tArr4);
+  var tT1 = T('s5', 'twenty-one more');
+  ctr.to(tl, 87, tT1, { duration: 0.7 });
+  pop(TG.t4, tT1 + 0.1, { from: 0.4 });
+  leg(P.a4, PT.auth, PT.resR, tT1 - 0.08, 0.9);
+  var tThere = T('s5', "and there's the number");
+  leg(P.a5, PT.resR, PT.bar, tThere + 0.05, 1.0, { ease: 'power2.inOut' });
+  pop(NOTE[2].el, tThere + 0.2, { from: 0.7 });
+  unlit('auth', tThere + 0.5);
+  tl.fromTo('#barAns', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power2.out', immediateRender: false }, tThere + 1.0);
+  tl.fromTo('#bar', { borderColor: INK }, { borderColor: GREEN, duration: 0.3, ease: 'none', immediateRender: false }, tThere + 1.0);
+  var tAdd = T('s5', 'Add it up');
+  rise('#sum', tAdd, { y: 8 });
+  tl.fromTo('#ctrVal', { scale: 1 }, { scale: 1.12, duration: 0.25, ease: 'power2.out', transformOrigin: '100% 50%', immediateRender: false }, T('s5', 'eighty-seven milliseconds'));
+  tl.fromTo('#ctrVal', { scale: 1.12 }, { scale: 1, duration: 0.5, ease: 'power2.inOut', immediateRender: false }, T('s5', 'eighty-seven milliseconds', 0.25));
+  rise('#sumsrc', T('s5', 'measured on one'), { y: 8 });
+  copy.exit(tl, SC.s5.end - 0.4);
+  fade('#sumsrc', SC.s5.end + 0.3, 0, 0.3);
+  fade('#sum', SC.s5.end + 0.3, 0, 0.3);
+
+  // ======================================================================== s6  why about 20 ms each (54.1 - 66.6)
+  var tWhy = T('s6', 'Why twenty each');
+  var diveEnd = FX.zoomThrough(tl, '#walk', '#s6', tWhy - 0.5, { duration: 0.85, focus: [86, 12], outScale: 2.6, inScale: 0.6 });
+  fade('#memWrap', tWhy - 0.65, 0, 0.3);
+  tl.fromTo('#ctrBox', { autoAlpha: 1 }, { autoAlpha: 0.25, duration: 0.3, ease: 'none', immediateRender: false }, tWhy - 0.6);
+  rise('#h6', tWhy, { y: 10 });
+  // the walk's leftovers are cleared while the stage is empty, so s8 can return to a clean chain
+  tl.fromTo([B.b1, B.b2, B.b3, B.b4, TG.t1, TG.t2, TG.t3, TG.t4], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.05, ease: 'none', immediateRender: false }, tWhy - 0.2);
+  pop('#boxA', T('s6', 'Each stop is'), { from: 0.8, dur: 0.3 });
+  pop('#boxB', T('s6', 'Each stop is', 0.1), { from: 0.8, dur: 0.3 });
+  tl.fromTo('#loop', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ease: 'none', immediateRender: true }, T('s6', 'Each stop is'));
+  var tRt = T('s6', 'round trip');
+  D.stroke(tl, ['#loopOut', '#loopOutH'], tRt - 0.5, { duration: 0.5, stagger: 0.1 });
+  rise('#labThere', tRt - 0.3, { y: 6, dur: 0.3 });
+  D.stroke(tl, ['#loopBack', '#loopBackH'], tRt + 0.15, { duration: 0.5, stagger: 0.1 });
+  rise('#labBack', tRt + 0.35, { y: 6, dur: 0.3 });
+  slider.enter(tl, T('s6', 'Light in fibre'));
+  rise('#formula', T('s6', 'two hundred kilometres', -0.2), { y: 8 });
+  slider.drag(tl, T('s6', 'two thousand kilometres', -0.2), { to: 2000, duration: 1.7 });
+  slider.caveat(tl, T('s6', 'there and back', -0.1));
+  rise('#farTag', T('s6', 'there and back', 0.5), { y: 8 });
+
+  // ======================================================================== s7  the timer on every answer (67.1 - 75.85)
+  var tSlow = T('s7', "That's the slow way");
+  FX.pushThrough(tl, '#s6', '#s7', tSlow - 0.7, { duration: 0.9, focus: [50, 62], scale: 2.2 });
+  // the memory panel grows to the middle of the stage while the chain is away
+  tl.fromTo('#mem', { x: 0, y: 0, scale: 1 }, { x: 8, y: -140, scale: 1.5, duration: 0.01, ease: 'none', immediateRender: false }, SC.s6.end);
+  tl.fromTo('#memWrap', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'power2.out', immediateRender: false }, tSlow + 0.1);
+  tl.fromTo('#ctrBox', { autoAlpha: 0.25 }, { autoAlpha: 0, duration: 0.2, ease: 'none', immediateRender: false }, tSlow - 0.6);
+  rise('#h7', tSlow, { y: 10 });
+  tl.fromTo('#h7', { color: INK }, { color: ACC, duration: 0.4, ease: 'none', immediateRender: false }, T('s7', "and it's rare"));
+  // the three notes light, each with its ring
+  var tEvery = T('s7', 'Every answer');
+  NOTE.forEach(function (n, i) {
+    tl.fromTo(n.fg, { strokeDashoffset: CIRC }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', immediateRender: true }, tEvery + i * 0.25);
+  });
+  // TTL tile, then it opens into its card
+  var tTile = T('s7', 'a timer');
+  pop('#ttlTile', tTile, { from: 0.6 });
+  var tTtl = T('s7', 'time to live', 0.0);
+  FX.containerTransform(tl, '#ttlTile', '#ttlCard', tTtl, { duration: 0.7, outTarget: '#s7', inTarget: '#s7b' });
+  // the h7 headline belongs to s7; keep it visible when the card scene takes over
+  var tWho = T('s7', 'Who runs what');
+  NOTE.slice(0, 2).forEach(function (n, i) {
+    tl.fromTo(n.el, { borderColor: INK }, { borderColor: GOLD, duration: 0.3, ease: 'none', immediateRender: false }, tWho + i * 0.12);
+  });
+  rise(NOTE[0].lab, T('s7', 'two days'), { y: 6, dur: 0.3 });
+  rise(NOTE[1].lab, T('s7', 'two days', 0.12), { y: 6, dur: 0.3 });
+  tl.fromTo(NOTE[2].el, { borderColor: INK }, { borderColor: GOLD, duration: 0.3, ease: 'none', immediateRender: false }, T('s7', 'The address'));
+  rise(NOTE[2].lab, T('s7', 'five minutes'), { y: 6, dur: 0.3 });
+  tl.fromTo(NOTE[2].fg, { strokeDashoffset: 0 }, { strokeDashoffset: CIRC * 0.14, duration: SC.s7.end - T('s7', 'five minutes'), ease: 'none', immediateRender: false }, T('s7', 'five minutes'));
+
+  // ======================================================================== s8  asking again (76.35 - 87.45)
+  var s8 = SC.s8.start;
+  // the chain returns; the memory panel shrinks back under the resolver
+  fade('#s7b', s8 - 0.1, 0, 0.3);
+  tl.fromTo('#mem', { x: 8, y: -140, scale: 1.5 }, { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power3.inOut', immediateRender: false }, s8 - 0.05);
+  NOTE.forEach(function (n) { fade(n.lab, s8 - 0.1, 0, 0.25); });
+  tl.fromTo('#walk', { autoAlpha: 0, y: 12, x: 0, scale: 1 }, { autoAlpha: 1, y: 0, x: 0, scale: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, s8 - 0.05);
+  tl.fromTo('#ctrBox', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'none', immediateRender: false }, s8 + 0.05);
+  ctr.to(tl, 0, s8 - 0.5, { duration: 0.01 });
+  ['root', 'tld', 'auth'].forEach(function (k, i) { dim(k, s8 + 0.1 + i * 0.1, 0.25, 0.4); });
+  ['root', 'tld', 'auth'].forEach(function (k, i) { pop(SKIP[k], s8 + 0.5 + i * 0.15, { from: 0.5, dur: 0.3 }); });
+  copy.enter(tl, 0, T('s8', 'Ask again'));
+  var tWithin = T('s8', 'within five minutes');
+  tl.fromTo(NOTE[2].el, { borderColor: GOLD }, { borderColor: GREEN, duration: 0.3, ease: 'none', immediateRender: false }, tWithin);
+  var tAns = T('s8', 'the resolver answers'), tMem = T('s8', 'from memory');
+  hot('#w1', tAns - 0.1, tMem + 0.8);
+  leg(P.c1, PT.lap, PT.res, tAns - 0.1, 0.8);
+  lit('resolver', tAns + 0.7);
+  copy.swap(tl, 5, tMem);
+  tl.fromTo(NOTE[2].el, { backgroundColor: '#fffdf6', boxShadow: '0 0 0 0px rgba(47,93,80,0)' }, { backgroundColor: '#ffffff', boxShadow: '0 0 0 8px rgba(47,93,80,0.28)', duration: 0.3, ease: 'power2.out', immediateRender: false }, tMem + 0.2);
+  leg(P.c2, PT.res, PT.lap, tMem + 0.6, 0.8);
+  var tOne = T('s8', 'One stop');
+  ctr.to(tl, 19, T('s8', 'about nineteen milliseconds'), { duration: 0.7 });
+  tl.fromTo(NOTE[2].el, { backgroundColor: '#ffffff', boxShadow: '0 0 0 8px rgba(47,93,80,0.28)' }, { backgroundColor: '#fffdf6', boxShadow: '0 0 0 0px rgba(47,93,80,0)', duration: 0.4, ease: 'none', immediateRender: false }, T('s8', 'about nineteen milliseconds', 0.9));
+  unlit('resolver', T('s8', 'about nineteen milliseconds', 1.0));
+  var tOwn = T('s8', 'Your own computer');
+  tl.fromTo('#lapNote', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(1.7)', immediateRender: true }, tOwn);
+  var tNo = T('s8', 'with no trip');
+  copy.swap(tl, 6, tNo);
+  ctr.to(tl, 0, tNo + 0.1, { duration: 0.6 });
+
+  // ======================================================================== s9  when the address expires (87.95 - 99.72)
+  var s9 = SC.s9.start;
+  var tWait = T('s9', 'Wait past five'), tExp = T('s9', 'note expires');
+  fade('#lapNote', tWait - 0.2, 0, 0.3);
+  tl.fromTo('#clock', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'none', immediateRender: true }, tWait);
+  tl.fromTo(NOTE[2].fg, { strokeDashoffset: CIRC * 0.14 }, { strokeDashoffset: CIRC, duration: tExp - tWait, ease: 'none', immediateRender: false }, tWait);
+  tl.fromTo('#clkN', { innerText: 300 }, { innerText: 0, duration: tExp - tWait, ease: 'none', snap: { innerText: 1 }, immediateRender: false }, tWait);
+  copy.swap(tl, 7, T('s9', 'the address note'));
+  TY.strike(tl, NOTE[2].el, tExp, { color: ACC, duration: 0.3 });
+  tl.fromTo(NOTE[2].el, { opacity: 1 }, { opacity: 0.55, duration: 0.4, ease: 'none', immediateRender: false }, tExp + 0.2);
+  ['root', 'tld', 'auth'].forEach(function (k) { dim(k, s9 - 0.3, 1, 0.3); fade(SKIP[k], s9 - 0.3, 0, 0.2); });
+  var tTwo = T('s9', 'But the two-day');
+  FRESH.forEach(function (x, i) { pop(x, tTwo + i * 0.15, { from: 0.5, dur: 0.3 }); });
+  tl.fromTo([NOTE[0].el, NOTE[1].el], { boxShadow: '0 0 0 0px rgba(47,93,80,0)' }, { boxShadow: '0 0 0 7px rgba(47,93,80,0.3)', duration: 0.3, ease: 'power2.out', stagger: 0.12, immediateRender: false }, tTwo);
+  copy.swap(tl, 8, T('s9', 'So the resolver'));
+  tl.fromTo('#clock', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'none', immediateRender: false }, T('s9', 'So the resolver', 0.3));
+  var tSkR = T('s9', 'skips the root'), tSkC = T('s9', 'and the dot com');
+  dim('root', tSkR, 0.25, 0.4); pop(SKIP.root, tSkR + 0.1, { from: 0.5, dur: 0.3 });
+  dim('tld', tSkC, 0.25, 0.4); pop(SKIP.tld, tSkC + 0.1, { from: 0.5, dur: 0.3 });
+  // the second run: laptop -> resolver (19), resolver -> example.com's server (21)
+  var tOnly = T('s9', 'and asks only'), tLast = T('s9', 'the last stop');
+  copy.swap(tl, 4, tOnly - 0.1);
+  hot('#w1', tOnly, tOnly + 0.9);
+  leg(P.d1, PT.lap, PT.res, tOnly, 0.7);
+  ctr.to(tl, 19, tOnly + 0.55, { duration: 0.4 });
+  pop(TG9a, tOnly + 0.65, { from: 0.4 });
+  lit('resolver', tOnly + 0.7);
+  hot('#w4', tLast - 0.15, tLast + 1.6);
+  leg(P.d2, PT.resR, PT.auth, tLast - 0.15, 0.85);
+  lit('auth', tLast + 0.7);
+  var tFor = T('s9', 'About forty');
+  leg(P.d3, PT.auth, PT.resR, tFor - 0.4, 0.8);
+  ctr.to(tl, 40, tFor, { duration: 0.6 });
+  pop(TG9b, tFor + 0.1, { from: 0.4 });
+  rise('#sum2', tFor + 0.3, { y: 8 });
+  unlit('auth', tFor + 0.9);
+  unlit('resolver', tFor + 0.9);
+
+  // ======================================================================== s10  ask once, remember (100.22 - 109.65, hold to the end)
+  var s10 = SC.s10.start;
+  FX.zoomThrough(tl, '#walk', '#s10', s10 - 0.3, { duration: 0.85, focus: [50, 50], outScale: 2.2, inScale: 0.6 });
+  fade('#sum2', s10 - 0.5, 0, 0.2);
+  fade('#memWrap', s10 - 0.5, 0, 0.3);
+  tl.fromTo('#ctrBox', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'none', immediateRender: false }, s10 - 0.5);
+  var strike = TY.strikeCorrect(tl, '#claim', '#fix', s10 + 0.15, { cps: 30, lift: 0 });
+  // the ledger: four runs of the same lookup
+  var rows = document.querySelectorAll('#ledger .row');
+  tl.fromTo('#ledger', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ease: 'none', immediateRender: true }, T('s10', 'Nobody tells', -0.1));
+  fade('#claim', T('s10', 'Nobody tells', -0.1), 0, 0.3);
+  fade('#fix', T('s10', 'Nobody tells', -0.1), 0, 0.3);
+  var rt = [T('s10', 'Nobody tells'), T('s10', 'your browser'), T('s10', 'where a website'), T('s10', 'lives')];
+  rows.forEach(function (r, i) { rise(r, rt[i], { y: 10, dur: 0.4 }); });
+  var tAsks = T('s10', 'It asks');
+  fade('#ledger', tAsks - 0.15, 0, 0.3);
+  // the address bar returns to the middle of the stage, resolved
+  tl.fromTo('#bar', { x: 0, y: 0, scale: 1 }, { x: 151, y: 248, scale: 1.5, duration: 0.7, ease: 'power3.inOut', immediateRender: false }, tAsks - 0.1);
+  fade('#key', tAsks, 0, 0.01);
+  var tRem = T('s10', 'and it remembers');
+  rise('#remember', tRem, { y: 8 });
+  tl.fromTo('#bar', { borderColor: GREEN }, { borderColor: GREEN, boxShadow: '0 0 0 14px rgba(47,93,80,0.25)', duration: 0.3, ease: 'power2.out', immediateRender: false }, tRem + 0.5);
+  tl.fromTo('#bar', { boxShadow: '0 0 0 14px rgba(47,93,80,0.25)' }, { boxShadow: '0 0 0 0px rgba(47,93,80,0)', duration: 0.8, ease: 'power2.inOut', immediateRender: false }, tRem + 0.8);
+  tl.fromTo('#bar', { scale: 1.5 }, { scale: 1.56, duration: FILM - (tRem + 1.6), ease: 'sine.inOut', immediateRender: false }, tRem + 1.6);
+
+  // captions: an overlay on the whole frame (src/captions.js, written by studio.py captions --timing words)
+  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

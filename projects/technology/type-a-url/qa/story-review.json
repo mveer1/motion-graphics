@@ -1,0 +1,289 @@
+{
+  "rulebook_version": "1.5.0",
+  "at": "2026-11-29T17:00:00Z",
+  "iteration": 1,
+  "mode": "write (main session, following the story-writer rulebook inline; the subagent was not run)",
+  "verdict": "complete",
+  "verdict_conditions": "None open. Scene spans and beats are measured (audio/timeline.json, audio/words.json).",
+  "core_message": "Before a page loads, your browser asks a chain of servers who owns a name; each stop is one round trip of about 20 milliseconds, and a timer on every answer means most later lookups skip most stops.",
+  "arc": "explainer-demonstration",
+  "arc_shape": "hook (s1) > context (s2) > explanation (s3, s6, s7) > demonstration (s4-s5, s8-s9) > conclusion (s10). Reason in beatmap.json arc.notes.",
+  "scope": {
+    "type": "mid",
+    "budget": "one mechanism plus one worked case, or two linked mechanisms, and about six new terms (specs/video-types.json complexity_budget)",
+    "mechanisms": [
+      "The resolver walks a hierarchy: root (who runs .com), .com (who runs example.com), example.com's own server (the number); each stop is one round trip.",
+      "Every answer carries a timer (TTL), so a repeat lookup skips the stops whose notes are still fresh."
+    ],
+    "new_terms": [
+      "resolver",
+      "root server",
+      ".com server (TLD, on screen only)",
+      "example.com's own server (authoritative, on screen only)",
+      "time to live (TTL)",
+      "DNS lookup (on screen only)"
+    ],
+    "named_studies_or_events": [],
+    "citation_names_not_counted": [
+      "RFC 1035",
+      "root-servers.org",
+      "CommScope"
+    ],
+    "within_budget": true,
+    "cut_or_split": [
+      "Anycast and why 13 root names have about 2,000 copies: cut (a third mechanism; a possible part 2).",
+      "The 13-root distance chart (18-156 ms): cut to one measured line in s6 ('a far root server: 120 ms'); the full table stays in research/.",
+      "TCP, TLS and HTTP, the steps after the lookup: out of scope; TLS is the series' next film 'The padlock handshake'.",
+      "DNSSEC, DNS over HTTPS, IPv6 and parallel record types: cut (not needed to follow the lookup).",
+      "IP address: assumed knowledge (brief.audience), defined in one card, not counted as a new term. Round trip: plain words."
+    ]
+  },
+  "goal": {
+    "aim": "watch time",
+    "platform": "youtube",
+    "share_reason": "Sent by a junior developer or a computing student to a friend who asks 'what actually happens when I press Enter?': a clear, sourced picture they can repeat.",
+    "trigger": "practical value, then social currency (the sender looks informed: 'the root server is asked about once every two days')",
+    "emotion": "clarity, with one quiet surprise"
+  },
+  "hook": {
+    "chosen": "Nobody told your browser where example dot com lives.",
+    "formula": "nobody-did",
+    "card": "Where is example.com?",
+    "gates": {
+      "truth": "pass",
+      "pull": "pass",
+      "clear": "pass"
+    },
+    "alternatives": [
+      "One question. Four stops. About twenty milliseconds each. (chain-of-small-steps, 65; fails Clear: bare numbers)",
+      "Finding one website's address takes four servers and about eighty-seven milliseconds. (small-change-big-effect, 55; 3.8 s)",
+      "How does your browser find a website it has never heard of? (impossible-question, 31; 4.1 s)",
+      "The pause before a page loads is a relay across four servers. (19; 4.1 s)"
+    ]
+  },
+  "pace_map": [
+    {
+      "scene": "s1",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "the hook"
+    },
+    {
+      "scene": "s2",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "context: names and numbers"
+    },
+    {
+      "scene": "s3",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "the map of four stops"
+    },
+    {
+      "scene": "s4",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "the walk, stops one and two"
+    },
+    {
+      "scene": "s5",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "the walk, stops three and four, and the total"
+    },
+    {
+      "scene": "s6",
+      "pace": "slow",
+      "speed": 0.95,
+      "role": "new concept: why 20 ms (distance)"
+    },
+    {
+      "scene": "s7",
+      "pace": "slow",
+      "speed": 0.9,
+      "role": "new term: time to live"
+    },
+    {
+      "scene": "s8",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "demonstration: asking again"
+    },
+    {
+      "scene": "s9",
+      "pace": "normal",
+      "speed": 1.05,
+      "role": "demonstration: the address expires"
+    },
+    {
+      "scene": "s10",
+      "pace": "slow",
+      "speed": 0.92,
+      "role": "the payoff and the bookend"
+    }
+  ],
+  "named_things": [
+    {
+      "thing": "DNS lookup",
+      "named_in": "s1 kicker, s2 label",
+      "explained_by": "s2 label on the arrow: 'DNS lookup: a name becomes a number'"
+    },
+    {
+      "thing": "IP address",
+      "named_in": "s2 narration",
+      "explained_by": "s2 card 'IP address: the number computers connect to' (container transform) and the tile '104.20.23.154'"
+    },
+    {
+      "thing": "resolver",
+      "named_in": "s3 narration",
+      "explained_by": "s3 label 'Resolver: does the legwork' and the s4 dialogue (it asks on the laptop's behalf)"
+    },
+    {
+      "thing": "root server",
+      "named_in": "s3, s4 narration",
+      "explained_by": "s3 label 'Root server: knows who runs .com'"
+    },
+    {
+      "thing": ".com server",
+      "named_in": "s3, s5 narration",
+      "explained_by": "s3 label '.com server: knows who runs example.com'"
+    },
+    {
+      "thing": "example.com's own server",
+      "named_in": "s3, s5 narration",
+      "explained_by": "s3 label 'example.com's server: holds the number'"
+    },
+    {
+      "thing": "ms (milliseconds) counter",
+      "named_in": "s4-s9 narration and counter",
+      "explained_by": "the counter label 'network time' and the per-stop rolls (19, 20, 27, 21)"
+    },
+    {
+      "thing": "87 ms",
+      "named_in": "s5 narration",
+      "explained_by": "s5 sum '19 + 20 + 27 + 21' and the source line 'Median of 12 queries per stop, one laptop, 29 Nov 2026'"
+    },
+    {
+      "thing": "round trip",
+      "named_in": "s6 narration",
+      "explained_by": "s6 loop arrow labelled 'there' and 'back'"
+    },
+    {
+      "thing": "200 km per ms",
+      "named_in": "s6 narration",
+      "explained_by": "s6 slider formula line '2 × km ÷ 200 km per ms' and its caveat"
+    },
+    {
+      "thing": "far root server, 120 ms",
+      "named_in": "s6 tag",
+      "explained_by": "the tag reads 'A far root server, measured: 120 ms' (the same question, a copy on another continent's route)"
+    },
+    {
+      "thing": "time to live (TTL)",
+      "named_in": "s7 narration",
+      "explained_by": "s7 card 'Time to live: how long an answer may be reused'"
+    },
+    {
+      "thing": "the notes / memory",
+      "named_in": "s4-s9 visuals, 'from memory' in s8",
+      "explained_by": "the 'Resolver's memory' panel title and the note text (what each note says)"
+    },
+    {
+      "thing": "skipped",
+      "named_in": "s8, s9 tags",
+      "explained_by": "dimmed parts with the tag 'skipped' and the narration 'skips the root and the dot com server'"
+    },
+    {
+      "thing": "40 ms",
+      "named_in": "s9 narration",
+      "explained_by": "s9 '19 + 21' under the counter (derived from the measured stops)"
+    }
+  ],
+  "packaging": {
+    "title": "What happens when you type a URL: the lookup before the page",
+    "cover": {
+      "scene": "s5",
+      "at_sec": null,
+      "text": "The 87 ms lookup"
+    },
+    "search_phrase": "what happens when you type a URL",
+    "caption_first_line": "Before a page loads, your browser asks four servers where it lives. Here is the whole lookup.",
+    "chapters": [],
+    "disclosure": [
+      "synthetic narration (Kokoro); label as AI-generated audio where the platform or the EU AI Act transparency rules (from August 2026) ask for it",
+      "timings are own measurements from one laptop on 2026-11-29 (a sum of four medians); say so in the description"
+    ],
+    "next_film": "The padlock handshake (technology idea, mid): what happens after the lookup"
+  },
+  "checklist": {
+    "1": "pass",
+    "2": "pass",
+    "3": "pass",
+    "4": "pass",
+    "5": "pass",
+    "6": "pass",
+    "7": "pass",
+    "8": "pass",
+    "9": "pass",
+    "10": "pass",
+    "11": "pass",
+    "12": "pass",
+    "13": "pass",
+    "14": "pass",
+    "15": "pass",
+    "16": "pass",
+    "17": "pass",
+    "18": "pass",
+    "19": "pass",
+    "20": "pass",
+    "21": "pass",
+    "22": "pass",
+    "23": "pass",
+    "24": "pass",
+    "25": "pass",
+    "26": "pass",
+    "27": "pass",
+    "28": "pass",
+    "29": "pass",
+    "30": "pass",
+    "31": "pass"
+  },
+  "waivers": [
+    {
+      "rule": "10",
+      "scene": "s7",
+      "reason": "Measured 29 words per 10 s (25 words over 8.75 s at speed 0.90) against the slow cap of 27: the wording is monosyllabic ('Who runs what, two days.'), so it reads quickly. It is under the normal cap of 30, the scene is the film's new term and is followed by a beat of silence and a long s8 lead-in; a slower speed would break the 0.88 floor."
+    },
+    {
+      "rule": "22",
+      "scene": "s7",
+      "reason": "First re-hook (s7 opening) lands about 67 s in, past the 45-60 s landscape band: s6 pays off the idea's own question, why tens of milliseconds, and the 20 ms figures would hang unexplained if it moved later. Micro-pulls at about 32 s (s3 end) and 56 s (the 87 ms total) keep the middle alive."
+    },
+    {
+      "rule": "15",
+      "scene": "film",
+      "reason": "Reel-length rule; not a short. The closing line still echoes the hook ('Nobody told ... where example dot com lives' / 'Nobody tells your browser where a website lives')."
+    }
+  ],
+  "research_requests": [],
+  "brief_issues": [],
+  "handoffs": {
+    "voice_director": {
+      "respell": [
+        "example dot com (spelled out)",
+        "IP (say letters)",
+        "TTL is never spoken as letters: 'time to live'"
+      ],
+      "preset": "technical-explainer (am_adam), film speed 1.05, per-scene speeds in src/narration.json (slow 0.95)"
+    },
+    "creative_director": {
+      "anchor_beat": "s5"
+    }
+  },
+  "signed": {
+    "beatmap.json": "eda45e4a1a9c5297e045d7de2101e3fa5d62ca48887f2ea4baf5c3055ec1d581",
+    "storyboard.json": "eb4d5226264e792ab7fff1049824c6b38800cf590153b29fcddd465fa61bf135",
+    "src/narration.json": "fe53152aa268bcdd0e6f118c91ed521cac5a17359debe17ccda02e619671b318"
+  }
+}

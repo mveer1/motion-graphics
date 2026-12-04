@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How CDNs Make the Internet Faster</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/editorial-light.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* How CDNs make the internet faster. Systems blueprint on cream paper: charcoal ink, ultramarine for the request,
+       marigold for the reply, vermilion for the slow trip and the miss, emerald for a copy and a hit. */
+    :root { --blue: #2d5b8c; --gold: #d9a441; --red: #b8432a; --green: #2f7d4f; }
+    .st-scene { background: var(--c-paper); }
+    .t-disp { font-family: 'Playfair Display', serif; font-weight: 800; }
+    .t-sans { font-family: 'Inter', sans-serif; font-weight: 700; }
+    .t-mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .sv { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+    #world, #world6 { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+    .hud { position: absolute; left: 0; top: 0; width: 720px; height: 460px; pointer-events: none; }
+    .kick { position: absolute; left: 43px; width: 605px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 22px; letter-spacing: 0.14em; color: var(--c-ink-2); }
+    .big { position: absolute; left: 43px; width: 605px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--c-ink); line-height: 1; white-space: nowrap; }
+    .big small { font-size: 0.42em; letter-spacing: 0; margin-left: 0.18em; color: var(--c-ink-2); }
+    .sub { position: absolute; left: 43px; width: 605px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; color: var(--c-ink-2); }
+    /* round-trip ledger (s2) */
+    .lrow { position: absolute; left: 60px; width: 600px; height: 50px; display: flex; align-items: center; gap: 18px; border-bottom: 2px solid var(--c-rule); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 28px; color: var(--c-ink); }
+    .lrow .n { width: 40px; height: 40px; border-radius: 20px; background: var(--c-ink); color: var(--c-paper); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .lrow .w { flex: 1; letter-spacing: 0.08em; }
+    .lrow .v { min-width: 170px; text-align: right; }
+    #tot { position: absolute; left: 60px; width: 600px; top: 322px; display: flex; align-items: baseline; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+    #tot .w { font-size: 22px; letter-spacing: 0.08em; color: var(--c-ink-2); }
+    #totv { font-size: 54px; color: var(--red); position: relative; }
+    /* s3 / s4 / s6 type */
+    #cdn3 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 130px; color: var(--c-ink); line-height: 1; top: 128px; }
+    #pill4 .big, .pill { font-size: 120px; }
+    .pillbox { position: absolute; left: 43px; width: 605px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 118px; line-height: 1; }
+    /* s5 data */
+    #s5 .kick { top: 150px; }
+    #chart5 { position: absolute; left: 110px; width: 500px; top: 330px; }
+    #chart5 .st-datastory-lab { font-size: 21px !important; font-family: 'Inter', sans-serif; font-weight: 700; color: var(--c-ink-2); text-align: center; }
+    #chart5 .st-datastory-val { font-family: 'JetBrains Mono', monospace; font-size: 26px !important; color: var(--c-ink); }
+    #x25 { position: absolute; left: 43px; width: 605px; text-align: center; top: 655px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 160px; line-height: 1; color: var(--green); }
+    #x25sub { top: 830px; }
+    .foot { position: absolute; left: 43px; width: 605px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--c-ink-2); }
+    #claim6, #fix6 { position: absolute; left: 43px; width: 605px; text-align: center; white-space: nowrap; }
+    #claim6 { top: 160px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 62px; color: var(--c-ink-2); }
+    #fix6 { top: 250px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 100px; color: var(--green); }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="45.4">
+
+  <!-- s1-s4: one persistent blueprint diagram (the camera stage) with a HUD per scene above it -->
+  <section class="st-scene" id="sw">
+    <div id="world">
+      <div class="st-layer" data-depth="1" id="lyFar"><svg class="sv" id="svFar" viewBox="0 0 720 1280"></svg></div>
+      <div class="st-layer" data-depth="3" id="lyMid"><svg class="sv" id="svMid" viewBox="0 0 720 1280"></svg></div>
+      <div class="st-layer" data-depth="5" id="lyNear"><svg class="sv" id="svNear" viewBox="0 0 720 1280"></svg></div>
+    </div>
+
+    <div class="hud" id="hud1">
+      <div class="kick" id="k1" style="top:132px">THE SPEED LIMIT · MUMBAI → NEW YORK</div>
+      <div class="big" id="c1" style="top:184px;font-size:150px">2<small>ms</small></div>
+      <div class="sub" id="u1" style="top:350px">ONE WAY, LIGHT IN GLASS</div>
+    </div>
+    <div class="hud" id="hud2a">
+      <div class="kick" id="k2a" style="top:132px">DISTANCE</div>
+      <div class="big" id="c2a" style="top:190px;font-size:112px">0<small>km</small></div>
+      <div class="sub" id="u2a" style="top:330px">MUMBAI → NEW YORK, GREAT CIRCLE</div>
+    </div>
+    <div class="hud" id="hud2b">
+      <div class="lrow" id="r1" style="top:138px"><span class="n">1</span><span class="w">CONNECT</span><span class="v" id="rv1">0 ms</span></div>
+      <div class="lrow" id="r2" style="top:194px"><span class="n">2</span><span class="w">SECURE</span><span class="v" id="rv2">0 ms</span></div>
+      <div class="lrow" id="r3" style="top:250px"><span class="n">3</span><span class="w">REQUEST</span><span class="v" id="rv3">0 ms</span></div>
+      <div id="tot"><span class="w">BEFORE THE FIRST BYTE</span><span id="totv">0 ms</span></div>
+    </div>
+    <div class="hud" id="hud3">
+      <div class="big t-disp" id="cdn3">CDN</div>
+      <div class="sub t-mono" id="cdnsub" style="top:268px;font-size:24px;letter-spacing:0.1em">CONTENT DELIVERY NETWORK</div>
+      <div class="sub t-mono" id="legend3" style="top:312px;font-size:22px;color:var(--green)">■ EDGE SERVER = A COPY, IN A CITY</div>
+    </div>
+    <div class="hud" id="hud4">
+      <div class="pillbox" id="miss4" style="top:150px;color:var(--red)">MISS</div>
+      <div class="sub" id="miss4s" style="top:292px">FIRST VISITOR · THE EDGE HAS NOTHING</div>
+      <div class="pillbox" id="hit4" style="top:150px;color:var(--green)">HIT</div>
+      <div class="sub" id="hit4s" style="top:292px">EVERYONE AFTER · SERVED FROM THE EDGE</div>
+    </div>
+  </section>
+
+  <!-- s5: the numbers -->
+  <section class="st-scene" id="s5"><div id="s5cam" style="position:absolute;left:0;top:0;width:720px;height:1280px">
+    <div class="kick" id="k5">TIME TO THE FIRST BYTE</div>
+    <div id="chart5"></div>
+    <div id="x25">1×</div>
+    <div class="sub" id="x25sub">FASTER, SAME THREE ROUND TRIPS</div>
+    <div class="foot" id="foot5" style="top:205px">Great-circle 12,538 km · light in glass 204,218 km/s<br>3 round trips · in-city round trip about 5 ms (typical)</div>
+  </div></section>
+
+  <!-- s6: the diagram resolved -->
+  <section class="st-scene" id="s6">
+    <div id="world6">
+      <div class="st-layer" data-depth="1" id="lyFar6"><svg class="sv" id="svFar6" viewBox="0 0 720 1280"></svg></div>
+      <div class="st-layer" data-depth="3" id="lyMid6"><svg class="sv" id="svMid6" viewBox="0 0 720 1280"></svg></div>
+      <div class="st-layer" data-depth="5" id="lyNear6"><svg class="sv" id="svNear6" viewBox="0 0 720 1280"></svg></div>
+    </div>
+    <div class="hud" id="hud6">
+      <div id="claim6">204,218 km/s</div>
+      <div id="fix6">SAME CITY</div>
+    </div>
+  </section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-explain.js"></script>
+<script src="_studio/studio-film.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  var C = S.comp, T = S.type, SP = S.space;
+  var ROOT = document.getElementById('root');
+
+  // ------------------------------------------------------------------ cues (scene starts measured; the rest snapped to spoken words)
+  var SC = { s1: [0, 4.2], s2: [4.2, 14.95], s3: [14.95, 21.93], s4: [21.93, 31.52], s5: [31.52, 39.17], s6: [39.17, 45.4] };
+  function w(say, scene, fb, o) { o = o || {}; return { say: say, within: SC[scene], nth: o.nth, edge: o.edge, offset: o.offset, fallback: fb }; }
+  var c = S.cues.fromWords({
+    s1: 0, s2: 4.2, s3: 14.95, s4: 21.93, s5: 31.52, s6: 39.17, end: 45.4,
+    a_so: w('so', 's1', 2.13), a_cheat: w('cheat', 's1', 2.71),
+    b_mumbai: w('mumbai', 's2', 4.5), b_ny: w('new york', 's2', 5.58), b_twelve: w('twelve', 's2', 6.31), b_km: w('kilometres', 's2', 7.48, { edge: 'end' }),
+    b_even: w('even', 's2', 8.32), b_light: w('light', 's2', 8.74), b_round: w('round', 's2', 10.29), b_tenth: w('tenth', 's2', 11.43),
+    b_page: w('page', 's2', 12.69), b_several: w('several', 's2', 13.22),
+    c_cheat: w('cheat', 's3', 15.24), c_trip: w('trip', 's3', 16.35), c_cdn: w('cdn', 's3', 16.97), c_copies: w('copies', 's3', 17.56),
+    c_edge: w('edge', 's3', 18.78), c_hundreds: w('hundreds', 's3', 19.83),
+    d_first: w('first', 's4', 22.24), d_visitor: w('visitor', 's4', 22.51), d_miss: w('miss', 's4', 23.76), d_fetches: w('fetches', 's4', 24.71),
+    d_origin: w('origin', 's4', 26.03), d_keeps: w('keeps', 's4', 26.78), d_copy: w('copy', 's4', 26.97), d_every: w('everyone', 's4', 27.76),
+    d_hit: w('hit', 's4', 29.07), d_down: w('down', 's4', 29.58),
+    e_hit: w('hit', 's5', 31.62), e_round: w('round', 's5', 32.06), e_five: w('five', 's5', 33.25), e_not: w('not', 's5', 34.6), e_hund: w('hundred', 's5', 35.04),
+    e_roughly: w('roughly', 's5', 36.32), e_25: w('twenty-five', 's5', 36.87),
+    f_speed: w('speed', 's6', 39.7), f_light: w('light', 's6', 40.18), f_move: w('move', 's6', 40.78), f_file: w('file', 's6', 41.27), f_door: w('door', 's6', 41.87)
+  });
+  var caps = S.comp.captions(ROOT, window.STUDIO_CAPTIONS || []);
+
+  // ------------------------------------------------------------------ palette and helpers
+  var INK = S.token('--c-ink', '#1e1b16'), INK2 = S.token('--c-ink-2', '#5b5347'), RULE = S.token('--c-rule', '#cfc5b3');
+  var PAPER = S.token('--c-paper', '#f4efe6'), PAPER2 = S.token('--c-paper-2', '#ebe3d4');
+  var BLUE = '#2d5b8c', GOLD = '#d9a441', RED = '#b8432a', GREEN = '#2f7d4f';
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function $(id) { return document.getElementById(id); }
+
+  /** Seek-safe state: a proxy whose `v` setter renders; go() chains tweens from where the last one ended. */
+  function proxy(render, v0) {
+    var o = {}, cur = v0;
+    Object.defineProperty(o, 'v', { get: function () { return cur; }, set: function (x) { cur = x; render(x); }, enumerable: true, configurable: true });
+    o.last = v0;
+    o.go = function (at, to, dur, ease) {
+      tl.fromTo(o, { v: o.last }, { v: to, duration: Math.max(dur, 0.001), ease: ease || 'none', immediateRender: false }, at);
+      o.last = to;
+      return at + dur;
+    };
+    o.jump = function (at, to) { return o.go(at, to, 0.001); };
+    o.v = v0;
+    return o;
+  }
+  function IN(sel, at, from, dur, ease) {
+    tl.fromTo(sel, Object.assign({ autoAlpha: 0 }, from || { y: 18 }), { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: dur || 0.4, ease: ease || 'power3.out', immediateRender: true }, at);
+  }
+  function OUT(sel, at, dur) { tl.fromTo(sel, { autoAlpha: 1 }, { autoAlpha: 0, duration: dur || 0.3, ease: 'power2.in', immediateRender: false }, at); }
+  function POP(sel, x, y, at, dur) {
+    tl.fromTo(sel, { autoAlpha: 0, scale: 0.35, svgOrigin: x + ' ' + y }, { autoAlpha: 1, scale: 1, svgOrigin: x + ' ' + y, duration: dur || 0.5, ease: 'back.out(2.2)', immediateRender: true }, at);
+  }
+  function PULSE(sel, x, y, at, big) {
+    var s = big || 1.18;
+    tl.fromTo(sel, { scale: 1, svgOrigin: x + ' ' + y }, { scale: s, svgOrigin: x + ' ' + y, duration: 0.18, ease: 'power2.out', immediateRender: false }, at);
+    tl.fromTo(sel, { scale: s, svgOrigin: x + ' ' + y }, { scale: 1, svgOrigin: x + ' ' + y, duration: 0.4, ease: 'power2.inOut', immediateRender: false }, at + 0.18);
+  }
+  function svg(tag, attrs, parent) { return S.svg(tag, attrs, parent); }
+  function txt(parent, x, y, str, size, fill, anchor, cls) {
+    var t = svg('text', { x: x, y: y, 'font-size': size, fill: fill || INK, 'text-anchor': anchor || 'middle', 'class': cls || 't-mono' }, parent);
+    t.textContent = str;
+    return t;
+  }
+
+  // ------------------------------------------------------------------ the diagram (built once per world)
+  var YP = { x: 250, y: 790 }, OP = { x: 430, y: 470 }, EP = { x: 420, y: 755 };
+  var CABLE_D = 'M250 758 C 150 680, 330 600, 430 506';
+  var EO_D = 'M424 725 C 590 660, 540 570, 446 506';
+  var VIS = [{ id: 'B', x: 568, y: 690 }, { id: 'C', x: 606, y: 800 }, { id: 'D', x: 478, y: 855 }];
+
+  function phone(parent, id, x, y, scale, accent) {
+    var g = svg('g', { id: id }, parent), k = scale || 1;
+    svg('rect', { x: x - 17 * k, y: y - 30 * k, width: 34 * k, height: 60 * k, rx: 7 * k, fill: PAPER, stroke: INK, 'stroke-width': 3.4 }, g);
+    svg('rect', { x: x - 11 * k, y: y - 22 * k, width: 22 * k, height: 38 * k, rx: 3 * k, fill: accent || PAPER2 }, g);
+    svg('circle', { cx: x, cy: y + 24 * k, r: 2.6 * k, fill: INK }, g);
+    return g;
+  }
+  function server(parent, id, x, y, w, h, fill) {
+    var g = svg('g', { id: id }, parent);
+    svg('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, fill: fill, stroke: INK, 'stroke-width': 3.4 }, g);
+    var rows = [-0.26, 0.0];
+    rows.forEach(function (r) {
+      svg('rect', { x: x - w * 0.34, y: y + h * r - 5, width: w * 0.68, height: 10, rx: 3, fill: PAPER, opacity: 0.92 }, g);
+      svg('circle', { cx: x + w * 0.24, cy: y + h * r, r: 2.2, fill: fill }, g);
+    });
+    return g;
+  }
+  function fileIcon(parent, x, y, k, fill) {
+    return svg('path', { d: 'M' + (x - 9 * k) + ' ' + (y - 11 * k) + ' h' + 12 * k + ' l' + 6 * k + ' ' + 6 * k + ' v' + 16 * k + ' h' + (-18 * k) + ' z', fill: fill, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, parent);
+  }
+  /** A light packet that follows a path (rev: from the path's end); p in [0, 1], below 0 hidden. Trail of ghosts. */
+  function packet(parent, color, r, pathEl, rev, v0) {
+    var L = pathEl.getTotalLength(), g = svg('g', { opacity: 0 }, parent), ghosts = [], N = 6, step = 0.022;
+    for (var i = 0; i < N; i++) ghosts.push(svg('circle', { r: r * (0.9 - i * 0.1), fill: color, opacity: 0 }, g));
+    var core = svg('circle', { r: r, fill: color, stroke: PAPER, 'stroke-width': 2.5 }, g);
+    function at(p) { var q = Math.max(0, Math.min(1, rev ? 1 - p : p)); return pathEl.getPointAtLength(q * L); }
+    return proxy(function (p) {
+      if (p < 0) { g.setAttribute('opacity', 0); return; }
+      g.setAttribute('opacity', 1);
+      var pt = at(p);
+      core.setAttribute('cx', pt.x); core.setAttribute('cy', pt.y);
+      ghosts.forEach(function (gh, k) {
+        var back = p - (k + 1) * step;
+        if (back < 0 || back > 1) { gh.setAttribute('opacity', 0); return; }
+        var q = at(back);
+        gh.setAttribute('cx', q.x); gh.setAttribute('cy', q.y); gh.setAttribute('opacity', 0.5 * (1 - k / N));
+      });
+    }, v0 === undefined ? -1 : v0);
+  }
+
+  function buildWorld(sfx, farSvg, midSvg, nearSvg, o) {
+    var W = { sfx: sfx };
+    // far layer: blueprint grid (bleeds past the frame so a camera move never shows an edge)
+    var gridG = svg('g', { opacity: 0.55 }, farSvg);
+    for (var gx = -300; gx <= 1020; gx += 60) svg('line', { x1: gx, y1: -300, x2: gx, y2: 1580, stroke: RULE, 'stroke-width': 1.1 }, gridG);
+    for (var gy = -300; gy <= 1580; gy += 60) svg('line', { x1: -300, y1: gy, x2: 1020, y2: gy, stroke: RULE, 'stroke-width': 1.1 }, gridG);
+    // mid layer: rings (distance from you), cities, cables, nodes, packets
+    var rings = svg('g', { id: 'rings' + sfx, opacity: 0.8 }, midSvg);
+    [130, 260, 390, 520].forEach(function (r) { svg('circle', { cx: YP.x, cy: YP.y, r: r, fill: 'none', stroke: RULE, 'stroke-width': 1.6, 'stroke-dasharray': '3 9' }, rings); });
+    W.cable = svg('path', { id: 'cable' + sfx, d: CABLE_D, fill: 'none', stroke: INK, 'stroke-width': 3.6, 'stroke-linecap': 'round' }, midSvg);
+    W.cableHalo = svg('path', { d: CABLE_D, fill: 'none', stroke: RULE, 'stroke-width': 12, 'stroke-linecap': 'round', opacity: 0.55 }, midSvg);
+    midSvg.insertBefore(W.cableHalo, W.cable);
+    W.eo = svg('path', { id: 'eo' + sfx, d: EO_D, fill: 'none', stroke: RED, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0 }, midSvg);
+    W.ye = svg('path', { id: 'ye' + sfx, d: 'M' + (YP.x + 24) + ' ' + (YP.y - 14) + ' L' + (EP.x - 34) + ' ' + (EP.y + 6), fill: 'none', stroke: GREEN, 'stroke-width': 3.4, 'stroke-linecap': 'round', opacity: 0 }, midSvg);
+    // cities: seeded, away from the cable, the header, the labels and the local cluster
+    var rnd = S.rng(72), cities = [], tries = 0;
+    var cablePts = []; for (var q = 0; q <= 1; q += 0.05) cablePts.push(W.cable.getPointAtLength(q * W.cable.getTotalLength()));
+    function far(x, y, px, py, d) { return Math.hypot(x - px, y - py) > d; }
+    while (cities.length < 34 && tries++ < 4000) {
+      var x = rnd.range(70, 660), y = rnd.range(520, 900);
+      if (!far(x, y, YP.x, YP.y, 120) || !far(x, y, EP.x, EP.y, 105) || !far(x, y, OP.x, OP.y, 110)) continue;
+      if (x < 215 && y > 450 && y < 830) continue;
+      if (VIS.some(function (v) { return !far(x, y, v.x, v.y, 70); })) continue;
+      if (cablePts.some(function (p) { return !far(x, y, p.x, p.y, 48); })) continue;
+      if (cities.some(function (cc) { return !far(x, y, cc.x, cc.y, 62); })) continue;
+      cities.push({ x: x, y: y, d: Math.hypot(x - OP.x, y - OP.y) });
+    }
+    cities.sort(function (a, b) { return a.d - b.d; });
+    W.cities = cities;
+    W.copyLines = []; W.cityDim = []; W.cityLit = [];
+    cities.forEach(function (cc, i) {
+      var ln = svg('path', { d: 'M' + OP.x + ' ' + OP.y + ' L' + cc.x.toFixed(1) + ' ' + cc.y.toFixed(1), fill: 'none', stroke: GREEN, 'stroke-width': 2, opacity: 0, 'stroke-linecap': 'round' }, midSvg);
+      W.copyLines.push(ln);
+    });
+    cities.forEach(function (cc, i) {
+      var dim = svg('circle', { cx: cc.x, cy: cc.y, r: 4.5, fill: PAPER, stroke: INK2, 'stroke-width': 2, opacity: 0.8 }, midSvg);
+      var lit = svg('g', { id: 'lit' + sfx + i, opacity: 0 }, midSvg);
+      svg('rect', { x: cc.x - 8, y: cc.y - 8, width: 16, height: 16, rx: 3, fill: GREEN, stroke: INK, 'stroke-width': 2.2 }, lit);
+      W.cityDim.push(dim); W.cityLit.push(lit);
+    });
+    // nodes
+    W.nodeO = server(midSvg, 'nodeO' + sfx, OP.x, OP.y, 62, 70, INK);
+    W.labO = txt(midSvg, OP.x, OP.y - 50, 'ORIGIN · NEW YORK', 22, INK, 'middle');
+    W.nodeY = phone(midSvg, 'nodeY' + sfx, YP.x, YP.y, 1.15, PAPER2);
+    W.labY = txt(midSvg, YP.x, YP.y + 62, 'YOU · MUMBAI', 22, INK, 'middle');
+    W.nodeE = svg('g', { id: 'nodeE' + sfx, opacity: 0 }, midSvg);
+    svg('rect', { x: EP.x - 32, y: EP.y - 34, width: 64, height: 68, rx: 8, fill: GREEN, stroke: INK, 'stroke-width': 3.4 }, W.nodeE);
+    [-0.3].forEach(function (r) {
+      svg('rect', { x: EP.x - 22, y: EP.y + 68 * r - 5, width: 44, height: 10, rx: 3, fill: PAPER, opacity: 0.92 }, W.nodeE);
+    });
+    W.slot = svg('rect', { x: EP.x - 22, y: EP.y + 2, width: 44, height: 24, rx: 4, fill: 'none', stroke: PAPER, 'stroke-width': 2.6, 'stroke-dasharray': '5 4' }, W.nodeE);
+    W.slotFill = svg('g', { id: 'slotFill' + sfx, opacity: 0 }, W.nodeE);
+    svg('rect', { x: EP.x - 22, y: EP.y + 2, width: 44, height: 24, rx: 4, fill: GOLD, stroke: INK, 'stroke-width': 2.4 }, W.slotFill);
+    fileIcon(W.slotFill, EP.x, EP.y + 14, 0.8, PAPER);
+    W.labE = txt(midSvg, EP.x, EP.y + 62, 'EDGE · MUMBAI', 21, GREEN, 'middle');
+    W.labE.setAttribute('opacity', 0);
+    // visitors (s4)
+    W.vis = VIS.map(function (v) {
+      var g = svg('g', { id: 'vis' + v.id + sfx, opacity: 0 }, midSvg);
+      svg('path', { d: 'M' + v.x + ' ' + v.y + ' L' + EP.x + ' ' + EP.y, fill: 'none', stroke: INK2, 'stroke-width': 2.4, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' }, g);
+      phone(g, 'visp' + v.id + sfx, v.x, v.y, 0.8, PAPER2);
+      return g;
+    });
+    // near layer: crosshair marks that drift faster than the diagram
+    var nr = S.rng(11);
+    for (var n = 0; n < 9; n++) {
+      var nx = nr.range(-40, 760), ny = nr.range(-40, 1320), ng = svg('g', { opacity: 0.38 }, nearSvg);
+      svg('line', { x1: nx - 9, y1: ny, x2: nx + 9, y2: ny, stroke: INK2, 'stroke-width': 1.6 }, ng);
+      svg('line', { x1: nx, y1: ny - 9, x2: nx, y2: ny + 9, stroke: INK2, 'stroke-width': 1.6 }, ng);
+    }
+    return W;
+  }
+
+  var Wd = buildWorld('', $('svFar'), $('svMid'), $('svNear'));
+  var W6 = buildWorld('6', $('svFar6'), $('svMid6'), $('svNear6'));
+  // the ruler and bracket (s2), attached to the first world only
+  var mid = $('svMid');
+  var RX = 150, KM = 12538, PXKM = (YP.y - OP.y) / KM;
+  var ruler = svg('g', { id: 'ruler', opacity: 0 }, mid);
+  svg('line', { x1: RX, y1: YP.y, x2: RX, y2: OP.y, stroke: INK2, 'stroke-width': 2.4 }, ruler);
+  [0, 3000, 6000, 9000, 12000].forEach(function (km) {
+    var yy = YP.y - km * PXKM;
+    svg('line', { x1: RX - 9, y1: yy, x2: RX + 9, y2: yy, stroke: INK2, 'stroke-width': 2.4 }, ruler);
+    txt(ruler, RX - 16, yy + 6, fmt(km), 19, INK2, 'end');
+  });
+  var capTop = svg('line', { x1: RX - 16, y1: OP.y, x2: RX + 16, y2: OP.y, stroke: BLUE, 'stroke-width': 4 }, ruler);
+  var brk = svg('line', { id: 'brk', x1: RX, y1: YP.y, x2: RX, y2: YP.y, stroke: BLUE, 'stroke-width': 6, 'stroke-linecap': 'round' }, mid);
+  var brkLab = txt(mid, RX + 18, (YP.y + OP.y) / 2 + 8, '12,538 km', 24, BLUE, 'start');
+  brkLab.setAttribute('opacity', 0);
+  // strike-through for the cable at "don't make the trip" (s3)
+  var xMark = svg('g', { id: 'xmark', opacity: 0 }, mid);
+  var xm = Wd.cable.getPointAtLength(Wd.cable.getTotalLength() * 0.5);
+  svg('line', { x1: xm.x - 26, y1: xm.y - 26, x2: xm.x + 26, y2: xm.y + 26, stroke: RED, 'stroke-width': 8, 'stroke-linecap': 'round' }, xMark);
+  svg('line', { x1: xm.x + 26, y1: xm.y - 26, x2: xm.x - 26, y2: xm.y + 26, stroke: RED, 'stroke-width': 8, 'stroke-linecap': 'round' }, xMark);
+
+  // ------------------------------------------------------------------ packets and clocks (world 1)
+  var cableEl = Wd.cable;
+  var pReq = packet(mid, BLUE, 9, cableEl, false, 0.03);       // you -> origin, ultramarine (frame 1: already moving)
+  var pRes = packet(mid, GOLD, 9, cableEl, true, -1);          // origin -> you, marigold
+  var pMiss = packet(mid, BLUE, 8, Wd.eo, false, -1);          // edge -> origin
+  var pMissBack = packet(mid, GOLD, 8, Wd.eo, true, -1);       // origin -> edge (the file)
+  var pYE = packet(mid, BLUE, 7, Wd.ye, false, -1);            // you -> edge
+  var pEY = packet(mid, GOLD, 7, Wd.ye, true, -1);             // edge -> you
+  var visPaths = VIS.map(function (v) { return svg('path', { d: 'M' + v.x + ' ' + v.y + ' L' + EP.x + ' ' + EP.y, fill: 'none', stroke: 'none' }, mid); });
+  var vReq = visPaths.map(function (pe) { return packet(mid, BLUE, 7, pe, false, -1); });
+  var vRes = visPaths.map(function (pe) { return packet(mid, GOLD, 7, pe, true, -1); });
+
+  var MS1 = 61.4, MS_RT = 122.8, MS_TOT = 368.4;
+  var c1 = $('c1');
+  var clock1 = proxy(function (ms) { c1.innerHTML = Math.round(ms) + '<small>ms</small>'; }, 2);
+
+  S.show(tl, '#sw', 0);
+  // ================================================================== s1: the hook (0 - 4.2)
+  // Frame 1: the packet is already on the cable, the clock already counting, the card is up. Nothing waits for the voice.
+  SP.shot(tl, '#world', 'dolly', 0, { duration: 4.2, intensity: 0.55, direction: 'right' });
+  var T1 = 3.0;
+  pReq.go(0, 1, T1, 'none');                       // 12,538 km at light speed in glass: 61 ms, shown slowed
+  clock1.go(0, MS1, T1, 'none');
+  PULSE('#nodeO', OP.x, OP.y, T1, 1.12);
+  tl.fromTo('#c1', { color: INK }, { color: RED, duration: 0.25, ease: 'none', immediateRender: false }, T1);
+  pReq.jump(T1 + 0.05, -1);
+  // "So websites cheat": a copy pops up next to you and answers at once (the thing s3 explains)
+  POP('#nodeE', EP.x, EP.y, c('a_cheat'), 0.5);
+  tl.fromTo('#ye', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: true }, c('a_cheat') + 0.2);
+  pYE.go(c('a_cheat') + 0.45, 1, 0.45, 'power2.out');
+  pYE.jump(c('a_cheat') + 0.92, -1);
+  PULSE('#nodeY', YP.x, YP.y, c('a_cheat') + 0.9, 1.12);
+  OUT('#hud1', c('s2') - 0.05, 0.3);
+  OUT('#nodeE', c('s2') - 0.05, 0.3);
+  OUT('#ye', c('s2') - 0.05, 0.3);
+
+  // ================================================================== s2: the trip is the problem (4.2 - 14.95)
+  IN('#hud2a', c('s2') + 0.12, { y: 18 }, 0.4);
+  // "Mumbai" ... "New York": the endpoints
+  PULSE('#nodeY', YP.x, YP.y, c('b_mumbai'), 1.2);
+  PULSE('#nodeO', OP.x, OP.y, c('b_ny'), 1.2);
+  tl.fromTo('#ruler', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, immediateRender: true }, c('b_ny') - 0.1);
+  // "twelve thousand kilometres": the bracket grows with the number
+  var c2a = $('c2a'), kmP = proxy(function (km) { c2a.innerHTML = fmt(km) + '<small>km</small>'; }, 0);
+  var bracket = proxy(function (km) { brk.setAttribute('y2', YP.y - km * PXKM); }, 0);
+  kmP.go(c('b_twelve') - 0.1, KM, c('b_km') - c('b_twelve') + 0.4, 'power2.inOut');
+  bracket.go(c('b_twelve') - 0.1, KM, c('b_km') - c('b_twelve') + 0.4, 'power2.inOut');
+  tl.fromTo(brkLab, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, immediateRender: true }, c('b_km') + 0.25);
+  // "light speed in glass": the packet leaves, camera follows it out and back
+  OUT('#hud2a', c('b_even') - 0.05, 0.3);
+  OUT('#ruler', c('b_light') - 0.1, 0.35); OUT('#brk', c('b_light') - 0.1, 0.35); OUT(brkLab, c('b_light') - 0.1, 0.35);
+  IN('#r1', c('b_even') + 0.05, { y: 14 }, 0.35);
+  var rv1 = $('rv1'), clock2 = proxy(function (ms) { rv1.textContent = Math.round(ms) + ' ms'; }, 0);
+  var OUTW = 1.35, BACKW = 1.35;
+  var tOut = c('b_light'), tBack = tOut + OUTW + 0.2;
+  pReq.go(tOut, 1, OUTW, 'none'); pReq.jump(tOut + OUTW + 0.04, -1);
+  clock2.go(tOut, MS1, OUTW, 'none');
+  PULSE('#nodeO', OP.x, OP.y, tOut + OUTW, 1.12);
+  pRes.go(tBack, 1, BACKW, 'none'); pRes.jump(tBack + BACKW + 0.04, -1);
+  clock2.go(tBack, MS_RT, BACKW, 'none');
+  PULSE('#nodeY', YP.x, YP.y, tBack + BACKW, 1.12);
+  // an invisible follower rides the packet out and back; the camera tracks it
+  var follower = svg('circle', { id: 'follow', r: 2, fill: 'none', cx: YP.x, cy: YP.y }, mid), cabL = cableEl.getTotalLength();
+  var fol = proxy(function (p) { var pt = cableEl.getPointAtLength(Math.max(0, Math.min(1, p)) * cabL); follower.setAttribute('cx', pt.x); follower.setAttribute('cy', pt.y); }, 0);
+  fol.go(tOut, 1, OUTW, 'none'); fol.go(tBack, 0, BACKW, 'none');
+  SP.shot(tl, '#world', 'track', tOut - 0.15, { focus: '#follow', duration: OUTW + BACKW + 0.5, scale: 1.07, intensity: 0.7 });
+  SP.shot(tl, '#world', 'pull-back', tBack + BACKW + 0.5, { duration: 0.6 });
+  // "a tenth of a second": the row is ringed
+  tl.fromTo('#r1', { backgroundColor: 'rgba(217,164,65,0)' }, { backgroundColor: 'rgba(217,164,65,0.35)', duration: 0.3, immediateRender: false }, c('b_tenth'));
+  // "a page needs several": two more round trips, quick, and the total
+  IN('#r2', c('b_page') - 0.1, { y: 14 }, 0.3); IN('#r3', c('b_page') + 0.4, { y: 14 }, 0.3);
+  IN('#tot', c('b_page') + 0.5, { y: 12 }, 0.3);
+  var rv2 = $('rv2'), rv3 = $('rv3'), totv = $('totv');
+  var clock3 = proxy(function (ms) { rv2.textContent = Math.round(ms) + ' ms'; }, 0);
+  var clock4 = proxy(function (ms) { rv3.textContent = Math.round(ms) + ' ms'; }, 0);
+  var clockT = proxy(function (ms) { totv.textContent = fmt(ms) + ' ms'; }, MS_RT);
+  var RTW = 0.42, t2 = c('b_page') - 0.05;
+  pReq.go(t2, 1, RTW / 2, 'none'); pReq.jump(t2 + RTW / 2 + 0.02, -1);
+  pRes.go(t2 + RTW / 2, 1, RTW / 2, 'none'); pRes.jump(t2 + RTW + 0.02, -1);
+  clock3.go(t2, MS_RT, RTW, 'none'); clockT.go(t2, MS_RT * 2, RTW, 'none');
+  var t3 = t2 + RTW + 0.1;
+  pReq.go(t3, 1, RTW / 2, 'none'); pReq.jump(t3 + RTW / 2 + 0.02, -1);
+  pRes.go(t3 + RTW / 2, 1, RTW / 2, 'none'); pRes.jump(t3 + RTW + 0.02, -1);
+  clock4.go(t3, MS_RT, RTW, 'none'); clockT.go(t3, MS_TOT, RTW, 'none');
+  tl.fromTo('#totv', { scale: 1, transformOrigin: '100% 50%' }, { scale: 1.12, transformOrigin: '100% 50%', duration: 0.2, ease: 'power2.out', immediateRender: false }, t3 + RTW);
+  tl.fromTo('#totv', { scale: 1.12, transformOrigin: '100% 50%' }, { scale: 1, transformOrigin: '100% 50%', duration: 0.3, ease: 'power2.inOut', immediateRender: false }, t3 + RTW + 0.2);
+
+  // ================================================================== s3: copies in every city (14.95 - 21.93)
+  // "don't make the trip": the total is struck, the cable is crossed out; the camera moves in on you
+  T.strike(tl, '#totv', c('c_cheat') + 0.55, { duration: 0.3 });
+  tl.fromTo('#xmark', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, immediateRender: true }, c('c_cheat') + 0.7);
+  tl.fromTo(Wd.cable, { opacity: 1 }, { opacity: 0.25, duration: 0.4, immediateRender: false }, c('c_cheat') + 0.7);
+  tl.fromTo(Wd.cableHalo, { opacity: 0.55 }, { opacity: 0.1, duration: 0.4, immediateRender: false }, c('c_cheat') + 0.7);
+  SP.shot(tl, '#world', 'push-in', c('c_cheat') + 0.95, { focus: '#nodeY', duration: 0.65, intensity: 0.6 });
+  OUT('#hud2b', c('c_cheat') + 1.0, 0.3);
+  OUT('#xmark', c('c_cdn') + 0.1, 0.3);
+  // "A CDN": the card, then the camera pulls back as the copies fan out from the origin
+  IN('#hud3', c('c_cdn') - 0.05, { y: 14 }, 0.4);
+  tl.fromTo('#cdn3', { scale: 0.82, transformOrigin: '50% 50%' }, { scale: 1, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2)', immediateRender: false }, c('c_cdn') - 0.05);
+  tl.fromTo('#cdnsub', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: true }, c('c_cdn') + 0.3);
+  tl.fromTo('#legend3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: true }, c('c_edge'));
+  SP.shot(tl, '#world', 'pull-back', c('c_cdn') - 0.1, { duration: 2.4, intensity: 0.9 });
+  // "keeps copies": every city lights from the origin outward, nearest first
+  var rippleT = c('c_copies') - 0.05, rippleD = c('c_hundreds') - c('c_copies') + 1.1;
+  var nC = Wd.cities.length;
+  Wd.cities.forEach(function (cc, i) {
+    var t = rippleT + (i / nC) * rippleD;
+    var ln = Wd.copyLines[i];
+    S.draw.prepare(ln);
+    tl.fromTo(ln, { opacity: 0 }, { opacity: 0.55, duration: 0.05, immediateRender: true }, t);
+    S.draw.stroke(tl, ln, t, { duration: 0.35, ease: 'power2.out' });
+    tl.fromTo(ln, { opacity: 0.55 }, { opacity: 0.16, duration: 0.5, immediateRender: false }, t + 0.4);
+    POP(Wd.cityLit[i], cc.x, cc.y, t + 0.3, 0.4);
+    tl.fromTo(Wd.cityDim[i], { opacity: 0.8 }, { opacity: 0, duration: 0.2, immediateRender: false }, t + 0.3);
+  });
+  // the one next to you
+  tl.fromTo('#ye', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: true }, c('c_edge') - 0.3);
+  POP('#nodeE', EP.x, EP.y, c('c_edge') - 0.3, 0.55);
+  tl.fromTo(Wd.labE, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: true }, c('c_edge'));
+  SP.shot(tl, '#world', 'parallax', c('s3') + 6.0, { direction: 'left', duration: 1.9, intensity: 0.35 });
+
+  // ================================================================== s4: miss, then hit (21.93 - 31.52)
+  OUT('#hud3', c('s4') + 0.0, 0.35);
+  // focus: the diagram dims everything but you, the edge and the origin
+  SP.shot(tl, '#world', 'focus-shift', c('s4') + 0.05, { focus: '#nodeE', duration: 0.8 });
+  var dimTargets = Wd.cityLit.concat(Wd.copyLines);
+  tl.fromTo(Wd.cityLit, { opacity: 1 }, { opacity: 0.22, duration: 0.5, immediateRender: false }, c('s4') + 0.05);
+  tl.fromTo(Wd.cableHalo, { opacity: 0.1 }, { opacity: 0.05, duration: 0.3, immediateRender: false }, c('s4') + 0.05);
+  SP.shot(tl, '#world', 'dolly', c('s4') + 1.0, { duration: 5.5, intensity: 0.5, direction: 'left' });
+  IN('#miss4', c('d_miss') - 0.2, { scale: 0.7, y: 0 }, 0.35, 'back.out(2.4)');
+  IN('#miss4s', c('d_miss') + 0.1, { y: 10 }, 0.3);
+  // first visitor: you -> edge (short), the slot is empty, the miss
+  pYE.go(c('d_visitor') - 0.15, 1, 0.5, 'power2.out'); pYE.jump(c('d_visitor') + 0.37, -1);
+  tl.fromTo(Wd.slot, { stroke: PAPER }, { stroke: RED, duration: 0.2, immediateRender: false }, c('d_miss'));
+  PULSE('#nodeE', EP.x, EP.y, c('d_miss'), 1.14);
+  // "fetches the file from the origin": the long trip, slow and red
+  tl.fromTo('#eo', { autoAlpha: 0 }, { autoAlpha: 0.9, duration: 0.3, immediateRender: true }, c('d_fetches') - 0.1);
+  pMiss.go(c('d_fetches'), 1, 1.0, 'none'); pMiss.jump(c('d_fetches') + 1.04, -1);
+  PULSE('#nodeO', OP.x, OP.y, c('d_fetches') + 1.0, 1.12);
+  pMissBack.go(c('d_origin') + 0.1, 1, 1.0, 'none'); pMissBack.jump(c('d_origin') + 1.14, -1);
+  // "keeps a copy": the file lands in the slot
+  tl.fromTo('#slotFill', { autoAlpha: 0, scale: 0.6, svgOrigin: EP.x + ' ' + (EP.y + 14) }, { autoAlpha: 1, scale: 1, svgOrigin: EP.x + ' ' + (EP.y + 14), duration: 0.4, ease: 'back.out(2)', immediateRender: true }, c('d_keeps') + 0.15);
+  tl.fromTo(Wd.slot, { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, c('d_keeps') + 0.15);
+  OUT('#miss4', c('d_copy') + 0.9, 0.25); OUT('#miss4s', c('d_copy') + 0.9, 0.25);
+  OUT('#eo', c('d_copy') + 0.9, 0.35);
+  // "Everyone after": three more visitors; each is answered at once
+  Wd.vis.forEach(function (v, i) { IN(v, c('d_every') + i * 0.18, { y: 10, scale: 0.7 }, 0.3); });
+  IN('#hit4', c('d_hit') - 0.1, { scale: 0.7, y: 0 }, 0.35, 'back.out(2.4)');
+  IN('#hit4s', c('d_hit') + 0.2, { y: 10 }, 0.3);
+  vReq.forEach(function (p, i) {
+    var t = c('d_hit') + 0.05 + i * 0.28;
+    p.go(t, 1, 0.22, 'power1.out'); p.jump(t + 0.24, -1);
+    vRes[i].go(t + 0.22, 1, 0.22, 'power1.in'); vRes[i].jump(t + 0.46, -1);
+    PULSE('#nodeE', EP.x, EP.y, t + 0.2, 1.1);
+    tl.fromTo('#visp' + VIS[i].id, { scale: 1, svgOrigin: VIS[i].x + ' ' + VIS[i].y }, { scale: 1.2, svgOrigin: VIS[i].x + ' ' + VIS[i].y, duration: 0.15, ease: 'power2.out', immediateRender: false }, t + 0.44);
+    tl.fromTo('#visp' + VIS[i].id, { scale: 1.2, svgOrigin: VIS[i].x + ' ' + VIS[i].y }, { scale: 1, svgOrigin: VIS[i].x + ' ' + VIS[i].y, duration: 0.3, immediateRender: false }, t + 0.59);
+  });
+
+  // ================================================================== s5: the numbers (31.52 - 39.17)
+  // the diagram dives toward the edge and becomes the chart
+  SP.shot(tl, '#world', 'pull-back', c('d_down') + 0.9, { duration: 0.55 });
+  OUT('#hud4', c('s5') - 0.5, 0.3);
+  S.transition(tl, '#sw', '#s5', c('s5') - 0.35, { type: 'push-through', focus: '#nodeE', duration: 0.9 });
+  var ds = C.dataStory('#chart5', { series: [{ label: 'NEW YORK ORIGIN', value: 123 }, { label: 'MUMBAI EDGE', value: 5 }], max: 368, unit: ' ms', height: 30 });
+  ds.bars[0].style.background = RED; ds.bars[1].style.background = GREEN;
+  IN('#k5', c('s5') + 0.1, { y: 10 }, 0.3);
+  ds.enter(tl, c('e_round'));
+  // "not a hundred and twenty" -> three round trips each, 368 against 15
+  ds.morphTo(tl, [368.4, 15], c('e_roughly') - 0.15, { duration: 0.9 });
+  var x25 = $('x25'), xP = proxy(function (v) { x25.textContent = Math.round(v) + '×'; }, 1);
+  IN('#x25', c('e_25') - 0.35, { scale: 0.8, y: 0 }, 0.35, 'back.out(2)');
+  xP.go(c('e_25') - 0.3, 25, 0.9, 'power3.out');
+  IN('#x25sub', c('e_25') + 0.55, { y: 10 }, 0.3);
+  IN('#foot5', c('e_25') + 0.9, { y: 8 }, 0.3);
+  SP.shot(tl, '#s5cam', 'push-in', c('e_hit') + 0.3, { duration: 5.5, intensity: 0.25 });
+
+  // ================================================================== s6: the diagram resolved (39.17 - 45.4)
+  S.transition(tl, '#s5', '#s6', c('s6'), { type: 'cinematic-dissolve', duration: 0.9 });
+  // the bookend: you, the copy next door, the origin far and dim
+  tl.set('#nodeE6', { autoAlpha: 1 }, 0);
+  tl.set('#ye6', { autoAlpha: 1 }, 0);
+  tl.set(W6.labE, { autoAlpha: 1 }, 0);
+  tl.set(W6.cityLit, { autoAlpha: 0.2 }, 0);
+  tl.set(W6.cityDim, { opacity: 0 }, 0);
+  tl.set(W6.cable, { opacity: 0.2 }, 0); tl.set(W6.cableHalo, { opacity: 0.08 }, 0);
+  tl.set('#slotFill6', { autoAlpha: 1 }, 0);
+  tl.set(W6.slot, { opacity: 0 }, 0);
+  tl.set(W6.nodeO, { opacity: 0.5 }, 0); tl.set(W6.labO, { opacity: 0.5 }, 0);
+  // "speed up light": the claim types in and is struck; "move the file": the fix replaces it
+  var sc = T.strikeCorrect(tl, '#claim6', '#fix6', c('f_speed') - 0.6, { cps: 30, read: 0.5, demote: 'shrink-up', strike: { duration: 0.25 } });
+  var s6e = SC.s6[1];
+  // pings: you <-> the copy, every 0.9 s, until the end
+  var pYE6 = packet($('svMid6'), BLUE, 8, W6.ye, false, -1), pEY6 = packet($('svMid6'), GOLD, 8, W6.ye, true, -1);
+  for (var pt = c('f_move') + 0.25; pt + 0.9 < s6e; pt += 0.9) {
+    pYE6.go(pt, 1, 0.3, 'power1.out'); pYE6.jump(pt + 0.32, -1);
+    pEY6.go(pt + 0.3, 1, 0.3, 'power1.in'); pEY6.jump(pt + 0.62, -1);
+    PULSE('#nodeE6', EP.x, EP.y, pt + 0.28, 1.08);
+  }
+  // "file": it travels from the origin to the copy and settles
+  var pFile = packet($('svMid6'), GOLD, 9, svg('path', { d: EO_D, fill: 'none', stroke: 'none' }, $('svMid6')), true, -1);
+  pFile.go(c('f_file') - 0.2, 1, 0.8, 'power2.inOut'); pFile.jump(c('f_file') + 0.62, -1);
+  SP.shot(tl, '#world6', 'dolly', c('s6') + 0.2, { duration: 6.0, intensity: 0.5, direction: 'left' });
+
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

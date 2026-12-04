@@ -1,0 +1,412 @@
+{
+  "spec_version": 1,
+  "target": {
+    "kind": "project",
+    "path": "projects/rule-of-72",
+    "slug": "rule-of-72",
+    "format": "portrait",
+    "sha256": "f5fdf800c06ff574c32e3412e74165cf8f42560ef42d4bd50456b9550b068ede"
+  },
+  "generated_at": "2026-11-29T16:00:30+00:00",
+  "tool": {
+    "name": "motion-qa",
+    "version": "1.0",
+    "host": "darwin"
+  },
+  "expectations": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_sec": 52.15,
+    "audio": true
+  },
+  "checks_run": [
+    {
+      "id": "dom-probe",
+      "status": "ran",
+      "reason": "14 samples",
+      "elapsed_sec": 1.53
+    },
+    {
+      "id": "composition-lint",
+      "status": "ran"
+    },
+    {
+      "id": "tween-probe",
+      "status": "ran",
+      "reason": "488 tweens",
+      "elapsed_sec": 0.72
+    },
+    {
+      "id": "narration-gaps",
+      "status": "ran"
+    },
+    {
+      "id": "tween-summary",
+      "status": "ran",
+      "reason": "{\"tweens\": 488, \"entrances\": 124, \"exits\": 79, \"entrance_eases\": {\"none\": 53, \"power2.out\": 28, \"power3.out\": 21, \"back.out(2)\": 9, \"back.out(1.5)\": 5, \"back.out(1.8)\": 3, \"back.out(1.6)\": 2, \"power1.out\": 2}}"
+    },
+    {
+      "id": "video-decode",
+      "status": "ran",
+      "elapsed_sec": 0.64
+    },
+    {
+      "id": "spec-compliance",
+      "status": "ran"
+    },
+    {
+      "id": "black-and-flat-frames",
+      "status": "ran"
+    },
+    {
+      "id": "static-holds",
+      "status": "ran"
+    },
+    {
+      "id": "repeated-composition",
+      "status": "ran"
+    },
+    {
+      "id": "transition-variety",
+      "status": "ran"
+    },
+    {
+      "id": "scene-durations",
+      "status": "ran"
+    },
+    {
+      "id": "audio-levels",
+      "status": "ran",
+      "elapsed_sec": 0.38
+    },
+    {
+      "id": "audio-cut-alignment",
+      "status": "skipped",
+      "reason": "not implemented: no onset detector is wired in (hyperframes audio could supply onsets)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "low-contrast",
+      "class": "measured",
+      "severity": "warn",
+      "message": "'3%' contrast 1.0:1 (needs 3.0:1 at this size); estimated against the nearest flat background shape",
+      "evidence": {
+        "ratio": 1.04,
+        "estimated": true
+      },
+      "t_sec": 21.525,
+      "beat": "s4"
+    },
+    {
+      "id": "low-contrast",
+      "class": "measured",
+      "severity": "warn",
+      "message": "'12%' contrast 1.0:1 (needs 3.0:1 at this size); estimated against the nearest flat background shape",
+      "evidence": {
+        "ratio": 1.04,
+        "estimated": true
+      },
+      "t_sec": 21.525,
+      "beat": "s4"
+    },
+    {
+      "id": "low-contrast",
+      "class": "measured",
+      "severity": "warn",
+      "message": "'Save it for your next rate.' contrast 1.0:1 (needs 3.0:1 at this size); estimated against the nearest flat background shape",
+      "evidence": {
+        "ratio": 1.0,
+        "estimated": true
+      },
+      "t_sec": 50.685,
+      "beat": "s7"
+    },
+    {
+      "id": "platform-ui-zone",
+      "class": "measured",
+      "severity": "note",
+      "message": "2 text item(s) reach the top band that reel apps cover with their own interface (deepest: '72' at 10.2% against the 12.0% reference line). Reference margins, not certified.",
+      "evidence": {
+        "zone": "top",
+        "count": 2,
+        "reference_line": 0.12,
+        "deepest_reach": 0.102,
+        "examples": [
+          "THE RULE OF 72",
+          "72"
+        ]
+      },
+      "t_sec": 1.92,
+      "beat": "s1",
+      "suggestion": "a caption band that ends below the reference line can sit under the app's caption and handle; keep key words above it for reel delivery. Ignore for a landscape-first film."
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 5% of the frame",
+      "evidence": {
+        "occupancy": 0.054,
+        "grid": "32x18"
+      },
+      "t_sec": 3.84,
+      "beat": "s1",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 8% of the frame",
+      "evidence": {
+        "occupancy": 0.076,
+        "grid": "32x18"
+      },
+      "t_sec": 10.74,
+      "beat": "s2",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 17% of the frame",
+      "evidence": {
+        "occupancy": 0.168,
+        "grid": "32x18"
+      },
+      "t_sec": 17.025,
+      "beat": "s3",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 16% of the frame",
+      "evidence": {
+        "occupancy": 0.164,
+        "grid": "32x18"
+      },
+      "t_sec": 24.825,
+      "beat": "s4",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 4% of the frame",
+      "evidence": {
+        "occupancy": 0.037,
+        "grid": "32x18"
+      },
+      "t_sec": 36.295,
+      "beat": "s5",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 3% of the frame",
+      "evidence": {
+        "occupancy": 0.03,
+        "grid": "32x18"
+      },
+      "t_sec": 43.61,
+      "beat": "s6",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "low-occupancy",
+      "class": "measured",
+      "severity": "warn",
+      "message": "content covers 6% of the frame",
+      "evidence": {
+        "occupancy": 0.065,
+        "grid": "32x18"
+      },
+      "t_sec": 50.685,
+      "beat": "s7",
+      "suggestion": "enlarge the subject or declare intent: minimal"
+    },
+    {
+      "id": "repeat-layout-dom",
+      "class": "measured",
+      "severity": "note",
+      "message": "3 of 7 scenes occupy nearly the same regions of the frame (s1, s2, s7)",
+      "evidence": {
+        "coverage_distance_below": 0.05,
+        "grid": "32x18",
+        "calibration": "same threshold as the rendered-frame check"
+      }
+    },
+    {
+      "id": "exit-ease-out",
+      "class": "measured",
+      "severity": "note",
+      "message": "13 element exits use an ease-out, which feels reluctant. Use .in to leave.",
+      "evidence": {
+        "count": 13
+      },
+      "suggestion": "thresholds are adopted from HyperFrames motion-principles and calibrated on three films only; read the timeline before acting"
+    },
+    {
+      "id": "static-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "picture low-energy for 1.30s while narration speaks",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 0.423,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "changed_share": 0.014,
+        "localized_at": 0.02,
+        "limit_sec": 2.5,
+        "limit_from": "style template data-ledger",
+        "narration_overlap": true,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        43.533,
+        44.833
+      ],
+      "beat": "s6",
+      "suggestion": "keep one living element (drift, light, a counter) or declare intent: still"
+    },
+    {
+      "id": "repeat-transition",
+      "class": "measured",
+      "severity": "warn",
+      "message": "transition 'cut' used at 4 of 6 scene boundaries",
+      "evidence": {
+        "types": [
+          "match-cut",
+          "match-cut",
+          "cut",
+          "cut",
+          "cut",
+          "cut"
+        ]
+      },
+      "suggestion": "vary the seam or state why one device is the film's system"
+    },
+    {
+      "id": "motion-energy",
+      "class": "measured",
+      "severity": "note",
+      "message": "median frame-to-frame luma change 0.21/255, 62% of frames static, median shot 8.267s",
+      "evidence": {
+        "motion_mean_luma_diff": 0.656,
+        "motion_median": 0.21,
+        "motion_p90": 1.898,
+        "static_share": 0.6164,
+        "cut_count": 4,
+        "cuts_per_min": 4.6
+      }
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s1: does the picture show 'The hook card is up on frame 1: 'Money has a clock.' (the metaphor the voice does not say,' and does it deliver 'Hook: ask the question and give the whole rule in one breath, with the hero clock already '?",
+      "range_sec": [
+        0.0,
+        4.8
+      ],
+      "beat": "s1"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s2: does the picture show 'The same ring turns marigold and a '6%' tag drops onto it. The equation builds above it on' and does it deliver 'Work the rule once, on one rate: 72 \u00f7 6 = 12 years, one lap of the ring.'?",
+      "range_sec": [
+        4.8,
+        12.225
+      ],
+      "beat": "s2"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s3: does the picture show 'The 6% ring shrinks into the middle column (72 \u00f7 6 = 12, '12 years'). A blue '3%' column s' and does it deliver 'Generalise: three rates side by side show the wait halving as the rate doubles.'?",
+      "range_sec": [
+        12.225,
+        18.225
+      ],
+      "beat": "s3"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s4: does the picture show 'A red '72' stamps over a seven-row ledger, one row per rate: '2%  72 \u00f7 2 = 36 years' down ' and does it deliver 'Answer the viewer's next question: why 72, and is it exact?'?",
+      "range_sec": [
+        18.225,
+        26.475
+      ],
+      "beat": "s4"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s5: does the picture show 'Three columns (3% blue, 6% marigold, 12% green), each a year-ring over a bar that starts a' and does it deliver 'The payoff's evidence: the same $1,000 for 24 years at 3%, 6% and 12%, laps counted and th'?",
+      "range_sec": [
+        26.475,
+        38.75
+      ],
+      "beat": "s5"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s6: does the picture show 'The 6% column fades. A bracket joins the 3% and 12% rate tags, 'rate \u00d74'. The centre colum' and does it deliver 'The reveal: four times the rate gives over seven times the money, because it is four doubl'?",
+      "range_sec": [
+        38.75,
+        44.825
+      ],
+      "beat": "s6"
+    },
+    {
+      "id": "beat-question",
+      "class": "judgment",
+      "severity": "question",
+      "message": "s7: does the picture show 'Bookend of s1: the kicker THE RULE OF 72 and the headline pair 'Every rate is a clock.' wi' and does it deliver 'Loop line: reframe the opening question as a clock, then hold on the rule.'?",
+      "range_sec": [
+        44.825,
+        52.15
+      ],
+      "beat": "s7"
+    }
+  ],
+  "summary": {
+    "objective_failures": 0,
+    "measured_warnings": 11,
+    "judgment_questions": 7,
+    "waived": 0,
+    "technical_pass": true
+  },
+  "artifacts": {
+    "scene_sheet": "projects/rule-of-72/qa/motion/scene-sheet.jpg",
+    "seams": "projects/rule-of-72/qa/motion/seams.jpg",
+    "critique_template": "projects/rule-of-72/qa/motion/critique.template.json"
+  },
+  "critique_prompts": [
+    "Describe each frame on the scene sheet in one sentence before judging: what is on screen, what is the hero, would it pass as a slide?",
+    "Does each beat make the viewer see the idea, or only read a description of it? Name the visual event that carries it.",
+    "Is emphasis spent or spread? Which beat is the point of the film, and does it get the hardest visual work?",
+    "At each seam (seams.jpg): what carries the eye across the transition (shape, position, colour, motion)? Is the transition motivated or decorative?",
+    "Is stillness anywhere designed (a reason you can state) or accidental? Is any motion decoration with no job?",
+    "Does the sound support pacing, with silence before what matters? (listen; the audio-cut-alignment check did not run)",
+    "Does the ending feel designed, and does it end smaller or quieter than it began?"
+  ]
+}

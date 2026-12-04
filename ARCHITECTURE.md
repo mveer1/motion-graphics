@@ -31,7 +31,7 @@ The stages fall into four phases. Each phase ends at a gate, and a later phase s
 | 2 | <a id="s2"></a>2 Script | `src/narration.json` | `story-writer` (words), `voice-director` (respellings, voice, speed), `kokoro-smart-tts-skill` | only with narration |
 | 3 | <a id="s3"></a>3 Speech and timing | `audio/*.wav`, `audio/timeline.json`, `audio/words.json` | `scripts/build-audio.py` → `src/pipeline/tts.py`; `studio.py captions --timing words`, `studio.py words` (`specs/caption-presets.json`, `src/pipeline/caption_style.py`, `docs/caption-design.md`) | only with narration |
 | 3 | <a id="s4"></a>4 Composition | `src/index.html` on the vendored runtime `src/_studio/`, optional `visual-plan.json` + `src/plates/` | `visual-director`, `motion-graphics-designer`, `gsap-*`, `kinetic-typography` | always |
-| 3 | <a id="s4b"></a>4B Sound design | `audio/sfx-track.wav`, optional `audio/bgm.wav` | `real-sfx`, `earshot` | optional |
+| 3 | <a id="s4b"></a>4B Sound design | `audio/sfx-track.wav`, optional `audio/bgm.wav` | `real-sfx`, `bg-music`, `earshot` | optional |
 | 3 | <a id="s7"></a>7 External footage | `assets/generated/` | `scripts/ingest-asset.sh` | optional |
 | 3 | <a id="s5"></a>5 Validate and lint (pre-render gate) | `qa/frame-review/`, `qa/motion/` | `studio.py validate`, `studio.py script`, `studio.py direction`, `scripts/frame-review.py`, `motion-qa.py composition`, `visual-director.py check`; `hyperframes lint` (render host) | always |
 | 4 | <a id="s6"></a>6 Render per format | `renders/<format>/visuals.mp4` | `hyperframes render --composition index.<format>.html --low-memory-mode` (or `scripts/render-segments.py` >180 s) | render host |
@@ -555,7 +555,7 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 ---
 
 ### Step 3B: Sound Design, Foley Choreography & Acoustic Verification
-- **Owner:** Deterministic + LLM Sound Designer (`real-sfx`, `earshot`, `openverse`)
+- **Owner:** Deterministic + LLM Sound Designer (`real-sfx`, `bg-music`, `earshot`, `openverse`)
 - **Protocol:**
   1. **Visual Moment Extraction:** Parse DOM elements and GSAP tweens from `index.html` to extract frame-accurate timestamps for entrances, burst scales, and scene cuts:
      ```bash

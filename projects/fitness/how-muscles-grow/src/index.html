@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How Your Muscles Actually Grow</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew demo film. Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #stage { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); font-family: 'Outfit', 'Inter', sans-serif; }
+    .lbl { font-family: 'Inter', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="97.5">
+  <svg id="stage" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/sculpt.js"></script>
+<script src="_studio/kits/fitness/exercises.js"></script>
+<script src="_studio/kits/fitness/anatomy.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/library.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  // Scene cues = measured narration (audio/timeline.json); beats snap to measured words (audio/words.json).
+  var cue = S.cues({ s1: 0, s2: 7.975, s3: 21.0, s4: 40.725, s5: 57.225, s6: 79.95, end: 97.5 });
+  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
+  var K = S.kit.fitness, G = K.graphics, A = K.anatomy, P = K.palette;
+  var stage = document.getElementById('stage');
+  function g(parent, attrs) { return S.svg('g', attrs || {}, parent || stage); }
+  function txt(parent, str, attrs) { var t = S.svg('text', attrs, parent); t.textContent = str; return t; }
+  function fadeIn(el, at, d) { tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: 'power1.out', immediateRender: true }, at); return at + (d || 0.4); }
+  function fadeOut(el, at, d) { tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: d || 0.4, ease: 'power1.in', immediateRender: false }, at); return at + (d || 0.4); }
+  function pop(el, at, from) { tl.fromTo(el, { opacity: 0, attr: { transform: from } }, { opacity: 1, attr: { transform: 'translate(0 0)' }, duration: 0.45, ease: 'back.out(1.8)', immediateRender: true }, at); return at + 0.45; }
+
+  // ---------------------------------------------------------------- world layers
+  var FLOOR = 560;
+  var gymL = g(stage, { 'class': 'gym' });
+  var gym = G.env.gym(gymL, { w: 1280, h: 720, floor: FLOOR, rackX: 1245, dumbbellX: 30 });
+  var plateL = g(stage, { 'class': 'plate', opacity: 0 });
+  G.env.plate(plateL, { w: 1280, h: 720 });
+  var panelBox = g(plateL);
+  S.svg('rect', { x: 470, y: 60, width: 760, height: 500, rx: 30, fill: '#FFFFFF', stroke: P.paper2, 'stroke-width': 3 }, panelBox);
+  var defs = S.svg('defs', {}, stage);
+  var clip = S.svg('clipPath', { id: 'panel-clip' }, defs);
+  S.svg('rect', { x: 472, y: 62, width: 756, height: 496, rx: 28 }, clip);
+  var panel = g(g(plateL, { 'clip-path': 'url(#panel-clip)' }));
+  var tibiWrap = g(stage, { transform: 'translate(0 0) scale(1)' });
+  // Tibi (Cobalt Sculpt, ported 2026-11-09 when the classic Tibi was retired): faceless, so the body acts
+  var tibi = K.sculpt(tibiWrap, { gender: 'male', view: 'side', x: 330, floor: FLOOR, scale: 1.05 });
+  var curl = K.exercise(tibi, 'dumbbell-curl');
+  // the load arrow rides on the dumbbell (a follower: position from the hand, no rotation)
+  var loadArrow = g(tibiWrap, { opacity: 0 });
+  var la = g(loadArrow);
+  S.svg('line', { x1: 0, y1: 20, x2: 0, y2: 86, stroke: P.ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, la);
+  S.svg('path', { d: 'M-12 80 L0 102 L12 80 Z', fill: P.ink }, la);
+  txt(la, 'load', { x: 14, y: 70, 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 24, fill: P.ink });
+  var gripR = tibi.grip('R');
+  tibi.fig.follow(la, gripR.joint, gripR.point, function (pt) { return { transform: 'translate(' + pt[0].toFixed(2) + ' ' + pt[1].toFixed(2) + ')' }; });
+  var bic0 = tibi.muscle('biceps', curl.pose('curl-bottom'))[0];
+  var BIC = [bic0.x, bic0.y];
+  var ui = g(stage);
+
+  // ---------------------------------------------------------------- Tibi's acting: curls, face, blinks (all in time order)
+  var FACE = [
+    [0.3, 'neutral'], [2.25, 'skeptical'], [3.85, 'thinking'], [5.3, 'effort'], [7.2, 'determined'],
+    [9.6, 'happy'], [14.0, 'neutral'], [22.1, 'effort'], [25.9, 'determined'], [32.3, 'thinking'],
+    [38.6, 'happy'], [41.1, 'concerned'], [50.7, 'thinking'], [53.7, 'happy'], [57.4, 'determined'],
+    [66.7, 'surprised'], [69.9, 'concerned'], [73.5, 'thinking'], [77.6, 'happy'], [80.1, 'skeptical'],
+    [82.2, 'determined'], [87.3, 'excited'], [90.6, 'proud']
+  ];
+  var blinkTimes = [1.4, 4.6, 8.9, 12.2, 16.4, 19.6, 24.5, 28.9, 35.2, 44.6, 47.9, 55.3, 60.2, 63.6, 71.2, 75.4, 84.6, 93.4, 95.8];
+  var faceEvents = FACE.map(function (e) { return { t: e[0], kind: 'expr', name: e[1] }; })
+    .concat(blinkTimes.map(function (t) { return { t: t, kind: 'blink' }; }))
+    .sort(function (a, b) { return a.t - b.t; });
+  // (the classic Tibi's face events are kept above for the record; the Cobalt Sculpt Tibi has no face rig)
+  void faceEvents;
+
+  // Curls: concentric with the words that need force, otherwise an easy rhythm (never a frozen Tibi).
+  var CURLS = [[0.0, 1.0, 1.3], [2.5, 1.0, 1.4], [5.1, 1.3, 1.4], [8.0, 1.0, 1.5], [10.7, 1.0, 1.5], [13.4, 1.0, 1.5],
+    [16.1, 1.0, 1.4], [18.6, 0.9, 1.4], [21.3, 1.0, 1.6], [24.6, 1.0, 1.6], [28.0, 1.0, 1.6], [31.4, 1.0, 1.7],
+    [35.0, 1.0, 1.7], [38.4, 1.0, 1.6], [42.0, 1.0, 1.6], [45.4, 1.0, 1.6], [48.8, 1.0, 1.6], [52.2, 1.0, 1.6],
+    [57.6, 1.0, 1.6], [61.0, 1.0, 1.6], [64.4, 1.0, 1.6], [67.8, 1.0, 1.6], [71.2, 1.0, 1.6], [74.6, 1.0, 1.6],
+    [80.4, 1.0, 1.5], [83.3, 1.0, 1.5], [86.2, 1.0, 1.5]];
+  CURLS.forEach(function (c) {
+    curl.phase(tl, 'curl-top', c[0], c[1], 'power2.out');
+    curl.phase(tl, 'curl-bottom', c[0] + c[1], c[2], 'sine.inOut');
+  });
+  var proud = JSON.parse(JSON.stringify(curl.pose('curl-bottom')));
+  Object.assign(proud.j, { shoulderR: -6, shoulderL: -10, elbowR: 20, elbowL: 20, spine: -4, chest: -4 });
+  tibi.to(tl, proud, 90.6, 0.8, { ease: 'back.out(1.6)' });
+  curl.phase(tl, 'curl-top', 92.4, 0.9, 'power2.out');
+  curl.phase(tl, 'curl-bottom', 93.3, 1.3, 'sine.inOut');
+  curl.phase(tl, 'curl-top', 95.0, 0.9, 'power2.out');
+
+  // ================================================================ s1 hook: the myth (0 - 7.975)
+  var hook = g(ui);
+  var card = G.titleCard(hook, { x: 965, y: 230, kicker: 'Sinew · Muscle', title: 'Torn to grow?\nMostly myth.', size: 58, accentLast: true });
+  card.show(tl, 0.15);
+  var tear = G.callout(hook, { point: BIC, label: [470, 150], text: 'micro-tears → bigger?', sub: 'the gym story', color: P.muscleDeep, size: 28 });
+  tear.show(tl, 1.55);
+  var myth = G.mythStamp(hook, { x: 590, y: 232, size: 0.75 });
+  myth.slam(tl, 2.65);
+  var q = txt(hook, 'The real trigger?', { x: 965, y: 420, 'text-anchor': 'middle', 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 34, fill: P.cobalt, opacity: 0 });
+  fadeIn(q, 3.85, 0.4);
+  var everyRep = txt(hook, 'in every hard rep', { x: 965, y: 462, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 600, 'font-size': 24, fill: P.ink2, opacity: 0 });
+  fadeIn(everyRep, 5.4, 0.4);
+  tibi.activate(tl, { 'biceps-brachii': 3, brachioradialis: 2, 'forearm-flexors': 1 }, 6.6, 0.7);
+  fadeOut(hook, 7.6, 0.4);
+
+  // ================================================================ s2 context: inside the arm (7.975 - 21.0)
+  var s2ui = g(ui, { opacity: 0 });
+  tl.fromTo(s2ui, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 8.0);
+  var bic = G.callout(s2ui, { point: BIC, label: [560, 210], text: 'Biceps brachii', sub: 'bends the elbow', color: P.muscleDeep, size: 26 });
+  bic.show(tl, 9.2);
+  bic.hide(tl, 10.2);
+  // move Tibi to the left third and bring in the lab plate
+  tl.fromTo(tibiWrap, { attr: { transform: 'translate(0 0) scale(1)' } }, { attr: { transform: 'translate(-60 140) scale(0.75)' }, duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 10.2);
+  fadeIn(plateL, 10.2, 0.6);
+  fadeOut(gymL, 10.5, 0.4);
+  // lens line from the biceps to the panel
+  var lens = S.svg('path', { d: 'M' + (0.75 * BIC[0] - 60).toFixed(1) + ' ' + (0.75 * BIC[1] + 140).toFixed(1) + ' L470 120', stroke: P.ink3, 'stroke-width': 2, 'stroke-dasharray': '6 6', fill: 'none', opacity: 0 }, s2ui);
+  fadeIn(lens, 10.9, 0.3);
+  // zoom ladder: each level centred in the panel, with its name and its scale
+  var CX = 850, CY = 300;
+  function level(build, label, sub, scale) {
+    var wrap = g(panel, { transform: 'translate(0 0)' });
+    var inner = g(wrap);
+    var plate = build(inner);
+    var bw = plate.box[0] * scale, bh = plate.box[1] * scale;
+    inner.setAttribute('transform', 'translate(' + (CX - bw / 2) + ' ' + (CY - bh / 2) + ') scale(' + scale + ')');
+    var lab = g(wrap);
+    txt(lab, label, { x: CX, y: 492, 'text-anchor': 'middle', 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 34, fill: P.ink });
+    txt(lab, sub, { x: CX, y: 528, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 600, 'font-size': 20, fill: P.ink2 });
+    wrap.setAttribute('opacity', 0);
+    return { wrap: wrap, g: wrap, plate: plate };
+  }
+  var L0 = level(function (p) { return A.muscle(p, {}); }, 'Muscle', 'the whole biceps', 1.3);
+  var L1 = level(function (p) { return A.fascicle(p, {}); }, 'Fascicle', 'a bundle of fibres', 1.25);
+  var L2 = level(function (p) { return A.fibre(p, {}); }, 'Fibre', 'one long muscle cell · up to 100 µm wide', 1.25);
+  var L3 = level(function (p) { return A.myofibril(p, {}); }, 'Myofibril', 'a chain of motors · about 1.2 µm wide', 1.3);
+  var sarcHolder = g(panel, { opacity: 0 });
+  var sarc = A.sarcomere(sarcHolder, { x: CX - 260, y: CY - 100, width: 520 });
+  var sarcLab = g(sarcHolder);
+  txt(sarcLab, 'Sarcomere', { x: CX, y: 492, 'text-anchor': 'middle', 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 34, fill: P.ink });
+  txt(sarcLab, 'one motor · about 2 µm long', { x: CX, y: 528, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 600, 'font-size': 20, fill: P.ink2 });
+  var L4 = { wrap: sarcHolder, g: sarcHolder };
+  var ladder = A.zoomLadder([L0, L1, L2, L3, L4], { cx: CX, cy: CY, zoom: 5 });
+  tl.fromTo(L0.wrap, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 10.4);
+  ladder.step(tl, 0, 1, 10.9, 0.9);
+  ladder.step(tl, 1, 2, 12.3, 0.9);
+  ladder.step(tl, 2, 3, 15.2, 0.9);
+  ladder.step(tl, 3, 4, 17.2, 0.9);
+  sarc.contract(tl, 18.6, 0.9, 0.6);
+  sarc.relax(tl, 19.9, 0.9);
+  var sizeSrc = G.citation(s2ui, { x: 490, y: 600, text: 'Sizes: OpenStax Anatomy & Physiology 2e, §10.2', size: 14 });
+  // keep the source above the caption plate: lift it into the panel's top edge
+  sizeSrc.g.setAttribute('transform', 'translate(500 92)');
+  sizeSrc.show(tl, 12.5);
+  var badge0 = G.evidenceBadge(s2ui, { x: 990, y: 76, grade: 'established', size: 15 });
+  badge0.show(tl, 12.6);
+
+  // ================================================================ s3 the signal (21.0 - 40.725)
+  var s3ui = g(ui, { opacity: 0 });
+  tl.fromTo(s3ui, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 21.0);
+  fadeOut(sizeSrc.g, 21.0, 0.3);
+  fadeOut(badge0.g, 21.0, 0.3);
+  sarc.contract(tl, 22.2, 1.0, 0.65);
+  fadeIn(loadArrow, 23.2, 0.3);
+  var pullL = G.bio.force(s3ui, { x: CX - 240, y: CY + 130, angle: 180, length: 90, color: P.sparkDeep, size: 20 });
+  var pullR = G.bio.force(s3ui, { x: CX + 240, y: CY + 130, angle: 0, length: 90, color: P.sparkDeep, size: 20 });
+  pullL.show(tl, 24.8);
+  pullR.show(tl, 24.9);
+  var squeeze = txt(s3ui, 'stretched and squeezed', { x: CX, y: CY + 150, 'text-anchor': 'middle', 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 24, fill: P.sparkDeep, opacity: 0 });
+  fadeIn(squeeze, 25.4, 0.35);
+  sarc.relax(tl, 26.2, 0.8);
+  var ltT = G.lowerThird(s3ui, { x: 490, y: 74, title: 'Mechanical tension', sub: 'the strain of fibres pulling against a load', size: 26 });
+  ltT.show(tl, 27.4);
+  var bT = G.evidenceBadge(s3ui, { x: 490, y: 160, grade: 'moderate', label: 'Leading explanation · moderate evidence', size: 15 });
+  bT.show(tl, 29.8);
+  var cT = G.citation(s3ui, { x: 900, y: 184, text: 'Wackerhage 2019 · J Appl Physiol', size: 14 });
+  cT.show(tl, 30.4);
+  fadeOut(loadArrow, 31.6, 0.3);
+  // the sarcomere steps aside; the signal chain lights up
+  fadeOut([pullL.g, pullR.g, squeeze, sarcHolder], 31.9, 0.4);
+  fadeOut([ltT.g, bT.g, cT.g], 31.9, 0.4);
+  var flow = G.sci.flow(s3ui, {
+    x: 505, y: 170, boxW: 150, boxH: 92, gap: 30, size: 22,
+    nodes: [
+      { label: 'Tension', sub: 'hard sets', color: P.sparkDeep },
+      { label: 'Sensors', sub: 'in the fibre', color: P.violet },
+      { label: 'mTOR', sub: 'growth switch', color: P.cobalt },
+      { label: 'Protein', sub: 'building speeds up', color: P.emerald }
+    ]
+  });
+  flow.g.setAttribute('opacity', 0);
+  fadeIn(flow.g, 32.1, 0.3);
+  flow.light(tl, 0, 32.2);
+  flow.light(tl, 1, 32.9);
+  flow.light(tl, 2, 35.5);
+  flow.light(tl, 3, 38.0);
+  var term = G.lowerThird(s3ui, { x: 505, y: 310, title: 'mTOR', sub: 'a protein complex that switches on protein building', size: 24 });
+  term.show(tl, 35.9);
+  var bM = G.evidenceBadge(s3ui, { x: 505, y: 400, grade: 'established', size: 15 });
+  bM.show(tl, 36.6);
+  var cM = G.citation(s3ui, { x: 760, y: 424, text: 'Drummond et al. 2009 · J Physiol', size: 13 });
+  cM.show(tl, 37.0);
+  // a protein-building pulse travels along the flow once lit
+  var pulseDot = S.svg('circle', { cx: 580, cy: 216, r: 9, fill: P.spark, stroke: P.ink, 'stroke-width': 2, opacity: 0 }, s3ui);
+  tl.fromTo(pulseDot, { opacity: 0, attr: { cx: 580 } }, { opacity: 1, attr: { cx: 1120 }, duration: 1.4, ease: 'power1.inOut', immediateRender: true }, 38.6);
+  fadeOut(pulseDot, 40.0, 0.3);
+
+  // ================================================================ s4 a day or two of building (40.725 - 57.225)
+  var s4ui = g(ui, { opacity: 0 });
+  tl.fromTo(s4ui, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 40.7);
+  fadeOut(s3ui, 40.8, 0.5);
+  var catchT = txt(s4ui, 'The catch', { x: 500, y: 112, 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 38, fill: P.ink, opacity: 0 });
+  fadeIn(catchT, 41.4, 0.4);
+  var chart = G.sci.chart(s4ui, {
+    x: 530, y: 160, w: 470, h: 260, xDomain: [0, 48], yDomain: [-10, 120], baseline: 0, tickSize: 14, labelSize: 15, seriesLabelSize: 18,
+    xTicks: [[0, '0 h'], [12, '12'], [24, '24'], [36, '36'], [48, '48 h']],
+    xLabel: 'hours after one hard session', yLabel: '% above the resting rate',
+    series: [
+      { id: 'mps', points: [[0, 0], [4, 50], [24, 109], [36, 14]], color: P.cobalt, label: 'building', labelAt: 1, labelDx: -10, labelDy: -26 },
+      { id: 'mpb', points: [[0, 0], [3, 31], [24, 18], [48, 0]], color: P.muscleDeep, label: 'breakdown', labelAt: 2, labelDx: -40, labelDy: 30 }
+    ],
+    area: { between: ['mps', 'mpb'], color: P.emerald }
+  });
+  chart.axes(tl, 42.2);
+  chart.draw(tl, 'mps', 44.1, 3.6);
+  // measured points only (the line is drawn through them); two studies per curve, said on screen
+  var dotsB = g(chart.g), dotsR = g(chart.g);
+  [[4, 50], [24, 109], [36, 14]].forEach(function (q) { var m = chart.map(q[0], q[1]); S.svg('circle', { cx: m[0], cy: m[1], r: 5.5, fill: '#FFFFFF', stroke: P.cobalt, 'stroke-width': 3 }, dotsB); });
+  [[3, 31], [24, 18], [48, 0]].forEach(function (q) { var m = chart.map(q[0], q[1]); S.svg('circle', { cx: m[0], cy: m[1], r: 5.5, fill: '#FFFFFF', stroke: P.muscleDeep, 'stroke-width': 3 }, dotsR); });
+  tl.fromTo(dotsB.childNodes, { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.9, immediateRender: true }, 44.6);
+  tl.fromTo(dotsR.childNodes, { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.5, immediateRender: true }, 48.8);
+  var sepNote = txt(chart.g, 'dots = measured \u00B7 separate small studies', { x: 470, y: -36, 'text-anchor': 'end', 'font-family': 'Inter', 'font-weight': 600, 'font-size': 13, fill: P.ink2, opacity: 0 });
+  fadeIn(sepNote, 45.0, 0.3);
+  fadeOut(sepNote, 51.3, 0.3);
+  var peak = chart.map(24, 109);
+  var peakLab = g(chart.g, { opacity: 0 });
+  S.svg('circle', { cx: peak[0], cy: peak[1], r: 7, fill: P.cobalt, stroke: '#FFFFFF', 'stroke-width': 2 }, peakLab);
+  txt(peakLab, '+109% at 24 h', { x: peak[0] + 14, y: peak[1] + 4, 'font-family': 'JetBrains Mono', 'font-weight': 700, 'font-size': 16, fill: P.cobalt });
+  fadeIn(peakLab, 47.3, 0.3);
+  var back36 = chart.map(36, 14);
+  var backLab = g(chart.g, { opacity: 0 });
+  txt(backLab, 'near resting by 36 h', { x: back36[0] + 8, y: back36[1] - 16, 'font-family': 'JetBrains Mono', 'font-weight': 700, 'font-size': 14, fill: P.ink2 });
+  fadeIn(backLab, 48.0, 0.3);
+  chart.draw(tl, 'mpb', 48.5, 1.7);
+  chart.fillArea(tl, 51.4, 0.22);
+  var netLab = txt(s4ui, 'growth needs building > breakdown', { x: 1200, y: 128, 'text-anchor': 'end', 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 22, fill: '#0B7A52', opacity: 0 });
+  fadeIn(netLab, 51.6, 0.35);
+  var cB = G.citation(s4ui, { x: 500, y: 512, text: 'Building: Chesley 1992 (4 h, 24 h) \u00B7 MacDougall 1995 (36 h) \u00B7 6 men each, biceps', size: 12 });
+  var cB2 = G.citation(s4ui, { x: 500, y: 540, text: 'Breakdown: Phillips 1997 \u00B7 8 adults, fasted', size: 12 });
+  cB.show(tl, 45.2);
+  cB2.show(tl, 48.6);
+  // protein tips the balance: a see-saw (conceptual, no numbers)
+  var saw = g(s4ui, { opacity: 0 });
+  var SX = 1110, SY = 360;
+  S.svg('path', { d: 'M' + (SX - 24) + ' ' + (SY + 46) + ' L' + SX + ' ' + SY + ' L' + (SX + 24) + ' ' + (SY + 46) + ' Z', fill: P.ink }, saw);
+  var beam = g(saw, { transform: 'rotate(0 ' + SX + ' ' + SY + ')' });
+  S.svg('rect', { x: SX - 92, y: SY - 7, width: 184, height: 10, rx: 5, fill: P.ink2 }, beam);
+  S.svg('rect', { x: SX - 90, y: SY - 40, width: 56, height: 33, rx: 8, fill: P.cobalt }, beam);
+  S.svg('rect', { x: SX + 34, y: SY - 40, width: 56, height: 33, rx: 8, fill: P.muscleDeep }, beam);
+  txt(beam, 'build', { x: SX - 62, y: SY - 18, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 700, 'font-size': 14, fill: P.paper });
+  txt(beam, 'break', { x: SX + 62, y: SY - 18, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 700, 'font-size': 14, fill: P.paper });
+  var egg = g(saw, { opacity: 0 });
+  S.svg('ellipse', { cx: SX - 62, cy: SY - 62, rx: 17, ry: 21, fill: '#FFF8EC', stroke: P.ink, 'stroke-width': 2.4 }, egg);
+  txt(egg, 'protein', { x: SX - 62, y: SY - 92, 'text-anchor': 'middle', 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 18, fill: P.ink });
+  fadeOut(backLab, 52.9, 0.3);
+  fadeIn(saw, 53.2, 0.3);
+  tl.fromTo(egg, { opacity: 0, attr: { transform: 'translate(0 -70)' } }, { opacity: 1, attr: { transform: 'translate(0 0)' }, duration: 0.5, ease: 'bounce.out', immediateRender: true }, 53.8);
+  tl.fromTo(beam, { attr: { transform: 'rotate(0 ' + SX + ' ' + SY + ')' } }, { attr: { transform: 'rotate(-14 ' + SX + ' ' + SY + ')' }, duration: 0.6, ease: 'back.out(2)', immediateRender: false }, 54.3);
+  tl.fromTo(egg, { attr: { transform: 'translate(0 0)' } }, { attr: { transform: 'translate(0 22)' }, duration: 0.6, ease: 'power2.out', immediateRender: false }, 54.3);
+  var bP = G.evidenceBadge(s4ui, { x: 1030, y: 432, grade: 'strong', size: 13 });
+  bP.show(tl, 55.0);
+  var cP = G.citation(s4ui, { x: 820, y: 506, text: 'Biolo et al. 1997; Morton et al. 2018 (49 RCTs)', size: 13 });
+  fadeOut([cB.g, cB2.g], 54.9, 0.2);
+  cP.show(tl, 55.1);
+
+  // ================================================================ s5 weeks, not workouts (57.225 - 79.95)
+  var s5ui = g(ui, { opacity: 0 });
+  tl.fromTo(s5ui, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 57.2);
+  fadeOut(s4ui, 57.25, 0.5);
+  var WX0 = 520, WX1 = 1190, WY = 230;
+  var wk = g(s5ui, { opacity: 0 });
+  txt(wk, 'Weeks of training (schematic)', { x: WX0, y: 112, 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 30, fill: P.ink });
+  S.svg('line', { x1: WX0, x2: WX1, y1: WY, y2: WY, stroke: P.ink, 'stroke-width': 2.4 }, wk);
+  var weekX = function (w) { return WX0 + (w - 0.5) / 10 * (WX1 - WX0); };
+  for (var w = 1; w <= 10; w++) txt(wk, 'W' + w, { x: weekX(w), y: WY + 26, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono', 'font-size': 14, fill: P.ink2 });
+  fadeIn(wk, 57.5, 0.4);
+  // three session pulses per week: building bumps above the line
+  var bumps = [];
+  for (var k = 0; k < 30; k++) {
+    var bx = WX0 + (k + 0.5) / 30 * (WX1 - WX0);
+    bumps.push(S.svg('path', { d: 'M' + (bx - 8) + ' ' + WY + ' Q' + bx + ' ' + (WY - 46) + ' ' + (bx + 8) + ' ' + WY, fill: P.cobalt, opacity: 0 }, s5ui));
+  }
+  tl.fromTo(bumps, { opacity: 0 }, { opacity: 0.85, duration: 0.2, stagger: 0.18, immediateRender: true }, 58.3);
+  var fib = A.crossSection(g(s5ui), { cx: 880, cy: 400, r: 62, growTo: 1.55, seed: 9 });
+  fib.g.setAttribute('opacity', 0);
+  fadeIn(fib.g, 60.4, 0.4);
+  var wkCount = g(s5ui, { opacity: 0 });
+  txt(wkCount, 'one fibre, cut across', { x: 880, y: 520, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 600, 'font-size': 18, fill: P.ink2 });
+  fadeIn(wkCount, 60.6, 0.3);
+  fib.grow(tl, 61.0, 14.5, 1.55);
+  var thick = txt(s5ui, 'same fibres, thicker', { x: 990, y: 330, 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 21, fill: P.ink, opacity: 0 });
+  fadeIn(thick, 62.1, 0.35);
+  var more = txt(s5ui, '+ more motor protein', { x: 990, y: 360, 'font-family': 'Inter', 'font-weight': 600, 'font-size': 18, fill: P.muscleDeep, opacity: 0 });
+  fadeIn(more, 64.1, 0.35);
+  var bJ = G.evidenceBadge(s5ui, { x: 990, y: 384, grade: 'established', size: 13 });
+  bJ.show(tl, 64.8);
+  var cJ = G.citation(s5ui, { x: 500, y: 548, text: 'Jorgenson et al. 2020 · Cells · scoping review', size: 13 });
+  cJ.show(tl, 63.2);
+  // the surprise: early weeks are repair
+  var repair = g(s5ui, { opacity: 0 });
+  S.svg('rect', { x: WX0, y: WY - 70, width: weekX(3) - WX0 + 10, height: 74, rx: 10, fill: P.muscle, 'fill-opacity': 0.18, stroke: P.muscleDeep, 'stroke-width': 2, 'stroke-dasharray': '6 5' }, repair);
+  txt(repair, 'mostly repair', { x: WX0 + 12, y: WY - 78, 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 20, fill: P.muscleDeep });
+  fadeIn(repair, 69.9, 0.4);
+  var sore = txt(s5ui, 'sore early weeks', { x: WX0 + 8, y: WY + 52, 'font-family': 'Inter', 'font-weight': 600, 'font-size': 16, fill: P.muscleDeep, opacity: 0 });
+  fadeIn(sore, 67.4, 0.35);
+  var growth = S.svg('path', { d: 'M' + weekX(3) + ' ' + (WY - 6) + ' C' + weekX(5) + ' ' + (WY - 14) + ' ' + weekX(8) + ' ' + (WY - 50) + ' ' + weekX(10) + ' ' + (WY - 82), fill: 'none', stroke: P.emerald, 'stroke-width': 6, 'stroke-linecap': 'round' }, s5ui);
+  var glen = 520;
+  growth.setAttribute('stroke-dasharray', glen + ' ' + glen);
+  tl.fromTo(growth, { strokeDashoffset: glen, opacity: 1 }, { strokeDashoffset: 0, duration: 4.0, ease: 'power1.inOut', immediateRender: true }, 73.5);
+  var gLab = txt(s5ui, 'growth tracks building', { x: weekX(10), y: WY - 92, 'text-anchor': 'end', 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 20, fill: '#0B7A52', opacity: 0 });
+  fadeIn(gLab, 75.7, 0.3);
+  var study = g(s5ui, { opacity: 0 });
+  S.svg('rect', { x: 520, y: 410, width: 250, height: 94, rx: 16, fill: '#FFFFFF', stroke: P.cobalt, 'stroke-width': 2.4 }, study);
+  txt(study, 'One study', { x: 540, y: 440, 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 20, fill: P.ink });
+  txt(study, '10 young men · 10 weeks', { x: 540, y: 466, 'font-family': 'Inter', 'font-weight': 600, 'font-size': 15, fill: P.ink2 });
+  txt(study, 'Damas et al. 2016 · J Physiol', { x: 540, y: 490, 'font-family': 'JetBrains Mono', 'font-size': 12, fill: P.ink2 });
+  fadeOut(cJ.g, 72.4, 0.2);
+  pop(study, 72.6, 'translate(0 20)');
+  var bD = G.evidenceBadge(s5ui, { x: 520, y: 362, grade: 'moderate', size: 13 });
+  bD.show(tl, 73.1);
+  tl.fromTo(repair, { opacity: 1 }, { opacity: 0.25, duration: 0.6, ease: 'power1.inOut', immediateRender: false }, 77.3);
+  var settled = txt(s5ui, 'damage settles \u2192 growth', { x: WX0 + 12, y: WY + 76, 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 18, fill: '#0B7A52', opacity: 0 });
+  fadeIn(settled, 77.9, 0.35);
+
+  // ================================================================ s6 tension, protein, time (79.95 - 97.5)
+  var s6ui = g(ui, { opacity: 0 });
+  tl.fromTo(s6ui, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 79.9);
+  fadeOut(s5ui, 79.95, 0.5);
+  tl.fromTo(gymL, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out', immediateRender: false }, 79.8);
+  fadeOut(plateL, 80.2, 0.5);
+  tl.fromTo(tibiWrap, { attr: { transform: 'translate(-60 140) scale(0.75)' } }, { attr: { transform: 'translate(0 0) scale(1)' }, duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 80.0);
+  var tearX = g(s6ui, { opacity: 0 });
+  txt(tearX, 'tear', { x: 560, y: 150, 'font-family': 'Outfit', 'font-weight': 800, 'font-size': 40, fill: P.muscleDeep });
+  S.svg('line', { x1: 552, y1: 138, x2: 650, y2: 128, stroke: P.ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, tearX);
+  txt(tearX, 'not the trigger', { x: 662, y: 150, 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 30, fill: P.ink });
+  fadeIn(tearX, 80.35, 0.35);
+  var end = G.endCard(s6ui, { x: 560, y: 200, width: 470, lines: ['Tension · the signal', 'Protein · the material', 'Time · the builder'], note: 'General education, not medical advice.' });
+  end.show(tl, 82.2, 1.6);
+  var light = g(s6ui, { opacity: 0 });
+  S.svg('rect', { x: 560, y: 470, width: 470, height: 56, rx: 14, fill: P.cobalt }, light);
+  txt(light, 'Light or heavy: end sets close to failure', { x: 580, y: 506, 'font-family': 'Outfit', 'font-weight': 700, 'font-size': 23, fill: P.paper });
+  pop(light, 87.3, 'translate(0 16)');
+  var bL = G.evidenceBadge(s6ui, { x: 1044, y: 482, grade: 'strong', size: 13 });
+  bL.show(tl, 88.4);
+  var cL = G.citation(s6ui, { x: 560, y: 549, text: 'Schoenfeld et al. 2017 · meta-analysis of 21 studies', size: 13 });
+  cL.show(tl, 88.6);
+  tibi.activate(tl, null, 91.0, 0.8);
+  fadeOut([tearX, light, bL.g, cL.g], 92.0, 0.5);
+  fadeOut(end.g, 92.2, 0.5);
+  fadeOut(s2ui, 79.9, 0.4);
+  var sting = G.sting(s6ui, { x: 850, y: 300, size: 52 });
+  sting.start(tl, 92.8);
+  var disc = txt(s6ui, 'General education, not medical advice \u00B7 sources in the description', { x: 850, y: 420, 'text-anchor': 'middle', 'font-family': 'Inter', 'font-weight': 500, 'font-size': 16, fill: P.ink2, opacity: 0 });
+  tl.fromTo(disc, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, 93.6);
+
+  // ---------------------------------------------------------------- continuous vitality
+  // the spark breathes with the reps; the plate panel drifts very slowly
+  tl.fromTo(panel, { attr: { transform: 'translate(0 0)' } }, { attr: { transform: 'translate(-6 -4)' }, duration: 69.0, ease: 'none', immediateRender: false }, 10.2);
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

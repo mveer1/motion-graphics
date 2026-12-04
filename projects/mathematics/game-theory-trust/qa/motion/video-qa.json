@@ -1,0 +1,130 @@
+{
+  "spec_version": 1,
+  "target": {
+    "kind": "video",
+    "path": "projects/game-theory-trust/renders/portrait/final.mp4",
+    "slug": "game-theory-trust",
+    "sha256": "98fb7f147e4a83535e91681ba7a81f7c375646fa74ee5e4d517a6dbd3abc76ae"
+  },
+  "generated_at": "2026-11-07T06:36:14+00:00",
+  "tool": {
+    "name": "motion-qa",
+    "version": "1.0",
+    "host": "darwin"
+  },
+  "expectations": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration_sec": 45.0,
+    "audio": true
+  },
+  "checks_run": [
+    {
+      "id": "video-decode",
+      "status": "ran",
+      "elapsed_sec": 0.44
+    },
+    {
+      "id": "spec-compliance",
+      "status": "ran"
+    },
+    {
+      "id": "black-and-flat-frames",
+      "status": "ran"
+    },
+    {
+      "id": "static-holds",
+      "status": "ran"
+    },
+    {
+      "id": "repeated-composition",
+      "status": "ran"
+    },
+    {
+      "id": "transition-variety",
+      "status": "ran"
+    },
+    {
+      "id": "scene-durations",
+      "status": "ran"
+    },
+    {
+      "id": "audio-levels",
+      "status": "ran",
+      "elapsed_sec": 0.25
+    },
+    {
+      "id": "audio-cut-alignment",
+      "status": "skipped",
+      "reason": "not implemented: no onset detector is wired in (hyperframes audio could supply onsets)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "slow-drift",
+      "class": "measured",
+      "severity": "note",
+      "message": "4.2s of slow drift (per-frame change tiny, but the picture moves: lag energy 1.03)",
+      "evidence": {
+        "mean_diff_max": 0.35,
+        "lag_0.5s_energy": 1.028,
+        "alive_above": 0.8,
+        "frozen_below": 0.3,
+        "narration_overlap": false,
+        "narration_known": true,
+        "calibration": "frozen stretches measured 0.06-0.10, slow drifts 0.9-1.9"
+      },
+      "range_sec": [
+        40.767,
+        45.0
+      ],
+      "beat": "s6"
+    },
+    {
+      "id": "repeat-composition",
+      "class": "measured",
+      "severity": "warn",
+      "message": "3 of 6 scenes share one composition (s1, s4, s5)",
+      "evidence": {
+        "ink_map_distance_below": 0.05,
+        "calibration": "re-skin control 0.023, unrelated layouts >= 0.15"
+      },
+      "suggestion": "vary hero position, scale and structure, or declare the repetition as a deliberate system"
+    },
+    {
+      "id": "end-hold",
+      "class": "measured",
+      "severity": "note",
+      "message": "the picture is unchanged for the last 4.2s",
+      "evidence": {
+        "threshold_sec": 1.4,
+        "source": "Motionmaxxing G3, adopted-unverified"
+      }
+    },
+    {
+      "id": "motion-energy",
+      "class": "measured",
+      "severity": "note",
+      "message": "median frame-to-frame luma change 0.128/255, 68% of frames static, median shot 45.0s",
+      "evidence": {
+        "motion_mean_luma_diff": 0.531,
+        "motion_median": 0.128,
+        "motion_p90": 1.645,
+        "static_share": 0.6753,
+        "cut_count": 0,
+        "cuts_per_min": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "objective_failures": 0,
+    "measured_warnings": 1,
+    "judgment_questions": 0,
+    "waived": 0,
+    "technical_pass": true
+  },
+  "artifacts": {
+    "scene_sheet": "projects/game-theory-trust/qa/motion/scene-sheet.jpg"
+  }
+}

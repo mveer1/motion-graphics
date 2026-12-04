@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>bake-off collage-stack</title>
+<link rel="stylesheet" href="_studio/studio-base.css"><link rel="stylesheet" href="_studio/styles/archival.css">
+<style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}
+html,body{margin:0;background:var(--c-paper)}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--c-paper);color:var(--c-ink);font-family:'EB Garamond', sans-serif}
+#root *{box-sizing:border-box}
+
+.bo-halftone{position:absolute;inset:0;background-image:radial-gradient(circle,var(--c-ink) 1.6px,transparent 2.2px);background-size:14px 14px;opacity:.14;mix-blend-mode:multiply}
+.bo-sheet{position:absolute;left:54px;top:70px;width:690px;height:560px;background:var(--c-accent);transform:rotate(-3deg);box-shadow:14px 16px 0 var(--c-shadow,rgba(0,0,0,.22));filter:url(#bo-rough)}
+.bo-fig{position:absolute;left:92px;top:210px;width:620px;font-family:'EB Garamond', sans-serif;font-size:150px;line-height:.9;color:var(--c-paper);transform:rotate(-3deg);letter-spacing:var(--track-display)}
+.bo-lab{position:absolute;left:100px;top:410px;width:560px;font-family:'EB Garamond', sans-serif;font-weight:800;font-size:38px;color:var(--c-paper);transform:rotate(-3deg);text-transform:uppercase;letter-spacing:.04em}
+.bo-tape{position:absolute;right:44px;top:56px;width:560px;padding:22px 30px;background:var(--c-ink);color:var(--c-paper);font-family:'EB Garamond', sans-serif;font-size:58px;line-height:1.02;text-transform:uppercase;transform:rotate(2.2deg);box-shadow:10px 12px 0 var(--c-shadow,rgba(0,0,0,.22))}
+.bo-note{position:absolute;width:330px;padding:18px 22px;background:var(--c-paper-2);color:var(--c-ink);font-weight:800;font-size:26px;line-height:1.15;box-shadow:8px 9px 0 var(--c-shadow,rgba(0,0,0,.22))}
+.bo-n1{right:70px;top:330px;transform:rotate(-2deg)}.bo-n2{right:110px;top:452px;transform:rotate(3deg);background:var(--c-accent-3)}.bo-n3{right:40px;top:580px;transform:rotate(-1.5deg);background:var(--c-accent-2);color:var(--c-paper)}
+.bo-sticker{position:absolute;left:560px;top:548px;width:150px;height:150px;border-radius:50%;background:var(--c-accent-3);display:flex;align-items:center;justify-content:center;font-family:'EB Garamond', sans-serif;font-size:34px;text-align:center;color:var(--c-ink);transform:rotate(12deg);box-shadow:6px 7px 0 var(--c-shadow,rgba(0,0,0,.22))}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script></head>
+<body><div id="root" data-composition-id="root" data-format="landscape" data-width="1280" data-height="720" data-fps="30" data-duration="4.0">
+
+<svg width="0" height="0" style="position:absolute"><filter id="bo-rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
+<div class="bo-halftone"></div>
+<div class="bo-sheet" id="sheet"></div><div class="bo-fig" id="fig">13,200+</div><div class="bo-lab" id="lab">houses destroyed (est. 13,200-13,500)</div>
+<div class="bo-tape" id="tape">What the fire took</div>
+<div class="bo-note bo-n1" id="n1">86 or 87 parish churches</div><div class="bo-note bo-n2" id="n2">St Paul&#x27;s Cathedral</div><div class="bo-note bo-n3" id="n3">Sunday 2 - Wednesday 5 September 1666</div>
+<div class="bo-sticker" id="stk">1666</div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script>Studio.build(function(tl,f,S){
+
+tl.fromTo('#sheet',{x:-900,rotation:-12},{x:0,rotation:-3,duration:.7,ease:'back.out(1.2)',immediateRender:true},0.1);
+tl.fromTo(['#fig','#lab'],{x:-900,opacity:0},{x:0,opacity:1,duration:.6,ease:'power3.out',stagger:.08,immediateRender:true},0.35);
+tl.fromTo('#tape',{x:900,rotation:9},{x:0,rotation:2.2,duration:.6,ease:'back.out(1.1)',immediateRender:true},0.5);
+tl.fromTo(['#n1','#n2','#n3'],{y:260,opacity:0,rotation:6},{y:0,opacity:1,rotation:function(i){return [-2,3,-1.5][i]},duration:.5,ease:'back.out(1.4)',stagger:.16,immediateRender:true},0.9);
+tl.fromTo('#stk',{scale:0,rotation:-60},{scale:1,rotation:12,duration:.5,ease:'back.out(2)',immediateRender:true},1.5);
+tl.to('#sheet',{y:-8,duration:2.4,ease:'sine.inOut'},1.0);
+});</script></body></html>

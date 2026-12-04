@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Prisoner's Dilemma: Why Smart Players Lose</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/abstract-geometric.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Project styles. Sizes use --u (1% of the short side); per-format rules use #root[data-format]. */
+    .st-scene { background: transparent; z-index: 6; }
+    #stage { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); z-index: 2; overflow: hidden; }
+    #dots { position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle, rgba(20,20,26,0.10) 1.4px, transparent 1.8px);
+      background-size: 36px 36px; }
+    #wash { position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse at 85% 8%, rgba(242,178,26,0.16), transparent 55%),
+                  radial-gradient(ellipse at 8% 92%, rgba(31,61,209,0.07), transparent 55%); }
+
+    .card { position: absolute; left: var(--safe-left); right: var(--safe-right); text-align: center;
+      opacity: 0; visibility: hidden; line-height: 1.1; color: var(--c-ink); top: 150px;
+      font-family: 'Archivo Black', sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+    .v { color: var(--c-accent); }
+    .g { color: var(--c-positive); }
+    .b { color: var(--c-accent-2); }
+    .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: 0;
+      font-size: calc(var(--u) * 3.6); color: var(--c-ink-2); margin-top: calc(var(--u) * 1.2); }
+
+    #h1, #u3 { font-size: calc(var(--u) * 6.4); }
+    #h2, #t1 { font-size: calc(var(--u) * 6.2); top: 160px; }
+    #t1 .ul { position: absolute; left: 50%; bottom: -10px; width: 62%; height: 8px; margin-left: -31%;
+      background: var(--c-accent-3); transform-origin: 0 50%; }
+    #r2 { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: 0; top: 190px; font-size: calc(var(--u) * 4.6); color: var(--c-ink); }
+    #p1 { top: 126px; font-size: calc(var(--u) * 4.8); }
+    #p2, #q0 { top: 120px; font-size: calc(var(--u) * 5.4); }
+    #p2 .sub, #q0 .sub { font-size: calc(var(--u) * 3.2); margin-top: calc(var(--u) * 0.8); }
+    #q1 { top: 150px; font-size: calc(var(--u) * 5.6); }
+    #t2, #t3 { top: 232px; font-size: calc(var(--u) * 5.4); }
+    #u1, #u2 { font-size: calc(var(--u) * 7.6); top: 140px; }
+    #u2 { top: 232px; }
+
+    .tnum { font-family: 'Archivo Black', sans-serif; font-size: 54px; text-anchor: middle; }
+    .hdr  { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 22px; text-anchor: middle; }
+    .hdrS { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 22px; text-anchor: end; }
+    .hdrL { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 19px; text-anchor: end; fill: #4c4c58; }
+    .sent { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 19px; text-anchor: middle; fill: #4c4c58; }
+    .lbl  { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 20px; fill: #4c4c58; }
+    .tag  { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 19px; fill: #4c4c58; text-anchor: end; }
+    .src  { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 19px; fill: #4c4c58; }
+    .pilltxt { font-family: 'Archivo Black', sans-serif; font-size: 19px; text-anchor: middle; }
+    .thead { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 19px; }
+    .tline { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 21px; fill: #14141a; }
+    .tnumc { font-family: 'Archivo Black', sans-serif; font-size: 54px; text-anchor: middle; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="45">
+
+  <div id="dots"></div>
+  <div id="wash"></div>
+  <svg id="stage" viewBox="0 0 720 1280" aria-hidden="true"></svg>
+
+  <section class="st-scene" id="s1">
+    <div class="card" id="h1">Smart move.<br><span class="v">Extra year in prison.</span></div>
+    <div class="card" id="h2">The prisoner&rsquo;s dilemma</div>
+  </section>
+  <section class="st-scene" id="s2">
+    <div class="card" id="r2">Years in prison: fewer is better</div>
+  </section>
+  <section class="st-scene" id="s3">
+    <div class="card" id="p1">Either way, <span class="v">betraying</span> saves a year</div>
+    <div class="card" id="p2">Dominant strategy<span class="sub">best, whatever the other player does</span></div>
+  </section>
+  <section class="st-scene" id="s4">
+    <div class="card" id="q0">Dominant strategy<span class="sub">best, whatever the other player does</span></div>
+    <div class="card" id="q1">Partner&rsquo;s check: <span class="v">betray</span> saves 1 year</div>
+  </section>
+  <section class="st-scene" id="s5">
+    <div class="card" id="t1">The prisoner&rsquo;s dilemma<span class="ul" id="t1ul"></span></div>
+    <div class="card" id="t2">Alone: <span class="g">best for each</span></div>
+    <div class="card" id="t3">Together: <span class="v">worse for both</span></div>
+  </section>
+  <section class="st-scene" id="s6">
+    <div class="card" id="u1">Smart for each.</div>
+    <div class="card" id="u2"><span class="v">Worse for both.</span></div>
+    <div class="card" id="u3">Smart move.<br><span class="v">Extra year in prison.</span></div>
+  </section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="captions.js"></script>
+<script>
+Studio.build(function (tl, f, S) {
+  // Scene cues mirror storyboard.json (timing_source: narration, measured in audio/timeline.json).
+  var cue = S.cues({ s1: 0, s2: 5.975, s3: 12.95, s4: 24.225, s5: 30.0, s6: 35.875, end: 45 });
+
+  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
+
+  var INK = S.token('--c-ink', '#14141a'), INK2 = S.token('--c-ink-2', '#4c4c58');
+  var PAPER = S.token('--c-paper', '#f4efe6');
+  var VERM = S.token('--c-accent', '#e8421e'), BLUE = S.token('--c-accent-2', '#1f3dd1');
+  var GOLD = S.token('--c-accent-3', '#f2b21a'), GREEN = S.token('--c-positive', '#1c8a5a');
+  var EO = 'expo.out', EIO = 'power2.inOut';
+
+  var stage = document.getElementById('stage');
+  function mk(tag, attrs, parent) { return S.svg(tag, attrs || {}, parent || stage); }
+  function txt(parent, str, x, y, cls, extra) {
+    var a = { x: x, y: y, 'class': cls }; if (extra) for (var k in extra) a[k] = extra[k];
+    var t = mk('text', a, parent); t.textContent = str; return t;
+  }
+  function grp(parent) { return mk('g', {}, parent); }
+
+  // ---- layout (portrait 720x1280; safe area x 43-648; captions sit in the lower lane, from about y 875) ----
+  var GX = 185, GY = 380, CW = 230, CH = 175;
+  function cx(c) { return GX + CW * c + CW / 2; }
+  function ct(r) { return GY + CH * r; }                   // cell top
+
+  // ---- helpers ----
+  function draw(el, at, dur, from) {
+    var L = Math.ceil(el.getTotalLength());
+    el.setAttribute('stroke-dasharray', L);
+    tl.fromTo(el, { strokeDashoffset: Math.round(L * (from === undefined ? 1 : from)) },
+      { strokeDashoffset: 0, duration: dur, ease: 'power2.out', immediateRender: true }, at);
+  }
+  function reDraw(el, at, dur) {                          // a later draw of a path already drawn once
+    var L = Math.ceil(el.getTotalLength());
+    tl.fromTo(el, { strokeDashoffset: L, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: dur, ease: 'power2.out', immediateRender: false }, at);
+  }
+  function fadeIn(el, at, dur, o) {                       // first entrance
+    o = o || {};
+    var to = { autoAlpha: o.alpha === undefined ? 1 : o.alpha, duration: dur || 0.4, ease: o.ease || 'power2.out', immediateRender: true };
+    var from = { autoAlpha: 0 };
+    if (o.scale !== undefined) { from.scale = o.scale; to.scale = 1; }
+    if (o.dy !== undefined) { from.y = o.dy; to.y = 0; }
+    tl.fromTo(el, from, to, at);
+  }
+  function reIn(el, at, dur, o) {                         // later entrance of an element already used
+    o = o || {};
+    var to = { autoAlpha: o.alpha === undefined ? 1 : o.alpha, duration: dur || 0.4, ease: o.ease || 'power2.out', immediateRender: false };
+    var from = { autoAlpha: 0 };
+    if (o.scale !== undefined) { from.scale = o.scale; to.scale = 1; }
+    tl.fromTo(el, from, to, at);
+  }
+  function out(el, at, dur) { tl.to(el, { autoAlpha: 0, duration: dur || 0.3, ease: 'power1.in', immediateRender: false }, at); }
+  function cardIn(sel, at, dur) {
+    tl.fromTo(sel, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: dur || 0.5, ease: EO, immediateRender: true }, at);
+  }
+  function cardOut(sel, at, dur) { tl.to(sel, { autoAlpha: 0, y: -12, duration: dur || 0.3, ease: 'power1.in', immediateRender: false }, at); }
+  function pulse(el, at, amt) {
+    tl.to(el, { scale: amt || 1.12, duration: 0.18, ease: 'power2.out', immediateRender: false }, at);
+    tl.to(el, { scale: 1, duration: 0.3, ease: 'power2.inOut', immediateRender: false }, at + 0.18);
+  }
+
+  // ---- layers ----
+  var cam = grp(stage);          // slow drift for the whole film
+  var gridPos = grp(cam);        // the grid: base pose, raised pose in the check scene (driven by a proxy)
+  var tblPos = grp(cam);         // the two check tables (screen space)
+  var gp = { x: 0, y: 0, s: 1 };
+  function applyGp() { gridPos.setAttribute('transform', 'translate(' + gp.x + ' ' + gp.y + ') scale(' + gp.s + ')'); }
+  var RAISED = { x: -5.2, y: -90, s: 0.88 };
+  function toScreen(px, py) { return [RAISED.x + RAISED.s * px, RAISED.y + RAISED.s * py]; }
+
+  // ===================================================== THE GRID
+  var bgM = mk('rect', { x: GX + CW, y: ct(1), width: CW, height: CH, fill: GOLD }, gridPos);      // both betray: marigold stamp
+  var bgE = mk('rect', { x: GX, y: ct(0), width: CW, height: CH, fill: GREEN }, gridPos);          // both silent: emerald
+  var hl = mk('rect', { x: GX, y: GY, width: CW, height: 2 * CH, fill: GOLD }, gridPos);            // column sweep
+  var dimR = mk('rect', { x: GX + CW, y: GY, width: CW, height: 2 * CH, fill: PAPER }, gridPos);   // dims the other column
+  var gOuter = mk('path', { d: 'M' + GX + ' ' + GY + ' H' + (GX + 2 * CW) + ' V' + (GY + 2 * CH) + ' H' + GX + ' Z', fill: 'none', stroke: INK, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }, gridPos);
+  var gV = mk('path', { d: 'M' + (GX + CW) + ' ' + GY + ' V' + (GY + 2 * CH), fill: 'none', stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, gridPos);
+  var gH = mk('path', { d: 'M' + GX + ' ' + (GY + CH) + ' H' + (GX + 2 * CW), fill: 'none', stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, gridPos);
+
+  // cells: your years (charcoal) and the partner's (ultramarine), then the same thing in plain words
+  var CELL = {
+    '00': { a: 1, b: 1, s: ['Both silent:', '1 year each.'] },
+    '01': { a: 3, b: 0, s: ['You: 3 years.', 'Partner: free.'] },
+    '10': { a: 0, b: 3, s: ['You: free.', 'Partner: 3 years.'] },
+    '11': { a: 2, b: 2, s: ['Both betray:', '2 years each.'] }
+  };
+  var V = {}, sentAll = [];
+  Object.keys(CELL).forEach(function (k) {
+    var r = +k[0], c = +k[1], X = cx(c), T = ct(r), g = grp(gridPos);
+    var sg = grp(gridPos);
+    txt(sg, CELL[k].s[0], X, T + 124, 'sent', {}); txt(sg, CELL[k].s[1], X, T + 148, 'sent', {});
+    sentAll.push(sg);
+    V[k] = {
+      a: txt(g, CELL[k].a, X - 50, T + 84, 'tnum', { fill: INK }),
+      d: mk('circle', { cx: X, cy: T + 66, r: 5, fill: INK2 }, g),
+      b: txt(g, CELL[k].b, X + 50, T + 84, 'tnum', { fill: BLUE }),
+      s: sg, pos: { a: [X - 50, T + 84], b: [X + 50, T + 84] }
+    };
+  });
+  function popPart(el, at, re, from) {
+    tl.fromTo(el, { autoAlpha: 0, scale: from || 1.7 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2.2)', immediateRender: !re }, at);
+  }
+  function showCell(k, at, re) {
+    popPart(V[k].a, at, re); popPart(V[k].d, at + 0.05, re); popPart(V[k].b, at + 0.1, re);
+    tl.fromTo(V[k].s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'power2.out', immediateRender: !re }, at + 0.3);
+  }
+  function hideCell(k, at) { [V[k].a, V[k].d, V[k].b, V[k].s].forEach(function (e) { out(e, at, 0.35); }); }
+
+  // headers: written in full, in the viewer's terms
+  var hdrG = grp(gridPos);
+  var cH0 = txt(hdrG, 'Partner: silent', cx(0), GY - 16, 'hdr', { fill: GREEN });
+  var cH1 = txt(hdrG, 'Partner: betrays', cx(1), GY - 16, 'hdr', { fill: VERM });
+  var rH0a = txt(hdrG, 'You:', GX - 14, ct(0) + CH / 2 - 4, 'hdrL', {});
+  var rH0b = txt(hdrG, 'silent', GX - 14, ct(0) + CH / 2 + 22, 'hdrS', { fill: GREEN });
+  var rH1a = txt(hdrG, 'You:', GX - 14, ct(1) + CH / 2 - 4, 'hdrL', {});
+  var rH1b = txt(hdrG, 'betray', GX - 14, ct(1) + CH / 2 + 22, 'hdrS', { fill: VERM });
+
+  // overlays
+  var rowOut = mk('path', { d: 'M' + GX + ' ' + ct(1) + ' H' + (GX + 2 * CW) + ' V' + (GY + 2 * CH) + ' H' + GX + ' Z', fill: 'none', stroke: VERM, 'stroke-width': 7, 'stroke-linejoin': 'round' }, gridPos);
+  var colOut = mk('path', { d: 'M' + (GX + CW) + ' ' + GY + ' H' + (GX + 2 * CW) + ' V' + (GY + 2 * CH) + ' H' + (GX + CW) + ' Z', fill: 'none', stroke: VERM, 'stroke-width': 7, 'stroke-linejoin': 'round' }, gridPos);
+  var diagA = mk('path', { d: 'M' + (cx(0) + 90) + ' ' + (ct(0) + 100) + ' L' + (cx(1) - 60) + ' ' + (ct(1) + 10), fill: 'none', stroke: GOLD, 'stroke-width': 6, 'stroke-linecap': 'round' }, gridPos);
+  var diagB = mk('path', { d: 'M' + (cx(1) - 60) + ' ' + (ct(1) + 10) + ' L' + (cx(0) + 90) + ' ' + (ct(0) + 100), fill: 'none', stroke: VERM, 'stroke-width': 6, 'stroke-linecap': 'round' }, gridPos);
+  function pill(parent, X, Y, w, str, fill, ink) {
+    var g = grp(parent);
+    mk('rect', { x: X - w / 2, y: Y - 21, width: w, height: 42, rx: 21, fill: fill, stroke: INK, 'stroke-width': 2.4 }, g);
+    txt(g, str, X, Y + 7, 'pilltxt', { fill: ink || INK });
+    return g;
+  }
+  var pillPlus = pill(gridPos, GX + CW, GY + CH, 210, '+1 year each', GOLD);
+  var pillInst = pill(gridPos, GX + CW - 60, GY + CH, 300, 'instead of 1 year each', PAPER, VERM);
+  // the partner's own check: rings on their numbers
+  var bRings = ['00', '01', '10', '11'].map(function (k) {
+    return mk('circle', { cx: V[k].pos.b[0], cy: V[k].pos.b[1] - 18, r: 36, fill: 'none', stroke: BLUE, 'stroke-width': 5 }, gridPos);
+  });
+  var qmark = txt(gridPos, '?', cx(1), ct(1) + 112, 'tnum', { fill: VERM, 'font-size': '86px' });
+
+  // tokens: two prisoners; one becomes "you", the other "partner"
+  function token(parent, X, Y, r, fill) {
+    var g = grp(parent);
+    var c = mk('circle', { cx: 0, cy: 0, r: r, fill: fill, stroke: INK, 'stroke-width': 3 }, g);
+    gsap.set(g, { x: X, y: Y });
+    return { g: g, c: c };
+  }
+  var SEAT_Y = { x: 95, y: 322 }, SEAT_P = { x: GX + CW, y: 322 };
+  var CORNER_Y = { x: 548, y: ct(1) + 22 }, CORNER_P = { x: 596, y: ct(1) + 22 };
+  var tokY = token(gridPos, 140, 760, 16, INK);
+  var tokP = token(gridPos, 690, 760, 16, INK);
+  var lblYou = txt(gridPos, 'you', SEAT_Y.x + 26, SEAT_Y.y + 7, 'lbl', {});
+  var lblPar = txt(gridPos, 'partner', SEAT_P.x + 26, SEAT_P.y + 7, 'lbl', {});
+
+  // fixed notes (screen space)
+  var tag = txt(cam, 'ILLUSTRATIVE NUMBERS, NOT A REAL CASE', 648, 772, 'tag', {});
+  var srcA = txt(cam, 'Devised by Flood & Dresher, RAND, 1950', GX, 806, 'src', {});
+  var srcB = txt(cam, 'Prison story and name: Albert Tucker', GX, 832, 'src', {});
+
+  // ===================================================== THE CHECK TABLES (s3)
+  var TY = 612;
+  function table(x0, head, line1, line2, hcol) {
+    var g = grp(tblPos);
+    var h = txt(g, head, x0, TY, 'thead', { fill: hcol });
+    var l1 = txt(g, line1, x0, TY + 42, 'tline', {});
+    var l2 = txt(g, line2, x0, TY + 82, 'tline', {});
+    var tg = pill(g, x0 + 122, TY + 132, 244, 'Betray saves 1 year', GOLD);
+    return { g: g, h: h, l1: l1, l2: l2, tag: tg, x0: x0 };
+  }
+  var T1 = table(43, 'IF PARTNER STAYS SILENT:', 'You stay silent → 1 year', 'You betray → 0 years', GREEN);
+  var T2 = table(380, 'IF PARTNER BETRAYS:', 'You stay silent → 3 years', 'You betray → 2 years', VERM);
+  // a number lifts out of its cell and lands on its table line
+  function lift(k, tx, ty, lineEl, at) {
+    var s0 = toScreen(V[k].pos.a[0], V[k].pos.a[1]);
+    var c = txt(cam, CELL[k].a, 0, 0, 'tnumc', { fill: INK });
+    tl.fromTo(c, { autoAlpha: 0, x: s0[0], y: s0[1], scale: 0.88 }, { autoAlpha: 1, x: s0[0], y: s0[1], scale: 0.88, duration: 0.01, immediateRender: true }, at);
+    tl.to(c, { x: tx, y: ty, scale: 0.42, duration: 0.55, ease: 'power3.inOut', immediateRender: false }, at + 0.05);
+    tl.to(c, { autoAlpha: 0, duration: 0.2, immediateRender: false }, at + 0.55);
+    tl.fromTo(lineEl, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: EO, immediateRender: true }, at + 0.45);
+  }
+
+  // ===================================================== SCENE 1 (0 - 5.5): the hook
+  S.show(tl, '#s1', cue('s1'));
+  S.show(tl, '#h1', 0);                                    // the hook card is up on frame 1
+  draw(gOuter, 0, 0.7, 0.3); draw(gV, 0.05, 0.6, 0.3); draw(gH, 0.1, 0.6, 0.3);
+  fadeIn(tag, 0.4, 0.5);
+  tl.fromTo(tokY.g, { x: 140 }, { x: CORNER_Y.x, y: CORNER_Y.y, duration: 1.15, ease: 'power3.out', immediateRender: true }, 0);
+  tl.fromTo(tokP.g, { x: 690 }, { x: CORNER_P.x, y: CORNER_P.y, duration: 1.05, ease: 'power3.out', immediateRender: true }, 0);
+  fadeIn(bgM, 1.15, 0.35, { alpha: 0.9, scale: 1.2, ease: 'back.out(2)' });
+  showCell('11', 1.2);                                     // "play it smart": both betray, 2 years each
+  tl.to('#h1', { scale: 1.03, duration: 0.2, ease: 'power2.out', immediateRender: false }, 1.4);
+  tl.to('#h1', { scale: 1, duration: 0.35, ease: 'power2.inOut', immediateRender: false }, 1.6);
+  fadeIn(bgE, 2.55, 0.35, { alpha: 0.28 });
+  showCell('00', 2.6);                                     // "extra year": the other outcome, 1 year each
+  draw(diagA, 3.0, 0.45);
+  fadeIn(pillPlus, 3.1, 0.4, { scale: 0.7, ease: 'back.out(2)' });
+  cardOut('#h1', 3.35, 0.35);
+  cardIn('#h2', 3.5, 0.6);                                 // "It's called the prisoner's dilemma"
+  hideCell('11', 4.7); hideCell('00', 4.75);
+  out(bgM, 4.75, 0.35); out(bgE, 4.75, 0.35); out(diagA, 4.7, 0.3); out(pillPlus, 4.7, 0.3);
+  tl.to(tokY.g, { x: SEAT_Y.x, y: SEAT_Y.y, duration: 0.8, ease: EIO, immediateRender: false }, 4.85);
+  tl.to(tokP.g, { x: SEAT_P.x, y: SEAT_P.y, duration: 0.8, ease: EIO, immediateRender: false }, 4.9);
+  cardOut('#h2', 5.5, 0.4);
+
+  // ===================================================== SCENE 2 (5.975 - 12.95): the deal, cell by cell
+  S.cut(tl, '#s1', '#s2', cue('s2'));
+  cardIn('#r2', 6.1, 0.55);                                // the unit, stated before any number
+  tl.to(tokY.c, { fill: PAPER, strokeWidth: 4.5, duration: 0.3, immediateRender: false }, 6.35);   // "You're one of them"
+  fadeIn(lblYou, 6.4, 0.35);
+  tl.to(tokP.c, { fill: BLUE, duration: 0.3, immediateRender: false }, 6.55);
+  fadeIn(lblPar, 6.6, 0.35);
+  [rH0a, rH0b].forEach(function (e, i) { fadeIn(e, 7.0 + i * 0.05, 0.4, { dy: 10 }); });              // "Stay silent, or betray"
+  [rH1a, rH1b].forEach(function (e, i) { fadeIn(e, 7.4 + i * 0.05, 0.4, { dy: 10 }); });
+  fadeIn(cH0, 7.9, 0.4, { dy: 10 }); fadeIn(cH1, 8.1, 0.4, { dy: 10 });
+  reIn(bgE, 8.8, 0.4, { alpha: 0.28 });
+  showCell('00', 8.9, true);                               // "Both silent: one year each"
+  popPart(V['10'].a, 10.55); popPart(V['10'].d, 10.6);                                                // "Betray alone, and you walk free"
+  tl.to(tokY.g, { y: SEAT_Y.y - 18, duration: 0.2, ease: 'power2.out', immediateRender: false }, 11.2);
+  tl.to(tokY.g, { y: SEAT_Y.y, duration: 0.35, ease: 'bounce.out', immediateRender: false }, 11.4);
+  popPart(V['10'].b, 11.0);
+  tl.fromTo(V['10'].s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, immediateRender: true }, 11.3);
+  showCell('01', 11.9);                                    // the mirror cell, by symmetry (screen only)
+  fadeIn(qmark, 12.3, 0.4, { scale: 0.4, ease: 'back.out(2)' });
+  tl.to(qmark, { scale: 1.14, duration: 0.4, ease: 'sine.inOut', repeat: 1, yoyo: true, immediateRender: false }, 12.6);
+
+  // ===================================================== SCENE 3 (12.95 - 24.2): the check
+  S.cut(tl, '#s2', '#s3', cue('s3'));
+  tl.fromTo(gp, { x: 0, y: 0, s: 1 }, { x: RAISED.x, y: RAISED.y, s: RAISED.s, duration: 0.8, ease: EIO, onUpdate: applyGp, immediateRender: false }, 12.95);
+  sentAll.forEach(function (e) { out(e, 13.85, 0.35); });   // the cell sentences stay readable into the first second of the check
+  out(qmark, 12.95, 0.3); out(lblYou, 12.95, 0.3); out(lblPar, 12.95, 0.3);
+  tl.to(tokY.g, { autoAlpha: 0, duration: 0.3, immediateRender: false }, 12.95);
+  tl.to(tokP.g, { autoAlpha: 0, duration: 0.3, immediateRender: false }, 12.95);
+  tl.to(tag, { y: 80, duration: 0.5, ease: EIO, immediateRender: false }, 12.95);                     // the note drops below the tables
+  // partner stays silent: column 1 lit, the other dims
+  tl.fromTo(hl, { autoAlpha: 0.3, scaleY: 0, svgOrigin: cx(0) + ' ' + GY }, { autoAlpha: 0.3, scaleY: 1, svgOrigin: cx(0) + ' ' + GY, duration: 0.7, ease: 'power3.out', immediateRender: true }, 13.15);
+  fadeIn(dimR, 13.15, 0.5, { alpha: 0.6 });
+  fadeIn(T1.h, 13.2, 0.5, { dy: 10 });
+  lift('00', 52, TY + 36, T1.l1, 14.3);                    // "betraying ... zero years, not one": your 1, then your 0
+  lift('10', 52, TY + 76, T1.l2, 15.8);
+  fadeIn(T1.tag, 16.7, 0.4, { scale: 0.7, ease: 'back.out(2)' });
+  // partner betrays: the highlight jumps, the corner is filled
+  tl.to(hl, { x: CW, duration: 0.55, ease: EIO, immediateRender: false }, 16.95);
+  tl.to(dimR, { x: -CW, duration: 0.55, ease: EIO, immediateRender: false }, 16.95);
+  reIn(bgM, 17.3, 0.3, { alpha: 0.4 });
+  showCell('11', 17.4, true);
+  fadeIn(T2.h, 17.6, 0.5, { dy: 10 });
+  lift('11', 389, TY + 76, T2.l2, 18.5);                   // "you get two, not three"
+  lift('01', 389, TY + 36, T2.l1, 19.15);
+  fadeIn(T2.tag, 19.95, 0.4, { scale: 0.7, ease: 'back.out(2)' });
+  // either way
+  cardIn('#p1', 20.3, 0.6);
+  draw(rowOut, 20.4, 0.7);
+  pulse(T1.tag, 20.5, 1.1); pulse(T2.tag, 20.55, 1.1);
+  pulse(T1.tag, 21.8, 1.08); pulse(T2.tag, 21.85, 1.08);
+  cardOut('#p1', 23.1, 0.3);
+  cardIn('#p2', 23.35, 0.6);                               // the term, defined on screen
+
+  // ===================================================== SCENE 4 (24.225 - 30.0): the partner thinks the same
+  S.cut(tl, '#s3', '#s4', cue('s4'));
+  S.show(tl, '#q0', cue('s4'));                            // same card as the last s3 one, so the cut reads as one
+  out(T1.g, 24.35, 0.4); out(T2.g, 24.35, 0.4);
+  out(hl, 24.35, 0.4); out(dimR, 24.35, 0.4);
+  tl.fromTo(gp, { x: RAISED.x, y: RAISED.y, s: RAISED.s }, { x: 0, y: 0, s: 1, duration: 0.9, ease: EIO, onUpdate: applyGp, immediateRender: false }, 24.45);
+  sentAll.forEach(function (e) { reIn(e, 25.3, 0.4); });
+  tl.to(tag, { y: 0, duration: 0.5, ease: EIO, immediateRender: false }, 24.5);
+  tl.set(tokY.g, { x: SEAT_Y.x, y: SEAT_Y.y }, 25.2);
+  tl.set(tokP.g, { x: SEAT_P.x, y: SEAT_P.y }, 25.2);
+  tl.to(tokY.g, { autoAlpha: 1, duration: 0.3, immediateRender: false }, 25.2);
+  tl.to(tokP.g, { autoAlpha: 1, duration: 0.3, immediateRender: false }, 25.2);
+  reIn(lblYou, 25.3, 0.3); reIn(lblPar, 25.35, 0.3);
+  cardOut('#q0', 25.75, 0.3);
+  cardIn('#q1', 25.95, 0.6);                               // "Your partner thinks the same way"
+  draw(colOut, 25.9, 0.7);                                 // the partner's check mirrors yours
+  bRings.forEach(function (r, i) { fadeIn(r, 26.5 + i * 0.22, 0.3, { scale: 0.6, ease: 'back.out(2)' }); });
+  bRings.forEach(function (r, i) { out(r, 27.7 + i * 0.03, 0.3); });
+  out(lblYou, 26.9, 0.3); out(lblPar, 26.9, 0.3);
+  tl.to(tokY.g, { x: CORNER_Y.x, y: CORNER_Y.y, duration: 0.7, ease: 'power3.in', immediateRender: false }, 26.8);   // "You both betray"
+  tl.to(tokP.g, { x: CORNER_P.x, y: CORNER_P.y, duration: 0.7, ease: 'power3.in', immediateRender: false }, 26.8);
+  tl.to(bgM, { autoAlpha: 0.95, duration: 0.3, immediateRender: false }, 27.5);                       // "Two years each": the heavy stamp
+  pulse(V['11'].a, 27.5, 1.25); pulse(V['11'].b, 27.55, 1.25);
+  draw(diagB, 28.25, 0.5);                                 // "not one"
+  fadeIn(pillInst, 28.35, 0.45, { scale: 0.7, ease: 'back.out(2)' });
+  cardOut('#q1', 29.2, 0.4);
+  pulse(pillInst, 29.3, 1.06);                             // the planned silence: nothing new, the bracket glows once
+
+  // ===================================================== SCENE 5 (30.0 - 35.9): why it is a dilemma
+  S.cut(tl, '#s4', '#s5', cue('s5'));
+  cardIn('#t1', 30.3, 0.55);                               // "That's the dilemma"
+  tl.fromTo('#t1ul', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power3.out', immediateRender: true }, 30.8);
+  out(pillInst, 30.3, 0.3); out(diagB, 30.3, 0.3); out(colOut, 30.3, 0.3);
+  fadeIn(srcA, 30.9, 0.6, { dy: 8 }); fadeIn(srcB, 31.2, 0.6, { dy: 8 });
+  cardIn('#t2', 31.35, 0.5);                               // "Alone, each choice is the best one"
+  tl.to(rowOut, { strokeWidth: 12, duration: 0.3, immediateRender: false }, 31.5);
+  tl.to(rowOut, { strokeWidth: 7, duration: 0.5, immediateRender: false }, 31.8);
+  reDraw(colOut, 32.2, 0.6);
+  cardOut('#t2', 33.25, 0.3);
+  cardIn('#t3', 33.4, 0.55);                               // "Together, you're both worse off"
+  reDraw(diagB, 33.7, 0.5);
+  reIn(pillInst, 33.85, 0.4, { scale: 0.8 });
+  pulse(V['11'].a, 33.9, 1.15); pulse(V['11'].b, 33.95, 1.15); pulse(V['00'].a, 34.4, 1.2); pulse(V['00'].b, 34.45, 1.2);
+  tl.to(bgM, { autoAlpha: 0.55, duration: 0.8, immediateRender: false }, 35.0);                       // the missed deal reads: emerald stays lit
+
+  // ===================================================== SCENE 6 (35.875 - 44): the loop
+  S.cut(tl, '#s5', '#s6', cue('s6'));
+  out(lblYou, 35.9, 0.2); out(lblPar, 35.9, 0.2);
+  tl.to(tokY.c, { fill: INK, strokeWidth: 3, duration: 0.4, immediateRender: false }, 36.1);          // two plain prisoners again
+  tl.to(tokP.c, { fill: INK, duration: 0.4, immediateRender: false }, 36.1);
+  out(colOut, 35.9, 0.3); out(diagB, 35.9, 0.3); out(pillInst, 35.9, 0.3);
+  cardIn('#u1', 36.85, 0.5);                               // "played it smart"
+  cardIn('#u2', 38.0, 0.5);                                // "and that's why"
+  reDraw(diagA, 38.85, 0.5);                               // "the extra year"
+  reIn(pillPlus, 39.0, 0.4, { scale: 0.7, ease: 'back.out(2)' });
+  tl.to(bgM, { autoAlpha: 0.9, duration: 0.4, immediateRender: false }, 38.2);
+  cardOut('#u1', 40.4, 0.35); cardOut('#u2', 40.4, 0.35);
+  cardIn('#u3', 40.7, 0.7);                                // the hook card returns: the last frame echoes the first
+  pulse(V['00'].a, 41.6, 1.2); pulse(V['00'].b, 41.65, 1.2);
+  [0, 1, 2].forEach(function (i) { pulse(tokY.g, 42.2 + i * 0.9, 1.2); pulse(tokP.g, 42.3 + i * 0.9, 1.2); });
+  pulse(V['00'].a, 43.6, 1.15); pulse(V['00'].b, 43.65, 1.15);
+
+  // the closing hold stays alive: the corner stamp breathes, the emerald cell answers it, the prisoners bob
+  tl.fromTo(bgM, { autoAlpha: 0.9 }, { autoAlpha: 0.62, duration: 0.9, ease: 'sine.inOut', repeat: 3, yoyo: true, immediateRender: false }, 41.4);
+  tl.to(bgE, { autoAlpha: 0.5, duration: 0.9, ease: 'sine.inOut', repeat: 3, yoyo: true, immediateRender: false }, 41.4);
+  tl.to(tokY.g, { y: '-=7', duration: 0.55, ease: 'sine.inOut', repeat: 5, yoyo: true, immediateRender: false }, 41.5);
+  tl.to(tokP.g, { y: '-=7', duration: 0.55, ease: 'sine.inOut', repeat: 5, yoyo: true, immediateRender: false }, 41.75);
+
+  // continuous drift under everything (one origin, one transform)
+  tl.fromTo(cam, { scale: 1, svgOrigin: '360 640' }, { scale: 1.015, svgOrigin: '360 640', duration: 45, ease: 'none', immediateRender: true }, 0);
+  tl.fromTo('#dots', { backgroundPosition: '0px 0px' }, { backgroundPosition: '-36px -72px', duration: 45, ease: 'none', immediateRender: true }, 0);
+
+  caps.schedule(tl);
+});
+</script>
+</body>
+</html>

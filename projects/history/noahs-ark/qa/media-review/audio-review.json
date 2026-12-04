@@ -1,0 +1,485 @@
+{
+  "critic": "audio-critic",
+  "status": "complete",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/history/noahs-ark",
+    "title": "Noah's Ark",
+    "duration_seconds": 38.0,
+    "audio_streams": 1,
+    "final_mix_inspected": true,
+    "render_freshness": "current",
+    "platform": "instagram-reels",
+    "video_type": "short"
+  },
+  "score": {
+    "weighted_0_to_100": 71.2,
+    "weighted_0_to_10": 7.12,
+    "confidence": "high",
+    "applicable_weight": 75,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {
+      "id": "A1",
+      "name": "Speech intelligibility and articulation",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Every spoken word across all six scenes is clear and easily understood on first listen, with crisp consonant endings, consistent scene-to-scene vocal level, and zero masking. Minor briskness on rapid unstressed phrase openings at 1.15x speed keeps it from a 5.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.28,
+          "time_end_seconds": 35.43,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "All 102 words across scenes s1-s6 are cleanly articulated without slurring, masking, sibilance distortion, or level drops; unstressed lead-ins ('You know' at 0.28-0.42 s, 'To find land' at 25.28-25.91 s, 'Then Noah' at 31.25-31.53 s) sound tight and brisk.",
+          "source_type": "listening",
+          "source_reference": "/tmp/mc-noahs-ark-audio/mix.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": "audio/s1.wav..s6.wav",
+          "observation": "Per-scene integrated loudness stays tightly consistent between -21.6 LUFS (s1, s5) and -21.1 LUFS (s3, s4), preventing volume jumps across scenes (ffmpeg ebur128).",
+          "source_type": "measurement",
+          "source_reference": "audio/s1.wav..s6.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Pronunciation execution and terminology clarity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Proper names, biblical terms, units, and numeric values match src/narration.json cleanly and consistently. Kokoro am_adam naturally voices British-spelled 'metres' as 'meters'. Only minor rhythmic compression occurs on 'about a hundred and thirty-five metres'.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.42,
+          "time_end_seconds": 34.46,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "'Noah' / 'Noah's Ark' (s1, s2, s5, s6), 'Genesis' (1.33-1.80 s), 'cubits' (8.56-8.93 s), 'hundred and thirty-five meters' (9.92-11.02 s), 'sacrifice' (16.34-16.87 s), 'sevens' (17.32-17.96 s), and 'olive leaf' (29.33-29.92 s) are pronounced accurately and consistently.",
+          "source_type": "listening",
+          "source_reference": "/tmp/mc-noahs-ark-audio/seg_s1.wav..seg_s6.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 4.74,
+          "time_end_seconds": 12.14,
+          "stream_or_stem": "src/narration.json",
+          "observation": "Script text uses 'six hundred', 'three hundred cubits', 'a hundred and thirty-five metres', 'forty', 'a hundred and fifty', 'twos', 'sevens' with no phonetic respellings needed; s2 rolls briskly through 'about a hundred and thirty-five'.",
+          "source_type": "source_file",
+          "source_reference": "projects/history/noahs-ark/src/narration.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Voice naturalness, consistency and artifact control",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Narrator timbre is clean and uniform across all six clips with zero splice clicks, distortion, or robotic buzz. However, raw Kokoro synthesis lacks audible breaths and natural room tone, repeatedly dropping into -90 to -inf dBFS digital-zero vacuums across clip-assembly pauses.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 36.025,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "Voice timbre and pitch center remain consistent across s1-s6 with no clicks or warble, but both inter-scene gaps and intra-scene pauses (7.08-7.53 s, 20.67-21.02 s, 34.47-34.78 s) drop abruptly into sterile silence without breath or room ambience.",
+          "source_type": "listening",
+          "source_reference": "/tmp/mc-noahs-ark-audio/mix.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "earshot measure reports noise_floor_dbfs -200.0 dBFS and digital_silence_frac 0.1553; stem edge inspection shows 0.0 amplitude at all s1-s6 boundaries and -87 to -90 dBFS internal pause floors.",
+          "source_type": "measurement",
+          "source_reference": ".venv/bin/earshot measure --json /tmp/mc-noahs-ark-audio/mix.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Vocal expression, prosody and emphasis",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Calm, steady documentary tone supports basic clarity, and the pause before 'never again.' (34.46-34.78 s) lands nicely. Still, raw 1.15x TTS prosody is noticeably flat and uniform across key numerical reveals ('600', '300 cubits', '40 days', '150'), missing the warm, curious storybook lift described in brief.json.",
+      "evidence": [
+        {
+          "time_start_seconds": 4.74,
+          "time_end_seconds": 23.93,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "In s2 (4.74-12.14 s) and s4 (19.21-23.93 s), numerical twists ('six hundred years old', 'three hundred cubits', 'one door', 'forty days', 'hundred and fifty') receive nearly flat pitch contour and uniform vocal weight; s6 (34.46-35.41 s) achieves a clean concluding cadence on 'never again.'.",
+          "source_type": "listening",
+          "source_reference": "/tmp/mc-noahs-ark-audio/seg_s2.wav, seg_s4.wav, seg_s6.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": "audio/timeline.json",
+          "observation": "timeline.json records engine 'kokoro 0.9.4', voice 'am_adam', speed 1.15, prosody 'raw'; mix.wav loudness range is a narrow 3.3 LU (ffmpeg ebur128).",
+          "source_type": "source_file",
+          "source_reference": "projects/history/noahs-ark/audio/timeline.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Spoken delivery timing and pause execution",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Intra-scene pauses are natural (0.31-0.47 s) and free of clipped syllables. However, stacking un-trimmed TTS lead/tail silences (0.26-0.29 s lead, 0.56-0.65 s trail) with 0.50 s pause.wav creates five 1.34-1.44 s dead-air gaps between fast ~217 WPM bursts (233.4 WPM in s5), breaking short-form rhythm.",
+      "evidence": [
+        {
+          "time_start_seconds": 3.30,
+          "time_end_seconds": 31.25,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "Listening confirms natural intra-scene pauses (e.g., 7.07-7.54 s in s2, 20.66-21.02 s in s4, 34.46-34.78 s in s6) alongside five recurring ~1.4 s halts between scenes and rushed phrasing in s5 ('To find land, Noah sends a raven first.' at 25.28-27.36 s).",
+          "source_type": "listening",
+          "source_reference": "/tmp/mc-noahs-ark-audio/mix.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 36.025,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "ffmpeg silencedetect (-45 dB, d=0.25) flags 5 inter-scene silences of 1.44 s (3.30-4.74 s), 1.37 s (11.98-13.35 s), 1.39 s (17.83-19.21 s), 1.35 s (23.93-25.28 s), and 1.34 s (29.91-31.25 s). Python WAV span measurement over active speech (28.24 s across s1-s6, 102 words) gives 216.7 WPM (s5 highest at 233.4 WPM; 169.9 WPM overall across 36.025 s incl. pauses).",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg silencedetect / audio/s1.wav..s6.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Recording, encoding and source quality",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Underlying TTS source and final 48 kHz AAC encode (155.9 kbps mono) are technically clean with zero clipping, noise, hum, or codec warbling. Held below 5 by the 1.90 s shorter AAC stream duration vs video (36.10 s vs 38.00 s), mono-only layout, 24 kHz source bandwidth cap (~12.9 kHz), and digital-zero silence floors.",
+      "evidence": [
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1",
+          "observation": "ffprobe reports stream #0:1 AAC LC, 48000 Hz, mono, 155.9 kbps, duration 36.100 s (1690 frames) vs video stream #0:0 duration 38.000 s (1140 frames).",
+          "source_type": "metadata",
+          "source_reference": "ffprobe projects/history/noahs-ark/renders/portrait/final.mp4",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "ffmpeg astats and earshot measure confirm 0 clipped samples, DC offset 0.000104, peak -1.40 dBFS (-1.4 dBTP), bandwidth 12901 Hz, and zero audible AAC artifacts or background hiss in listening.",
+          "source_type": "measurement",
+          "source_reference": "/tmp/mc-noahs-ark-audio/mix.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Music suitability and emotional fit",
+      "weight": 7,
+      "applicability": "not_applicable",
+      "score_1_to_5": null,
+      "rationale": "Not applicable: project.json explicitly configures music.enabled: false and brief.json marks music optional. No music track is present in audio/ or final.mp4.",
+      "evidence": [
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": null,
+          "observation": "project.json specifies audio.music.enabled: false; brief.json lists audio.music: 'optional'; ffprobe shows a single narration-only mono AAC stream.",
+          "source_type": "source_file",
+          "source_reference": "projects/history/noahs-ark/project.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "Music balance, ducking and continuity",
+      "weight": 9,
+      "applicability": "not_applicable",
+      "score_1_to_5": null,
+      "rationale": "Not applicable: no music bed exists because project.json explicitly sets music.enabled: false.",
+      "evidence": [
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": null,
+          "observation": "project.json specifies audio.music.enabled: false and no bgm audio file exists in projects/history/noahs-ark/audio/.",
+          "source_type": "source_file",
+          "source_reference": "projects/history/noahs-ark/project.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "SFX quality, placement and restraint",
+      "weight": 9,
+      "applicability": "not_applicable",
+      "score_1_to_5": null,
+      "rationale": "Not applicable: project.json explicitly configures sfx: false and brief.json marks sfx optional. No SFX track exists in audio/ or final.mp4.",
+      "evidence": [
+        {
+          "time_start_seconds": null,
+          "time_end_seconds": null,
+          "stream_or_stem": null,
+          "observation": "project.json specifies audio.sfx: false; brief.json lists audio.sfx: 'optional'; no audio/sfx-track.wav exists.",
+          "source_type": "source_file",
+          "source_reference": "projects/history/noahs-ark/project.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Overall mix, dynamics, loudness and headroom",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Final loudness (-17.0 LUFS via ffmpeg ebur128) sits cleanly within project.json's -16 +/- 2 LU target with tight dynamics (LRA 3.3 LU, RMS -17.9 dBFS, crest factor 6.66) and zero clipping (-1.4 dBTP). Minor deductions for abrupt digital-zero dynamic drops (-200 dBFS floor), slight overshoot past loudnorm's TP=-1.5 target to -1.4 dBTP, and mono-only export.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 36.025,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "ffmpeg ebur128 measures I: -17.0 LUFS, LRA: 3.3 LU, True Peak: -1.4 dBFS (within -16 +/- 2 LU target). Note: earshot measure reports -14.0 LUFS and -1.4 dBTP because tools/earshot/earshot/features.py duplicates mono to 2 channels (_stereo) and sums power across both channels (+3.0 LU).",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg -af ebur128=peak=true / .venv/bin/earshot measure",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 36.025,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+          "observation": "Voice maintains steady perceived loudness across all 6 scenes with no pumping or harsh peaks, though silence drops cleanly to absolute digital zero between phrases.",
+          "source_type": "listening",
+          "source_reference": "/tmp/mc-noahs-ark-audio/mix.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Audio continuity and audio-visual synchronization",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Visual cues in src/index.html track spoken words closely across all six scenes (#n600 at 4.72 s, #door at 11.30 s, raven/dove/leaf at 26.4-29.4 s, #never at 34.78 s). Continuity suffers from five 1.34-1.44 s dead-air gaps across hard cuts, 1.90 s early AAC stream termination (36.10 s audio vs 38.00 s video), and minor Whisper word-alignment stretch in s2/s4.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 38.0,
+          "stream_or_stem": "renders/portrait/final.mp4",
+          "observation": "src/index.html cues align tightly with acoustic speech events: #n600 (4.72 s vs speech 4.74 s), #door flash (11.30 s vs 'one door' 11.02-12.14 s), #b1/#lab1 (26.4-26.6 s vs 'raven' 26.67 s), #b2/#lab2 (27.7-27.9 s vs 'dove' 27.89 s), #leaf/#lab3 (29.3-29.4 s vs 'olive leaf' 29.33 s), #never (34.78 s vs 'never again' 34.78-35.41 s). However, s2/s4 words.json alignment (coverage 0.65/0.71) spans silent pauses, placing 'The ark' caption at 7.35 s (~0.19 s before acoustic onset at 7.54 s).",
+          "source_type": "source_file",
+          "source_reference": "projects/history/noahs-ark/src/index.html, src/captions.js, audio/words.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 36.1,
+          "time_end_seconds": 38.0,
+          "stream_or_stem": "renders/portrait/final.mp4#0:1",
+          "observation": "Audio stream ends at 36.100 s (last word ends 35.43 s) while video runs to 38.000 s, leaving 1.90 s with no audio packets and 2.57 s silent end tail; all five scene cuts sit inside 1.34-1.44 s dead-air gaps.",
+          "source_type": "metadata",
+          "source_reference": "ffprobe renders/portrait/final.mp4 / silencedetect",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "A-001",
+      "severity": "major",
+      "dimension": "A5",
+      "time_start_seconds": 3.3,
+      "time_end_seconds": 31.25,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+      "observation": "All five scene transitions drop into 1.34-1.44 s of complete digital silence (3.30-4.74 s, 11.98-13.35 s, 17.83-19.21 s, 23.93-25.28 s, 29.91-31.25 s; ~6.89 s total across a 36.025 s track) because un-trimmed Kokoro leading (0.26-0.29 s) and trailing (0.56-0.65 s) silences stack with the 0.50 s pause.wav buffer.",
+      "impact": "In a narration-only 38 s short with no music bed or SFX, five ~1.4 s dead-air halts create a choppy stop-start cadence and make every cut feel like an audio dropout.",
+      "recommendation": "Trim leading/trailing silence on s1-s6 clips in scripts/build-audio.py (leaving only subtle breath/room decay) so total inter-scene pause is a deliberate 0.35-0.50 s rather than 1.34-1.44 s, then re-derive timeline.json and scene cues.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    },
+    {
+      "id": "A-002",
+      "severity": "moderate",
+      "dimension": "A4",
+      "time_start_seconds": 4.74,
+      "time_end_seconds": 29.91,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+      "observation": "Kokoro am_adam (prosody: raw, speed 1.15x) delivers key numerical contrasts in s2 (4.74-12.14 s) and s4 (19.21-23.93 s) with relatively flat pitch inflection and uniform stress, and rushes s5 ('To find land, Noah sends a raven first...', 25.28-29.91 s) at 233.4 WPM active speech.",
+      "impact": "Under-inflected delivery flattens the narrative surprises ('600', '300 cubits', '40 days', '150') and slightly clashes with brief.json's 'warm', 'curious', 'storybook' tone.",
+      "recommendation": "Test slightly slower pacing (1.05x-1.10x) or smart-prosody breath phrasing (especially in s2 and s5) and evaluate whether a warmer storyteller voice (e.g., am_michael or af_bella) gives better pitch lift on key contrasts.",
+      "likely_owner": "voice-director",
+      "confidence": "high"
+    },
+    {
+      "id": "A-003",
+      "severity": "moderate",
+      "dimension": "A3",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+      "observation": "mix.wav drops to literal digital zero (15.53% digital_silence_frac, noise_floor_dbfs -200.0 dBFS) between scenes and to -87/-90 dBFS during internal sentence pauses (7.08-7.53 s, 20.67-21.02 s, 34.47-34.78 s), while clip starts ('You know' at 0.28 s, 'To find land' at 25.28 s, 'Then Noah' at 31.25 s) enter with tight synthetic attack.",
+      "impact": "Hard drops into an acoustic vacuum with zero breath or room tone expose synthetic TTS assembly between phrases.",
+      "recommendation": "Add subtle natural room tone (-55 to -60 dBFS) across voice pauses or enable a very quiet warm ambient bed (-26 to -28 dBFS per AGENTS.md section 3) if brief constraints permit.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    },
+    {
+      "id": "A-004",
+      "severity": "moderate",
+      "dimension": "A11",
+      "time_start_seconds": 7.35,
+      "time_end_seconds": 38.0,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1",
+      "observation": "Audio stream #0:1 terminates at 36.100 s (36.025 s PCM, speech ends 35.43 s) while video stream #0:0 runs to 38.000 s, leaving 1.90 s with no audio packets. Separately, partial Whisper alignment in s2/s4 (words.json coverage 0.65/0.71) assigns pause time to 'begins.' (6.81-7.35 s) and starts 'The ark' caption at 7.35 s before acoustic onset at 7.54 s.",
+      "impact": "Early audio stream EOF before video end can cause player/platform end-of-loop quirks on social feeds, and 'The ark' caption pops ~0.19 s early.",
+      "recommendation": "Append apad=whole_dur=<duration_sec> before -t in scripts/studio.py's mux filtergraph so audio packet duration matches video duration (38.000 s), and tighten numeric-scene word alignment in captions/words generation.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    },
+    {
+      "id": "A-005",
+      "severity": "polish",
+      "dimension": "A10",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1",
+      "observation": "Final audio is exported as 1-channel mono AAC at -17.0 LUFS (ffmpeg ebur128; earshot reports -14.0 LUFS due to dual-mono power summation) with true peak -1.4 dBTP, slightly exceeding loudnorm's TP=-1.5 parameter.",
+      "impact": "Loudness passes the -16 +/- 2 LU spec without clipping, but single-pass loudnorm overshoot and mono-only stream format are slightly less standardized for stereo social-platform ingestion.",
+      "recommendation": "Consider two-pass loudnorm to land closer to -16.0 LUFS / <= -1.5 dBTP and output dual-mono stereo (-ac 2) in studio.py muxing.",
+      "likely_owner": "audio-mix",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "High speech intelligibility and crisp articulation across all 102 words in every scene.",
+      "time_start_seconds": 0.28,
+      "time_end_seconds": 35.43,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1 (mix.wav)",
+      "evidence": "Direct listening across s1-s6 confirms clear consonant endings and zero masked or slurred words; specialist terms ('Genesis', 'cubits', 'sacrifice', 'sevens', 'olive leaf') and numbers ('600', '300', '135', '40', '150') are cleanly spoken."
+    },
+    {
+      "statement": "Consistent vocal loudness across scenes and target-compliant final loudness without clipping.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1 & audio/s1.wav..s6.wav",
+      "evidence": "ffmpeg ebur128 measures raw clips within 0.5 LU (-21.6 to -21.1 LUFS) and final mix at -17.0 LUFS (within -16 +/- 2 LU), LRA 3.3 LU, true peak -1.4 dBTP, and 0 clipped samples (astats / earshot)."
+    },
+    {
+      "statement": "Clean technical encode and seamless clip-level timbre continuity.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 36.025,
+      "stream_or_stem": "renders/portrait/final.mp4#0:1",
+      "evidence": "48 kHz 155.9 kbps AAC stream has zero audible compression warble, hum, hiss, or boundary clicks (s1-s6 edge amplitudes all 0.0; DC offset 0.000104)."
+    },
+    {
+      "statement": "Strong synchronization between key narration phrases and visual illustration cues.",
+      "time_start_seconds": 4.72,
+      "time_end_seconds": 35.41,
+      "stream_or_stem": "renders/portrait/final.mp4",
+      "evidence": "Timed cues in src/index.html match measured speech bursts: '600' stamp at 4.72 s (speech 4.74 s), 'ONE DOOR' highlight at 11.30 s (speech 11.02-12.14 s), raven/dove/olive leaf at 26.4-29.4 s (speech 26.6-29.9 s), and 'Never again.' at 34.78 s (speech 34.78-35.41 s)."
+    }
+  ],
+  "handoff_notes": [
+    "narration-critic: Voice articulation and pronunciation ('cubits', 'Genesis', 'sacrifice', 'meters' for script 'metres') are clean, with active speech averaging 216.7 WPM (233.4 WPM in s5; 169.9 WPM overall across 36.025 s); please evaluate script structure, hook effectiveness, factual accuracy, 'metres' spelling convention, and whether cognitive/information pace feels right for a general social audience.",
+    "video-critic: Audio-to-cue timing in src/index.html aligns well with spoken emphasis, though all 5 visual scene cuts occur inside 1.34-1.44 s silent audio gaps and the ending holds silently for 2.57 s (35.43-38.00 s); please inspect whether visual motion bridges those holds smoothly and whether the ~0.19 s early 'The ark' caption appearance at 7.35 s is noticeable.",
+    "audio-pipeline / creative-direction: Music and SFX are intentionally disabled in project.json (music.enabled: false, sfx: false), so A7-A9 are N/A; if future revisions enable a dim bed or subtle paper-cut micro-SFX per AGENTS.md section 3, re-audit mix balance and transition smoothness."
+  ],
+  "coverage": {
+    "listened_intervals": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 36.025,
+        "purpose": "Full continuous pass of extracted final mix (/tmp/mc-noahs-ark-audio/mix.wav)"
+      },
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 4.45,
+        "purpose": "Targeted replay of s1 opening, hook delivery, and s1->s2 gap"
+      },
+      {
+        "start_seconds": 4.2,
+        "end_seconds": 13.2,
+        "purpose": "Targeted replay of s2 numeric pronunciation ('600', '300 cubits', '135 meters') and internal pause"
+      },
+      {
+        "start_seconds": 12.8,
+        "end_seconds": 19.1,
+        "purpose": "Targeted replay of s3 articulation ('twos', 'sacrifice', 'sevens') and scene gap"
+      },
+      {
+        "start_seconds": 18.6,
+        "end_seconds": 25.2,
+        "purpose": "Targeted replay of s4 prosody ('40 days', '150') and internal pause"
+      },
+      {
+        "start_seconds": 24.8,
+        "end_seconds": 31.2,
+        "purpose": "Targeted replay of s5 pace ('To find land', 'raven', 'dove', 'olive leaf')"
+      },
+      {
+        "start_seconds": 30.7,
+        "end_seconds": 36.025,
+        "purpose": "Targeted replay of s6 onset ('Then Noah'), dramatic pause before 'never again.', and tail"
+      }
+    ],
+    "streams_inspected": [
+      "renders/portrait/final.mp4#0:0 (H.264 video stream metadata & duration 38.000 s)",
+      "renders/portrait/final.mp4#0:1 (AAC LC 48000 Hz mono 155.9 kbps, 36.100 s container / 36.025 s PCM)"
+    ],
+    "stems_inspected": [
+      "audio/narration-full.wav",
+      "audio/s1.wav",
+      "audio/s2.wav",
+      "audio/s3.wav",
+      "audio/s4.wav",
+      "audio/s5.wav",
+      "audio/s6.wav",
+      "audio/pause.wav"
+    ],
+    "tools_used": [
+      "read_file (direct multimodal audio listening on /tmp/mc-noahs-ark-audio/mix.wav and seg_s1..seg_s6.wav)",
+      "ffprobe",
+      "ffmpeg (pcm_s24le extraction, ebur128=peak=true, astats, silencedetect)",
+      ".venv/bin/earshot measure --json",
+      "python3.12 (stem edge/RMS envelope & cue alignment analysis)"
+    ],
+    "final_mix_listened": true,
+    "metrics": [
+      "final.mp4 mix (ffmpeg ebur128): I=-17.0 LUFS, LRA=3.3 LU, True Peak=-1.4 dBFS",
+      "final.mp4 mix (earshot measure): -14.0 LUFS (dual-mono sum), short_term_max=-13.4 LUFS, TPK=-1.4 dBTP, RMS=-17.9 dBFS, digital_silence_frac=0.1553, bandwidth=12901 Hz, brightness=1322 Hz",
+      "final.mp4 mix (ffmpeg astats): Peak=-1.40 dBFS, RMS=-17.88 dBFS, Crest factor=6.66, Clipped=0, DC offset=0.000104",
+      "audio/narration-full.wav: I=-21.4 LUFS, LRA=3.2 LU, TPK=-2.8 dBFS (earshot: -18.4 LUFS, RMS=-22.3 dBFS)",
+      "Per-scene WAVs (ffmpeg ebur128): s1=-21.6, s2=-21.4, s3=-21.1, s4=-21.1, s5=-21.6, s6=-21.4 LUFS",
+      "Active speech rate: 216.7 WPM across 28.24 s speech spans (s1 218.7, s2 215.5, s3 214.5, s4 216.1, s5 233.4, s6 201.9 WPM); overall 169.9 WPM over 36.025 s audio (161.1 WPM over 38.0 s video)"
+    ],
+    "notes": "Direct multimodal listening succeeded across the complete 36.025 s mix and all 6 per-scene segments extracted to /tmp/mc-noahs-ark-audio/. Note the consistent 3.0 LU difference between ffmpeg ebur128 (-17.0 LUFS) and earshot measure (-14.0 LUFS) on mono signals, caused by tools/earshot/earshot/features.py duplicating mono to 2 channels (_stereo) and summing channel powers."
+  },
+  "not_assessed": [
+    "Visual design, animation quality, typography, and layout readability (owned by video-critic)",
+    "Narrative arc, script accuracy, hook craft, and cognitive information density (owned by narration-critic)",
+    "Music suitability and mix balance (A7 and A8 marked not_applicable; music.enabled is false in project.json)",
+    "SFX quality, placement, and restraint (A9 marked not_applicable; sfx is false in project.json)"
+  ],
+  "summary": "Direct listening and signal measurements of projects/history/noahs-ark/renders/portrait/final.mp4 indicate usable_with_revisions audio (71.2/100, 7.12/10, high confidence, applicable weight 75/100 with A7-A9 N/A per project.json). Speech intelligibility, terminology/number pronunciation, vocal level consistency (-21.6 to -21.1 LUFS across stems), and EBU R128 loudness (-17.0 LUFS within -16 +/- 2 LU, -1.4 dBTP, 0 clips) are solid, and visual cues align closely with spoken narration. However, un-trimmed Kokoro lead/tail silences stacked onto pause.wav produce five 1.34-1.44 s dead-air halts across the 38 s reel (15.53% digital zero), raw 1.15x TTS prosody under-emphasizes key numerical contrasts and rushes s5 (233.4 WPM), and the AAC audio stream terminates 1.90 s before video EOF (36.10 s vs 38.00 s)."
+}

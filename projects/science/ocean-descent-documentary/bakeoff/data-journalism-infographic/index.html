@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>bake-off chart-hero</title>
+<link rel="stylesheet" href="_studio/studio-base.css"><link rel="stylesheet" href="_studio/styles/data-journalism.css">
+<style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}
+html,body{margin:0;background:var(--c-paper)}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--c-paper);color:var(--c-ink);font-family:'Inter', sans-serif}
+#root *{box-sizing:border-box}
+
+.bo-h{position:absolute;left:96px;top:54px;width:900px;font-family:'Playfair Display', sans-serif;font-weight:700;font-size:58px;line-height:1.04;letter-spacing:-.01em}
+.bo-sub{position:absolute;left:96px;top:178px;width:740px;font-size:25px;color:var(--c-ink-2)}
+svg.ch{position:absolute;left:0;top:0;width:1280px;height:720px}
+.bo-src{position:absolute;left:96px;bottom:34px;font-family:'JetBrains Mono', monospace;font-size:19px;color:var(--c-ink-2)}
+.bo-call{position:absolute;padding:12px 20px;background:var(--c-ink);color:var(--c-paper);font-family:'Playfair Display', sans-serif;font-size:50px;line-height:1;white-space:nowrap}
+.bo-call small{display:block;font-family:'Inter', sans-serif;font-size:21px;font-weight:600;margin-top:6px;opacity:.9}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script></head>
+<body><div id="root" data-composition-id="root" data-format="landscape" data-width="1280" data-height="720" data-fps="30" data-duration="4.0">
+
+<div class="bo-h" id="h">Where sunlight ends</div><div class="bo-sub" id="sub">Below 1,000 m no sunlight reaches. In 17 years of video off California, 76% of observed individuals were bioluminescent.</div>
+<svg class="ch" viewBox="0 0 1280 720"><line x1="96" x2="1184" y1="250" y2="250" stroke="var(--c-rule)" stroke-width="1.5"/><line x1="96" x2="1184" y1="340" y2="340" stroke="var(--c-rule)" stroke-width="1.5"/><line x1="96" x2="1184" y1="430" y2="430" stroke="var(--c-rule)" stroke-width="1.5"/><line x1="96" x2="1184" y1="520" y2="520" stroke="var(--c-rule)" stroke-width="1.5"/><line x1="96" x2="1184" y1="610" y2="610" stroke="var(--c-rule)" stroke-width="1.5"/>
+<path id="area" d="M96.0,610.0 L216.9,610.0 L337.8,606.4 L458.7,599.2 L579.6,577.6 L700.4,530.8 L821.3,437.2 L942.2,343.6 L1063.1,278.8 L1184.0,250.0 L1184.0,610 L96.0,610 Z" fill="var(--c-accent)" opacity=".12"/>
+<path id="line" d="M96.0,610.0 L216.9,610.0 L337.8,606.4 L458.7,599.2 L579.6,577.6 L700.4,530.8 L821.3,437.2 L942.2,343.6 L1063.1,278.8 L1184.0,250.0" fill="none" stroke="var(--c-ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="mk" cx="1184.0" cy="250.0" r="13" fill="var(--c-accent)" stroke="var(--c-paper)" stroke-width="4"/></svg>
+<div class="bo-call" id="call" style="right:96px;top:100px">76%<small>of animals seen made their own light</small></div>
+<div class="bo-src" id="src">Illustrative shape: no data is plotted</div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script>Studio.build(function(tl,f,S){
+
+var L=document.getElementById('line'),len=L.getTotalLength();
+tl.fromTo('#h',{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:'power3.out',immediateRender:true},0);
+tl.fromTo('#sub',{opacity:0},{opacity:1,duration:.5,ease:'power2.out',immediateRender:true},.25);
+tl.fromTo('#line',{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.8,ease:'none',immediateRender:true},.5);
+tl.fromTo('#area',{opacity:0},{opacity:.12,duration:.8,ease:'none',immediateRender:true},1.5);
+tl.fromTo('#mk',{scale:0,transformOrigin:'center'},{scale:1,duration:.35,ease:'back.out(2)',immediateRender:true},2.3);
+tl.fromTo('#call',{opacity:0,y:14},{opacity:1,y:0,duration:.4,ease:'power3.out',immediateRender:true},2.45);
+tl.fromTo('#src',{opacity:0},{opacity:1,duration:.4,ease:'none',immediateRender:true},1.0);
+});</script></body></html>

@@ -7656,6 +7656,62 @@
         "media-critic-specialist"
       ]
     },
+    "skill-bg-music": {
+      "id": "skill-bg-music",
+      "name": "Background Music Selection & Editing Skill",
+      "component_type": "skill",
+      "purpose": "Selects, verifies (zero vocals/words), trims, cuts, crossfade-merges, and loudness-normalizes background music beds (audio/bgm.wav) by video theme and duration.",
+      "capabilities": [
+        "Theme-to-library BGM selection across curated assets/audio/bgm/ categories and Openverse",
+        "Zero-words and no-vocals screening gate before track inclusion",
+        "FFmpeg trimming, section cutting, and crossfade merging to match exact video duration",
+        "EBU R128 loudness normalization (-22 to -28 dBFS bed) and 48 kHz PCM WAV export"
+      ],
+      "location": ".claude/skills/bg-music",
+      "version": "1.0.0",
+      "installation": {
+        "required": false,
+        "instructions": "Built-in workspace skill. Uses ffmpeg, ffprobe, and .venv/bin/earshot."
+      },
+      "dependencies": [
+        "tool-earshot-cli",
+        "tool-sfx-openverse"
+      ],
+      "compatibility": {
+        "apple_silicon_tested": true,
+        "runtime": "agent-host",
+        "notes": "Uses ffmpeg/ffprobe and .venv/bin/earshot for measurement."
+      },
+      "documentation_urls": [
+        ".claude/skills/bg-music/SKILL.md"
+      ],
+      "licensing": {
+        "spdx_identifier": "Proprietary-Workspace",
+        "status": "verified",
+        "commercial_use": true,
+        "notes": "Internal workspace-owned agent skill."
+      },
+      "security": {
+        "requires_filesystem_write": true,
+        "requires_network": false,
+        "requires_execution": true,
+        "sensitive_data_exposure": false,
+        "notes": "Processes local audio assets into projects/<slug>/audio/bgm.wav; optional Openverse sourcing via sfx-openverse.py."
+      },
+      "owner": "audio-engineering",
+      "status": "approved",
+      "approval_evidence": "Registered per workspace-steward governance for Stage 4B BGM preparation.",
+      "architecture_ref": "ARCHITECTURE.md#s4b",
+      "last_verified": "2026-12-04",
+      "tags": [
+        "bgm",
+        "music",
+        "audio",
+        "stage-4b",
+        "loudness",
+        "ffmpeg"
+      ]
+    },
     "skill-caption-designer": {
       "id": "skill-caption-designer",
       "name": "Caption Designer Skill",

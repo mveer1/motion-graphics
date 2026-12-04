@@ -1,0 +1,139 @@
+{
+  "spec_version": 1,
+  "slug": "how-cdns-make-internet-faster",
+  "title": "How CDNs Make the Internet Faster",
+  "categories": [
+    "technology"
+  ],
+  "objective": "Viewers leave knowing why a website from far away loads slowly (light needs time to travel, and a page needs several round trips) and how a CDN fixes it: copies of the site sit on edge servers in cities near them, so almost every request is a short trip.",
+  "audience": "General social audience that uses the web every day, has heard 'CDN' or 'cache' at most as jargon, and has never seen why distance, not bandwidth, is what makes sites slow.",
+  "platforms": [
+    "instagram-reels",
+    "youtube-shorts"
+  ],
+  "deliverables": {
+    "video_type": "short",
+    "formats": [
+      "portrait"
+    ],
+    "duration_sec": {
+      "min": 20,
+      "target": 45,
+      "max": 60
+    }
+  },
+  "message": {
+    "core_message": "The internet is slow because light needs time to travel; a CDN makes it fast by keeping copies of a site in cities near you, so you fetch from down the road instead of across the planet.",
+    "key_points": [
+      "Mumbai to New York is about 12,500 km; light in glass needs about 61 ms one way, 123 ms there and back, and a page needs several round trips (3 here = about 370 ms before the first byte)",
+      "A CDN keeps copies of the site on edge servers in hundreds of cities",
+      "First visitor = cache miss (the edge fetches from the origin and keeps a copy); everyone after = cache hit, served from the edge",
+      "A typical in-city round trip is about 5 ms: roughly 25 times faster for the same three round trips"
+    ]
+  },
+  "tone": {
+    "emotional_response": [
+      "curiosity",
+      "a small 'oh, that's clever'",
+      "calm confidence"
+    ],
+    "keywords": [
+      "blueprint",
+      "signal",
+      "distance",
+      "precise",
+      "quick"
+    ],
+    "avoid": [
+      "dark backgrounds by default",
+      "glowing node diagrams",
+      "progress bars",
+      "a real-looking world map with wrong borders",
+      "filler motion"
+    ]
+  },
+  "constraints": [
+    "Readable with sound off",
+    "Every on-screen number comes from research/figures.py (great-circle distance, light in fibre n=1.468, 3 round trips); the 5 ms in-city round trip is labelled 'typical'",
+    "One persistent diagram: you, the long cable, the origin; the edge copies appear on that same diagram",
+    "Labels at or above the style template floor (2.6% of the short side)"
+  ],
+  "assets_provided": [],
+  "references": [],
+  "audio": {
+    "narration": "required",
+    "music": "optional",
+    "sfx": "optional",
+    "captions": true
+  },
+  "research": {
+    "required": false,
+    "reason": "Physics and arithmetic only, no external claim to cite. Every figure is reproduced by research/figures.py and printed to research/figures.md; the on-screen source line gives the assumptions (great-circle distance, fibre refractive index 1.468, 3 round trips, typical 5 ms in-city round trip)."
+  },
+  "complexity": "standard",
+  "creative_directions": [
+    {
+      "id": "direction-a",
+      "name": "One cable, then copies",
+      "concept": "One blueprint diagram carries the whole film: YOU at the bottom, the ORIGIN server far above, and a long cable between them with a km ruler. A light packet crosses it while a millisecond clock runs; round trips stack up. Then the same diagram is pulled back to reveal edge nodes lighting up in cities around you, a cache miss fills one edge with a copy, and cache hits return in a blink. A two-bar comparison lands the number and the diagram closes on the copy next door.",
+      "visual_identity": {
+        "style_system": "editorial-light",
+        "palette": "cream paper, charcoal ink, ultramarine for the origin path, vermilion for the slow trip, emerald for hits",
+        "typography": "mono numerals for clocks, heavy sans for claims",
+        "texture": "flat ink, faint blueprint grid on a far depth layer"
+      },
+      "motion_language": {
+        "personality": "precise, dry, quick",
+        "signature_moves": [
+          "a packet that leaves a fading trail along the cable",
+          "millisecond clock counting with the packet",
+          "copies spawn outward from the origin node in a ripple",
+          "camera tracks, pulls back and pushes in with parallax depth"
+        ],
+        "transitions": "match-cut along the cable, push-through into the data scene, cinematic dissolve back to the resolved diagram"
+      },
+      "composition": {
+        "approach": "Portrait: claim or counter in the top band, the diagram in the middle, captions in the lower lane above the safe-bottom."
+      },
+      "pacing": "visual change every 2-3 s; slow on '123 ms' and on the 25x",
+      "why_it_fits": "Distance is the whole problem, so the diagram is a distance; the fix is a shorter distance on the same diagram, so the viewer sees the answer instead of being told it."
+    },
+    {
+      "id": "direction-b",
+      "name": "Pizza delivery",
+      "concept": "A delivery metaphor: one kitchen across the world versus a pizza oven on every street.",
+      "visual_identity": {
+        "style_system": "editorial-light",
+        "palette": "warm paper, tomato and basil",
+        "typography": "rounded sans",
+        "texture": "flat"
+      },
+      "motion_language": {
+        "personality": "playful",
+        "signature_moves": [
+          "scooter crosses the map"
+        ],
+        "transitions": "wipe"
+      },
+      "composition": {
+        "approach": "Map view."
+      },
+      "pacing": "lighter",
+      "why_it_fits": "Familiar, but it hides the real cause (light speed and round trips) behind a metaphor and says nothing true about cache hit and miss."
+    }
+  ],
+  "selected_direction": "direction-a",
+  "success_criteria": [
+    "The hook card and a moving packet are on screen at frame 1",
+    "Each number on screen matches research/figures.md",
+    "The viewer can say what a cache miss and a cache hit are from the picture alone",
+    "The ending holds for at least 2 seconds"
+  ],
+  "voice": {
+    "personality": "curious-wit",
+    "humour": "dry",
+    "signature_moves": [
+      "the hook is a claim that sounds wrong ('light is too slow'), the last line takes it back ('so move the file next door')"
+    ]
+  }
+}
