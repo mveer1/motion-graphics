@@ -199,7 +199,7 @@ There is no per-test filter. To narrow a run, edit the file or run the single sc
 **Studio lifecycle: four phases, each ending at a gate** (full table: `ARCHITECTURE.md` section 0.1, steps: `AGENTS.md` section 1).
 
 1. **Brief and research:** `brief.json` sets categories, formats, length range and style template. `research.json`/`research.md` hold facts only, and only when `brief.research.required`.
-2. **Story and structure:** the `story-writer` subagent writes `beatmap.json`, `storyboard.json` and the `src/narration.json` text, loops with research, and signs off in `qa/story-review.json`. `creative-director` then settles the look.
+2. **Story and structure:** check `docs/motion-graphics-principles.md` so past learnings are retained and mistakes are not repeated (`MGL-008`). The `story-writer` subagent presents hook options to the human before starting (`MGL-001`), writes `beatmap.json`, `storyboard.json` and `src/narration.json`, loops with research, and signs off in `qa/story-review.json`. `creative-director` settles the look. **Before starting Phase 3 implementation, present a proper summary of the planned video (scope, format, structure, and key beats) to the human for review and approval (`MGL-009`).**
 3. **Audio, visuals and sound, as one sequential loop:** measured audio, then `src/index.html` (plus generated `src/index.<format>.html`) snapped to it, then SFX. They are not parallel: visuals are timed to measured speech, and the heavy steps share the host lock. Ends at the pre-render gate: `studio.py validate` + `frame-review.py`.
 4. **Render and review:** `build` (per-format HyperFrames render, FFmpeg mux, QA gates) → `review` → story-writer `retro`.
 

@@ -1,6 +1,6 @@
 # Shot grammar: directing a Motion Lab film
 
-Why this exists. The review of `lifting-faster-runner` (2026-11-28) found one layout repeated for six minutes: runner on the left, a big card on the right, track and fence behind, captions below. The pipeline could make every scene move (the anti-laziness mandate) but nothing made the scenes *differ*. The shot grammar is the vocabulary and the checks that fix that. The table is `specs/shot-grammar.json` (single source of truth); the runtime is `src/studio/studio-motion.js` (runtime 1.19.0); the checker is `src/pipeline/direction.py`.
+Why this exists. Shot grammar gives every scene an intentional framing, camera move, and transition vocabulary while maintaining a **cohesive visual theme** across the video (`MGL-005`). Do not avoid repeating framing, motifs, or layouts just for the sake of variety—intentional repetition reinforces theme, rhythm, and progression, while shot changes serve genuine narrative shifts. The table is `specs/shot-grammar.json` (single source of truth); the runtime is `src/studio/studio-motion.js` (runtime 1.19.0); the checker is `src/pipeline/direction.py`.
 
 **Status.** Every technique below is `experimental`: runtime-tested in headless Chrome (`tests/studio-runtime/direction-techniques.html`, 67 checks) and never rendered through HyperFrames on the render host. Do not mark one approved without that evidence (`workspace-steward`, approval policy).
 
@@ -26,7 +26,7 @@ Every scene of a film that uses the grammar carries:
 The film also carries `visual_hook` (the opening picture) at the top level. The story-writer writes these; the visual director realises them.
 
 ### Composition archetypes (10)
-hero, character-led, extreme-close-up, split-screen, full-screen-typography, full-screen-visualization, layered-infographic, timeline, process-visualization, cinematic-wide. Each has a subject rule, a character rule and a negative-space rule in the spec. **The narrative picks the archetype; there is no rotation.** A new archetype is a signal that the story changed (a new mechanism, a comparison, the payoff).
+hero, character-led, extreme-close-up, split-screen, full-screen-typography, full-screen-visualization, layered-infographic, timeline, process-visualization, cinematic-wide. Each has a subject rule, a character rule and a negative-space rule in the spec. **Keep a consistent visual theme and let the narrative pick the archetype; there is no forced rotation (`MGL-005`).** Repeating an archetype or layout is fine whenever it reinforces the video's theme, rhythm, or progression; switch archetypes when the story genuinely shifts.
 
 ### Shot sizes and views
 wide, medium, close-up, extreme-close-up. Views: front, side, back, three-quarter (3D only), top-down. The 2D Tibi has front, side, back, top and above; three-quarter needs the 3D Tibi or a 3D plate.
@@ -69,17 +69,14 @@ Charts are motion: `Studio.comp.dataStory` (bars grow one by one, `highlight` di
 
 ## 5. The checks (evidence, not taste)
 
-`python scripts/studio.py direction <slug>` (also run by `studio.py validate` under "direction:", and by `motion-qa.py project`) reads the storyboard and reports, with the evidence in each line:
+`python scripts/studio.py direction <slug>` (also run by `studio.py validate` under "direction:", and by `motion-qa.py project`) reads the storyboard and reports informational leads, with the evidence in each line:
 
-- more than 2 scenes in a row with the same archetype; one archetype over 45% of the shot time; too few distinct archetypes or sizes for the form;
-- the same subject placement or shot size in a row (the runner-left/card-right template);
+- repeated archetypes, subject placement, shot sizes, or transitions (treat these strictly as leads to check for unintentional monotony, **not** as bans on consistent thematic repetition per `MGL-005`);
 - the same camera move in a row; three scenes in a row with no camera and no declared `hold`; a `hold` with no `why`;
 - the character in over 60% of scenes, or present as `decor`;
-- a `process-visualization` with fewer than three `mechanism.steps`;
-- a long film that does not change composition at least twice in any 90 s;
-- the same transition on more than 2 exits in a row, or over 50% of all transitions.
+- a `process-visualization` with fewer than three `mechanism.steps`.
 
-`src/pipeline/direction.py` also carries a cheap frame supplement (`dhash`, `frame_similarity`: adjacent scenes whose frames hash within 6 of 64 bits) for a human to follow up. No model is called. A finding is a lead: only a person looking at frames can say whether a composition is good.
+`src/pipeline/direction.py` also carries a cheap frame supplement (`dhash`, `frame_similarity`: adjacent scenes whose frames hash within 6 of 64 bits) for a human to follow up. No model is called. Every repetition finding is an optional lead: intentional thematic repetition is encouraged, and only a person looking at frames can judge whether a composition works.
 
 ## 6. Hooks, personality, ending
 

@@ -15,7 +15,7 @@ Every film has one, recorded in `brief.json` `voice.personality` and in `qa/stor
 
 The goal is not to introduce the subject; it is to make someone stop scrolling and need the next beat.
 
-**Three directions, genuinely different.** For every brief write three hook directions that differ in *mechanism* (`specs/hook-formulas.json` `mechanisms`: unexpected fact, contradiction, relatable situation, unusual comparison, surprising demonstration, counterintuitive claim, provocative question, cold open, visual gag), not three rewordings. Each records: the spoken line, the card, the **visual event** of the first seconds, the first sound, the curiosity gap, the promise the film keeps, and the personality moment. Choose one and record why in `hook.chosen_why`. `studio.py hook score` is one signal (a lint for preambles, vagueness and slow openings; it does not predict views). `studio.py direction <slug>` checks the record is complete and that the directions really differ.
+**Three directions, genuinely different—presented as options before starting (`MGL-001`).** For every brief write three hook directions that differ in *mechanism* (`specs/hook-formulas.json` `mechanisms`: unexpected fact, contradiction, relatable situation, unusual comparison, surprising demonstration, counterintuitive claim, provocative question, cold open, visual gag), not three rewordings. Each records: the spoken line, the card, the **visual event** of the first seconds, the first sound, the curiosity gap, the promise the film keeps, and the personality moment. **Present these options to the human for selection before starting production**, then record the chosen option and `hook.chosen_why`. `studio.py hook score` is one signal (a lint for preambles, vagueness and slow openings; it does not predict views). `studio.py direction <slug>` checks the record is complete and that the directions really differ.
 
 **Each hook needs:** an immediate attention-grabbing moment; a clear curiosity gap or tension; a distinct personality; a visual event that supports the line (the opening picture is interesting by itself); a promise the video delivers. The existing gates stay: **Truth** (the payoff delivers; no fabricated statistic, no exaggeration), **Pull**, **Clear** (read cold, every noun, number and unit has its referent).
 
@@ -31,7 +31,7 @@ The viewer leaves with something worth passing on: a counterintuitive fact, a me
 
 ## 4. The ending
 
-Recorded in `qa/story-review.json` `ending`: a memorable **takeaway**; a **callback** to the opening where it fits (the opening object or line returns changed); a satisfying resolution; readable **references and credits** (`Studio.comp.endCard` for the title and lines; sources at reading size, not a wall of links); a **branded end card**. An ending that is a list of source links is unfinished.
+Craft the closing moment so the ending feels **magical** and resonant (`MGL-006`), landing cleanly with the final visual event and a supporting audio bed rather than fading out flatly. Recorded in `qa/story-review.json` `ending`: a memorable **takeaway**; a **callback** to the opening where it fits (the opening object or line returns changed); a satisfying, magical resolution; readable **references and credits** (`Studio.comp.endCard` for the title and lines; sources at reading size, not a wall of links); a **branded end card**. An ending that is a list of source links is unfinished.
 
 ## 5. Review
 

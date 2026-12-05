@@ -27,6 +27,7 @@ You are the **single authoritative skill** for narration voice preset selection,
 - **VoiceStudio HTTP API Reference**: `voice-studio-use` skill (API mechanics, markup, glossaries, memory flushing)
 - **Local Fallback Prosody Helper**: `kokoro-smart-tts-skill` (used as fallback preprocessing/smart-prosody engine)
 - **Example Narration JSON**: [narration-sample.json](examples/narration-sample.json)
+- **Learned Principles (`MGL-003`, `MGL-008`)**: Consult [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) before voicing a film so pacing, pause rules, and past learnings are consistently applied.
 
 ## Operating Instructions
 
@@ -42,9 +43,9 @@ You are the **single authoritative skill** for narration voice preset selection,
 3. **Phonetics, IPA & Dual-Text Handling**:
    - Store viewer-facing caption words in `text` (and `caption_text` / `display` if different) and put pronunciation markup only in `voice_text` so phonetics never leak into on-screen captions.
    - Bracket IPA `[Word](/ipa/)` works natively in Kokoro (`kokoro` on VoiceStudio 8 GB and local Kokoro fallback). When synthesizing on non-Kokoro models such as `voxcpm2` (16 GB default), `voicestudio.py` automatically strips `[Word](/ipa/)` back to plain `Word` and prefers plain phonetic respellings (use plain phonetic `voice_text` when cross-device portability matters).
-4. **Silence Buffers**: Insert explicit `0.5s` silence pauses (`pause.wav` or configured `inter_scene_pause_sec`) between scene narration clips to avoid jarring transitions.
+4. **Silence Buffers & Deliberate Pauses (`MGL-003`)**: Insert explicit `0.5s` silence pauses (`pause.wav` or configured `inter_scene_pause_sec`) between scene narration clips to avoid jarring transitions, and build in deliberate pauses around key concepts, turns, and dense explanations (via punctuation, split beats, or short silence inserts) so the viewer has breathing room to understand without feeling rushed.
 5. **Duration-First Invariant**: Always measure exact audio duration (via `ffprobe` / `timeline.json` `duration_sec` / `end_sec`) **before** authoring GSAP keyframes or scene choreography. Never guess speech lengths.
-6. **Per-Scene Pacing & Slower Voice Beats**: Set global `speed` from the chosen preset (typically `0.98–1.15`) and apply a per-scene `speed` map in `narration.json` when slow-down beats are needed for proofs, dramatic reveals, or heavy technical mechanisms (`0.95–1.0x`), while keeping hooks punchy.
+6. **Per-Scene Pacing & Slower Voice Beats (`MGL-003`)**: Set global `speed` from the chosen preset (typically `0.98–1.15`) and apply the story-writer's per-scene `speed` map in `narration.json` when slow-down beats are needed for proofs, dramatic reveals, or heavy technical mechanisms (`0.90–1.0x`), tuning only within each scene's pace band while preserving deliberate pauses.
 7. **Word Budgets & Measured Clip Budget Check**: Respect each preset's `words_per_10s_max` (`24–33` words per 10 s depending on preset). After synthesis, verify that every measured clip duration + `0.5s` buffer fits inside the scene's visual/chapter budget (`studio.py validate <slug>`).
 8. **Mobile / Portrait Simplification**: For `9:16` short-form projects, use shorter declarative clauses, crisp pauses, and fewer parenthetical asides so rapid word-level captions stay legible in the safe zone.
 9. **Respellings Out of Captions & Script Review**: Never edit story meaning silently. Inspect the full timed narration sheet with `python3.12 scripts/studio.py script <slug>`. Whenever narration wording (not just phonetic `voice_text`) must change for cadence or timing, hand back to the `story-writer` subagent for a `review` pass before re-synthesizing changed scenes.

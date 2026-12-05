@@ -1,4 +1,3 @@
-
 # Motion Graphics Principles
 
 The compact source of truth for reusable narrative, visual, audio, and quality principles learned from reviews, owner rulings, and verified retrospectives. Maintained by [`motion-graphics-learning`](../.claude/skills/motion-graphics-learning/SKILL.md).
@@ -28,19 +27,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 1. Hooks and narrative entry
 
 <!-- MGL-BEGIN MGL-001 -->
-### MGL-001 — Make the hook question-led and clear when read cold
+### MGL-001 — Present clear, question-led hook options before starting
 
 - **Type:** Always
-- **Rule:** Always make the hook understandable without prior context: resolve every noun, number, unit, and pronoun, and avoid dangling referents. Prefer a concrete question the film will answer; use a declarative hook only when it creates a clearer or stronger opening.
+- **Rule:** Always make the hook understandable without prior context: resolve every noun, number, unit, and pronoun, and avoid dangling referents. Prefer a concrete question the film will answer; use a declarative hook only when it creates a clearer or stronger opening. Present multiple hook options to the human for selection before starting production.
 - **Applies when:** Writing or selecting opening hooks across Motion Lab films (especially short, mid, or long explainers and technical films).
-- **Reason:** A question creates a clear curiosity gap; ambiguity does not. The viewer should understand what is being asked before deciding whether to keep watching.
+- **Reason:** A question creates a clear curiosity gap; ambiguity does not. Reviewing hook options up front ensures the opening angle is aligned before committing to production.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
 - **Evidence count:** 2 sources / 2 projects
 - **First observed:** 2026-11-07
-- **Last reinforced:** 2026-11-30
-- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling rejecting an opening whose “both” and “one year” had no clear referents or units; `feedback-hooks-should-be-questions.md` — owner ruling that hooks should almost always be questions.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling rejecting an opening whose “both” and “one year” had no clear referents or units; `feedback-hooks-should-be-questions.md` — owner ruling that hooks should almost always be questions; owner review (2026-12-04) — require presenting hook options before starting.
 - **Related docs:** [`docs/personality-and-hooks.md`](personality-and-hooks.md), [`.claude/skills/story-writer/SKILL.md`](../.claude/skills/story-writer/SKILL.md)
 
 <!-- MGL-END MGL-001 -->
@@ -48,19 +47,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 2. Explanation and comprehension
 
 <!-- MGL-BEGIN MGL-002 -->
-### MGL-002 — Explain everything the viewer is expected to understand
+### MGL-002 — Explain everything the viewer needs without crowding the screen
 
 - **Type:** Always
-- **Rule:** Every spoken or displayed concept, term, figure, chart, and drawn object must be identifiable and understandable. Add a definition, label, legend, rule, or source on screen whenever the narration does not explain it.
+- **Rule:** Every spoken or displayed concept, term, figure, chart, and drawn object must be identifiable and understandable. Add a definition, label, legend, rule, or source on screen whenever the narration does not explain it, while avoiding unnecessary information that crowds the screen.
 - **Applies when:** Planning storyboards, cards, charts, diagrams, and visual metaphors.
-- **Reason:** An unexplained label or anonymous object creates a knowledge gap, even when the narration and automated checks appear complete.
+- **Reason:** Both unexplained objects and overcrowded frames hurt comprehension. Show only the context needed to make the current beat clear.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
 - **Evidence count:** 1 source / 1 project
 - **First observed:** 2026-11-07
-- **Last reinforced:** 2026-11-07
-- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after 14 anonymous chips left viewers without enough information to understand the visual.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after 14 anonymous chips left viewers without enough information to understand the visual; owner review (2026-12-04) — clarify that explanations must not crowd the screen with unnecessary information.
 - **Related docs:** [`docs/explanation-devices.md`](explanation-devices.md), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
 
 <!-- MGL-END MGL-002 -->
@@ -68,19 +67,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 3. Narration pace and visual rhythm
 
 <!-- MGL-BEGIN MGL-003 -->
-### MGL-003 — Vary narration pace by scene purpose
+### MGL-003 — Vary narration pace by scene purpose and use deliberate pauses
 
 - **Type:** Always
-- **Rule:** Set the pace and word density for each scene according to its narrative job. Give turns, proofs, important numbers, and first explanations room to land; use faster delivery for recaps or familiar material.
+- **Rule:** Set the pace and word density for each scene according to its narrative job, and build in deliberate pauses so ideas are easy to follow. Give turns, proofs, important numbers, and first explanations room to land; use faster delivery for recaps or familiar material.
 - **Applies when:** Writing, directing, or synthesizing narration.
-- **Reason:** A uniform speaking rate rushes important ideas and makes openings, explanations, and payoffs feel equally weighted.
+- **Reason:** A uniform speaking rate or nonstop delivery without pauses rushes important ideas, makes explanations difficult to understand, and flattens openings, explanations, and payoffs.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
 - **Evidence count:** 2 sources / 3 projects
 - **First observed:** 2026-11-03
-- **Last reinforced:** 2026-11-07
-- **Evidence:** `review-top3-films-2026-11-03.md` — measured delivery exposed rushed scenes; `feedback-clear-hook-scope-info-pace.md` — owner ruling calling for deliberate per-scene pace variation.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `review-top3-films-2026-11-03.md` — measured delivery exposed rushed scenes; `feedback-clear-hook-scope-info-pace.md` — owner ruling calling for deliberate per-scene pace variation; owner review (2026-12-04) — take deliberate pauses so the narration is not difficult to understand.
 - **Related docs:** [`docs/style-templates.md`](style-templates.md), [`.claude/skills/voice-director/SKILL.md`](../.claude/skills/voice-director/SKILL.md)
 
 <!-- MGL-END MGL-003 -->
@@ -106,19 +105,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 4. Composition and variation
 
 <!-- MGL-BEGIN MGL-005 -->
-### MGL-005 — Vary composition unless repetition communicates progression
+### MGL-005 — Keep a consistent visual theme and do not avoid repetition
 
-- **Type:** Refrain
-- **Rule:** Avoid repeating the same framing, shot size, or spatial layout across consecutive scenes or long chapters. Repeat a layout only when the repeated composition deliberately shows a changing state or progression.
+- **Type:** Prefer
+- **Rule:** Maintain a cohesive visual theme across the video and do not artificially avoid repeating framing, motifs, or layouts. Let intentional repetition reinforce the theme, rhythm, or progression rather than forcing unnecessary layout changes.
 - **Applies when:** Planning scene compositions and multi-scene or multi-minute storyboards.
-- **Reason:** Repeated layouts flatten visual rhythm even when individual elements continue moving. Repetition needs to communicate something, not merely save effort.
+- **Reason:** A consistent visual theme with purposeful repetition keeps the video unified and legible; avoiding repetition for its own sake can fragment the visual identity.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
 - **Evidence count:** 2 sources / 4 projects
 - **First observed:** 2026-11-03
-- **Last reinforced:** 2026-11-28
-- **Evidence:** `review-top3-films-2026-11-03.md` and `project-lifting-faster-runner-pilot-2026-11-28.md` — repeated layouts were flagged across technology, news, and fitness films.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `review-top3-films-2026-11-03.md` and `project-lifting-faster-runner-pilot-2026-11-28.md` — layout repetition reviewed across technology, news, and fitness films; owner review (2026-12-04) — keep a consistent theme for the video and do not avoid repetition.
 - **Related docs:** [`docs/shot-grammar.md`](shot-grammar.md), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
 
 <!-- MGL-END MGL-005 -->
@@ -145,19 +144,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 5. Audio and endings
 
 <!-- MGL-BEGIN MGL-006 -->
-### MGL-006 — Let the ending land with the final visual event
+### MGL-006 — Make the ending feel magical and land with the final visual event
 
 - **Type:** Prefer
-- **Rule:** Make the final sound accent reinforce the final visual event. Keep the background bed supporting the last frame rather than fading it to silence several seconds before the picture ends.
+- **Rule:** Craft the closing moment so the ending feels magical and memorable. Make the final sound accent reinforce the final visual event, and keep the background bed supporting the last frame rather than fading it to silence several seconds before the picture ends.
 - **Applies when:** Choreographing the closing seconds and final mix of a narrated film.
-- **Reason:** An early music fade can make the ending feel weak or disconnected from the final visual payoff.
+- **Reason:** An early music fade or flat close makes the ending feel weak or disconnected; a cohesive, resonant audio-visual landing leaves a magical final impression.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** Medium
 - **Evidence count:** 1 source / 3 projects
 - **First observed:** 2026-11-03
-- **Last reinforced:** 2026-11-03
-- **Evidence:** `review-top3-films-2026-11-03.md` — a live bed with a final thud and ring-out produced a stronger measured ending than a multi-second fade to zero.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `review-top3-films-2026-11-03.md` — a live bed with a final thud and ring-out produced a stronger measured ending than a multi-second fade to zero; owner review (2026-12-04) — endings should feel magical.
 - **Related docs:** [`.claude/skills/video-assembler/SKILL.md`](../.claude/skills/video-assembler/SKILL.md), [`.claude/skills/story-writer/references/lessons.md`](../.claude/skills/story-writer/references/lessons.md)
 
 <!-- MGL-END MGL-006 -->
@@ -204,19 +203,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 7. Learning at the system level
 
 <!-- MGL-BEGIN MGL-008 -->
-### MGL-008 — Fix recurring problems in the shared system
+### MGL-008 — Remember learnings and prevent repeat mistakes in the shared system
 
 - **Type:** Always
-- **Rule:** When a defect is likely to recur, fix it in the relevant style template, shared component, runtime, or production rule—not only in the current film.
-- **Applies when:** Reviews identify a repeated visual, pacing, audio, or compositional failure across projects.
-- **Reason:** A one-off patch does not prevent the next project from inheriting the same defect. Shared fixes compound; isolated fixes do not.
+- **Rule:** Always retain past learnings and check against them so previous mistakes are never repeated. When a defect is likely to recur, fix it in the relevant style template, shared component, runtime, or production rule—not only in the current film.
+- **Applies when:** Starting new films or when reviews identify a repeated visual, pacing, audio, or compositional failure across projects.
+- **Reason:** Forgetting past lessons or applying one-off patches lets the next project inherit the same defect. Remembering learnings and applying shared fixes prevents repeat mistakes and compounds quality.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
 - **Evidence count:** 1 source / 4 projects
 - **First observed:** 2026-11-03
-- **Last reinforced:** 2026-11-03
-- **Evidence:** `feedback-refine-style-templates-not-videos.md` — owner ruling to fix repeated issues at the style-template level rather than patching individual films.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `feedback-refine-style-templates-not-videos.md` — owner ruling to fix repeated issues at the style-template level rather than patching individual films; owner review (2026-12-04) — always remember these learnings and ensure mistakes are not repeated.
 - **Related docs:** [`docs/style-templates.md`](style-templates.md)
 
 <!-- MGL-END MGL-008 -->
@@ -224,19 +223,19 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ## 8. Format and scope
 
 <!-- MGL-BEGIN MGL-009 -->
-### MGL-009 — Do not under-scope complex ideas for short-form video
+### MGL-009 — Scope topics properly and share a summary for human review before implementation
 
-- **Type:** Refrain
-- **Rule:** Do not compress multiple mechanisms or named studies, tournaments, or algorithms into a short reel (60 seconds or less) unless there is enough time to establish what they are, how they work, and why they matter. Cut, split into a series, or use a longer format when the setup will not fit.
-- **Applies when:** Scoping topics and counting mechanisms or unfamiliar terms for short-form films.
-- **Reason:** A named study or mechanism often needs meaningful setup. Dropping it into the final seconds creates name-dropping, not understanding.
-- **Scope:** Format-specific
+- **Type:** Always
+- **Rule:** Do not compress multiple mechanisms or named studies, tournaments, or algorithms into a short reel (60 seconds or less) unless there is enough time to establish what they are, how they work, and why they matter—cut, split into a series, or use a longer format when the setup will not fit. Before starting implementation, give the human a proper summary of the planned video (scope, format, structure, and key beats) to check and approve.
+- **Applies when:** Scoping topics, counting mechanisms or unfamiliar terms for short-form films, and before starting video implementation.
+- **Reason:** A named study or mechanism often needs meaningful setup rather than late name-dropping, and a pre-implementation summary lets the human verify scope and direction before production effort is spent.
+- **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
 - **Evidence count:** 1 source / 1 project
 - **First observed:** 2026-11-07
-- **Last reinforced:** 2026-11-07
-- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after the Axelrod tournament was compressed into the final 15 seconds of a 45-second reel without enough setup.
+- **Last reinforced:** 2026-12-04
+- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after the Axelrod tournament was compressed into the final 15 seconds of a 45-second reel without enough setup; owner review (2026-12-04) — provide a proper summary for human review before starting video implementation.
 - **Related docs:** [`docs/video-forms.md`](video-forms.md), [`.claude/skills/short-form/SKILL.md`](../.claude/skills/short-form/SKILL.md)
 
 <!-- MGL-END MGL-009 -->
