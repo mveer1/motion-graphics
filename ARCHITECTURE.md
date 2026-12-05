@@ -1,8 +1,8 @@
 # Motion Graphics Production Pipeline: System Architecture
 
 > **Repository:** this workspace (paths below are repository-relative)  
-> **Render host:** Apple Silicon macOS (M2, 8 GB unified memory) with HyperFrames, FFmpeg and Kokoro  
-> **Outputs:** short motion pieces in 16:9 (1280×720), 9:16 (720×1280) and 1:1 (1080×1080) at 30 fps (24/25/60 allowed), light themes by default. Legacy technical explainers stay 1280×720 single-format.
+> **Render hosts:** Apple Silicon macOS (**8 GB** `apple-silicon-8gb` and **16 GB** `apple-silicon-16gb` baselines in `specs/host-profiles.json`) with HyperFrames, FFmpeg, VoiceStudio (`mlx-audio`: Kokoro-82M / VoxCPM2-8bit) + local Kokoro fallback, and optional Blender `5.2.4 LTS`  
+> **Outputs:** short, mid, and long motion pieces in 16:9 (1280×720), 9:16 (720×1280) and 1:1 (1080×1080) at 30 fps (24/25/60 allowed), light themes by default. Legacy technical explainers stay 1280×720 single-format.
 
 Section 0 describes the general-purpose creative studio. Sections 1–7 describe the original technical-explainer pipeline, which still runs unchanged for projects without `project.json`.
 
@@ -14,7 +14,7 @@ Section 0 describes the general-purpose creative studio. Sections 1–7 describe
 
 ### 0.1 Lifecycle
 
-Each studio project lives in `projects/<category>/<slug>/` (`src/pipeline/projects.py` resolves both category-grouped and flat `projects/<slug>/` paths; `projects/`, `series/`, `out/`, and `prompts/` are gitignored so git holds the tool only) and is driven by `scripts/studio.py`. A stage that does not apply is switched off in `brief.json`; it is never skipped silently.
+Each studio project lives in `projects/<category>/<slug>/` (`src/pipeline/projects.py` resolves both category-grouped and flat `projects/<slug>/` paths; per `.gitignore`, active `projects/`, `out/`, and `assets/audio/` are tracked in git while `projects/**/renders/history/`, `out/**/archive/`, `out/storytelling/`, `series/`, `prompts/`, `logs/`, and `reference/` caches remain gitignored) and is driven by `scripts/studio.py`. A stage that does not apply is switched off in `brief.json`; it is never skipped silently.
 
 The stages fall into four phases. Each phase ends at a gate, and a later phase sends a problem back to the phase that owns it:
 
@@ -34,7 +34,7 @@ The stages fall into four phases. Each phase ends at a gate, and a later phase s
 | 3 | <a id="s4b"></a>4B Sound design | `audio/sfx-track.wav`, optional `audio/bgm.wav` | `real-sfx`, `bg-music`, `earshot` | optional |
 | 3 | <a id="s7"></a>7 External footage | `assets/generated/` | `scripts/ingest-asset.sh` | optional |
 | 3 | <a id="s5"></a>5 Validate and lint (pre-render gate) | `qa/frame-review/`, `qa/motion/` | `studio.py validate`, `studio.py script`, `studio.py direction`, `scripts/frame-review.py`, `motion-qa.py composition`, `visual-director.py check`; `hyperframes lint` (render host) | always |
-| 4 | <a id="s6"></a>6 Render per format | `renders/<format>/visuals.mp4` | `hyperframes render --composition index.<format>.html --low-memory-mode` (or `scripts/render-segments.py` >180 s) | render host |
+| 4 | <a id="s6"></a>6 Render per format | `renders/<format>/visuals.mp4` | `hyperframes render --composition index.<format>.html` (`--low-memory-mode` on 8 GB host; auto-workers on 16 GB host via `specs/host-profiles.json`; or `scripts/render-segments.py` >180 s) | render host |
 | 4 | <a id="s8"></a>8 Assembly | `renders/<format>/final.mp4` → `out/<category>/<slug>-<format>.mp4` (+ `-cover.png`, `poster.jpg`) | `studio.py build` (FFmpeg `amix` + `loudnorm` + 48 kHz resample), `scripts/poster.py` | render host |
 | 4 | <a id="s9"></a>9 QA and review | technical gates, `qa/creative-review.json` (17 criteria), optional `qa/media-review/media-review.{md,json}`, `docs/motion-graphics-principles.md`, `docs/motion-graphics-technical-reference.md`, story-writer retro (`.claude/skills/story-writer/references/lessons.md`) | `run-qa-gates.sh`, `studio.py review`, `media-critic` cluster, `motion-graphics-learning`, `story-writer` | always |
 
@@ -65,13 +65,13 @@ python scripts/studio.py review <slug> --init            # then score qa/creativ
 | Techniques | `catalogue/data/references/` (96) | `pen-led-stroke`, `element-bloom-transition`, `rendered-3d-objects` | runtime APIs named in each record, or a documented capability gap |
 | Reference sources | `catalogue/data/reference-sources/` (64) | `ref-92c22222a2` (one record per reference video) | evidence only; the videos stay outside the repository ([0.8](#reference-corpus)) |
 
-The catalogue also tracks governance collections (`skills/` 53, `tools/` 45, `agents/` 6, `integrations/` 6, `shared/` 14 — 16 collections total). Technique records (`catalogue/data/references/`) describe a visual or motion technique: purpose, behaviour, mechanics, parameters, use cases, failure modes, a capability class, provenance (which inspected references show it, and when) and validation evidence. Their lifecycle is derived, not declared: observed → specified → prototyped → tested (preview or render evidence) → approved (render-host evidence only). Status flows proposed → experimental → approved; `motion-catalogue.py validate` rejects dependencies on less mature components. New components start as experimental and are promoted only after a HyperFrames render on the render host. Search across all layers with `python scripts/motion-catalogue.py search "<intent>" --type effect|recipe|primitive|composition|template|style|style-template|profile|technique|source`; `recommend --brief projects/<slug>/brief.json` ranks techniques, precedents and styles for a brief.
+The catalogue also tracks governance collections (`skills/` 56, `tools/` 46, `agents/` 6, `integrations/` 7, `shared/` 17 — 16 collections total). Technique records (`catalogue/data/references/`) describe a visual or motion technique: purpose, behaviour, mechanics, parameters, use cases, failure modes, a capability class, provenance (which inspected references show it, and when) and validation evidence. Their lifecycle is derived, not declared: observed → specified → prototyped → tested (preview or render evidence) → approved (render-host evidence only). Status flows proposed → experimental → approved; `motion-catalogue.py validate` rejects dependencies on less mature components. New components start as experimental and are promoted only after a HyperFrames render on the render host. Search across all layers with `python scripts/motion-catalogue.py search "<intent>" --type effect|recipe|primitive|composition|template|style|style-template|profile|technique|source`; `recommend --brief projects/<slug>/brief.json` ranks techniques, precedents and styles for a brief.
 
 <a id="runtime"></a>
 
 ### 0.3 Studio Runtime
 
-`src/studio/` is canonical (`Studio.version = '1.19.0'`): `studio-core.js` (format, safe area, seeded randomness, timeline registration, scene switches), `studio-draw.js`, `studio-type.js`, `studio-motion.js` (including `Studio.space.shot`/`hold` and transition presets), `studio-compositions.js`, `studio-rig.js`, `studio-film.js`, `studio-explain.js` (explanation devices), `studio-base.css`, `styles/` (15 style sheets), `kits/fitness/` (13 files), `kits/mythic/` (4 files), and `vendor/` (`gsap.min.js` 3.12.5, `three.min.js` r158). HyperFrames serves only the project folder, so `studio.py sync` copies all 43 runtime files into `projects/<category>/<slug>/src/_studio/` with `studio.lock.json` (SHA-256 per file). Local edits there are rejected: change `src/studio/` and re-sync. `studio.py upgrade <slug>... | --all` applies a runtime or preset upgrade to projects (sync, then `formats`) and moves every render it supersedes to `renders/history/<format>/<when>/` with a `history.json` (reason, old render time, changed `src/` files); the delivered copy moves to `out/<category>/archive/<slug>-<format>.<when>.mp4` (or `out/archive/` if uncategorized). `build` does the same for any stale render before re-rendering it, and stamps record their per-file inputs so a later archive can name what changed. Upgrades are never held back because earlier videos would go stale. Versions under `archive/` stay as built: governance still rejects edits to their vendored runtime but no longer asks their entry files to follow later presets.
+`src/studio/` is canonical (`Studio.version = '1.19.1'`): `studio-core.js` (format, safe area, seeded randomness, timeline registration, scene switches), `studio-draw.js`, `studio-type.js`, `studio-motion.js` (including `Studio.space.shot`/`hold` and transition presets), `studio-compositions.js`, `studio-rig.js`, `studio-film.js`, `studio-explain.js` (explanation devices), `studio-base.css`, `styles/` (15 style sheets), `kits/fitness/` (13 files), `kits/mythic/` (4 files), and `vendor/` (`gsap.min.js` 3.12.5, `three.min.js` r158). HyperFrames serves only the project folder, so `studio.py sync` copies all 43 runtime files into `projects/<category>/<slug>/src/_studio/` with `studio.lock.json` (SHA-256 per file). Local edits there are rejected: change `src/studio/` and re-sync. `studio.py upgrade <slug>... | --all` applies a runtime or preset upgrade to projects (sync, then `formats`) and moves every render it supersedes to `renders/history/<format>/<when>/` with a `history.json` (reason, old render time, changed `src/` files); the delivered copy moves to `out/<category>/archive/<slug>-<format>.<when>.mp4` (or `out/archive/` if uncategorized). `build` does the same for any stale render before re-rendering it, and stamps record their per-file inputs so a later archive can name what changed. Upgrades are never held back because earlier videos would go stale. Versions under `archive/` stay as built: governance still rejects edits to their vendored runtime but no longer asks their entry files to follow later presets.
 
 Determinism rules (linted by `studio.py validate`): one paused GSAP timeline registered last through `Studio.build`; no `Math.random`, wall-clock time, timers, `requestAnimationFrame` or infinite repeats; entrances use `fromTo` with `immediateRender`; scene visibility switches 1 ms after the cue so backward seeks restore state; fonts are HyperFrames-bundled families or declared with `@font-face`. Self-test: `tests/test-studio-runtime.py`.
 
@@ -79,13 +79,13 @@ Determinism rules (linted by `studio.py validate`): one paused GSAP timeline reg
 
 ### 0.4 Formats and Layout
 
-`specs/format-presets.json` defines landscape 16:9 (1280×720 default, 1080p, 4K), portrait 9:16 (720×1280 default with `safe_area.bottom = 0.234`, 1080×1920), square 1:1 (1080×1080), frame rates 24/25/30/60, safe areas per format and the text floor (2.6 % of the short side). Authors write one `src/index.html` for the primary format; `studio.py formats` writes `src/index.<format>.html` with the root size and CSS variables (`--w`, `--h`, `--u` = 1 % of the short side, `--safe-*`). Layout adapts through `#root[data-format=…]` rules and `Studio.pick({landscape, portrait, square})`, so each format is composed rather than cropped. HyperFrames cannot change aspect ratio at render time, hence one entry file per format. Projects live in the gitignored `projects/` directory, and locally `studio.py validate` and `workspace-governance.py` Gate 7 fail when generated `src/index.<format>.html` files are missing or stale.
+`specs/format-presets.json` defines landscape 16:9 (1280×720 default, 1080p, 4K), portrait 9:16 (720×1280 default with `safe_area.bottom = 0.234`, 1080×1920), square 1:1 (1080×1080), frame rates 24/25/30/60, safe areas per format and the text floor (2.6 % of the short side). Authors write one `src/index.html` for the primary format; `studio.py formats` writes `src/index.<format>.html` with the root size and CSS variables (`--w`, `--h`, `--u` = 1 % of the short side, `--safe-*`). Layout adapts through `#root[data-format=…]` rules and `Studio.pick({landscape, portrait, square})`, so each format is composed rather than cropped. HyperFrames cannot change aspect ratio at render time, hence one entry file per format. Projects live in `projects/<category>/<slug>/` (active files tracked in git; `renders/history/` gitignored), and `studio.py validate` and `workspace-governance.py` Gate 7 fail when generated `src/index.<format>.html` files are missing or stale.
 
 <a id="video-spec"></a>
 
 ### 0.5 Project Configuration
 
-`project.json` (`specs/video-spec.json`, v2) holds the template, style system, optional `style_template: {id, version}`, formats (primary and optional safe-area overrides), fps, duration, quality, timing source (narration, music or fixed), audio (narration on or off, voice, speed, `prosody` [`raw` default or `smart`], `prosody_preset`, licensed music, SFX, captions, `caption_preset`, loudness target) and runtime version. `src/pipeline/projects.py` resolves both category-grouped (`projects/<category>/<slug>/`) and flat (`projects/<slug>/`) layouts. Projects without `project.json` are legacy explainers: `studio.py build` delegates them to `scripts/build-project.sh`, and `build-project.sh` hands studio projects to `studio.py build`.
+`project.json` (`specs/video-spec.json`, v2) holds the template, style system, optional `style_template: {id, version}`, formats (primary and optional safe-area overrides), fps, duration, quality, timing source (narration, music or fixed), audio (narration on or off, `voice_preset` from `specs/voice-presets.json`, voice, speed, `prosody` [`raw` default or `smart`], `prosody_preset`, licensed music, SFX, captions, `caption_preset`, loudness target) and runtime version. `src/pipeline/projects.py` resolves both category-grouped (`projects/<category>/<slug>/`) and flat (`projects/<slug>/`) layouts. Projects without `project.json` are legacy explainers: `studio.py build` delegates them to `scripts/build-project.sh`, and `build-project.sh` hands studio projects to `studio.py build`.
 
 ### 0.6 Quality Assurance
 
@@ -231,7 +231,7 @@ See `.claude/skills/fitness/references/foreign-reference-videos-study.md` and
 `docs/fitness-studio.md` section 11. No fabricated video-corpus record or
 automatic creative promotion is part of this onboarding.
 
-Runtime 1.12.0–1.16.0 and 1.19.0 completed the remaining known-limit corrections and expanded the exercise libraries: flank/hip contour fixes (`anatomy` 1.3.0), camera fitting (`stage.fit`, `T3.fitScene`), fold/glute/cutaway/ponytail/arch/footRoll fixes (`anatomy` 1.4.0, `Tibi` 0.6.0), shoulder girdle bones and 18+ new 3D exercises across lower, push/pull and shoulder-girdle families (`anatomy` 1.6.0, `Tibi` 0.9.0, `sculpt` 2.2.0), `studio-film.js` + `kits/fitness/stations.js` with a reading-floor audit (`1.15.1`), and the pose-driven side-view deep-flexion squat seat (`sculpt` 2.3.0, `src/fitness/tibi/rig_seat.py` in `1.19.0`). See `docs/fitness-studio.md` sections 12–15 and `src/studio/studio-core.js` for details; human accuracy sign-off (`qa/fitness-signoff.json`) remains pending.
+Runtime 1.12.0–1.16.0 and 1.19.0–1.19.1 completed the remaining known-limit corrections and expanded the exercise libraries: flank/hip contour fixes (`anatomy` 1.3.0), camera fitting (`stage.fit`, `T3.fitScene`), fold/glute/cutaway/ponytail/arch/footRoll fixes (`anatomy` 1.4.0, `Tibi` 0.6.0), shoulder girdle bones and 18+ new 3D exercises across lower, push/pull and shoulder-girdle families (`anatomy` 1.6.0, `Tibi` 0.9.0, `sculpt` 2.2.0), `studio-film.js` + `kits/fitness/stations.js` with a reading-floor audit (`1.15.1`), the pose-driven side-view deep-flexion squat seat (`sculpt` 2.3.0, `src/fitness/tibi/rig_seat.py` in `1.19.0`), and Tibi 3D clean head (opt-in spark) plus a continuous lofted female ponytail mesh (`1.19.1`). See `docs/fitness-studio.md` sections 12–15 and `src/studio/studio-core.js` for details; human accuracy sign-off (`qa/fitness-signoff.json`) remains pending.
 
 <a id="visual-engines"></a>
 
@@ -404,8 +404,8 @@ flowchart TD
 ## 3. Standardized Research Data Model & Schema
 
 To guarantee predictability across any technical or scientific topic, every project produces a formal research dossier in dual formats:
-1. **`research.json`**: Machine-readable data model strictly validated against [`specs/research-spec.json`](file:///Users/mahavir/Downloads/Repo/motion%20graphics/specs/research-spec.json). Consumed programmatically by script generators, voice synthesis, and GSAP timeline scaffolders.
-2. **`research.md`**: Human- and LLM-readable narrative dossier generated from [`templates/research-template.md`](file:///Users/mahavir/Downloads/Repo/motion%20graphics/templates/research-template.md) containing KaTeX math equations, visual metaphor tables, and storyboards.
+1. **`research.json`**: Machine-readable data model strictly validated against [`specs/research-spec.json`](specs/research-spec.json). Consumed programmatically by script generators, voice synthesis, and GSAP timeline scaffolders.
+2. **`research.md`**: Human- and LLM-readable narrative dossier generated from [`templates/research-template.md`](templates/research-template.md) containing KaTeX math equations, visual metaphor tables, and storyboards.
 
 ### 3.1 The Core Pillars of the Research Schema
 
@@ -523,8 +523,8 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
   4. **Visual Metaphor Formulation:** Design concrete 2D geometric and spatial mappings for abstract concepts (e.g., weights $\to$ line stroke widths/opacities; loss $\to$ landscape elevation; tokens $\to$ color-coded vector chips).
   5. **Phonetic & Jargon Identification:** Extract domain terminology, acronyms, and math symbols that require phonetic substitution (e.g., $\nabla \to$ "grad", ReLU $\to$ "ray-loo").
 - **Deliverables:**
-  - `projects/<project_name>/research.json` (Validated against [`specs/research-spec.json`](file:///Users/mahavir/Downloads/Repo/motion%20graphics/specs/research-spec.json))
-  - `projects/<project_name>/research.md` (Rich dossier formatted via [`templates/research-template.md`](file:///Users/mahavir/Downloads/Repo/motion%20graphics/templates/research-template.md))
+  - `projects/<project_name>/research.json` (Validated against [`specs/research-spec.json`](specs/research-spec.json))
+  - `projects/<project_name>/research.md` (Rich dossier formatted via [`templates/research-template.md`](templates/research-template.md))
 - **Gate:** Run `python3 scripts/validate-research.py projects/<project_name>` (Must exit with 0 errors).
 
 ---
@@ -669,7 +669,7 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 ## 5. Scalable Directory Layout
 
 ```text
-/Users/mahavir/Downloads/Repo/motion graphics/
+motion-graphics/
 ├── ARCHITECTURE.md                    # System architecture & component flow (this file)
 ├── README.md                          # Workspace status, verified stack & quickstart
 ├── CLAUDE.md                          # Claude Code entry point & CLI reference
@@ -680,7 +680,7 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 ├── .locks/ .worktrees/                # Shared host lock & parallel-session git worktrees (gitignored)
 │
 ├── docs/                              # Handbooks, vision, audit, principles, ideas backlog
-│   ├── VISION.md                      # Business goals, deliverables, constraints
+│   ├── VISION.md                      # Business goals, Sinew brand, deliverables, constraints
 │   ├── architecture-audit.md          # Baseline 2026-11-02 audit evidence
 │   ├── motion-graphics-principles.md  # Canonical learned craft/narrative principles (motion-graphics-learning)
 │   ├── motion-graphics-technical-reference.md # Repo, runtime, audio & workflow implementation reference (MGT-*)
@@ -696,9 +696,10 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 │   ├── visual-engines.md              # HyperFrames, Three.js & Blender plate evaluation
 │   └── sessions/                      # Committed retrospective session summaries + INDEX.md (session-summary)
 │
-├── specs/                             # 32 machine-readable JSON schemas, registries & guides
+├── specs/                             # 35 files (29 machine-readable JSON schemas/registries + 6 Markdown guides)
 │   ├── brief-spec.json / video-spec.json / storyboard-spec.json / beatmap-spec.json
 │   ├── categories.json / video-types.json / format-presets.json / caption-presets.json
+│   ├── host-profiles.json / voice-presets.json / voicestudio-storytelling-presets.json
 │   ├── explanation-devices.json / shot-grammar.json / personalities.json / hook-formulas.json
 │   ├── visual-engines.json / visual-plan-spec.json / series-spec.json / research-spec.json
 │   └── fitness-*-spec.json / narrative-arcs.json / motion-vocabulary.json / qa-report-spec.json
@@ -724,41 +725,41 @@ python3 scripts/validate-research.py projects/benchmark-neural-network
 │       ├── project-templates/         # Project scaffolds (10)
 │       ├── references/                # Reference-extracted techniques (96)
 │       ├── reference-sources/         # Reference video evidence records (64)
-│       ├── skills/                    # Registered skills (53)
-│       ├── tools/                     # Registered CLI tools & scripts (45)
+│       ├── skills/                    # Registered skills (56)
+│       ├── tools/                     # Registered CLI tools & scripts (46)
 │       ├── agents/                    # Registered agents & subagents (6)
-│       ├── integrations/              # External integrations (6)
-│       └── shared/                    # Shared specs, kits & runtime assets (14)
+│       ├── integrations/              # External integrations (7)
+│       └── shared/                    # Shared specs, kits & runtime assets (17)
 │
 ├── .claude/
 │   ├── agents/                        # Subagent definitions (story-writer.md, visual-director.md)
-│   └── skills/                        # 49 specialized AI skill folders (incl. critic cluster, fitness, mythic, GSAP, governance)
+│   └── skills/                        # 52 specialized AI skill folders (incl. critic cluster, voice-studio-use, fitness, mythic, GSAP, governance)
 │
 ├── tools/                             # Submodule toolkits
 │   ├── earshot/                       # Earshot 1.0.0 acoustic QA & procedural SFX
 │   └── clipwing-skills/               # Open-source Clipwing real-sfx skill
 │
 ├── src/                               # Shared studio & pipeline source code
-│   ├── studio/                        # Canonical runtime (1.19.0): core, draw, type, motion, compositions, rig, film, explain, base CSS, styles/ (15), kits/{fitness,mythic}/, vendor/{gsap,three}.min.js
-│   ├── pipeline/                      # Python helpers: projects, tts, narration, captions, caption_style, direction, devices, hooks, scriptlint, style_templates, segments, tweens, framerate, hostlock, hostprofile, archetypes, colorscience, profiles, videoscan, browser_stills, assets/
+│   ├── studio/                        # Canonical runtime (1.19.1): core, draw, type, motion, compositions, rig, film, explain, base CSS, styles/ (15), kits/{fitness,mythic}/, vendor/{gsap,three}.min.js
+│   ├── pipeline/                      # 21 Python modules + assets/: projects, tts, narration, voicestudio, captions, caption_style, direction, devices, hooks, scriptlint, style_templates, segments, tweens, framerate, hostlock, hostprofile, archetypes, colorscience, profiles, videoscan, browser_stills
 │   ├── fitness/tibi/                  # Python master source for 2D Cobalt Sculpt Tibi (exports sculpt-data.js)
 │   ├── blender/                       # Headless Blender plate kit (mlab.py, run_plate.py, mythic3d/)
 │   ├── narration/ & scenes/           # Legacy narration/scene helpers
 │
-├── projects/                          # Local film workspaces (gitignored; grouped by category)
+├── projects/                          # Film workspaces (grouped by category; active files tracked, renders/history/ gitignored)
 │   └── <category>/<slug>/             # brief, project, storyboard, poster.jpg, src/_studio/, audio/, qa/, renders/
 │
 ├── series/                            # Sequential & collection series groupings (gitignored)
 │
-├── out/                               # Local deliverables & catalogue (gitignored except .gitkeep)
+├── out/                               # Deliverables & catalogue (active outputs tracked; out/storytelling/ & out/**/archive/ gitignored)
 │   ├── catalogue.html                 # Interactive poster grid & editable Ideas workbook (build-catalogue.py)
 │   ├── index.html                     # Legacy gallery page
 │   └── <category>/                    # <slug>-<format>.mp4, <slug>-<format>-cover.png, archive/
 │
 ├── reference/                         # Reference analysis caches (gitignored: analysis/, design-dna/, design-kb/)
-├── assets/                            # Global shared assets (fitness/, images/, library/, generated/, vendor/, audio/ [gitignored])
-├── scripts/                           # 37 production CLIs: studio.py, fitness*.py, visual-director.py, frame-rate.py, frame-review.py, motion-qa.py, motion-catalogue.py, workspace-governance.py, reference-corpus.py, session-guard.py, build-catalogue.py, poster.py, build-audio.py, build-project.sh, …
-└── tests/                             # 18 standalone test suites + studio-runtime/, reference-derived/, mythic-kit/, prototypes/
+├── assets/                            # Global shared assets (fitness/, images/, library/, audio/ tracked; generated/, library/files/, fitness/tibi/png/ gitignored)
+├── scripts/                           # 42 production scripts: studio.py, fitness*.py, visual-director.py, frame-rate.py, frame-review.py, motion-qa.py, motion-catalogue.py, workspace-governance.py, reference-corpus.py, session-guard.py, voicestudio-tts.py, build-catalogue.py, poster.py, build-audio.py, build-project.sh, …
+└── tests/                             # 22 standalone test suites + studio-runtime/, reference-derived/, mythic-kit/, prototypes/
 ```
 
 ---
@@ -886,7 +887,7 @@ All workspace files must strictly reside in their designated domain:
 2. **Agent Skills & Resources:** `.claude/skills/<skill-name>/` (`SKILL.md`, `references/`) and `.claude/agents/`.
 3. **Third-Party Dependencies:** Declared via `.venv/` or system package managers; vendoring requires explicit justification under `tools/` with verified upstream licence.
 4. **Reusable Motion Components:** `catalogue/data/recipes/`, `catalogue/data/effects/`, `catalogue/data/style-templates/`, `templates/`.
-5. **Generated Assets & Outputs:** `projects/`, `series/`, `out/`, `logs/`, `reference/` caches (ephemeral / personal; ignored by git).
+5. **Generated Assets & Outputs:** active `projects/`, `out/`, and `assets/audio/` are tracked in git; `series/`, `logs/`, `reference/` caches, `out/storytelling/`, `out/**/archive/`, and `projects/**/renders/history/` remain gitignored.
 6. **Secrets & Credentials:** Environment variables only. Strictly zero secrets committed to source or catalogue.
 7. **Registry Metadata & Architecture:** `catalogue/`, `ARCHITECTURE.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`.
 
