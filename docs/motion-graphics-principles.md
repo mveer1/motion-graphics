@@ -123,6 +123,25 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 
 <!-- MGL-END MGL-005 -->
 
+<!-- MGL-BEGIN MGL-012 -->
+### MGL-012 — Present overlay text directly in the scene without slide-like boxes
+
+- **Type:** Refrain
+- **Rule:** Avoid enclosing titles, callouts, annotations, and takeaway lines in bordered rectangles, card frames, or pill boxes. Place borderless typography directly on the scene canvas—anchored by typographic hierarchy, alignment, colour contrast, and proximity or leader lines to the subject—so the film reads as unified motion graphics rather than a PowerPoint slide deck. Use a subtle fill or container only when busy background detail would break legibility or when portraying a genuine UI/data panel (or dedicated caption band).
+- **Applies when:** Designing 2D/3D overlays, callouts, labels, and summary frames across motion graphics compositions.
+- **Reason:** Wrapping every text group in a stroked box or pill flattens visual depth and creates a slide-deck aesthetic. Borderless text feels native to the scene while keeping frames airy and focused on the moving subject.
+- **Scope:** Global
+- **Status:** Validated
+- **Confidence:** High
+- **Evidence count:** 1 report / 1 project
+- **First observed:** 2026-12-04
+- **Last reinforced:** 2026-12-04
+- **Related docs:** [`docs/style-templates.md`](style-templates.md), [`docs/caption-design.md`](caption-design.md), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
+- **Evidence:**
+  - Owner ruling on `projects/fitness/calf-training-ranked` (target `projects/fitness/calf-training-ranked/src/index.html`): reviewer directed removing enclosing boxes around on-screen text so typography sits unboxed in space rather than looking like a PowerPoint deck.
+
+<!-- MGL-END MGL-012 -->
+
 ## 5. Audio and endings
 
 <!-- MGL-BEGIN MGL-006 -->
@@ -142,6 +161,25 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 - **Related docs:** [`.claude/skills/video-assembler/SKILL.md`](../.claude/skills/video-assembler/SKILL.md), [`.claude/skills/story-writer/references/lessons.md`](../.claude/skills/story-writer/references/lessons.md)
 
 <!-- MGL-END MGL-006 -->
+
+<!-- MGL-BEGIN MGL-011 -->
+### MGL-011 — Refrain from loud background music under narration
+
+- **Type:** Refrain
+- **Rule:** Keep background music strictly subordinate to spoken narration so it fills silence and supports pacing without competing with the voice. Calibrate the post-mux bed to sit roughly 20–25 dB below speech (for example, ~3 dB / 30% quieter than a 15 dB pre-mux default); use louder music only during intentional non-narrated intros, transitions, or beat drops.
+- **Applies when:** Mixing or calibrating background music (BGM) under spoken narration in any studio or legacy film, especially continuous explainers.
+- **Reason:** A bed near 15 dB pre-mux (~19 dB post-mux) crowds dialogue, fatigues the listener, and distracts from explanations. Lowering the bed by ~30% in amplitude (~3 dB) preserves rhythm and warmth while keeping speech effortless to follow.
+- **Scope:** Global
+- **Status:** Validated
+- **Confidence:** High
+- **Evidence count:** 1 report / 1 project
+- **First observed:** 2026-12-04
+- **Last reinforced:** 2026-12-04
+- **Related docs:** [`docs/motion-graphics-technical-reference.md`](motion-graphics-technical-reference.md#mgt-006--measure-voice-music-and-effects-in-the-actual-mix), [`docs/reference-playbook.md`](reference-playbook.md), [`.claude/skills/bg-music/SKILL.md`](../.claude/skills/bg-music/SKILL.md)
+- **Evidence:**
+  - Owner ruling on `projects/fitness/calf-training-ranked` (target `projects/fitness/calf-training-ranked/renders/landscape/final.mp4`): `audio/generate_bed_and_sfx.py` set `bed_under_voice_db=15.0` (with `volume=0.6` in `studio.py` mux); reviewer directed refraining from loud BGM and lowering the bed by ~30% (~3 dB) so it sits cleanly beneath narration.
+
+<!-- MGL-END MGL-011 -->
 
 ## 6. Review and quality control
 
