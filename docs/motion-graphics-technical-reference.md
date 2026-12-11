@@ -104,8 +104,10 @@ These notes are deliberately separate from creative principles. Paths, commands,
 - Solve 3D poses and camera framing from physical contact points, while keeping critical joints and the subject inside portrait caption-safe bounds.
 - Insert 2D equipment groups before Tibi in the composition order so equipment does not unexpectedly occlude the character.
 - Run a motion-only continuity pass with overlays hidden, in addition to `rig3d-check` and `anatomy3d-check`. Overlays can hide pose or colour discontinuities.
+- Anchor 2D anatomical/sEMG pins via skin-surface rig anchors (for example `body.anchorOf('pec@L')` / `'triceps@L'`) viewed from an unoccluded angle rather than projecting across occluded back/hip geometry, and replicate floor grids across split or secondary 3D stations so ground continuity holds frame-wide.
+- When 3D cameras cut directly at scene boundaries (`Tx`), pair DOM layers with synchronized `{ type: 'cut' }` exits/entrances (and always chain `.schedule(tl)` on `Studio.comp.captions(...)`), using `stroke-paint-order` halos on `#ov text` selectively so bright borders do not thicken text inside dark SVG pills.
 
-**Former entry:** `MGL-010`. **Observed in:** `project-sinew-fitness-brand.md`; `project-3d-lower-body-2026-11-12.md`.
+**Former entry:** `MGL-010`. **Observed in:** `project-sinew-fitness-brand.md`; `project-3d-lower-body-2026-11-12.md`; `chest-training-guide` (2026-12-11).
 
 ---
 

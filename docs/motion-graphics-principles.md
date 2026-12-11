@@ -56,11 +56,14 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 1 source / 1 project
+- **Evidence count:** 2 reports / 2 projects
 - **First observed:** 2026-11-07
-- **Last reinforced:** 2026-12-04
-- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after 14 anonymous chips left viewers without enough information to understand the visual; owner review (2026-12-04) — clarify that explanations must not crowd the screen with unnecessary information.
+- **Last reinforced:** 2026-12-11
 - **Related docs:** [`docs/explanation-devices.md`](explanation-devices.md), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
+- **Evidence:**
+  - `feedback-clear-hook-scope-info-pace.md` — owner ruling after 14 anonymous chips left viewers without enough information to understand the visual
+  - owner review (2026-12-04) — clarify that explanations must not crowd the screen with unnecessary information.
+  - `projects/fitness/chest-training-guide/qa/media-review/media-review.json` — target `projects/fitness/chest-training-guide/renders/landscape/final.mp4` (`fp:38363b27`); `MC-002`; source `F-01`; narration; 00:08–02:27; report observation: operational phrases (`near failure`, `rib serratus`, `split sets`, Smith rail difference, `lever-arm tension`, `scaled push-ups`, `hard sets`) went undefined in speech while visuals carried `r_perp` and `Chest sEMG`.
 
 <!-- MGL-END MGL-002 -->
 
@@ -76,11 +79,15 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 2 sources / 3 projects
+- **Evidence count:** 3 reports / 4 projects
 - **First observed:** 2026-11-03
-- **Last reinforced:** 2026-12-04
-- **Evidence:** `review-top3-films-2026-11-03.md` — measured delivery exposed rushed scenes; `feedback-clear-hook-scope-info-pace.md` — owner ruling calling for deliberate per-scene pace variation; owner review (2026-12-04) — take deliberate pauses so the narration is not difficult to understand.
+- **Last reinforced:** 2026-12-11
 - **Related docs:** [`docs/style-templates.md`](style-templates.md), [`.claude/skills/voice-director/SKILL.md`](../.claude/skills/voice-director/SKILL.md)
+- **Evidence:**
+  - `review-top3-films-2026-11-03.md` — measured delivery exposed rushed scenes
+  - `feedback-clear-hook-scope-info-pace.md` — owner ruling calling for deliberate per-scene pace variation
+  - owner review (2026-12-04) — take deliberate pauses so the narration is not difficult to understand.
+  - `projects/fitness/chest-training-guide/qa/media-review/media-review.json` — target `projects/fitness/chest-training-guide/renders/landscape/final.mp4` (`fp:38363b27`); `MC-003`; source `F-02`/`A-002`; cross_modal; 02:16–02:30; report observation: scene `s10` compressed three meta-analyses into 31 spoken words with a 0.0 s inter-sentence break at 144.375s (`cutoff. Push`).
 
 <!-- MGL-END MGL-003 -->
 
@@ -192,11 +199,13 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 3 sources / 4 projects
+- **Evidence count:** 4 reports / 5 projects
 - **First observed:** 2026-11-02
-- **Last reinforced:** 2026-11-12
-- **Evidence:** `lessons-polya-recurrence-build.md`, `review-top3-films-2026-11-03.md`, and `project-3d-lower-body-2026-11-12.md` — frame inspection found visual defects missed by code and numeric checks.
+- **Last reinforced:** 2026-12-11
 - **Related docs:** [`docs/caption-design.md`](caption-design.md), [`.claude/skills/motion-director/SKILL.md`](../.claude/skills/motion-director/SKILL.md)
+- **Evidence:**
+  - `lessons-polya-recurrence-build.md`, `review-top3-films-2026-11-03.md`, and `project-3d-lower-body-2026-11-12.md` — frame inspection found visual defects missed by code and numeric checks.
+  - `projects/fitness/chest-training-guide/qa/media-review/media-review.json` — target `projects/fitness/chest-training-guide/renders/landscape/final.mp4` (`fp:38363b27`); `MC-001`; source `V-013`; video; 00:27–01:30; report observation: automated `motion-qa` reported 0 objective failures before eye inspection surfaced 12 visual/seam defects (`V-001`–`V-012`, fixed before final rebuild) and G3 `rig3d-check` flagged upstream `barbell-bench-press` lockout reach (`V-013`).
 
 <!-- MGL-END MGL-007 -->
 
@@ -252,11 +261,14 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 2 sources / 1 project
+- **Evidence count:** 3 reports / 2 projects
 - **First observed:** 2026-11-08
-- **Last reinforced:** 2026-11-13
-- **Evidence:** `project-sinew-fitness-brand.md` — review found an invented chart point and incorrect study attribution; `project-fitness-studio-upgrade-2026-11-13.md` — owner ruling that designated accuracy gates require a named human sign-off.
+- **Last reinforced:** 2026-12-11
 - **Related docs:** [`.claude/skills/fitness/SKILL.md`](../.claude/skills/fitness/SKILL.md)
+- **Evidence:**
+  - `project-sinew-fitness-brand.md` — review found an invented chart point and incorrect study attribution
+  - `project-fitness-studio-upgrade-2026-11-13.md` — owner ruling that designated accuracy gates require a named human sign-off.
+  - `projects/fitness/chest-training-guide/qa/media-review/media-review.json` — target `projects/fitness/chest-training-guide/renders/landscape/final.mp4` (`fp:38363b27`); `MC-004`; source `F-03`/`F-08`; narration; 00:32–02:30; report observation: spoken shorthand merged barbell-only and dumbbell EMG trials (`s3`) and implied both push-up trials measured chest hypertrophy when only Kikuchi 2017 measured growth (`s8`).
 
 <!-- MGL-END MGL-010 -->
 
