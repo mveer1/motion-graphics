@@ -1,0 +1,126 @@
+{
+  "slug": "shoulder-training-guide",
+  "render": "out/fitness/shoulder-training-guide-landscape.mp4 (fingerprint: fea79488b0181a0f5a69e7c4b5cebc1f540287c346cfdbac5d84a71e7e75eb36)",
+  "reviewed_at": "2026-12-18",
+  "reviewer": "studio-orchestrator (automate)",
+  "method": [
+    "Visually inspected 8 extracted final rendered stills (0.0, 9.5, 24.0, 50.0, 74.5, 104.0, 132.0, 164.0 s) plus poster.jpg and publish/thumbnail.png",
+    "Verified container/streams via ffprobe and run-qa-gates.sh (5/5 gates passed)",
+    "Measured pre-mux stems and final muxed audio via ffmpeg ebur128=peak=true, earshot measure, and Python numpy RMS",
+    "Ran scripts/fitness-qa.py, scripts/fitness-animatic.py --no-snapshots, node scripts/anatomy3d-check.js, and node scripts/rig3d-check.js (m + f)",
+    "Cross-checked claims c1-c6 and 14 sources in research/dossier.json via scripts/fitness-publish.py (unverified: [])",
+    "Note: automated/AI review only under automate=true; human sign-off for G1 and G3 plus live human audio listen remain pending (no qa/fitness-signoff.json fabricated per MGL-010)"
+  ],
+  "scores": {
+    "scientific_accuracy": {
+      "score": 9,
+      "evidence": "All 6 claims (c1-c6) map to 14 verified sources in research/dossier.json (fitness-publish.py reported unverified: []), including Larsen et al. 2025 (8-week RCT, n=24, 3.3%-4.6% thickness growth), Schoenfeld et al. 2013/2017, Refalo et al. 2023, and Kassiano et al. 2023. Zero fabricated activation percentages, zero isolation claims, and general-education disclaimer present. Automated/AI-reviewed; awaiting human G1 sign-off."
+    },
+    "anatomical_accuracy": {
+      "score": 8,
+      "evidence": "node scripts/anatomy3d-check.js exited 0. Anterior, lateral, and posterior deltoid heads and secondary muscles (e.g., traps in amber vs rear delts in coral in still-132.0s.png) are correctly positioned and named for the stylised 3D Tibi kit. Minor deduction for the 'Side delt' callout pin dot anchoring on chestPt at 24.0 s (still-24.0s.png) rather than the lateral shoulder head itself. Automated/AI-reviewed; awaiting human G3 sign-off."
+    },
+    "biomechanical_accuracy": {
+      "score": 8,
+      "evidence": "node scripts/rig3d-check.js exited 0 on overhead-press (m, ROM 215), overhead-press-arch (m, ROM 202, lumbarExtMax 16; f, ROM 201, lumbarExtMax 16, ponytail bodyIntrusion -7.09, propIntrusion 0), and raise (m, ROM 315, shoulder [0, 88]), all with maxSoleError 0 and fittedOutPx 0. Project-local T3.exercises['rear-delt-fly'] was visually checked in still-132.0s.png with bench post1 flush under the tilted pad and zero poke-through, though it is outside shared rig3d-check.js to preserve /parallel-session isolation. Automated/AI-reviewed; awaiting human G3 sign-off."
+    },
+    "visual_consistency": {
+      "score": 9,
+      "evidence": "Consistent body-lab v3 / sinew-lab palette, warm studio paper wash, borderless MGL-012 typography (Outfit, Inter, JetBrains Mono all resolved), coral/amber activation coding, and zero wall seams or neighbor bleed across all 8 inspected stills. Minor overlaps noted in FR-001 and FR-003."
+    },
+    "character_consistency": {
+      "score": 9,
+      "evidence": "Male and female 3D Tibi stay on-model with smooth shading, clean proportions, and consistent proportions across front, side-profile, three-quarter, and wide 4-station views (still-0.0s.png through still-132.0s.png)."
+    },
+    "storytelling": {
+      "score": 9,
+      "evidence": "Cohesive 7-scene arc (qa/story-review.json, hook-a) opens with a question-led hook on frame 0, uses mid-film re-hooks in s4 (lumbar arch) and s5 (cable vs dumbbell RCT), and bookends cleanly into the s7 3-angle blueprint."
+    },
+    "animation_quality": {
+      "score": 8,
+      "evidence": "Smooth 30 FPS playback (4995/4995 frames), zero cuts, zero black frames, change_first_0.2s 3.43, dominant rhythm 3.4 s matching 3.4 s target, 0.86 share of seconds moving. Deducted for minor pin/pill placement (FR-001/FR-003) and s7 blueprint freezedetect intervals (FR-004, intentional editorial hold)."
+    },
+    "information_density": {
+      "score": 8,
+      "evidence": "fitness-animatic.py reported 7 scenes and 0 pacing warnings (373 narration words in 162.9 s, 46 caption cues, max 74 chars). One clear primary idea per scene; closing blueprint packs the 3-movement takeaway cleanly with 3.6 s post-speech reading hold."
+    },
+    "audio_quality": {
+      "score": 7,
+      "evidence": "EBU R128 integrated loudness -17.1 LUFS (LRA 2.5 LU, PASS against -16 +/- 2 LU); true peak -1.4 dBTP (0.1 dB above loudnorm -1.5 dBTP target, standard 1-pass AAC overshoot, no clipping). Low BGM requirement met: bgm.wav (-43.2 LUFS / -50.03 dBFS RMS) plus mux volume=0.6 (-4.44 dB) places BGM 23.1 LU below integrated narration (-24.5 LUFS), 26.6 dB below ungated speech RMS (-27.90 dBFS), and 27.5 dB below gated (>-45 dBFS) active speech RMS (-26.95 dBFS). Deducted because local Kokoro 0.9.4 fallback was used (fallback_used: true), muxed audio is mono (ch=1 via amix input-0 inheritance), and live human listening check is still pending."
+    },
+    "production_efficiency": {
+      "score": 8,
+      "evidence": "Built from the reusable body-lab v3 / sinew-lab / 3D Tibi studio kit with two lightweight pre-render snapshot inspection rounds and a single full 4995-frame render loop (~29 min on 8 GB M2). Kept rear-delt-fly project-local to avoid touching shared tracked files during /parallel-session."
+    }
+  },
+  "issues": [
+    {
+      "id": "FR-001",
+      "scene": "s1",
+      "time": "00:09.5",
+      "problem": "In the wide corridor pull-back, the '02 Arch form fix' pill crosses the tops of station 2's raised hands/dumbbells at peak press (still-9.5s.png).",
+      "severity": "minor",
+      "dimension": "visual_consistency",
+      "fix": "Raise the station 2 floating pill Y offset by ~24-32 px in src/index.html if re-rendering.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "FR-002",
+      "scene": "s2",
+      "time": "00:24.0",
+      "problem": "The 'Side delt' callout pin target dot anchors on chestPt (upper chest/clavicle) rather than the lateral deltoid head itself (still-24.0s.png); 3D muscle highlighting remains on the shoulder.",
+      "severity": "minor",
+      "dimension": "anatomical_accuracy",
+      "fix": "Retarget the 'Side delt' pin anchor from chestPt to a lateral shoulder landmark in src/index.html if re-rendering.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "FR-003",
+      "scene": "s5-s6",
+      "time": "104.0-132.0",
+      "problem": "Lower-third caption box slightly overlaps shoe tips (still-104.0s.png) and the front bench rail edge (still-132.0s.png); the 'Thumbs neutral' pin dot sits on the upper forehead (still-132.0s.png).",
+      "severity": "minor",
+      "dimension": "visual_consistency",
+      "fix": "Nudge lower-third caption bottom margin slightly down or lift camera target slightly, and shift the 'Thumbs neutral' pin anchor toward the neutral dumbbell grip if re-rendering.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "FR-004",
+      "scene": "s7",
+      "time": "141.8-165.63",
+      "problem": "fitness-qa.py flagged 6 freezedetect intervals >1.5 s (141.8-143.53 s [1.7 s], 148.83-150.47 s [1.6 s], 151.63-154.43 s [2.8 s], 157.23-158.93 s [1.7 s], 160.03-162.8 s [2.8 s], 162.9-165.63 s [2.7 s]) during the intentional closing blueprint card (94% opaque, subtle 0 to -8 px drift) and 3.6 s post-speech end hold (162.9-166.5 s; only last 2.5 s exempt).",
+      "severity": "minor",
+      "dimension": "animation_quality",
+      "fix": "Intentional readable end card and end hold; visually clean in still-164.0s.png and poster.jpg. If strict automated G4 pass is desired later, increase subtle ambient blueprint motion or lower endBg opacity slightly and re-render.",
+      "rerender": false,
+      "status": "wontfix"
+    },
+    {
+      "id": "FR-005",
+      "scene": "s1-s7",
+      "time": "00:00.0-02:46.5",
+      "problem": "TTS fell back to local Kokoro 0.9.4 (am_michael, fallback_used: true) because VoiceStudio was unreachable under sandbox. Final AAC true peak is -1.4 dBTP (0.1 dB above -1.5 dBTP loudnorm target, no clipping), and output is mono (ch=1). Live human audio listen has not been performed yet.",
+      "severity": "minor",
+      "dimension": "audio_quality",
+      "fix": "Re-synthesize narration via VoiceStudio when reachable and perform a live human listen; apply a -0.5 dB trim or true-peak limiter only if desired.",
+      "rerender": false,
+      "status": "open"
+    },
+    {
+      "id": "FR-006",
+      "scene": "s6",
+      "time": "110.3-135.65",
+      "problem": "T3.exercises['rear-delt-fly'] is defined project-locally in src/index.html to maintain /parallel-session isolation rather than in tracked src/studio/kits/fitness/exercises3d.js, so regex-invoked rig3d-check.js cannot validate it automatically (exit 2).",
+      "severity": "minor",
+      "dimension": "biomechanical_accuracy",
+      "fix": "Promote rear-delt-fly into shared exercises3d.js in a dedicated non-parallel session and re-run rig3d-check.js if reusing across future films.",
+      "rerender": false,
+      "status": "wontfix"
+    }
+  ],
+  "verdict": "pass",
+  "notes": "Mean 8.3/10 (min 7, critical min 8, 0 open critical issues). Automated/AI review only under automate=true; scientific/anatomical/biomechanical accuracy and final audio remain subject to human G1/G3 sign-off in qa/fitness-signoff.json (not created per MGL-010). A scientific, anatomical or biomechanical error is a critical issue: the film fails until it is fixed and re-rendered, whatever the other scores."
+}

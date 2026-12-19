@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "topic_id": "back-training-guide",
+    "title": "How Back Workouts Actually Work",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 110,
+      "max": 170,
+      "target": 145
+    },
+    "canonical_sources": [
+      {
+        "title": "Anatomy and Physiology 2e, Section 11.5: Muscles of the Pectoral Girdle and Upper Limbs",
+        "authors": "Betts JG, Young KA, Wise JA, et al.",
+        "year": 2022,
+        "source_type": "textbook",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+      },
+      {
+        "title": "Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or Perfect-Pullup rotational exercise",
+        "authors": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH",
+        "year": 2010,
+        "source_type": "academic_paper",
+        "url": "https://europepmc.org/article/MED/21068680"
+      },
+      {
+        "title": "Effects of grip width on muscle strength and activation in the lat pull-down",
+        "authors": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH",
+        "year": 2014,
+        "source_type": "academic_paper",
+        "url": "https://europepmc.org/article/MED/24662157"
+      },
+      {
+        "title": "Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: an experimental study",
+        "authors": "Lehman GJ, Buchan DD, Lundy A, Myers N, Nalborczyk A",
+        "year": 2004,
+        "source_type": "academic_paper",
+        "url": "https://europepmc.org/article/MED/15228624"
+      },
+      {
+        "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+        "authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Many gym-goers pile on six random back machines without knowing why vertical pulls and horizontal rows feel different or which muscles each joint path actually loads.",
+    "core_thesis": "The back is a two-part pulling system—the lats pull the upper arm down and back while the mid-traps and rhomboids draw the shoulder blades together—so pairing one vertical pull with one horizontal pull through full range covers the entire back.",
+    "mental_model": "Two complementary pulling axes: a vertical crane lowering the elbows to the ribs (pull-up / lat pulldown) and a horizontal draw bringing the shoulder blades together around the spine (seated cable row / one-arm dumbbell row).",
+    "key_takeaway": "Pick one vertical pull and one horizontal pull, control the full stretched range without swinging, and push your weekly sets close to failure.",
+    "verified_claims": [
+      "Latissimus dorsi extends and adducts the upper arm while rhomboids and middle/lower trapezius retract and depress the scapula (OpenStax A&P 2e 11.5).",
+      "In conventional pull-ups, latissimus dorsi recorded the highest activity of measured muscles and lower trapezius was higher than in chin-ups (Youdas 2010, 25 adults).",
+      "Front overhand lat pulldowns elicited higher latissimus activity than behind-the-neck (Signorile 2002) and underhand grips (Lusk 2010), with similar lat activity from 1x to 2x shoulder width (Andersen 2014).",
+      "The seated cable row produced the highest middle-trapezius and rhomboid activity among four back tasks alongside a high latissimus-to-biceps ratio (Lehman 2004).",
+      "Weekly hard sets show a graded dose-response with hypertrophy (Schoenfeld 2017, 15 studies), and sets close to failure grow muscle effectively without requiring momentary failure every set (Refalo 2023, 15 studies)."
+    ],
+    "anti_patterns": [
+      "Never state muscle activation percentages from EMG studies.",
+      "Never claim any exercise isolates the lats or mid-back.",
+      "Never claim rows cure slouching or prevent back pain."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "latissimus-dorsi",
+        "symbol_latex": "\\text{Lat}",
+        "name": "Latissimus Dorsi",
+        "type_or_domain": "Upper-arm extensor and adductor",
+        "role": "Primary mover pulling the humerus down and back in vertical pulls and rows."
+      },
+      {
+        "id": "trapezius-rhomboids",
+        "symbol_latex": "\\text{Trap/Rhomb}",
+        "name": "Middle & Lower Trapezius and Rhomboids",
+        "type_or_domain": "Scapular retractors and depressors",
+        "role": "Draw the shoulder blades back and down, especially prominent in horizontal rows and overhand pull-ups."
+      },
+      {
+        "id": "vertical-pull",
+        "symbol_latex": "\\vec{F}_{\\downarrow}",
+        "name": "Vertical Pull (Pull-up & Lat Pulldown)",
+        "type_or_domain": "Frontal/sagittal overhead pull",
+        "role": "Drives shoulder adduction/extension and scapular depression from an overhead stretch."
+      },
+      {
+        "id": "horizontal-pull",
+        "symbol_latex": "\\vec{F}_{\\leftarrow}",
+        "name": "Horizontal Pull (Seated Cable Row & One-Arm Row)",
+        "type_or_domain": "Sagittal horizontal draw",
+        "role": "Drives shoulder extension and full scapular retraction toward the spine."
+      }
+    ],
+    "equations": [],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Anatomy Split",
+        "mathematical_operation": "Decompose back motion into glenohumeral pull (lats) + scapular retraction/depression (traps & rhomboids)",
+        "state_effect": "Viewer maps two muscle roles to two pull directions."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Vertical Pull Mechanics",
+        "mathematical_operation": "Demonstrate Pull-up and Lat Pulldown with full overhead stretch and elbows driving to ribs",
+        "state_effect": "Viewer sees front overhand grip and full range beat swinging or behind-the-neck pulls."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Horizontal Pull Mechanics",
+        "mathematical_operation": "Demonstrate Seated Cable Row and One-Arm Dumbbell Row with steady trunk and elbow-to-hip arc",
+        "state_effect": "Viewer sees scapular retraction and bench support controlling lumbar load."
+      },
+      {
+        "step_number": 4,
+        "phase_name": "Programming Synthesis",
+        "mathematical_operation": "Combine 1 vertical + 1 horizontal pull, full ROM, sets close to failure",
+        "state_effect": "Viewer leaves with a complete, minimal, evidence-backed back session."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "back-two-axes",
+      "abstract_concept": "Vertical arm pull vs horizontal scapular draw",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": ["line", "path", "circle"],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "Directional force-arrow draw synced to 3D Tibi rep phase",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "four-station-corridor",
+      "abstract_concept": "Four complementary back exercises along one studio corridor",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": ["line", "circle", "rect"],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "Smooth 3D camera glides and active station step indicator",
+      "color_token": "accent_primary_blue"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.05,
+    "inter_scene_pause_sec": 0.45,
+    "phonetic_lexicon": [
+      {
+        "term": "latissimus dorsi",
+        "phonetic_respelling": "luh-TISS-ih-muss DOR-sigh",
+        "rationale": "Anatomical muscle name; ensure clear pronunciation."
+      },
+      {
+        "term": "rhomboids",
+        "phonetic_respelling": "ROM-boyds",
+        "rationale": "Anatomical muscle name."
+      },
+      {
+        "term": "trapezius",
+        "phonetic_respelling": "truh-PEE-zee-uss",
+        "rationale": "Anatomical muscle name."
+      }
+    ]
+  }
+}

@@ -7,6 +7,7 @@
 
 ## Topics Covered
 
+- TODO: Describe topics covered, decisions made, and key files modified.
 1. **End-to-End 3D Sinew Fitness Production (`chest-training-guide`, `automate=True`):**
    - Built mid-form YouTube landscape explainer (`1280x720 @ 30 fps`, `166.90 s`, `"How Chest Workouts Actually Work"`) under `projects/fitness/chest-training-guide/` using the 3D kit (`tibi3d`, `anatomy3d`, `exercises3d`, and `src/chest-rigs.js`) with zero `% MVIC` or muscle-isolation claims and explicit `"illustrative"` and `"Not medical advice"` framing.
    - Synthesized `163.90 s` narration (`am_michael`, global speed `1.05`, scene speeds `0.92–1.10`) via local Kokoro `0.9.4` fallback (`fallback_used: true` — VoiceStudio unreachable at `127.0.0.1:3900`), paired with `157` word-timed captions (`src/captions.js`), `bgm.wav` (`Pinecone ambient`, CC0 1.0, `-42.1 LUFS` stem), and restrained tactile `sfx-track.wav` (`-37.0 LUFS` stem).
@@ -20,6 +21,7 @@
 
 ## Shortcomings
 
+- TODO: List unverified paths, remaining gaps, failing checks, or compromises.
 - **Upstream Kit G3 Gate Failure (`FR-001` / `MC-001`):** `fitness-gates.py` keeps `G3` at `fail` (`rig3d-check barbell-bench-press`: `IK hand target 0.3 units beyond reach (limb fully stretched)` on male lockout in `src/studio/kits/fitness/exercises3d.js`). Left untouched to avoid an out-of-scope runtime kit release mid-project; reflected transparently as `biomechanical_accuracy: 7` in `qa/fitness-review.json`.
 - **Human Sign-Off & Live Listen Pending (`MGL-010`):** `qa/fitness-signoff.json` was intentionally omitted; `G1` (`awaiting-human-signoff`), `G3` (`needs_human: true`), and human live playback remain required before public publishing.
 - **Local Kokoro Fallback (`fallback_used: true`) & Sequential Audio Critic:** VoiceStudio (`127.0.0.1:3900`) was offline during synthesis (`kokoro 0.9.4` fallback used), and the `audio-critic` subagent (`dcbb7b81`) hit `HTTP 429 RESOURCE_EXHAUSTED`, requiring sequential orchestrator audio rubric execution with direct WAV listening (`0–166.9 s`).
@@ -28,6 +30,7 @@
 
 ## Learnings
 
+- TODO: Record root causes, verified constraints, and measured observations.
 - **Cut Transitions with Independent 3D Camera Cuts:** When Three.js station cameras jump discontinuously at `Tx`, pairing them with multi-frame CSS/GSAP easing transitions (`zoom-through`/`pan`/`push-through`) leaves ghosted outgoing headlines stacked over incoming 3D geometry; synchronized `{ type: 'cut' }` transitions at `Tx - 0.02 s` eliminated all 10 seam collisions (recorded in `MGT-008`).
 - **3D Skin Anchors Beat Approximated Offsets:** Projecting 2D `FX.sensor` markers via manual `world(...)` offsets behind prone push-up torsos caused `Chest sEMG` to sit over Tibi's scapula until switching `s9` to a mat-level front-3/4 angle anchored cleanly with `body.anchorOf('pec@L')` and `'triceps@L'` (recorded in `MGT-008`).
 - **Word-Budget Pass vs. Cognitive & Acoustic Pause Reality:** Passing `style check` word ceilings still left `s10` packing three meta-analyses into `31` spoken words with a `0.0 s` inter-sentence gap at `144.375 s` (recorded in story retro `L18` and reinforced in `MGL-002`, `MGL-003`, `MGL-010`).
@@ -36,6 +39,7 @@
 
 ## Alternate Approaches
 
+- TODO: Document alternatives considered, trade-offs, and when to revisit them.
 1. **Fix `src/studio/kits/fitness/exercises3d.js` Immediately vs. Defer to Dedicated `kit-release`:**
    - *Chosen:* Kept `src/studio/` untouched during project finalization and logged `FR-001` / `MC-001` transparently (`biomechanical_accuracy: 7` -> `G3: fail`). Editing shared kit files requires running `studio.py upgrade --all` and archiving superseded renders across all sibling projects (`kit-release`), which is outside single-project production scope under `automate=True`.
    - *Revisit when:* Preparing the next `kit-release` pass across fitness projects, then upgrade and re-render `s3`/`s6` of `chest-training-guide`.

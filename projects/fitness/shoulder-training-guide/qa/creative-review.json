@@ -1,0 +1,202 @@
+{
+  "project": "shoulder-training-guide",
+  "reviewer": "studio-orchestrator (automate)",
+  "reviewed_on": "2026-12-18",
+  "renders_reviewed": [
+    "out/fitness/shoulder-training-guide-landscape.mp4"
+  ],
+  "criteria": [
+    {
+      "id": "visual_hierarchy",
+      "question": "One clear focal point per beat; reading order is obvious.",
+      "score": 4,
+      "notes": "Asymmetric left 36% editorial typography wash paired with right 64% live 3D Tibi establishes a clear left-to-right reading order across all scenes. Minor dip only in the wide corridor pass where station pills compete slightly with raised dumbbells.",
+      "evidence": [
+        "qa/final-stills/still-0.0s.png",
+        "qa/final-stills/still-50.0s.png",
+        "qa/final-stills/still-164.0s.png"
+      ]
+    },
+    {
+      "id": "typography",
+      "question": "Type roles are consistent; sizes respect the floor; no orphans or awkward breaks.",
+      "score": 5,
+      "notes": "Outfit, Inter, and JetBrains Mono (verified after adding .hf-preload-mono) all resolve cleanly at 1280x720 with crisp display/body/mono hierarchy and borderless editorial styling (MGL-012).",
+      "evidence": [
+        "qa/final-stills/still-0.0s.png",
+        "qa/final-stills/still-74.5s.png",
+        "qa/final-stills/still-164.0s.png"
+      ]
+    },
+    {
+      "id": "composition",
+      "question": "Layouts are intentional in every format (not stretched or cropped landscape).",
+      "score": 4,
+      "notes": "Built natively for 1280x720 landscape along a 4-station 3D Z-corridor with zero wall seams or neighbor bleed. Lower-third captions sit cleanly inside frame, though shoe tips/front bench rail lightly touch the caption band in two shots.",
+      "evidence": [
+        "qa/final-stills/still-0.0s.png",
+        "qa/final-stills/still-104.0s.png",
+        "qa/final-stills/still-132.0s.png"
+      ]
+    },
+    {
+      "id": "pacing",
+      "question": "Holds match reading time; rhythm varies; nothing drags or rushes.",
+      "score": 4,
+      "notes": "7 scenes across 166.5 s (162.9 s measured narration, 373 words, 0.45 s inter-scene pause) with 0 pacing warnings from fitness-animatic.py and dominant rhythm period 3.4 s matching the 3.4 s expected rep cycle.",
+      "evidence": [
+        "qa/animatic.json",
+        "qa/fitness-render-qa/shoulder-training-guide-landscape.json",
+        "audio/timeline.json"
+      ]
+    },
+    {
+      "id": "readability",
+      "question": "All text is legible at delivery size with sufficient contrast.",
+      "score": 4,
+      "notes": "Dark ink on warm paper wash gives strong contrast for headlines, cues, and the closing blueprint card; 46 captions stay concise (max 74 chars). Lower-third caption text stays legible over the floor.",
+      "evidence": [
+        "qa/final-stills/still-24.0s.png",
+        "qa/final-stills/still-74.5s.png",
+        "qa/final-stills/still-164.0s.png"
+      ]
+    },
+    {
+      "id": "colour_and_style",
+      "question": "Palette and texture follow the chosen style system and direction.",
+      "score": 5,
+      "notes": "Follows body-lab v3 on sinew-lab with warm studio paper wash, coral primary-mover highlights, and amber secondary/error highlights, matching direction-a from bakeoff.json.",
+      "evidence": [
+        "bakeoff.json",
+        "qa/final-stills/still-50.0s.png",
+        "qa/final-stills/still-132.0s.png"
+      ]
+    },
+    {
+      "id": "transitions",
+      "question": "Each transition carries meaning or continuity; none are decorative filler.",
+      "score": 4,
+      "notes": "Zero hard jump cuts detected by fitness-qa.py (cuts: []); camera glides continuously between the four physical shoulder stations along the Z-corridor before pulling up into the blueprint summary.",
+      "evidence": [
+        "qa/fitness-render-qa/shoulder-training-guide-landscape.json",
+        "qa/final-stills/still-9.5s.png",
+        "qa/final-stills/still-50.0s.png"
+      ]
+    },
+    {
+      "id": "visual_language",
+      "question": "Motion vocabulary is consistent across scenes.",
+      "score": 5,
+      "notes": "Uniform 3.4 s rep cadence, callout pins, coral/amber anatomical activation coding, and consistent borderless typography hold across all seven scenes.",
+      "evidence": [
+        "qa/final-stills/still-24.0s.png",
+        "qa/final-stills/still-74.5s.png",
+        "qa/final-stills/still-104.0s.png"
+      ]
+    },
+    {
+      "id": "no_filler_motion",
+      "question": "No repetitive looping filler or motion without purpose.",
+      "score": 4,
+      "notes": "Motion is tied directly to live exercise demonstrations, camera station travel, and staggered typography/blueprint reveals; no decorative particle or glow loops.",
+      "evidence": [
+        "qa/final-stills/still-50.0s.png",
+        "qa/final-stills/still-104.0s.png",
+        "qa/final-stills/still-132.0s.png"
+      ]
+    },
+    {
+      "id": "no_dead_time",
+      "question": "No unintended static stretches; intentional holds are marked.",
+      "score": 3,
+      "notes": "0.86 share of seconds moving across the film (above 0.80 threshold). However, fitness-qa.py flagged 6 freezedetect intervals (1.6-2.8 s) in s7 (141.8-165.63 s) during the intentional closing crane settle, 94%-opaque borderless blueprint card (subtle 0 to -8 px drift with staggered reveals), and intentional 3.6 s post-speech end hold (162.9-166.5 s; fitness-qa.py exempts only the last 2.5 s). Left un-rerendered as an intentional readable hold.",
+      "evidence": [
+        "qa/fitness-render-qa/shoulder-training-guide-landscape.json",
+        "qa/final-stills/still-164.0s.png"
+      ]
+    },
+    {
+      "id": "no_collisions",
+      "question": "No accidental overlaps, clipping or safe-area violations.",
+      "score": 3,
+      "notes": "Pre-render snapshot polish resolved the rear-delt bench post1 poke-through (clamped 410 to 360 at y: 180, verified flush in still-132.0s.png). Three minor non-blocking contact/overlap notes remain in the final render: (1) at 9.5 s, the '02 Arch form fix' pill crosses the tops of station 2's raised hands/dumbbells at peak press; (2) at 24.0 s, the 'Side delt' pin target dot anchors on chestPt rather than the lateral shoulder head; (3) at 104.0 s and 132.0 s, the lower-third caption box slightly overlaps shoe tips / the front bench rail edge, and the 'Thumbs neutral' pin dot sits on the upper forehead.",
+      "evidence": [
+        "qa/final-stills/still-9.5s.png",
+        "qa/final-stills/still-24.0s.png",
+        "qa/final-stills/still-104.0s.png",
+        "qa/final-stills/still-132.0s.png"
+      ]
+    },
+    {
+      "id": "arc",
+      "question": "Clear opening, progression and ending; the last frame holds long enough; the value claim lands by scene 2 and the film survives the delete test (docs/short-form-lessons.md).",
+      "score": 5,
+      "notes": "Strong 7-scene progression: pressing-only question (s1) -> 3 deltoid heads (s2) -> overhead press (s3) -> lower-back arch form fix (s4) -> lateral raise + cable/dumbbell RCT (s5) -> chest-supported rear-delt fly (s6) -> unified blueprint + 3.6 s hold (s7).",
+      "evidence": [
+        "qa/story-review.json",
+        "qa/final-stills/still-0.0s.png",
+        "qa/final-stills/still-164.0s.png"
+      ]
+    },
+    {
+      "id": "hook_and_personality",
+      "question": "The opening is specific, creates a curiosity gap and is backed by a visual event; the narrator, character, camera and sound share one recognisable personality; the payoff keeps the promise and nothing is clickbait or fabricated (rubric: docs/personality-and-hooks.md).",
+      "score": 5,
+      "notes": "Hook A opens on frame 0 with Tibi mid-press and the headline 'Are presses missing 2/3?' (change_first_0.2s: 3.43). Calm, evidence-led Sinew editorial tone runs throughout, backed by 14 verified sources and mid-film re-hooks in s4 and s5.",
+      "evidence": [
+        "qa/story-review.json",
+        "qa/final-stills/still-0.0s.png",
+        "qa/fitness-render-qa/shoulder-training-guide-landscape.json"
+      ]
+    },
+    {
+      "id": "composition_variety",
+      "question": "Composition archetype, subject placement and shot size change where the story changes; no single layout carries the film; the character appears only where it contributes (evidence: studio.py direction, motion-qa direction findings).",
+      "score": 4,
+      "notes": "Alternates between frame-0 hero press, wide 4-station corridor reveal, front/three-quarter seated press, side-profile lumbar arch error fix, standing lateral raise, tilted-bench female Tibi rear-delt fly, and full-frame closing blueprint.",
+      "evidence": [
+        "qa/final-stills/still-9.5s.png",
+        "qa/final-stills/still-74.5s.png",
+        "qa/final-stills/still-132.0s.png",
+        "qa/final-stills/still-164.0s.png"
+      ]
+    },
+    {
+      "id": "camera_and_transitions",
+      "question": "Camera moves are chosen (a push-in on a detail, a track on a mover) and static shots are deliberate; each transition keeps conceptual continuity; none is decoration; no whoosh on educational dissolves.",
+      "score": 4,
+      "notes": "Camera angles serve the biomechanics (side-profile framing in s4 specifically exposes the lower-back arch; elevated 3/4 view in s6 exposes rear-delt horizontal abduction). Deliberate settle on the closing blueprint.",
+      "evidence": [
+        "qa/final-stills/still-9.5s.png",
+        "qa/final-stills/still-74.5s.png",
+        "qa/final-stills/still-132.0s.png"
+      ]
+    },
+    {
+      "id": "mechanism_shown",
+      "question": "Where a mechanism is explained, the process itself is animated state by state, not a labelled picture; motion is meaning, not particles or glow; one scene carries one primary idea.",
+      "score": 5,
+      "notes": "Each deltoid head's line of pull is demonstrated directly through live 3D Tibi execution across vertical pressing, lateral abduction, and horizontal abduction, with active contrast of lumbar hyperextension in s4.",
+      "evidence": [
+        "qa/final-stills/still-24.0s.png",
+        "qa/final-stills/still-50.0s.png",
+        "qa/final-stills/still-74.5s.png",
+        "qa/final-stills/still-104.0s.png",
+        "qa/final-stills/still-132.0s.png"
+      ]
+    },
+    {
+      "id": "ending_and_share",
+      "question": "A memorable takeaway, a callback to the opening where fitting, readable references and credits, a branded end card; the viewer leaves with something worth sending.",
+      "score": 5,
+      "notes": "Closing blueprint directly answers the frame-0 question with a clean 3-angle takeaway, evidence summary, general-education line, and generous Sinew lockup clearance; poster.jpg matches cleanly at 166.467 s.",
+      "evidence": [
+        "qa/final-stills/still-164.0s.png",
+        "poster.jpg",
+        "publish/description.md"
+      ]
+    }
+  ],
+  "verdict": "pass",
+  "pass_rule": "Every criterion scored 1-5 with evidence (frame or contact-sheet paths); all >= 3 and mean >= 3.5."
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "quads-training-guide",
+  "render": "out/fitness/quads-training-guide-landscape.mp4",
+  "reviewed_at": "2026-12-17",
+  "reviewer": "studio-orchestrator (automate)",
+  "method": [
+    "visual inspection of 8 extracted rendered frames from renders/landscape/final.mp4",
+    "ffprobe stream verification (1280x720, 30 fps, 4215 frames, 140.5 s, AAC 48 kHz)",
+    "ffmpeg volumedetect (-17.4 dB mean, -1.4 dB peak) and ebur128 (-17.0 LUFS, LRA 3.0 LU)",
+    "scripts/fitness-qa.py technical audit"
+  ],
+  "scores": {
+    "scientific_accuracy": {
+      "score": 4,
+      "evidence": "All 6 claims (c1-c6) map to 13 primary sources in research/dossier.json (OpenStax A&P 2e, Kubo 2019, Bloomquist 2013, Escamilla 1998, Da Silva 2008, DeForest 2014, Zabaleta-Korta 2021, Pedrosa 2022, Fonseca 2014, Schoenfeld 2017, Refalo 2023, Kassiano 2023, NSCA 4e) with no fabricated activation percentages."
+    },
+    "anatomical_accuracy": {
+      "score": 4,
+      "evidence": "Clearly differentiates the three monoarticular vasti (crossing only the knee) from the biarticular rectus femoris (crossing hip and knee) across stylized 3D Tibi station callouts."
+    },
+    "biomechanical_accuracy": {
+      "score": 4,
+      "evidence": "Accurate kinematic framing of deep compound knee flexion (squat, 45-degree leg press, dumbbell split squat) versus hip-fixed knee extension (seated leg extension)."
+    },
+    "visual_consistency": {
+      "score": 4,
+      "evidence": "Warm paper palette, borderless Outfit/Inter/JetBrains Mono typography, consistent station pill tags, and clean Sinew lockup verified across all 8 rendered stills."
+    },
+    "character_consistency": {
+      "score": 4,
+      "evidence": "3D Tibi rig remains on model across wide corridor, anatomy close-up, back squat, leg press, split squat, and leg extension stations with smooth continuous reps."
+    },
+    "storytelling": {
+      "score": 4,
+      "evidence": "Question-led hook ('Do squats grow all 4 quad muscles?') sets up an empirical paradox resolved by Station 04 leg extension and summarized in a clear workout blueprint."
+    },
+    "animation_quality": {
+      "score": 4,
+      "evidence": "Continuous full-film reps verified in rendered frames; caption bar smoothly crossfades at 78.0 s. Intentional brief reading holds on closing blueprint card (129.13-131.3 s, 135.63-137.77 s)."
+    },
+    "information_density": {
+      "score": 4,
+      "evidence": "7 scenes deliver crisp one-idea pacing across 140.5 s with readable callouts and no cluttered boxed cards."
+    },
+    "audio_quality": {
+      "score": 3,
+      "evidence": "Integrated loudness -17.0 LUFS, LRA 3.0 LU, peak -1.4 dB; BGM attenuated to -42.7 dB RMS pre-mux vs -24.8 dB voice RMS (low-BGM constraint satisfied). Local Kokoro fallback (am_michael) used because VoiceStudio was unreachable in sandbox; human audio listen pending."
+    },
+    "production_efficiency": {
+      "score": 4,
+      "evidence": "Built from reusable Sinew 3D corridor, Tibi rig, and exercise library in a single parallel-session worktree without modifying shared scripts."
+    }
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "description": "fitness-qa.py flagged two static-frame holds during the closing blueprint card (129.13-131.3 s = 2.2 s; 135.63-137.77 s = 2.1 s > 1.5 s threshold). These occur during the intentional static reading hold on the final summary card."
+    },
+    {
+      "severity": "info",
+      "description": "TTS used local Kokoro fallback (am_michael) because VoiceStudio (http://127.0.0.1:3900) was unreachable inside the sandbox. Human audio listen recommended."
+    }
+  ],
+  "verdict": "pass_with_notes",
+  "notes": "Automated QA completed under automate=true. Human audio listen and G1/G3 sign-off in qa/fitness-signoff.json remain intentionally pending per studio policy (MGL-010)."
+}

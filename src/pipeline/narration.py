@@ -68,10 +68,15 @@ def load_voice_presets(spec_path: Path = VOICE_PRESETS_PATH) -> Dict[str, Any]:
 
 def _host_tts_defaults(host_profile_override: Optional[str] = None) -> Dict[str, Any]:
     pipeline_dir = str(Path(__file__).resolve().parent)
-    if pipeline_dir not in sys.path:
-        sys.path.insert(0, pipeline_dir)
+    added_pipeline_dir = False
     try:
-        import hostprofile
+        try:
+            from . import hostprofile
+        except ImportError:
+            if pipeline_dir not in sys.path:
+                sys.path.insert(0, pipeline_dir)
+                added_pipeline_dir = True
+            import hostprofile
         return hostprofile.default_tts_config(host_profile_override)
     except Exception:
         return {
@@ -88,6 +93,10 @@ def _host_tts_defaults(host_profile_override: Optional[str] = None) -> Dict[str,
             "fallback_voice": DEFAULT_VOICE,
             "sample_rate": 24000,
         }
+    finally:
+        # Remove src/pipeline from sys.path so src/pipeline/segments.py never shadows PyPI `segments` (kokoro/misaki).
+        if added_pipeline_dir:
+            sys.path[:] = [p for p in sys.path if p != pipeline_dir]
 
 
 def load_scenes(pdir: Path) -> List[Dict[str, Any]]:

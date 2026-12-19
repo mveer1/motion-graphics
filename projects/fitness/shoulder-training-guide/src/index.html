@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How Shoulder Workouts Actually Work</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew 3D mid-form, landscape (1280x720). Fonts named literally for HyperFrames: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+    .hf-preload-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="166.5">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * How Shoulder Workouts Actually Work (mid-form, landscape, 1280x720 @ 30fps).
+ * Claims: research/dossier.json (OpenStax A&P 2e 11.5; Saeterbakken & Fimland 2013;
+ * Campos 2020; Dicus 2018; Blazkiewicz 2022; Andersen 2012; Larsen 2025; Coratella 2020;
+ * Schoenfeld 2013; Franke 2015; Schoenfeld 2017; Refalo 2023; Kassiano 2023; NSCA 4e).
+ * Borderless scene typography per MGL-012.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES || {
+    speech_end: 150.0, duration: 154.0,
+    s1: 0, s1_end: 12, s1_mid: 5.5,
+    s2: 12.4, s2_end: 35, s2_front: 18, s2_side: 22, s2_rear: 26, s2_three: 30,
+    s3: 35.4, s3_end: 58, s3_emg: 40, s3_seat: 47, s3_vert: 53,
+    s4: 58.4, s4_end: 79, s4_arch: 63, s4_incline: 68, s4_ribs: 73,
+    s5: 79.4, s5_end: 103, s5_debate: 85, s5_trial: 90, s5_cue: 97,
+    s6: 103.4, s6_end: 125, s6_rows: 109, s6_grip: 114, s6_sweep: 119,
+    s7: 125.4, s7_end: 150, s7_meta: 132, s7_close: 143
+  };
+  var END = C.speech_end, D = C.duration;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var W = 1280, H = 720;
+  var stage = T3.stage(document.getElementById('gl'), { width: W, height: H, grid: false });
+  stage.camera.far = 80000;
+  stage.camera.updateProjectionMatrix();
+  var scRoot = stage.scene || (stage.world && stage.world.parent);
+  if (scRoot && scRoot.isScene) scRoot.fog = new THREE.Fog(0xF6F3EC, 11500, 26000);
+  var m = T3.motion();
+
+  // Register project-local 3D Chest-Supported Rear-Delt Fly rig on T3.exercises
+  if (!T3.exercises['rear-delt-fly']) {
+    var EQ = T3.equipment;
+    function sym(o) { var r = {}; for (var k in o) { r[k + 'L'] = o[k]; r[k + 'R'] = o[k]; } return r; }
+    function merge() { var r = {}; for (var i = 0; i < arguments.length; i++) { var a = arguments[i] || {}; for (var k in a) r[k] = a[k]; } return r; }
+    function pref(p, o) { if (!p) return o; var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+    T3.exercises['rear-delt-fly'] = {
+      id: 'rear-delt-fly',
+      name: 'Chest-supported rear-delt fly',
+      knowledge: 'rear-delt-fly',
+      period: 3.4,
+      rhythm: { down: [0.04, 0.44], up: [0.54, 0.92], downEase: 'power1.inOut', upEase: 'sine.inOut' },
+      acts: { 'delt-rear': 3, trap: 2, 'delt-side': 1 },
+      peaks: { 'delt-rear': 1.0, trap: 0.65, 'delt-side': 0.45 },
+      camera: { target: { tx: 0, ty: 420, tz: 0 }, dist: 2400, fov: 26 },
+      shots: { back: { az: 160, el: 22 }, side: { az: 90, el: 14 }, three: { az: 138, el: 24 } },
+      build: function (st, fig, mo, o) {
+        o = o || {};
+        var p = fig.id ? fig.id + '.' : '', at = o.at || 0, reps = o.reps || 3, per = o.period || 3.4;
+        var x0 = o.x || 0, z0 = o.z || 0;
+        var dbs = [EQ.dumbbell(0.72), EQ.dumbbell(0.72)];
+        fig.hold('L', dbs[0]); fig.hold('R', dbs[1]);
+        fig.roles(T3.exercises['rear-delt-fly'].acts);
+
+        // Clean incline chest-support bench beneath Tibi's torso
+        var benchGroup = new THREE.Group();
+        benchGroup.position.set(x0, 0, z0);
+        var padMat = new THREE.MeshStandardMaterial({ color: 0x353A4A, roughness: 0.72, metalness: 0.08 });
+        var frameMat = new THREE.MeshStandardMaterial({ color: 0x6D7486, roughness: 0.45, metalness: 0.35 });
+        var pad = new THREE.Mesh(new THREE.BoxGeometry(102, 26, 360), padMat);
+        pad.position.set(0, 325, 118);
+        pad.rotation.x = -0.64;
+        benchGroup.add(pad);
+        var post1 = new THREE.Mesh(new THREE.BoxGeometry(34, 360, 34), frameMat);
+        post1.position.set(0, 180, 202);
+        benchGroup.add(post1);
+        var post2 = new THREE.Mesh(new THREE.BoxGeometry(34, 240, 34), frameMat);
+        post2.position.set(0, 112, 24);
+        benchGroup.add(post2);
+        var rail = new THREE.Mesh(new THREE.BoxGeometry(140, 18, 320), frameMat);
+        rail.position.set(0, 9, 130);
+        benchGroup.add(rail);
+        st.world.add(benchGroup);
+
+        var stance = {
+          fxL: x0 + 54, fzL: z0 - 95, fyawL: 8,
+          fxR: x0 - 54, fzR: z0 - 95, fyawR: -8,
+          x: x0, y: 342, z: z0 - 15,
+          lean: 48, neckF: -18, headF: -10,
+          gazL: 1, gazR: 1
+        };
+        var low = sym({ sh: 40, pl: 56, el: 20, wr: 0 });
+        var high = sym({ sh: 86, pl: -18, el: 22, wr: 0 });
+        mo.base(pref(p, merge(stance, low)));
+        mo.cycle(at, per, reps, [
+          { at: 0.04, v: null },
+          { at: 0.44, v: pref(p, high), ease: 'power1.inOut' },
+          { at: 0.54, v: null },
+          { at: 0.92, v: pref(p, low), ease: 'sine.inOut' },
+          { at: 1.0, v: null }
+        ]);
+        T3.envelope(mo, p, T3.exercises['rear-delt-fly'].peaks, at, per, reps);
+        fig.pose = function (s) { return pref(p, merge(stance, {
+          shL: low.shL + (high.shL - low.shL) * s, shR: low.shR + (high.shR - low.shR) * s,
+          plL: low.plL + (high.plL - low.plL) * s, plR: low.plR + (high.plR - low.plR) * s,
+          elL: low.elL + (high.elL - low.elL) * s, elR: low.elR + (high.elR - low.elR) * s,
+          wrL: 0, wrR: 0
+        })); };
+        return { bench: benchGroup };
+      }
+    };
+  }
+
+  // Four 3D stations along one continuous Sinew corridor (1500 units apart on z)
+  // 0: Seated Overhead Press | 1: Overhead Press Arch (Form Fix) | 2: Lateral Raise | 3: Rear-Delt Fly
+  var Z = [0, -1500, -3000, -4500];
+  var INK = '#1B1D29', INK2 = '#4A4E60', BLUE = '#2F56E0', CORAL = '#E24E42', GOLD = '#D98218', EMERALD = '#12A36E';
+
+  // ------------------------------------------------------------------ corridor environment (warm paper wall + subtle radial grids)
+  function canvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+  var floorTex = canvasTex(512, 512, function (x, w, h) {
+    x.strokeStyle = 'rgba(80,70,50,0.18)'; x.lineWidth = 2;
+    for (var i = 0; i <= 10; i++) {
+      var q = i * w / 10;
+      x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+      x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+    }
+    x.globalCompositeOperation = 'destination-in';
+    var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+    rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.75)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+  });
+  var wall = new THREE.Mesh(new THREE.PlaneGeometry(80000, 8000), new THREE.MeshBasicMaterial({ color: 0xEDE6D6 }));
+  wall.rotation.y = Math.PI / 2; wall.position.set(-880, 1900, -2250); stage.world.add(wall);
+  var base = new THREE.Mesh(new THREE.BoxGeometry(14, 56, 80000), new THREE.MeshBasicMaterial({ color: 0xD9D0BC }));
+  base.position.set(-873, 28, -2250); stage.world.add(base);
+  var NUMCOL = [BLUE, GOLD, EMERALD, CORAL];
+  Z.forEach(function (z, i) {
+    var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+    fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+    var tex = canvasTex(256, 256, function (x, w, h) {
+      x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.22;
+      x.font = '800 220px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('0' + (i + 1), w / 2, h / 2 + 6);
+    });
+    var num = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    num.rotation.y = Math.PI / 2; num.position.set(-860, 520, z); stage.world.add(num);
+    stage.blob(540, 340, 0, z, 0);
+  });
+
+  // ------------------------------------------------------------------ 4 real 3D Tibi stations
+  // Station 0: Seated Dumbbell Overhead Press (z = 0) — stars in s1 hook, s2 anatomy orbit, s3 press, s7 close
+  var st0 = T3.scene(stage, 'overhead-press', { figId: 'a', gender: 'm', motion: m, z: Z[0], at: -0.95, reps: 5, period: 3.4 });
+  T3.envelope(m, 'a.', { 'delt-front': 0.95, triceps: 0.55, 'delt-side': 0.35 }, -0.95, 3.4, 2);
+  // s2 anatomy highlights: cycle front -> side -> rear on Station 0 while camera orbits
+  T3.reps(m, C.s2 + 0.3, 3.6, 6, st0.fig.pose, T3.exercises['overhead-press'].rhythm);
+  T3.envelope(m, 'a.', { 'delt-front': 1.0, 'delt-side': 0.2, 'delt-rear': 0.1 }, C.s2_front - 0.5, 3.6, 2);
+  T3.envelope(m, 'a.', { 'delt-front': 0.25, 'delt-side': 1.0, 'delt-rear': 0.2 }, C.s2_side - 0.5, 3.6, 2);
+  T3.envelope(m, 'a.', { 'delt-front': 0.15, 'delt-side': 0.25, 'delt-rear': 1.0 }, C.s2_rear - 0.5, 3.6, 2);
+  // s3 Overhead Press
+  T3.reps(m, C.s3 + 0.2, 3.4, 7, st0.fig.pose, T3.exercises['overhead-press'].rhythm);
+  T3.envelope(m, 'a.', T3.exercises['overhead-press'].peaks, C.s3 + 0.2, 3.4, 7);
+  // s7 Closing corridor
+  T3.reps(m, C.s7 - 0.5, 3.4, 9, st0.fig.pose, T3.exercises['overhead-press'].rhythm);
+  T3.envelope(m, 'a.', T3.exercises['overhead-press'].peaks, C.s7 - 0.5, 3.4, 9);
+
+  // Station 1: Overhead Press — Lower-Back Arch Error (z = -1500) — stars in s4 form fix
+  var st1 = T3.scene(stage, 'overhead-press-arch', { figId: 'b', gender: 'f', motion: m, z: Z[1], at: 0.6, reps: 3, period: 3.4 });
+  T3.reps(m, C.s4 + 0.2, 3.4, 6, st1.fig.pose, T3.exercises['overhead-press-arch'].rhythm);
+  T3.envelope(m, 'b.', T3.exercises['overhead-press-arch'].peaks, C.s4 + 0.2, 3.4, 6);
+  T3.reps(m, C.s7 - 0.4, 3.4, 9, st1.fig.pose, T3.exercises['overhead-press-arch'].rhythm);
+  T3.envelope(m, 'b.', T3.exercises['overhead-press-arch'].peaks, C.s7 - 0.4, 3.4, 9);
+
+  // Station 2: Dumbbell Lateral Raise (z = -3000) — stars in s5 lateral abduction
+  var st2 = T3.scene(stage, 'raise', { figId: 'c', gender: 'm', motion: m, z: Z[2], at: 0.8, reps: 3, period: 3.4 });
+  m.base({ 'c.z': Z[2], 'c.fzL': Z[2], 'c.fzR': Z[2] });
+  var raiseRhythm = { down: [0.04, 0.46], up: [0.54, 0.92], downEase: 'power1.inOut', upEase: 'sine.inOut' };
+  if (st2.fig.pose) {
+    T3.reps(m, C.s5 + 0.2, 3.4, 7, st2.fig.pose, raiseRhythm);
+    T3.reps(m, C.s7 - 0.3, 3.4, 9, st2.fig.pose, raiseRhythm);
+  } else {
+    // X3.raise uses m.cycle directly; schedule s5 and s7 reps cleanly on m.cycle
+    var lowR = { 'c.shL': 5, 'c.shR': 5, 'c.plL': 22, 'c.plR': 22, 'c.elL': 14, 'c.elR': 14, 'c.wrL': 0, 'c.wrR': 0, 'c.lean': 0 };
+    var highR = { 'c.shL': 88, 'c.shR': 88, 'c.plL': 14, 'c.plR': 14, 'c.elL': 16, 'c.elR': 16, 'c.wrL': -6, 'c.wrR': -6, 'c.lean': 3 };
+    m.cycle(C.s5 + 0.2, 3.4, 7, [
+      { at: 0.04, v: null }, { at: 0.46, v: highR, ease: 'power1.inOut' },
+      { at: 0.54, v: null }, { at: 0.92, v: lowR, ease: 'sine.inOut' }, { at: 1.0, v: null }
+    ]);
+    m.cycle(C.s7 - 0.3, 3.4, 9, [
+      { at: 0.04, v: null }, { at: 0.46, v: highR, ease: 'power1.inOut' },
+      { at: 0.54, v: null }, { at: 0.92, v: lowR, ease: 'sine.inOut' }, { at: 1.0, v: null }
+    ]);
+  }
+  T3.envelope(m, 'c.', { 'delt-side': 1.0, trap: 0.65, 'delt-front': 0.35, serratus: 0.35 }, C.s5 + 0.2, 3.4, 7);
+  T3.envelope(m, 'c.', { 'delt-side': 1.0, trap: 0.65, 'delt-front': 0.35, serratus: 0.35 }, C.s7 - 0.3, 3.4, 9);
+
+  // Station 3: Chest-Supported Rear-Delt Fly (z = -4500) — stars in s6 horizontal abduction
+  var st3 = T3.scene(stage, 'rear-delt-fly', { figId: 'd', gender: 'f', motion: m, z: Z[3], at: 0.4, reps: 3, period: 3.4 });
+  T3.reps(m, C.s6 + 0.2, 3.4, 7, st3.fig.pose, T3.exercises['rear-delt-fly'].rhythm);
+  T3.envelope(m, 'd.', T3.exercises['rear-delt-fly'].peaks, C.s6 + 0.2, 3.4, 7);
+  T3.reps(m, C.s7 - 0.2, 3.4, 9, st3.fig.pose, T3.exercises['rear-delt-fly'].rhythm);
+  T3.envelope(m, 'd.', T3.exercises['rear-delt-fly'].peaks, C.s7 - 0.2, 3.4, 9);
+
+  var figs = [st0.fig, st1.fig, st2.fig, st3.fig];
+
+  // ------------------------------------------------------------------ camera choreography: continuous 3D corridor travel
+  // Perpendicular screen-left target shift keeps Tibi cleanly in the right two-thirds at EVERY azimuth (leaving left 460px open for text).
+  function camSt(k, o) {
+    o = o || {};
+    var baseTy = [465, 465, 425, 345][k];
+    var baseDist = [2650, 2550, 2600, 2250][k];
+    var az = o.az !== undefined ? o.az : 36;
+    var shift = o.shift !== undefined ? o.shift : 240;
+    var rad = az * Math.PI / 180;
+    var tx = o.tx !== undefined ? o.tx : (-shift * Math.cos(rad));
+    var tz = o.tz !== undefined ? o.tz : (Z[k] + shift * Math.sin(rad));
+    return {
+      az: az,
+      el: o.el !== undefined ? o.el : 12,
+      dist: o.dist !== undefined ? o.dist : baseDist,
+      tx: tx,
+      ty: o.ty !== undefined ? o.ty : baseTy,
+      tz: tz,
+      fov: o.fov !== undefined ? o.fov : 26
+    };
+  }
+
+  // s1 Hook: open on Seated Overhead Press from front three-quarter (frame 0 live motion & visible headline!), then crane back over all 4 stations
+  FX.camera(m, camSt(0, { az: 28, el: 11, dist: 2550, ty: 465, shift: 260 }));
+  FX.shot(m, 0.2, Math.max(2.0, C.s1_mid - 0.4), camSt(0, { az: 44, el: 12, dist: 2650, ty: 460, shift: 260 }), 'sine.inOut');
+  FX.shot(m, C.s1_mid, Math.max(2.5, C.s1_end - C.s1_mid - 0.2), { az: 64, el: 18, dist: 8550, tx: 0, ty: 440, tz: -2350, fov: 26 }, 'power2.inOut');
+
+  // s2 Three-Head Deltoid Anatomy: close orbit around Station 0 (front -> side -> rear three-quarter)
+  FX.shot(m, C.s1_end - 0.2, 1.3, camSt(0, { az: 24, el: 13, dist: 2050, ty: 560, shift: 210 }), 'power3.inOut');
+  FX.shot(m, C.s2_front - 0.4, 3.8, camSt(0, { az: 36, el: 13, dist: 1980, ty: 565, shift: 210 }), 'sine.inOut');
+  FX.shot(m, C.s2_side - 0.4, 3.4, camSt(0, { az: 88, el: 14, dist: 1980, ty: 565, shift: 210 }), 'power2.inOut');
+  FX.shot(m, C.s2_rear - 0.4, 3.4, camSt(0, { az: 148, el: 16, dist: 2020, ty: 565, shift: 210 }), 'power2.inOut');
+  FX.shot(m, C.s2_three - 0.3, Math.max(2.0, C.s2_end - C.s2_three), camSt(0, { az: 46, el: 13, dist: 2450, ty: 500, shift: 245 }), 'sine.inOut');
+
+  // s3 Station 1 — Seated Dumbbell Overhead Press (z = 0)
+  FX.shot(m, C.s2_end, 1.2, camSt(0, { az: 18, el: 10, dist: 2680, ty: 475, shift: 265 }), 'power2.inOut');
+  FX.shot(m, C.s3_emg, 5.5, camSt(0, { az: 42, el: 12, dist: 2520, ty: 485, shift: 250 }), 'sine.inOut');
+  FX.shot(m, C.s3_seat, 5.5, camSt(0, { az: 14, el: 9, dist: 2620, ty: 480, shift: 260 }), 'power2.inOut');
+  FX.shot(m, C.s3_vert, Math.max(2.0, C.s3_end - C.s3_vert), camSt(0, { az: 34, el: 11, dist: 2580, ty: 480, shift: 255 }), 'sine.inOut');
+
+  // s4 Station 2 — Form Fix: Lower-Back Arch (z = -1500), crisp side profile!
+  FX.shot(m, C.s3_end, 1.2, camSt(1, { az: 86, el: 8, dist: 2520, ty: 470, shift: 255 }), 'power2.inOut');
+  FX.shot(m, C.s4_arch, 4.8, camSt(1, { az: 94, el: 7, dist: 2320, ty: 475, shift: 235 }), 'sine.inOut');
+  FX.shot(m, C.s4_incline, 4.8, camSt(1, { az: 78, el: 9, dist: 2420, ty: 475, shift: 245 }), 'power2.inOut');
+  FX.shot(m, C.s4_ribs, Math.max(2.0, C.s4_end - C.s4_ribs), camSt(1, { az: 62, el: 11, dist: 2520, ty: 475, shift: 255 }), 'sine.inOut');
+
+  // s5 Station 3 — Dumbbell Lateral Raise (z = -3000)
+  FX.shot(m, C.s4_end, 1.2, camSt(2, { az: 30, el: 9, dist: 2680, ty: 420, shift: 270 }), 'power2.inOut');
+  FX.shot(m, C.s5_debate, 4.8, camSt(2, { az: 42, el: 11, dist: 2500, ty: 430, shift: 255 }), 'sine.inOut');
+  FX.shot(m, C.s5_trial, 6.0, camSt(2, { az: 26, el: 9, dist: 2620, ty: 425, shift: 265 }), 'power2.inOut');
+  FX.shot(m, C.s5_cue, Math.max(2.0, C.s5_end - C.s5_cue), camSt(2, { az: 36, el: 11, dist: 2550, ty: 425, shift: 260 }), 'sine.inOut');
+
+  // s6 Station 4 — Chest-Supported Rear-Delt Fly (z = -4500), elevated rear three-quarter
+  FX.shot(m, C.s5_end, 1.2, camSt(3, { az: 144, el: 22, dist: 2280, ty: 355, shift: 235 }), 'power2.inOut');
+  FX.shot(m, C.s6_rows, 4.8, camSt(3, { az: 164, el: 24, dist: 2150, ty: 360, shift: 225 }), 'sine.inOut');
+  FX.shot(m, C.s6_grip, 5.0, camSt(3, { az: 122, el: 20, dist: 2220, ty: 355, shift: 230 }), 'power2.inOut');
+  FX.shot(m, C.s6_sweep, Math.max(2.0, C.s6_end - C.s6_sweep), camSt(3, { az: 150, el: 26, dist: 2240, ty: 355, shift: 230 }), 'sine.inOut');
+
+  // s7 Closing: crane pull-back over all 4 moving stations, settling gently into the borderless blueprint end screen
+  FX.shot(m, C.s6_end, 2.4, { az: 66, el: 18, dist: 8650, tx: 0, ty: 440, tz: -2350, fov: 26 }, 'power2.inOut');
+  FX.shot(m, C.s7_meta, Math.max(4.0, D - C.s7_meta), { az: 60, el: 22, dist: 8950, tx: 0, ty: 460, tz: -2350, fov: 26 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ borderless SVG typography overlay (MGL-012)
+  var ov = FX.overlay(root, { width: W, height: H });
+  var ui = S.svg('g', {}, ov);
+
+  function text(parent, x, y, str, o) {
+    o = o || {};
+    var e = S.svg('text', {
+      x: x, y: y,
+      'text-anchor': o.anchor || 'start',
+      'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+      'font-weight': o.weight || 700,
+      'font-size': o.size || 22,
+      fill: o.fill || INK,
+      'letter-spacing': o.ls || 0
+    }, parent);
+    e.textContent = str;
+    return e;
+  }
+  function inout(g, a, b, d) {
+    tl.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d || 0.4, ease: 'power2.out', immediateRender: true }, a);
+    tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in', immediateRender: false }, b);
+  }
+  // Subtle left-side warm paper wash so borderless text always stays ultra-legible over any camera angle
+  var defs = S.svg('defs', {}, ov);
+  var lg = S.svg('linearGradient', { id: 'paperFade', x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, defs);
+  S.svg('stop', { offset: '0%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.94' }, lg);
+  S.svg('stop', { offset: '72%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.76' }, lg);
+  S.svg('stop', { offset: '100%', 'stop-color': '#F6F3EC', 'stop-opacity': '0' }, lg);
+  var leftWash = S.svg('rect', { x: 0, y: 0, width: 530, height: H, fill: 'url(#paperFade)' }, ui);
+
+  function stationBlock(cfg) {
+    var g = S.svg('g', { opacity: 0 }, ui);
+    var x = 64, y = 76;
+    S.svg('rect', { x: x, y: y - 16, width: 5, height: 112, rx: 2.5, fill: cfg.color }, g);
+    text(g, x + 22, y + 2, cfg.kicker, { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: cfg.color, ls: 1.8 });
+    text(g, x + 22, y + 48, cfg.title1, { size: 40, weight: 800, fill: INK });
+    if (cfg.title2) text(g, x + 22, y + 90, cfg.title2, { size: 40, weight: 800, fill: cfg.color });
+    var cy = cfg.title2 ? y + 144 : y + 114;
+    cfg.cues.forEach(function (c) {
+      var cg = S.svg('g', { opacity: 0 }, g);
+      S.svg('circle', { cx: x + 28, cy: cy - 7, r: 4.5, fill: c.color || cfg.color }, cg);
+      text(cg, x + 44, cy, c.main, { font: "'Inter', sans-serif", size: 19.5, weight: 700, fill: INK });
+      if (c.sub) text(cg, x + 44, cy + 24, c.sub, { font: "'Inter', sans-serif", size: 15, weight: 500, fill: INK2 });
+      tl.fromTo(cg, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.42, ease: 'power2.out', immediateRender: true }, c.at);
+      cy += c.sub ? 64 : 46;
+    });
+    var cit = S.svg('g', { opacity: 0 }, g);
+    text(cit, x + 22, cy + 14, cfg.grade.toUpperCase() + '  ·  ' + cfg.cite, { font: "'JetBrains Mono', monospace", size: 12.5, weight: 600, fill: INK2 });
+    tl.fromTo(cit, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, cfg.citeAt);
+    inout(g, cfg.start, cfg.end, 0.4);
+  }
+
+  // ---- s1 Hook (Question-led, MGL-001)
+  var hook1 = S.svg('g', { opacity: 1 }, ui);
+  S.svg('rect', { x: 64, y: 66, width: 5, height: 196, rx: 2.5, fill: BLUE }, hook1);
+  text(hook1, 86, 86, 'SINEW  ·  SHOULDER WORKOUTS', { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: BLUE, ls: 2 });
+  text(hook1, 86, 148, 'Are presses', { size: 52, weight: 800, fill: INK });
+  text(hook1, 86, 206, 'missing 2/3?', { size: 52, weight: 800, fill: CORAL });
+  text(hook1, 86, 246, 'Front, side & rear deltoid biomechanics', { font: "'Inter', sans-serif", size: 18, weight: 600, fill: INK2 });
+  tl.set(hook1, { opacity: 1, y: 0 }, 0);
+  tl.fromTo(hook1, { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in', immediateRender: false }, C.s1_mid - 0.15);
+
+  var hook2 = S.svg('g', { opacity: 0 }, ui);
+  text(hook2, 640, 96, 'Pressing hits the front — what about side & rear?', { anchor: 'middle', size: 36, weight: 800, fill: INK });
+  text(hook2, 640, 134, '3 deltoid heads · 3 clean lines of pull', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 600, fill: INK2 });
+  inout(hook2, C.s1_mid, C.s1_end - 0.1, 0.4);
+
+  // ---- s2 Three-Head Deltoid Anatomy
+  stationBlock({
+    kicker: 'DELTOID ANATOMY · 3 HEADS',
+    title1: 'A three-part fan',
+    title2: 'around one joint',
+    color: CORAL,
+    start: C.s2, end: C.s2_end - 0.1,
+    cues: [
+      { at: C.s2_front - 0.3, color: BLUE, main: 'Front (anterior) fibres', sub: 'Raise and press your arm forward & overhead' },
+      { at: C.s2_side - 0.3, color: EMERALD, main: 'Side (lateral) fibres', sub: 'Lift the arm out wide for shoulder width' },
+      { at: C.s2_rear - 0.3, color: CORAL, main: 'Rear (posterior) fibres', sub: 'Pull your arm back horizontally' }
+    ],
+    grade: 'established', cite: 'OpenStax A&P 2e §11.5', citeAt: C.s2_three
+  });
+
+  // ---- s3 Station 1: Seated Dumbbell Overhead Press
+  stationBlock({
+    kicker: '01 / 04  ·  VERTICAL PRESS',
+    title1: 'Seated dumbbell',
+    title2: 'overhead press',
+    color: BLUE,
+    start: C.s3, end: C.s3_end - 0.1,
+    cues: [
+      { at: C.s3_emg - 0.3, color: CORAL, main: 'Front & side delts + triceps', sub: 'Plus serratus anterior rotating the scapula' },
+      { at: C.s3_seat - 0.3, color: BLUE, main: 'Seated support stabilizes torso', sub: 'Allows heavier load vs standing balance limit' },
+      { at: C.s3_vert - 0.3, color: EMERALD, main: 'Forearms vertical, press straight up', sub: 'Track each dumbbell directly over its shoulder' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Saeterbakken 2013 · Campos 2020 · Andersen 2012', citeAt: C.s3_vert + 0.5
+  });
+
+  // ---- s4 Station 2: Form Fix — Lower-Back Arch
+  stationBlock({
+    kicker: '02 / 04  ·  FORM CHECK',
+    title1: 'Stop the',
+    title2: 'lower-back arch',
+    color: GOLD,
+    start: C.s4, end: C.s4_end - 0.1,
+    cues: [
+      { at: C.s4_arch - 0.3, color: CORAL, main: 'Flaring ribs arches the spine', sub: 'Common drift when dumbbells get too heavy' },
+      { at: C.s4_incline - 0.3, color: GOLD, main: 'Turns overhead into incline press', sub: 'Shifts load forward off the vertical line' },
+      { at: C.s4_ribs - 0.3, color: EMERALD, main: 'Fix: stack ribs down against pad', sub: 'Lower to shoulder height · keep path vertical' }
+    ],
+    grade: 'established coaching', cite: 'NSCA Essentials 4e · Blazkiewicz 2022', citeAt: C.s4_ribs + 0.5
+  });
+
+  // ---- s5 Station 3: Dumbbell Lateral Raise
+  stationBlock({
+    kicker: '03 / 04  ·  LATERAL ABDUCTION',
+    title1: 'Dumbbell',
+    title2: 'lateral raise',
+    color: EMERALD,
+    start: C.s5, end: C.s5_end - 0.1,
+    cues: [
+      { at: C.s5_debate - 0.3, color: BLUE, main: 'Dumbbells vs cables for width?', sub: 'Direct abduction loads the lateral deltoid' },
+      { at: C.s5_trial - 0.3, color: EMERALD, main: '8-week trial (n=24): similar growth', sub: 'Dumbbells ≈ cables when ROM is matched' },
+      { at: C.s5_cue - 0.3, color: CORAL, main: 'Soft elbow · thumbs neutral forward', sub: 'Raise smoothly to shoulder height — no shrug' }
+    ],
+    grade: 'moderate (RCT + EMG)', cite: 'Larsen 2025 · Coratella 2020', citeAt: C.s5_cue + 0.5
+  });
+
+  // ---- s6 Station 4: Chest-Supported Rear-Delt Fly
+  stationBlock({
+    kicker: '04 / 04  ·  HORIZONTAL ABDUCTION',
+    title1: 'Chest-supported',
+    title2: 'rear-delt fly',
+    color: CORAL,
+    start: C.s6, end: C.s6_end - 0.1,
+    cues: [
+      { at: C.s6_rows - 0.3, color: CORAL, main: 'Stronger rear-delt EMG than rows', sub: 'Targets the head most lifters leave behind' },
+      { at: C.s6_grip - 0.3, color: BLUE, main: 'Neutral grip > palms-down grip', sub: 'Higher posterior deltoid & infraspinatus activity' },
+      { at: C.s6_sweep - 0.3, color: EMERALD, main: 'Brace chest · sweep elbows wide', sub: 'Pull the weights apart & lower slowly' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Schoenfeld 2013 · Franke 2015', citeAt: C.s6_sweep + 0.5
+  });
+
+  // ---- Floating 3D pins anchored directly to Tibi's anatomy
+  var frontPin = FX.pin(ov, { text: 'Front delt: presses forward & up', color: BLUE, dx: 44, dy: -26, size: 18 });
+  var sidePin = FX.pin(ov, { text: 'Side delt: lifts arm wide', color: EMERALD, dx: 44, dy: -24, size: 18 });
+  var rearPin = FX.pin(ov, { text: 'Rear delt: pulls arm back', color: CORAL, dx: 44, dy: -24, size: 18 });
+  var pressPin = FX.pin(ov, { text: 'Forearms vertical · press up', color: BLUE, dx: 28, dy: -40, size: 17 });
+  var archPin = FX.pin(ov, { text: 'Avoid lumbar arch · ribs down', color: GOLD, dx: 44, dy: 12, size: 18 });
+  var latRaisePin = FX.pin(ov, { text: 'Thumbs neutral · shoulder height', color: EMERALD, dx: 44, dy: -36, size: 18 });
+  var flyPin = FX.pin(ov, { text: 'Sweep elbows wide · neutral grip', color: CORAL, dx: 44, dy: -38, size: 18 });
+  var corrTags = [
+    FX.pin(ov, { text: '01 Overhead press', color: BLUE, center: true, dy: -16, size: 17 }),
+    FX.pin(ov, { text: '02 Arch form fix', color: GOLD, center: true, dy: -16, size: 17 }),
+    FX.pin(ov, { text: '03 Lateral raise', color: EMERALD, center: true, dy: -16, size: 17 }),
+    FX.pin(ov, { text: '04 Rear-delt fly', color: CORAL, center: true, dy: -16, size: 17 })
+  ];
+
+  // ---- s7 Closing Blueprint (borderless warm paper resolve over corridor)
+  var endBg = S.svg('rect', { x: 0, y: 0, width: W, height: H, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.7, immediateRender: true }, C.s7_meta - 0.2);
+
+  var bp = S.svg('g', { opacity: 0 }, ui);
+  text(bp, 640, 96, 'YOUR SHOULDER WORKOUT BLUEPRINT', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 16, weight: 700, fill: BLUE, ls: 2.2 });
+  text(bp, 640, 144, 'Three angles. Clean form. Close to failure.', { anchor: 'middle', size: 38, weight: 800, fill: INK });
+
+  var bpRows = [
+    { at: C.s7_meta + 0.3, col: BLUE, tag: '01 · VERTICAL PRESS', text: 'Seated Dumbbell Overhead Press · ribs stacked, vertical path' },
+    { at: C.s7_meta + 2.2, col: EMERALD, tag: '02 · LATERAL ABDUCTION', text: 'Dumbbell or Cable Lateral Raise · matched ROM, neutral thumb' },
+    { at: C.s7_meta + 4.4, col: CORAL, tag: '03 · HORIZONTAL ABDUCTION', text: 'Chest-Supported Rear-Delt Fly · neutral grip, wide elbow sweep' }
+  ];
+  bpRows.forEach(function (r, idx) {
+    var ry = 216 + idx * 80;
+    var rg = S.svg('g', { opacity: 0 }, bp);
+    S.svg('rect', { x: 165, y: ry - 24, width: 6, height: 50, rx: 3, fill: r.col }, rg);
+    text(rg, 191, ry - 4, r.tag, { font: "'JetBrains Mono', monospace", size: 13.5, weight: 700, fill: r.col, ls: 1.6 });
+    text(rg, 191, ry + 23, r.text, { font: "'Outfit', 'Inter', sans-serif", size: 24, weight: 700, fill: INK });
+    tl.fromTo(rg, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power2.out', immediateRender: true }, r.at);
+  });
+
+  var foot = S.svg('g', { opacity: 0 }, bp);
+  text(foot, 640, 468, 'strong / moderate  ·  Schoenfeld 2017 · Refalo 2023 · Kassiano 2023 · Larsen 2025 · Saeterbakken 2013 · Schoenfeld 2013', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 12, weight: 600, fill: INK2 });
+  text(foot, 640, 496, 'General education about exercise biomechanics, not individual medical advice.', { anchor: 'middle', font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
+  tl.fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, C.s7_close);
+
+  var logo = S.svg('g', { opacity: 0 }, bp);
+  G.logo(logo, { variant: 'lockup', size: 26, x: 556, y: 582 });
+  tl.fromTo(logo, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_close + 0.8);
+
+  tl.fromTo(bp, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_meta);
+  // Keep gentle motion alive through the final hold (MGL-004 / MGL-006)
+  tl.fromTo(bp, { y: 0 }, { y: -8, duration: Math.max(4.0, D - C.s7_meta), ease: 'none', immediateRender: false }, C.s7_meta + 0.5);
+
+  // Fade left wash out during wide corridor shots and end screen
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, C.s1_mid - 0.2);
+  tl.fromTo(leftWash, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, C.s2 - 0.1);
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.5, immediateRender: false }, C.s6_end);
+
+  // ------------------------------------------------------------------ per-frame 3D binding & pins
+  function pr(v) { return stage.project(v); }
+  function headPt(fig, up) { var h = fig.world('head'); return pr(new THREE.Vector3(h.x, h.y + (up || 120), h.z)); }
+  function chestPt(fig, dy) { var c = fig.world('chest'); return pr(new THREE.Vector3(c.x, c.y + (dy || 0), c.z)); }
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+    figs.forEach(function (fg, k) {
+      var vis = wide || Math.abs(tz - Z[k]) < 920;
+      fg.setVisible(vis);
+      if (k === 3 && st3.end && st3.end.bench) st3.end.bench.visible = vis;
+    });
+
+    // Wide corridor station tags in s1 pull-back and s7 pull-back
+    var showWide1 = t > C.s1_mid + 0.5 && t < C.s1_end - 0.15;
+    var showWide7 = t > C.s7 + 0.3 && t < C.s7_meta + 0.2;
+    corrTags.forEach(function (pn, k) {
+      var a = 0;
+      if (showWide1) a = FX.win(t, C.s1_mid + 0.6 + k * 0.18, C.s1_end - 0.15, 0.25, 0.25);
+      else if (showWide7) a = FX.win(t, C.s7 + 0.3 + k * 0.18, C.s7_meta + 0.2, 0.25, 0.35);
+      pn.set(headPt(figs[k], 140), a);
+    });
+
+    // Anatomy & technique pins anchored directly to 3D Tibi's bones
+    frontPin.set(chestPt(st0.fig, 65), FX.win(t, C.s2_front, C.s2_side - 0.3, 0.3, 0.25));
+    sidePin.set(chestPt(st0.fig, 65), FX.win(t, C.s2_side, C.s2_rear - 0.3, 0.3, 0.25));
+    rearPin.set(chestPt(st0.fig, 65), FX.win(t, C.s2_rear, C.s2_three - 0.2, 0.3, 0.25));
+    pressPin.set(headPt(st0.fig, 95), FX.win(t, C.s3_vert, C.s3_end - 0.3, 0.3, 0.25));
+    archPin.set(chestPt(st1.fig, -25), FX.win(t, C.s4_arch, C.s4_end - 0.3, 0.3, 0.25));
+    latRaisePin.set(headPt(st2.fig, 95), FX.win(t, C.s5_cue, C.s5_end - 0.3, 0.3, 0.25));
+    flyPin.set(chestPt(st3.fig, 55), FX.win(t, C.s6_sweep, C.s6_end - 0.3, 0.3, 0.25));
+  });
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

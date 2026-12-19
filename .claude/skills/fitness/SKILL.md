@@ -6,19 +6,20 @@ version: 2.1.0
 
 # /fitness: the Sinew studio's entry point
 
-Sinew is the workspace's fitness education brand: **"See what your body is doing."** Its mascot **Tibi** is one body (male and female, Cobalt Sculpt identity): cobalt skin, marigold spark, white shoes; working muscles light up on the skin by role (coral prime mover, marigold helper, pale cobalt stabiliser); what lies under the skin is shown in a different, warm language. This skill orchestrates; it does not replace the studio pipeline (`studio.py`, `build-audio.py`, captions, HyperFrames, the QA gates, the story-writer rules).
+Sinew is the workspace's fitness education brand: **"See what your body is doing."** Its mascot **Tibi** is one body (male and female, Cobalt Sculpt identity): cobalt skin, marigold spark, white shoes; working muscles light up on the skin by role (coral prime mover, marigold helper, pale cobalt stabiliser); what lies under the skin is shown in a different, warm language. This skill orchestrates **Sinew domain rules** inside the workspace pipeline — invoke it alongside **`studio-orchestrator`** (or via `fitness.py plan`), which runs the outer 4-phase lifecycle (`studio.py`, `build-audio.py`, captions, HyperFrames, QA gates, `story-writer` and `visual-director` subagents, and `media-critic`).
 
 ## Route the task, load only what it needs
 
 | The task involves | Load | Key tools |
 | --- | --- | --- |
-| any fitness film (always) | this skill + the form skill (`short-form`, `mid-form`, `long-form`) + [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) | `fitness.py plan/new/check` |
+| any fitness film (always) | **`studio-orchestrator`** + this skill + the form skill (`short-form`, `mid-form`, `long-form`) + [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) | `fitness.py plan/new/check` |
 | claims, studies, "does X work", numbers | `references/research-protocol.md`, `source-registry.md`, `storytelling.md` | dossier, Europe PMC |
+| creative direction, bake-off, scene engines (2D vs. Three.js vs. Blender) | **`creative-director`** + **`visual-director`** | `bakeoff.py`, `visual-director.py` |
 | an exercise demo, technique, mistake vs correct, a 3D lift | **`fitness-animation`** + `references/motion-3d.md` | `fitness.py exercise`, `T3.scenes.demo`, `rig3d-check` |
 | muscle highlights, cutaway, isolated muscle, skeleton, EMG, "the muscle looks stuck on" | **`fitness-anatomy`** | `anatomy3d-check`, `anatomy3d-bench` |
-| 2D mascot scenes, brand cards, charts, environments | `references/brand-guidelines.md`, `visual-systems.md`, `character-guidelines.md` | `K.sculpt`, `graphics.js` |
-| voice, sound, captions | `references/production.md`, `scripts/sinew_sound.py`, `caption-designer` | `build-audio.py`, `studio.py captions` |
-| review, gates, "is it done" | **`fitness-qa`** + `references/quality-rubric.md` | `fitness-gates.py`, `fitness-qa.py` |
+| 2D mascot scenes, brand cards, charts, environments, motion polish | `references/brand-guidelines.md`, `visual-systems.md`, `character-guidelines.md`, **`motion-graphics-designer`**, **`motion-director`** | `K.sculpt`, `graphics.js`, `motion-qa.py` |
+| voice, sound, BGM bed, SFX, captions | `references/production.md`, `scripts/sinew_sound.py`, **`voice-director`**, **`caption-designer`**, **`bg-music`**, **`real-sfx`**, **`earshot`** | `build-audio.py`, `studio.py captions` |
+| review, gates, "is it done" | **`fitness-qa`** + **`media-critic`** + `references/quality-rubric.md` | `fitness-gates.py`, `fitness-qa.py` |
 | titles, description, thumbnail, clips, platforms | **`fitness-publish`** | `fitness-publish.py`, `fitness-clip.py` |
 | the look, palette, type, camera language | `assets/fitness/STYLE.md` | |
 | reference-informed design/content, foreign reference videos learning, editorial or packaging choices | `references/foreign-reference-videos-study.md` | Source-linked adoption rules; no copied assets or unmeasured video claims |
@@ -32,7 +33,7 @@ Sinew is the workspace's fitness education brand: **"See what your body is doing
 3. **Research** (required unless the brief says it is a pure technique demo). Dossier with grades, `do_not_claim`; every source verified (Europe PMC); gate: `fitness.py dossier <slug>`. Never fabricate a citation, number or mechanism.
 4. **Story and script.** Story-writer rulebook + form skill + `storytelling.md`. A script says what to SHOW, not only what to say. Sign-off `qa/story-review.json`.
 5. **Storyboard and animatic.** `storyboard.json` shot by shot; `scripts/fitness-animatic.py <slug>` (real stills per scene, pacing lint). Fix pacing before audio.
-6. **Audio.** `build-audio.py` (brand voice `am_michael`, speed 1.05 comes from the project's `research.json` acoustic guidance), `studio.py captions --timing words`, bed and SFX from `sinew_sound.py` with events taken from the phase map and the measured cues. Fix respellings in `captions.js`.
+6. **Audio.** Resolve preset (`voice_preset: "fitness"` / brand voice `am_michael`, speed `1.05`) through `voice-director` and `build-audio.py`, then `studio.py captions --timing words` (`caption-designer`). Layer brand SFX (`sinew_sound.py` + `real-sfx`) and a zero-vocal themed bed (`bg-music`, audited with `earshot`). Fix respellings in `captions.js` without mutating display spelling.
 7. **Visuals.** Compose from the scene library (`fitness-animation`), anatomy per `fitness-anatomy`. Use 3D Tibi for lifts, loaded lower-body work and anything needing a free camera; 2D `K.sculpt` for static poses, running, brand cards. Never mix both in one frame. Keep something moving in every frame; frame 0 already carries the hook.
 8. **Pre-render gate.** `studio.py validate`, `fitness.py check`, `rig3d-check` and `anatomy3d-check` (3D films), `hyperframes snapshot --at ...` contact sheets under `session-guard`. Look at every sheet.
 9. **Render.** `studio.py build <slug>` (takes the host lock; one heavy job at a time).

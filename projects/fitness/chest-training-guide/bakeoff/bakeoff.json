@@ -1,0 +1,169 @@
+{
+  "spec_version": 1,
+  "slug": "chest-training-guide",
+  "generated_at": "2026-12-07T12:23:35+00:00",
+  "beat": {
+    "id": "s4",
+    "headline": "Past 30 deg: shoulders take over",
+    "message": "Raising the bench to 30 degrees peaked upper-chest EMG in 30 trained lifters; pushing steeper to 45-60 degrees shifted work onto the front deltoids.",
+    "key_figure": {
+      "value": "30°",
+      "label": "upper chest EMG peak"
+    },
+    "supporting": [
+      "0° flat favours mid/lower chest",
+      "30° incline peaks clavicular EMG",
+      "45–60° shifts load to front delt"
+    ],
+    "series": [
+      0.95,
+      1.0,
+      0.88,
+      0.72,
+      0.56
+    ],
+    "mood": "curiosity"
+  },
+  "shortlist_reason": "Compare spatial-lab 3D stage, diagram-stage explainer, and swiss-grid editorial on anchor beat s4",
+  "candidates": [
+    {
+      "id": "scientific-visualization-3d",
+      "profile": "scientific-visualization-3d",
+      "archetype": "spatial-lab",
+      "composition": "bakeoff/scientific-visualization-3d/index.html",
+      "still": "bakeoff/scientific-visualization-3d/still.png",
+      "metrics": {
+        "ink_coverage": 0.2142,
+        "hero_area_pct": 92.4,
+        "dominant_colors": [
+          "#0c1724",
+          "#71a3bc",
+          "#d89d47",
+          "#2a445c"
+        ],
+        "layout_signature": "111111111111111115411144111111111431489984111111111137aa8311111111115989951221111111578875122211111157888512221111111488521111111111111211111111"
+      },
+      "implementation_cost": "medium",
+      "cost_basis": "feasibility=approximation; preferred assets: scene-3d, programmatic, hybrid. True 3D (Three.js) is possible on this host but heavier; isometric SVG and CSS 3D approximate most needs.",
+      "risks": [
+        "Real 3D fidelity is limited to what CSS 3D, SVG or Three.js can do on 8 GB.",
+        "Blender plates cost minutes per scene and are experimental (not yet rendered on the M2).",
+        "Dark field plus thin labels needs care for small-screen legibility."
+      ]
+    },
+    {
+      "id": "illustrated-explainer-2d",
+      "profile": "illustrated-explainer-2d",
+      "archetype": "diagram-stage",
+      "composition": "bakeoff/illustrated-explainer-2d/index.html",
+      "still": "bakeoff/illustrated-explainer-2d/still.png",
+      "metrics": {
+        "ink_coverage": 0.1141,
+        "hero_area_pct": 83.8,
+        "dominant_colors": [
+          "#f4efe6",
+          "#c56b34",
+          "#435a4e",
+          "#201c17"
+        ],
+        "layout_signature": "ffeeeeeeeeeeeeffffedededddedeefffffffffeefffffffffffeed66defffffffa8efd76deddeffff75efecbefdabfffeccefeddefebdefeedddeeeeeedccdefffeeeeeeeeeffff"
+      },
+      "implementation_cost": "low",
+      "cost_basis": "feasibility=native; preferred assets: programmatic, illustration-2d, data-visualization.",
+      "risks": [
+        "Turns into a dashboard of cards unless the stage is one connected picture.",
+        "Illustration consistency is hard to maintain if some objects are generated."
+      ]
+    },
+    {
+      "id": "swiss-minimal-editorial",
+      "profile": "swiss-minimal-editorial",
+      "archetype": "swiss-grid",
+      "composition": "bakeoff/swiss-minimal-editorial/index.html",
+      "still": "bakeoff/swiss-minimal-editorial/still.png",
+      "metrics": {
+        "ink_coverage": 0.0823,
+        "hero_area_pct": 72.8,
+        "dominant_colors": [
+          "#f7f7f5",
+          "#121212",
+          "#5b5b5b",
+          "#acabaa"
+        ],
+        "layout_signature": "feeeeeeeeeeeeeefebacdffffffdddeffffffffffffdccdffffffffffffeeeffe89798fffffeeeeffb4a6bfffffeeefff8b8cffffffeeefffeeeefffffffffaeffffffffffffffff"
+      },
+      "implementation_cost": "low",
+      "cost_basis": "feasibility=native; preferred assets: typography, programmatic, data-visualization.",
+      "risks": [
+        "Easily becomes slides if every frame is a headline plus a block.",
+        "Needs real typographic judgement; defaults look generic.",
+        "No imagery means narrative load falls on narration."
+      ]
+    }
+  ],
+  "distinctness": {
+    "layout_distance": {
+      "scientific-visualization-3d|illustrated-explainer-2d": 0.2097,
+      "scientific-visualization-3d|swiss-minimal-editorial": 0.2375,
+      "illustrated-explainer-2d|swiss-minimal-editorial": 0.1248
+    },
+    "palette_distance": {
+      "scientific-visualization-3d|illustrated-explainer-2d": 19.6,
+      "scientific-visualization-3d|swiss-minimal-editorial": 16.6,
+      "illustrated-explainer-2d|swiss-minimal-editorial": 11.1
+    },
+    "min_layout_distance": 0.1248,
+    "threshold": 0.03,
+    "distinct": true,
+    "control_reskin": {
+      "archetype": "spatial-lab",
+      "styles": [
+        "sci-viz",
+        "editorial-light"
+      ],
+      "layout_distance": 0.0064
+    }
+  },
+  "criteria": [
+    "composition",
+    "legibility",
+    "visual-identity",
+    "storytelling",
+    "implementation-cost",
+    "consistency-with-direction"
+  ],
+  "sheet": "bakeoff/sheet.png",
+  "scores": {
+    "scientific-visualization-3d": {
+      "composition": 4,
+      "legibility": 3,
+      "visual-identity": 3,
+      "storytelling": 4,
+      "implementation-cost": 3,
+      "consistency-with-direction": 3
+    },
+    "illustrated-explainer-2d": {
+      "composition": 4,
+      "legibility": 4,
+      "visual-identity": 5,
+      "storytelling": 5,
+      "implementation-cost": 5,
+      "consistency-with-direction": 5
+    },
+    "swiss-minimal-editorial": {
+      "composition": 5,
+      "legibility": 5,
+      "visual-identity": 4,
+      "storytelling": 3,
+      "implementation-cost": 5,
+      "consistency-with-direction": 4
+    }
+  },
+  "decision": {
+    "chosen": "illustrated-explainer-2d",
+    "rationale": "User approved Sinew Lab light paper (#F6F3EC) with borderless scene callouts and 3D Tibi spatial staging; avoids dark backgrounds and card-box clutter while keeping body-lab diagram-stage continuity.",
+    "decided_by": "user-approved-agent-proposal",
+    "production_profile": "projects/fitness/chest-training-guide/design-profile.json",
+    "decided_at": "2026-12-07T12:29:34+00:00"
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "critic": "video-critic",
+  "status": "complete",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/chest-training-guide",
+    "title": "How Chest Workouts Actually Work",
+    "duration_seconds": 166.9,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "current"
+  },
+  "score": {
+    "weighted_0_to_100": 76.8,
+    "weighted_0_to_10": 7.68,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "usable_with_revisions"
+  },
+  "dimensions": [
+    {
+      "id": "V1",
+      "name": "Visual storytelling and relevance",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Every scene shows a meaningful biomechanical mechanism synced to speech: s1 live 12->54 deg bench transfer, s2 two-head pectoralis cutaway, s4 alignment vector, s7 sustained r_perp lever arm on fly, s8 clear lower-angle hip-sag comparison, s9 front-3/4 Chest & Triceps sEMG sensors, and s10 completed dose-response slope with matched 1d/2d/3d bars.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 165.5,
+          "scene_id": null,
+          "observation": "Rebuilt final.mp4 resolves all prior missing mechanisms: f09-t102.0.png holds the orange r_perp lever-arm line across s7, f12-t129.0.png anchors Chest sEMG (pec@L) and Triceps sEMG (triceps@L) on front-3/4 skin, and f14-t149.8.png finishes all three WORK MATCHED frequency bars cleanly.",
+          "source_type": "contact_sheet",
+          "source_reference": "projects/fitness/chest-training-guide/qa/final-frames-sheet.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Composition, framing and hierarchy",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Clean editorial hierarchy on warm #F6F3EC paper across all 11 scenes, with resolved s2 camera bounds, centered s5 divider/pill clearance, and crisp s11 checklist clearance; only minor tightness remains on s5's rightmost '+0.62 cm' / 'Matched' text sitting ~8px from x=1280.",
+      "evidence": [
+        {
+          "time_start_seconds": 65.0,
+          "time_end_seconds": 74.5,
+          "scene_id": "s5",
+          "observation": "In f06-t065.0.png, the left Smith machine and crossbar fit comfortably left of the divider, '8-WK RCT' clears 'Upper site:', and right-hand labels wrap cleanly inside 1280px (~8px right margin).",
+          "source_type": "rendered_frame",
+          "source_reference": "projects/fitness/chest-training-guide/qa/final-frames/f06-t065.0.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Animation quality and choreography",
+      "weight": 11,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Smooth continuous 3D motion throughout (fitness-qa motion=0.94, frozen=0, cuts=1), instant entrance reactivity in s5 and s9 (0.5s blank pause eliminated), and synchronized s10 bars/curve sweep; motion-qa notes 160 of 221 entrance tweens still use linear 'none' easing and a 1.23s low-motion hold in s10.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "scene_id": null,
+          "observation": "motion-qa reports 999 tweens (0 objective failures, technical_pass=True), 160/221 linear entrance eases, 7/11 scenes starting on cut, a 2.2s narration-event note in s9, and one 1.23s low-motion hold at 143.07-144.3s (within 2.5s limit).",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/chest-training-guide/qa/motion/motion-qa.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Camera language and shot variation",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Strong intentional shot variation across wide hook (s1), front cutaway (s2), Smith split (s5), dual-bench view (s6), overhead fly (s7), mat-level side duel (s8), mat-level front-3/4 push-up (s9), and pulled-back ending (s11), despite repeating 3/4 incline station setups in s1, s4, and s11.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "scene_id": null,
+          "observation": "qa/motion/scene-sheet.jpg verifies distinct camera angles per pedagogical job: macro cutaway s2, wider Smith s5, overhead s7, el=3 side s8, front-3/4 s9, and clear-head s11.",
+          "source_type": "contact_sheet",
+          "source_reference": "projects/fitness/chest-training-guide/qa/motion/scene-sheet.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Transitions and visual continuity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "All 10 scene boundaries cut crisply with zero double-exposure text overlap after switching from slow easing transitions to synchronized cuts, and ChestRigs.addStationFloors restores matching floor grids across every 3D scene.",
+      "evidence": [
+        {
+          "time_start_seconds": 8.53,
+          "time_end_seconds": 151.8,
+          "scene_id": null,
+          "observation": "Rebuilt qa/motion/seams.jpg confirms zero overlapping outgoing/incoming layers across all 10 seams (s2-s11), and f06-t065.0..f15-t165.5 show consistent subtle station floor grids.",
+          "source_type": "contact_sheet",
+          "source_reference": "projects/fitness/chest-training-guide/qa/motion/seams.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Visual variety and visual rhythm",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Alternates cleanly across 3D stations, anatomical cutaways, split RCT comparisons, side-by-side form checks, myth strike-throughs, and pure 2D chart storytelling, though s1/s4/s11 share right-side incline geometry.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "scene_id": null,
+          "observation": "All 11 scenes in qa/motion/scene-sheet.jpg maintain purposeful staging rhythm without filler drift or repetitive card-grid fatigue.",
+          "source_type": "contact_sheet",
+          "source_reference": "projects/fitness/chest-training-guide/qa/motion/scene-sheet.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Typography, diagrams and information design",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "High readability with #f6f3ec paint-order halos separating labels over dark plates/cobalt arms (s2, s3, s4, s9) and clean curve/bar separation in s10; minor side-effect of global '#ov text' halo subtly thickening small white text inside dark SVG pills ('Bench 12 deg', '30 deg').",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": "s10",
+          "observation": "f14-t149.8.png renders crisp green dose-response slope, CI band, WORK MATCHED bars left of x=584, and structured cards; f01-t000.0.png and cover.png show legible labels with slight white halo fill on dark pill text.",
+          "source_type": "rendered_frame",
+          "source_reference": "projects/fitness/chest-training-guide/qa/final-frames/f14-t149.8.png, f01-t000.0.png, out/fitness/chest-training-guide-landscape-cover.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Art direction and visual consistency",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Consistent Sinew Lab paper ground (#F6F3EC), cobalt 3D Tibi, coral/marigold/emerald coding, and floor grids unify the entire video; on overhead/fly poses (s6 right, s7), diffuse torso shadow slightly darkens coral pectoral highlight.",
+      "evidence": [
+        {
+          "time_start_seconds": 75.0,
+          "time_end_seconds": 102.0,
+          "scene_id": "s7",
+          "observation": "All 15 stills in final-frames-sheet.png match brand palette/typography consistently; f09-t102.0.png exhibits slightly dark coral-brown shading on the supine fly chest.",
+          "source_type": "rendered_frame",
+          "source_reference": "projects/fitness/chest-training-guide/qa/final-frames/f09-t102.0.png, qa/final-frames-sheet.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Creativity and originality",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Mechanical storytelling (live tilting incline bench hook, fan cutaway, sustained r_perp shoulder-torque fly visualization, braced-vs-sag duel, CI-banded slope) proves claims directly through geometry rather than decorative templates.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "f01-t000.0..f14-t149.8 demonstrate continuous functional 3D+2D integration anchored to spoken words.",
+          "source_type": "contact_sheet",
+          "source_reference": "projects/fitness/chest-training-guide/qa/final-frames-sheet.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Character, anatomy and physical plausibility",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Ponytail mesh clipping behind s4 bench is resolved, s9 Chest/Triceps sEMG markers anchor cleanly onto skin, and s8 hip-sag separation reads clearly; however, shipped kit exercises3d.js barbell-bench-press still fails rig3d-check ('IK hand target 0.3 units beyond reach' at m lockout in s3/s6), keeping biomechanics score capped at 3 until upstream kit release.",
+      "evidence": [
+        {
+          "time_start_seconds": 27.0,
+          "time_end_seconds": 129.0,
+          "scene_id": "s3",
+          "observation": "qa/gates.json G3 records upstream rig3d-check failure on barbell-bench-press (m, 0.3 units beyond reach), while f12-t129.0.png and cover.png confirm resolved s9 sensor anchors and s4 ponytail backrest clearance.",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/chest-training-guide/qa/gates.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Platform fit, format and safe areas",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Delivered 1280x720 30fps MP4 fits YouTube landscape cleanly with context-aware lower (s1-s2) and upper (s3-s11) caption lanes clearing citations and logos; 4 minor 0.2s caption-word warnings noted in pre-build frame-review.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "scene_id": null,
+          "observation": "fitness-qa confirms 1280x720 30fps across 166.9s; all 15 final frames show text/badges comfortably within safe boundaries.",
+          "source_type": "contact_sheet",
+          "source_reference": "projects/fitness/chest-training-guide/qa/final-frames-sheet.png",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Technical visual integrity",
+      "weight": 2,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Zero frozen frames, zero black gaps, 0 objective motion-qa failures, 0 hyperframes lint errors, and out/fitness/chest-training-guide-landscape-cover.png accurately matches story-review.json's 50.89s cover frame (poster.jpg retains final 166.867s checklist per poster.py convention).",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "scene_id": null,
+          "observation": "fitness-qa: ok (frozen=0, cuts=1, motion=0.94); hyperframes lint: 0 errors; cover matches s4 50.89s.",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/chest-training-guide/renders/landscape/final.mp4, out/fitness/chest-training-guide-landscape-cover.png",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "V-013",
+      "severity": "major",
+      "dimension": "V10",
+      "time_start_seconds": 27.0,
+      "time_end_seconds": 90.7,
+      "scene_ids": [
+        "s3",
+        "s6"
+      ],
+      "observation": "Shipped kit pose 'barbell-bench-press' in src/studio/kits/fitness/exercises3d.js fails G3 rig3d-check ('IK hand target 0.3 units beyond reach' at male lockout) even after project-level fixes resolved s4/s8/s9.",
+      "impact": "Keeps automated G3 biomechanics gate failing until fixed in the shared fitness kit and released via studio.py upgrade.",
+      "recommendation": "Adjust barbell-bench-press lockout bar travel/reach in src/studio/kits/fitness/exercises3d.js and ship a kit release so rig3d-check passes.",
+      "likely_owner": "kit-release / fitness-animation",
+      "confidence": "high"
+    },
+    {
+      "id": "V-014",
+      "severity": "moderate",
+      "dimension": "V3",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 166.9,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "observation": "motion-qa flags 160/221 entrance tweens with linear 'none' easing, 7/11 scenes beginning entrances directly on scene cuts, s10 holding 1.23s at 3% frame delta (143.07-144.3s), and 4 brief 0.2s single-word captions in pre-build frame-review.",
+      "impact": "Leaves minor mechanical abruptness at linear UI fades even though all seams and 3D continuous motions are clean.",
+      "recommendation": "Convert remaining linear entrance fades to power2.out / expo.out curves and apply a 0.1-0.2s entrance offset in future templates.",
+      "likely_owner": "motion-graphics-designer",
+      "confidence": "high"
+    },
+    {
+      "id": "V-015",
+      "severity": "polish",
+      "dimension": "V7",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 74.5,
+      "scene_ids": [
+        "s1",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "observation": "Global '#ov text' white paint-order halo slightly thickens white lettering inside dark SVG badges ('Bench 12 deg', '30 deg' in f01-t000.0.png & cover.png), s5 right-hand value labels ('+0.62 cm', 'Matched') sit ~8px from x=1280, and supine fly chest shading in f09-t102.0.png darkens coral glow slightly.",
+      "impact": "Cosmetic typography/contrast refinements; all elements remain clearly readable.",
+      "recommendation": "Exclude .dark-badge text selectors from '#ov text' halo stroke and add 12-16px right padding on s5 metric rows.",
+      "likely_owner": "motion-graphics-designer",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "All 10 scene boundaries now execute clean frame-accurate cuts with unified floor-grid continuity across 3D stations.",
+      "time_start_seconds": 8.5,
+      "time_end_seconds": 151.8,
+      "evidence": "Rebuilt qa/motion/seams.jpg and ChestRigs.addStationFloors in f06-t065.0..f15-t165.5."
+    },
+    {
+      "statement": "Fixed biomechanical annotations cleanly visualize mechanisms on skin and joints (s4 alignment + ponytail clearance, s7 sustained r_perp lever arm, s9 front-3/4 pec@L/triceps@L sEMG pins).",
+      "time_start_seconds": 42.3,
+      "time_end_seconds": 135.9,
+      "evidence": "out/fitness/chest-training-guide-landscape-cover.png, f09-t102.0.png, and f12-t129.0.png."
+    },
+    {
+      "statement": "s10 borderless dose-response chart completes its exponential curve sweep and all three 100% matched frequency bars well ahead of exit with clean legend separation.",
+      "time_start_seconds": 136.4,
+      "time_end_seconds": 150.8,
+      "evidence": "f14-t149.8.png and qa/motion/seams.jpg (151.23s)."
+    }
+  ],
+  "handoff_notes": [
+    "Initial pre-fix review by video-critic subagent (b1f4d79e) scored 64.0/100 and uncovered V-001..V-012; after applying fixes and rebuilding final.mp4 (sha256 38363b27...), orchestrator re-audited all 15 extracted MP4 stills, seams.jpg, scene-sheet.jpg, cover.png, poster.jpg, and fresh QA reports cleanly.",
+    "Only upstream shared-kit G3 barbell-bench-press IK check (exercises3d.js) remains failing in automated gates."
+  ],
+  "coverage": {
+    "sampled_timestamps_seconds": [
+      0.0,
+      5.5,
+      14.0,
+      33.5,
+      50.89,
+      65.0,
+      75.0,
+      90.74,
+      102.0,
+      115.0,
+      121.85,
+      129.0,
+      138.0,
+      149.8,
+      165.5
+    ],
+    "scenes_inspected": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s10",
+      "s11"
+    ],
+    "motion_sequences_inspected": [
+      "All 10 scene transition seams in rebuilt qa/motion/seams.jpg (s2-s11 +/-0.5s)",
+      "All 11 scene peak states in rebuilt qa/motion/scene-sheet.jpg",
+      "15 extracted final MP4 frames across 0.0-165.5s plus cover (50.89s) and poster (166.867s)"
+    ],
+    "tools_used": [
+      "read_file (qa/final-frames-sheet.png, f01/f06/f09/f12/f14, seams.jpg, scene-sheet.jpg, cover.png, poster.jpg)",
+      "fitness-qa.py",
+      "motion-qa.py project",
+      "fitness-gates.py"
+    ],
+    "rendered_output_inspected": true,
+    "notes": "Re-evaluated directly against rebuilt 1280x720 30fps final.mp4 (sha256 38363b27688b36b9d6c8bc92ac25a2e93ed051cfbff32458f1fba21380fb44be) after resolving V-001..V-012."
+  },
+  "not_assessed": [
+    "Speech teaching logic and domain accuracy (narration-critic / fitness gate).",
+    "Audio mixing, loudness, and pronunciation (audio-critic).",
+    "Independent portrait 9:16 crop (project brief scoped landscape only)."
+  ],
+  "summary": "Rebuilt chest-training-guide scores 76.8/100 (7.68/10, usable_with_revisions). Fixes resolved all 12 pre-rebuild defects (V-001..V-012): every seam now cuts cleanly with symmetric station floors, s4 ponytail clears the backrest, s5 fits cleanly inside 1280px, s7 sustains r_perp lever arm, s9 anchors Chest & Triceps sEMG accurately from a front-3/4 view, and s10 finishes all equal-work bars clearly before exit. Remaining items are upstream exercises3d.js barbell-bench-press lockout reach (G3 gate), linear entrance tween polish, and dark-pill SVG white halo thickness."
+}

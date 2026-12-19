@@ -5,54 +5,151 @@
   "timing_source": "fixed",
   "duration_sec": 16,
   "styleframes": [],
+  "visual_hook": {
+    "event": "Cobalt Sculpt Tibi begins mid-rep on frame 1 while the title kicker and claim headline stamp beside the stage.",
+    "supports": "Pairs the spoken premise directly with live movement and immediate anatomical context.",
+    "character": "Tibi demonstrates the opening movement from frame 0 rather than standing idle.",
+    "sound": "Clean brand bell/chime accent synced to frame 1 arrival over a subtle themed pulse.",
+    "first_second": "Tibi actively moving through the first rep while the Sinew kicker and title land cleanly inside safe bounds."
+  },
   "scenes": [
     {
       "id": "s1",
-      "title": "Title",
+      "title": "Hook",
       "start_sec": 0,
       "end_sec": 4.4,
-      "purpose": "Name the subject and set the tone.",
-      "on_screen_text": ["An illustrated guide", "{{TITLE}}"],
-      "visual": "Title card in the copy column; the illustration draws itself in the art panel.",
+      "purpose": "Open mid-movement, establish the question or claim, and orient the viewer immediately.",
+      "why": "Earned attention depends on showing the body in motion before explaining mechanics.",
+      "pace": "normal",
+      "caption_lane": "lower",
+      "on_screen_text": ["Sinew", "{{TITLE}}"],
+      "visual": "Cobalt Sculpt Tibi moves through Station 1 while the title card lands in the header band.",
       "layout": {
-        "landscape": "Copy left, art right",
-        "portrait": "Art above, copy below",
-        "square": "Art top, copy bottom"
+        "landscape": "Card header left, 2D/3D Tibi stage right",
+        "portrait": "Card header above rail, Tibi stage centered below, caption lane beneath floor",
+        "square": "Card header top-left, Tibi stage top-right above floor"
       },
-      "capabilities": ["title-card", "text-mask-rise", "hand-underline", "line-art-reveal"],
-      "transition_out": { "type": "wipe", "capability": "mask-wipe", "duration_sec": 0.9 }
+      "beats": [
+        { "at_sec": 0.0, "action": "Tibi already in rep cycle on Station 1; Sinew title card enters." },
+        { "at_sec": 1.6, "action": "Subtle camera drift engages across the opening phrase." },
+        { "at_sec": 3.1, "action": "Opening rep locks cleanly before handing off to Station 1." }
+      ],
+      "shot": {
+        "archetype": "character-led",
+        "size": "wide",
+        "view": "side",
+        "camera": {
+          "technique": "push-in",
+          "target": "Tibi in Station 1",
+          "why": "Draws viewer focus from the wide title greeting into the working movement."
+        },
+        "subject": { "what": "Tibi demonstrating opening movement", "position": "right" },
+        "character": { "present": true, "role": "actor" }
+      },
+      "capabilities": ["title-card", "text-mask-rise", "exercise-stations"],
+      "transition_out": { "type": "cut", "continuity": "Tibi continues moving while the Station 1 card enters the header band." }
     },
     {
       "id": "s2",
-      "title": "Step 1",
+      "title": "Station 1: Primary Exercise & Muscles",
       "start_sec": 4.4,
       "end_sec": 8.8,
-      "purpose": "First step of the process.",
-      "on_screen_text": ["Prepare", "Replace with the first step in one sentence."],
-      "visual": "Step header; the first part of the illustration is drawn.",
-      "capabilities": ["step-header", "text-mask-rise", "stroke-draw"],
-      "transition_out": { "type": "cut", "continuity": "Art panel persists; only the copy changes." }
+      "purpose": "Break down the first exercise, working muscle groups, and concise form cues.",
+      "why": "Grounding cues and evidence beside the moving joint makes mechanics actionable without jargon.",
+      "pace": "slow",
+      "caption_lane": "lower",
+      "on_screen_text": ["Replace with Exercise 1", "Replace with 2 key form cues and 1 evidence tip"],
+      "visual": "Station 1 exercise card enters header; prime movers and stabilizers illuminate on Tibi as spoken cues arrive.",
+      "beats": [
+        { "at_sec": 4.4, "action": "Station 1 exercise card slides into the header band." },
+        { "at_sec": 5.3, "action": "Primary and secondary working muscles highlight on Tibi." },
+        { "at_sec": 6.8, "action": "Form cues and evidence tip reveal synchronized to spoken words." }
+      ],
+      "shot": {
+        "archetype": "split-screen",
+        "size": "medium",
+        "view": "side",
+        "camera": {
+          "technique": "hold",
+          "target": "Tibi joint path and Station 1 card",
+          "why": "Holds steady so the viewer can read form cues while tracking joint kinematics."
+        },
+        "subject": { "what": "Station 1 form breakdown", "position": "center" },
+        "character": { "present": true, "role": "actor" },
+        "change_from_previous": "Header shifts from opening title card to structured exercise card with highlighted muscles."
+      },
+      "capabilities": ["exercise-stations", "step-header", "text-mask-rise"],
+      "transition_out": { "type": "crossfade", "capability": "crossfade-dissolve", "duration_sec": 0.5 }
     },
     {
       "id": "s3",
-      "title": "Step 2",
+      "title": "Station 2: Variation or Comparison",
       "start_sec": 8.8,
       "end_sec": 13.2,
-      "purpose": "Second step of the process.",
-      "on_screen_text": ["Grow", "Replace with the second step in one sentence."],
-      "visual": "Step header; the illustration completes.",
-      "capabilities": ["step-header", "text-mask-rise", "line-art-reveal"],
-      "transition_out": { "type": "crossfade", "capability": "crossfade-dissolve", "duration_sec": 0.6 }
+      "purpose": "Introduce the second exercise, angle, or mechanical contrast and its evidence tip.",
+      "why": "Side-by-side station progression highlights how loading, angle, or grip shifts muscular demand.",
+      "pace": "normal",
+      "caption_lane": "lower",
+      "on_screen_text": ["Replace with Exercise 2", "Replace with primary cue and comparison swap"],
+      "visual": "Crossfades to Station 2 (2D kit or opt-in 3D rig with fitted camera) and displays swaps and grade badge.",
+      "beats": [
+        { "at_sec": 8.8, "action": "Station 2 crossfades into frame with updated exercise card." },
+        { "at_sec": 10.6, "action": "Muscles, form cue, and progression swap reveal cleanly." },
+        { "at_sec": 11.8, "action": "Final comparison rep and evidence tip lock inside the stage." }
+      ],
+      "mechanism": {
+        "steps": [
+          "Starting posture and lever arm alignment",
+          "Controlled eccentric stretch on target tissue",
+          "Concentric drive with highlighted muscle roles"
+        ],
+        "understand": "How joint angle and exercise variation shift muscular demand across the movement."
+      },
+      "shot": {
+        "archetype": "process-visualization",
+        "size": "medium",
+        "view": "three-quarter",
+        "camera": {
+          "technique": "parallax",
+          "target": "Station 2 movement plane",
+          "why": "Three-quarter framing and gentle motion reveal depth or lever-arm contrast."
+        },
+        "subject": { "what": "Station 2 comparison movement", "position": "right" },
+        "character": { "present": true, "role": "actor" },
+        "change_from_previous": "Swaps station rig and card from Exercise 1 to Exercise 2."
+      },
+      "capabilities": ["exercise-stations", "step-header", "crossfade-dissolve"],
+      "transition_out": { "type": "crossfade", "capability": "crossfade-dissolve", "duration_sec": 0.5 }
     },
     {
       "id": "s4",
-      "title": "End",
+      "title": "Takeaway & Evidence",
       "start_sec": 13.2,
-      "end_sec": 16,
-      "purpose": "Close and hold.",
-      "on_screen_text": ["{{TITLE}}"],
-      "visual": "End card centred in the safe frame; holds to the end.",
-      "capabilities": ["end-card", "text-mask-rise"],
+      "end_sec": 16.0,
+      "purpose": "Land one clear, evidence-graded practical takeaway while Tibi repeats the core movement.",
+      "why": "Leaves the viewer with a verifiable rule of thumb and transparent source grade.",
+      "pace": "slow",
+      "caption_lane": "lower",
+      "on_screen_text": ["{{TITLE}}", "Evidence grade + verified citation"],
+      "visual": "Takeaway end card, evidence badge, and citation appear in the header band while Tibi finishes reps cleanly.",
+      "beats": [
+        { "at_sec": 13.6, "action": "Takeaway headline builds inside the header band." },
+        { "at_sec": 14.6, "action": "Evidence grade pill and source citation settle underneath." }
+      ],
+      "shot": {
+        "archetype": "hero",
+        "size": "wide",
+        "view": "side",
+        "camera": {
+          "technique": "pull-back",
+          "target": "Takeaway header + moving Tibi",
+          "why": "Widens slightly to frame the takeaway verdict and source beside continuous movement."
+        },
+        "subject": { "what": "Verified takeaway card", "position": "left" },
+        "character": { "present": true, "role": "guide" },
+        "change_from_previous": "Replaces multi-cue exercise card with concise takeaway verdict and source badge."
+      },
+      "capabilities": ["end-card", "text-mask-rise", "exercise-stations"],
       "transition_out": { "type": "hold-end" }
     }
   ]

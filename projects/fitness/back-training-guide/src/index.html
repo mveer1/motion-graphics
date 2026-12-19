@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How Back Workouts Actually Work</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew 3D mid-form, landscape (1280x720). Fonts named literally for HyperFrames: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="154.5">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * How Back Workouts Actually Work (mid-form, landscape, 154.5 s).
+ * Claims: research/dossier.json (OpenStax A&P 2e 11.5; Youdas 2010; Dickie 2017; Urbanczyk 2020;
+ * Signorile 2002; Lusk 2010; Andersen 2014; Lehman 2004; Andersen 2012; Fenwick 2009;
+ * Schoenfeld 2017; Refalo 2023; Kassiano 2023). Borderless scene typography per MGL-012.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, END = C.speech_end, D = C.duration;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var W = 1280, H = 720;
+  var stage = T3.stage(document.getElementById('gl'), { width: W, height: H, grid: false });
+  stage.camera.far = 22000;
+  var m = T3.motion();
+  // Four 3D stations along one continuous Sinew corridor (1500 units apart on z)
+  // 0: Pull-up | 1: Lat Pulldown | 2: Seated Cable Row | 3: One-Arm Dumbbell Row
+  var Z = [0, -1500, -3000, -4500];
+  var INK = '#1B1D29', INK2 = '#4A4E60', BLUE = '#2F56E0', CORAL = '#E24E42', GOLD = '#D98218', EMERALD = '#12A36E';
+
+  // ------------------------------------------------------------------ corridor environment (warm paper wall + subtle radial grids)
+  function canvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+  var floorTex = canvasTex(512, 512, function (x, w, h) {
+    x.strokeStyle = 'rgba(80,70,50,0.18)'; x.lineWidth = 2;
+    for (var i = 0; i <= 10; i++) {
+      var q = i * w / 10;
+      x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+      x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+    }
+    x.globalCompositeOperation = 'destination-in';
+    var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+    rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.75)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+  });
+  var wall = new THREE.Mesh(new THREE.PlaneGeometry(14000, 4800), new THREE.MeshBasicMaterial({ color: 0xEDE6D6 }));
+  wall.rotation.y = Math.PI / 2; wall.position.set(-880, 1900, -2250); stage.world.add(wall);
+  var base = new THREE.Mesh(new THREE.BoxGeometry(14, 56, 14000), new THREE.MeshBasicMaterial({ color: 0xD9D0BC }));
+  base.position.set(-873, 28, -2250); stage.world.add(base);
+  var NUMCOL = [BLUE, BLUE, EMERALD, GOLD];
+  Z.forEach(function (z, i) {
+    var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+    fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+    var tex = canvasTex(256, 256, function (x, w, h) {
+      x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.22;
+      x.font = '800 220px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('0' + (i + 1), w / 2, h / 2 + 6);
+    });
+    var num = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    num.rotation.y = Math.PI / 2; num.position.set(-860, 520, z); stage.world.add(num);
+    stage.blob(540, 340, 0, z, 0);
+  });
+
+  // ------------------------------------------------------------------ 4 real 3D Tibi stations
+  // Station 0: Pull-up (z = 0)
+  var st0 = T3.scene(stage, 'pull-up', { figId: 'a', gender: 'm', motion: m, z: Z[0], at: 0.4, reps: 2, period: 3.6 });
+  T3.reps(m, C.s3 + 0.2, 3.6, 7, st0.fig.pose, T3.exercises['pull-up'].rhythm);
+  T3.envelope(m, 'a.', T3.exercises['pull-up'].peaks, C.s3 + 0.2, 3.6, 7);
+  T3.reps(m, C.s7 - 0.5, 3.6, 8, st0.fig.pose, T3.exercises['pull-up'].rhythm);
+  T3.envelope(m, 'a.', T3.exercises['pull-up'].peaks, C.s7 - 0.5, 3.6, 8);
+
+  // Station 1: Lat Pulldown (z = -1500) — stars in s1 hook, s2 anatomy, s4 pulldown, s7 close
+  var st1 = T3.scene(stage, 'lat-pulldown', { figId: 'b', gender: 'f', motion: m, z: Z[1], at: 0.0, reps: 3, period: 3.4 });
+  T3.reps(m, C.s2 + 0.4, 3.8, 6, st1.fig.pose, T3.exercises['lat-pulldown'].rhythm);
+  T3.envelope(m, 'b.', { lat: 1.0, trap: 0.4, 'delt-rear': 0.3 }, C.s2 + 0.4, 3.8, 3);
+  T3.envelope(m, 'b.', { lat: 0.5, trap: 1.0, 'delt-rear': 0.7 }, C.s2_traps - 0.3, 3.6, 3);
+  T3.reps(m, C.s4 + 0.2, 3.6, 7, st1.fig.pose, T3.exercises['lat-pulldown'].rhythm);
+  T3.envelope(m, 'b.', T3.exercises['lat-pulldown'].peaks, C.s4 + 0.2, 3.6, 7);
+  T3.reps(m, C.s7 - 0.4, 3.6, 8, st1.fig.pose, T3.exercises['lat-pulldown'].rhythm);
+  T3.envelope(m, 'b.', T3.exercises['lat-pulldown'].peaks, C.s7 - 0.4, 3.6, 8);
+
+  // Station 2: Seated Cable Row (z = -3000)
+  var st2 = T3.scene(stage, 'seated-cable-row', { figId: 'c', gender: 'm', motion: m, z: Z[2], at: 1.2, reps: 2, period: 3.6 });
+  T3.reps(m, C.s5 + 0.2, 3.6, 7, st2.fig.pose, T3.exercises['seated-cable-row'].rhythm);
+  T3.envelope(m, 'c.', T3.exercises['seated-cable-row'].peaks, C.s5 + 0.2, 3.6, 7);
+  T3.reps(m, C.s7 - 0.3, 3.6, 8, st2.fig.pose, T3.exercises['seated-cable-row'].rhythm);
+  T3.envelope(m, 'c.', T3.exercises['seated-cable-row'].peaks, C.s7 - 0.3, 3.6, 8);
+
+  // Station 3: One-Arm Dumbbell Row (z = -4500)
+  var st3 = T3.scene(stage, 'one-arm-row', { figId: 'd', gender: 'f', motion: m, z: Z[3], at: 0.8, reps: 2, period: 3.4 });
+  T3.reps(m, C.s6 + 0.2, 3.4, 7, st3.fig.pose, T3.exercises['one-arm-row'].rhythm);
+  T3.envelope(m, 'd.', T3.exercises['one-arm-row'].peaks, C.s6 + 0.2, 3.4, 7);
+  T3.reps(m, C.s7 - 0.2, 3.4, 8, st3.fig.pose, T3.exercises['one-arm-row'].rhythm);
+  T3.envelope(m, 'd.', T3.exercises['one-arm-row'].peaks, C.s7 - 0.2, 3.4, 8);
+
+  var figs = [st0.fig, st1.fig, st2.fig, st3.fig];
+
+  // ------------------------------------------------------------------ camera choreography: one continuous move through the corridor
+  // Framing offset: push camera target slightly left of Tibi (tz shifted) so Tibi sits cleanly in the right two-thirds,
+  // leaving the left ~460px open warm paper for borderless MGL-012 typography.
+  function camSt(k, o) {
+    var baseTy = [700, 520, 390, 310][k];
+    var baseDist = [2950, 2650, 2650, 2300][k];
+    return Object.assign({ az: 145, el: 12, dist: baseDist, tx: 0, ty: baseTy, tz: Z[k] + 240, fov: 26 }, o || {});
+  }
+
+  // s1 Hook: open on Lat Pulldown from back three-quarter (frame 0 live motion!), then crane back over all 4 stations
+  FX.camera(m, camSt(1, { az: 152, el: 14, dist: 2150, ty: 560, tz: Z[1] + 200 }));
+  FX.shot(m, 0.2, 3.6, camSt(1, { az: 138, el: 12, dist: 2450, ty: 540, tz: Z[1] + 220 }), 'sine.inOut');
+  FX.shot(m, C.s1_mid, C.s1_end - C.s1_mid - 0.3, { az: 64, el: 18, dist: 7200, tx: 0, ty: 480, tz: -2250, fov: 26 }, 'power2.inOut');
+
+  // s2 Back Anatomy: push into tight back-view on Station 1 (Lat Pulldown) so lats & mid-traps fill the right half cleanly
+  FX.shot(m, C.s1_end - 0.2, 1.3, camSt(1, { az: 175, el: 12, dist: 1950, ty: 540, tz: Z[1] + 150 }), 'power3.inOut');
+  FX.shot(m, C.s2_lats - 0.4, 5.5, camSt(1, { az: 152, el: 15, dist: 2050, ty: 520, tz: Z[1] + 180 }), 'sine.inOut');
+  FX.shot(m, C.s2_traps - 0.3, 5.5, camSt(1, { az: 195, el: 14, dist: 1900, ty: 560, tz: Z[1] + 150 }), 'sine.inOut');
+  FX.shot(m, C.s2_pair - 0.3, C.s2_end - C.s2_pair, camSt(1, { az: 162, el: 14, dist: 2400, ty: 540, tz: Z[1] + 220 }), 'sine.inOut');
+
+  // s3 Station 1 — Pull-up (z = 0): glide from z=-1500 to z=0, orbit back-three-quarter -> side view
+  FX.shot(m, C.s2_end, 1.2, camSt(0, { az: 150, el: 10, dist: 2950, ty: 710, tz: Z[0] + 240 }), 'power2.inOut');
+  FX.shot(m, C.s3_emg, 7.5, camSt(0, { az: 175, el: 12, dist: 2700, ty: 740, tz: Z[0] + 180 }), 'sine.inOut');
+  FX.shot(m, C.s3_hang, 6.0, camSt(0, { az: 72, el: 6, dist: 2950, ty: 700, tz: Z[0] + 280 }), 'power2.inOut');
+  FX.shot(m, C.s3_chin, C.s3_end - C.s3_chin, camSt(0, { az: 132, el: 10, dist: 2850, ty: 710, tz: Z[0] + 230 }), 'sine.inOut');
+
+  // s4 Station 2 — Lat Pulldown (z = -1500): glide to Station 2, push in on front bar path & grip width
+  FX.shot(m, C.s3_end, 1.2, camSt(1, { az: 148, el: 14, dist: 2550, ty: 530, tz: Z[1] + 220 }), 'power2.inOut');
+  FX.shot(m, C.s4_front, 6.2, camSt(1, { az: 96, el: 8, dist: 2350, ty: 520, tz: Z[1] + 260 }), 'sine.inOut');
+  FX.shot(m, C.s4_width, 6.0, camSt(1, { az: 168, el: 14, dist: 2250, ty: 550, tz: Z[1] + 180 }), 'power2.inOut');
+  FX.shot(m, C.s4_med, C.s4_end - C.s4_med, camSt(1, { az: 132, el: 12, dist: 2500, ty: 530, tz: Z[1] + 220 }), 'sine.inOut');
+
+  // s5 Station 3 — Seated Cable Row (z = -3000): glide to Station 3, side profile -> back three-quarter
+  FX.shot(m, C.s4_end, 1.2, camSt(2, { az: 96, el: 9, dist: 2600, ty: 380, tz: Z[2] + 340 }), 'power2.inOut');
+  FX.shot(m, C.s5_turn, 4.5, camSt(2, { az: 122, el: 14, dist: 2450, ty: 400, tz: Z[2] + 260 }), 'sine.inOut');
+  FX.shot(m, C.s5_trap, 6.5, camSt(2, { az: 164, el: 16, dist: 2300, ty: 420, tz: Z[2] + 200 }), 'power2.inOut');
+  FX.shot(m, C.s5_tall, C.s5_end - C.s5_tall, camSt(2, { az: 94, el: 8, dist: 2550, ty: 390, tz: Z[2] + 320 }), 'sine.inOut');
+
+  // s6 Station 4 — One-Arm Dumbbell Row (z = -4500): glide to Station 4, working-side three-quarter & back orbit
+  FX.shot(m, C.s5_end, 1.2, camSt(3, { az: 245, el: 16, dist: 2200, ty: 300, tz: Z[3] + 180 }), 'power2.inOut');
+  FX.shot(m, C.s6_trap, 5.0, camSt(3, { az: 215, el: 22, dist: 2050, ty: 310, tz: Z[3] + 160 }), 'sine.inOut');
+  FX.shot(m, C.s6_bench, 6.0, camSt(3, { az: 266, el: 10, dist: 2150, ty: 295, tz: Z[3] + 180 }), 'power2.inOut');
+  FX.shot(m, C.s6_hip, C.s6_end - C.s6_hip, camSt(3, { az: 232, el: 18, dist: 2200, ty: 305, tz: Z[3] + 170 }), 'sine.inOut');
+
+  // s7 Closing: crane pull-back over all 4 moving stations, settling gently into the borderless blueprint end screen
+  FX.shot(m, C.s6_end, 2.4, { az: 66, el: 18, dist: 7600, tx: 0, ty: 470, tz: -2250, fov: 26 }, 'power2.inOut');
+  FX.shot(m, C.s7_meta, D - C.s7_meta, { az: 60, el: 22, dist: 8100, tx: 0, ty: 490, tz: -2250, fov: 26 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ borderless SVG typography overlay (MGL-012)
+  var ov = FX.overlay(root, { width: W, height: H });
+  var ui = S.svg('g', {}, ov);
+
+  function text(parent, x, y, str, o) {
+    o = o || {};
+    var e = S.svg('text', {
+      x: x, y: y,
+      'text-anchor': o.anchor || 'start',
+      'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+      'font-weight': o.weight || 700,
+      'font-size': o.size || 22,
+      fill: o.fill || INK,
+      'letter-spacing': o.ls || 0
+    }, parent);
+    e.textContent = str;
+    return e;
+  }
+  function inout(g, a, b, d) {
+    tl.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d || 0.4, ease: 'power2.out', immediateRender: true }, a);
+    tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in', immediateRender: false }, b);
+  }
+  // Subtle left-side warm paper wash so borderless text always stays ultra-legible over any camera angle
+  var leftWash = S.svg('rect', { x: 0, y: 0, width: 520, height: H, fill: 'url(#paperFade)' }, ui);
+  var defs = S.svg('defs', {}, ov);
+  var lg = S.svg('linearGradient', { id: 'paperFade', x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, defs);
+  S.svg('stop', { offset: '0%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.92' }, lg);
+  S.svg('stop', { offset: '72%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.72' }, lg);
+  S.svg('stop', { offset: '100%', 'stop-color': '#F6F3EC', 'stop-opacity': '0' }, lg);
+
+  // Helper: borderless left-column station block (vertical accent bar + kicker + display title + sequential cues + citation)
+  function stationBlock(cfg) {
+    var g = S.svg('g', { opacity: 0 }, ui);
+    var x = 64, y = 76;
+    S.svg('rect', { x: x, y: y - 16, width: 5, height: 112, rx: 2.5, fill: cfg.color }, g);
+    text(g, x + 22, y + 2, cfg.kicker, { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: cfg.color, ls: 1.8 });
+    text(g, x + 22, y + 48, cfg.title1, { size: 42, weight: 800, fill: INK });
+    if (cfg.title2) text(g, x + 22, y + 92, cfg.title2, { size: 42, weight: 800, fill: cfg.color });
+    var cy = cfg.title2 ? y + 148 : y + 114;
+    cfg.cues.forEach(function (c) {
+      var cg = S.svg('g', { opacity: 0 }, g);
+      S.svg('circle', { cx: x + 28, cy: cy - 7, r: 4.5, fill: c.color || cfg.color }, cg);
+      text(cg, x + 44, cy, c.main, { font: "'Inter', sans-serif", size: 20, weight: 700, fill: INK });
+      if (c.sub) text(cg, x + 44, cy + 25, c.sub, { font: "'Inter', sans-serif", size: 15.5, weight: 500, fill: INK2 });
+      tl.fromTo(cg, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.42, ease: 'power2.out', immediateRender: true }, c.at);
+      cy += c.sub ? 66 : 46;
+    });
+    var cit = S.svg('g', { opacity: 0 }, g);
+    text(cit, x + 22, cy + 16, cfg.grade.toUpperCase() + '  ·  ' + cfg.cite, { font: "'JetBrains Mono', monospace", size: 13, weight: 600, fill: INK2 });
+    tl.fromTo(cit, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, cfg.citeAt);
+    inout(g, cfg.start, cfg.end, 0.4);
+  }
+
+  // ---- s1 Hook (Option B)
+  var hook1 = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 64, y: 66, width: 5, height: 150, rx: 2.5, fill: BLUE }, hook1);
+  text(hook1, 86, 86, 'SINEW  ·  BACK WORKOUTS', { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: BLUE, ls: 2 });
+  text(hook1, 86, 144, 'Wider grip =', { size: 52, weight: 800, fill: INK });
+  text(hook1, 86, 202, 'wider back?', { size: 52, weight: 800, fill: CORAL });
+  inout(hook1, 0.05, C.s1_mid - 0.15, 0.35);
+
+  var hook2 = S.svg('g', { opacity: 0 }, ui);
+  text(hook2, 640, 96, 'Or does grip direction matter more than width?', { anchor: 'middle', size: 38, weight: 800, fill: INK });
+  text(hook2, 640, 134, '4 core back lifts · vertical & horizontal pulling', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 600, fill: INK2 });
+  inout(hook2, C.s1_mid, C.s1_end - 0.1, 0.4);
+
+  // ---- s2 Back Anatomy Split
+  stationBlock({
+    kicker: 'BACK ANATOMY · 2 LINKED JOBS',
+    title1: 'Two pulling axes',
+    title2: 'cover the back',
+    color: CORAL,
+    start: C.s2, end: C.s2_end - 0.1,
+    cues: [
+      { at: C.s2_lats - 0.3, color: CORAL, main: 'Latissimus dorsi (lats)', sub: 'Pulls your upper arm down and back' },
+      { at: C.s2_traps - 0.3, color: GOLD, main: 'Mid-traps & rhomboids', sub: 'Draw shoulder blades toward the spine' },
+      { at: C.s2_pair - 0.3, color: BLUE, main: 'No lift isolates one muscle', sub: 'Pair vertical pulls + horizontal rows' }
+    ],
+    grade: 'established', cite: 'OpenStax A&P 2e §11.5', citeAt: C.s2_pair + 0.4
+  });
+
+  // ---- s3 Station 1: Pull-up
+  stationBlock({
+    kicker: '01 / 04  ·  VERTICAL PULL',
+    title1: 'Pull-up',
+    color: BLUE,
+    start: C.s3, end: C.s3_end - 0.1,
+    cues: [
+      { at: C.s3_emg - 0.3, color: CORAL, main: 'Lats lead the pull', sub: 'Overhand grip recruits more mid & lower traps' },
+      { at: C.s3_hang - 0.3, color: BLUE, main: 'Start from a full dead hang', sub: 'Straight arms, blades gently drawn down' },
+      { at: C.s3_chin - 0.3, color: EMERALD, main: 'Elbows down to the ribs', sub: 'Pull until your chin clears the bar' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Youdas 2010 · Dickie 2017 · Urbanczyk 2020', citeAt: C.s3_chin + 0.6
+  });
+
+  // ---- s4 Station 2: Lat Pulldown (answers Option B hook!)
+  stationBlock({
+    kicker: '02 / 04  ·  VERTICAL PULL',
+    title1: 'Lat pulldown',
+    color: BLUE,
+    start: C.s4, end: C.s4_end - 0.1,
+    cues: [
+      { at: C.s4_front - 0.3, color: CORAL, main: 'Front overhand to upper chest', sub: 'Beat behind-the-neck & underhand for lat EMG' },
+      { at: C.s4_width - 0.3, color: GOLD, main: '1× to 2× shoulder width: similar', sub: 'Ultra-wide grip adds no extra lat activity' },
+      { at: C.s4_med - 0.3, color: EMERALD, main: 'Medium grip just outside shoulders', sub: 'Allowed slightly heavier 6RM loads' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Signorile 2002 · Lusk 2010 · Andersen 2014', citeAt: C.s4_med + 0.6
+  });
+
+  // ---- s5 Station 3: Seated Cable Row
+  stationBlock({
+    kicker: '03 / 04  ·  HORIZONTAL PULL',
+    title1: 'Seated cable',
+    title2: 'row',
+    color: EMERALD,
+    start: C.s5, end: C.s5_end - 0.1,
+    cues: [
+      { at: C.s5_turn - 0.3, color: EMERALD, main: 'Shift to horizontal pulling', sub: 'Brings the upper & mid-back to center stage' },
+      { at: C.s5_trap - 0.3, color: CORAL, main: 'Highest mid-trap & rhomboid EMG', sub: 'Alongside a high lat-to-biceps ratio' },
+      { at: C.s5_tall - 0.3, color: BLUE, main: 'Sit tall — resist rocking back', sub: 'Drive the handle straight to your lower ribs' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Lehman 2004 · NSCA Essentials 4e', citeAt: C.s5_tall + 0.6
+  });
+
+  // ---- s6 Station 4: One-Arm Dumbbell Row
+  stationBlock({
+    kicker: '04 / 04  ·  HORIZONTAL PULL',
+    title1: 'One-arm',
+    title2: 'dumbbell row',
+    color: GOLD,
+    start: C.s6, end: C.s6_end - 0.1,
+    cues: [
+      { at: C.s6_trap - 0.3, color: GOLD, main: 'Mid & lower traps > upper traps', sub: 'Unilateral control one side at a time' },
+      { at: C.s6_bench - 0.3, color: EMERALD, main: 'Bench support lowers lumbar load', sub: 'Compared to unsupported bent-over rows' },
+      { at: C.s6_hip - 0.3, color: BLUE, main: 'Pull elbow toward the hip', sub: 'Full stretch at the bottom, zero torso twist' }
+    ],
+    grade: 'preliminary (EMG)', cite: 'Andersen 2012 · Fenwick 2009', citeAt: C.s6_hip + 0.6
+  });
+
+  // ---- Floating 3D pins anchored directly to Tibi's anatomy
+  var latPin = FX.pin(ov, { text: 'Lats: pull arm down & back', color: CORAL, dx: 44, dy: 20, size: 19 });
+  var trapPin = FX.pin(ov, { text: 'Mid-traps & rhomboids: blades together', color: GOLD, dx: 44, dy: -46, size: 19 });
+  var chinPin = FX.pin(ov, { text: 'Full dead hang → chin over bar', color: BLUE, dx: 44, dy: -40, size: 19 });
+  var frontPin = FX.pin(ov, { text: 'Front overhand · medium width', color: BLUE, dx: 46, dy: -36, size: 19 });
+  var torsoPin = FX.pin(ov, { text: 'Tall torso · zero rock', color: EMERALD, dx: 44, dy: -42, size: 19 });
+  var hipPin = FX.pin(ov, { text: 'Elbow toward hip · flat back', color: GOLD, dx: 44, dy: -42, size: 19 });
+  var corrTags = [
+    FX.pin(ov, { text: '01 Pull-up', color: BLUE, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '02 Lat pulldown', color: BLUE, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '03 Seated row', color: EMERALD, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '04 One-arm row', color: GOLD, center: true, dy: -16, size: 18 })
+  ];
+
+  // ---- s7 Closing Blueprint (borderless warm paper resolve over corridor)
+  var endBg = S.svg('rect', { x: 0, y: 0, width: W, height: H, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.7, immediateRender: true }, C.s7_meta - 0.2);
+
+  var bp = S.svg('g', { opacity: 0 }, ui);
+  text(bp, 640, 102, 'YOUR BACK WORKOUT BLUEPRINT', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 16, weight: 700, fill: BLUE, ls: 2.2 });
+  text(bp, 640, 152, 'Two pulling directions. Full range. Close to failure.', { anchor: 'middle', size: 38, weight: 800, fill: INK });
+
+  var bpRows = [
+    { at: C.s7_meta + 0.3, col: BLUE, tag: 'VERTICAL PULL', text: 'Pull-up or front overhand Lat Pulldown (medium grip)' },
+    { at: C.s7_meta + 2.2, col: EMERALD, tag: 'HORIZONTAL PULL', text: 'Seated Cable Row or One-Arm Dumbbell Row' },
+    { at: C.s7_meta + 4.4, col: CORAL, tag: 'VOLUME & EFFORT', text: 'Weekly hard sets close to failure · full stretched range' }
+  ];
+  bpRows.forEach(function (r, idx) {
+    var ry = 224 + idx * 82;
+    var rg = S.svg('g', { opacity: 0 }, bp);
+    S.svg('rect', { x: 180, y: ry - 26, width: 6, height: 52, rx: 3, fill: r.col }, rg);
+    text(rg, 206, ry - 4, r.tag, { font: "'JetBrains Mono', monospace", size: 14, weight: 700, fill: r.col, ls: 1.6 });
+    text(rg, 206, ry + 24, r.text, { font: "'Outfit', 'Inter', sans-serif", size: 26, weight: 700, fill: INK });
+    tl.fromTo(rg, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power2.out', immediateRender: true }, r.at);
+  });
+
+  var foot = S.svg('g', { opacity: 0 }, bp);
+  text(foot, 640, 496, 'strong / moderate  ·  Schoenfeld 2017 · Refalo 2023 · Kassiano 2023 · Youdas 2010 · Andersen 2014 · Lehman 2004', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 12.5, weight: 600, fill: INK2 });
+  text(foot, 640, 522, 'General education about exercise biomechanics, not individual medical advice.', { anchor: 'middle', font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
+  tl.fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, C.s7_close);
+
+  var logo = S.svg('g', { opacity: 0 }, bp);
+  G.logo(logo, { variant: 'lockup', size: 28, x: 552, y: 556 });
+  tl.fromTo(logo, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_close + 0.8);
+
+  tl.fromTo(bp, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_meta);
+  // Keep gentle motion alive through the final hold (MGL-004 / MGL-006)
+  tl.fromTo(bp, { y: 0 }, { y: -8, duration: D - C.s7_meta, ease: 'none', immediateRender: false }, C.s7_meta + 0.5);
+
+  // Fade left wash out during wide corridor shots and end screen
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, C.s1_mid - 0.2);
+  tl.fromTo(leftWash, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, C.s2 - 0.1);
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.5, immediateRender: false }, C.s6_end);
+
+  // ------------------------------------------------------------------ per-frame 3D binding & pins
+  function pr(v) { return stage.project(v); }
+  function headPt(fig, up) { var h = fig.world('head'); return pr(new THREE.Vector3(h.x, h.y + (up || 120), h.z)); }
+  function chestPt(fig, dy) { var c = fig.world('chest'); return pr(new THREE.Vector3(c.x, c.y + (dy || 0), c.z)); }
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+    figs.forEach(function (fg, k) { fg.setVisible(wide || Math.abs(tz - (Z[k] + 240)) < 1300); });
+
+    // Wide corridor station tags in s1 pull-back and s7 pull-back
+    var showWide1 = t > C.s1_mid + 0.6 && t < C.s1_end - 0.15;
+    var showWide7 = t > C.s7 + 0.3 && t < C.s7_meta + 0.2;
+    corrTags.forEach(function (pn, k) {
+      var a = 0;
+      if (showWide1) a = FX.win(t, C.s1_mid + 0.7 + k * 0.18, C.s1_end - 0.15, 0.25, 0.25);
+      else if (showWide7) a = FX.win(t, C.s7 + 0.3 + k * 0.18, C.s7_meta + 0.2, 0.25, 0.35);
+      pn.set(headPt(figs[k], 140), a);
+    });
+
+    // Anatomy & technique pins anchored directly to 3D Tibi's bones
+    latPin.set(chestPt(st1.fig, -20), FX.win(t, C.s2_lats, C.s2_traps - 0.4, 0.3, 0.25));
+    trapPin.set(chestPt(st1.fig, 65), FX.win(t, C.s2_traps, C.s2_pair - 0.2, 0.3, 0.25));
+    chinPin.set(headPt(st0.fig, 90), FX.win(t, C.s3_hang, C.s3_end - 0.3, 0.3, 0.25));
+    frontPin.set(headPt(st1.fig, 95), FX.win(t, C.s4_front, C.s4_med + 2.0, 0.3, 0.25));
+    torsoPin.set(chestPt(st2.fig, 40), FX.win(t, C.s5_tall, C.s5_end - 0.3, 0.3, 0.25));
+    hipPin.set(chestPt(st3.fig, 35), FX.win(t, C.s6_hip, C.s6_end - 0.3, 0.3, 0.25));
+  });
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

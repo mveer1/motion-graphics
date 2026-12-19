@@ -1,0 +1,92 @@
+{
+  "slug": "chest-training-guide",
+  "render": "out/fitness/chest-training-guide-landscape.mp4 (sha256: 38363b27688b36b9d6c8bc92ac25a2e93ed051cfbff32458f1fba21380fb44be)",
+  "reviewed_at": "2026-12-11",
+  "reviewer": "studio-orchestrator (automate)",
+  "method": [
+    "Verified every claim against research/dossier.json and validated via fitness.py dossier",
+    "Inspected all 15 rebuilt MP4 stills (qa/final-frames-sheet.png + full-res f01/f04/f06/f07/f09/f12/f14), qa/motion/seams.jpg, scene-sheet.jpg, cover.png, and poster.jpg",
+    "Ran fitness-qa.py --expect-audio, motion-qa.py project --expect-audio, and fitness-gates.py (including rig3d-check and anatomy3d-check)",
+    "Audited audio stems and rebuilt mix via ffmpeg ebur128, silencedetect, earshot measure, and direct WAV segment listening"
+  ],
+  "scores": {
+    "scientific_accuracy": {
+      "score": 8,
+      "evidence": "Zero % MVIC or isolation claims; all evidence grades (Strong Volume/Load/Freq, Moderate Fly=Press, Small Trials Push-Up, Preliminary Smith) match research/dossier.json with 'Not medical advice' disclosure (poster.jpg, f14-t149.8.png); minor s3/s8 verbal study-scope shorthand noted in narration-review.json."
+    },
+    "anatomical_accuracy": {
+      "score": 8,
+      "evidence": "anatomy3d-check passes; s2 cut.chest depicts diverging clavicular & sternocostal pectoralis major heads; s9 front-3/4 push-up cleanly places Chest sEMG on pec@L and Triceps sEMG on triceps@L (f12-t129.0.png); s4 ponytail backrest clip fixed (cover.png)."
+    },
+    "biomechanical_accuracy": {
+      "score": 7,
+      "evidence": "On-screen kinematics look coherent and all sEMG/angle/lever graphics carry 'illustrative' tags (f01-t000.0, f04-t033.5, f09-t102.0, s8 braced vs hip-sag), but upstream shipped kit exercises3d.js barbell-bench-press fails G3 rig3d-check ('IK hand target 0.3 units beyond reach' at m lockout in s3/s6) until a kit release lands."
+    },
+    "visual_consistency": {
+      "score": 9,
+      "evidence": "Consistent Sinew Lab #F6F3EC paper, cobalt Tibi, semantic coral/marigold/emerald cues, paint-order text halos, and ChestRigs station floors across all 11 scenes (qa/final-frames-sheet.png, seams.jpg)."
+    },
+    "character_consistency": {
+      "score": 8,
+      "evidence": "3D Tibi (male/female variants) maintains consistent cobalt skin, shorts/amber band, shoes, and clean push-up/press/fly silhouettes after s4 ponytail and s9 camera fixes (cover.png, f09-t102.0, f12-t129.0)."
+    },
+    "storytelling": {
+      "score": 8,
+      "evidence": "Cohesive 11-scene arc from 0->60 deg hook through mechanism cutaway, EMG-vs-growth comparisons, push-up parity/myth bust, meta-analytic volume rules, and checklist callback; mild study-count phrasing repetition noted by narration-critic."
+    },
+    "animation_quality": {
+      "score": 8,
+      "evidence": "fitness-qa motion=0.94, frozen=0, crisp cut seams across all 10 boundaries, smooth s10 curve/bar completion; motion-qa notes 160/221 linear entrance UI fades and 1.23s low-motion hold in s10."
+    },
+    "information_density": {
+      "score": 7,
+      "evidence": "Compact 347 tokens over 166.9s (~131 WPM mean) with clean captions and cards; s10 condenses three Schoenfeld meta-analyses quickly without an internal breath pause at 144.375s."
+    },
+    "audio_quality": {
+      "score": 8,
+      "evidence": "EBU R128 -17.0 LUFS, LRA 3.0 LU, -1.4 dBTP clean mix, crisp pronunciation resolving all 6 ASR divergences, zero transition whooshes; synthesized via local Kokoro 0.9.4 fallback (fallback_used=true)."
+    },
+    "production_efficiency": {
+      "score": 8,
+      "evidence": "Built natively on shipped 3D studio fitness kit (tibi3d, anatomy3d, exercises3d, ChestRigs wrapper) and Sinew Lab tokens without custom hacks, cleanly passing rebuild validation."
+    }
+  },
+  "issues": [
+    {
+      "id": "FR-001",
+      "scene": "s3, s6",
+      "time": "27.0-41.8, 74.8-90.2",
+      "problem": "Upstream shipped kit pose X3['barbell-bench-press'] in src/studio/kits/fitness/exercises3d.js fails G3 rig3d-check ('IK hand target 0.3 units beyond reach (limb fully stretched)' at male lockout).",
+      "severity": "major",
+      "dimension": "biomechanical_accuracy",
+      "fix": "Reduce lockout bar reach / increase lockFlex slightly in src/studio/kits/fitness/exercises3d.js, ship a kit-release upgrade, re-render s3/s6 or rebuild, and re-run fitness-gates.py.",
+      "rerender": true,
+      "status": "open"
+    },
+    {
+      "id": "FR-002",
+      "scene": "all (audio)",
+      "time": "0.0-163.9",
+      "problem": "Narration synthesized via local Kokoro 0.9.4 fallback (fallback_used=true) because VoiceStudio (127.0.0.1:3900) was offline; s10 internal break at 144.375s has zero pause.",
+      "severity": "minor",
+      "dimension": "audio_quality",
+      "fix": "Requires human live listen sign-off (or VoiceStudio re-synthesis if preferred).",
+      "rerender": false,
+      "status": "open"
+    },
+    {
+      "id": "FR-003",
+      "scene": "s1-s11",
+      "time": "8.5-151.8",
+      "problem": "Pre-rebuild visual review found 12 defects (seams V-001, s9 rear sensor V-002, s5 clipping V-003, s10 bar timing V-004, s7 r_perp V-005, s3 label V-006, s2 crop/halo V-007, floors V-008, s8 sag V-009, s4 ponytail V-010, s9 bare open V-011, s11 clearance V-012).",
+      "severity": "major",
+      "dimension": "visual_consistency",
+      "fix": "Fixed across src/chest-rigs.js and src/index.html and verified in rebuilt 38363b27 final.mp4.",
+      "rerender": true,
+      "status": "fixed",
+      "fixed_in": "38363b27688b36b9d6c8bc92ac25a2e93ed051cfbff32458f1fba21380fb44be"
+    }
+  ],
+  "verdict": "fail",
+  "notes": "Mean=7.90 >= 7.5 and min=7 >= 6, but critical dimension biomechanical_accuracy is scored 7 (< 8 critical_min) transparently due to shipped kit src/studio/kits/fitness/exercises3d.js failing G3 rig3d-check on barbell-bench-press (FR-001). All project-level visual defects (FR-003) are fixed and verified; G1 and G3 human sign-offs remain awaiting-human-signoff in qa/fitness-signoff.json (never fabricated)."
+}

@@ -1,0 +1,79 @@
+{
+  "id": "skill-studio-orchestrator",
+  "name": "Studio Orchestrator (Draft Workflow)",
+  "component_type": "skill",
+  "purpose": "End-to-end production router and 4-phase state machine for Motion Lab studio films with explicit Human-in-the-Loop (HITL) gates (or principle-backed autonomous execution via `automate=true`, default `false`), domain/form classification, subagent enforcement, HyperFrames/hardware guardrails, focus-only allocation without phase time limits, and post-build learning loops.",
+  "capabilities": [
+    "Routes initial user prompts to domain packs (fitness, mythic-tales, general studio) and video form playbooks (short-form, mid-form, long-form)",
+    "Orchestrates the 4-phase lifecycle with 5 Human-in-the-Loop checkpoints (scope/research, hook bake-off, blueprint, contact sheets, final audio/accuracy sign-off) plus an `automate` flag (default false) that bypasses HITL pauses using principle-backed decisions without forging human accuracy sign-offs",
+    "Enforces subagent invocation (story-writer, visual-director, technical-researcher, media-critic) and single-lock Apple Silicon scheduling",
+    "Applies HyperFrames adapter guardrails on vendored web animation skills and allocates AI reasoning focus without phase or task execution time limits"
+  ],
+  "location": ".claude/skills/studio-orchestrator",
+  "version": "0.2.0-draft",
+  "installation": {
+    "required": false,
+    "instructions": "Installed in workspace under .claude/skills/studio-orchestrator/; register and verify with scripts/workspace-governance.py."
+  },
+  "dependencies": [
+    "skill-fitness",
+    "skill-mythic-tales",
+    "skill-short-form",
+    "skill-mid-form",
+    "skill-long-form",
+    "skill-technical-researcher",
+    "skill-story-writer",
+    "skill-creative-director",
+    "skill-visual-director",
+    "skill-motion-graphics-designer",
+    "skill-motion-director",
+    "skill-motion-library-guide",
+    "skill-voice-director",
+    "skill-caption-designer",
+    "skill-bg-music",
+    "skill-real-sfx",
+    "skill-earshot",
+    "skill-video-assembler",
+    "skill-media-critic",
+    "skill-motion-graphics-learning",
+    "skill-parallel-session",
+    "skill-session-summary",
+    "skill-workspace-steward"
+  ],
+  "compatibility": {
+    "apple_silicon_tested": true,
+    "runtime": "agent-host",
+    "notes": "Draft orchestration skill tested against workspace governance and schema rules; refine HITL checkpoints across upcoming studio pilots before promoting to approved."
+  },
+  "documentation_urls": [
+    ".claude/skills/studio-orchestrator/SKILL.md",
+    "docs/motion-graphics-principles.md",
+    "docs/motion-graphics-technical-reference.md"
+  ],
+  "licensing": {
+    "spdx_identifier": "MIT",
+    "status": "verified",
+    "commercial_use": true,
+    "notes": "Workspace-authored orchestration skill."
+  },
+  "security": {
+    "requires_filesystem_write": true,
+    "requires_network": false,
+    "requires_execution": true,
+    "sensitive_data_exposure": false,
+    "notes": "Delegates file writes and renders strictly through workspace CLI scripts and phase subagents under .locks/ hardware serialization."
+  },
+  "owner": "motion-graphics",
+  "status": "experimental",
+  "approval_evidence": "Draft orchestrator authored 2026-12-06 from full empirical pipeline trace; pending multi-film pilot sign-off before promotion from experimental.",
+  "architecture_ref": "ARCHITECTURE.md",
+  "last_verified": "2026-12-10",
+  "tags": [
+    "orchestrator",
+    "workflow",
+    "hitl",
+    "automate",
+    "lifecycle",
+    "routing"
+  ]
+}

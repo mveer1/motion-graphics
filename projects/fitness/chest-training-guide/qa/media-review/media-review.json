@@ -1,0 +1,685 @@
+{
+  "critic": "media-critic",
+  "status": "complete",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/chest-training-guide",
+    "title": "How Chest Workouts Actually Work",
+    "duration_seconds": 166.9,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "current",
+    "version_or_fingerprint": "38363b27688b36b9d6c8bc92ac25a2e93ed051cfbff32458f1fba21380fb44be"
+  },
+  "verdict": {
+    "overall_status": "usable_with_revisions",
+    "release_recommendation": "revise_before_release",
+    "confidence": "high",
+    "summary": "Visual execution after rebuild (video 76.8/100) and audio mix (82.2/100) are clean and cohesive, with all 12 initial visual/seam defects fixed; however, release stays gated behind upstream kit G3 barbell-bench-press IK reach fix, major spoken script compression/precision items in narration-critic (67.6/100), VoiceStudio vs Kokoro fallback notice, and human G1/G3 sign-off.",
+    "rationale": [
+      "Visual rebuild resolved every transition overlap, text clipping, s4 ponytail clipping, s7 missing r_perp vector, s8 hip-sag clarity, s9 back-mounted Chest sEMG placement, and s10 incomplete 3d/wk bar across renders/landscape/final.mp4.",
+      "Audio stream passes EBU R128 (-17.0 LUFS, -1.4 dBTP) cleanly across all scenes with zero dialogue masking and verified pronunciation resolving all 6 ASR divergences.",
+      "Release blockers/revisions remain: (1) upstream shared kit src/studio/kits/fitness/exercises3d.js fails G3 rig3d-check (barbell-bench-press m lockout 0.3 units beyond reach), (2) narration-critic flagged unexpanded jargon and s10 3-meta-analysis compression plus minor s3/s8 study conflations, and (3) human G1/G3 live-listen and anatomy sign-off is required."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 76.8,
+      "weighted_0_to_10": 7.68,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json",
+      "findings_count": 3,
+      "critical_failure_count": 0,
+      "summary": "Rebuilt chest-training-guide scores 76.8/100 (7.68/10, usable_with_revisions). Fixes resolved all 12 pre-rebuild defects (V-001..V-012): every seam now cuts cleanly with symmetric station floors, s4 ponytail clears the backrest, s5 fits cleanly inside 1280px, s7 sustains r_perp lever arm, s9 anchors Chest & Triceps sEMG accurately from a front-3/4 view, and s10 finishes all equal-work bars clearly before exit. Remaining items are upstream exercises3d.js barbell-bench-press lockout reach (G3 gate), linear entrance tween polish, and dark-pill SVG white halo thickness.",
+      "not_assessed": [
+        "Speech teaching logic and domain accuracy (narration-critic / fitness gate).",
+        "Audio mixing, loudness, and pronunciation (audio-critic).",
+        "Independent portrait 9:16 crop (project brief scoped landscape only)."
+      ]
+    },
+    "audio": {
+      "status": "complete",
+      "weighted_0_to_100": 82.2,
+      "weighted_0_to_10": 8.22,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "strong",
+      "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json",
+      "findings_count": 3,
+      "critical_failure_count": 0,
+      "summary": "chest-training-guide scores 82.2/100 (8.22/10, strong) for audio execution. Intelligibility, IPA pronunciation, spectral cleanliness, and EBU R128 headroom (-17.0 LUFS, LRA 3.0 LU, -1.4 dBTP) are well-controlled with zero masking or transition whooshes. Primary notes are disclosure of local Kokoro 0.9.4 fallback synthesis (VoiceStudio unreachable), a 0.0s internal clause break in s10 ('cutoff. Push'), and conservative static ambiance in bgm.wav.",
+      "not_assessed": [
+        "Human perceptual live-speaker playback (hardware human check deferred to project owner)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 67.6,
+      "weighted_0_to_10": 6.76,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json",
+      "findings_count": 9,
+      "critical_failure_count": 0,
+      "summary": "chest-training-guide scores 67.6/100 (usable_with_revisions) as an educational mid-form fitness narration. It stands out for strong evidence discipline\u2014strictly obeying research/dossier.json do_not_claim rules (zero MVIC percentages, zero isolation claims, explicit separation of acute EMG from 10-week growth, explicit Smith-vs-free-weight caution, and refusing unproven set thresholds)\u2014and uses clear two-beat investigative arcs (s4-s5, s6-s7) plus plain-language anatomy equivalents. Its main weaknesses are compressed or unexplained terms/mechanisms in speech (s2 fan actions and 'near failure'/'rib serratus', s5 'split sets' and Smith rail differences, s7 'lever-arm tension', s8 'scaled push-ups', s10 'hard sets' and missing practical starting set targets alongside dense 3-meta-analysis compression), two study-scope conflations (s3 merging Stastny 2017's 14 barbell EMG studies with dumbbell pressing while omitting lower dumbbell triceps EMG; s8 implying both push-up trials measured chest growth), a misplaced causal clause in s9, and repetitive study-count sentence openers across 7 of 11 scenes. All 11 scenes in captions/chest-training-guide.vtt match src/narration.json verbatim, while Whisper 'asr' in audio/words.json flags 6 single-word divergences and a clamped s7 tail word ('stretch.') for audio-critic and video-critic verification.",
+      "not_assessed": [
+        "Direct listening to renders/landscape/final.mp4 or audio/s1.wav-s11.wav to confirm whether the 6 Whisper small.en ASR divergences in audio/words.json (s2 'made your', s4 'peek', s5 'and 30', s6 'Weight'/'steady', s7 'and 26', s9 'tricep') are TTS pronunciation errors or ASR artifacts.",
+        "Vocal delivery quality, timbre, prosody, audible speaking rate, pronunciation execution, music bed mixing, and SFX (owned by audio-critic).",
+        "Visual execution, 3D Tibi anatomical and biomechanical fidelity, caption legibility, and on-screen coverage of cues/disclaimers omitted from speech (owned by video-critic).",
+        "Independent external primary-literature verification beyond the project's verified research/dossier.json and research.json."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-013",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 27.0,
+      "time_end_seconds": 90.7,
+      "scene_ids": [
+        "s3",
+        "s6"
+      ],
+      "section_ids": [
+        "s3",
+        "s6"
+      ],
+      "beat_ids": [
+        "s3",
+        "s6"
+      ],
+      "observation": "Upstream fitness kit exercise 'barbell-bench-press' in src/studio/kits/fitness/exercises3d.js fails G3 rig3d-check ('IK hand target 0.3 units beyond reach' at male lockout).",
+      "impact": "Automated G3 gate cannot pass and barbell lockout shows slight shoulder/elbow overextension on flat press scenes.",
+      "recommendation": "Update barbell-bench-press reach/bar height in src/studio/kits/fitness/exercises3d.js, ship a kit release, upgrade the project, and re-verify G3.",
+      "likely_owner": "kit-release / fitness-animation",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F-01",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 8.8,
+      "time_end_seconds": 147.375,
+      "scene_ids": [
+        "s2",
+        "s5",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "section_ids": [
+        "s2",
+        "s5",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "beat_ids": [
+        "s2",
+        "s5",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "observation": "Spoken script leaves key operational phrases undefined in audio ('near failure', 'rib serratus', 'split sets', Smith rail difference, why wide arms raise lever-arm torque, how to scale push-ups, and what counts as a hard set).",
+      "impact": "First-time viewers rely heavily on on-screen cards to unpack mechanisms that narration glosses over.",
+      "recommendation": "Insert brief 4-8 word spoken clarifiers during a future Phase 2 script pass before re-synthesizing voice.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "cross_modal",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F-02",
+          "dimension": "N7",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-002",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 136.785,
+      "time_end_seconds": 150.375,
+      "scene_ids": [
+        "s10"
+      ],
+      "section_ids": [
+        "s10"
+      ],
+      "beat_ids": [
+        "s10"
+      ],
+      "observation": "s10 compresses three Schoenfeld meta-analyses (15-study graded slope, 21-study load parity, 25-study frequency) into 31 words with zero internal breath gap between 'cutoff.' and 'Push' (144.375s) while omitting a spoken starting set range.",
+      "impact": "High cognitive and acoustic pacing pressure at the programming climax; viewers rely heavily on the three side cards to absorb frequency and load rules.",
+      "recommendation": "Allocate ~4-6s more speech/pause budget in s10 (splitting volume slope from load/frequency with a 0.3s beat) if revising the script.",
+      "likely_owner": "story-writer / voice-director",
+      "root_cause_category": "cross_modal",
+      "confidence": "high",
+      "synthesis_only": true
+    },
+    {
+      "id": "MC-004",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F-03",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "F-08",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 32.07,
+      "time_end_seconds": 150.375,
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "beat_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "observation": "Minor spoken study-scope conflations vs research/dossier.json: s3 merges Stastny 2017 barbell studies with Saeterbakken 2011 dumbbells without noting lower dumbbell triceps EMG; s8 credits chest growth to two push-up trials when only Kikuchi 2017 measured hypertrophy; s7 uses 'identically' where dossier recommends 'statistically indistinguishable'.",
+      "impact": "Slightly overstates study breadth in spoken delivery, though on-screen citations stay faithful.",
+      "recommendation": "Tighten wording in s3, s7, and s8 to distinguish acute/strength vs hypertrophy trial scopes during a script revision.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F-04",
+          "dimension": "N6",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "F-05",
+          "dimension": "N2",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "F-06",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "F-07",
+          "dimension": "N9",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.2,
+      "time_end_seconds": 138.205,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "beat_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "observation": "Script craft patterns flagged by narration-critic: stock 'Did you know' opener (selected intentionally by user at HITL-2), 7/11 scenes starting with 'Across/In/Over N studies...', missing verbal transitions into s8/s10, and misplaced causal clause on s9 narrower push-ups.",
+      "impact": "Gives mid-body narration a slightly repetitive academic cadence compared to 'sinew-coach' conversational warmth.",
+      "recommendation": "Keep HITL-2 approved hook if desired, or refresh transitions and vary sample-count sentence openers in v2.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-001",
+          "dimension": "A3",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 163.9,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "beat_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "observation": "Narration audio was synthesized via local Kokoro 0.9.4 fallback (fallback_used=true) because VoiceStudio was unreachable on 127.0.0.1:3900.",
+      "impact": "Delivery is intelligible and free of artifacts, but policy requires explicit fallback notification and human live-listen confirmation.",
+      "recommendation": "Deliver explicit fallback notice in final report and offer VoiceStudio re-synthesis when server is online.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-014",
+          "dimension": "V3",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 166.9,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "beat_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "observation": "motion-qa reports 160/221 linear 'none' entrance eases, 7/11 scenes starting entrances on cut, and a 1.23s low-motion hold in s10 (143.07-144.3s).",
+      "impact": "Secondary UI transitions feel slightly mechanical relative to smooth 3D character kinematics.",
+      "recommendation": "Adopt decelerating UI ease defaults (power2.out / expo.out) and slight stagger offsets on future projects.",
+      "likely_owner": "motion-graphics-designer",
+      "confidence": "high",
+      "root_cause_category": "visual",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-015",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json"
+        },
+        {
+          "domain": "narration",
+          "finding_id": "F-09",
+          "dimension": "N12",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json"
+        },
+        {
+          "domain": "audio",
+          "finding_id": "A-003",
+          "dimension": "A7",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 166.9,
+      "scene_ids": [
+        "s1",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s11"
+      ],
+      "section_ids": [
+        "s1",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s11"
+      ],
+      "beat_ids": [
+        "s1",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s11"
+      ],
+      "observation": "Cosmetic polish items remain: '#ov text' halo slightly thickens white text inside dark badges ('Bench 12 deg', '30 deg'), s5 right bars sit ~8px from x=1280, ambient loop stays harmonically uniform across 167s, and s11 closing line mirrors s2's list rather than summarizing weekly sets.",
+      "impact": "None block readability or clarity; minor refinement headroom.",
+      "recommendation": "Optional visual/audio polish alongside any future script revision.",
+      "likely_owner": "motion-graphics-designer / story-writer",
+      "root_cause_category": "shared_or_uncertain",
+      "confidence": "high",
+      "synthesis_only": true
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Cohesive multi-modal biomechanical storytelling anchored strictly to scientific evidence guardrails (zero MVIC %, zero isolation myths, 'illustrative' caveats throughout).",
+      "evidence": "All 11 rebuilt visuals show active 3D biomechanics matched cleanly to word-timed narration (s1 tilting hook, s2 fan cutaway, s4 alignment, s7 r_perp lever arm, s9 front-3/4 pec@L/triceps@L sEMG, s10 continuous slope + equal frequency bars).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "qa/final-frames-sheet.png"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N8",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "src/narration.json"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A11",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "final-mix.wav"
+        }
+      ]
+    },
+    {
+      "statement": "Clean technical delivery: crisp seams, context-aware caption lanes, -17.0 LUFS EBU R128 loudness (-1.4 dBTP), zero black/frozen frames, and verified ASR pronunciation.",
+      "evidence": "qa/motion/seams.jpg shows clean transitions on all 10 seams; EBU R128 + direct mix listening verify articulate narration ~18 dB above CC0 ambient bed with zero transition whooshes.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V5",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "qa/motion/seams.jpg"
+        },
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "/tmp/audio-critic/final-mix.wav"
+        },
+        {
+          "domain": "narration",
+          "dimension": "N1",
+          "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "audio/words.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "missing_specialist",
+      "severity": "warning",
+      "detail": "Subagent audio-critic (dcbb7b81) terminated with HTTP 429 RESOURCE_EXHAUSTED before returning a report; per media-critic fallback rules, the orchestrator executed the full acoustic rubric sequentially via direct listening across all timeline segments + FFprobe/FFmpeg/Earshot verification.",
+      "impact": "Full coverage achieved cleanly without blind spots, though independent-context isolation is reduced compared to a clean subagent pass."
+    },
+    {
+      "domain": "video",
+      "issue_type": "stale_target",
+      "severity": "info",
+      "detail": "Subagent video-critic (b1f4d79e) evaluated the pre-fix render (64.0/100, V-001..V-012); after implementing fixes across all 12 findings and rebuilding final.mp4 (sha256 38363b27...), orchestrator re-scored all 12 video dimensions directly from the rebuilt frames, seams, cover, and QA outputs (76.8/100).",
+      "impact": "Consolidated review accurately reflects the current rebuilt artifact."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "mixed",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "sequential",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/chest-training-guide/qa/media-review/video-review.json",
+        "notes": "Initial pass by video-critic subagent b1f4d79e (64.0/100) surfaced V-001..V-012; orchestrator re-audited the rebuilt final.mp4 (sha256 38363b27...) directly (76.8/100)."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "direct",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/chest-training-guide/qa/media-review/audio-review.json",
+        "notes": "Executed directly under audio-critic rubric after subagent dcbb7b81 hit HTTP 429 RESOURCE_EXHAUSTED; verified stems, rebuilt mix windows, and full final-mix.wav metrics (82.2/100)."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/chest-training-guide/qa/media-review/narration-review.json",
+        "notes": "Independent narration-critic subagent 845e63e5 review (67.6/100) preserved verbatim; narration script and word timings are unchanged in rebuilt render."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/chest-training-guide/renders/landscape/final.mp4",
+      "projects/fitness/chest-training-guide/qa/final-frames-sheet.png",
+      "projects/fitness/chest-training-guide/qa/motion/seams.jpg",
+      "projects/fitness/chest-training-guide/qa/motion/scene-sheet.jpg",
+      "projects/fitness/chest-training-guide/qa/motion/motion-qa.json",
+      "projects/fitness/chest-training-guide/qa/gates.json",
+      "projects/fitness/chest-training-guide/out/fitness/chest-training-guide-landscape-cover.png",
+      "out/fitness/chest-training-guide-landscape-cover.png",
+      "projects/fitness/chest-training-guide/poster.jpg",
+      "projects/fitness/chest-training-guide/audio/narration-full.wav",
+      "projects/fitness/chest-training-guide/audio/bgm.wav",
+      "projects/fitness/chest-training-guide/audio/sfx-track.wav",
+      "/tmp/audio-critic/final-mix.wav",
+      "projects/fitness/chest-training-guide/research/dossier.json",
+      "projects/fitness/chest-training-guide/src/narration.json",
+      "projects/fitness/chest-training-guide/audio/words.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Audio, video, and narration findings reconciled against rebuilt 166.900s final.mp4 (sha256 38363b27...). All 6 ASR divergences flagged by narration-critic cleared via direct listening."
+  },
+  "not_assessed": [
+    "Human live-speaker listening verification and G1/G3 human fitness sign-off (never automated per MGL-010).",
+    "Standalone 9:16 portrait layout (not in project brief)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P1",
+      "action": "Fix upstream barbell-bench-press lockout reach in src/studio/kits/fitness/exercises3d.js, release via kit-release, upgrade chest-training-guide, and re-run fitness-gates.py.",
+      "owner": "kit-release / fitness-animation",
+      "depends_on": [],
+      "expected_effect": "Clears automated G3 rig3d-check failure ahead of human anatomy sign-off."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002",
+        "MC-003",
+        "MC-004",
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "In a future story revision (if requested before public publish), clarify undefined phrases in s2/s5/s7/s8/s10, unpack s10 with a brief breath pause and practical set range, and align s3/s8 study scoping verbatim to dossier.",
+      "owner": "story-writer / voice-director",
+      "depends_on": [],
+      "expected_effect": "Lifts narration pedagogical clarity and listener retention toward 80+/100."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P2",
+      "action": "Start VoiceStudio (127.0.0.1:3900) before any re-synthesis so intended mlx-audio voice renders cleanly instead of local Kokoro fallback, and complete human G1/G3 sign-off.",
+      "owner": "voice-director / human-reviewer",
+      "depends_on": [
+        2
+      ],
+      "expected_effect": "Upgrades voice warmth/prosody and clears human release gates."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-007",
+        "MC-008"
+      ],
+      "priority": "P3",
+      "action": "Exclude dark SVG badge text from white paint-order halo stroke, add 12-16px right padding on s5 metric bars, and convert remaining linear entrance eases to power2.out.",
+      "owner": "motion-graphics-designer",
+      "depends_on": [
+        1
+      ],
+      "expected_effect": "Polishes UI micro-contrast and easing feel."
+    }
+  ]
+}

@@ -251,25 +251,25 @@ def cmd_classify(args: argparse.Namespace) -> int:
 
 
 PLAN_STEPS = [
-    ("1 Brief", "fitness.py new <slug> --topic ... --type <form>; fill brief.json (objective, audience, key points, 1-3 directions) from the plan above."),
+    ("1 Brief & Scope", "fitness.py new <slug> --topic ... --type <form>; fill brief.json (objective, audience, key points, 1-3 directions, personality) from the plan above. HITL-1: confirm scope, form and multi-exercise vs. single-lift focus."),
     ("2 Research", "technical-researcher + references/research-protocol.md: research.json (pipeline dossier, validate-research.py) AND research/dossier.json (claims, grades, sources verified via Europe PMC or the publisher). Gate: fitness.py dossier <slug>."),
-    ("3 Story", "story-writer rulebook + the form skill (short-form | mid-form | long-form) + references/storytelling.md: beatmap.json, storyboard.json (a why per scene), src/narration.json. Every sentence maps to a dossier claim id. Gate: qa/story-review.json complete."),
-    ("4 Look", "body-lab template on sinew-lab; pick visual systems from the plan; references/visual-systems.md for the kit API."),
-    ("5 Audio", "voice-director preset/respellings; build-audio.py (VoiceStudio primary with Kokoro fallback, fitness preset / specs/fitness-spec.json brand.voice); studio.py captions --timing words."),
-    ("6 Visuals", "src/index.html from the fitness-explainer template: Tibi + exercise library + anatomy + graphics, every beat snapped to measured words (studio.py words); no static frame while narration speaks."),
-    ("7 Sound", "audio/generate_bed_and_sfx.py from .claude/skills/fitness/scripts/sinew_sound.py (brand bed, rep thuds, spark chime), levelled against the measured narration."),
-    ("8 Pre-render gate", "studio.py validate; hyperframes snapshot contact sheets under session-guard; fitness.py check."),
-    ("9 Render", "studio.py build <slug> (takes the render lock; one heavy job at a time)."),
-    ("10 Review", "Watch the render's frames; studio.py review --init + qa/creative-review.json; fitness.py review <slug> --init then score qa/fitness-review.json. Critical science, anatomy or biomechanics issues = fail."),
-    ("11 Fix and re-render", "Route each issue to its phase, fix, re-render, re-review until fitness.py review passes; then story-writer retro and a production report in qa/production-report.md."),
+    ("3 Story & Blueprint", "Invoke story-writer subagent + form skill (short-form | mid-form | long-form) + creative-director + references/storytelling.md: beatmap.json, storyboard.json (a why, shot, and device per scene; 3 distinct hook directions MGL-001), src/narration.json. HITL-2/3: approve hook direction and blueprint (MGL-009). Gate: qa/story-review.json complete."),
+    ("4 Look & Engines", "body-lab template on sinew-lab; pick visual systems and per-scene engine (visual-director: 2D kit, Three.js Tibi 3D rig, or Blender plate); consult references/visual-systems.md and references/motion-3d.md."),
+    ("5 Audio & Captions", "voice-director preset/respellings; build-audio.py (VoiceStudio primary with Kokoro fallback, voice_preset 'fitness' / specs/fitness-spec.json brand.voice); studio.py captions --timing words (caption-designer)."),
+    ("6 Visuals", "src/index.html from fitness-explainer using motion-graphics-designer + fitness-animation + fitness-anatomy + motion-director: Tibi 2D/3D + exercise rigs + anatomy + graphics snapped to measured words (studio.py words); zero static frames while narration speaks."),
+    ("7 Sound", "bg-music + real-sfx + earshot (plus .claude/skills/fitness/scripts/sinew_sound.py for brand cues): themed BGM bed + tactile rep/cue foley levelled against measured narration."),
+    ("8 Pre-render gate", "studio.py validate; studio.py script; studio.py direction; frame-review.py / fitness-animatic.py; fitness.py check; motion-qa.py composition. HITL-4: inspect contact sheets before heavy render."),
+    ("9 Render", "studio.py build <slug> (via video-assembler + hostprofile; takes the single heavy render lock)."),
+    ("10 Review", "Watch rendered frames and listen to mix (media-critic + fitness-qa); studio.py review --init + qa/creative-review.json; fitness.py review <slug> --init then score qa/fitness-review.json. HITL-5: final human audio/accuracy sign-off (qa/fitness-signoff.json)."),
+    ("11 Fix, Learn & Publish", "Route each issue to its owning phase, fix, re-render, re-review; then story-writer retro, motion-graphics-learning (MGL-*), fitness-publish (chapters, refs, clips) and qa/production-report.md."),
 ]
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
     c = classify(args.topic, args.type)
     cmd_classify(argparse.Namespace(topic=args.topic, type=args.type, json=False))
-    print("\nSkills to load: fitness (this), " + f"{c['form']}-form, story-writer, technical-researcher, voice-director, caption-designer, video-assembler, earshot")
-    print("Kit scripts   : _studio/studio-rig.js, _studio/kits/fitness/{tibi,exercises,anatomy,graphics,library,sculpt-data,sculpt}.js")
+    print("\nSkills to load: studio-orchestrator (router), fitness, " + f"{c['form']}-form, story-writer (subagent), technical-researcher, creative-director, visual-director, fitness-animation, fitness-anatomy, motion-graphics-designer, motion-director, voice-director, caption-designer, bg-music, real-sfx, earshot, video-assembler, media-critic, fitness-qa, fitness-publish")
+    print("Kit scripts   : _studio/studio-rig.js, _studio/kits/fitness/{sculpt-data,sculpt,exercises,anatomy,graphics,library,stations}.js (+ optional {tibi3d,anatomy3d,exercises3d,film3d}.js for 3D)")
     print("\nSteps:")
     for name, what in PLAN_STEPS:
         print(f"  {name:20s} {what}")
@@ -296,7 +296,12 @@ def cmd_new(args: argparse.Namespace) -> int:
     pj = load(pdir / "project.json")
     pj["style"] = c["style_system"]
     pj.setdefault("audio", {})
-    pj["audio"].update({"narration": True, "voice": c["voice"]["id"], "speed": c["voice"]["speed"]})
+    pj["audio"].update({
+        "narration": True,
+        "voice": c["voice"]["id"],
+        "voice_preset": "fitness",
+        "speed": c["voice"]["speed"],
+    })
     write_json(pdir / "project.json", pj)
     brief = load(pdir / "brief.json")
     brief["research"] = {"required": True, "reason": "Fitness film: physiological and training claims need research.json and research/dossier.json (fitness research protocol)."}

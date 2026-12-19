@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How Quads Workouts Actually Work</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew 3D mid-form, landscape (1280x720, 30 FPS). Fonts named literally for HyperFrames: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="140.5">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * How Quads Workouts Actually Work (mid-form, landscape 1280x720, 30 FPS).
+ * Claims: research/dossier.json (OpenStax A&P 2e 11.6; Kubo 2019; Bloomquist 2013;
+ * Escamilla 1998; Da Silva 2008; DeForest 2014; Zabaleta-Korta 2021; Pedrosa 2022;
+ * Fonseca 2014; Schoenfeld 2017; Refalo 2023; Kassiano 2023).
+ * Borderless scene typography per MGL-012.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, END = C.speech_end, D = C.duration;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, P = K.palette, T3 = K.t3d, FX = T3.film;
+  var W = 1280, H = 720;
+  var stage = T3.stage(document.getElementById('gl'), { width: W, height: H, grid: false });
+  stage.camera.far = 22000;
+  var m = T3.motion();
+  // Four 3D stations along one continuous Sinew corridor (1500 units apart on z)
+  // 0: Barbell Back Squat | 1: 45-Degree Leg Press | 2: Dumbbell Split Squat | 3: Machine Leg Extension
+  var Z = [0, -1500, -3000, -4500];
+  var INK = '#1B1D29', INK2 = '#4A4E60', BLUE = '#2F56E0', CORAL = '#E24E42', GOLD = '#D98218', EMERALD = '#12A36E';
+
+  // ------------------------------------------------------------------ corridor environment (warm paper wall + radial floor grids)
+  function canvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+  var floorTex = canvasTex(512, 512, function (x, w, h) {
+    x.strokeStyle = 'rgba(80,70,50,0.18)'; x.lineWidth = 2;
+    for (var i = 0; i <= 10; i++) {
+      var q = i * w / 10;
+      x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+      x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+    }
+    x.globalCompositeOperation = 'destination-in';
+    var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+    rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.75)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+  });
+  var wall = new THREE.Mesh(new THREE.PlaneGeometry(14000, 4800), new THREE.MeshBasicMaterial({ color: 0xEDE6D6 }));
+  wall.rotation.y = Math.PI / 2; wall.position.set(-880, 1900, -2250); stage.world.add(wall);
+  var base = new THREE.Mesh(new THREE.BoxGeometry(14, 56, 14000), new THREE.MeshBasicMaterial({ color: 0xD9D0BC }));
+  base.position.set(-873, 28, -2250); stage.world.add(base);
+  var NUMCOL = [BLUE, BLUE, GOLD, CORAL];
+  Z.forEach(function (z, i) {
+    var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+    fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+    var tex = canvasTex(256, 256, function (x, w, h) {
+      x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.22;
+      x.font = '800 220px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('0' + (i + 1), w / 2, h / 2 + 6);
+    });
+    var num = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    num.rotation.y = Math.PI / 2; num.position.set(-860, 520, z); stage.world.add(num);
+    stage.blob(540, 340, 0, z, 0);
+  });
+
+  // ------------------------------------------------------------------ 4 real 3D Tibi stations (continuous smooth reps across the full 140.5s film)
+  var st0 = T3.scene(stage, 'squat', { figId: 'a', gender: 'm', motion: m, z: Z[0], at: 0.0, reps: 42, period: 3.4 });
+  var st1 = T3.scene(stage, 'leg-press', { figId: 'b', gender: 'f', motion: m, z: Z[1], at: 0.6, reps: 40, period: 3.6 });
+  var st2 = T3.scene(stage, 'split-squat', { figId: 'c', gender: 'm', motion: m, z: Z[2], at: 0.8, reps: 44, period: 3.2 });
+  var st3 = T3.scene(stage, 'leg-extension', { figId: 'd', gender: 'f', motion: m, z: Z[3], at: 0.4, reps: 42, period: 3.4 });
+
+  var figs = [st0.fig, st1.fig, st2.fig, st3.fig];
+
+  // ------------------------------------------------------------------ camera choreography: continuous corridor move
+  // Shift tz slightly so 3D Tibi sits cleanly in the right two-thirds, leaving the left ~460px warm paper for borderless typography.
+  function camSt(k, o) {
+    var baseTy = [430, 420, 380, 330][k];
+    var baseDist = [2650, 2900, 2600, 2450][k];
+    return Object.assign({ az: 72, el: 10, dist: baseDist, tx: 0, ty: baseTy, tz: Z[k] + 240, fov: 26 }, o || {});
+  }
+
+  // s1 Hook: open on Barbell Back Squat live on frame 0, then crane pull-back over all 4 stations
+  FX.camera(m, camSt(0, { az: 62, el: 12, dist: 2350, ty: 440, tz: Z[0] + 210 }));
+  FX.shot(m, 0.2, 3.2, camSt(0, { az: 76, el: 10, dist: 2550, ty: 430, tz: Z[0] + 230 }), 'sine.inOut');
+  FX.shot(m, C.s1_mid, 1.8, { az: 76, el: 18, dist: 11800, tx: 0, ty: 440, tz: -2250, fov: 26 }, 'power2.inOut');
+
+  // s2 Quads Anatomy Split: push into close three-quarter framing on Station 0 (Back Squat) showing knee + hip together
+  FX.shot(m, C.s1_end - 0.2, 1.3, camSt(0, { az: 52, el: 10, dist: 1950, ty: 390, tz: Z[0] + 150 }), 'power3.inOut');
+  FX.shot(m, C.s2_vasti - 0.4, 5.5, camSt(0, { az: 38, el: 9, dist: 1900, ty: 360, tz: Z[0] + 140 }), 'sine.inOut');
+  FX.shot(m, C.s2_rf - 0.3, 6.0, camSt(0, { az: 74, el: 11, dist: 2050, ty: 410, tz: Z[0] + 170 }), 'sine.inOut');
+  FX.shot(m, C.s2_fold - 0.3, C.s2_end - C.s2_fold, camSt(0, { az: 84, el: 8, dist: 2350, ty: 420, tz: Z[0] + 220 }), 'sine.inOut');
+
+  // s3 Station 1 — Barbell Back Squat (z = 0): side profile for depth & bar path -> front three-quarter for knee tracking
+  FX.shot(m, C.s2_end, 1.1, camSt(0, { az: 88, el: 7, dist: 2650, ty: 430, tz: Z[0] + 260 }), 'power2.inOut');
+  FX.shot(m, C.s3_deep, 6.5, camSt(0, { az: 80, el: 9, dist: 2500, ty: 420, tz: Z[0] + 240 }), 'sine.inOut');
+  FX.shot(m, C.s3_cue, 6.0, camSt(0, { az: 44, el: 11, dist: 2550, ty: 420, tz: Z[0] + 200 }), 'power2.inOut');
+  FX.shot(m, C.s3_end - 4.0, 4.0, camSt(0, { az: 68, el: 10, dist: 2600, ty: 430, tz: Z[0] + 230 }), 'sine.inOut');
+
+  // s4 Station 2 — 45-Degree Leg Press (z = -1500): glide to Station 2, side profile showing hips glued to pad -> three-quarter
+  FX.shot(m, C.s3_end, 1.2, camSt(1, { az: 88, el: 8, dist: 2900, ty: 420, tz: Z[1] + 290 }), 'power2.inOut');
+  FX.shot(m, C.s4_brace, 6.2, camSt(1, { az: 74, el: 12, dist: 2750, ty: 410, tz: Z[1] + 260 }), 'sine.inOut');
+  FX.shot(m, C.s4_hips, 6.0, camSt(1, { az: 90, el: 7, dist: 2650, ty: 390, tz: Z[1] + 280 }), 'power2.inOut');
+  FX.shot(m, C.s4_top, C.s4_end - C.s4_top, camSt(1, { az: 58, el: 13, dist: 2800, ty: 420, tz: Z[1] + 230 }), 'sine.inOut');
+
+  // s5 Station 3 — Dumbbell Split Squat (z = -3000): glide to Station 3, side three-quarter -> front three-quarter train-tracks view
+  FX.shot(m, C.s4_end, 1.2, camSt(2, { az: 76, el: 8, dist: 2600, ty: 380, tz: Z[2] + 250 }), 'power2.inOut');
+  FX.shot(m, C.s5_emg, 5.5, camSt(2, { az: 58, el: 10, dist: 2450, ty: 380, tz: Z[2] + 210 }), 'sine.inOut');
+  FX.shot(m, C.s5_tracks, 6.0, camSt(2, { az: 26, el: 10, dist: 2500, ty: 375, tz: Z[2] + 150 }), 'power2.inOut');
+  FX.shot(m, C.s5_drop, C.s5_end - C.s5_drop, camSt(2, { az: 68, el: 8, dist: 2550, ty: 380, tz: Z[2] + 230 }), 'sine.inOut');
+
+  // s6 Station 4 — Machine Leg Extension (z = -4500): glide to Station 4, tight side profile for fixed hip & knee-to-pivot payoff
+  FX.shot(m, C.s5_end, 1.2, camSt(3, { az: 86, el: 8, dist: 2400, ty: 330, tz: Z[3] + 250 }), 'power2.inOut');
+  FX.shot(m, C.s6_hip, 5.5, camSt(3, { az: 78, el: 10, dist: 2150, ty: 335, tz: Z[3] + 210 }), 'sine.inOut');
+  FX.shot(m, C.s6_rct, 6.5, camSt(3, { az: 52, el: 12, dist: 2200, ty: 330, tz: Z[3] + 180 }), 'power2.inOut');
+  FX.shot(m, C.s6_pivot, C.s6_end - C.s6_pivot, camSt(3, { az: 88, el: 7, dist: 2100, ty: 325, tz: Z[3] + 220 }), 'sine.inOut');
+
+  // s7 Closing: crane pull-back over all 4 moving quad stations, resolving gently into the borderless blueprint end screen
+  FX.shot(m, C.s6_end, 2.3, { az: 74, el: 18, dist: 11200, tx: 0, ty: 440, tz: -2250, fov: 26 }, 'power2.inOut');
+  FX.shot(m, C.s7_meta, D - C.s7_meta, { az: 70, el: 20, dist: 11600, tx: 0, ty: 460, tz: -2250, fov: 26 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ borderless SVG typography overlay (MGL-012)
+  var ov = FX.overlay(root, { width: W, height: H });
+  var ui = S.svg('g', {}, ov);
+
+  function text(parent, x, y, str, o) {
+    o = o || {};
+    var e = S.svg('text', {
+      x: x, y: y,
+      'text-anchor': o.anchor || 'start',
+      'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+      'font-weight': o.weight || 700,
+      'font-size': o.size || 22,
+      fill: o.fill || INK,
+      'letter-spacing': o.ls || 0
+    }, parent);
+    e.textContent = str;
+    return e;
+  }
+  function inout(g, a, b, d) {
+    tl.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d || 0.4, ease: 'power2.out', immediateRender: true }, a);
+    tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in', immediateRender: false }, b);
+  }
+  // Subtle left-side warm paper wash so borderless text always stays ultra-legible
+  var leftWash = S.svg('rect', { x: 0, y: 0, width: 530, height: H, fill: 'url(#paperFade)' }, ui);
+  var defs = S.svg('defs', {}, ov);
+  var lg = S.svg('linearGradient', { id: 'paperFade', x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, defs);
+  S.svg('stop', { offset: '0%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.94' }, lg);
+  S.svg('stop', { offset: '72%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.75' }, lg);
+  S.svg('stop', { offset: '100%', 'stop-color': '#F6F3EC', 'stop-opacity': '0' }, lg);
+
+  function stationBlock(cfg) {
+    var g = S.svg('g', { opacity: 0 }, ui);
+    var x = 64, y = 76;
+    S.svg('rect', { x: x, y: y - 16, width: 5, height: 112, rx: 2.5, fill: cfg.color }, g);
+    text(g, x + 22, y + 2, cfg.kicker, { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: cfg.color, ls: 1.8 });
+    text(g, x + 22, y + 48, cfg.title1, { size: 42, weight: 800, fill: INK });
+    if (cfg.title2) text(g, x + 22, y + 92, cfg.title2, { size: 42, weight: 800, fill: cfg.color });
+    var cy = cfg.title2 ? y + 148 : y + 114;
+    cfg.cues.forEach(function (c) {
+      var cg = S.svg('g', { opacity: 0 }, g);
+      S.svg('circle', { cx: x + 28, cy: cy - 7, r: 4.5, fill: c.color || cfg.color }, cg);
+      text(cg, x + 44, cy, c.main, { font: "'Inter', sans-serif", size: 20, weight: 700, fill: INK });
+      if (c.sub) text(cg, x + 44, cy + 25, c.sub, { font: "'Inter', sans-serif", size: 15.5, weight: 500, fill: INK2 });
+      tl.fromTo(cg, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.42, ease: 'power2.out', immediateRender: true }, c.at);
+      cy += c.sub ? 66 : 46;
+    });
+    var cit = S.svg('g', { opacity: 0 }, g);
+    text(cit, x + 22, cy + 16, cfg.grade.toUpperCase() + '  ·  ' + cfg.cite, { font: "'JetBrains Mono', monospace", size: 13, weight: 600, fill: INK2 });
+    tl.fromTo(cit, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, cfg.citeAt);
+    inout(g, cfg.start, cfg.end, 0.4);
+  }
+
+  // ---- s1 Hook (Option A)
+  var hook1 = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 64, y: 66, width: 5, height: 150, rx: 2.5, fill: BLUE }, hook1);
+  text(hook1, 86, 86, 'SINEW  ·  QUADS WORKOUT', { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: BLUE, ls: 2 });
+  text(hook1, 86, 144, 'Do squats grow all', { size: 48, weight: 800, fill: INK });
+  text(hook1, 86, 200, '4 quad muscles?', { size: 48, weight: 800, fill: CORAL });
+  inout(hook1, 0.05, C.s1_mid - 0.15, 0.35);
+
+  var hook2 = S.svg('g', { opacity: 0 }, ui);
+  text(hook2, 640, 96, 'In 10-week squat trials, 1 of 4 heads barely budged', { anchor: 'middle', size: 36, weight: 800, fill: INK });
+  text(hook2, 640, 134, '4 core quad stations · deep compounds & hip-fixed extension', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 600, fill: INK2 });
+  inout(hook2, C.s1_mid, C.s1_end - 0.1, 0.4);
+
+  // ---- s2 Quads Anatomy Split
+  stationBlock({
+    kicker: 'QUADS ANATOMY · 4 HEADS',
+    title1: 'Three knee heads,',
+    title2: 'one two-joint catch',
+    color: CORAL,
+    start: C.s2, end: C.s2_end - 0.1,
+    cues: [
+      { at: C.s2_vasti - 0.3, color: CORAL, main: 'Three vasti cross only the knee', sub: 'Deeper knee bend stretches all three directly' },
+      { at: C.s2_rf - 0.3, color: GOLD, main: 'Rectus femoris crosses hip & knee', sub: 'Biarticular: flexes the hip and extends the knee' },
+      { at: C.s2_fold - 0.3, color: BLUE, main: 'Hip fold cancels knee stretch', sub: 'Shortens at the hip while bending at the knee' }
+    ],
+    grade: 'established', cite: 'OpenStax A&P 2e §11.6', citeAt: C.s2_fold + 0.5
+  });
+
+  // ---- s3 Station 1: Barbell Back Squat
+  stationBlock({
+    kicker: '01 / 04  ·  COMPOUND ANCHOR',
+    title1: 'Barbell',
+    title2: 'back squat',
+    color: BLUE,
+    start: C.s3, end: C.s3_end - 0.1,
+    cues: [
+      { at: C.s3_deep - 0.3, color: CORAL, main: 'Deep squats > shallow reps', sub: 'Strong vasti growth; rectus femoris barely changed' },
+      { at: C.s3_cue - 0.3, color: BLUE, main: 'Bar balanced over midfoot', sub: 'Let knees track smoothly in line with your toes' },
+      { at: C.s3_range - 0.3, color: EMERALD, main: 'Control your deepest range', sub: 'Smooth descent and drive up through the whole foot' }
+    ],
+    grade: 'moderate (RCT)', cite: 'Kubo 2019 · Bloomquist 2013', citeAt: C.s3_range + 0.5
+  });
+
+  // ---- s4 Station 2: 45-Degree Leg Press
+  stationBlock({
+    kicker: '02 / 04  ·  BRACED COMPOUND',
+    title1: '45-degree',
+    title2: 'leg press',
+    color: BLUE,
+    start: C.s4, end: C.s4_end - 0.1,
+    cues: [
+      { at: C.s4_brace - 0.3, color: CORAL, main: 'Torso braced on the sled', sub: 'Loads the vasti with less lower-back & hamstring fatigue' },
+      { at: C.s4_hips - 0.3, color: BLUE, main: 'Keep hips glued to the pad', sub: 'Stop lowering before your pelvis rolls upward' },
+      { at: C.s4_top - 0.3, color: EMERALD, main: 'Smooth press — no knee snap', sub: 'Track knees over toes and stay soft at lockout' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Escamilla 1998 · Da Silva 2008', citeAt: C.s4_top + 0.5
+  });
+
+  // ---- s5 Station 3: Dumbbell Split Squat
+  stationBlock({
+    kicker: '03 / 04  ·  UNILATERAL COMPOUND',
+    title1: 'Dumbbell',
+    title2: 'split squat',
+    color: GOLD,
+    start: C.s5, end: C.s5_end - 0.1,
+    cues: [
+      { at: C.s5_emg - 0.3, color: CORAL, main: 'Comparable quad & glute work', sub: 'Matches back-squat demand with lower spinal load' },
+      { at: C.s5_tracks - 0.3, color: GOLD, main: 'Feet hip-width like train tracks', sub: 'Avoid a tightrope stance so your front knee stays steady' },
+      { at: C.s5_drop - 0.3, color: EMERALD, main: 'Front heel flat · drop straight down', sub: 'Control the bottom without bouncing your back knee' }
+    ],
+    grade: 'preliminary (EMG)', cite: 'DeForest 2014 · NSCA Essentials 4e', citeAt: C.s5_drop + 0.5
+  });
+
+  // ---- s6 Station 4: Machine Leg Extension (answers opening hook!)
+  stationBlock({
+    kicker: '04 / 04  ·  HIP-FIXED EXTENSION',
+    title1: 'Machine',
+    title2: 'leg extension',
+    color: CORAL,
+    start: C.s6, end: C.s6_end - 0.1,
+    cues: [
+      { at: C.s6_hip - 0.3, color: CORAL, main: 'Hip stays locked in the seat', sub: 'Rectus femoris stretches & shortens without slack' },
+      { at: C.s6_rct - 0.3, color: EMERALD, main: 'All 3 rectus femoris regions grew', sub: 'Strong long-length stimulus at the deep stretched bottom' },
+      { at: C.s6_pivot - 0.3, color: BLUE, main: 'Line knee up with the pivot', sub: 'Extend smoothly and lower under full control' }
+    ],
+    grade: 'moderate (RCT)', cite: 'Zabaleta-Korta 2021 · Pedrosa 2022', citeAt: C.s6_pivot + 0.5
+  });
+
+  // ---- Floating 3D pins anchored directly to Tibi's anatomy
+  var vastiPin = FX.pin(ov, { text: '3 vasti: cross only the knee', color: CORAL, dx: 44, dy: -20, size: 19 });
+  var rfPin = FX.pin(ov, { text: 'Rectus femoris: hip + knee', color: GOLD, dx: 44, dy: -46, size: 19 });
+  var squatPin = FX.pin(ov, { text: 'Bar over midfoot · deep controlled range', color: BLUE, dx: 44, dy: -42, size: 19 });
+  var pressPin = FX.pin(ov, { text: 'Hips glued to pad · knees over toes', color: BLUE, dx: 44, dy: -38, size: 19 });
+  var splitPin = FX.pin(ov, { text: 'Train-tracks stance · front heel flat', color: GOLD, dx: 44, dy: -40, size: 19 });
+  var extPin = FX.pin(ov, { text: 'Hip fixed · knee aligned with pivot', color: CORAL, dx: 44, dy: -42, size: 19 });
+  var corrTags = [
+    FX.pin(ov, { text: '01 Back squat', color: BLUE, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '02 Leg press', color: BLUE, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '03 Split squat', color: GOLD, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '04 Leg extension', color: CORAL, center: true, dy: -16, size: 18 })
+  ];
+
+  // ---- s7 Closing Blueprint (borderless warm paper resolve over corridor)
+  var endBg = S.svg('rect', { x: 0, y: 0, width: W, height: H, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.7, immediateRender: true }, C.s7_meta - 0.2);
+
+  var bp = S.svg('g', { opacity: 0 }, ui);
+  text(bp, 640, 92, 'YOUR QUADS WORKOUT BLUEPRINT', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 16, weight: 700, fill: BLUE, ls: 2.2 });
+  text(bp, 640, 140, 'Deep compound knee bend + hip-fixed leg extension.', { anchor: 'middle', size: 36, weight: 800, fill: INK });
+
+  var bpRows = [
+    { at: C.s7_meta + 0.3, col: BLUE, tag: 'DEEP COMPOUND (VASTI)', text: 'Barbell Back Squat, 45° Leg Press, or Dumbbell Split Squat' },
+    { at: C.s7_meta + 2.2, col: CORAL, tag: 'HIP-FIXED EXTENSION (RF)', text: 'Seated Leg Extension — controlled deep stretched bottom' },
+    { at: C.s7_meta + 4.2, col: EMERALD, tag: 'VOLUME & EFFORT', text: 'Weekly hard sets close to failure · full pain-free range' }
+  ];
+  bpRows.forEach(function (r, idx) {
+    var ry = 206 + idx * 76;
+    var rg = S.svg('g', { opacity: 0 }, bp);
+    S.svg('rect', { x: 165, y: ry - 24, width: 6, height: 50, rx: 3, fill: r.col }, rg);
+    text(rg, 191, ry - 4, r.tag, { font: "'JetBrains Mono', monospace", size: 14, weight: 700, fill: r.col, ls: 1.6 });
+    text(rg, 191, ry + 23, r.text, { font: "'Outfit', 'Inter', sans-serif", size: 25, weight: 700, fill: INK });
+    tl.fromTo(rg, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power2.out', immediateRender: true }, r.at);
+  });
+
+  var foot = S.svg('g', { opacity: 0 }, bp);
+  text(foot, 640, 462, 'strong / moderate  ·  Kubo 2019 · Zabaleta-Korta 2021 · Pedrosa 2022 · Fonseca 2014 · Schoenfeld 2017 · Refalo 2023 · Kassiano 2023', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 12, weight: 600, fill: INK2 });
+  text(foot, 640, 488, 'General education about exercise biomechanics, not individual medical advice.', { anchor: 'middle', font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
+  tl.fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, C.s7_close);
+
+  var logo = S.svg('g', { opacity: 0 }, bp);
+  G.logo(logo, { variant: 'lockup', size: 26, x: 562, y: 556 });
+  tl.fromTo(logo, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_close + 0.8);
+
+  tl.fromTo(bp, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_meta);
+  // Keep gentle motion alive through the final hold (MGL-004 / MGL-006)
+  tl.fromTo(bp, { y: 0 }, { y: -8, duration: D - C.s7_meta, ease: 'none', immediateRender: false }, C.s7_meta + 0.5);
+
+  // Fade left wash out during wide corridor shots and end screen
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, C.s1_mid - 0.2);
+  tl.fromTo(leftWash, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, C.s2 - 0.1);
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.5, immediateRender: false }, C.s6_end);
+
+  // ------------------------------------------------------------------ per-frame 3D binding & pins
+  function pr(v) { return stage.project(v); }
+  function bonePt(fig, bone, dy) {
+    var b = fig.world(bone) || fig.world('pelvis') || fig.world('head');
+    return pr(new THREE.Vector3(b.x, b.y + (dy || 0), b.z));
+  }
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+    figs.forEach(function (fg, k) { fg.setVisible(wide || Math.abs(tz - (Z[k] + 240)) < 1300); });
+
+    // Wide corridor station tags in s1 pull-back and s7 pull-back
+    var showWide1 = t > C.s1_mid + 0.5 && t < C.s1_end - 0.15;
+    var showWide7 = t > C.s7 + 0.3 && t < C.s7_meta + 0.2;
+    corrTags.forEach(function (pn, k) {
+      var a = 0;
+      if (showWide1) a = FX.win(t, C.s1_mid + 0.6 + k * 0.18, C.s1_end - 0.15, 0.25, 0.25);
+      else if (showWide7) a = FX.win(t, C.s7 + 0.3 + k * 0.18, C.s7_meta + 0.2, 0.25, 0.35);
+      pn.set(bonePt(figs[k], 'head', 135), a);
+    });
+
+    // Anatomy & technique pins anchored directly to 3D Tibi's bones
+    vastiPin.set(bonePt(st0.fig, 'knL', 30), FX.win(t, C.s2_vasti, C.s2_rf - 0.3, 0.3, 0.25));
+    rfPin.set(bonePt(st0.fig, 'pelvis', -10), FX.win(t, C.s2_rf, C.s2_end - 0.3, 0.3, 0.25));
+    squatPin.set(bonePt(st0.fig, 'knL', 45), FX.win(t, C.s3_cue, C.s3_end - 0.3, 0.3, 0.25));
+    pressPin.set(bonePt(st1.fig, 'pelvis', 10), FX.win(t, C.s4_hips, C.s4_end - 0.3, 0.3, 0.25));
+    splitPin.set(bonePt(st2.fig, 'knL', 35), FX.win(t, C.s5_tracks, C.s5_end - 0.3, 0.3, 0.25));
+    extPin.set(bonePt(st3.fig, 'knL', 35), FX.win(t, C.s6_hip, C.s6_end - 0.3, 0.3, 0.25));
+  });
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

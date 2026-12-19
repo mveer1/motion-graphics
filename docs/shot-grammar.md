@@ -78,6 +78,12 @@ Charts are motion: `Studio.comp.dataStory` (bars grow one by one, `highlight` di
 
 `src/pipeline/direction.py` also carries a cheap frame supplement (`dhash`, `frame_similarity`: adjacent scenes whose frames hash within 6 of 64 bits) for a human to follow up. No model is called. Every repetition finding is an optional lead: intentional thematic repetition is encouraged, and only a person looking at frames can judge whether a composition works.
 
+### Reconciling `direction.py` leads with intentional repetition (`MGL-005`)
+
+When a film deliberately builds around a continuous stage, corridor, or recurring split layout (`MGL-005`), `direction.py` may still report repeated archetypes, transitions, or character share above 60%. Do **not** break visual continuity by shuffling layouts solely to silence those leads. Instead:
+- Vary camera framing (`push-in`, `parallax`, `pull-back`, or focal `hold` with explicit `why`) and character role (`actor` -> `guide` -> `reactor`) when the teaching job genuinely shifts.
+- Record intentional structural repetition or sustained mascot presence in `qa/story-review.json` (`waivers` / notes referencing `MGL-005`), and verify visually on the `frame-review.py` contact sheets that adjacent frames actually advance meaning rather than freezing.
+
 ## 6. Hooks, personality, ending
 
 See `docs/personality-and-hooks.md`.

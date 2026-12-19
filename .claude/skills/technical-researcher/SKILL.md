@@ -12,6 +12,8 @@ Every researched topic under `projects/<slug>/` must contain:
 1. `research.json`: Strict JSON data model validated against `specs/research-spec.json`.
 2. `research.md`: Comprehensive academic and pedagogical narrative explaining the domain, formulas, and visual transitions.
 
+*(Domain add-on: Fitness / Sinew films additionally require `research/dossier.json` verified via Europe PMC or publisher DOIs per `.claude/skills/fitness/references/research-protocol.md`, validated with `python3 scripts/fitness.py dossier <slug>`.)*
+
 ---
 
 ## 2. Strict Schema Rules for `research.json`
@@ -21,7 +23,7 @@ When authoring `research.json`, adhere strictly to these invariants:
 ### A. Metadata
 - `topic_id`: Kebab-case slug (e.g. `btree-database-indexing`).
 - `domain`: Must be one of:
-  `[deep_learning, machine_learning, computer_systems, distributed_systems, database_internals, networking, cryptography, algorithms_data_structures, physics_mathematics, software_engineering]`
+  `[deep_learning, machine_learning, computer_systems, distributed_systems, database_internals, networking, cryptography, algorithms_data_structures, physics_mathematics, software_engineering, economics_finance, natural_sciences, health_life_sciences, general_knowledge]`
 - `difficulty`: `introductory`, `intermediate`, or `advanced`.
 - `target_duration_sec`: Object with `{ "min": float, "max": float, "target": float }`.
 - `canonical_sources`: Primary papers, RFCs, or documentation (with `title`, `authors`, `year`, `source_type`, `url`).
@@ -33,7 +35,7 @@ When authoring `research.json`, adhere strictly to these invariants:
 - `ground_truth.algorithmic_steps`: Discrete state transitions with `step_number`, `phase_name`, `mathematical_operation`, and `state_effect`.
 
 ### C. Visual Metaphors & Archetypes
-- `visual_archetype`: **MUST be one of the following exact enum strings**:
+- `visual_archetype`: **MUST be one of the following exact enum strings** (`specs/research-spec.json`):
   - `node_network_graph`
   - `vector_pulse_flow`
   - `curved_landscape_descent`
@@ -44,10 +46,16 @@ When authoring `research.json`, adhere strictly to these invariants:
   - `geometric_gauge_meter`
   - `layer_stack_isometric`
   - `scatter_cluster_distribution`
+  - `timeline_sequence`
+  - `spatial_map_spread`
+  - `paper_collage_assembly`
+  - `depth_descent_layers`
+  - `counter_comparison`
+  - `before_after_transformation`
 - Include: `svg_primitives`, `spatial_anchor`, `motion_pattern`, and `color_token`.
 
 ### D. Acoustic Guidance
-- `recommended_voice`: `"am_adam"` (technical), `"af_bella"` (conversational), or `"bm_george"` (academic).
+- `recommended_voice`: Choose from `specs/voice-presets.json` via `voice-director` (`am_michael` / `fitness`, `af_bella`, `bm_george`, `af_sarah`, `am_echo`, `am_onyx`, `af_nova`, `bm_fable`, `bf_emma`). Never pick `"am_adam"` for new films (`MGT-007`).
 - `speech_rate`: `1.15` (standard default).
 - `inter_scene_pause_sec`: `0.5`.
 - `phonetic_lexicon`: Array of `{ "term": "...", "phonetic_respelling": "...", "rationale": "..." }`.

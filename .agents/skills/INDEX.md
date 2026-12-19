@@ -8,6 +8,7 @@ Each skill is loaded by name through the Skill tool. The "Owner" column shows wh
 
 | Skill | Owner | Use it for |
 |---|---|---|
+| `studio-orchestrator` | project | **[Draft]** Master 4-phase lifecycle router with 5 Human-in-the-Loop checkpoints, optional `automate` flag (`default: false`, principle-backed HITL bypass), domain/form routing, subagent handoffs, HyperFrames guardrails, and focus-only AI allocation (no phase time limits). |
 | `motion-graphics-designer` | project | Creative direction, layout rules, palettes and GSAP 3 patterns for short motion pieces in 16:9, 9:16 and 1:1. |
 | `video-assembler` | project | Render automation on Apple Silicon, FFmpeg multiplexing, low-memory render settings and the five QA gates (`scripts/run-qa-gates.sh`). |
 | `parallel-session` | project | Coordinating concurrent production sessions through `scripts/session-guard.py` and the `.locks/` files. |

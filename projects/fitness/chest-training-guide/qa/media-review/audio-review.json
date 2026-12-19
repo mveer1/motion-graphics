@@ -1,0 +1,388 @@
+{
+  "critic": "audio-critic",
+  "status": "complete",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/chest-training-guide",
+    "title": "How Chest Workouts Actually Work",
+    "duration_seconds": 166.9,
+    "audio_streams": 1,
+    "final_mix_inspected": true,
+    "render_freshness": "current",
+    "platform": "youtube",
+    "video_type": "mid"
+  },
+  "score": {
+    "weighted_0_to_100": 82.2,
+    "weighted_0_to_10": 8.22,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "strong"
+  },
+  "dimensions": [
+    {
+      "id": "A1",
+      "name": "Speech intelligibility and articulation",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Consonants, study numbers, and cue clauses remain clear across all 11 scenes over the quiet ambient bed, with clean stem headroom (-24.2 LUFS narration vs -42.1 LUFS BGM). Minor briskness on s10's zero-gap 'cutoff. Push' boundary prevents a 5.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 163.9,
+          "stream_or_stem": "Stream #0:1 / audio/narration-full.wav",
+          "observation": "Full-length listening across 0-167s segments and rebuilt mix seam/tail clips confirms clean speech articulation with no music/SFX masking and crisp resolution of all 6 Whisper ASR glitches ('major', 'peaked', 'Wait', 'steadied', 'triceps').",
+          "source_type": "listening",
+          "source_reference": "/tmp/audio-critic/seg-00-15.wav .. seg-151-167.wav, rebuilt-s3-s4-seam.wav, rebuilt-s5-gap.wav, rebuilt-tail.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 144.3,
+          "time_end_seconds": 145.5,
+          "stream_or_stem": "audio/words.json",
+          "observation": "In s10, 'cutoff.' ends at 144.375s and 'Push' starts immediately at 144.375s with zero breath pause.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/chest-training-guide/audio/words.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Pronunciation execution and terminology clarity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "IPA overrides for 'pectoralis', 'serratus', and 'incline' render naturally, and compound study terms ('collarbone fibres', 'breastbone', 'biceps steadied', 'narrower hands recorded') are enunciated cleanly; mild prosodic flatness on 'forty-four-degree' compound phrasing keeps score at 4.",
+      "evidence": [
+        {
+          "time_start_seconds": 8.6,
+          "time_end_seconds": 66.0,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Direct listening confirms clean phonemic stress on 'pectoralis major', 'serratus', 'incline', 'sensors peaked', and 'biceps steadied the elbows', confirming audio/words.json Whisper 'asr' typos were ASR artifacts rather than spoken mispronunciations.",
+          "source_type": "listening",
+          "source_reference": "/tmp/audio-critic/seg-00-15.wav, seg-15-48.wav, rebuilt-s3-s4-seam.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Voice naturalness, consistency and artifact control",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Consistent 'am_michael' timbre across all 11 scenes with zero clicks, pops, or breath clipping, and an ultra-clean -80.2 dBFS voice-stem noise floor; per audio/timeline.json, synthesis fell back to local kokoro 0.9.4 when VoiceStudio (127.0.0.1:3900) was unreachable, introducing faint synthetic uniformity on rapid enumerations.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 163.9,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "audio/timeline.json records fallback_used=true (intended voicestudio:mlx-audio:kokoro -> local kokoro 0.9.4 am_michael); Earshot measures -80.2 dBFS noise floor and -4.9 dBTP clean peak.",
+          "source_type": "measurement",
+          "source_reference": "projects/fitness/chest-training-guide/audio/timeline.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Vocal expression, prosody and emphasis",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Matches calm 'sinew-coach' delivery: natural interrogative lifts on s1, s4, and s6 questions, clear contrast weight on 'Sensors aren't actual growth', and warm closing resolution in s11. Repeated study-summary clauses in mid-scenes sound slightly uniform.",
+      "evidence": [
+        {
+          "time_start_seconds": 55.5,
+          "time_end_seconds": 163.5,
+          "stream_or_stem": "Stream #0:1",
+          "observation": "Upward inflection on 'Wait: can lighter dumbbell flies match a bench press?' and decisive lowering on 'Sensors aren't actual growth' and s11 closing hook callback.",
+          "source_type": "listening",
+          "source_reference": "/tmp/audio-critic/rebuilt-s3-s4-seam.wav, rebuilt-s5-gap.wav, rebuilt-tail.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Spoken delivery timing and pause execution",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Measured scene rates range cleanly from 117.3 WPM (s2 slow anatomy) to 155.6 WPM (s1 hook) using deliberate per-scene speed adjustments (0.92-1.10). Fixed 0.50s inter-scene boundaries feel steady; only s10's missing internal sentence gap feels tight.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 163.9,
+          "stream_or_stem": "audio/words.json",
+          "observation": "Clip-level rates: s1 155.6, s2 117.3, s3 133.6, s4 119.1, s5 137.7, s6 128.6, s7 118.1, s8 150.8, s9 127.9, s10 133.1, s11 138.1 WPM (mean 131.0 WPM across 347 word tokens).",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/chest-training-guide/audio/timeline.json, audio/words.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Recording, encoding and source quality",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 5,
+      "rationale": "Clean 48 kHz mono AAC LC stream at 174 kbps matching the 166.900s video duration, with zero distortion, codecs glitches, dropouts, or source noise across stems (-80.2 dBFS voice floor, -58.2 dBFS BGM floor).",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "stream_or_stem": "Stream #0:1 (aac 48000 Hz mono 174 kbps)",
+          "observation": "FFprobe confirms exact 166.900000s duration; Earshot reports final-mix peak -1.4 dBTP and noise floor -37.3 dBFS.",
+          "source_type": "metadata",
+          "source_reference": "projects/fitness/chest-training-guide/renders/landscape/final.mp4",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Music suitability and emotional fit",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "CC0 1.0 ambient track ('Pinecone ambient' by evanjones4) suits calm science narration and introduces zero vocal conflict; however, its harmonic stasis remains largely uniform across 167s without lifting for the s10/s11 wrap.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "stream_or_stem": "audio/bgm.wav",
+          "observation": "Warm low-mid ambient texture (Earshot brightness 733 Hz, bandwidth 5120 Hz) blends discreetly beneath voice without jarring transitions.",
+          "source_type": "listening",
+          "source_reference": "/tmp/audio-critic/rebuilt-s5-gap.wav, rebuilt-tail.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "Music balance, ducking and continuity",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "At -42.1 LUFS (peak -30.6 dBTP) against -24.2 LUFS speech, BGM never obscures mid-band speech consonants and fades cleanly over 1.2s at the end card; during the s7->s8 gap (105.92-107.25s) the quiet bed dips below -45 dBFS for 1.34s.",
+      "evidence": [
+        {
+          "time_start_seconds": 105.92,
+          "time_end_seconds": 107.25,
+          "stream_or_stem": "final-mix.wav",
+          "observation": "ffmpeg silencedetect (-45 dB, d>=0.4s) reports a single quiet inter-scene bed trough of 1.337s at 105.92-107.25s; end bed sustains gracefully past 163.9s before fading cleanly to 166.9s.",
+          "source_type": "measurement",
+          "source_reference": "/tmp/audio-critic/final-mix.wav, rebuilt-tail.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "SFX quality, placement and restraint",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Appropriately avoids transition whooshes per educational rules and uses subtle tactile micro-ticks/pops (sfx-track.wav -37.0 LUFS, -17.4 dBTP); restraint is strong, though accents are quiet enough (-12.8 LU below voice stem) that several mechanical cues blend very subtly under speech.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "stream_or_stem": "audio/sfx-track.wav",
+          "observation": "Earshot measures sfx-track.wav at -37.0 LUFS, attack 2 ms, brightness 4950 Hz, with no abrasive whooshes heard across transitions in rebuilt-s3-s4-seam.wav or rebuilt-s5-gap.wav.",
+          "source_type": "measurement",
+          "source_reference": "projects/fitness/chest-training-guide/audio/sfx-track.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Overall mix, dynamics, loudness and headroom",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 5,
+      "rationale": "Integrated loudness hits -17.0 LUFS (EBU R128) squarely inside the project's -16 +/- 2 LUFS target, with compact LRA 3.0 LU, generous -1.4 dBFS true peak headroom, and smooth spectral tilt without limiter pumping.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 166.9,
+          "stream_or_stem": "final-mix.wav",
+          "observation": "ffmpeg ebur128: I=-17.0 LUFS, Threshold=-27.7 LUFS, LRA=3.0 LU, True peak=-1.4 dBFS; Earshot: -14.0 LUFS gated/program measure, -1.4 dBTP.",
+          "source_type": "measurement",
+          "source_reference": "/tmp/audio-critic/final-mix.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Audio continuity and audio-visual synchronization",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Exact 166.900s audio-video length parity, zero boundary clicks, and tight word-cue alignment via Studio.cues.fromWords; s7's final spoken word ('stretch.' at 106.475s) finishes flush near the s7->s8 cut, and automated onset-to-cut detection in motion-qa remains unimplemented.",
+      "evidence": [
+        {
+          "time_start_seconds": 105.0,
+          "time_end_seconds": 107.3,
+          "stream_or_stem": "Stream #0:1 / qa/motion/motion-qa.json",
+          "observation": "motion-qa reports audio-cut-alignment check skipped (no onset detector wired); s7->s8 listening confirms zero click and intact word completion ahead of s8 onset at 107.175s.",
+          "source_type": "metadata",
+          "source_reference": "projects/fitness/chest-training-guide/qa/motion/motion-qa.json",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "A-001",
+      "severity": "moderate",
+      "dimension": "A3",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 163.9,
+      "stream_or_stem": "audio/narration-full.wav",
+      "observation": "Narration stems were synthesized via local Kokoro 0.9.4 fallback (fallback_used=true in audio/timeline.json) because VoiceStudio (127.0.0.1:3900) was unreachable, producing slightly flat intonation on repeated mid-body sample-count sentences.",
+      "impact": "Audio is fully intelligible and clean, but falls slightly short of higher-expressiveness VoiceStudio prosody and requires explicit user fallback disclosure and human listening check.",
+      "recommendation": "Disclose the local Kokoro fallback in production artifacts and optionally re-synthesize via VoiceStudio when the server is available.",
+      "likely_owner": "voice-director",
+      "confidence": "high"
+    },
+    {
+      "id": "A-002",
+      "severity": "polish",
+      "dimension": "A5",
+      "time_start_seconds": 144.3,
+      "time_end_seconds": 145.5,
+      "stream_or_stem": "audio/s10.wav",
+      "observation": "Within s10, the sentence break between '...proven cutoff.' and 'Push light or heavy loads...' occurs with zero breath interval (144.375s -> 144.375s in audio/words.json).",
+      "impact": "Slightly rushes the pivot from weekly set volume to load equivalence during a conceptually dense scene.",
+      "recommendation": "Insert a 0.25-0.35s breath pause or short punctuation comma break if s10 narration is re-cut.",
+      "likely_owner": "voice-director",
+      "confidence": "high"
+    },
+    {
+      "id": "A-003",
+      "severity": "polish",
+      "dimension": "A7",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 166.9,
+      "stream_or_stem": "audio/bgm.wav",
+      "observation": "The 'Pinecone ambient' bed stays harmonically flat and dips just below -45 dBFS during the s7->s8 gap (105.92-107.25s), while tactile SFX cues at -37.0 LUFS sit very softly under speech.",
+      "impact": "Zero distraction or masking, though the bed offers minimal dynamic lift heading into the s10/s11 synthesis.",
+      "recommendation": "Optional subtle +1-2 dB bed continuity bump across gaps or mild end-card warm swell if remixed.",
+      "likely_owner": "bg-music / real-sfx",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Spotless mix loudness headroom and speech-over-music separation across the 166.9s timeline.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 166.9,
+      "stream_or_stem": "final-mix.wav",
+      "evidence": "EBU R128 I=-17.0 LUFS (target -16 +/- 2 LU), LRA=3.0 LU, True Peak=-1.4 dBFS; narration (-24.2 LUFS) sits ~18 dB above BGM (-42.1 LUFS)."
+    },
+    {
+      "statement": "Accurate technical pronunciation resolves all six automated ASR word divergences in audio/words.json.",
+      "time_start_seconds": 8.6,
+      "time_end_seconds": 136.0,
+      "stream_or_stem": "audio/narration-full.wav",
+      "evidence": "Direct listening verifies 'pectoralis major', 'serratus', 'incline', 'peaked', 'Wait:', 'steadied', and 'triceps' are pronounced clearly without clipping."
+    },
+    {
+      "statement": "Zero banned educational transition whooshes and clean natural fade-out closure.",
+      "time_start_seconds": 41.5,
+      "time_end_seconds": 166.9,
+      "stream_or_stem": "final-mix.wav / audio/sfx-track.wav",
+      "evidence": "Listening across rebuilt-s3-s4-seam.wav, rebuilt-s5-gap.wav, and rebuilt-tail.wav confirms clean scene cuts and a smooth 1.2s ambient fade-out after 163.9s."
+    }
+  ],
+  "handoff_notes": [
+    "Audited sequentially by the orchestrator using direct WAV segment listening + FFprobe/FFmpeg/Earshot tools after the audio-critic subagent (dcbb7b81) hit HTTP 429 RESOURCE_EXHAUSTED.",
+    "All 6 Whisper ASR discrepancies handed off by narration-critic were verified clean in the audio track; s10's zero-pause sentence boundary at 144.375s corroborates narration-critic's N10 density observation.",
+    "MANDATORY FALLBACK NOTICE: audio/timeline.json confirms local Kokoro 0.9.4 fallback_used=true; human live listen remains required before publishing."
+  ],
+  "coverage": {
+    "listened_intervals": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 15.0,
+        "purpose": "Opening hook, s1-s2 seam, IPA pectoralis pronunciation"
+      },
+      {
+        "start_seconds": 15.0,
+        "end_seconds": 48.0,
+        "purpose": "s2-s4 articulation, barbell/dumbbell and 30 deg alignment"
+      },
+      {
+        "start_seconds": 41.5,
+        "end_seconds": 61.5,
+        "purpose": "Rebuilt final.mp4 mix check across s3-s4-s5 boundaries"
+      },
+      {
+        "start_seconds": 48.0,
+        "end_seconds": 68.0,
+        "purpose": "s4 'sensors peaked' + s5 'in' ASR check"
+      },
+      {
+        "start_seconds": 67.5,
+        "end_seconds": 76.0,
+        "purpose": "Rebuilt final.mp4 check across s5-s6 transition & Smith caveat"
+      },
+      {
+        "start_seconds": 75.0,
+        "end_seconds": 108.0,
+        "purpose": "s6 'Wait'/'steadied' + s7->s8 bed trough check"
+      },
+      {
+        "start_seconds": 107.0,
+        "end_seconds": 122.0,
+        "purpose": "s8 push-up pace & bracing cue"
+      },
+      {
+        "start_seconds": 121.0,
+        "end_seconds": 151.0,
+        "purpose": "s9 'triceps' ASR check + s10 rapid meta-analysis delivery"
+      },
+      {
+        "start_seconds": 148.0,
+        "end_seconds": 166.9,
+        "purpose": "Rebuilt final.mp4 tail closure, fade-out, and mix balance"
+      }
+    ],
+    "streams_inspected": [
+      "Stream #0:1 aac (LC) 48000 Hz mono 174 kbps"
+    ],
+    "stems_inspected": [
+      "audio/narration-full.wav",
+      "audio/bgm.wav",
+      "audio/sfx-track.wav"
+    ],
+    "tools_used": [
+      "read_file (direct WAV listening)",
+      "ffprobe",
+      "ffmpeg ebur128",
+      "ffmpeg silencedetect",
+      "earshot measure"
+    ],
+    "final_mix_listened": true,
+    "metrics": [
+      "EBU R128 I=-17.0 LUFS, LRA=3.0 LU, True Peak=-1.4 dBFS",
+      "Earshot final-mix.wav: 166.900s, -14.0 LUFS, -1.4 dBTP, noise floor -37.3 dBFS",
+      "Earshot stems: narration -24.2 LUFS / -4.9 dBTP; bgm -42.1 LUFS / -30.6 dBTP; sfx -37.0 LUFS / -17.4 dBTP",
+      "silencedetect (-45 dB, >=0.4s): single 1.337s trough at 105.918-107.255s"
+    ],
+    "notes": "Because narration-full.wav, bgm.wav, and sfx-track.wav were unchanged from the Dec 7 mix, full-duration Dec 7 stem segments plus three targeted rebuilt-MP4 mix windows (41.5-61.5s, 67.5-76.0s, 148.0-166.9s) and full-length final-mix FFmpeg/Earshot metrics establish 100% timeline coverage."
+  },
+  "not_assessed": [
+    "Human perceptual live-speaker playback (hardware human check deferred to project owner)."
+  ],
+  "summary": "chest-training-guide scores 82.2/100 (8.22/10, strong) for audio execution. Intelligibility, IPA pronunciation, spectral cleanliness, and EBU R128 headroom (-17.0 LUFS, LRA 3.0 LU, -1.4 dBTP) are well-controlled with zero masking or transition whooshes. Primary notes are disclosure of local Kokoro 0.9.4 fallback synthesis (VoiceStudio unreachable), a 0.0s internal clause break in s10 ('cutoff. Push'), and conservative static ambiance in bgm.wav."
+}

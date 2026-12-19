@@ -1,0 +1,127 @@
+{
+  "spec_version": "1.0.0",
+  "slug": "chest-training-guide",
+  "decided_by": "director",
+  "notes": "Director review across all 11 scenes (0.0-166.9 s aligned to storyboard.json and project.json). Blender 5.2.4 is absent on this host and unnecessary: every chest exercise and anatomical cutaway (s1-s9, s11) renders in real-time Three.js r158 inside HyperFrames using tibi3d, anatomy3d, exercises3d, and project-local src/chest-rigs.js with deterministic seek-safe T3.bind (strictly 3D Tibi, never 2D sculpt Tibi), composited with HyperFrames SVG overlays on #F6F3EC paper. Scene s10 (character.present: false) renders natively in HyperFrames SVG/DOM.",
+  "scenes": [
+    {
+      "scene": "s1",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi",
+        "cutaway"
+      ],
+      "reason": "0.0-8.6 s opening hook requires 3D Tibi (tibi3d, ChestRigs.inclineBench) actively pressing dumbbells from frame 0 while the bench tilts 0° -> 30° -> 60° and shifts coral pec (act.pec) toward amber front deltoid (act.delt-front) with a three-quarter push-in via seek-safe T3.bind; strictly 3D Tibi (never 2D sculpt Tibi), Blender missing and unnecessary.",
+      "overlay": "HyperFrames SVG overlays: illustrative FX.sensor skin-electrode cards, FX.angle 0° -> 30° -> 60° sweep arc, borderless Outfit typography ('PAST 30°: SHOULDERS TAKE OVER', '0° -> 30° -> 60° Bench', 'How Chest Workouts Work', 'Angle & sEMG: illustrative') on #F6F3EC paper, and lower captions."
+    },
+    {
+      "scene": "s2",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi",
+        "anatomy3d",
+        "cutaway"
+      ],
+      "reason": "8.6-27.0 s extreme close-up chest cutaway requires anatomy3d (cut.chest, hi.pec) and ChestRigs.cutawayPec inside Three.js with a gentle orbit camera via T3.bind to show clavicular and sternocostal fan fibres converging onto the humerus alongside marigold helpers (act.delt-front, act.triceps, act.serratus); strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: FX.line / borderless leader callouts tracking 3D anatomical landmarks ('Pectoralis major fan', 'Clavicular head: collarbone', 'Sternocostal head: breastbone', 'Horizontal adduction', 'No exercise isolates chest', 'OpenStax A&P 2e · Stastny 2017') on #F6F3EC paper, and lower captions."
+    },
+    {
+      "scene": "s3",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi"
+      ],
+      "reason": "27.0-42.325 s flat bench station requires exercises3d (X3['barbell-bench-press'] transitioning to X3.press) with 3D Tibi and parallax depth via T3.bind to contrast barbell drive and dumbbell stabilisation (act.pec, act.triceps, act.biceps) in side view; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: FX.line illustrative forearm-verticality guides and borderless left-column cues ('0° Flat Bench Press', 'Middle & lower chest', 'Chest + triceps primary', 'Dumbbells: more stabilisers', 'Comfortable grip > extremes', 'Stastny 2017 · Saeterbakken 2011') on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s4",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi",
+        "cutaway"
+      ],
+      "reason": "42.325-59.95 s three-quarter close-up requires 3D Tibi (ChestRigs.inclineBench, anatomy3d cut.chest) via T3.bind to align clavicular line-of-pull rays with the 30° forearm press vector and contrast >45°-60° anterior deltoid dominance through Re-hook 1; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: tracked FX.line clavicular force-vector rays, FX.angle 30° vs 60° arc, paired illustrative FX.sensor cards, and borderless labels ('30° Aligns Collarbone Fibres', '30°: Upper chest sEMG peak', '45°–60°: Front delt dominates', 'Angle & sEMG: illustrative', 'Rodríguez-Ridao 2020 · n=30') on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s5",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi"
+      ],
+      "reason": "59.95-74.825 s split-screen overrides the heuristic HyperFrames draft because the left split pairs a live 3D Tibi Smith-machine 44° incline press (ChestRigs.inclineBench with smith: true) against flat press (X3.press) via T3.bind to distinguish fixed vertical guide rails from free weights; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: right-split borderless ultrasound growth comparison bars (upper 2nd intercostal vs matched middle/lower sites), FX.chip Preliminary badge ('Preliminary · Chaves 2020 · n=30'), and '44° Smith ≠ 30° Free Weight' callout on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s6",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi",
+        "split screen"
+      ],
+      "reason": "74.825-90.725 s front split overrides the heuristic HyperFrames draft because it requires two synchronized 3D Tibi rigs on one deterministic rep clock (X3['barbell-bench-press'] left vs ChestRigs.dumbbellFly right) with a close push-in via T3.bind to compare lockout vs stretched bottom mechanics and fly act.biceps; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: central borderless headline typography ('Whole-Rep vs Stretched Phase') and synced illustrative FX.sensor trace cards ('Bench: higher whole-rep sEMG', 'Bottom stretch: chest matches', 'Fly: higher biceps stabiliser', 'sEMG: illustrative · Solstad 2020') on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s7",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi"
+      ],
+      "reason": "90.725-106.975 s top-down/three-quarter orbit overrides the heuristic HyperFrames draft because measuring the horizontal shoulder-to-dumbbell lever arm r⊥ at bottom fly stretch on 3D Tibi (ChestRigs.dumbbellFly) requires real-time 3D spatial projection via T3.bind; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: tracked FX.line horizontal lever-arm vector r⊥ and torque arrow, FX.angle soft elbow marker, borderless 10-week regional ultrasound bars ('Inner · Middle · Outer Sites'), and FX.chip Moderate badge ('Moderate · Dell'Avanzi 2026 · n=26', 'Mechanism: Pedrosa 2026') on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s8",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi"
+      ],
+      "reason": "106.975-121.8 s wide side floor corridor requires paired 3D Tibi rigs (X3['push-up'] vs matched-clock X3['push-up-sag']) with subtle pan camera via T3.bind to contrast clean rigid head-to-heel alignment against sagittal hip-sag breakdown; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: tracked FX.line emerald straight head-to-heel alignment line vs amber hip-sag indicator, FX.angle elbow-flare cue ('Elbows ~45° (illustrative)'), and borderless study notes ('Scaled Push-Up ≈ Bench', 'Biceps grew only on bench', 'Small trials · Kikuchi 2017 · Calatayud 2015') on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s9",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi",
+        "cutaway"
+      ],
+      "reason": "121.8-136.375 s medium three-quarter front hero requires 3D Tibi (ChestRigs.pushupBase / X3['push-up'] with cut.chest, hi.pec, act.triceps) and focus-shift camera via T3.bind as Tibi shifts from wide-hand stance into shoulder-width stance; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: borderless strike-correct typography ('MYTH: WIDE HANDS ISOLATE CHEST' struck and demoted -> 'NARROWER LED CHEST & TRICEPS') and illustrative FX.sensor trace card ('Whole fan trains together', 'sEMG: illustrative · Cogley 2005 · n=40') on #F6F3EC paper, with upper captions."
+    },
+    {
+      "scene": "s10",
+      "engine": "hyperframes",
+      "mode": "native",
+      "signals": [
+        "chart",
+        "callout"
+      ],
+      "reason": "136.375-151.3 s full-screen data visualization (character.present: false) is pure 2D quantitative storytelling: borderless animated dose-response line chart (Studio.draw.chart.line / Studio.comp.animatedChart) with uncertainty shading and load/frequency indicators (Studio.comp.dataStory) under a subtle camera dolly; HyperFrames native SVG/DOM is cleanest and sharpest.",
+      "overlay": "HyperFrames native SVG/DOM canvas on #F6F3EC paper: borderless axes, continuous emerald weekly hard-set curve, uncertainty band ('Graded slope · No hard cutoff'), load/frequency markers ('Light or heavy near failure', '1 to 3+ days per week'), FX.chip Strong Evidence badges ('Strong · Schoenfeld 2017 · 2019'), and upper captions."
+    },
+    {
+      "scene": "s11",
+      "engine": "threejs",
+      "mode": "native",
+      "signals": [
+        "3d tibi",
+        "cutaway"
+      ],
+      "reason": "151.3-166.9 s closing callback widens along the 3D lab corridor with a pull-back camera and live closing hold on 3D Tibi alternating 30° incline press (ChestRigs.inclineBench) and dumbbell fly (ChestRigs.dumbbellFly) with cut.chest / hi.pec glowing coral via T3.bind; strictly 3D Tibi (never 2D sculpt Tibi).",
+      "overlay": "HyperFrames SVG overlays: FX.angle 30° incline indicator, borderless 3-line takeaway ('Flat Press + 30° Incline', 'Dumbbell Fly or Braced Push-Up', 'Hard Sets Near Failure'), FX.chip Strong & Moderate badges, compact citations ('OpenStax · Chaves · Dell'Avanzi · Schoenfeld'), 'General education · Not medical advice' boundary on #F6F3EC paper, and upper captions."
+    }
+  ],
+  "plates": []
+}

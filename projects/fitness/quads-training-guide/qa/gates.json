@@ -1,0 +1,49 @@
+{
+ "slug": "quads-training-guide",
+ "at": "2026-12-17T16:14:26Z",
+ "gates": {
+  "G1": {
+   "title": "Research and script approval",
+   "automated": "pass",
+   "status": "awaiting-human-signoff",
+   "failures": [],
+   "pending": [],
+   "human_signoff": null,
+   "needs_human": true
+  },
+  "G2": {
+   "title": "Storyboard and animatic approval",
+   "automated": "pending",
+   "status": "pending",
+   "failures": [],
+   "pending": [
+    "animatic: run fitness-animatic.py"
+   ],
+   "human_signoff": null,
+   "needs_human": false
+  },
+  "G3": {
+   "title": "Animation and biomechanical review",
+   "automated": "pending",
+   "status": "pending",
+   "failures": [],
+   "pending": [
+    "fitness review rubric: rubric not scored yet (TODO fields)"
+   ],
+   "human_signoff": null,
+   "needs_human": true
+  },
+  "G4": {
+   "title": "Final editing and export review",
+   "automated": "fail",
+   "status": "fail",
+   "failures": [
+    "fitness-qa.py: FAIL projects/fitness/quads-training-guide/renders/landscape/final.mp4\nFAIL: frozen picture 129.13-131.3 s (2.2 s > 2 s): narration over a static frame\nFAIL: frozen picture 135.63-137.77 s (2.1 s > 2 s): narration over a static frame"
+   ],
+   "pending": [],
+   "human_signoff": null,
+   "needs_human": false
+  }
+ },
+ "note": "Automated checks can fail a gate, never approve accuracy: G1 and G3 need a named human in qa/fitness-signoff.json."
+}

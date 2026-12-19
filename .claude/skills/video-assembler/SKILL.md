@@ -16,16 +16,30 @@ This skill governs the compilation, encoding, and validation of motion graphics 
 
 ---
 
-## 1. Apple Silicon Memory Rules (8 GB RAM)
+## 1. Dual-Host Apple Silicon Memory & Render Rules (`specs/host-profiles.json`)
 
-1. **Low-Memory Pinning:** Always pass `--low-memory-mode` to `hyperframes render`. This pins Chrome worker instances to 1 and forces screenshot capture mode to avoid RAM exhaustion.
-2. **Never Parallelize Renders:** Running multiple headless Chrome rendering instances simultaneously on an 8 GB M2 host will trigger memory thrashing.
-3. **Render Time is NOT a Concern:** The low-memory mode safeguard is strictly about process concurrency and RAM stability. **Render duration (whether 30 seconds or 3 minutes) does NOT matter.** Agents must never reduce animation frequency, simplify timelines, or freeze visuals to make renders faster. The framework must not be lazy.
-4. **Pre-flight Lint:** Always run `hyperframes lint index.html` before rendering to catch non-deterministic code, overlapping tweens, or missing DOM elements.
+This workspace targets both **8 GB** (`apple-silicon-8gb`) and **16 GB** (`apple-silicon-16gb`) Apple Silicon Macs via `src/pipeline/hostprofile.py`:
+
+1. **Always Check/Use Host Profile:** Studio builds (`python scripts/studio.py build <slug>`) resolve `--low-memory-mode` automatically: `apple-silicon-8gb` pins headless Chromium to 1 worker + screenshot capture, whereas `apple-silicon-16gb` uses HyperFrames RAM auto-detection. Inspect the detected host anytime with `python scripts/studio.py doctor`. Override with `MOTION_LAB_HOST_PROFILE=8gb|16gb|auto`.
+2. **Never Parallelize Heavy Jobs:** `scripts/session-guard.py` and `hostlock.py` serialize heavy jobs (HyperFrames renders, headless Chrome contact sheets, TTS, Blender renders) on **both** 8 GB and 16 GB hosts to prevent memory exhaustion. Above `180 s` (`long-form`), render in resumable segments (`scripts/render-segments.py`).
+3. **Render Time is NOT a Concern:** On Apple Silicon, `--low-memory-mode` and single-lock serialization protect RAM stability; **render duration (whether 30 seconds or 3 minutes) does NOT matter.** Agents must never reduce animation frequency, simplify timelines, or freeze visuals to make renders faster. The framework must not be lazy.
+4. **Pre-flight Lint:** Always run `python scripts/studio.py validate <slug>` (studio projects) and `hyperframes lint index.html` before rendering to catch non-deterministic code, overlapping tweens, or missing DOM elements.
 
 ---
 
 ## 2. Render & Assembly Pipeline
+
+### A. Studio Projects (Recommended Default)
+
+For any project with `project.json`, run the full managed pipeline (automatically applies `hostprofile.py`, host lock, 3-track audio mux, cover still, `poster.jpg`, and studio QA):
+
+```bash
+python scripts/studio.py build <slug>
+```
+
+### B. Legacy / Manual Render & Assembly (Explainers without `project.json`)
+
+Add `--low-memory-mode` on 8 GB hosts (or omit to let HyperFrames auto-detect on 16 GB+ hosts under `session-guard.py`):
 
 ```bash
 # 1. Render Visual Track (Silent, Non-Interactive Stdin Redirect)

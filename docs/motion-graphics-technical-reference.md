@@ -107,6 +107,7 @@ These notes are deliberately separate from creative principles. Paths, commands,
 - Anchor 2D anatomical/sEMG pins via skin-surface rig anchors (for example `body.anchorOf('pec@L')` / `'triceps@L'`) viewed from an unoccluded angle rather than projecting across occluded back/hip geometry, and replicate floor grids across split or secondary 3D stations so ground continuity holds frame-wide.
 - When 3D cameras cut directly at scene boundaries (`Tx`), pair DOM layers with synchronized `{ type: 'cut' }` exits/entrances (and always chain `.schedule(tl)` on `Studio.comp.captions(...)`), using `stroke-paint-order` halos on `#ov text` selectively so bright borders do not thicken text inside dark SVG pills.
 
+**Former entry:** `MGL-010`. **Observed in:** `project-sinew-fitness-brand.md`; `project-3d-lower-body-2026-11-12.md`.
 **Former entry:** `MGL-010`. **Observed in:** `project-sinew-fitness-brand.md`; `project-3d-lower-body-2026-11-12.md`; `chest-training-guide` (2026-12-11).
 
 ---

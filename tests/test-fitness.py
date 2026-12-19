@@ -108,6 +108,20 @@ class TestClassify(unittest.TestCase):
         self.assertIn("exercise-library", c["assets"])
         self.assertIn("fitness", c["categories"])
 
+    def test_chest_workouts_routing(self):
+        c = fitness.classify("chest workouts")
+        self.assertEqual(c["pillar"], "gym-bodybuilding")
+        self.assertEqual(c["form"], "mid")
+        self.assertIn("exercise-animation", c["visual_systems"])
+        self.assertIn("biomechanics", c["visual_systems"])
+        self.assertIn("exercise-library", c["assets"])
+
+    def test_brand_voice_matches_fitness_preset(self):
+        presets = json.loads((ROOT / "specs" / "voice-presets.json").read_text(encoding="utf-8"))["presets"]
+        self.assertIn("fitness", presets)
+        self.assertEqual(presets["fitness"]["kokoro_voice"], fitness.spec()["brand"]["voice"]["id"])
+        self.assertEqual(presets["fitness"]["speed"], fitness.spec()["brand"]["voice"]["speed"])
+
 
 class TestDossierAndReview(unittest.TestCase):
     def dossier(self):

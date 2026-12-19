@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "topic_id": "quads-training-guide",
+    "title": "How Quads Workouts Actually Work",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 120,
+      "max": 180,
+      "target": 150
+    },
+    "canonical_sources": [
+      {
+        "title": "Anatomy and Physiology 2e, Section 11.6: Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+        "authors": "Betts JG, Young KA, Wise JA, et al.",
+        "year": 2022,
+        "source_type": "textbook",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      },
+      {
+        "title": "Effects of squat training with different depths on lower limb muscle volumes",
+        "authors": "Kubo K, Ikebukuro T, Yata H",
+        "year": 2019,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31230110/"
+      },
+      {
+        "title": "The role of exercise selection in regional Muscle Hypertrophy: A randomized controlled trial",
+        "authors": "Zabaleta-Korta A, Fernandez-Pena E, Torres-Unda J, Garbisu-Hualde A, Santos-Concejero J",
+        "year": 2021,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34743671/"
+      },
+      {
+        "title": "Partial range of motion training elicits favorable improvements in muscular adaptations when carried out at long muscle lengths",
+        "authors": "Pedrosa GF, Lima FV, Schoenfeld BJ, et al.",
+        "year": 2022,
+        "source_type": "academic_paper",
+        "url": "https://doi.org/10.1080/17461391.2021.1927199"
+      },
+      {
+        "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+        "authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Many lifters assume heavy squats alone develop all four quadriceps heads evenly, or pile on redundant squat variations without understanding why the rectus femoris behaves differently from the three vasti.",
+    "core_thesis": "The quadriceps are a four-head knee-extensor group with a two-joint catch: three vasti cross only the knee and thrive on deep compound knee flexion, while the rectus femoris crosses both hip and knee and responds strongly when the hip is fixed during seated leg extensions.",
+    "mental_model": "Three single-joint pistons (vasti) plus one two-joint cable (rectus femoris): deep compound knee bends load the vasti under heavy weight, and hip-fixed leg extensions let the rectus femoris shorten and lengthen through its full working range.",
+    "key_takeaway": "Pair one deep compound quad pattern (back squat, 45-degree leg press, or split squat) with seated leg extensions, control the stretched bottom, and take your weekly sets close to failure.",
+    "verified_claims": [
+      "The quadriceps femoris consists of four heads: vastus lateralis, vastus medialis, and vastus intermedius cross only the knee, whereas rectus femoris crosses both the hip and the knee (OpenStax A&P 2e 11.6).",
+      "Deep squats produced greater quadriceps growth than shallow squats (Bloomquist 2013; Kubo 2019), yet 10 weeks of squat training grew the vasti without significant rectus femoris volume change (Kubo 2019).",
+      "On the 45-degree leg press, closed-chain knee flexion strongly recruits the vasti with roughly half the hamstring activity of squats (Escamilla 1998, 10 men), and foot placement shifts relative emphasis (Da Silva 2008, 14 women).",
+      "Dumbbell split squats elicit quad and glute activity comparable to back squats while working one leg at a time (DeForest 2014, 9 men).",
+      "In a randomized controlled trial comparing Smith-machine squats against leg extensions, all three regions of the rectus femoris grew significantly in the leg-extension group whereas only central vastus lateralis grew significantly in the squat group (Zabaleta-Korta 2021).",
+      "Combining different lower-body exercises promoted more uniform growth across all four quadriceps heads than squatting alone (Fonseca 2014), while weekly hard sets (Schoenfeld 2017), proximity to failure (Refalo 2023), and full long-length range (Kassiano 2023; Pedrosa 2022) drive hypertrophy."
+    ],
+    "anti_patterns": [
+      "Never state muscle activation percentages from EMG studies.",
+      "Never claim any exercise isolates a single vastus head or targets only the teardrop.",
+      "Never claim squats are inherently harmful to healthy knees or give medical/rehab prescriptions."
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "vasti-group",
+        "symbol_latex": "\\text{Vasti (VL, VM, VI)}",
+        "name": "Three Vasti Heads (Lateralis, Medialis, Intermedius)",
+        "type_or_domain": "Single-joint knee extensors",
+        "role": "Cross only the knee joint; lengthen directly with deep knee flexion in squats, leg presses, and split squats."
+      },
+      {
+        "id": "rectus-femoris",
+        "symbol_latex": "\\text{RF}",
+        "name": "Rectus Femoris",
+        "type_or_domain": "Biarticular hip flexor and knee extensor",
+        "role": "Crosses both hip and knee; undergoes little net length change during squats but works through a large length change during hip-fixed leg extensions."
+      },
+      {
+        "id": "compound-knee-flexion",
+        "symbol_latex": "\\theta_{\\text{knee}} + \\theta_{\\text{hip}}",
+        "name": "Compound Knee Flexion (Back Squat, Leg Press, Split Squat)",
+        "type_or_domain": "Closed-chain multi-joint lower-body lifts",
+        "role": "Load knee and hip extension simultaneously, driving heavy stimulus across the vasti and glutes."
+      },
+      {
+        "id": "single-joint-knee-extension",
+        "symbol_latex": "\\theta_{\\text{knee}} \\mid \\theta_{\\text{hip}} = \\text{const}",
+        "name": "Single-Joint Knee Extension (Leg Extension Machine)",
+        "type_or_domain": "Open-chain single-joint knee extension",
+        "role": "Fixes the hip joint so all four quad heads—especially rectus femoris—work directly across the knee."
+      }
+    ],
+    "equations": [],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Four-Head Anatomy Split",
+        "mathematical_operation": "Separate 3 single-joint vasti (knee only) from 1 biarticular rectus femoris (hip + knee)",
+        "state_effect": "Viewer sees why hip flexion changes how the fourth quad head experiences a squat."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Deep Compound Knee Flexion",
+        "mathematical_operation": "Demonstrate Barbell Back Squat, 45-Degree Leg Press, and Dumbbell Split Squat with controlled depth and knee-over-toe tracking",
+        "state_effect": "Viewer understands how deep knee flexion loads the vasti and how machine stability and unilateral work complement free-weight squats."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Hip-Fixed Single-Joint Extension",
+        "mathematical_operation": "Demonstrate Machine Leg Extension with knee aligned to pivot and controlled full stretch",
+        "state_effect": "Viewer sees why fixing the hip unlocks direct rectus femoris growth."
+      },
+      {
+        "step_number": 4,
+        "phase_name": "Programming Synthesis",
+        "mathematical_operation": "Pair 1-2 deep compound patterns + leg extension, full ROM, weekly hard sets close to failure",
+        "state_effect": "Viewer leaves with a complete, evidence-backed quads plan."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "vasti-vs-rf-joints",
+      "abstract_concept": "Three knee-only heads vs one hip-and-knee head",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": ["line", "path", "circle"],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "Knee and hip arc sweeps synced to 3D Tibi rep phase",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "four-station-corridor",
+      "abstract_concept": "Four complementary quad stations along one studio corridor",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": ["line", "circle", "rect"],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "Smooth 3D camera glides and active station step indicator",
+      "color_token": "accent_primary_blue"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.05,
+    "inter_scene_pause_sec": 0.45,
+    "phonetic_lexicon": [
+      {
+        "term": "quadriceps",
+        "phonetic_respelling": "KWOD-rih-seps",
+        "rationale": "Primary anatomical term."
+      },
+      {
+        "term": "vasti",
+        "phonetic_respelling": "VASS-tye",
+        "rationale": "Plural of vastus; ensure clear pronunciation."
+      },
+      {
+        "term": "rectus femoris",
+        "phonetic_respelling": "REK-tuss FEM-or-iss",
+        "rationale": "Biarticular quadriceps head."
+      },
+      {
+        "term": "biarticular",
+        "phonetic_respelling": "bye-ar-TIK-yoo-ler",
+        "rationale": "Two-joint muscle terminology."
+      }
+    ]
+  }
+}
