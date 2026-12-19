@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How Hamstrings Workouts Actually Work</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style>
+    /* Sinew 3D mid-form, landscape (1280x720, 30 fps). Fonts named literally for HyperFrames: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    #root { background: #F6F3EC; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="landscape"
+     data-width="1280"
+     data-height="720"
+     data-fps="30"
+     data-duration="154.3">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * How Hamstrings Workouts Actually Work (mid-form, landscape, 30 fps).
+ * Claims: research/dossier.json (OpenStax A&P 2e 11.6; Escamilla 1998, 2000, 2002;
+ * McAllister 2014; Lee 2018; Martin-Fuentes 2020; Neto 2020; Maeo 2021; Li 2002;
+ * Schoenfeld 2017; Refalo 2023; Kassiano 2023). Borderless scene typography per MGL-012.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, END = C.speech_end, D = C.duration;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, G = K.graphics, T3 = K.t3d, FX = T3.film;
+  var W = 1280, H = 720;
+  var stage = T3.stage(document.getElementById('gl'), { width: W, height: H, grid: false });
+  stage.camera.far = 22000;
+  var m = T3.motion();
+
+  // Four 3D stations along one continuous Sinew corridor (1500 units apart on z)
+  // 0: Barbell Back Squat | 1: Romanian Deadlift | 2: Conventional Deadlift | 3: Seated Leg Curl
+  var Z = [0, -1500, -3000, -4500];
+  var INK = '#1B1D29', INK2 = '#4A4E60', BLUE = '#2F56E0', CORAL = '#E24E42', GOLD = '#D98218', EMERALD = '#12A36E';
+
+  // ------------------------------------------------------------------ corridor environment (warm paper wall + subtle radial grids)
+  function canvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+  var floorTex = canvasTex(512, 512, function (x, w, h) {
+    x.strokeStyle = 'rgba(80,70,50,0.18)'; x.lineWidth = 2;
+    for (var i = 0; i <= 10; i++) {
+      var q = i * w / 10;
+      x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+      x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+    }
+    x.globalCompositeOperation = 'destination-in';
+    var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+    rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.75)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+  });
+  var wall = new THREE.Mesh(new THREE.PlaneGeometry(14000, 4800), new THREE.MeshBasicMaterial({ color: 0xEDE6D6 }));
+  wall.rotation.y = Math.PI / 2; wall.position.set(-880, 1900, -2250); stage.world.add(wall);
+  var base = new THREE.Mesh(new THREE.BoxGeometry(14, 56, 14000), new THREE.MeshBasicMaterial({ color: 0xD9D0BC }));
+  base.position.set(-873, 28, -2250); stage.world.add(base);
+  var NUMCOL = [GOLD, CORAL, BLUE, EMERALD];
+  Z.forEach(function (z, i) {
+    var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+    fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+    var tex = canvasTex(256, 256, function (x, w, h) {
+      x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.22;
+      x.font = '800 220px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('0' + (i + 1), w / 2, h / 2 + 6);
+    });
+    var num = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    num.rotation.y = Math.PI / 2; num.position.set(-860, 520, z); stage.world.add(num);
+    stage.blob(540, 340, 0, z, 0);
+  });
+
+  // ------------------------------------------------------------------ 4 real 3D Tibi stations
+  // Station 0: Barbell Back Squat (z = 0) — stars in s1 hook, s3 squat contrast, s7 close
+  var st0 = T3.scene(stage, 'squat', { figId: 'a', gender: 'm', motion: m, z: Z[0], at: 0.0, reps: 3, period: 3.4 });
+  T3.reps(m, C.s3 + 0.2, 3.6, 7, st0.fig.pose, T3.exercises['squat'].rhythm);
+  T3.envelope(m, 'a.', T3.exercises['squat'].peaks, C.s3 + 0.2, 3.6, 7);
+  T3.reps(m, C.s7 - 0.5, 3.6, 8, st0.fig.pose, T3.exercises['squat'].rhythm);
+  T3.envelope(m, 'a.', T3.exercises['squat'].peaks, C.s7 - 0.5, 3.6, 8);
+
+  // Station 1: Romanian Deadlift (z = -1500) — stars in s2 two-joint anatomy, s4 RDL hinge, s7 close
+  var st1 = T3.scene(stage, 'romanian-deadlift', { figId: 'b', gender: 'f', motion: m, z: Z[1], at: 0.6, reps: 2, period: 3.9 });
+  T3.reps(m, C.s2 + 0.3, 3.9, 6, st1.fig.pose, T3.exercises['romanian-deadlift'].rhythm);
+  T3.envelope(m, 'b.', { hams: 1.0, glute: 0.45, erector: 0.25 }, C.s2 + 0.3, 3.9, 6);
+  T3.reps(m, C.s4 + 0.2, 3.9, 7, st1.fig.pose, T3.exercises['romanian-deadlift'].rhythm);
+  T3.envelope(m, 'b.', T3.exercises['romanian-deadlift'].peaks, C.s4 + 0.2, 3.9, 7);
+  T3.reps(m, C.s7 - 0.4, 3.9, 8, st1.fig.pose, T3.exercises['romanian-deadlift'].rhythm);
+  T3.envelope(m, 'b.', T3.exercises['romanian-deadlift'].peaks, C.s7 - 0.4, 3.9, 8);
+
+  // Station 2: Conventional Barbell Deadlift (z = -3000) — stars in s5 floor hinge, s7 close
+  var st2 = T3.scene(stage, 'deadlift', { figId: 'c', gender: 'm', motion: m, z: Z[2], at: 1.0, reps: 2, period: 3.8 });
+  T3.reps(m, C.s5 + 0.2, 3.8, 7, st2.fig.pose, T3.exercises['deadlift'].rhythm);
+  T3.envelope(m, 'c.', T3.exercises['deadlift'].peaks, C.s5 + 0.2, 3.8, 7);
+  T3.reps(m, C.s7 - 0.3, 3.8, 8, st2.fig.pose, T3.exercises['deadlift'].rhythm);
+  T3.envelope(m, 'c.', T3.exercises['deadlift'].peaks, C.s7 - 0.3, 3.8, 8);
+
+  // Station 3: Seated Leg Curl (z = -4500) — stars in s6 knee flexion, s7 close
+  var st3 = T3.scene(stage, 'leg-curl', { figId: 'd', gender: 'f', motion: m, z: Z[3], at: 0.8, reps: 2, period: 3.4 });
+  T3.reps(m, C.s6 + 0.2, 3.4, 8, st3.fig.pose, T3.exercises['leg-curl'].rhythm);
+  T3.envelope(m, 'd.', T3.exercises['leg-curl'].peaks, C.s6 + 0.2, 3.4, 8);
+  T3.reps(m, C.s7 - 0.2, 3.4, 8, st3.fig.pose, T3.exercises['leg-curl'].rhythm);
+  T3.envelope(m, 'd.', T3.exercises['leg-curl'].peaks, C.s7 - 0.2, 3.4, 8);
+
+  var figs = [st0.fig, st1.fig, st2.fig, st3.fig];
+
+  // ------------------------------------------------------------------ camera choreography: continuous move through the corridor
+  function camSt(k, o) {
+    var baseTy = [460, 440, 430, 310][k];
+    var baseDist = [2600, 2550, 2600, 2400][k];
+    return Object.assign({ az: 72, el: 10, dist: baseDist, tx: 0, ty: baseTy, tz: Z[k] + 240, fov: 26 }, o || {});
+  }
+
+  // s1 Hook: open on Barbell Back Squat from side three-quarter (frame 0 live motion!), then crane back over all 4 stations
+  FX.camera(m, camSt(0, { az: 64, el: 10, dist: 2300, ty: 460, tz: Z[0] + 220 }));
+  FX.shot(m, 0.2, 3.4, camSt(0, { az: 84, el: 8, dist: 2450, ty: 450, tz: Z[0] + 230 }), 'sine.inOut');
+  FX.shot(m, C.s1_mid, C.s1_end - C.s1_mid - 0.3, { az: 64, el: 18, dist: 7200, tx: 0, ty: 460, tz: -2250, fov: 26 }, 'power2.inOut');
+
+  // s2 Two-Joint Anatomy: push into posterior three-quarter view on Station 1 (RDL) so hamstrings fill the right half
+  FX.shot(m, C.s1_end - 0.2, 1.3, camSt(1, { az: 148, el: 10, dist: 2050, ty: 390, tz: Z[1] + 180 }), 'power3.inOut');
+  FX.shot(m, C.s2_two - 0.3, 5.5, camSt(1, { az: 132, el: 12, dist: 2150, ty: 380, tz: Z[1] + 200 }), 'sine.inOut');
+  FX.shot(m, C.s2_short - 0.3, 5.5, camSt(1, { az: 158, el: 8, dist: 1950, ty: 340, tz: Z[1] + 170 }), 'sine.inOut');
+  FX.shot(m, C.s2_pair - 0.3, C.s2_end - C.s2_pair, camSt(1, { az: 124, el: 12, dist: 2400, ty: 420, tz: Z[1] + 220 }), 'sine.inOut');
+
+  // s3 Station 1 — Barbell Back Squat (z = 0): side profile showing simultaneous hip + knee bend
+  FX.shot(m, C.s2_end, 1.2, camSt(0, { az: 86, el: 8, dist: 2550, ty: 460, tz: Z[0] + 240 }), 'power2.inOut');
+  FX.shot(m, C.s3_both, 6.5, camSt(0, { az: 72, el: 8, dist: 2450, ty: 440, tz: Z[0] + 230 }), 'sine.inOut');
+  FX.shot(m, C.s3_lab, 6.0, camSt(0, { az: 118, el: 12, dist: 2500, ty: 440, tz: Z[0] + 220 }), 'power2.inOut');
+  FX.shot(m, C.s3_help, C.s3_end - C.s3_help, camSt(0, { az: 82, el: 8, dist: 2550, ty: 450, tz: Z[0] + 240 }), 'sine.inOut');
+
+  // s4 Station 2 — Romanian Deadlift (z = -1500): az=72 clears barbell plates; orbits gently to rear three-quarter
+  FX.shot(m, C.s3_end, 1.2, camSt(1, { az: 72, el: 8, dist: 2500, ty: 440, tz: Z[1] + 240 }), 'power2.inOut');
+  FX.shot(m, C.s4_soft, 6.2, camSt(1, { az: 76, el: 8, dist: 2350, ty: 420, tz: Z[1] + 230 }), 'sine.inOut');
+  FX.shot(m, C.s4_peak, 6.5, camSt(1, { az: 136, el: 12, dist: 2250, ty: 410, tz: Z[1] + 200 }), 'power2.inOut');
+  FX.shot(m, C.s4_cue, C.s4_end - C.s4_cue, camSt(1, { az: 74, el: 8, dist: 2450, ty: 430, tz: Z[1] + 230 }), 'sine.inOut');
+
+  // s5 Station 3 — Conventional Deadlift (z = -3000): az=72 keeps near plate clear of Tibi's head
+  FX.shot(m, C.s4_end, 1.2, camSt(2, { az: 72, el: 8, dist: 2600, ty: 430, tz: Z[2] + 250 }), 'power2.inOut');
+  FX.shot(m, C.s5_quad, 5.5, camSt(2, { az: 52, el: 10, dist: 2500, ty: 420, tz: Z[2] + 240 }), 'sine.inOut');
+  FX.shot(m, C.s5_lock, 6.0, camSt(2, { az: 128, el: 12, dist: 2400, ty: 430, tz: Z[2] + 210 }), 'power2.inOut');
+  FX.shot(m, C.s5_brace, C.s5_end - C.s5_brace, camSt(2, { az: 72, el: 8, dist: 2550, ty: 430, tz: Z[2] + 240 }), 'sine.inOut');
+
+  // s6 Station 4 — Seated Leg Curl (z = -4500): side profile highlighting 90 deg flexed hip & knee pivot arc
+  FX.shot(m, C.s5_end, 1.2, camSt(3, { az: 88, el: 8, dist: 2350, ty: 310, tz: Z[3] + 250 }), 'power2.inOut');
+  FX.shot(m, C.s6_flex, 5.5, camSt(3, { az: 64, el: 10, dist: 2200, ty: 300, tz: Z[3] + 230 }), 'sine.inOut');
+  FX.shot(m, C.s6_mri, 6.5, camSt(3, { az: 132, el: 12, dist: 2250, ty: 310, tz: Z[3] + 200 }), 'power2.inOut');
+  FX.shot(m, C.s6_cue, C.s6_end - C.s6_cue, camSt(3, { az: 88, el: 8, dist: 2350, ty: 310, tz: Z[3] + 250 }), 'sine.inOut');
+
+  // s7 Closing: crane pull-back over all 4 moving stations, settling gently into the borderless blueprint end screen
+  FX.shot(m, C.s6_end, 2.4, { az: 66, el: 18, dist: 7600, tx: 0, ty: 460, tz: -2250, fov: 26 }, 'power2.inOut');
+  FX.shot(m, C.s7_meta, D - C.s7_meta, { az: 60, el: 22, dist: 8100, tx: 0, ty: 480, tz: -2250, fov: 26 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ borderless SVG typography overlay (MGL-012)
+  var ov = FX.overlay(root, { width: W, height: H });
+  var ui = S.svg('g', {}, ov);
+
+  function text(parent, x, y, str, o) {
+    o = o || {};
+    var e = S.svg('text', {
+      x: x, y: y,
+      'text-anchor': o.anchor || 'start',
+      'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+      'font-weight': o.weight || 700,
+      'font-size': o.size || 22,
+      fill: o.fill || INK,
+      'letter-spacing': o.ls || 0
+    }, parent);
+    e.textContent = str;
+    return e;
+  }
+  function inout(g, a, b, d) {
+    tl.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d || 0.4, ease: 'power2.out', immediateRender: true }, a);
+    tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.3, ease: 'power2.in', immediateRender: false }, b);
+  }
+
+  // Subtle left-side warm paper wash so borderless text always stays ultra-legible over any camera angle
+  var leftWash = S.svg('rect', { x: 0, y: 0, width: 520, height: H, fill: 'url(#paperFade)' }, ui);
+  var defs = S.svg('defs', {}, ov);
+  var lg = S.svg('linearGradient', { id: 'paperFade', x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, defs);
+  S.svg('stop', { offset: '0%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.92' }, lg);
+  S.svg('stop', { offset: '72%', 'stop-color': '#F6F3EC', 'stop-opacity': '0.72' }, lg);
+  S.svg('stop', { offset: '100%', 'stop-color': '#F6F3EC', 'stop-opacity': '0' }, lg);
+
+  // Helper: borderless left-column station block (vertical accent bar + kicker + display title + sequential cues + citation)
+  function stationBlock(cfg) {
+    var g = S.svg('g', { opacity: 0 }, ui);
+    var x = 64, y = 76;
+    S.svg('rect', { x: x, y: y - 16, width: 5, height: 112, rx: 2.5, fill: cfg.color }, g);
+    text(g, x + 22, y + 2, cfg.kicker, { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: cfg.color, ls: 1.8 });
+    text(g, x + 22, y + 48, cfg.title1, { size: 42, weight: 800, fill: INK });
+    if (cfg.title2) text(g, x + 22, y + 92, cfg.title2, { size: 42, weight: 800, fill: cfg.color });
+    var cy = cfg.title2 ? y + 148 : y + 114;
+    cfg.cues.forEach(function (c) {
+      var cg = S.svg('g', { opacity: 0 }, g);
+      S.svg('circle', { cx: x + 28, cy: cy - 7, r: 4.5, fill: c.color || cfg.color }, cg);
+      text(cg, x + 44, cy, c.main, { font: "'Inter', sans-serif", size: 20, weight: 700, fill: INK });
+      if (c.sub) text(cg, x + 44, cy + 25, c.sub, { font: "'Inter', sans-serif", size: 15.5, weight: 500, fill: INK2 });
+      tl.fromTo(cg, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.42, ease: 'power2.out', immediateRender: true }, c.at);
+      cy += c.sub ? 66 : 46;
+    });
+    var cit = S.svg('g', { opacity: 0 }, g);
+    text(cit, x + 22, cy + 16, cfg.grade.toUpperCase() + '  ·  ' + cfg.cite, { font: "'JetBrains Mono', monospace", size: 13, weight: 600, fill: INK2 });
+    tl.fromTo(cit, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, cfg.citeAt);
+    inout(g, cfg.start, cfg.end, 0.4);
+  }
+
+  // ---- s1 Hook (Option A)
+  var hook1 = S.svg('g', { opacity: 0 }, ui);
+  S.svg('rect', { x: 64, y: 66, width: 5, height: 150, rx: 2.5, fill: CORAL }, hook1);
+  text(hook1, 86, 86, 'SINEW  ·  HAMSTRINGS WORKOUT', { font: "'JetBrains Mono', monospace", size: 15, weight: 700, fill: CORAL, ls: 2 });
+  text(hook1, 86, 144, 'Are squats leaving', { size: 48, weight: 800, fill: INK });
+  text(hook1, 86, 200, 'hamstrings half-trained?', { size: 46, weight: 800, fill: CORAL });
+  inout(hook1, 0.05, C.s1_mid - 0.15, 0.35);
+
+  var hook2 = S.svg('g', { opacity: 0 }, ui);
+  text(hook2, 640, 96, 'Two joints. Two patterns. One complete guide.', { anchor: 'middle', size: 38, weight: 800, fill: INK });
+  text(hook2, 640, 134, '4 lower-body stations · hip hinge & seated knee flexion', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 600, fill: INK2 });
+  inout(hook2, C.s1_mid, C.s1_end - 0.1, 0.4);
+
+  // ---- s2 Two-Joint Anatomy
+  stationBlock({
+    kicker: 'HAMSTRINGS ANATOMY · 2 JOINTS',
+    title1: 'Two joints,',
+    title2: 'two jobs',
+    color: CORAL,
+    start: C.s2, end: C.s2_end - 0.1,
+    cues: [
+      { at: C.s2_two - 0.3, color: CORAL, main: '3 biarticular muscles', sub: 'Cross both hip & knee (extend hip, bend knee)' },
+      { at: C.s2_short - 0.3, color: GOLD, main: 'Biceps femoris short head', sub: 'Crosses only the knee — needs knee flexion' },
+      { at: C.s2_pair - 0.3, color: BLUE, main: 'No lift isolates one head', sub: 'Pair one hip hinge + one seated leg curl' }
+    ],
+    grade: 'established', cite: 'OpenStax A&P 2e §11.6', citeAt: C.s2_pair + 0.4
+  });
+
+  // ---- s3 Station 1: Barbell Back Squat
+  stationBlock({
+    kicker: '01 / 04  ·  THE SQUAT CONTRAST',
+    title1: 'Barbell back',
+    title2: 'squat',
+    color: GOLD,
+    start: C.s3, end: C.s3_end - 0.1,
+    cues: [
+      { at: C.s3_both - 0.3, color: GOLD, main: 'Hips & knees bend together', sub: 'Hamstring length stays relatively steady' },
+      { at: C.s3_lab - 0.3, color: CORAL, main: 'Quads & glutes lead the lift', sub: 'More hamstring EMG than leg press, still secondary' },
+      { at: C.s3_help - 0.3, color: BLUE, main: 'Great for legs — not enough alone', sub: 'Add direct hip-hinge & knee-curl work' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Escamilla 1998 · OpenStax 11.6', citeAt: C.s3_help + 0.5
+  });
+
+  // ---- s4 Station 2: Romanian Deadlift
+  stationBlock({
+    kicker: '02 / 04  ·  HIP HINGE',
+    title1: 'Romanian',
+    title2: 'deadlift',
+    color: CORAL,
+    start: C.s4, end: C.s4_end - 0.1,
+    cues: [
+      { at: C.s4_soft - 0.3, color: CORAL, main: 'Soft knees · push hips back', sub: 'Stretches hamstrings directly under load' },
+      { at: C.s4_peak - 0.3, color: EMERALD, main: 'Hamstrings > lower back EMG', sub: 'Far lower quad share than floor deadlifts' },
+      { at: C.s4_cue - 0.3, color: BLUE, main: 'Bar close · stop before rounding', sub: 'Range comes from the hips, not the spine' }
+    ],
+    grade: 'moderate (EMG)', cite: 'McAllister 2014 · Lee 2018 · Martín-Fuentes 2020', citeAt: C.s4_cue + 0.5
+  });
+
+  // ---- s5 Station 3: Conventional Deadlift
+  stationBlock({
+    kicker: '03 / 04  ·  FLOOR HINGE',
+    title1: 'Conventional',
+    title2: 'deadlift',
+    color: BLUE,
+    start: C.s5, end: C.s5_end - 0.1,
+    cues: [
+      { at: C.s5_quad - 0.3, color: BLUE, main: 'Heavy total floor pull', sub: 'Quads help break weight off the floor' },
+      { at: C.s5_lock - 0.3, color: CORAL, main: 'Hamstring demand rises to lockout', sub: 'Shared with very high glute & erector load' },
+      { at: C.s5_brace - 0.3, color: EMERALD, main: 'Bar over midfoot · stand tall', sub: 'Hips & shoulders rise together, no lean-back' }
+    ],
+    grade: 'moderate (EMG)', cite: 'Escamilla 2000 & 2002 · Neto 2020', citeAt: C.s5_brace + 0.5
+  });
+
+  // ---- s6 Station 4: Seated Leg Curl
+  stationBlock({
+    kicker: '04 / 04  ·  KNEE FLEXION',
+    title1: 'Seated leg',
+    title2: 'curl',
+    color: EMERALD,
+    start: C.s6, end: C.s6_end - 0.1,
+    cues: [
+      { at: C.s6_flex - 0.3, color: EMERALD, main: 'Flexed hip = longer muscle length', sub: 'Directly trains knee flexion & short head' },
+      { at: C.s6_mri - 0.3, color: CORAL, main: 'Seated > lying growth on MRI', sub: '12-week trial (n=20); calves assist early' },
+      { at: C.s6_cue - 0.3, color: BLUE, main: 'Knee on pivot · full stretch out', sub: 'Lock thigh pad snug; control the return' }
+    ],
+    grade: 'moderate (MRI RCT)', cite: 'Maeo 2021 · Li 2002 · NSCA 4e', citeAt: C.s6_cue + 0.5
+  });
+
+  // ---- Floating 3D pins anchored directly to Tibi's anatomy
+  var hipPin = FX.pin(ov, { text: 'Hip extension + knee flexion', color: CORAL, dx: 44, dy: -24, size: 19 });
+  var kneePin = FX.pin(ov, { text: 'Short head: knee flexion only', color: GOLD, dx: 44, dy: 24, size: 19 });
+  var squatPin = FX.pin(ov, { text: 'Quads & glutes lead · hams assist', color: GOLD, dx: 44, dy: -36, size: 19 });
+  var rdlPin = FX.pin(ov, { text: 'Soft knees · bar close to thighs', color: CORAL, dx: 44, dy: -30, size: 19 });
+  var dlPin = FX.pin(ov, { text: 'Bar over midfoot · tall lockout', color: BLUE, dx: 44, dy: -36, size: 19 });
+  var curlPin = FX.pin(ov, { text: 'Hip ~90° · knee on pivot', color: EMERALD, dx: 44, dy: -26, size: 19 });
+  var corrTags = [
+    FX.pin(ov, { text: '01 Back squat', color: GOLD, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '02 Romanian deadlift', color: CORAL, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '03 Deadlift', color: BLUE, center: true, dy: -16, size: 18 }),
+    FX.pin(ov, { text: '04 Seated leg curl', color: EMERALD, center: true, dy: -16, size: 18 })
+  ];
+
+  // ---- s7 Closing Blueprint (borderless warm paper resolve over corridor)
+  var endBg = S.svg('rect', { x: 0, y: 0, width: W, height: H, fill: '#F6F3EC', opacity: 0 }, ui);
+  tl.fromTo(endBg, { opacity: 0 }, { opacity: 0.94, duration: 0.7, immediateRender: true }, C.s7_meta - 0.2);
+
+  var bp = S.svg('g', { opacity: 0 }, ui);
+  text(bp, 640, 102, 'YOUR HAMSTRINGS BLUEPRINT', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 16, weight: 700, fill: CORAL, ls: 2.2 });
+  text(bp, 640, 152, 'Two joint patterns. Full stretch. Close to failure.', { anchor: 'middle', size: 38, weight: 800, fill: INK });
+
+  var bpRows = [
+    { at: C.s7_meta + 0.3, col: CORAL, tag: 'HIP HINGE', text: 'Romanian Deadlift (or Conventional Deadlift)' },
+    { at: C.s7_meta + 2.2, col: EMERALD, tag: 'KNEE FLEXION', text: 'Seated Leg Curl (long-length hip-flexed stretch)' },
+    { at: C.s7_meta + 4.4, col: BLUE, tag: 'VOLUME & EFFORT', text: 'Weekly hard sets close to failure · full controlled ROM' }
+  ];
+  bpRows.forEach(function (r, idx) {
+    var ry = 224 + idx * 82;
+    var rg = S.svg('g', { opacity: 0 }, bp);
+    S.svg('rect', { x: 180, y: ry - 26, width: 6, height: 52, rx: 3, fill: r.col }, rg);
+    text(rg, 206, ry - 4, r.tag, { font: "'JetBrains Mono', monospace", size: 14, weight: 700, fill: r.col, ls: 1.6 });
+    text(rg, 206, ry + 24, r.text, { font: "'Outfit', 'Inter', sans-serif", size: 26, weight: 700, fill: INK });
+    tl.fromTo(rg, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power2.out', immediateRender: true }, r.at);
+  });
+
+  var foot = S.svg('g', { opacity: 0 }, bp);
+  text(foot, 640, 496, 'strong / moderate  ·  Maeo 2021 · McAllister 2014 · Martín-Fuentes 2020 · Schoenfeld 2017 · Refalo 2023 · Kassiano 2023', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 12, weight: 600, fill: INK2 });
+  text(foot, 640, 522, 'General education about exercise biomechanics, not individual medical advice.', { anchor: 'middle', font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
+  tl.fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, C.s7_close);
+
+  var logo = S.svg('g', { opacity: 0 }, bp);
+  G.logo(logo, { variant: 'lockup', size: 28, x: 552, y: 556 });
+  tl.fromTo(logo, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_close + 0.8);
+
+  tl.fromTo(bp, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_meta);
+  // Keep gentle motion alive through the final hold (MGL-004 / MGL-006)
+  tl.fromTo(bp, { y: 0 }, { y: -8, duration: D - C.s7_meta, ease: 'none', immediateRender: false }, C.s7_meta + 0.5);
+
+  // Fade left wash out during wide corridor shots and end screen
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, C.s1_mid - 0.2);
+  tl.fromTo(leftWash, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, C.s2 - 0.1);
+  tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.5, immediateRender: false }, C.s6_end);
+
+  // ------------------------------------------------------------------ per-frame 3D binding & pins
+  function pr(v) { return stage.project(v); }
+  function headPt(fig, up) { var h = fig.world('head'); return pr(new THREE.Vector3(h.x, h.y + (up || 120), h.z)); }
+  function hipPt(fig, dy) { var p = fig.world('hips'); return pr(new THREE.Vector3(p.x, p.y + (dy || 0), p.z)); }
+  function kneePt(fig, dy) { var k = fig.world('knR'); return pr(new THREE.Vector3(k.x, k.y + (dy || 0), k.z)); }
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+    figs.forEach(function (fg, k) { fg.setVisible(wide || Math.abs(tz - (Z[k] + 240)) < 1300); });
+
+    // Wide corridor station tags in s1 pull-back and s7 pull-back
+    var showWide1 = t > C.s1_mid + 0.6 && t < C.s1_end - 0.15;
+    var showWide7 = t > C.s7 + 0.3 && t < C.s7_meta + 0.2;
+    corrTags.forEach(function (pn, k) {
+      var a = 0;
+      if (showWide1) a = FX.win(t, C.s1_mid + 0.7 + k * 0.18, C.s1_end - 0.15, 0.25, 0.25);
+      else if (showWide7) a = FX.win(t, C.s7 + 0.3 + k * 0.18, C.s7_meta + 0.2, 0.25, 0.35);
+      pn.set(headPt(figs[k], 140), a);
+    });
+
+    // Anatomy & technique pins anchored directly to 3D Tibi's bones
+    hipPin.set(hipPt(st1.fig, 20), FX.win(t, C.s2_two, C.s2_short - 0.3, 0.3, 0.25));
+    kneePin.set(kneePt(st1.fig, 15), FX.win(t, C.s2_short, C.s2_pair - 0.2, 0.3, 0.25));
+    squatPin.set(hipPt(st0.fig, 60), FX.win(t, C.s3_lab, C.s3_end - 0.3, 0.3, 0.25));
+    rdlPin.set(hipPt(st1.fig, 35), FX.win(t, C.s4_peak, C.s4_end - 0.3, 0.3, 0.25));
+    dlPin.set(hipPt(st2.fig, 40), FX.win(t, C.s5_lock, C.s5_end - 0.3, 0.3, 0.25));
+    curlPin.set(kneePt(st3.fig, 30), FX.win(t, C.s6_flex, C.s6_end - 0.3, 0.3, 0.25));
+  });
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>
