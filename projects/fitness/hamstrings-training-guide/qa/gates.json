@@ -1,0 +1,51 @@
+{
+ "slug": "hamstrings-training-guide",
+ "at": "2026-12-10T21:24:25Z",
+ "gates": {
+  "G1": {
+   "title": "Research and script approval",
+   "automated": "pass",
+   "status": "awaiting-human-signoff",
+   "failures": [],
+   "pending": [],
+   "human_signoff": null,
+   "needs_human": true
+  },
+  "G2": {
+   "title": "Storyboard and animatic approval",
+   "automated": "pending",
+   "status": "pending",
+   "failures": [],
+   "pending": [
+    "animatic: run fitness-animatic.py"
+   ],
+   "human_signoff": null,
+   "needs_human": false
+  },
+  "G3": {
+   "title": "Animation and biomechanical review",
+   "automated": "fail",
+   "status": "fail",
+   "failures": [
+    "rig3d-check deadlift leg-curl romanian-deadlift squat: FAIL deadlift  (321 frames, 10.7s, gender m)\nFAIL: IK hand target 0.1 units beyond reach (limb fully stretched)\nFAIL romanian-deadlift  (321 frames, 10.7s, gender m)\nFAIL: IK hand target 0.1 units beyond reach (limb fully stretched)"
+   ],
+   "pending": [
+    "fitness review rubric: qa/fitness-review.json missing (fitness.py review <slug> --init)"
+   ],
+   "human_signoff": null,
+   "needs_human": true
+  },
+  "G4": {
+   "title": "Final editing and export review",
+   "automated": "fail",
+   "status": "fail",
+   "failures": [
+    "final film: no renders/<format>/final.mp4"
+   ],
+   "pending": [],
+   "human_signoff": null,
+   "needs_human": false
+  }
+ },
+ "note": "Automated checks can fail a gate, never approve accuracy: G1 and G3 need a named human in qa/fitness-signoff.json."
+}
