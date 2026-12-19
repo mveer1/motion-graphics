@@ -10,7 +10,7 @@ Local speech server at `http://127.0.0.1:3900` (v0.5.9-beta.12, AGPL-3.0 app; lo
 
 ## 1. Preflight, Engine Pinning & Installed State
 
-Check `GET /health` (`200 {"status":"ok"}`, `503` during startup), `GET /engines` (fast `@inventory_only` — **avoid `GET /engines/asr` and `GET /system/asr-backends`**, which run blocking probes and can time out), and `GET /models` (`"installed": true` + `"license_acceptance": {"accepted": true}`).
+Check `GET /health` (`200 {"status":"ok"}`, `503` during startup), `GET /engines` (fast `@inventory_only` — **avoid `GET /engines/asr` and `GET /system/asr-backends`**, which run blocking probes and can time out), and `GET /models` (`"installed": true` + `"license_acceptance": {"accepted": true}`). If `http://127.0.0.1:3900` is unreachable/offline, try starting the VoiceStudio backend in the background by running `voicestudio voices list` in the terminal, then re-check `GET /health`.
 
 | Engine ID | Model / Weights | Disk State (M2) | License / Commercial | Best For |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ with urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:3900/genera
 - **OpenAI & Streaming**: `POST /v1/audio/speech` (`<=4096` chars; accepts `model="mlx-audio"`, `response_format="wav"|"pcm"|"mp3"|"opus"|"aac"|"flac"`, `stream_format="audio"|"sse"`; **warning**: OpenAI voice names `alloy/echo/fable/nova/onyx/...` map to engine default, while `am_michael,am_adam` performs unweighted `mx.mean` on Kokoro); `WS /ws/tts` (JSON -> 24 kHz PCM16 stream, `<100 ms` TTFA); `WS /v1/audio/transcriptions/stream`.
 - **Audiobooks, Dubbing, ASR & Platform Extras**: `POST /audiobook` (with `/plan`, `/import` for `.txt/.md/.epub/.pdf`, `/resume/{job_id}`), `/dub/*` & `/batch/*` (video dubbing, `/glossary/{project_id}`, `/tools/video-context/{job_id}`, `argos`/`nllb` translation, `/engines/diarisation`), `/transcribe` & `/v1/audio/translations`, `/gallery/*`, `/project-bundles/*`, `/watermark/detect`, `/calls/*`.
 - **CLI & MCP**:
-  - CLI (`~/.local/bin/voicestudio`): great for ops (`status`, `engines list`, `engines select`, `models`, `pronunciation`, `voices`, `audio clean`). **`voicestudio speak --voice <id>` requires a profile ID/name and lacks `effect_preset`, `paragraph_gap_ms`, `trim_engine_silence`, and `wav_bits`**.
+  - CLI (`~/.local/bin/voicestudio`): great for ops (`status`, `engines list`, `engines select`, `models`, `pronunciation`, `voices`, `audio clean`). Running `voicestudio voices list` also starts the VoiceStudio API backend in the background if it is not already running (use `voicestudio stop` to stop a CLI-started background server when finished). **`voicestudio speak --voice <id>` requires a profile ID/name and lacks `effect_preset`, `paragraph_gap_ms`, `trim_engine_silence`, and `wav_bits`**.
   - MCP (`POST /mcp` or `python -m backend.mcp_shim`): exposes `generate_speech`, `list_voices`, `list_personalities`, `list_languages`, `transcribe`, `check_health`, `clone_voice`, `describe_voice`, `design_voice` (`generate_speech` uses `profile_id`, not Kokoro `preset_voice` or `effect_preset`).
 
 ## 6. Apple Silicon Memory Discipline & Repo Rules

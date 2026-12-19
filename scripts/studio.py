@@ -1125,7 +1125,7 @@ def validate_project(pdir: Path) -> Report:
             if tl_data.get("fallback_used"):
                 rep.warn("audio/narration-full.wav was synthesized via local Kokoro fallback ("
                          + (tl_data.get("fallback_reason") or "VoiceStudio unavailable")
-                         + "); notify the user or re-run `python scripts/build-audio.py " + pdir.name + "` with VoiceStudio running.")
+                         + "); notify the user or start VoiceStudio (`voicestudio voices list`) and re-run `python scripts/build-audio.py " + pdir.name + "`.")
             total = tl_data.get("total_duration_sec") or tl_data.get("duration_sec")
             if total and float(total) > project["duration_sec"] + 1e-3:
                 rep.error(f"narration runs {float(total):.2f}s but duration_sec is {project['duration_sec']}s; the mux cuts the speech at "

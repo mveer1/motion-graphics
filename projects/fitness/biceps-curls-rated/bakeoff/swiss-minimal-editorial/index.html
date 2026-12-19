@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>bake-off swiss-grid</title>
+<link rel="stylesheet" href="_studio/studio-base.css"><link rel="stylesheet" href="_studio/styles/swiss-minimal.css">
+<style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}
+html,body{margin:0;background:var(--c-paper)}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--c-paper);color:var(--c-ink);font-family:'Inter', sans-serif}
+#root *{box-sizing:border-box}
+
+.bo-rule{position:absolute;left:64px;top:64px;width:1152px;height:3px;background:var(--c-ink);transform-origin:left}
+.bo-h{position:absolute;left:64px;top:92px;width:440px;font-family:'Inter', sans-serif;font-weight:var(--fw-display,700);font-size:36px;line-height:1.08;letter-spacing:-.01em}
+.bo-fig{position:absolute;left:56px;top:330px;font-family:'Inter', sans-serif;font-weight:800;font-size:250px;line-height:.82;letter-spacing:-.05em}
+.bo-lab{position:absolute;left:64px;top:590px;font-size:26px;font-weight:600}
+.bo-col{position:absolute;left:900px;top:92px;width:316px;font-size:24px;line-height:1.3}
+.bo-col p{margin:0 0 22px}.bo-col .m{font-family:'IBM Plex Mono', monospace;font-size:21px;color:var(--c-ink-2);border-top:1.5px solid var(--c-ink);padding-top:10px}
+.bo-dot{position:absolute;left:1148px;top:580px;width:68px;height:68px;border-radius:50%;background:var(--c-accent)}
+.ln{display:block;overflow:hidden}.ln>span{display:block}
+</style>
+<script src="_studio/vendor/gsap.min.js"></script></head>
+<body><div id="root" data-composition-id="root" data-format="landscape" data-width="1280" data-height="720" data-fps="30" data-duration="2.5">
+
+<div class="bo-rule" id="rule"></div>
+<div class="bo-h" id="h"><span class="ln"><span>Same curl. Different</span></span><span class="ln"><span>muscle emphasis.</span></span></div>
+<div class="bo-fig" id="fig">21</div><div class="bo-lab" id="lab">untrained adults</div>
+<div class="bo-col" id="col"><p>A 12-week comparison found muscle-specific differences between incline and preacher curls, with similar total elbow-flexor growth.</p><p class="m">12-week comparison</p><p class="m">Incline: more biceps growth</p><p class="m">Preacher: more brachialis and brachioradialis</p></div>
+<div class="bo-dot" id="dot"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script>Studio.build(function(tl,f,S){
+
+tl.fromTo('#rule',{scaleX:0},{scaleX:1,duration:.7,ease:'power3.inOut',immediateRender:true},0);
+tl.fromTo('#h .ln>span',{yPercent:110},{yPercent:0,duration:.6,ease:'power3.out',stagger:.09,immediateRender:true},0.3);
+tl.fromTo('#fig',{yPercent:30,opacity:0},{yPercent:0,opacity:1,duration:.8,ease:'power3.out',immediateRender:true},0.55);
+tl.fromTo('#lab',{opacity:0,x:-16},{opacity:1,x:0,duration:.4,ease:'power2.out',immediateRender:true},1.05);
+tl.fromTo('#col > *',{opacity:0,y:18},{opacity:1,y:0,duration:.45,ease:'power2.out',stagger:.12,immediateRender:true},0.9);
+tl.fromTo('#dot',{scale:0},{scale:1,duration:.4,ease:'power3.out',immediateRender:true},1.4);
+});</script></body></html>

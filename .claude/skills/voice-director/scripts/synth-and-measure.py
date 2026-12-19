@@ -173,7 +173,10 @@ def run(
             )
             if not ready:
                 if not allow_fallback:
-                    raise RuntimeError(f"VoiceStudio unavailable and --no-fallback is set: {reason}")
+                    raise RuntimeError(
+                        f"VoiceStudio unavailable and --no-fallback is set: {reason}. "
+                        "If VoiceStudio is not running, try starting it with: voicestudio voices list"
+                    )
                 fallback_used = True
                 fallback_reason = reason
                 active_provider = "kokoro"
@@ -250,6 +253,7 @@ def run(
         if fallback_used:
             print(
                 f"⚠️  FALLBACK NOTICE: VoiceStudio unavailable ({fallback_reason}). "
+                "If VoiceStudio is not running, try starting it with: voicestudio voices list. "
                 f"Using local Kokoro TTS fallback (voice={fallback_voice}); notify the user.",
                 file=sys.stderr,
                 flush=True,

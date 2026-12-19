@@ -152,6 +152,7 @@ def _emit_fallback_notice(reason: str, req: Dict[str, Any]) -> None:
         "\n"
         "!" * 65 + "\n"
         f"⚠️  FALLBACK NOTICE: VoiceStudio unavailable ({reason}).\n"
+        "    If VoiceStudio is not running, try starting it with: voicestudio voices list\n"
         f"    Falling back to local Python Kokoro TTS (voice={req['fallback_voice']}, host={req['host_profile']}).\n"
         "    Notify the user explicitly that fallback Kokoro TTS was used.\n"
         + "!" * 65
@@ -352,7 +353,11 @@ def build_audio(
         )
         if not ready:
             if not req["allow_fallback"]:
-                print(f"Error: VoiceStudio is required (--no-fallback / allow_fallback=false) but unavailable: {reason}", file=sys.stderr)
+                print(
+                    f"Error: VoiceStudio is required (--no-fallback / allow_fallback=false) but unavailable: {reason}. "
+                    "If VoiceStudio is not running, try starting it with: voicestudio voices list",
+                    file=sys.stderr,
+                )
                 sys.exit(1)
             fallback_used = True
             fallback_reason = reason

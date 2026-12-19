@@ -139,7 +139,7 @@ Specialized skills are available under `.claude/skills/`:
 - **Host-Dependent Primary Provider (VoiceStudio `127.0.0.1:3900`):**
   - **8 GB Mac (`apple-silicon-8gb`):** VoiceStudio `mlx-audio` / `kokoro` (`mlx-community/Kokoro-82M-bf16`).
   - **16 GB Mac (`apple-silicon-16gb`):** VoiceStudio `mlx-audio` / `voxcpm2` (`mlx-community/VoxCPM2-8bit`) using `profile_id` and/or `instruct`.
-- **Automatic Kokoro Fallback + Mandatory Notification:** If VoiceStudio is offline/unavailable (and `--no-fallback` is not set), synthesis falls back to local Python Kokoro (`src/pipeline/tts.py`), logs a `FALLBACK NOTICE`, writes `fallback_used: true` in `audio/timeline.json`, and agents must inform the user.
+- **Automatic Kokoro Fallback + Mandatory Notification:** If VoiceStudio is offline/unavailable, first try starting it by running `voicestudio voices list` in the terminal. If it remains unavailable (and `--no-fallback` is not set), synthesis falls back to local Python Kokoro (`src/pipeline/tts.py`), logs a `FALLBACK NOTICE`, writes `fallback_used: true` in `audio/timeline.json`, and agents must inform the user.
 - **Audio Output:** 24 kHz 16-bit mono PCM WAV (resampled automatically if an engine emits 48 kHz).
 - Always measure the synthesized audio's duration with `ffprobe` before coding keyframe timestamps in GSAP.
 - Insert a 0.5s pause buffer (`pause.wav`) between scene audio clips to prevent abrupt speech transitions.

@@ -397,6 +397,7 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
             self.assertEqual(tl_fb["intended_engine"], "voicestudio:mlx-audio:voxcpm2")
             self.assertEqual(tl_fb["voice"], "am_michael")
             self.assertIn("FALLBACK NOTICE", stderr_buf.getvalue())
+            self.assertIn("voicestudio voices list", stderr_buf.getvalue())
             self.assertIn("USER NOTIFICATION REQUIRED", stdout_buf.getvalue())
             self.assertEqual(len(calls), 2)
 
@@ -404,7 +405,7 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
             rep = studio.validate_project(pdir)
             schema_errs = [e for e in rep.errors if "video-spec" in e or "brief-spec" in e]
             self.assertFalse(schema_errs, schema_errs)
-            self.assertTrue(any("local Kokoro fallback" in w for w in rep.warnings), rep.warnings)
+            self.assertTrue(any("local Kokoro fallback" in w and "voicestudio voices list" in w for w in rep.warnings), rep.warnings)
 
             proj_path = pdir / "project.json"
             proj_obj = json.loads(proj_path.read_text(encoding="utf-8"))
@@ -423,10 +424,12 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
             proj_obj["audio"].pop("voice_preset", None)
             proj_path.write_text(json.dumps(proj_obj), encoding="utf-8")
 
-            with contextlib.redirect_stderr(io.StringIO()):
+            no_fb_err = io.StringIO()
+            with contextlib.redirect_stderr(no_fb_err):
                 with self.assertRaises(SystemExit) as cm:
                     build_audio.build_audio(pdir, force=True, allow_fallback_override=False, voicestudio_url="http://127.0.0.1:3900")
                 self.assertEqual(cm.exception.code, 1)
+            self.assertIn("voicestudio voices list", no_fb_err.getvalue())
 
             # When VoiceStudio recovers online, building again upgrades from fallback and archives old audio
             router.online = True
@@ -477,6 +480,7 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
             self.assertTrue(res2["fallback_used"])
             self.assertTrue(res2["fallback_reason"])
             self.assertIn("FALLBACK NOTICE", stderr_buf.getvalue())
+            self.assertIn("voicestudio voices list", stderr_buf.getvalue())
 
 
 if __name__ == "__main__":

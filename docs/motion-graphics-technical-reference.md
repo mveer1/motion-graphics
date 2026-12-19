@@ -44,7 +44,7 @@ These notes are deliberately separate from creative principles. Paths, commands,
 ### MGT-003 — Rebuild narration and verify transcript text after edits
 
 - Author `research.json` `acoustic_guidance` and/or `project.json` `audio.voice_preset` (`specs/voice-presets.json`) before running `build-audio.py`.
-- Select a curated `voice_preset` (or pass one explicit single `--voice` ID); do not pass a blended voice string. Primary synthesis runs via VoiceStudio (`kokoro` on 8 GB hosts, `voxcpm2` on 16 GB hosts) and falls back to local Kokoro with a prominent fallback notice and `fallback_used: true` in `audio/timeline.json`.
+- Select a curated `voice_preset` (or pass one explicit single `--voice` ID); do not pass a blended voice string. Primary synthesis runs via VoiceStudio (`kokoro` on 8 GB hosts, `voxcpm2` on 16 GB hosts) and falls back to local Kokoro with a prominent fallback notice and `fallback_used: true` in `audio/timeline.json`. If the VoiceStudio API (`127.0.0.1:3900`) is unavailable, try starting it by running `voicestudio voices list` in the terminal before accepting fallback.
 - Narration currency is fingerprinted against `audio/timeline.json` (`src/pipeline/narration.py`, `scripts/build-audio.py`): editing `src/narration.json`, `tts_text`, `voice_preset`, provider/model/profile, voice, or speed re-synthesizes only changed scenes (archiving replaced audio under `audio/history/`); in legacy/manual workflows without currency metadata, delete stale `narration-full.wav` before rebuilding so synthesis is not skipped.
 - Treat Whisper alignment text as timing assistance, not script truth. Check captions against the approved script and restore intended spellings when Whisper changes written numbers to digits or introduces phonetic respellings.
 

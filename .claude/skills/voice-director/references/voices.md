@@ -9,6 +9,8 @@ This reference mirrors [`specs/voice-presets.json`](../../../../specs/voice-pres
 | `apple-silicon-8gb` | Total RAM `< 12 GB` (or `MOTION_LAB_HOST_PROFILE=8gb`) | VoiceStudio `mlx-audio` / `kokoro` (`mlx-community/Kokoro-82M-bf16`) | Single `preset_voice` ID (`am_michael`, `af_bella`, `bf_emma`, `bm_george`, `am_echo`, `am_onyx`, etc.). **No comma blends** (`MGT-003`). | Local Python `kokoro` + prominent `FALLBACK NOTICE` |
 | `apple-silicon-16gb` | Total RAM `>= 12 GB` (or `MOTION_LAB_HOST_PROFILE=16gb`) | VoiceStudio `mlx-audio` / `voxcpm2` (`mlx-community/VoxCPM2-8bit`) | `profile_id` (built-in `demo0001` or saved VoiceStudio voice profile) and/or `instruct` voice-design prompt; 24 kHz WAV (auto-resampled if 48 kHz); `[Word](/ipa/)` markup auto-stripped. | Local Python `kokoro` + prominent `FALLBACK NOTICE` |
 
+> **Starting VoiceStudio when offline:** If the VoiceStudio API (`http://127.0.0.1:3900`) is unavailable, try starting it by running `voicestudio voices list` in the terminal before falling back to local Kokoro.
+
 > **Retired Voice (`MGT-007`):** `am_adam` (and legacy `am_adam` multi-voice blends such as `am_adam:0.75,am_michael:0.25`) MUST NOT be used on new films. Use `am_michael` or `am_onyx` instead. Existing legacy tests or archived projects keep compatibility warnings only.
 
 ## 2. Unified Voice Presets (`specs/voice-presets.json`)
