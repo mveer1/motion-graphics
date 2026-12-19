@@ -90,7 +90,7 @@ Execute phases **strictly in order**. When a later gate discovers an upstream fl
 
 #### Step 3a — Voice, Timed Speech & Word Captions (Host Lock)
 1. Use **`voice-director`** (`specs/voice-presets.json`, `specs/host-profiles.json`: `8 GB -> kokoro`, `16 GB -> voxcpm2`), phonetic respellings (`captions.js` display vs spoken), and natural breathing pacing.
-2. Run `scripts/build-audio.py`. If VoiceStudio falls back to local Kokoro (`fallback_used: true` in `audio/timeline.json`), **explicitly inform the user (`MGT-014`)**.
+2. Run `scripts/build-audio.py`. It checks the VoiceStudio API (`http://127.0.0.1:3900`) and, if offline, automatically tries starting it with `voicestudio voices list` (waiting for `GET /health` to return `ok`). Local Kokoro TTS fallback should only be used if VoiceStudio fails to start (or errors during synthesis); whenever `fallback_used: true` in `audio/timeline.json`, **explicitly inform the user**.
 3. Run `python3 scripts/studio.py captions <slug> --timing words` (**`caption-designer`**, `docs/caption-design.md`) and `python3 scripts/beatmap.py storyboard <slug>` to re-derive exact timestamps from measured speech.
 
 #### Step 3b — Per-Scene Render Engine Decision (`visual-director`)

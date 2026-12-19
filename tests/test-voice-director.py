@@ -382,7 +382,9 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
         calls = _install_fake_kokoro(self)
         router = _MockVoiceStudioRouter(generate_sr=24000, online=False)
 
-        with tempfile.TemporaryDirectory() as td, mock.patch("urllib.request.urlopen", side_effect=router):
+        with tempfile.TemporaryDirectory() as td, \
+                mock.patch("urllib.request.urlopen", side_effect=router), \
+                mock.patch.object(voicestudio, "start_voicestudio", return_value=(False, "mock start failed")) as mock_start:
             pdir = _make_studio_project(Path(td), "fb-test")
             os.environ[hostprofile.ENV_VAR] = "16gb"
 
@@ -391,7 +393,9 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
             with contextlib.redirect_stderr(stderr_buf), contextlib.redirect_stdout(stdout_buf):
                 tl_fb = build_audio.build_audio(pdir, voicestudio_url="http://127.0.0.1:3900")
 
+            self.assertEqual(mock_start.call_count, 1)
             self.assertTrue(tl_fb["fallback_used"])
+            self.assertIn("auto-start via `voicestudio voices list` failed", tl_fb["fallback_reason"])
             self.assertEqual(tl_fb["provider"], "kokoro")
             self.assertEqual(tl_fb["intended_provider"], "voicestudio")
             self.assertEqual(tl_fb["intended_engine"], "voicestudio:mlx-audio:voxcpm2")
@@ -464,11 +468,12 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
             self.assertFalse(res1["fallback_used"])
             self.assertGreaterEqual(router.flushed, 1)
 
-            # Fallback path when VoiceStudio is offline
+            # Fallback path when VoiceStudio is offline and auto-start fails
             router.online = False
             out_fb = str(Path(td) / "fallback.wav")
             stderr_buf = io.StringIO()
-            with contextlib.redirect_stderr(stderr_buf), contextlib.redirect_stdout(io.StringIO()):
+            with mock.patch.object(voicestudio, "start_voicestudio", return_value=(False, "mock start failed")) as mock_start, \
+                    contextlib.redirect_stderr(stderr_buf), contextlib.redirect_stdout(io.StringIO()):
                 res2 = synth_mod.run(
                     "Fallback benchmark line.",
                     out_fb,
@@ -476,11 +481,33 @@ class VoiceDirectorRoutingTests(unittest.TestCase):
                     url="http://127.0.0.1:3900",
                     smart=False,
                 )
+            self.assertEqual(mock_start.call_count, 1)
             self.assertEqual(res2["provider"], "kokoro")
             self.assertTrue(res2["fallback_used"])
             self.assertTrue(res2["fallback_reason"])
             self.assertIn("FALLBACK NOTICE", stderr_buf.getvalue())
             self.assertIn("voicestudio voices list", stderr_buf.getvalue())
+
+    def test_ensure_voicestudio_ready_autostarts_before_fallback(self):
+        build_audio = _load_script("build_audio_ut3", REPO_ROOT / "scripts" / "build-audio.py")
+        calls = _install_fake_kokoro(self)
+        router = _MockVoiceStudioRouter(generate_sr=24000, online=False)
+
+        def _bring_online(base_url, **kwargs):
+            router.online = True
+            return True, "ok"
+
+        with tempfile.TemporaryDirectory() as td, \
+                mock.patch("urllib.request.urlopen", side_effect=router), \
+                mock.patch.object(voicestudio, "start_voicestudio", side_effect=_bring_online) as mock_start:
+            pdir = _make_studio_project(Path(td), "autostart-test")
+            os.environ[hostprofile.ENV_VAR] = "16gb"
+            with contextlib.redirect_stdout(io.StringIO()):
+                tl = build_audio.build_audio(pdir, voicestudio_url="http://127.0.0.1:3900")
+            self.assertEqual(mock_start.call_count, 1)
+            self.assertEqual(tl["provider"], "voicestudio")
+            self.assertFalse(tl["fallback_used"])
+            self.assertEqual(len(calls), 0)
 
 
 if __name__ == "__main__":

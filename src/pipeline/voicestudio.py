@@ -4,7 +4,9 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import struct
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -481,6 +483,111 @@ def check_voicestudio_ready(
         return True, "ok", {"health": health, "backend": backend}
     except (OSError, urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, KeyError) as exc:
         return False, f"VoiceStudio unreachable at {base_url}: {exc}", {}
+
+
+def is_unreachable_reason(reason: str) -> bool:
+    """Return True when a readiness failure indicates the VoiceStudio HTTP server is offline/unreachable."""
+    return reason.startswith("VoiceStudio unreachable at ")
+
+
+def _find_voicestudio_cli() -> str | None:
+    cli = shutil.which("voicestudio")
+    if cli:
+        return cli
+    candidate = Path.home() / ".local" / "bin" / "voicestudio"
+    if candidate.is_file() and os.access(candidate, os.X_OK):
+        return str(candidate)
+    return None
+
+
+def start_voicestudio(
+    base_url: str,
+    *,
+    startup_timeout_sec: float = 60.0,
+    health_timeout_sec: float = 4.0,
+    poll_interval_sec: float = 1.0,
+) -> tuple[bool, str]:
+    """Attempt to start the local VoiceStudio backend via `voicestudio voices list` and wait for /health."""
+    if is_voicestudio_disabled():
+        return False, f"{DISABLED_ENV} is enabled"
+    host = (urllib.parse.urlparse(base_url).hostname or "").lower()
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        return False, f"refusing to auto-start non-local VoiceStudio URL {base_url}"
+    cli = _find_voicestudio_cli()
+    if not cli:
+        return False, "voicestudio CLI not found on PATH or at ~/.local/bin/voicestudio"
+
+    deadline = time.monotonic() + max(1.0, float(startup_timeout_sec))
+    last_err = ""
+    try:
+        proc = subprocess.run(
+            [cli, "voices", "list"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=max(1.0, float(startup_timeout_sec)),
+            check=False,
+        )
+        if proc.returncode != 0:
+            err_line = (proc.stderr or "").strip().splitlines()[-1] if (proc.stderr or "").strip() else f"exit {proc.returncode}"
+            last_err = f"`voicestudio voices list` exited {proc.returncode}: {err_line}"
+    except subprocess.TimeoutExpired:
+        last_err = f"`voicestudio voices list` timed out after {startup_timeout_sec:.0f}s"
+    except OSError as exc:
+        return False, f"failed to run `voicestudio voices list`: {exc}"
+
+    while True:
+        try:
+            health = _http_json(f"{base_url}/health", timeout=min(health_timeout_sec, max(0.5, deadline - time.monotonic())))
+            if health.get("status") == "ok":
+                return True, "ok"
+            last_err = f"/health returned status={health.get('status')!r}"
+        except (OSError, urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as exc:
+            last_err = f"/health check failed: {exc}"
+        if time.monotonic() >= deadline:
+            break
+        time.sleep(min(poll_interval_sec, max(0.05, deadline - time.monotonic())))
+
+    return False, last_err or "VoiceStudio failed to become healthy after startup attempt"
+
+
+def ensure_voicestudio_ready(
+    base_url: str,
+    engine: str = "mlx-audio",
+    model_id: str = "kokoro",
+    model_repo: str | None = None,
+    *,
+    timeout: float = 4.0,
+    auto_start: bool = True,
+    startup_timeout_sec: float = 60.0,
+) -> tuple[bool, str, dict[str, Any]]:
+    """Check VoiceStudio readiness, auto-starting it once via `voicestudio voices list` if unreachable."""
+    ready, reason, info = check_voicestudio_ready(
+        base_url,
+        engine=engine,
+        model_id=model_id,
+        model_repo=model_repo,
+        timeout=timeout,
+    )
+    if ready or not auto_start or not is_unreachable_reason(reason):
+        return ready, reason, info
+
+    started, start_msg = start_voicestudio(
+        base_url,
+        startup_timeout_sec=startup_timeout_sec,
+        health_timeout_sec=timeout,
+    )
+    if not started:
+        return False, f"{reason} (auto-start via `voicestudio voices list` failed: {start_msg})", info
+
+    return check_voicestudio_ready(
+        base_url,
+        engine=engine,
+        model_id=model_id,
+        model_repo=model_repo,
+        timeout=timeout,
+    )
 
 
 def ensure_voicestudio_model(

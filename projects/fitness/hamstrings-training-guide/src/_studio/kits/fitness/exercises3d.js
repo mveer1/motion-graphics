@@ -833,7 +833,7 @@
     fig.roles(def.acts);
     var feet = { fxL: x0 + fx, fzL: z0, fyawL: yaw, kwL: 1, fxR: x0 - fx, fzR: z0, fyawR: -yaw, kwR: 1 };
     var arms = { ikL: 1, ikR: 1, gaxL: 1, gaxR: 1, wrL: 0, wrR: 0, pxL: 0.25, pyL: 0, pzL: -1, pxR: -0.25, pyR: 0, pzR: -1 };
-    // The wrist stays 238.8 from the shoulder (soft elbows, never locked: the IK reach gate). The bar sits in the fist, `a` along the
+    // The wrist stays 238.0 from the shoulder (soft elbows, never locked: the IK reach gate). The bar sits in the fist, `a` along the
     // arm and `c` across it, both MEASURED on the posed figure (two passes), so the wrist is aimed to land the real bar centre on the
     // designed one and the solver uses the real shoulder-to-bar distance. Translating the wrist instead changed the elbow bend and
     // threw the bar 4 units the other way.
@@ -841,7 +841,7 @@
     function wrist(Sv, Bv) {
       var r = Math.hypot(arm.a, arm.c);
       u.copy(Bv).sub(Sv).normalize(); nU.crossVectors(X, u).normalize();
-      return u.multiplyScalar(arm.a / r).addScaledVector(nU, -arm.c / r).multiplyScalar(238.8);
+      return u.multiplyScalar(arm.a / r).addScaledVector(nU, -arm.c / r).multiplyScalar(238.0);
     }
     function at_(s) {
       var g = solve(s), pr = g.pitch * D2R, q = { x: x0, y: g.H[0] + 6 * Math.cos(pr), z: z0 + g.H[1] + 6 * Math.sin(pr), pitch: g.pitch, lean: g.lean,

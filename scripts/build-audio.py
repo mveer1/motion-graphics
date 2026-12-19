@@ -344,12 +344,15 @@ def build_audio(
     needs_synth = force or len(previous) < len(scenes) or not (audio_dir / "narration-full.wav").exists()
 
     if needs_synth and active_provider == "voicestudio":
-        ready, reason, _ = voicestudio.check_voicestudio_ready(
+        vs_cfg = vp_spec.get("voicestudio") or {}
+        ready, reason, _ = voicestudio.ensure_voicestudio_ready(
             base_url,
             engine=req["engine"],
             model_id=req["model_id"],
             model_repo=req["model_repo"],
-            timeout=float((vp_spec.get("voicestudio") or {}).get("health_timeout_sec", 4.0)),
+            timeout=float(vs_cfg.get("health_timeout_sec", 4.0)),
+            auto_start=bool(vs_cfg.get("auto_start", True)),
+            startup_timeout_sec=float(vs_cfg.get("startup_timeout_sec", 60.0)),
         )
         if not ready:
             if not req["allow_fallback"]:

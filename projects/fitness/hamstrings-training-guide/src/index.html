@@ -98,34 +98,16 @@ Studio.build(function (tl, f, S) {
 
   // ------------------------------------------------------------------ 4 real 3D Tibi stations
   // Station 0: Barbell Back Squat (z = 0) — stars in s1 hook, s3 squat contrast, s7 close
-  var st0 = T3.scene(stage, 'squat', { figId: 'a', gender: 'm', motion: m, z: Z[0], at: 0.0, reps: 3, period: 3.4 });
-  T3.reps(m, C.s3 + 0.2, 3.6, 7, st0.fig.pose, T3.exercises['squat'].rhythm);
-  T3.envelope(m, 'a.', T3.exercises['squat'].peaks, C.s3 + 0.2, 3.6, 7);
-  T3.reps(m, C.s7 - 0.5, 3.6, 8, st0.fig.pose, T3.exercises['squat'].rhythm);
-  T3.envelope(m, 'a.', T3.exercises['squat'].peaks, C.s7 - 0.5, 3.6, 8);
+  var st0 = T3.scene(stage, 'squat', { figId: 'a', gender: 'm', motion: m, z: Z[0], at: 0.0, reps: 46, period: 3.4 });
 
   // Station 1: Romanian Deadlift (z = -1500) — stars in s2 two-joint anatomy, s4 RDL hinge, s7 close
-  var st1 = T3.scene(stage, 'romanian-deadlift', { figId: 'b', gender: 'f', motion: m, z: Z[1], at: 0.6, reps: 2, period: 3.9 });
-  T3.reps(m, C.s2 + 0.3, 3.9, 6, st1.fig.pose, T3.exercises['romanian-deadlift'].rhythm);
-  T3.envelope(m, 'b.', { hams: 1.0, glute: 0.45, erector: 0.25 }, C.s2 + 0.3, 3.9, 6);
-  T3.reps(m, C.s4 + 0.2, 3.9, 7, st1.fig.pose, T3.exercises['romanian-deadlift'].rhythm);
-  T3.envelope(m, 'b.', T3.exercises['romanian-deadlift'].peaks, C.s4 + 0.2, 3.9, 7);
-  T3.reps(m, C.s7 - 0.4, 3.9, 8, st1.fig.pose, T3.exercises['romanian-deadlift'].rhythm);
-  T3.envelope(m, 'b.', T3.exercises['romanian-deadlift'].peaks, C.s7 - 0.4, 3.9, 8);
+  var st1 = T3.scene(stage, 'romanian-deadlift', { figId: 'b', gender: 'f', motion: m, z: Z[1], at: 0.6, reps: 40, period: 3.9 });
 
   // Station 2: Conventional Barbell Deadlift (z = -3000) — stars in s5 floor hinge, s7 close
-  var st2 = T3.scene(stage, 'deadlift', { figId: 'c', gender: 'm', motion: m, z: Z[2], at: 1.0, reps: 2, period: 3.8 });
-  T3.reps(m, C.s5 + 0.2, 3.8, 7, st2.fig.pose, T3.exercises['deadlift'].rhythm);
-  T3.envelope(m, 'c.', T3.exercises['deadlift'].peaks, C.s5 + 0.2, 3.8, 7);
-  T3.reps(m, C.s7 - 0.3, 3.8, 8, st2.fig.pose, T3.exercises['deadlift'].rhythm);
-  T3.envelope(m, 'c.', T3.exercises['deadlift'].peaks, C.s7 - 0.3, 3.8, 8);
+  var st2 = T3.scene(stage, 'deadlift', { figId: 'c', gender: 'm', motion: m, z: Z[2], at: 1.0, reps: 41, period: 3.8 });
 
   // Station 3: Seated Leg Curl (z = -4500) — stars in s6 knee flexion, s7 close
-  var st3 = T3.scene(stage, 'leg-curl', { figId: 'd', gender: 'f', motion: m, z: Z[3], at: 0.8, reps: 2, period: 3.4 });
-  T3.reps(m, C.s6 + 0.2, 3.4, 8, st3.fig.pose, T3.exercises['leg-curl'].rhythm);
-  T3.envelope(m, 'd.', T3.exercises['leg-curl'].peaks, C.s6 + 0.2, 3.4, 8);
-  T3.reps(m, C.s7 - 0.2, 3.4, 8, st3.fig.pose, T3.exercises['leg-curl'].rhythm);
-  T3.envelope(m, 'd.', T3.exercises['leg-curl'].peaks, C.s7 - 0.2, 3.4, 8);
+  var st3 = T3.scene(stage, 'leg-curl', { figId: 'd', gender: 'f', motion: m, z: Z[3], at: 0.8, reps: 46, period: 3.4 });
 
   var figs = [st0.fig, st1.fig, st2.fig, st3.fig];
 
@@ -345,7 +327,7 @@ Studio.build(function (tl, f, S) {
     { at: C.s7_meta + 4.4, col: BLUE, tag: 'VOLUME & EFFORT', text: 'Weekly hard sets close to failure · full controlled ROM' }
   ];
   bpRows.forEach(function (r, idx) {
-    var ry = 224 + idx * 82;
+    var ry = 212 + idx * 78;
     var rg = S.svg('g', { opacity: 0 }, bp);
     S.svg('rect', { x: 180, y: ry - 26, width: 6, height: 52, rx: 3, fill: r.col }, rg);
     text(rg, 206, ry - 4, r.tag, { font: "'JetBrains Mono', monospace", size: 14, weight: 700, fill: r.col, ls: 1.6 });
@@ -354,17 +336,17 @@ Studio.build(function (tl, f, S) {
   });
 
   var foot = S.svg('g', { opacity: 0 }, bp);
-  text(foot, 640, 496, 'strong / moderate  ·  Maeo 2021 · McAllister 2014 · Martín-Fuentes 2020 · Schoenfeld 2017 · Refalo 2023 · Kassiano 2023', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 12, weight: 600, fill: INK2 });
-  text(foot, 640, 522, 'General education about exercise biomechanics, not individual medical advice.', { anchor: 'middle', font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
+  text(foot, 640, 466, 'strong / moderate  ·  Maeo 2021 · McAllister 2014 · Martín-Fuentes 2020 · Schoenfeld 2017 · Refalo 2023 · Kassiano 2023', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 12, weight: 600, fill: INK2 });
+  text(foot, 640, 492, 'General education about exercise biomechanics, not individual medical advice.', { anchor: 'middle', font: "'Inter', sans-serif", size: 14, weight: 600, fill: INK2 });
   tl.fromTo(foot, { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: true }, C.s7_close);
 
   var logo = S.svg('g', { opacity: 0 }, bp);
-  G.logo(logo, { variant: 'lockup', size: 28, x: 552, y: 556 });
+  G.logo(logo, { variant: 'lockup', size: 28, x: 552, y: 558 });
   tl.fromTo(logo, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_close + 0.8);
 
   tl.fromTo(bp, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s7_meta);
   // Keep gentle motion alive through the final hold (MGL-004 / MGL-006)
-  tl.fromTo(bp, { y: 0 }, { y: -8, duration: D - C.s7_meta, ease: 'none', immediateRender: false }, C.s7_meta + 0.5);
+  tl.fromTo(bp, { y: 0 }, { y: -8, duration: Math.max(0.1, D - C.s7_meta - 0.5), ease: 'none', immediateRender: false }, C.s7_meta + 0.5);
 
   // Fade left wash out during wide corridor shots and end screen
   tl.fromTo(leftWash, { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, C.s1_mid - 0.2);

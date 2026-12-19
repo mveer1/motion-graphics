@@ -164,12 +164,15 @@ def run(
 
     with heavy_lock("tts", slug="synth-and-measure"):
         if active_provider == "voicestudio":
-            ready, reason, _ = voicestudio.check_voicestudio_ready(
+            vs_cfg = vp_spec.get("voicestudio") or {}
+            ready, reason, _ = voicestudio.ensure_voicestudio_ready(
                 base_url,
                 engine=host_tts.get("engine", "mlx-audio"),
                 model_id=model_id,
                 model_repo=model_repo,
-                timeout=float((vp_spec.get("voicestudio") or {}).get("health_timeout_sec", 4.0)),
+                timeout=float(vs_cfg.get("health_timeout_sec", 4.0)),
+                auto_start=bool(vs_cfg.get("auto_start", True)),
+                startup_timeout_sec=float(vs_cfg.get("startup_timeout_sec", 60.0)),
             )
             if not ready:
                 if not allow_fallback:
