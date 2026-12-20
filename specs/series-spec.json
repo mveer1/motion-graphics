@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "MotionLabSeries",
-  "description": "A series groups several projects. kind 'sequential' is an ordered run (part 1, part 2, ...); kind 'collection' clubs related projects with no order. Instance file: series/<slug>/series.json. The series owns membership; projects do not point back. Validate with `scripts/studio.py series validate`.",
+  "description": "A series groups several projects. kind 'sequential' is an ordered run (part 1, part 2, ...); kind 'collection' clubs related projects with no order. Instance file: projects/<module>/series-<slug>/series.json (preferred) or legacy series/<slug>/series.json. The series owns membership; projects do not point back. Validate with `scripts/studio.py series validate`.",
   "type": "object",
   "required": ["spec_version", "slug", "title", "kind", "categories", "members"],
   "additionalProperties": false,
@@ -9,6 +9,7 @@
     "spec_version": { "const": 1 },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "title": { "type": "string", "minLength": 1 },
+    "module": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Owning module slug when stored at projects/<module>/series-<slug>/series.json." },
     "description": { "type": "string", "description": "What ties the projects together: the arc across parts, or the shared theme." },
     "kind": { "type": "string", "enum": ["sequential", "collection"] },
     "categories": {

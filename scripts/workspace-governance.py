@@ -326,6 +326,41 @@ class GovernanceAuditor:
         if len(self.errors) == errors_before:
             self.checks_passed += 1
 
+    def audit_modules_and_series(self) -> None:
+        """Gate 8: Module and series manifests conform to specs and match folders under projects/."""
+        errors_before = len(self.errors)
+        if PROJECTS_DIR.exists():
+            pr = studio.pipeline_module("projects")
+            target_mod = None
+            target_series = None
+            if self.target_project:
+                try:
+                    pdir = studio.project_dir(self.target_project)
+                    target_mod = pr.project_module(pdir, PROJECTS_DIR)
+                    slist = studio.series_containing(pdir)
+                    target_series = {s["slug"] for s in slist}
+                except SystemExit:
+                    target_mod = None
+                    target_series = set()
+
+            for mdir in pr.iter_module_dirs(PROJECTS_DIR):
+                if self.target_project and mdir.name != target_mod:
+                    continue
+                rep = studio.validate_module(studio.load_json(mdir / "module.json"), mdir.name)
+                self.errors.extend(f"module '{mdir.name}': {e}" for e in rep.errors)
+                self.warnings.extend(f"module '{mdir.name}': {w}" for w in rep.warnings)
+
+            for sp in studio.all_series_paths():
+                sslug = sp.parent.name
+                if self.target_project and sslug not in (target_series or set()):
+                    continue
+                rep = studio.validate_series(studio.load_json(sp), sslug, series_path=sp)
+                label = f"{sp.parent.parent.name}/{sslug}" if PROJECTS_DIR in sp.parents else sslug
+                self.errors.extend(f"series '{label}': {e}" for e in rep.errors)
+                self.warnings.extend(f"series '{label}': {w}" for w in rep.warnings)
+        if len(self.errors) == errors_before:
+            self.checks_passed += 1
+
     def run_all_audits(self) -> Tuple[bool, Dict[str, Any]]:
         self.audit_catalogue_schemas_and_integrity()
         self.audit_workspace_file_existence()
@@ -334,6 +369,7 @@ class GovernanceAuditor:
         self.audit_architecture_references()
         self.audit_secret_and_security_exposure()
         self.audit_studio_project_integrity()
+        self.audit_modules_and_series()
 
         if self.strict and self.warnings:
             for w in self.warnings:

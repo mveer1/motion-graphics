@@ -40,6 +40,12 @@ Classify the prompt into its domain pack and video form **before** picking a gen
 
 Pick the video form playbook cleanly: **`short-form`** (`20–60 s`, `45 s` target, portrait default), **`mid-form`** (`60–180 s`, portrait or landscape), or **`long-form`** (`5–12 min`, landscape, `chapters`, segmented render).
 
+### Module & Series Placement
+When scaffolding into an organized module (`projects/<module>/module.json`, `specs/module-spec.json`) or series (`projects/<module>/series-<slug>/series.json`, `specs/series-spec.json`), pass `--module <mod>` (standalone video) or `--series <module>/<slug>` (series member) to `studio.py new` (or move/register via `studio.py module add-video` / `studio.py series add`):
+- **`fitness` (`projects/fitness/module.json`):** series folders `series-gym-101` (slug `gym-101`: muscle-group guides & rankings), `series-gym-related` (`gym-related`: tips, myths, comparisons, routines), `series-running-related` (`running-related`), `series-anatomy-related` (`anatomy-related`); standalone videos directly under `projects/fitness/`.
+- **`mythology` (`projects/mythology/module.json`, titled "Mythical"):** standalone videos directly under `projects/mythology/` (and series once added).
+- If the prompt belongs to a new domain family without a module yet, ask or check with `python3 scripts/studio.py module list` before creating one. `studio.py` resolves project slugs across flat, category, module-standalone, and module+series paths automatically.
+
 ---
 
 ## 2. Four-Phase Lifecycle with Human-in-the-Loop (HITL) Gates
@@ -51,9 +57,10 @@ Execute phases **strictly in order**. When a later gate discovers an upstream fl
 
 ### Phase 1 — Brief & Evidence Dossier
 1. Fill `brief.json` completely (`specs/brief-spec.json`): objective, audience, `deliverables.video_type` + `duration_sec`, requested `formats` (only ask for formats actually desired), `voice.personality` (`specs/personalities.json`), and 1–3 distinct `creative_directions`.
-2. Run `python3 scripts/motion-catalogue.py recommend --brief projects/<slug>/brief.json` to inspect matching techniques, components, and reference precedents (principles only; never copy logos/characters/footage).
-3. If `brief.research.required` is true (always true for factual/fitness films), delegate to **`technical-researcher`**:
-   - Author `research.json` + `research.md` and pass `python3 scripts/validate-research.py projects/<slug>/research.json`.
+2. Run `python3 scripts/motion-catalogue.py recommend --brief <project_dir>/brief.json` (where `<project_dir>` is `projects/<module>/series-<slug>/<project>`, `projects/<module>/<project>`, or `projects/<category>/<slug>`) to inspect matching techniques, components, and reference precedents (principles only; never copy logos/characters/footage).
+3. Confirm module/series manifest registration (`studio.py module validate` / `studio.py series validate` when inside a module or series).
+4. If `brief.research.required` is true (always true for factual/fitness films), delegate to **`technical-researcher`**:
+   - Author `research.json` + `research.md` and pass `python3 scripts/validate-research.py <project_dir>/research.json`.
    - For fitness topics, also verify sources via Europe PMC / publishers into `research/dossier.json` and pass `python3 scripts/fitness.py dossier <slug>`.
    - **Rule (`MGL-010`):** Zero fabricated studies, citations, counts, or "activation percentages". Every number needs a real source + range/dispute.
 
@@ -117,7 +124,7 @@ Invoke the **`visual-director`** subagent (`scripts/visual-director.py`, `specs/
 
 #### Step 3e — Pre-Render Deterministic & Visual Gates
 Run all checks and inspect outputs with your own eyes:
-- `python3 scripts/studio.py validate <slug>`
+- `python3 scripts/studio.py validate <slug>` (plus `studio.py module validate` and `studio.py series validate` when inside a module/series)
 - `python3 scripts/studio.py script <slug>` (verify pacing density + `>2 s` static narration gaps)
 - `python3 scripts/studio.py direction <slug>`
 - `python3 scripts/motion-qa.py composition` / `project` (updates `qa/motion/tweens.json`)
@@ -145,7 +152,7 @@ Run all checks and inspect outputs with your own eyes:
    - Run domain publishing: **`fitness-publish`** (titles, chapters, references, trimmed standalone clips).
    - Run `story-writer retro <slug>` to update `.claude/skills/story-writer/references/lessons.md`.
    - Run **`motion-graphics-learning`** on `qa/media-review/media-review.json` to refine `docs/motion-graphics-principles.md` (`MGL-*`).
-   - Write `qa/production-report.md`, verify `workspace-governance.py` if shared assets changed, and close with **`session-summary`**.
+   - Write `qa/production-report.md`, verify `workspace-governance.py` (including Gate 8 module/series drift checks), refresh `out/catalogue.html` via `python3 scripts/build-catalogue.py`, and close with **`session-summary`**.
 
 ---
 

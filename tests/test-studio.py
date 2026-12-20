@@ -349,6 +349,94 @@ class StudioCliTests(unittest.TestCase):
         finally:
             studio.PROJECTS_DIR, studio.SERIES_DIR = orig_p, orig_s
 
+    def test_module_and_nested_series_lifecycle_and_drift(self):
+        orig_p, orig_s, orig_o = studio.PROJECTS_DIR, studio.SERIES_DIR, studio.OUT_DIR
+        studio.PROJECTS_DIR = self.tmpdir / "projects"
+        studio.SERIES_DIR = self.tmpdir / "series"
+        studio.OUT_DIR = self.tmpdir / "out"
+        studio.PROJECTS_DIR.mkdir()
+        pr = studio.pipeline_module("projects")
+        try:
+            # Create module and nested series (module.json auto-updated)
+            studio.cmd_module_new(argparse.Namespace(
+                slug="fitness", category="fitness,science", title="Fitness",
+                description="Test fitness module", brand="sinew", style="sinew-lab", style_template="body-lab",
+            ))
+            studio.cmd_series_new(argparse.Namespace(
+                slug="gym-101", module="fitness", kind="collection", category=None,
+                title="Gym 101", description="Muscle groups", style="sinew-lab",
+            ))
+            # Scaffold directly inside a series and standalone inside a module
+            studio.cmd_new(argparse.Namespace(
+                slug="chest-guide", template="illustrated-explainer", title=None, style="sinew-lab",
+                formats=None, category=None, video_type="mid", module=None, series="fitness/gym-101",
+            ))
+            studio.cmd_new(argparse.Namespace(
+                slug="lab-demo", template="illustrated-explainer", title=None, style="sinew-lab",
+                formats=None, category=None, video_type="short", module="fitness", series=None,
+            ))
+            # Planned entry flips to in-production when scaffolded
+            studio.cmd_series_add(argparse.Namespace(
+                series="gym-101", module="fitness", project="back-guide", part=None,
+                title=None, planned=True, video_type="mid",
+            ))
+            studio.cmd_new(argparse.Namespace(
+                slug="back-guide", template="illustrated-explainer", title=None, style="sinew-lab",
+                formats=None, category=None, video_type="mid", module=None, series="gym-101",
+            ))
+
+            chest_dir = studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "chest-guide"
+            back_dir = studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "back-guide"
+            demo_dir = studio.PROJECTS_DIR / "fitness" / "lab-demo"
+            self.assertEqual(studio.project_dir("chest-guide"), chest_dir)
+            self.assertEqual(studio.project_dir("series-gym-101/chest-guide"), chest_dir)
+            self.assertEqual(studio.project_dir("fitness/series-gym-101/chest-guide"), chest_dir)
+            self.assertEqual(studio.project_dir("lab-demo"), demo_dir)
+            self.assertIsNone(pr.resolve_project("fitness", studio.PROJECTS_DIR))
+            self.assertIsNone(pr.resolve_project("gym-101", studio.PROJECTS_DIR))
+            self.assertEqual(pr.project_module(chest_dir, studio.PROJECTS_DIR), "fitness")
+            self.assertEqual(pr.project_series(chest_dir, studio.PROJECTS_DIR), "gym-101")
+            self.assertEqual(pr.project_module(demo_dir, studio.PROJECTS_DIR), "fitness")
+            self.assertIsNone(pr.project_series(demo_dir, studio.PROJECTS_DIR))
+            self.assertTrue(pr.is_grouped_project(chest_dir, studio.PROJECTS_DIR))
+            self.assertTrue(pr.is_grouped_project(demo_dir, studio.PROJECTS_DIR))
+            self.assertEqual(set(pr.iter_project_roots(studio.PROJECTS_DIR)), {chest_dir, back_dir, demo_dir})
+            self.assertEqual(set(studio.studio_projects()), {chest_dir, back_dir, demo_dir})
+            self.assertEqual(studio.delivered_path(chest_dir, {"slug": "chest-guide"}, "landscape"),
+                             studio.OUT_DIR / "fitness" / "chest-guide-landscape.mp4")
+            self.assertEqual(pr.legacy_delivery_path(chest_dir, studio.OUT_DIR, studio.PROJECTS_DIR),
+                             studio.OUT_DIR / "fitness" / "chest-guide.mp4")
+            self.assertEqual(pr.resolve_project_subpath("projects/chest-guide/project.json", studio.PROJECTS_DIR),
+                             chest_dir / "project.json")
+
+            # Module & series validation pass cleanly with zero warnings
+            mod_rep = studio.validate_module(studio.load_module("fitness"), "fitness")
+            self.assertEqual(mod_rep.errors, [])
+            self.assertEqual(mod_rep.warnings, [])
+            ser_path = studio.find_series_path("gym-101", module="fitness")
+            ser_rep = studio.validate_series(studio.load_series("gym-101", module="fitness"), "series-gym-101", series_path=ser_path)
+            self.assertEqual(ser_rep.errors, [])
+            self.assertEqual(ser_rep.warnings, [])
+            back_member = [m for m in studio.load_series("gym-101", module="fitness")["members"] if m["project"] == "back-guide"][0]
+            self.assertEqual(back_member["status"], "in-production")
+
+            # Duplicate between module videos and series members is an error
+            bad_mod = studio.load_module("fitness")
+            bad_mod["videos"].append({"project": "chest-guide"})
+            self.assertTrue(any("both module.json" in e for e in studio.validate_module(bad_mod, "fitness").errors))
+
+            # Unregistered project folder on disk triggers drift warning
+            (studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "rogue-video").mkdir()
+            (studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "rogue-video" / "project.json").write_text("{}", encoding="utf-8")
+            drift_rep = studio.validate_series(studio.load_series("gym-101", module="fitness"), "series-gym-101", series_path=ser_path)
+            self.assertTrue(any("rogue-video" in w for w in drift_rep.warnings))
+            (studio.PROJECTS_DIR / "fitness" / "orphan-demo").mkdir()
+            (studio.PROJECTS_DIR / "fitness" / "orphan-demo" / "project.json").write_text("{}", encoding="utf-8")
+            mod_drift = studio.validate_module(studio.load_module("fitness"), "fitness")
+            self.assertTrue(any("orphan-demo" in w for w in mod_drift.warnings))
+        finally:
+            studio.PROJECTS_DIR, studio.SERIES_DIR, studio.OUT_DIR = orig_p, orig_s, orig_o
+
     # ---------------------------------------------------------------- video types
     def test_video_type_windows_follow_the_spec(self):
         types = studio.load_video_types()

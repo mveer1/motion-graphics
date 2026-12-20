@@ -1,6 +1,6 @@
 # Motion Lab
 
-A local, portable pipeline that turns a project folder (`projects/<category>/<slug>/`) into narrated explainers and short-form videos on Apple Silicon Macs (**8 GB** `apple-silicon-8gb` and **16 GB** `apple-silicon-16gb` baselines in `specs/host-profiles.json`). Everything runs locally: GSAP 3.12.5 and Three.js r158 are vendored in `src/studio/vendor/`, caption fonts are bundled with HyperFrames (headless Chrome) for HTML + GSAP + Three.js + SVG rendering (with offline Blender `5.2.4 LTS` 3D plates), VoiceStudio (`mlx-audio`: `Kokoro-82M` on 8 GB / `VoxCPM2-8bit` on 16 GB, with local Kokoro fallback) speaks the narration, FFmpeg assembles the result, and scripted gates check it.
+A local, portable pipeline that turns a project folder (`projects/<module>/series-<slug>/<project>/`, `projects/<module>/<project>/`, or `projects/<category>/<slug>/`) into narrated explainers and short-form videos on Apple Silicon Macs (**8 GB** `apple-silicon-8gb` and **16 GB** `apple-silicon-16gb` baselines in `specs/host-profiles.json`). Everything runs locally: GSAP 3.12.5 and Three.js r158 are vendored in `src/studio/vendor/`, caption fonts are bundled with HyperFrames (headless Chrome) for HTML + GSAP + Three.js + SVG rendering (with offline Blender `5.2.4 LTS` 3D plates), VoiceStudio (`mlx-audio`: `Kokoro-82M` on 8 GB / `VoxCPM2-8bit` on 16 GB, with local Kokoro fallback) speaks the narration, FFmpeg assembles the result, and scripted gates check it.
 
 Evidence labels used below: **Verified** (read in the workspace), **Observed** (executed and measured on 2026-12-04/05 unless dated earlier), **Inferred**, **Unknown**. Historical 2026-11-02 audit evidence and Mermaid diagrams: [docs/architecture-audit.md](docs/architecture-audit.md). Business goals: [docs/VISION.md](docs/VISION.md). Hard production rules: [AGENTS.md](AGENTS.md). Design reference: [ARCHITECTURE.md](ARCHITECTURE.md) section 0. Agent entry point: [CLAUDE.md](CLAUDE.md).
 
@@ -16,9 +16,9 @@ Every video is exactly one of three forms (`specs/video-types.json`, guide [docs
 | `mid` (mid-form focused explainer) | `instagram-reels` portrait, or `youtube` / `linkedin` landscape | 60–180 s | 45–195 s |
 | `long` (long-form documentary or deep dive) | `youtube`, landscape (portrait when brief asks), told in chapters, rendered in resumable segments | 5–12 min | 285–735 s |
 
-The old ids `reel`, `long-reel` and `youtube` are still accepted as `short`, `mid` and `long`. Any form can be a member of a series, and one series may mix forms. `studio.py validate` errors when a typed project falls outside its type's platform, format or length window; older briefs without `deliverables.video_type` only get a warning.
+The old ids `reel`, `long-reel` and `youtube` are still accepted as `short`, `mid` and `long`. Projects can be organized under **modules** (`projects/<module>/module.json`, `specs/module-spec.json`) holding **series** (`projects/<module>/series-<slug>/series.json`, `specs/series-spec.json`) and standalone videos (`projects/<module>/<slug>/`). Any form can be a member of a series, and one series may mix forms. `studio.py validate` errors when a typed project falls outside its type's platform, format or length window; older briefs without `deliverables.video_type` only get a warning.
 
-Workspace inventory (Verified, 2026-12-05): `projects/` is grouped by category (`projects/<category>/<slug>/`) and holds 37 top-level project roots (31 studio projects with `project.json`, 6 legacy/multi-version groups). Per `.gitignore`, active `projects/`, `out/`, and `assets/audio/` are tracked in git, while `out/storytelling/`, `out/**/archive/`, `projects/**/renders/history/`, `series/`, `prompts/`, `logs/`, and `reference/` caches remain gitignored. Active renders in `out/` (Verified on disk): `out/fitness/calf-training-ranked-landscape.mp4` (with `-cover.png`), `out/fitness/lab-3d-review/*.mp4`, `out/style-samples-reel-portrait.mp4`, and legacy explainers under `out/<category>/<group>/`, alongside `-cover.png` stills in `out/technology/` and `out/fitness/`. Older explainers (`btree-database-indexing`, `distributed-consensus-raft`, `neural-network-learning`, `china-market-crash`, `masala-chai`, `paper-plane-field-notes`) keep versioned folders without a top-level `project.json`.
+Workspace inventory (Verified, 2026-12-20): `projects/` supports module+series (`projects/<module>/series-<slug>/<project>/`), module-standalone (`projects/<module>/<slug>/`), and category-grouped (`projects/<category>/<slug>/`) layouts, and holds 37 top-level project roots (31 studio projects with `project.json`, 6 legacy/multi-version groups). Initial modules configured: `fitness` (`projects/fitness/module.json`: 4 series `series-gym-101`, `series-gym-related`, `series-running-related`, `series-anatomy-related`, plus standalone `lab-3d-motion`; 14 of 14 series projects moved into their series folders) and `mythology` (`projects/mythology/module.json`, titled "Mythical": standalone `brahma-begins-creation`). Per `.gitignore`, active `projects/`, `out/`, and `assets/audio/` are tracked in git, while `out/storytelling/`, `out/**/archive/`, `projects/**/renders/history/`, legacy `series/`, `prompts/`, `logs/`, and `reference/` caches remain gitignored. Active renders in `out/` (Verified on disk): `out/fitness/calf-training-ranked-landscape.mp4` (with `-cover.png`), `out/fitness/lab-3d-review/*.mp4`, `out/style-samples-reel-portrait.mp4`, and legacy explainers under `out/<category>/<group>/`, alongside `-cover.png` stills in `out/technology/` and `out/fitness/`. Older explainers (`btree-database-indexing`, `distributed-consensus-raft`, `neural-network-learning`, `china-market-crash`, `masala-chai`, `paper-plane-field-notes`) keep versioned folders without a top-level `project.json`.
 
 ## 2. Workspace capabilities
 
@@ -27,12 +27,12 @@ Workspace inventory (Verified, 2026-12-05): `projects/` is grouped by category (
 | Multi-format layout composed per format (landscape 1280×720, portrait 720×1280 with `safe_area.bottom = 0.234`, square 1080×1080, 30 fps) | Verified in `specs/format-presets.json` and `src/studio/studio-core.js` (`1.19.1`) |
 | Deterministic runtime: seeded RNG, one paused GSAP timeline, lint bans `Math.random`, timers, infinite repeats | Verified (`studio.py validate`, `tests/test-studio-runtime.py` 11/11 pass) |
 | Narration & word-timed captions: VoiceStudio (`mlx-audio`: `Kokoro-82M` on 8 GB / `VoxCPM2-8bit` on 16 GB via `specs/voice-presets.json`, 8 presets) with local Kokoro (`0.9.4`) fallback, 24 kHz mono, optional `smart` prosody (`kokoro-smart-tts-skill`), Whisper word alignment (`studio.py captions --timing words`), 5 caption presets & lanes | Verified (`tests/test-voice-director.py` 5/5 pass, `specs/caption-presets.json`, `docs/caption-design.md`, `tests/test-short-form.py`) |
-| Capability catalogue (16 collections): 10 libraries, 68 effects, 60 recipes, 25 primitives, 30 compositions, 15 styles, 9 style templates, 10 project templates (3 on disk), 24 design profiles, 96 reference techniques, 64 sources, 56 skills (52 local), 46 tools, 6 agents, 7 integrations, 17 shared | Verified (`workspace-governance.py` 7/7 pass, `motion-catalogue.py validate` pass); all 15 styles and 9 style templates are `experimental` |
+| Capability catalogue (16 collections): 10 libraries, 68 effects, 60 recipes, 25 primitives, 30 compositions, 15 styles, 9 style templates, 10 project templates (3 on disk), 24 design profiles, 96 reference techniques, 64 sources, 56 skills (52 local), 46 tools, 6 agents, 7 integrations, 17 shared | Verified (`workspace-governance.py` 8/8 pass, `motion-catalogue.py validate` pass); all 15 styles and 9 style templates are `experimental` |
 | Creative-intelligence, direction & explanation layers: beat maps, style bake-off, design KB, asset engine, single-scene re-render, explanation devices (`studio-explain.js`), shot grammar & repetition QA (`studio.py direction`) | Committed in git; `tests/test-creative-intelligence.py` (61/61), `test-explanation-devices.py` (14/14), `test-direction.py` (18/18) pass |
 | Sinew fitness (`fitness*`, `body-lab`, Cobalt Sculpt 2D `2.3.0`, Three.js r158 3D `anatomy3d` `1.6.0` / `tibi3d` `0.9.0`) & Mythic Tales (`mythic-tales`, `mythic-figure-designer`, `Studio.kit.mythic` `0.5.0`, `mythic3d.py`) | Verified (`test-fitness.py` 34/34, `test-mythic.py` 7/7, `test-mythic3d.py` 6/6 [4 skipped]); `test-rig3d.py` has 24/27 passing (3 failures) |
 | Visual engines & frame rate: HyperFrames compositor, vendored Three.js r158, Blender `5.2.4 LTS` plate pipeline (`visual-director.py`), native & probed HFR (`frame-rate.py`) | Experimental; Blender `5.2.4` installed & Metal-tested on 16 GB M2 (`visual-director.py doctor`, `test-visual-director.py` 22/22 pass; not yet benchmarked on 8 GB M2) & `test-frame-rate.py` (23/23) pass |
 | Technical, preview & editorial QA: 5 technical gates, Playwright `frame-review.py`, `studio.py script`, `motion-qa.py`, 17-criterion `creative-review.json`, read-only critic cluster (`media-critic` + 3 specialists) & `motion-graphics-learning` (`docs/motion-graphics-principles.md`) | Verified (`frame-review.py` Playwright available in `.venv`; `test-studio-runtime.py` passes) |
-| Series (`sequential` or `collection`) & video forms (`short`, `mid`, `long`) with platform/format/length enforcement and segmented render (`render-segments.py`) | Verified (`test-video-forms.py` 17/17 pass); segmented render tested on a 22 s film; **no 5–12 minute `long` film built yet** (`docs/video-forms.md`) |
+| Modules (`module.json`), Series (`sequential` or `collection`, `series.json`) & video forms (`short`, `mid`, `long`) with platform/format/length enforcement and segmented render (`render-segments.py`) | Verified (`studio.py module|series validate`, `test-video-forms.py` 17/17 pass); segmented render tested on a 22 s film; **no 5–12 minute `long` film built yet** (`docs/video-forms.md`) |
 | Posters & Catalogue page: `poster.jpg` + `poster.json` inside each project/version folder (39 posters present), `out/catalogue.html` poster grid + editable Ideas sheet (`docs/project-ideas.md`) | Verified (`scripts/poster.py`, `scripts/build-catalogue.py`) |
 | Dedicated LaTeX equation morpher | **Missing**: `studio-explain.js` covers interactive equations (`Studio.comp.equation`), while Manim (`tool-manim`) remains `proposed` only |
 
@@ -64,7 +64,7 @@ flowchart LR
     lock --> render[hyperframes render, 1 worker]
     render --> mux[ffmpeg mux + loudnorm 48 kHz]
     audio --> mux
-    mux --> qa[5 QA gates] --> out[out/category/slug-format.mp4] --> review[creative review]
+    mux --> qa[5 QA gates] --> out[out/module_or_category/slug-format.mp4] --> review[creative review]
 ```
 
 Two tracks share one toolchain: **studio projects** (`project.json`, driven by `scripts/studio.py`) and **legacy projects** (no `project.json`, driven by `scripts/build-project.sh`). Each delegates to the other for the other's kind, so keep both working.
@@ -73,7 +73,7 @@ Two tracks share one toolchain: **studio projects** (`project.json`, driven by `
 
 Studio project: `brief.json` → optional `research.json`/`research.md` (or fitness `research/dossier.json`) → `story-writer` (`beatmap.json`, `storyboard.json`, `src/narration.json`, `qa/story-review.json`) → `audio/` & `studio.py captions --timing words` → `src/index.html` (+ generated `index.<format>.html`, optional `visual-plan.json` plates) → `validate` / `script` / `direction` / `frame-review` / `motion-qa` → `build` → `review` (+ optional `media-critic` & `motion-graphics-learning`).
 
-`studio.py build` plan (Verified, `build_plan`): `formats` → `validate` → `narration` (fingerprint-checked against `audio/timeline.json`, skips if current) → `plates` (when `visual-plan.json` has Blender plates) → `lint` → per format: `render` (via `render-segments.py` when `duration_sec > 180`; stamped, writes `visuals.partial.mp4` then promotes) → `mux` (`amix` + `loudnorm` + 48 kHz resample) → `qa` (`run-qa-gates.sh`) → `deliver` (`out/<category>/<slug>-<format>.mp4`) → `cover` (`out/<category>/<slug>-<format>-cover.png` when `qa/story-review.json` names `packaging.cover`) → `poster` (`poster.jpg`). The build runs under the shared host lock. `python3 scripts/build-catalogue.py` then refreshes `out/catalogue.html`.
+`studio.py build` plan (Verified, `build_plan`): `formats` → `validate` → `narration` (fingerprint-checked against `audio/timeline.json`, skips if current) → `plates` (when `visual-plan.json` has Blender plates) → `lint` → per format: `render` (via `render-segments.py` when `duration_sec > 180`; stamped, writes `visuals.partial.mp4` then promotes) → `mux` (`amix` + `loudnorm` + 48 kHz resample) → `qa` (`run-qa-gates.sh`) → `deliver` (`out/<module_or_category>/<slug>-<format>.mp4`) → `cover` (`out/<module_or_category>/<slug>-<format>-cover.png` when `qa/story-review.json` names `packaging.cover`) → `poster` (`poster.jpg`). The build runs under the shared host lock. `python3 scripts/build-catalogue.py` then refreshes `out/catalogue.html`.
 
 Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, render, mux, QA) are unchanged; see `ARCHITECTURE.md`.
 
@@ -83,7 +83,7 @@ Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, ren
 .
 ├── CLAUDE.md AGENTS.md ARCHITECTURE.md TODO.md   # agent rules, design reference, open decisions
 ├── docs/                 # VISION.md, architecture-audit.md, motion-graphics-principles.md, motion-graphics-technical-reference.md, handbooks, project-ideas.md
-├── specs/                # 35 files (29 JSON schemas/registries + 6 Markdown guides: brief, storyboard, project, video-types, voice-presets, host-profiles, shot-grammar, …)
+├── specs/                # 36 files (30 JSON schemas/registries + 6 Markdown guides: brief, storyboard, project, module, series, video-types, voice-presets, host-profiles, shot-grammar, …)
 ├── catalogue/            # data/ (16 collections) + schemas/ (12) + index.json
 ├── src/
 │   ├── studio/           # canonical runtime 1.19.1 (core, draw, type, motion, compositions, rig, film, explain, styles/, kits/, vendor/)
@@ -92,8 +92,8 @@ Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, ren
 │   └── blender/          # Blender plate kit (mlab.py, run_plate.py, mythic3d/)
 ├── scripts/              # 42 scripts: studio.py, fitness*.py, visual-director.py, frame-rate.py, frame-review.py, motion-qa.py, session-guard.py, voicestudio-tts.py, build-catalogue.py, …
 ├── templates/            # project templates (3), blender plate templates (4), research-template.{json,md}
-├── projects/<cat>/<slug>/ # brief, project, storyboard, poster.jpg, src/_studio/, audio/, qa/, renders/ (tracked; renders/history/ gitignored)
-├── series/               # series.json groupings (gitignored)
+├── projects/             # modules (<mod>/module.json), nested series (<mod>/series-<slug>/series.json), projects (<slug>/), or category-grouped (<cat>/<slug>/) (tracked; renders/history/ gitignored)
+├── series/               # legacy series.json groupings (gitignored)
 ├── out/<cat>/            # delivered videos, -cover.png, catalogue.html, index.html (tracked; out/storytelling/ and out/**/archive/ gitignored)
 ├── reference/            # reference-video caches, never delivered: analysis/, design-dna/, design-kb/ (gitignored)
 ├── tools/                # earshot (1.0.0), clipwing-skills (git submodules)
@@ -107,7 +107,7 @@ Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, ren
 
 | Component | Owns |
 |---|---|
-| `scripts/studio.py` | project lifecycle, validation, build plan and execution, script/direction lints, captions, review rubric, series, style templates |
+| `scripts/studio.py` | project lifecycle, validation, build plan and execution, script/direction lints, captions, review rubric, modules, series, style templates |
 | `src/studio/` | canonical composition runtime (`1.19.1`) + kits (`fitness`, `mythic`) + vendored GSAP/Three.js; copied into `src/_studio/` and SHA-locked |
 | `catalogue/` + `motion-catalogue.py` | what capabilities exist (16 collections) and their approval state |
 | `scripts/build-audio.py`, `scripts/voicestudio-tts.py`, `src/pipeline/{narration,voicestudio,tts}.py` | unified narration synthesis & timeline (`specs/voice-presets.json`: VoiceStudio primary, local Kokoro fallback, `kokoro-smart-tts-skill` opt-in via `audio.prosody`) |
@@ -124,7 +124,9 @@ Legacy stages 0 to 9 (research dossier, narration, composition, foley, lint, ren
 Setup once: `git submodule update --init --recursive && source .venv/bin/activate && pip install -e tools/earshot`.
 
 ```bash
-python scripts/studio.py new <slug> --template illustrated-explainer --type short --category history   # --type short|mid|long is required
+python scripts/studio.py new <slug> --template illustrated-explainer --type short --category history   # --type short|mid|long is required; optional --module <mod> | --series <ser>
+python scripts/studio.py module list|show|validate [<module>]
+python scripts/studio.py series list|show|validate [<series>] [--module <mod>]
 python scripts/studio.py validate <slug>
 python scripts/studio.py script <slug> [--probe]
 python scripts/studio.py direction <slug>

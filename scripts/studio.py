@@ -4,7 +4,7 @@ scripts/studio.py
 Project lifecycle CLI for the Motion Lab creative studio (stdlib + jsonschema).
 
 Subcommands:
-  new <slug> --template <id> [--title T] [--style S] [--style-template T] [--formats a,b] [--category a,b]   scaffold from templates/projects/<id>/
+  new <slug> --template <id> [--title T] [--style S] [--style-template T] [--formats a,b] [--category a,b] [--module M] [--series S]   scaffold from templates/projects/<id>/
   sync <slug> [--force]          copy the canonical runtime (src/studio/) into projects/<slug>/src/_studio/
   formats <slug> [--size 1080p]  write per-format entry files (src/index.<format>.html) from src/index.html
   upgrade <slug>... | --all [--keep-renders]   re-sync the runtime and regenerate entry files after a runtime or preset
@@ -21,7 +21,8 @@ Subcommands:
   hook score|formulas            rank hook lines; list the hook formulas (specs/hook-formulas.json)
   review <slug> [--init]         creative-review rubric (qa/creative-review.json): create or summarise
   status <slug>                  which lifecycle artefacts exist and what comes next
-  series new|add|show|list|validate   groups of projects: sequential parts or a themed collection (series/<slug>/series.json)
+  module new|add-series|add-video|show|list|validate   modules of series and standalone videos (projects/<module>/module.json)
+  series new|add|show|list|validate   groups of projects: sequential parts or a themed collection (projects/<module>/<series>/series.json or legacy series/<slug>/series.json)
   style list|show|recommend|adopt|check   style templates: pick one per video, check a video against it, see which videos are behind
 
 Projects without project.json are legacy technical explainers: `build` prints/runs the original
@@ -576,10 +577,37 @@ def cmd_new(args: argparse.Namespace) -> int:
     if trec and trec.get("status") in {"blocked", "deprecated", "proposed"}:
         raise SystemExit(f"Error: template '{args.template}' is {trec['status']} in the catalogue.")
     categories = parse_category_arg(getattr(args, "category", None))
-    existing = pipeline_module("projects").resolve_project(slug, PROJECTS_DIR, allow_group=True)
+    pr = pipeline_module("projects")
+    cat_ids = set(load_categories())
+    target_module = getattr(args, "module", None)
+    target_series = getattr(args, "series", None)
+    target_series_path: Optional[Path] = None
+    target_module_path: Optional[Path] = None
+    if target_series:
+        target_series_path = find_series_path(target_series, module=target_module)
+        if target_series_path is None:
+            raise SystemExit(f"Error: series '{target_series}' not found (create it with `studio.py series new`).")
+        ser_data = load_json(target_series_path)
+        if not categories:
+            categories = list(ser_data.get("categories") or [])
+        if target_module is None and ser_data.get("module"):
+            target_module = ser_data["module"]
+    elif target_module:
+        target_module_path = module_dir(target_module) / "module.json"
+        if not target_module_path.is_file():
+            raise SystemExit(f"Error: module '{target_module}' not found (projects/{target_module}/module.json). Create it with `studio.py module new`.")
+        mod_data = load_json(target_module_path)
+        if not categories:
+            categories = list(mod_data.get("categories") or [])
+    existing = pr.resolve_project(slug, PROJECTS_DIR, allow_group=True)
     if existing is not None:
         raise SystemExit(f"Error: {rel_path(existing)} already exists.")
-    pdir = (PROJECTS_DIR / categories[0] / slug) if categories else (PROJECTS_DIR / slug)
+    if target_series_path is not None:
+        pdir = target_series_path.parent / slug
+    elif target_module_path is not None:
+        pdir = target_module_path.parent / slug
+    else:
+        pdir = (PROJECTS_DIR / categories[0] / slug) if categories else (PROJECTS_DIR / slug)
     if pdir.exists():
         raise SystemExit(f"Error: {rel_path(pdir)} already exists.")
     title = args.title or slug.replace("-", " ").title()
@@ -670,6 +698,31 @@ def cmd_new(args: argparse.Namespace) -> int:
         "window.STUDIO_CAPTIONS = [];\n", encoding="utf-8", newline="\n")
     cmd_sync(argparse.Namespace(slug=slug, force=True))
     cmd_formats(argparse.Namespace(slug=slug, size=None))
+    if target_series_path is not None:
+        ser_data = load_json(target_series_path)
+        existing_m = next((m for m in ser_data.get("members", []) if m["project"] == slug or Path(m["project"]).name == slug), None)
+        if existing_m is not None:
+            if existing_m.get("status") == "planned":
+                existing_m["status"] = "in-production"
+                write_json(target_series_path, ser_data)
+        else:
+            member: Dict[str, Any] = {"project": slug, "status": "in-production"}
+            if ser_data["kind"] == "sequential":
+                used = {m["part"] for m in ser_data["members"] if "part" in m}
+                member["part"] = max(used, default=0) + 1
+            ser_data["members"].append(member)
+            ser_data["members"] = sorted_members(ser_data) if ser_data["kind"] == "sequential" else ser_data["members"]
+            write_json(target_series_path, ser_data)
+    elif target_module_path is not None:
+        mod_data = load_json(target_module_path)
+        existing_v = next((v for v in mod_data.get("videos", []) if v["project"] == slug or Path(v["project"]).name == slug), None)
+        if existing_v is not None:
+            if existing_v.get("status") == "planned":
+                existing_v["status"] = "in-production"
+                write_json(target_module_path, mod_data)
+        else:
+            mod_data["videos"].append({"project": slug, "status": "in-production"})
+            write_json(target_module_path, mod_data)
     print(f"\nScaffolded {rel_path(pdir)} as a {vtype['name']} ({fid}, target {vtype['target_sec']}s, "
           f"allowed {describe_window(vtype)}) from template '{args.template}' (style {style}"
           + (f", style template {stpl['id']} v{stpl['version']}" if stpl else "") + ").")
@@ -954,7 +1007,8 @@ def validate_project(pdir: Path) -> Report:
         rep.error(e)
     if rep.errors:
         return rep
-    is_cat = pipeline_module("projects").is_category_grouped(pdir, PROJECTS_DIR, set(load_categories()))
+    pr = pipeline_module("projects")
+    is_cat = pr.is_grouped_project(pdir, PROJECTS_DIR, set(load_categories()))
     is_nested = pdir.parent != PROJECTS_DIR and not is_cat
     valid_slugs = {pdir.name, f"{pdir.parent.name}/{pdir.name}", f"{pdir.parent.name}-{pdir.name}", project.get("slug", "")} if is_nested else {pdir.name}
     if project["slug"] not in valid_slugs:
@@ -1009,6 +1063,9 @@ def validate_project(pdir: Path) -> Report:
                 fit = style_category_mismatch(style, cats)
                 if fit:
                     rep.warn(fit)
+        mod_slug = pr.project_module(pdir, PROJECTS_DIR)
+        if mod_slug:
+            rep.note(f"part of module '{mod_slug}'")
         for ser in series_containing(pdir):
             rep.note(f"part of series '{ser['slug']}' ({ser['kind']})")
         dirs = brief["creative_directions"]
@@ -1393,13 +1450,13 @@ def write_render_stamp(pdir: Path, fid: str, fingerprint: str, inputs: Optional[
 
 
 def delivered_path(pdir: Path, project: Dict[str, Any], fid: str) -> Path:
-    """Where `build` copies a format's finished file: out/<category>/<slug>-<format>.mp4 (or out/<slug>-<format>.mp4)."""
+    """Where `build` copies a format's finished file: out/<module_or_category>/<slug>-<format>.mp4 (or out/<slug>-<format>.mp4)."""
     pr = pipeline_module("projects")
     cat_ids = set(load_categories())
-    is_cat = pr.is_category_grouped(pdir, PROJECTS_DIR, cat_ids)
+    is_cat = pr.is_grouped_project(pdir, PROJECTS_DIR, cat_ids)
     is_versioned = pdir.parent != PROJECTS_DIR and not is_cat
     deliv_slug = project.get("slug") or (f"{pdir.parent.name}-{pdir.name}" if is_versioned else pdir.name)
-    cat = pr.project_category(pdir, PROJECTS_DIR, cat_ids)
+    cat = pr.project_module(pdir, PROJECTS_DIR) or pr.project_category(pdir, PROJECTS_DIR, cat_ids)
     base = (OUT_DIR / cat) if cat else OUT_DIR
     return base / f"{deliv_slug}-{fid}.mp4"
 
@@ -2233,48 +2290,245 @@ def cmd_review(args: argparse.Namespace) -> int:
     return 0 if passed else 1
 
 
-# --------------------------------------------------------------------------- series
+# --------------------------------------------------------------------------- modules & series
+def module_dir(slug: str) -> Path:
+    return PROJECTS_DIR / slug
+
+
+def load_module(slug: str) -> Dict[str, Any]:
+    path = module_dir(slug) / "module.json"
+    if not path.is_file():
+        avail = ", ".join(d.name for d in pipeline_module("projects").iter_module_dirs(PROJECTS_DIR)) or "none"
+        raise SystemExit(f"Error: module '{slug}' not found (projects/{slug}/module.json). Available: {avail}")
+    return load_json(path)
+
+
+def all_modules() -> List[Dict[str, Any]]:
+    return [load_json(d / "module.json") for d in pipeline_module("projects").iter_module_dirs(PROJECTS_DIR)]
+
+
+def series_folder_name(slug: str) -> str:
+    """Folder name for a module-nested series: `series-<slug>` (without double-prefixing)."""
+    return slug if slug.startswith("series-") else f"series-{slug}"
+
+
+def module_series_path(module: str, slug: str) -> Path:
+    """Resolve `projects/<module>/series-<slug>/series.json`, falling back to legacy `<slug>/series.json`."""
+    mdir = module_dir(module)
+    for name in (series_folder_name(slug), slug):
+        cand = mdir / name / "series.json"
+        if cand.is_file():
+            return cand
+    return mdir / series_folder_name(slug) / "series.json"
+
+
 def series_dir(slug: str) -> Path:
-    return SERIES_DIR / slug
+    found = find_series_path(slug)
+    return found.parent if found is not None else (SERIES_DIR / slug)
 
 
-def load_series(slug: str) -> Dict[str, Any]:
-    path = series_dir(slug) / "series.json"
-    if not path.exists():
-        avail = ", ".join(sorted(p.parent.name for p in SERIES_DIR.glob("*/series.json"))) or "none"
-        raise SystemExit(f"Error: series '{slug}' not found (series/{slug}/series.json). Available: {avail}")
+def find_series_path(ref: str, module: Optional[str] = None) -> Optional[Path]:
+    """Locate a series manifest (`projects/<module>/series-<slug>/series.json`, `<slug>/series.json`, or legacy `series/<slug>/series.json`)."""
+    ref_clean = str(ref).strip().strip("/")
+    if not ref_clean:
+        return None
+    pr = pipeline_module("projects")
+    cat_ids = set(load_categories())
+    if "/" in ref_clean:
+        mod_part, ser_part = ref_clean.split("/", 1)
+        for name in (ser_part, series_folder_name(ser_part)):
+            cand = PROJECTS_DIR / mod_part / name / "series.json"
+            if cand.is_file():
+                return cand
+        return None
+    if module:
+        cand = module_series_path(module, ref_clean)
+        return cand if cand.is_file() else None
+    hits = []
+    for d in pr.iter_series_dirs(PROJECTS_DIR, legacy_series_dir=SERIES_DIR, category_ids=cat_ids):
+        sp = d / "series.json"
+        try:
+            declared = load_json(sp).get("slug")
+        except (OSError, ValueError):
+            declared = None
+        if d.name == ref_clean or d.name == series_folder_name(ref_clean) or declared == ref_clean:
+            hits.append(sp)
+    if len(hits) == 1:
+        return hits[0]
+    if len(hits) > 1:
+        opts = ", ".join(rel_path(h.parent) for h in hits)
+        raise SystemExit(f"Error: series '{ref_clean}' is ambiguous ({opts}); pass '<module>/<series>' or '--module <module>'.")
+    return None
+
+
+def all_series_paths() -> List[Path]:
+    pr = pipeline_module("projects")
+    return [
+        d / "series.json"
+        for d in pr.iter_series_dirs(PROJECTS_DIR, legacy_series_dir=SERIES_DIR, category_ids=set(load_categories()))
+    ]
+
+
+def load_series(slug: str, module: Optional[str] = None) -> Dict[str, Any]:
+    path = find_series_path(slug, module=module)
+    if path is None:
+        avail = ", ".join(sorted(
+            f"{p.parent.parent.name}/{p.parent.name}" if PROJECTS_DIR in p.parents else p.parent.name
+            for p in all_series_paths()
+        )) or "none"
+        raise SystemExit(f"Error: series '{slug}' not found. Available: {avail}")
     return load_json(path)
 
 
 def all_series() -> List[Dict[str, Any]]:
-    return [load_json(p) for p in sorted(SERIES_DIR.glob("*/series.json"))]
+    return [load_json(p) for p in all_series_paths()]
 
 
 def series_containing(pdir: Path) -> List[Dict[str, Any]]:
     """Series whose members resolve to this project folder."""
     out = []
+    target = pdir.resolve()
     for ser in all_series():
-        if any(find_project(m["project"]) == pdir.resolve() for m in ser.get("members", [])):
+        if any(find_project(m["project"]) == target for m in ser.get("members", [])):
             out.append(ser)
     return out
 
 
 def member_video_type(m: Dict[str, Any]) -> Optional[str]:
-    """A series member's video type: its brief's when the project exists, else the planned one."""
+    """A series or module member's video type: its brief's when the project exists, else the planned one."""
     pdir = find_project(m["project"])
     if pdir is not None and (pdir / "brief.json").exists():
         return canonical_video_type(load_json(pdir / "brief.json").get("deliverables", {}).get("video_type"))
     return canonical_video_type(m.get("video_type"))
 
 
-def validate_series(ser: Dict[str, Any], folder: str) -> Report:
+def _series_owning_module(series_path: Optional[Path]) -> Optional[str]:
+    if series_path is None:
+        return None
+    pr = pipeline_module("projects")
+    parts = pr._relative_parts(series_path.parent, PROJECTS_DIR)
+    if parts and len(parts) == 2 and pr.is_module_dir(PROJECTS_DIR / parts[0], PROJECTS_DIR):
+        return parts[0]
+    return None
+
+
+def validate_module(mod: Dict[str, Any], folder: str) -> Report:
+    rep = Report()
+    for e in schema_errors(mod, SPECS_DIR / "module-spec.json"):
+        rep.error(e)
+    if rep.errors:
+        return rep
+    if mod["slug"] != folder:
+        rep.error(f"module slug '{mod['slug']}' does not match folder 'projects/{folder}'.")
+    bad = unknown_categories(mod["categories"])
+    if bad:
+        rep.error(f"module categories {bad} are not in specs/categories.json.")
+    records = catalogue_records()
+    style = mod.get("style")
+    if style and style not in records.get("styles", {}):
+        rep.error(f"module style '{style}' is not registered (catalogue/data/styles/).")
+    stpl = mod.get("style_template")
+    if stpl and stpl not in records.get("style-templates", {}):
+        rep.error(f"module style_template '{stpl}' is not registered (catalogue/data/style-templates/).")
+
+    mdir = module_dir(folder)
+    declared_series = mod["series"]
+    series_slugs = [s["slug"] for s in declared_series]
+    if len(set(series_slugs)) != len(series_slugs):
+        rep.error("a series slug is listed more than once in module.json.")
+
+    claimed_member_paths: set = set()
+    claimed_member_refs: set = set()
+    declared_series_folders: set = set()
+    for s in declared_series:
+        sslug = s["slug"]
+        sp = module_series_path(folder, sslug)
+        if not sp.is_file():
+            if s.get("status") == "planned":
+                rep.note(f"series '{sslug}': planned (no projects/{folder}/{series_folder_name(sslug)}/series.json yet).")
+            else:
+                rep.error(f"series '{sslug}': missing projects/{folder}/{series_folder_name(sslug)}/series.json (mark status 'planned' if not created yet).")
+            continue
+        declared_series_folders.add(sp.parent.name)
+        ser = load_json(sp)
+        if ser.get("module") and ser["module"] != folder:
+            rep.error(f"series '{sslug}': series.json says module '{ser['module']}', expected '{folder}'.")
+        elif not ser.get("module"):
+            rep.warn(f"series '{sslug}': series.json omits 'module' (expected '{folder}').")
+        scats = ser.get("categories") or []
+        if scats and not set(scats) & set(mod["categories"]):
+            rep.warn(f"series '{sslug}': categories {scats} share nothing with module '{folder}' {mod['categories']}.")
+        for m in ser.get("members", []):
+            claimed_member_refs.add(Path(m["project"]).name)
+            mp = find_project(m["project"])
+            if mp is not None:
+                claimed_member_paths.add(mp.resolve())
+
+    declared_videos = mod["videos"]
+    vrefs = [v["project"] for v in declared_videos]
+    if len(set(vrefs)) != len(vrefs):
+        rep.error("a standalone video is listed more than once in module.json.")
+    for v in declared_videos:
+        ref = v["project"]
+        pdir = find_project(ref)
+        if Path(ref).name in claimed_member_refs or (pdir is not None and pdir.resolve() in claimed_member_paths):
+            rep.error(f"{ref}: listed in both module.json videos and a series inside '{folder}'.")
+        if pdir is None:
+            if v.get("status") == "planned":
+                rep.note(f"{ref}: planned standalone video (no project folder yet).")
+            else:
+                rep.error(f"{ref}: no such project under projects/ (mark it status 'planned' if it is not started).")
+            continue
+        if pdir.parent.resolve() != mdir.resolve():
+            rep.note(f"{ref}: currently at {rel_path(pdir)} (expected standalone under projects/{folder}/{pdir.name}).")
+        brief_path = pdir / "brief.json"
+        if brief_path.exists():
+            brief = load_json(brief_path)
+            btype = brief.get("deliverables", {}).get("video_type")
+            if v.get("video_type") and btype and canonical_video_type(v["video_type"]) != canonical_video_type(btype):
+                rep.warn(f"{ref}: module says video_type '{v['video_type']}', the brief says '{btype}'; the brief wins.")
+            bcats = brief.get("categories") or []
+            if bcats and not set(bcats) & set(mod["categories"]):
+                rep.warn(f"{ref}: brief categories {bcats} share nothing with module '{folder}' {mod['categories']}.")
+
+    # Drift detection: folders on disk under projects/<module>/ not declared in module.json
+    if mdir.is_dir():
+        pr = pipeline_module("projects")
+        declared_video_paths = {find_project(v["project"]).resolve() for v in declared_videos if find_project(v["project"]) is not None}
+        declared_video_names = {Path(v["project"]).name for v in declared_videos}
+        for child in sorted(mdir.iterdir()):
+            if not child.is_dir() or child.name.startswith((".", "_")) or child.name == "archive":
+                continue
+            if (child / "series.json").is_file() and not pr.is_project_dir(child):
+                if child.name not in set(series_slugs) and child.name not in declared_series_folders:
+                    rep.warn(f"unregistered series folder on disk: projects/{folder}/{child.name} (add to module.json).")
+            elif pr.is_project_dir(child):
+                rc = child.resolve()
+                if rc not in declared_video_paths and child.name not in declared_video_names:
+                    if rc in claimed_member_paths or child.name in claimed_member_refs:
+                        rep.note(f"pending move: projects/{folder}/{child.name} belongs to a series in this module.")
+                    else:
+                        rep.warn(f"unregistered standalone project on disk: projects/{folder}/{child.name} (add to module.json videos or a series).")
+    return rep
+
+
+def validate_series(ser: Dict[str, Any], folder: str, series_path: Optional[Path] = None) -> Report:
     rep = Report()
     for e in schema_errors(ser, SPECS_DIR / "series-spec.json"):
         rep.error(e)
     if rep.errors:
         return rep
-    if ser["slug"] != folder:
-        rep.error(f"series slug '{ser['slug']}' does not match folder 'series/{folder}'.")
+    owning_mod = _series_owning_module(series_path)
+    loc_label = f"projects/{owning_mod}/{folder}" if owning_mod else f"series/{folder}"
+    valid_folders = {ser["slug"], series_folder_name(ser["slug"])} if owning_mod else {ser["slug"]}
+    if folder not in valid_folders:
+        expected = f"series-{ser['slug']}" if owning_mod and not ser["slug"].startswith("series-") else ser["slug"]
+        rep.error(f"series slug '{ser['slug']}' does not match folder '{loc_label}' (expected '{expected}').")
+    if owning_mod:
+        if ser.get("module") and ser["module"] != owning_mod:
+            rep.error(f"series module '{ser['module']}' does not match owning folder 'projects/{owning_mod}'.")
+        elif not ser.get("module"):
+            rep.warn(f"series is stored under module '{owning_mod}' but omits 'module' in series.json.")
     bad = unknown_categories(ser["categories"])
     if bad:
         rep.error(f"series categories {bad} are not in specs/categories.json.")
@@ -2300,8 +2554,11 @@ def validate_series(ser: Dict[str, Any], folder: str) -> Report:
     else:
         if any("part" in m for m in members):
             rep.error("a collection has no order; remove 'part' from members (or make the series sequential).")
+    resolved_members: set = set()
+    member_names: set = set()
     for m in members:
         ref = m["project"]
+        member_names.add(Path(ref).name)
         pdir = find_project(ref)
         if pdir is None:
             if m.get("status") == "planned":
@@ -2309,6 +2566,9 @@ def validate_series(ser: Dict[str, Any], folder: str) -> Report:
             else:
                 rep.error(f"{ref}: no such project under projects/ (mark it status 'planned' if it is not started).")
             continue
+        resolved_members.add(pdir.resolve())
+        if owning_mod and series_path is not None and pdir.parent.resolve() != series_path.parent.resolve():
+            rep.note(f"{ref}: currently at {rel_path(pdir)} (expected inside {loc_label}/).")
         brief_path = pdir / "brief.json"
         if brief_path.exists():
             btype = load_json(brief_path).get("deliverables", {}).get("video_type")
@@ -2322,10 +2582,17 @@ def validate_series(ser: Dict[str, Any], folder: str) -> Report:
             pstyle = load_json(pj).get("style")
             if pstyle != style:
                 rep.warn(f"{ref}: uses style '{pstyle}', the series style is '{style}'.")
+    if owning_mod and series_path is not None and series_path.parent.is_dir():
+        pr = pipeline_module("projects")
+        for child in sorted(series_path.parent.iterdir()):
+            if not child.is_dir() or child.name.startswith((".", "_")) or child.name == "archive":
+                continue
+            if pr.is_project_dir(child) and child.resolve() not in resolved_members and child.name not in member_names:
+                rep.warn(f"unregistered project on disk: {loc_label}/{child.name} (add to series.json).")
     return rep
 
 
-def print_report(title: str, rep: Report) -> None:
+def print_report(title: str, rep: Report, kind: str = "Series") -> None:
     print("=" * 70)
     print(title)
     print("=" * 70)
@@ -2336,11 +2603,149 @@ def print_report(title: str, rep: Report) -> None:
     for e in rep.errors:
         print(f"  [FAIL] {e}")
     print("-" * 70)
-    print("[PASS] Series is consistent." if rep.ok else f"[FAIL] {len(rep.errors)} error(s).")
+    print(f"[PASS] {kind} is consistent." if rep.ok else f"[FAIL] {len(rep.errors)} error(s).")
 
 
 def sorted_members(ser: Dict[str, Any]) -> List[Dict[str, Any]]:
     return sorted(ser["members"], key=lambda m: m.get("part", 0))
+
+
+def cmd_module(args: argparse.Namespace) -> int:
+    return MODULE_HANDLERS[args.module_command](args)
+
+
+def cmd_module_new(args: argparse.Namespace) -> int:
+    slug = args.slug
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+        raise SystemExit("Error: slug must be kebab-case (a-z, 0-9, hyphens).")
+    mdir = module_dir(slug)
+    mpath = mdir / "module.json"
+    if mpath.exists():
+        raise SystemExit(f"Error: {rel_path(mpath)} already exists.")
+    if pipeline_module("projects").is_project_dir(mdir):
+        raise SystemExit(f"Error: {rel_path(mdir)} is already a video project.")
+    cats = parse_category_arg(args.category)
+    if not cats:
+        raise SystemExit(f"Error: --category is required (one or more of: {', '.join(load_categories())}).")
+    mod: Dict[str, Any] = {
+        "spec_version": 1,
+        "slug": slug,
+        "title": args.title or slug.replace("-", " ").title(),
+        "description": args.description or "TODO: describe the scope and editorial focus of this module.",
+        "categories": cats,
+    }
+    if args.style:
+        mod["style"] = args.style
+    if getattr(args, "style_template", None):
+        mod["style_template"] = args.style_template
+    if getattr(args, "brand", None):
+        mod["brand"] = args.brand
+    mod["series"] = []
+    mod["videos"] = []
+    write_json(mpath, mod)
+    print(f"Created {rel_path(mpath)} ({', '.join(cats)}).")
+    print(f"Next: python scripts/studio.py series new <series> --module {slug} --kind collection|sequential")
+    return 0
+
+
+def cmd_module_add_series(args: argparse.Namespace) -> int:
+    mod = load_module(args.module)
+    sslug = args.series
+    if any(s["slug"] == sslug for s in mod["series"]):
+        raise SystemExit(f"Error: series '{sslug}' is already listed in module '{args.module}'.")
+    sp = module_series_path(args.module, sslug)
+    entry: Dict[str, Any] = {"slug": sslug}
+    if args.title:
+        entry["title"] = args.title
+    if getattr(args, "description", None):
+        entry["description"] = args.description
+    if args.planned:
+        entry["status"] = "planned"
+    elif not sp.is_file():
+        raise SystemExit(f"Error: {rel_path(sp)} not found (use --planned if not created yet).")
+    else:
+        entry["status"] = getattr(args, "status", None) or "active"
+    mod["series"].append(entry)
+    write_json(module_dir(args.module) / "module.json", mod)
+    print(f"Added series '{sslug}' to module '{args.module}'.")
+    return 0
+
+
+def cmd_module_add_video(args: argparse.Namespace) -> int:
+    mod = load_module(args.module)
+    if any(v["project"] == args.project for v in mod["videos"]):
+        raise SystemExit(f"Error: '{args.project}' is already listed in module '{args.module}' videos.")
+    entry: Dict[str, Any] = {"project": args.project}
+    if args.title:
+        entry["title"] = args.title
+    if args.planned:
+        entry["status"] = "planned"
+    elif find_project(args.project) is None:
+        raise SystemExit(f"Error: project '{args.project}' not found under projects/ (use --planned if not started).")
+    else:
+        entry["status"] = getattr(args, "status", None) or "in-production"
+    if getattr(args, "video_type", None):
+        entry["video_type"] = canonical_video_type(args.video_type)
+    mod["videos"].append(entry)
+    write_json(module_dir(args.module) / "module.json", mod)
+    print(f"Added standalone video '{args.project}' to module '{args.module}'.")
+    return 0
+
+
+def cmd_module_show(args: argparse.Namespace) -> int:
+    mod = load_module(args.slug)
+    print(f"{mod['title']}  [{mod['slug']}]  categories: {', '.join(mod['categories'])}"
+          + (f"  brand: {mod['brand']}" if mod.get("brand") else "")
+          + (f"  style: {mod['style']}" if mod.get("style") else ""))
+    if mod.get("description"):
+        print(f"  {mod['description']}")
+    print("  Series:")
+    if not mod["series"]:
+        print("    (none)")
+    for s in mod["series"]:
+        sp = module_series_path(args.slug, s["slug"])
+        count = f"{len(load_json(sp).get('members', []))} video(s)" if sp.is_file() else "missing"
+        print(f"    {s['slug']:<24} {s.get('status', 'active'):<12} {count:<12} {s.get('title', '')}")
+    print("  Standalone videos:")
+    if not mod["videos"]:
+        print("    (none)")
+    for v in mod["videos"]:
+        print(f"    {v['project']:<32} {member_video_type(v) or 'untyped':<10} {v.get('status', 'in-production'):<14} {v.get('title', '')}")
+    return 0
+
+
+def cmd_module_list(args: argparse.Namespace) -> int:
+    rows = all_modules()
+    if not rows:
+        print("No modules yet. Create one: python scripts/studio.py module new <slug> --category <c>")
+    for mod in rows:
+        n_ser = len(mod.get("series", []))
+        n_vid = len(mod.get("videos", []))
+        print(f"{mod['slug']:<20} {n_ser} series, {n_vid} standalone  {', '.join(mod['categories'])}  — {mod['title']}")
+    return 0
+
+
+def cmd_module_validate(args: argparse.Namespace) -> int:
+    slugs = [args.slug] if args.slug else [d.name for d in pipeline_module("projects").iter_module_dirs(PROJECTS_DIR)]
+    if not slugs:
+        print("No modules to validate.")
+        return 0
+    worst = 0
+    for slug in slugs:
+        rep = validate_module(load_module(slug), slug)
+        print_report(f"MODULE VALIDATION: {slug}", rep, kind="Module")
+        worst = max(worst, 0 if rep.ok else 1)
+    return worst
+
+
+MODULE_HANDLERS = {
+    "new": cmd_module_new,
+    "add-series": cmd_module_add_series,
+    "add-video": cmd_module_add_video,
+    "show": cmd_module_show,
+    "list": cmd_module_list,
+    "validate": cmd_module_validate,
+}
 
 
 def cmd_series(args: argparse.Namespace) -> int:
@@ -2351,28 +2756,55 @@ def cmd_series_new(args: argparse.Namespace) -> int:
     slug = args.slug
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
         raise SystemExit("Error: slug must be kebab-case (a-z, 0-9, hyphens).")
-    sdir = series_dir(slug)
-    if sdir.exists():
-        raise SystemExit(f"Error: {rel_path(sdir)} already exists.")
+    module = getattr(args, "module", None)
     cats = parse_category_arg(args.category)
+    if module:
+        mod_path = module_dir(module) / "module.json"
+        if not mod_path.is_file():
+            raise SystemExit(f"Error: module '{module}' not found (projects/{module}/module.json). Create it with `studio.py module new`.")
+        mod_data = load_json(mod_path)
+        if not cats:
+            cats = list(mod_data.get("categories") or [])
+        sdir = module_dir(module) / series_folder_name(slug)
+    else:
+        sdir = SERIES_DIR / slug
+    if (sdir / "series.json").exists():
+        raise SystemExit(f"Error: {rel_path(sdir / 'series.json')} already exists.")
     if not cats:
         raise SystemExit(f"Error: --category is required (one or more of: {', '.join(load_categories())}).")
     ser: Dict[str, Any] = {
         "spec_version": 1, "slug": slug, "title": args.title or slug.replace("-", " ").title(),
-        "description": "TODO: the arc across parts, or the theme that ties the projects together.",
+        "description": getattr(args, "description", None) or "TODO: the arc across parts, or the theme that ties the projects together.",
         "kind": args.kind, "categories": cats,
     }
+    if module:
+        ser["module"] = module
     if args.style:
         ser["style"] = args.style
     ser["members"] = []
     write_json(sdir / "series.json", ser)
+    if module:
+        mod_data = load_json(mod_path)
+        existing_s = next((s for s in mod_data.get("series", []) if s["slug"] == slug), None)
+        if existing_s is not None:
+            if existing_s.get("status") == "planned":
+                existing_s["status"] = "active"
+                write_json(mod_path, mod_data)
+        else:
+            mod_data["series"].append({"slug": slug, "title": ser["title"], "status": "active"})
+            write_json(mod_path, mod_data)
     print(f"Created {rel_path(sdir / 'series.json')} ({args.kind}, {', '.join(cats)}).")
-    print(f"Next: python scripts/studio.py series add {slug} <project>" + (" [--part N]" if args.kind == "sequential" else ""))
+    ref = f"{module}/{slug}" if module else slug
+    print(f"Next: python scripts/studio.py series add {ref} <project>" + (" [--part N]" if args.kind == "sequential" else ""))
     return 0
 
 
 def cmd_series_add(args: argparse.Namespace) -> int:
-    ser = load_series(args.series)
+    module = getattr(args, "module", None)
+    spath = find_series_path(args.series, module=module)
+    if spath is None:
+        raise SystemExit(f"Error: series '{args.series}' not found.")
+    ser = load_json(spath)
     if any(m["project"] == args.project for m in ser["members"]):
         raise SystemExit(f"Error: '{args.project}' is already in series '{args.series}'.")
     member: Dict[str, Any] = {"project": args.project}
@@ -2394,15 +2826,16 @@ def cmd_series_add(args: argparse.Namespace) -> int:
         member["video_type"] = canonical_video_type(args.video_type)
     ser["members"].append(member)
     ser["members"] = sorted_members(ser) if ser["kind"] == "sequential" else ser["members"]
-    write_json(series_dir(args.series) / "series.json", ser)
+    write_json(spath, ser)
     where = f" as part {member['part']}" if "part" in member else ""
     print(f"Added {args.project} to {args.series}{where}.")
     return 0
 
 
 def cmd_series_show(args: argparse.Namespace) -> int:
-    ser = load_series(args.slug)
-    print(f"{ser['title']}  [{ser['slug']}]  {ser['kind']}  categories: {', '.join(ser['categories'])}"
+    ser = load_series(args.slug, module=getattr(args, "module", None))
+    mod_tag = f"  module: {ser['module']}" if ser.get("module") else ""
+    print(f"{ser['title']}  [{ser['slug']}]{mod_tag}  {ser['kind']}  categories: {', '.join(ser['categories'])}"
           + (f"  style: {ser['style']}" if ser.get("style") else ""))
     if ser.get("description"):
         print(f"  {ser['description']}")
@@ -2415,23 +2848,35 @@ def cmd_series_show(args: argparse.Namespace) -> int:
 
 
 def cmd_series_list(args: argparse.Namespace) -> int:
-    rows = all_series()
-    if not rows:
-        print("No series yet. Create one: python scripts/studio.py series new <slug> --kind sequential|collection --category <c>")
-    for ser in rows:
-        print(f"{ser['slug']:<32} {ser['kind']:<11} {len(ser['members'])} project(s)  {', '.join(ser['categories'])}")
+    paths = all_series_paths()
+    if not paths:
+        print("No series yet. Create one: python scripts/studio.py series new <slug> --module <mod> --kind sequential|collection")
+    for sp in paths:
+        ser = load_json(sp)
+        mod = _series_owning_module(sp)
+        label = f"{mod}/{ser['slug']}" if mod else f"{ser['slug']} (legacy)"
+        print(f"{label:<36} {ser['kind']:<11} {len(ser['members'])} project(s)  {', '.join(ser['categories'])}")
     return 0
 
 
 def cmd_series_validate(args: argparse.Namespace) -> int:
-    slugs = [args.slug] if args.slug else [p.parent.name for p in sorted(SERIES_DIR.glob("*/series.json"))]
-    if not slugs:
+    if args.slug:
+        sp = find_series_path(args.slug, module=getattr(args, "module", None))
+        if sp is None:
+            raise SystemExit(f"Error: series '{args.slug}' not found.")
+        paths = [sp]
+    else:
+        paths = all_series_paths()
+    if not paths:
         print("No series to validate.")
         return 0
     worst = 0
-    for slug in slugs:
-        rep = validate_series(load_series(slug), slug)
-        print_report(f"SERIES VALIDATION: {slug}", rep)
+    for sp in paths:
+        ser = load_json(sp)
+        mod = _series_owning_module(sp)
+        label = f"{mod}/{sp.parent.name}" if mod else sp.parent.name
+        rep = validate_series(ser, sp.parent.name, series_path=sp)
+        print_report(f"SERIES VALIDATION: {label}", rep, kind="Series")
         worst = max(worst, 0 if rep.ok else 1)
     return worst
 
@@ -2665,7 +3110,12 @@ def cmd_status(args: argparse.Namespace) -> int:
         ("qa/creative-review.json", "Stage 9 creative review rubric"),
         ("poster.jpg", "Poster: last non-black frame of the finished film (scripts/poster.py)"),
     ]
-    print(f"{pdir.name}: {'studio' if studio else 'legacy'} project")
+    pr = pipeline_module("projects")
+    mod_slug = pr.project_module(pdir, PROJECTS_DIR)
+    ser_list = series_containing(pdir)
+    print(f"{pdir.name}: {'studio' if studio else 'legacy'} project"
+          + (f"  module: {mod_slug}" if mod_slug else "")
+          + (f"  series: {', '.join(s['slug'] for s in ser_list)}" if ser_list else ""))
     for rel, label in rows:
         print(f"  [{'x' if (pdir / rel).exists() else ' '}] {rel:<34} {label}")
     if studio:
@@ -2691,6 +3141,8 @@ def main() -> int:
                         "(legacy ids reel, long-reel, youtube still work); each +-15s. Sets the platform, format and length.")
     p.add_argument("--formats", help="Optional; one format the form allows (mid takes portrait or landscape; short is portrait, long is landscape)")
     p.add_argument("--category", help="Comma-separated subject categories (specs/categories.json); usually one, e.g. history,finance for a mixed piece")
+    p.add_argument("--module", help="Module slug (projects/<module>/module.json); places a standalone video inside that module")
+    p.add_argument("--series", help="Series slug (or <module>/<series>); places the video inside that series folder")
 
     p = sub.add_parser("sync", help="Vendor the canonical runtime into the project")
     p.add_argument("slug")
@@ -2769,26 +3221,61 @@ def main() -> int:
     p = sub.add_parser("status", help="Lifecycle artefact checklist")
     p.add_argument("slug")
 
+    p = sub.add_parser("module", help="Modules of series and standalone videos (projects/<module>/module.json)")
+    msub = p.add_subparsers(dest="module_command", required=True)
+    mp = msub.add_parser("new", help="Create projects/<slug>/module.json")
+    mp.add_argument("slug")
+    mp.add_argument("--category", help="Comma-separated subject categories (required)")
+    mp.add_argument("--title")
+    mp.add_argument("--description")
+    mp.add_argument("--brand")
+    mp.add_argument("--style", help="Optional default style id")
+    mp.add_argument("--style-template", dest="style_template", help="Optional default style template id")
+    mp = msub.add_parser("add-series", help="Register a series in a module")
+    mp.add_argument("module")
+    mp.add_argument("series")
+    mp.add_argument("--title")
+    mp.add_argument("--description")
+    mp.add_argument("--status", choices=["active", "complete"])
+    mp.add_argument("--planned", action="store_true", help="Series folder/manifest does not exist yet")
+    mp = msub.add_parser("add-video", help="Register a standalone video in a module")
+    mp.add_argument("module")
+    mp.add_argument("project", help="Project slug, folder name, or projects/-relative path")
+    mp.add_argument("--title")
+    mp.add_argument("--status", choices=["in-production", "shipped"])
+    mp.add_argument("--planned", action="store_true", help="Project folder does not exist yet")
+    mp.add_argument("--type", dest="video_type", choices=list(load_video_types()) + list(video_type_aliases()), help="Planned video type")
+    mp = msub.add_parser("show", help="Print one module, its series, and its standalone videos")
+    mp.add_argument("slug")
+    msub.add_parser("list", help="List all modules")
+    mp = msub.add_parser("validate", help="Validate one module, or all when no slug is given")
+    mp.add_argument("slug", nargs="?")
+
     p = sub.add_parser("series", help="Groups of projects: sequential parts or a themed collection")
     ssub = p.add_subparsers(dest="series_command", required=True)
-    sp = ssub.add_parser("new", help="Create series/<slug>/series.json")
+    sp = ssub.add_parser("new", help="Create projects/<module>/series-<slug>/series.json (or legacy series/<slug>/series.json)")
     sp.add_argument("slug")
+    sp.add_argument("--module", help="Owning module slug (creates projects/<module>/series-<slug>/series.json and registers it in module.json)")
     sp.add_argument("--kind", required=True, choices=["sequential", "collection"])
-    sp.add_argument("--category", help="Comma-separated subject categories (required)")
+    sp.add_argument("--category", help="Comma-separated subject categories (optional when --module is set)")
     sp.add_argument("--title")
+    sp.add_argument("--description")
     sp.add_argument("--style", help="Optional shared style id")
     sp = ssub.add_parser("add", help="Add a project to a series")
-    sp.add_argument("series")
+    sp.add_argument("series", help="Series slug (or <module>/<series>)")
     sp.add_argument("project", help="Project slug, folder name or projects/-relative path")
+    sp.add_argument("--module", help="Owning module slug (if series name is ambiguous)")
     sp.add_argument("--part", type=int, help="Part number (sequential; default: next free)")
     sp.add_argument("--title", help="Part title if different from the project's")
     sp.add_argument("--planned", action="store_true", help="Project folder does not exist yet")
     sp.add_argument("--type", dest="video_type", choices=list(load_video_types()) + list(video_type_aliases()), help="Planned video type, for a member with no project yet")
     sp = ssub.add_parser("show", help="Print one series and its members")
     sp.add_argument("slug")
+    sp.add_argument("--module", help="Owning module slug")
     ssub.add_parser("list", help="List all series")
     sp = ssub.add_parser("validate", help="Validate one series, or all when no slug is given")
     sp.add_argument("slug", nargs="?")
+    sp.add_argument("--module", help="Owning module slug")
 
     p = sub.add_parser("style", help="Style templates: choose one per video, check a video against it, see which are behind")
     stsub = p.add_subparsers(dest="style_command", required=True)
@@ -2812,7 +3299,7 @@ def main() -> int:
 
     args = parser.parse_args()
     handlers = {
-        "series": cmd_series, "style": cmd_style, "script": cmd_script, "direction": cmd_direction, "hook": cmd_hook, "words": cmd_words,
+        "module": cmd_module, "series": cmd_series, "style": cmd_style, "script": cmd_script, "direction": cmd_direction, "hook": cmd_hook, "words": cmd_words,
         "new": cmd_new, "sync": cmd_sync, "formats": cmd_formats, "validate": cmd_validate,
         "renders": cmd_renders, "upgrade": cmd_upgrade,
         "build": cmd_build, "captions": cmd_captions, "review": cmd_review, "status": cmd_status, "poster": cmd_poster,

@@ -14,7 +14,7 @@ Section 0 describes the general-purpose creative studio. Sections 1–7 describe
 
 ### 0.1 Lifecycle
 
-Each studio project lives in `projects/<category>/<slug>/` (`src/pipeline/projects.py` resolves both category-grouped and flat `projects/<slug>/` paths; per `.gitignore`, active `projects/`, `out/`, and `assets/audio/` are tracked in git while `projects/**/renders/history/`, `out/**/archive/`, `out/storytelling/`, `series/`, `prompts/`, `logs/`, and `reference/` caches remain gitignored) and is driven by `scripts/studio.py`. A stage that does not apply is switched off in `brief.json`; it is never skipped silently.
+Each studio project lives in `projects/<module>/series-<slug>/<project>/`, `projects/<module>/<project>/`, or `projects/<category>/<slug>/` (`src/pipeline/projects.py` resolves module+series, module-standalone, category-grouped, flat, and legacy versioned paths; per `.gitignore`, active `projects/`, `out/`, and `assets/audio/` are tracked in git while `projects/**/renders/history/`, `out/**/archive/`, `out/storytelling/`, legacy `series/`, `prompts/`, `logs/`, and `reference/` caches remain gitignored) and is driven by `scripts/studio.py`. A stage that does not apply is switched off in `brief.json`; it is never skipped silently.
 
 The stages fall into four phases. Each phase ends at a gate, and a later phase sends a problem back to the phase that owns it:
 
@@ -696,12 +696,12 @@ motion-graphics/
 │   ├── visual-engines.md              # HyperFrames, Three.js & Blender plate evaluation
 │   └── sessions/                      # Committed retrospective session summaries + INDEX.md (session-summary)
 │
-├── specs/                             # 35 files (29 machine-readable JSON schemas/registries + 6 Markdown guides)
+├── specs/                             # 36 files (30 machine-readable JSON schemas/registries + 6 Markdown guides)
 │   ├── brief-spec.json / video-spec.json / storyboard-spec.json / beatmap-spec.json
 │   ├── categories.json / video-types.json / format-presets.json / caption-presets.json
 │   ├── host-profiles.json / voice-presets.json / voicestudio-storytelling-presets.json
 │   ├── explanation-devices.json / shot-grammar.json / personalities.json / hook-formulas.json
-│   ├── visual-engines.json / visual-plan-spec.json / series-spec.json / research-spec.json
+│   ├── visual-engines.json / visual-plan-spec.json / module-spec.json / series-spec.json / research-spec.json
 │   └── fitness-*-spec.json / narrative-arcs.json / motion-vocabulary.json / qa-report-spec.json
 │
 ├── templates/                         # Production scaffolding templates
@@ -746,10 +746,16 @@ motion-graphics/
 │   ├── blender/                       # Headless Blender plate kit (mlab.py, run_plate.py, mythic3d/)
 │   ├── narration/ & scenes/           # Legacy narration/scene helpers
 │
-├── projects/                          # Film workspaces (grouped by category; active files tracked, renders/history/ gitignored)
-│   └── <category>/<slug>/             # brief, project, storyboard, poster.jpg, src/_studio/, audio/, qa/, renders/
+├── projects/                          # Modules, nested series, and film workspaces (active files tracked, renders/history/ gitignored)
+│   ├── <module>/                      # Optional module container with module.json (specs/module-spec.json)
+│   │   ├── module.json                # Declares series[] and standalone videos[] in this module
+│   │   ├── series-<slug>/             # Series container with series.json (specs/series-spec.json)
+│   │   │   ├── series.json            # Declares members[] (sequential or collection)
+│   │   │   └── <slug>/                # brief, project, storyboard, poster.jpg, src/_studio/, audio/, qa/, renders/
+│   │   └── <slug>/                    # Standalone module video project
+│   └── <category>/<slug>/             # Category-grouped video project (non-module categories)
 │
-├── series/                            # Sequential & collection series groupings (gitignored)
+├── series/                            # Legacy sequential & collection series groupings (gitignored)
 │
 ├── out/                               # Deliverables & catalogue (active outputs tracked; out/storytelling/ & out/**/archive/ gitignored)
 │   ├── catalogue.html                 # Interactive poster grid & editable Ideas workbook (build-catalogue.py)
@@ -887,12 +893,12 @@ All workspace files must strictly reside in their designated domain:
 2. **Agent Skills & Resources:** `.claude/skills/<skill-name>/` (`SKILL.md`, `references/`) and `.claude/agents/`.
 3. **Third-Party Dependencies:** Declared via `.venv/` or system package managers; vendoring requires explicit justification under `tools/` with verified upstream licence.
 4. **Reusable Motion Components:** `catalogue/data/recipes/`, `catalogue/data/effects/`, `catalogue/data/style-templates/`, `templates/`.
-5. **Generated Assets & Outputs:** active `projects/`, `out/`, and `assets/audio/` are tracked in git; `series/`, `logs/`, `reference/` caches, `out/storytelling/`, `out/**/archive/`, and `projects/**/renders/history/` remain gitignored.
+5. **Generated Assets & Outputs:** active `projects/` (including `module.json` and `series.json` manifests), `out/`, and `assets/audio/` are tracked in git; legacy `series/`, `logs/`, `reference/` caches, `out/storytelling/`, `out/**/archive/`, and `projects/**/renders/history/` remain gitignored.
 6. **Secrets & Credentials:** Environment variables only. Strictly zero secrets committed to source or catalogue.
 7. **Registry Metadata & Architecture:** `catalogue/`, `ARCHITECTURE.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`.
 
 ### 7.4 Automated Governance & Drift Audit CLI
-Run automated audits across all 7 governance gates: catalogue schemas and cross-references; registered files on disk (including style sheets, templates and runtime implementations); unregistered skills, scripts, shared specs, style systems and project templates; blocked dependencies; architecture references resolving to a real anchor; secret exposure; and studio project integrity (vendored runtime matches its lock, generated format files are current). Machine-local `.venv/` tools missing on a host are warnings, not drift.
+Run automated audits across all 8 governance gates: catalogue schemas and cross-references; registered files on disk (including style sheets, templates and runtime implementations); unregistered skills, scripts, shared specs, style systems and project templates; blocked dependencies; architecture references resolving to a real anchor; secret exposure; studio project integrity (vendored runtime matches its lock, generated format files are current); and module/series manifest integrity and drift detection (`projects/*/module.json`, `projects/*/series-*/series.json`, legacy `series/*/series.json`). Machine-local `.venv/` tools missing on a host are warnings, not drift.
 
 ```bash
 # Run standard governance audit:

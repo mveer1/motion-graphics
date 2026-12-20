@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Motion Lab is a portable motion graphics pipeline for Apple Silicon macOS (**8 GB** `apple-silicon-8gb` and **16 GB** `apple-silicon-16gb` baselines in `specs/host-profiles.json`). It produces narrated explainers and multi-format studio videos from `projects/<category>/<slug>/` folders (`src/pipeline/projects.py` resolves both category-grouped and flat paths; `projects/`, `series/`, `out/`, and `prompts/` are gitignored because git holds the tool only). `AGENTS.md` holds the hard production rules, and `ARCHITECTURE.md` section 0 is the design reference for the studio. Read those before changing a render, audio or QA path.
+Motion Lab is a portable motion graphics pipeline for Apple Silicon macOS (**8 GB** `apple-silicon-8gb` and **16 GB** `apple-silicon-16gb` baselines in `specs/host-profiles.json`). It produces narrated explainers and multi-format studio videos from `projects/<module>/series-<slug>/<project>/`, `projects/<module>/<project>/`, or `projects/<category>/<slug>/` folders (`src/pipeline/projects.py` resolves module+series, module-standalone, category-grouped, flat, and legacy versioned paths; per `.gitignore`, active `projects/`, `out/`, and `assets/audio/` are tracked while `projects/**/renders/history/`, `out/**/archive/`, `out/storytelling/`, legacy `series/`, `prompts/`, `logs/`, and `reference/` caches stay gitignored). `AGENTS.md` holds the hard production rules, and `ARCHITECTURE.md` section 0 is the design reference for the studio. Read those before changing a render, audio or QA path.
 
 Business context (goals, scale, subjects, non-goals): @docs/VISION.md  
 Learned production principles, owner rulings, and runtime safeguards (read before planning, scripting, voicing, composing, or reviewing any film): @docs/motion-graphics-principles.md and @docs/motion-graphics-technical-reference.md
@@ -72,12 +72,16 @@ python scripts/studio.py direction <slug>      # shot variety and repetition, ca
 python tests/test-direction.py                 # specs, schema enums, runtime dispatch, repetition detector, hook directions (pure Python)
 ```
 
-Categories and series. `specs/categories.json` lists the 9 subject categories (`technology`, `finance`, `science`, `history`, `mathematics`, `news`, `fitness`, `mythology`, `storytelling`). A brief takes one or more in `categories` (first is primary, and drives `projects/<category>/<slug>/` and `out/<category>/`), and `validate` warns when it has none. Style records may be tagged with `categories`; a style with none is general-purpose. A series (`series/<slug>/series.json`, `specs/series-spec.json`, gitignored) groups projects as `sequential` (numbered parts) or `collection` (unordered, same theme); the series owns membership:
+Modules, series, and categories. `specs/categories.json` lists the 9 subject categories (`technology`, `finance`, `science`, `history`, `mathematics`, `news`, `fitness`, `mythology`, `storytelling`). A brief takes one or more in `categories` (first is primary, and drives `projects/<category>/<slug>/` and `out/<category>/` when not inside a module), and `validate` warns when it has none. Style records may be tagged with `categories`; a style with none is general-purpose. A **module** (`projects/<module>/module.json`, `specs/module-spec.json`) is the top-level container grouping series (`projects/<module>/series-<slug>/series.json`, `specs/series-spec.json`) and standalone videos (`projects/<module>/<slug>/`). A series groups projects as `sequential` (numbered parts) or `collection` (unordered, same theme); the series owns membership, and legacy `series/<slug>/series.json` (gitignored) remains supported:
 
 ```bash
-python scripts/studio.py series new <slug> --kind sequential|collection --category history
-python scripts/studio.py series add <series> <project> [--part N] [--planned [--type short|mid|long]]
-python scripts/studio.py series show|list|validate [<series>]
+python scripts/studio.py module new <slug> --category fitness --title "Fitness"
+python scripts/studio.py module add-series|add-video <module> <slug> [--planned]
+python scripts/studio.py module show|list|validate [<module>]
+python scripts/studio.py series new <slug> --module <module> --kind sequential|collection [--category <c>]
+python scripts/studio.py series add <series> <project> [--module <module>] [--part N] [--planned [--type short|mid|long]]
+python scripts/studio.py series show|list|validate [<series>] [--module <module>]
+python scripts/studio.py new <slug> --template <t> --type short|mid|long [--module <mod> | --series <ser>]
 ```
 
 Style templates. A style template (`catalogue/data/style-templates/`, `docs/style-templates.md`) is the unit you pick per film and the unit you refine: nine records (`systems-blueprint`, `proof-canvas`, `data-ledger`, `chronicle`, `storybook`, `news-brief`, `science-atlas`, plus `body-lab` for `fitness` and `mythic-tale` for `mythology`). Each binds a style system and a design profile and adds scene grammar, measurable pacing rules, anti-patterns and a versioned revision log. `project.json` pins `style_template: {id, version}`; refine a template, bump its version, and `style check` lists every project that is behind. `validate` prints the same findings as warnings, never errors:
@@ -225,7 +229,7 @@ Specs for each file are in `specs/`, and project templates are in `templates/pro
 
 **Ideas backlog.** `docs/project-ideas.md` is the source of the catalogue's Ideas tab, an editable sheet (add, edit, delete, sort, search, paste rows from Excel, copy out for Excel) split into sheets by video length (`reel`, `long-reel`, `youtube`). Every idea carries a `[length]` tag, which the builder requires. The sheet keeps edits in the browser only: use its "Download .md" and save the file over `docs/project-ideas.md`, then rebuild with `python3 scripts/build-catalogue.py`. The download matches the file's own format byte for byte.
 
-**Output paths.** Projects live under `projects/<category>/<slug>/` (flat `projects/<slug>/` still resolves) and finished files go to `out/<category>/<slug>-<format>.mp4` (or `out/<slug>-<format>.mp4` if uncategorized). Per `.gitignore`, git holds the tool only: `projects/`, `series/`, `out/`, `prompts/`, `*.mp4`, `audio/`, and `.hyperframes/` stay out of git. Locally, `studio.py validate` and `workspace-governance.py` verify that generated `src/index.<format>.html` files match `src/index.html` and `project.json`.
+**Output paths.** Projects live under `projects/<module>/series-<slug>/<project>/`, `projects/<module>/<project>/`, or `projects/<category>/<slug>/` (flat `projects/<slug>/` still resolves) and finished files go to `out/<module_or_category>/<slug>-<format>.mp4` (or `out/<slug>-<format>.mp4` if uncategorized). Per `.gitignore`, active `projects/` (including `module.json` and `series.json`), `out/`, and `assets/audio/` are tracked, while `projects/**/renders/history/`, `out/**/archive/`, `out/storytelling/`, legacy `series/`, `prompts/`, `logs/`, and `reference/` caches stay out of git. Locally, `studio.py validate` and `workspace-governance.py` verify that generated `src/index.<format>.html` files match `src/index.html` and `project.json` and that module/series manifests match folders on disk.
 
 ## Conventions
 

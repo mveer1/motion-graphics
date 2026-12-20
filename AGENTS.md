@@ -21,7 +21,7 @@ Two tracks share one toolchain (details: `ARCHITECTURE.md` section 0):
 **Studio projects** (any deliverable: explainer, promo, kinetic type, recipe, title sequence; any project with `project.json`) run in four phases. Each phase ends at a gate. A later phase sends a problem back to the phase that owns it instead of patching around it.
 
 *Phase 1: brief and research.*
-1. `python scripts/studio.py new <slug> --template <id>` (templates: `python scripts/motion-catalogue.py list` or `templates/projects/`).
+1. `python scripts/studio.py new <slug> --template <id> --type short|mid|long [--module <mod> | --series <ser>]` (templates: `python scripts/motion-catalogue.py list` or `templates/projects/`). Projects under a module live at `projects/<module>/series-<slug>/<project>/` (declared in `series.json`, `specs/series-spec.json`) or standalone at `projects/<module>/<slug>/` (declared in `module.json`, `specs/module-spec.json`); validate with `studio.py module validate` and `studio.py series validate`.
 2. `brief.json` (Stage 0) records:
    - objective, audience, categories and platforms;
    - formats: only those asked for, default portrait;

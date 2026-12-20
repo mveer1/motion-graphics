@@ -26,7 +26,7 @@ from poster import POSTER, SIDECAR, all_films, find_film  # noqa: E402  (scripts
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "pipeline"))
-from projects import iter_project_roots  # noqa: E402
+from projects import iter_module_dirs, iter_project_roots, iter_series_dirs, project_module, project_series  # noqa: E402
 PROJECTS = ROOT / "projects"
 OUT = ROOT / "out"
 IDEAS = ROOT / "docs" / "project-ideas.md"
@@ -135,7 +135,33 @@ def read_version(folder):
     }
 
 
+def read_module_and_series_meta():
+    """Map project slug -> (module_slug, module_title, series_slug, series_title) from manifests."""
+    mod_titles = {}
+    mod_videos = {}
+    for mdir in iter_module_dirs(PROJECTS):
+        try:
+            mod = load_json(mdir / "module.json")
+        except (OSError, ValueError):
+            continue
+        mod_titles[mdir.name] = mod.get("title") or mdir.name
+        for v in mod.get("videos", []):
+            mod_videos[Path(v["project"]).name] = mdir.name
+    ser_info = {}
+    for sdir in iter_series_dirs(PROJECTS):
+        try:
+            ser = load_json(sdir / "series.json")
+        except (OSError, ValueError):
+            continue
+        mod_slug = ser.get("module") or (sdir.parent.name if sdir.parent.name in mod_titles else None)
+        entry = (mod_slug, mod_titles.get(mod_slug, mod_slug or ""), ser.get("slug") or sdir.name, ser.get("title") or sdir.name)
+        for m in ser.get("members", []):
+            ser_info[Path(m["project"]).name] = entry
+    return mod_titles, mod_videos, ser_info
+
+
 def read_projects():
+    mod_titles, mod_videos, ser_info = read_module_and_series_meta()
     records = []
     for folder in iter_project_roots(PROJECTS):
         slug = folder.name
@@ -152,21 +178,34 @@ def read_projects():
             continue
         latest = versions[-1]
         cats = latest["categories"] or FALLBACK_CATEGORIES.get(slug, [])
+        mod = project_module(folder, PROJECTS) or mod_videos.get(slug)
+        ser = project_series(folder, PROJECTS)
+        ser_title = None
+        if slug in ser_info:
+            info_mod, _info_mod_t, info_ser, info_ser_t = ser_info[slug]
+            mod = mod or info_mod
+            ser = ser or info_ser
+            ser_title = info_ser_t
+        mod_title = mod_titles.get(mod, mod) if mod else None
         records.append({
             "slug": slug,
             "latest": latest,
             "versions": versions,
             "archived": archived,
             "categories": cats,
-            "videos": find_videos(slug, cats),
+            "module": mod,
+            "module_title": mod_title,
+            "series": ser,
+            "series_title": ser_title,
+            "videos": find_videos(slug, cats, mod),
             "note": NOTES.get(slug, ""),
         })
     return records
 
 
-def find_videos(slug, cats=None):
-    """Delivered files in out/<cat>/ (or out/): <slug>-<format>.mp4, or <slug>/*.mp4 for versioned projects."""
-    roots = [OUT / c for c in (cats or [])] + [OUT]
+def find_videos(slug, cats=None, module=None):
+    """Delivered files in out/<module_or_cat>/ (or out/): <slug>-<format>.mp4, or <slug>/*.mp4 for versioned projects."""
+    roots = ([OUT / module] if module else []) + [OUT / c for c in (cats or [])] + [OUT]
     files = []
     seen = set()
     for base in roots:
@@ -266,8 +305,10 @@ def project_card(p, cat_by_id, type_by_id):
     vt, derived = p["type"], p["type_derived"]
     t = type_by_id[vt]
     prog = PROGRESS_BY_ID[v["progress"]]
-    qtext = e(f'{v["title"]} {p["slug"]} {v["objective"] or p["note"]}'.lower())
+    mod_label = " / ".join(x for x in [p.get("module_title"), p.get("series_title")] if x)
+    qtext = e(f'{v["title"]} {p["slug"]} {mod_label} {v["objective"] or p["note"]}'.lower())
     attrs = (f'data-cats="{" ".join(cats)}" data-types="{vt}" data-progress="{v["progress"]}{" rerender" if v["rerender"] else ""}" '
+             f'data-module="{e(p.get("module") or "")}" data-series="{e(p.get("series") or "")}" '
              f'data-q="{qtext}" data-title="{e(v["title"].lower())}" data-topic="{cat_order.get(cats[0], 99)}" '
              f'data-len="{round(v["film_sec"] or 0)}" data-prog="{prog_order[v["progress"]] * 2 + (1 if v["rerender"] else 0)}" '
              f'style="--c:{COLORS[cats[0]]}"')
@@ -287,6 +328,8 @@ def project_card(p, cat_by_id, type_by_id):
     review = f'<span class="score" title="Creative review passed, mean score {v["review_mean"]}">★ {v["review_mean"]:g}</span>' if v["review_mean"] else ""
     length = f'<span class="len">{runtime(v["film_sec"])}</span>' if v["film_sec"] else ""
     meta = [" · ".join(v["formats"])]
+    if mod_label:
+        meta.append(mod_label)
     meta_html = "".join(f"<span>{e(m)}</span>" for m in meta if m)
     tags = "".join(tag(cat_by_id, c, i == 0) for i, c in enumerate(cats))
     def short(label):
