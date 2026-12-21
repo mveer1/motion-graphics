@@ -1,0 +1,1163 @@
+{
+  "critic": "media-critic",
+  "status": "partial",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/series-gym-101/calf-training-ranked",
+    "title": "Calf Training Ranked",
+    "duration_seconds": 116.5,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "current",
+    "version_or_fingerprint": "3201cba4f1caac54dc5f9d2d048ca946aef9b6afac4a3836081f139903c798c2"
+  },
+  "verdict": {
+    "overall_status": "needs_substantial_work",
+    "release_recommendation": "revise_before_release",
+    "confidence": "medium",
+    "summary": "Separate domain scores for calf-training-ranked \u2014 Video: 65.0/100 (usable_with_revisions), Audio: 60.4/100 partial (49% weight, needs_substantial_work), Narration: 63.4/100 (usable_with_revisions). Verdict: needs_substantial_work (revise_before_release).",
+    "rationale": [
+      "Video: 65.0/100 (usable_with_revisions, 0 critical failure(s)).",
+      "Audio: 60.4/100 over 49/100 objective weight (partial; 0 critical failure(s)).",
+      "Narration: 63.4/100 (usable_with_revisions, 0 critical failure(s))."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 65.0,
+      "weighted_0_to_10": 6.5,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json",
+      "findings_count": 9,
+      "critical_failure_count": 0,
+      "summary": "Calf Training Ranked (65.0/100, usable_with_revisions) starts from an unusually strong visual concept: a continuous warm-paper 3D gym corridor with six live Tibis, fluid single-camera glides, a cobalt speed-streak whip-pan, tasteful ghosted wall numerals, a crisp gastrocnemius/soleus cutaway with taut vs wavy coral slack lines, and a live ankle-synced ROM gauge. It falls short of 'strong' because of heavy template-like UI chrome and fixable layout/3D glitches: boxed black-outlined white cards with formal 'EXERCISE 0X / 06' headers and protruding unclipped accent bars repeat across ~58% of runtime; dark opaque-feeling caption pills leave mid-fade ghosts and trigger 11 short-word flash warnings; 10.8 px tier pills and a dense 6-row end card with 11.5 px credits hurt mobile legibility; rank pills overlap character heads in s10 (plus 'dumbbell' in s3 and 'heel below the step' fading across the block in s4); and culling leaves orphan floor shadow blobs on nearly every station alongside a clipped donkey-raise dumbbell and a legless floating treadmill. Replacing the boxed cards with open editorial typography on the warm paper canvas, fixing the shadow-blob culling and label collisions, lightening captions, and enlarging small text will raise this film sharply.",
+      "not_assessed": [
+        "Narration script quality, hook wording, factual accuracy, and spoken pacing (owned by narration-critic).",
+        "Voice quality, pronunciation, loudness, music bed, SFX, and A/V mixing (owned by audio-critic).",
+        "Contiguous frame-by-frame motion strips for fine easing, overshoot, foot-sliding, or jump-rope clearance across full rep cycles.",
+        "Live playback test on a real mobile phone screen (phone-size legibility judged from 1280\u00d7720 frame pixel sizes).",
+        "Exercise-science accuracy and formal biomechanical sign-off (pending human gate G3)."
+      ]
+    },
+    "audio": {
+      "status": "partial",
+      "weighted_0_to_100": 60.4,
+      "weighted_0_to_10": 6.0,
+      "confidence": "medium",
+      "applicable_weight": 49,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json",
+      "findings_count": 7,
+      "critical_failure_count": 0,
+      "summary": "Partial audio review (60.4/100 across 49/100 applicable objective weight; needs_substantial_work; medium confidence; no perceptual listening available, so A1/A2/A3/A4/A7 are not_assessed). While final.mp4 is technically clean and hits -16.4 LUFS / -1.5 dBTP with consistent per-scene narration (-24.6 to -24.9 LUFS), two compounding pipeline bugs leave the mid-dense BGM far too hot and un-ducked: sinew_sound.py:183 omits ':level=disabled' on 'alimiter=limit=-6dB' (+6.00 dB unintended boost, +5.59 dB overshoot vs bed_under_voice_db=15.0; 0.6 LU pre-mux margin), and studio.py amix collapses nearly uncorrelated stereo BGM to mono hotter than mean(L,R), leaving BGM just 7.8 LU below narration integrated and only +3.93 dB SNR in the critical 1000-3400 Hz speech band. Secondary issues include brisk 203.0 WPM delivery (up to 219.1 WPM on s6) with uniform 1.2s scene gaps, 89 synthesized SFX including 11 swell rises and 6 rapid <80ms collisions, mono delivery/LRA 2.5 LU, a broken ROOT path in generate_bed_and_sfx.py:14, and low words.json alignment coverage (0.74-0.81) on number-heavy scenes.",
+      "not_assessed": [
+        "Perceptual waveform listening of renders/landscape/final.mp4 and isolated stems: read_file AudioOptions exposed text transcripts (part_0) rather than direct human-like acoustic perception, so no subjective timbre, distortion, naturalness, prosody, musical taste, or ear-judged masking claims are made.",
+        "A1 (Speech intelligibility and articulation, weight 14): not assessed directly in final.mp4; no final-mix ASR or perceptual listening was performed.",
+        "A2 (Pronunciation execution and terminology clarity, weight 10): phonetic naturalness and stress cannot be verified from ASR transcripts alone; s9 'inner-calf'/'intercalf' and s10 'and'/'in' divergences require listening.",
+        "A3 (Voice naturalness, consistency and artifact control, weight 10): synthetic timbre, phoneme joins, clicks, and breaths require direct listening.",
+        "A4 (Vocal expression, prosody and emphasis, weight 10): pitch contour, intonation, and expressive energy require direct listening.",
+        "A7 (Music suitability and emotional fit, weight 7): genre/instrumentation fit and mood fatigue require direct listening to menu-playful.wav.",
+        "Frame-level audio-visual sync (visual onset of animations, reps, and cards versus SFX/words) was not visually inspected; handed off to video-critic.",
+        "Narration teaching quality, factual accuracy, wording choices, and cognitive pacing were intentionally excluded (owned by narration-critic)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 63.4,
+      "weighted_0_to_10": 6.34,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json",
+      "findings_count": 10,
+      "critical_failure_count": 0,
+      "summary": "Usable with revisions (63.4/100, medium confidence, zero critical failures). Calf Training Ranked is brisk, agenda-free, plain-English, and disciplined on major do_not_claim bans (no activation percentages, injury/rehab advice, or untrialled-move fabrications). Its five major revision priorities are: (1) qualify Kinoshita 2023 in s3 by naming the outer-calf region and n=14 untrained scope rather than 'twelve percent growth'; (2) split and reconcile Larsen 2025 (n=23, extra volume) vs Goli 2026 (n=16, volume-load equated) in s9 with untrained-men scoping; (3) state 'near failure' and practical-guide flexibility (Schoenfeld 2017/2019) across s3-s6 rather than unexplained 1-rep variations; (4) introduce the 1-5 ranking rubric and Sinew editorial-judgement / trial-vs-mechanics disclosure before s3 and consistently across s4/s7/s8; and (5) unpack overloaded s9 with causal mechanisms for Upgrades 1 and 3 and clearer spacing (the film is 28.5 s below brief.json's 145 s target). Secondary polish fixes include renaming undefined 'strengthmaxxing', clarifying soleus growth standing vs seated, fixing s7's 'each bounce is light', and folding donkey raises + pause + stretch half-reps back into s10's spoken recap.",
+      "not_assessed": [
+        "Direct acoustic listening of renders/landscape/final.mp4 or audio/narration-full.wav (vocal delivery, timbre, pronunciation, articulation, audible pauses, speaking rate, BGM/SFX mix \u2014 owned by audio-critic).",
+        "Visual execution, camera motion, anatomical cutaway accuracy, animation clarity, caption styling, end-card dwell/readability, and sound-off usability (owned by video-critic).",
+        "Independent re-verification of primary PubMed/OpenStax full texts beyond the supplied research/dossier.json and research.json (including Kinoshita 2023 apparatus specifics and general daily cardio guidelines).",
+        "Predicted audience retention, click-through rate, virality, or platform algorithm performance."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-01",
+          "dimension": "V6",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 17.75,
+      "time_end_seconds": 85.9,
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All six station scenes (58% of runtime) lock onto the same black-outlined pure white rounded box (404\u00d7270 px) in the top-left corner with identical formal 'EXERCISE 0X / 06' monospace headers (duplicating the giant ghosted wall numerals), stacked tier/rx/evidence pills, and an unclipped left accent bar (rx=5) whose corners poke outside the rounded border (rx=22). Upgrade scenes in s9 reuse the same boxed card grammar.",
+      "impact": "Feels like a bolted-on slide-deck template sitting on top of an otherwise airy, sculptural 3D paper corridor; suppresses visual rhythm and weakens craft polish across the whole body.",
+      "recommendation": "Remove heavy black-stroked white boxes and formal 'EXERCISE 0X / 06' headers so typography breathes directly on the warm paper canvas (matching the cleaner s1/s2 aesthetic). Let the giant 3D wall numerals carry station count, streamline pills, and clip any accent rule inside a clipPath (or use a flush hairline).",
+      "likely_owner": "motion-graphics-designer / body-lab style template",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-02",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 24.04,
+      "time_end_seconds": 112.0,
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Multiple UI callouts collide directly with Tibi or key props: (1) in s10 (107.64 s), all six rank pills ('1 \u00b7 Epic' to '6 \u00b7 Okayish') sit over the figures' heads/torsos via rankTags[i].set(..., 0, 40) + dy:30, with '2 \u00b7 Strengthmaxxing' and '3 \u00b7 Strengthmaxxing' crowding station 3; (2) in s3 (24.04 s), the 'dumbbell' pill overlaps Tibi's ponytail/head; (3) in s4 (36.19 s), 'heel below the step' fades out low-contrast across the gray step block while the heel is already near-level/raised.",
+      "impact": "Obscures character silhouettes and heads in the film's climactic all-stations payoff (s10), clutters s3, and briefly contradicts the key stretch cue in s4.",
+      "recommendation": "In s10, position rank pills cleanly above the stars or below each station's floor pad and stagger/shorten 'Strengthmaxxing' labels for stations 2\u20133. In s3, move the equipment pills into open right-side space or stack cleanly past Tibi's silhouette. In s4, place the heel pin off the step geometry with a leader line and fade it out while the heel is actually below the step edge.",
+      "likely_owner": "visual-director / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-03",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 31.12,
+      "time_end_seconds": 103.7,
+      "scene_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Three recurring 3D prop/rendering flaws: (1) orphan oval floor shadow blobs float on empty floor far left (or right in s10_start) in nearly every station view because figs.forEach hides off-station rigs while stage.blob meshes stay permanently visible; (2) station 3 (donkey raise) embeds EQ.dumbbell(1.2) awkwardly into the shorts/lower-back region; (3) station 8's incline treadmill is a thin floating tilted slab with no base or legs touching the floor, and station 5/s7's side-profile jump rope appears stiff/hairpin-shaped.",
+      "impact": "Orphan shadows read as visible rendering glitches; the clipped back dumbbell and legless treadmill weaken equipment plausibility and visual trust.",
+      "recommendation": "Tie each station's floor shadow blob visibility to its figure's near(k) cull check (or disable culling for the 6 low-poly rigs). Replace the embedded dumbbell on station 3 with a flat plate/belt cleanly seated above the pelvis surface with zero clipping. Add a simple dark support wedge beneath station 6's treadmill belt and refine rope profile thickness/arc lighting.",
+      "likely_owner": "visual-director / fitness 3D scene authoring",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-01",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 111.925,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Two compounding bugs push BGM ~7-11 dB hotter than intended. First, .claude/skills/fitness/scripts/sinew_sound.py:183 runs 'alimiter=limit=-6dB' without ':level=disabled', adding an exact +6.00 dB automatic makeup boost (verified: -32.19 dB vs -38.19 dB RMS), causing bgm.wav to overshoot bed_under_voice_db=15.0 by +5.59 dB (-25.4 LUFS stereo vs -24.8 LUFS mono narration, 0.6 LU pre-mux margin; ~5.0 LU naively at volume=0.6). Second, bgm.wav is nearly uncorrelated stereo (L/R corr=0.032) and FFmpeg amix folds it to mono ~2.8-3.0 dB hotter than sinew_sound.py's mean(L,R) meter. Exact FFmpeg amix measurements show BGM at -42.1 LUFS vs narration -34.3 LUFS (7.8 LU integrated margin), broadband RMS SNR 8.08 dB, 300-3400 Hz SNR +5.47 dB, and 1000-3400 Hz consonant-band SNR only +3.93 dB, with zero ducking.",
+      "impact": "The mid-dense BGM (Earshot: lowmid -3.3 dB, mid -3.1 dB) competes directly with the 203 WPM voice across the entire film, creating serious masking and listener-fatigue risk \u2014 especially in lower-SNR scenes like s8 (10.5 dB broadband) and s4 (10.7 dB). Human ear check is required to confirm whether masking crosses into critical unintelligibility.",
+      "recommendation": "Change sinew_sound.py:183 to 'alimiter=limit=-6dB:level=disabled', measure stereo BGM loudness using BS.1770/ebur128 (not mean(L,R)), add speech-keyed sidechain ducking or lower studio.py BGM gain so post-mux 300-3400 Hz SNR lands at least 14-18 dB (integrated 15-20 LU below voice), and re-audit by ear.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-01",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 21.94,
+      "time_end_seconds": 25.27,
+      "scene_ids": [],
+      "section_ids": [
+        "s3"
+      ],
+      "beat_ids": [],
+      "observation": "Narration states 'One twelve-week study saw twelve percent growth' without naming the measured muscle region (lateral/outer gastrocnemius volume +12.4% vs medial +9.2% and whole triceps surae +5.6%) or the sample/population (n = 14 untrained adults, Kinoshita 2023).",
+      "impact": "Everyday gym-goers who already train calves can reasonably hear 'twelve percent growth' as expected whole-calf hypertrophy, materially overstating a small beginner-only study result.",
+      "recommendation": "Qualify region and sample briefly in speech, e.g., 'One small twelve-week study in untrained adults saw twelve percent outer-calf growth\u2014about six percent for the whole calf.'",
+      "likely_owner": "story-writer / technical-researcher",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-02",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 95.88,
+      "time_end_seconds": 100.17,
+      "scene_ids": [],
+      "section_ids": [
+        "s9"
+      ],
+      "beat_ids": [],
+      "observation": "Narration condenses Larsen 2025 (n = 23 untrained men, medial gastrocnemius thickness +9.6% vs +6.7% adding past-failure partials) and Goli 2026 (n = 16 untrained young men, gastrocnemius thickness ~8% both, volume-load equated in half the sets) into 'Studies show ten percent inner-calf growth versus seven, or matched growth in half the sets,' omitting sample/untrained scoping, study design differences, and the dossier's conflicting_evidence nuance (efficiency agreement, not clear extra size).",
+      "impact": "The 'or' framing obscures why one study showed more growth and the other showed equal growth, and omits that both tested small untrained male samples for 10 weeks\u2014overstating certainty for experienced or female lifters.",
+      "recommendation": "Split and reconcile the two results in one extra line: 'In two small ten-week studies on untrained men, adding stretch half-reps pushed inner-calf growth from roughly seven to ten percent\u2014or matched full sets when total work was equal, in half the sets (2-3 vs 4-6).'",
+      "likely_owner": "story-writer / technical-researcher",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-03",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.27,
+      "time_end_seconds": 65.5,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "beat_ids": [],
+      "observation": "Prescriptions shift across s3-s6 ('3-4 sets of 10-14', '3 sets of 10-14', '3 sets of 10-15', '3 sets of 12-16') without ever stating 'near failure' (the condition underpinning Schoenfeld 2017 / c9), without citing Schoenfeld 2017/2019 flexibility principles, and without framing these as practical starting guides rather than uniquely proven rules (dossier do_not_claim).",
+      "impact": "Viewers may stop sets well short of failure\u2014undermining the core hypertrophy stimulus\u2014or assume 10-15 vs 10-14 represents a scientifically proven difference.",
+      "recommendation": "Introduce one simple framing line before or on s3: 'As a starting guide, train close to failure\u2014roughly 3-4 sets of 10-16 reps twice a week works across loads; we split them cleanly across two days.' Then keep per-station notes concise.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-04",
+          "dimension": "N1",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 17.3,
+      "time_end_seconds": 85.9,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "beat_ids": [],
+      "observation": "Narration never explains the 1-5 rating scale (Okayish to Epic), never states the ratings are Sinew's editorial judgement (c8, do_not_claim, brief.json constraint), and only tags s5 ('donkey raise') as 'not directly lab-tested'\u2014omitting trial-vs-mechanics disclosures on s4, s7, and s8 despite brief.json requiring 'Every rating says what it rests on (trial or mechanics).'",
+      "impact": "Listeners may interpret star scores as measured scientific rankings rather than editorial judgement, and s5's disclaimer alone implies s4, s7, and s8 might be lab-tested.",
+      "recommendation": "Insert one concise 1-sentence bridge between s2 and s3 (e.g., 'Here are six moves ranked one, okayish, to five, epic\u2014our judgement based on stretch, load, and which ones have direct trials'), and add brief 'no direct trial' tags where absent (or group s4/s5 as mechanics-rated).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-05",
+          "dimension": "N10",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 86.35,
+      "time_end_seconds": 102.9,
+      "scene_ids": [],
+      "section_ids": [
+        "s9"
+      ],
+      "beat_ids": [],
+      "observation": "s9 packs 56 words (three upgrades, inline failure definition, and two distinct study outcomes) into 16.55 s with zero causal mechanism for Upgrade 1 ('pause low at the bottom instead of bouncing') and Upgrade 3 ('pair straight-leg raises with seated ones'), no worked pause duration, and no conceptual breathing room between Upgrade 2's studies and Upgrade 3.",
+      "impact": "Viewers receive three actionable tips too densely to retain and lack the 'why' needed to apply Upgrade 1 (kill elastic bounce / hold stretch) or interpret Upgrade 3 accurately.",
+      "recommendation": "Use part of the ~28.5 s headroom below brief.json's 145 s target to unpack s9 into clear beats: add 'for a one-second pause to stop bouncing off elastic recoil' to Upgrade 1, reconcile Larsen vs Goli clearly in Upgrade 2, and explain Upgrade 3 briefly (e.g., 'standing covers both, seated adds extra lower-calf focus without knee-bent fatigue').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-04",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 116.5,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Dark charcoal caption pills (rgba(27,29,41,0.86)) stamp heavily onto the light paper world across the entire film, show washed-out mid-opacity ghosts during cue fades (e.g. 40.0 s, 53.52 s, 54.6 s, 70.89 s, 98.3 s), and trigger 11 frame-review line_unread warnings (0.2 s single-word flashes). Separate text-scale issue: colored tier pills across all exercise cards and the end card use 10.8 px text ('4/5 \u00b7 STRENGTHMAXXING'), below comfortable phone-size readability.",
+      "impact": "Heavy dark boxes disrupt sinew-lab's warm light aesthetic; lingering ghost fades and 0.2 s flashes strain reading comfort; 10.8 px badges fail phone-size readability targets.",
+      "recommendation": "Adopt a lighter paper-compatible caption treatment (crisp dark ink with subtle warm translucent backdrop or clean borderless text with tighter crossfade/pop timing) and coalesce ultra-short caption cues. Increase tier label text from 10.8 px to >=15 px.",
+      "likely_owner": "caption-designer / motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-05",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 112.2,
+      "time_end_seconds": 116.5,
+      "scene_ids": [
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "End card packs 6 full-width bordered rows (5 columns each with protruding unclipped accent bars), a legend sentence, a 128-character 11.5 px monospace citation/credit line, and the Sinew logo lockup.",
+      "impact": "Reads like a dense spreadsheet table; the 10.8 px tier pills and 11.5 px citation line are cramped at 1280\u00d7720 and difficult to read on mobile.",
+      "recommendation": "Simplify to borderless editorial rows on the warm paper canvas, drop redundant tier-pill repetition alongside the 5 stars (or enlarge text), clip accent bars, and wrap/enlarge citations to >=13\u201314 px while keeping the clean >=4 s hold.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-06",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 22.0,
+      "time_end_seconds": 65.5,
+      "scene_ids": [
+        "s3",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Stacking a second black-bordered white trial card beneath the exercise card fills >72% of the left column height and squeezes the 'trial:' pill between two heavy boxes. On the seated chart (59.34 s), capsule end-caps over a 0\u201313 scale render +1.7% as a short red dot and +0.6% as a tiny vertical coral sliver. Standing and seated bars never appear side-by-side for direct visual payoff (though sharing max:13 is honest).",
+      "impact": "Left column feels top-to-bottom heavy, micro-bars visually lose bar affordance, and viewers must recall standing numbers from 35 s earlier.",
+      "recommendation": "Remove enclosing white box borders around charts, switch bar caps to small rx (2\u20133 px), and place subtle ghosted standing-leg reference ticks (+12.4% / +9.2%) behind the seated bars so the contrast lands in one glance.",
+      "likely_owner": "motion-graphics-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-07",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 107.64,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s4",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Tight-focus calf shots crop Tibi awkwardly across mid-chest, shoulders, or upper torso (open_00.5, s2_start, s4_mid, s9_mid) while leaving large empty wall/floor zones; s2_mid's anatomy cutaway occupies only ~20% of frame height; s10's diagonal corridor pullback leaves ~75% combined empty wall/floor around small distant figures.",
+      "impact": "Frames feel slightly under-committed\u2014neither clean portrait/full-body nor tight dramatic detail insert\u2014and reduce mobile visibility of the cutaway and final corridor overview.",
+      "recommendation": "Push closer on the leg cutaway (s2) and single-leg heel drop (s4/s9) so the knee-to-foot mechanism dominates the frame, and flatten/zoom the s10 corridor pullback so all six stations fill a wider horizontal band with larger readable silhouettes.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-02",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 111.925,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Overall speech rate is 203.0 WPM (365 words / 107.88s) with per-scene speeds 1.05-1.12 overriding project.json speed=1.1, peaking at 219.1 WPM (s6), 218.7 WPM (s7), and 216.9 WPM (s10). Every scene boundary inserts a uniform 1.17-1.25s silence (0.45s pause_sec plus Kokoro clip edge silence) versus 0.26-0.47s intra-scene pauses. Film ends at 116.5s vs brief.json target 145s (within 110-165s).",
+      "impact": "Rapid-fire delivery on prescription-heavy lines (sets, reps, weekly frequency) increases articulation crowding, while uniform 1.2s scene gaps sound stitched and mechanical compared with internal phrasing.",
+      "recommendation": "Lower Kokoro speed toward 0.95-1.02 (especially s6, s7, s10), trim redundant leading/trailing clip silence before assembly, and assign beat-appropriate inter-scene pauses (0.5-0.9s). Defer cognitive-load evaluation to narration-critic.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-03",
+          "dimension": "A9",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 4.58,
+      "time_end_seconds": 112.12,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All 89 SFX events are code-synthesized in sinew_sound.py rather than real recorded Foley. Schedule includes 11 filtered-noise 'swell' rises (0.9s each) across transitions/zooms and 6 rapid pairs <80ms apart: 4.58s (rep+tick, 0ms), 96.02s (tick+pop, 10ms), 43.81s (tick+rep, 16ms), 53.13s (rep+pop, 44ms), 22.07s (tick+rep, 52ms), 25.27s (stamp+rep, 52ms). s10 drops to -54.8 dB RMS with no cue between 105.8s and 112.12s.",
+      "impact": "Repeated synthesized swells risk sounding generic/whoosh-like across educational beats, and colliding transients muddy emphasis.",
+      "recommendation": "Enforce >=100-120ms debounce (suppress background 'rep' thuds when a stamp/pop/tick fires), prune swells to major scale transitions only, and consider real-sfx recorded micro-Foley.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-04",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 116.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "studio.py:1721 uses mono narration-full.wav as amix input 0, forcing nearly uncorrelated stereo bgm.wav (L/R corr=0.032) down to a mono 48 kHz AAC stream (171.8 kbps). Combined with hot un-ducked BGM, Earshot quiet-bin floor rises to -31.0 dBFS (vs narration -98.8 dBFS) and single-pass loudnorm produces LRA 2.5 LU.",
+      "impact": "Eliminates stereo music separation, shifts BGM balance +2.8-3.0 dB relative to the stem meter, and creates a flat, gap-filled dynamic profile.",
+      "recommendation": "Promote mono narration and SFX to centered stereo before amix so YouTube receives a proper stereo master (confirming mono downmix compatibility), then apply gentle ducking and two-pass loudnorm.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-05",
+          "dimension": "A11",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 111.925,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "generate_bed_and_sfx.py:14 sets ROOT=HERE.parents[3] (resolves to .../projects instead of repo root), crashing with FileNotFoundError on import. Separately, audio/words.json alignment coverage drops to s8=0.74, s4=0.78, s5=0.78, s7=0.81 with 25 tokens <50ms (e.g., 0.01s 'a', 'pair', 'Make'; 0.02s 'Six,', 'seven,'), largely due to spelled-number vs ASR-digit mismatches.",
+      "impact": "Blocks clean regeneration of fixed BGM/SFX stems and introduces micro-jitter risk in src/cues.js (generated from words.json) and word-timed captions.",
+      "recommendation": "Fix generate_bed_and_sfx.py:14 to HERE.parents[4], normalize numerals/hyphens prior to word alignment, and verify cues.js timing on s4/s5/s7/s8.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-06",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 36.335,
+      "time_end_seconds": 49.898,
+      "scene_ids": [],
+      "section_ids": [
+        "s4",
+        "s5"
+      ],
+      "beat_ids": [],
+      "observation": "The 4/5 hypertrophy tier label 'strength-maxing' / 'strengthmaxxing' is never defined in speech, implies maximal 1RM strength rather than muscle growth (hypertrophy), and gives no tie-breaker for why single-leg step raises (#2) rank above donkey raises (#3) at the same 4/5 score.",
+      "impact": "Everyday gym-goers may be confused by a 'strength' label in a size-growth ranking and wonder why #2 beats #3 if both score 4/5.",
+      "recommendation": "Rename the 4/5 tier to a growth-clear label (e.g., 'Strong' / 'Top-tier' / 'Gainz-ready' if staying playful) or briefly explain it in the rubric bridge; add one clause noting single-leg places ahead of donkey because it needs only a step and zero special setup.",
+      "likely_owner": "story-writer / creative-director",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-07",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 17.75,
+      "time_end_seconds": 65.5,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "beat_ids": [],
+      "observation": "Crowns the #1 winner ('5/5, epic') at ~25 s into a 116.5 s video and separates seated calf raises (s6) from standing (s3) by 23 s and two unrelated stations, forcing a stale 'in that trial' callback while omitting that soleus grew similarly in the standing leg (+2.1% vs +2.9%, p = 0.410).",
+      "impact": "Tension drops across s4-s8 after the main question is answered early, and viewers may wrongly conclude standing misses the soleus and seated is mandatory to grow it.",
+      "recommendation": "Either place seated immediately after standing to sharpen the direct trial comparison (or build bottom-up 1->5 to preserve curiosity), and clarify in s6: 'the deeper soleus grew in both legs, about two to three percent.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-08",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 14.28,
+      "time_end_seconds": 75.825,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s7"
+      ],
+      "beat_ids": [],
+      "observation": "Two conceptual-precision gaps: (1) s2 states 'Bend your knee, and that big upper muscle goes slack' without noting the soleus does not cross the knee and keeps working (plus minor coaching-metaphor note that 'slack' means shortened/less leveraged, not zero tension); (2) s7 says 'each bounce is light' for jumps/skipping and gives hop sets/reps before s10 explains hops belong in warmups.",
+      "impact": "Leaves the anatomy mental model half-built in s2 and mischaracterizes plyometric jumps as 'light' in force rather than brief in stretched tension, while temporarily framing hops as a growth prescription.",
+      "recommendation": "In s2 add 'while the soleus underneath still pulls.' In s7 replace 'each bounce is light' with 'each bounce is brief and springy\u2014little slow tension under load' and say 'save it for warmups: two to three short sets...'.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-09",
+          "dimension": "N12",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 103.35,
+      "time_end_seconds": 111.925,
+      "scene_ids": [],
+      "section_ids": [
+        "s10"
+      ],
+      "beat_ids": [],
+      "observation": "s10 summary names standing, step raises, seated, and hops, but omits donkey raises (#3, 4/5), Upgrade 1 (bottom pause), and Upgrade 2 (stretch half-reps, explicit in brief.json core_message), and defers all numeric prescriptions to 'Sets and reps are on screen.'",
+      "impact": "Listeners who aren't looking closely at the final card lose the core takeaway formula\u2014including stretch half-reps and the #3 option\u2014leaving only partial synthesis.",
+      "recommendation": "Update the wrap to: 'Anchor twice a week with standing, step, or donkey raises\u20143 to 4 sets near failure with a bottom pause and stretch half-reps\u2014add seated for the deeper layer, and save hops for warmups. Full card is on screen\u2014which move hits your next leg day?'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-08",
+          "dimension": "V8",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 66.3,
+      "time_end_seconds": 94.62,
+      "scene_ids": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Pastel numerals '4' and '5' peek behind the left-column white cards and translucent 'mechanics rating' pills (s7_mid, s8_start); station 3's dark gray box intrudes along the right edge in s9_mid (94.62 s); numeral '1' reads as a flat gray vertical bar behind Tibi during close push-ins (open_02.5, s1_mid, s2_mid).",
+      "impact": "Minor unintended background tangencies and edge intrusions that slightly reduce visual cleanliness.",
+      "recommendation": "Shift wall numeral placement/opacity slightly during close-ups or keep background numerals clear of left UI zones, and pull camera target slightly left/tighter in s9 to exclude station 3's monolith edge.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-09",
+          "dimension": "V4",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 17.75,
+      "time_end_seconds": 85.9,
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Despite smooth glides between stations, the camera framing settles into a similar side-profile medium shot at almost every station.",
+      "impact": "Predictable visual rhythm across six back-to-back exercise breakdowns.",
+      "recommendation": "Vary angle and shot size purposefully per move\u2014e.g. rear-3/4 angle on donkey raise to emphasize hip hinge and straight knees, slightly lower tracking angle on the incline walk, and a higher 3/4 view on seated calf raise.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-06",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 95.8,
+      "time_end_seconds": 105.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Whisper small.en in audio/words.json transcribed s9 'inner-calf' as 'intercalf' (while read_file transcript returned 'inner calf') and s10 'standing and step raises' as 'standing in step raises' (read_file returned 'and'). Homophones in s3 ('two'/'too') and s8 ('2'/'too') appear benign.",
+      "impact": "Unconfirmed risk that fast articulation blurs 'inner-calf' or 'and' for listeners; cannot confirm without ear review.",
+      "recommendation": "Listen to s9 (95-99s) and s10 (103-106s) in final.mp4; if slurred, slow slightly or clarify phrasing.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "low",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-07",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 45.5,
+      "time_end_seconds": 92.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "menu-playful.wav (48.0s) crossfade-loops 3x with 46.5s step, repeating identical 18.5 dB RMS jumps at 45.5-46.0s and 92.0-92.5s (-46.9 dB to -28.4 dB in 0.5s bins).",
+      "impact": "Mild loop-repetition predictability and sudden level bumps that are amplified while the bed sits too hot (F-01).",
+      "recommendation": "Re-evaluate seams after fixing F-01; consider a >=116s single-pass bed from assets/audio/bgm/catalog.json or gentle bed compression.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "NF-10",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 85.9,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s8"
+      ],
+      "beat_ids": [],
+      "observation": "Minor wording/sourcing polish items: s1 ('Most people do the wrong calf exercise first') is an unverified conversational premise whose implied culprit is never named; s2 ('two muscles') omits the minor plantaris; s3 ('machines work too') and s8 ('twenty to forty minutes of daily cardio') are ungrounded generalizations relative to dossier.json; and s5 ('weight on your back') gives no practical loading option.",
+      "impact": "Low standalone impact, but tightening these lines makes the script strictly faithful to its dossier and more practically usable.",
+      "recommendation": "Tweak lightly when revising: e.g., s1 'Starting calves seated? You might be skipping the move that builds the most size' (only if targeting seated-first); s2 'two main muscles'; s8 label 20-40 min explicitly as general cardio habit rather than hypertrophy science; s5 note a donkey machine or weighted vest/belt.",
+      "likely_owner": "story-writer / technical-researcher",
+      "root_cause_category": "narration",
+      "confidence": "medium",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Distinctive continuous 3D gym corridor concept with color-coded ghosted station numerals ('1'\u2013'6') gives ranked exercises strong spatial memory.",
+      "evidence": "Warm-paper 3D corridor with radial floor grids and soft translucent wall numerals (e.g., emerald '4' at 01:01.9 and 59.34 s, gold '5' at 70.89 s) cleanly anchors each exercise.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Fluid single-camera transitions and directional speed-streak whip-pan eliminate jarring cuts between stations.",
+      "evidence": "Crane pullback (00:03.6), mid-glide station handoff (01:16.5), energetic cobalt speed-streak whip back to station 2 (s9_start_t086.70.jpg), and full-corridor pullback (s10_mid_t107.64.jpg).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clear anatomy cutaway and white-cased cobalt/coral muscle tension lines explain straight-knee tension vs bent-knee slack visually without clutter.",
+      "evidence": "s2_mid_t011.55.jpg clearly shows the exposed gastrocnemius/tendon with crisp origin pin; s3_mid_t024.04.jpg shows a taut cobalt line; s6_mid_t059.34.jpg and 01:01.9 show a wavy coral slack line.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Remarkably consistent per-scene narration loudness and clean isolated voice stem.",
+      "evidence": "All 10 scene clips fall within -24.6 to -24.9 LUFS (0.3 LU spread, LRA 0.8-1.6 LU, TP -4.5 to -7.2 dBFS), 0 clipped samples, Earshot noise floor -98.8 dBFS.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Delivered final.mp4 meets integrated loudness, true-peak headroom, duration-match, and signal-integrity specs.",
+      "evidence": "FFmpeg ebur128: -16.4 LUFS (target -16 +/- 2 LU), -1.5 dBTP, 0 NaN/Inf, flat_factor 0.0, DC offset 0.000009, 0 silences <=-45 dB (>=0.25s), exact 116.500s A/V match.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "SFX integrated level is well-restrained and closes cleanly with the sonic-logo tail.",
+      "evidence": "Post-amix SFX measures -49.7 LUFS (15.4 LU below narration -34.3 LUFS, inside Motion Lab's 12-18 dB convention). Spark chime peaks in 113.0-113.5s (-17.0 dB RMS) after speech ends, followed by a clean 1.5s fade-out ending below -35 dB from 116.174s.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Crisp, agenda-free opening hook that earns attention immediately without wasting time on a contents readout.",
+      "evidence": "'Most people do the wrong calf exercise first. So which move actually builds real size?' opens directly on a relatable gym question.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "All three technical terms (gastrocnemius, soleus, failure) are defined immediately in plain everyday English.",
+      "evidence": "'big upper muscle you see, starting above your knee' (s2), 'deeper underneath sits the soleus, starting below it' (s2), and 'meaning you can't push one more full rep' (s9).",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong compliance with core do_not_claim safety and hype guardrails.",
+      "evidence": "Zero activation percentages spoken, zero injury/pain/tendon-rehab claims, none of the untrialled moves (donkey, jumps, walking) claimed as lab-tested, and s5 explicitly states 'though not directly lab-tested.'",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "detail": "Audio review is partial (49/100 weight assessed); read_file AudioOptions provided ASR transcripts rather than human-equivalent perceptual monitor listening.",
+      "impact": "Purely perceptual dimensions (timbre, naturalness, prosody, masking under speech) remain unverified until a live listening pass."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/video-review.json",
+        "notes": "Schema-validated independent video-critic subagent report."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "partial",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/audio-review.json",
+        "notes": "Schema-validated independent audio-critic subagent report."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/calf-training-ranked/qa/media-review/narration-review.json",
+        "notes": "Schema-validated independent narration-critic subagent report."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/series-gym-101/calf-training-ranked/renders/landscape/final.mp4",
+      "/tmp/gym101-critic/calf-training-ranked/contact-sheet.jpg",
+      "/tmp/gym101-critic/calf-training-ranked/metrics.json",
+      "projects/fitness/series-gym-101/calf-training-ranked/src/narration.json",
+      "projects/fitness/series-gym-101/calf-training-ranked/audio/timeline.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Three independent first-pass specialist subagent waves (video-critic, audio-critic, narration-critic) validated against JSON Schemas and reconciled without averaging domain scores."
+  },
+  "not_assessed": [
+    "A1 (Speech intelligibility and articulation, weight 14): not assessed directly in final.mp4; no final-mix ASR or perceptual listening was performed.",
+    "A2 (Pronunciation execution and terminology clarity, weight 10): phonetic naturalness and stress cannot be verified from ASR transcripts alone; s9 'inner-calf'/'intercalf' and s10 'and'/'in' divergences require listening.",
+    "A3 (Voice naturalness, consistency and artifact control, weight 10): synthetic timbre, phoneme joins, clicks, and breaths require direct listening.",
+    "A4 (Vocal expression, prosody and emphasis, weight 10): pitch contour, intonation, and expressive energy require direct listening.",
+    "A7 (Music suitability and emotional fit, weight 7): genre/instrumentation fit and mood fatigue require direct listening to menu-playful.wav.",
+    "Contiguous frame-by-frame motion strips for fine easing, overshoot, foot-sliding, or jump-rope clearance across full rep cycles.",
+    "Direct acoustic listening of renders/landscape/final.mp4 or audio/narration-full.wav (vocal delivery, timbre, pronunciation, articulation, audible pauses, speaking rate, BGM/SFX mix \u2014 owned by audio-critic).",
+    "Exercise-science accuracy and formal biomechanical sign-off (pending human gate G3).",
+    "Frame-level audio-visual sync (visual onset of animations, reps, and cards versus SFX/words) was not visually inspected; handed off to video-critic.",
+    "Independent re-verification of primary PubMed/OpenStax full texts beyond the supplied research/dossier.json and research.json (including Kinoshita 2023 apparatus specifics and general daily cardio guidelines).",
+    "Live playback test on a real mobile phone screen (phone-size legibility judged from 1280\u00d7720 frame pixel sizes).",
+    "Narration script quality, hook wording, factual accuracy, and spoken pacing (owned by narration-critic).",
+    "Narration teaching quality, factual accuracy, wording choices, and cognitive pacing were intentionally excluded (owned by narration-critic).",
+    "Perceptual waveform listening of renders/landscape/final.mp4 and isolated stems: read_file AudioOptions exposed text transcripts (part_0) rather than direct human-like acoustic perception, so no subjective timbre, distortion, naturalness, prosody, musical taste, or ear-judged masking claims are made.",
+    "Predicted audience retention, click-through rate, virality, or platform algorithm performance.",
+    "Visual execution, camera motion, anatomical cutaway accuracy, animation clarity, caption styling, end-card dwell/readability, and sound-off usability (owned by video-critic).",
+    "Voice quality, pronunciation, loudness, music bed, SFX, and A/V mixing (owned by audio-critic)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P1",
+      "action": "Remove heavy black-stroked white boxes and formal 'EXERCISE 0X / 06' headers so typography breathes directly on the warm paper canvas (matching the cleaner s1/s2 aesthetic). Let the giant 3D wall numerals carry station count, streamline pills, and clip any accent rule inside a clipPath (or use a flush hairline).",
+      "owner": "motion-graphics-designer / body-lab style template",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-001 (video major)."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002"
+      ],
+      "priority": "P1",
+      "action": "In s10, position rank pills cleanly above the stars or below each station's floor pad and stagger/shorten 'Strengthmaxxing' labels for stations 2\u20133. In s3, move the equipment pills into open right-side space or stack cleanly past Tibi's silhouette. In s4, place the heel pin off the step geometry with a leader line and fade it out while the heel is actually below the step edge.",
+      "owner": "visual-director / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-002 (video major)."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-003"
+      ],
+      "priority": "P1",
+      "action": "Tie each station's floor shadow blob visibility to its figure's near(k) cull check (or disable culling for the 6 low-poly rigs). Replace the embedded dumbbell on station 3 with a flat plate/belt cleanly seated above the pelvis surface with zero clipping. Add a simple dark support wedge beneath station 6's treadmill belt and refine rope profile thickness/arc lighting.",
+      "owner": "visual-director / fitness 3D scene authoring",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-003 (video major)."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-004"
+      ],
+      "priority": "P1",
+      "action": "Change sinew_sound.py:183 to 'alimiter=limit=-6dB:level=disabled', measure stereo BGM loudness using BS.1770/ebur128 (not mean(L,R)), add speech-keyed sidechain ducking or lower studio.py BGM gain so post-mux 300-3400 Hz SNR lands at least 14-18 dB (integrated 15-20 LU below voice), and re-audit by ear.",
+      "owner": "audio-pipeline",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-004 (audio major)."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "Qualify region and sample briefly in speech, e.g., 'One small twelve-week study in untrained adults saw twelve percent outer-calf growth\u2014about six percent for the whole calf.'",
+      "owner": "story-writer / technical-researcher",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-005 (narration major)."
+    },
+    {
+      "order": 6,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P1",
+      "action": "Split and reconcile the two results in one extra line: 'In two small ten-week studies on untrained men, adding stretch half-reps pushed inner-calf growth from roughly seven to ten percent\u2014or matched full sets when total work was equal, in half the sets (2-3 vs 4-6).'",
+      "owner": "story-writer / technical-researcher",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-006 (narration major)."
+    },
+    {
+      "order": 7,
+      "finding_ids": [
+        "MC-010"
+      ],
+      "priority": "P2",
+      "action": "Adopt a lighter paper-compatible caption treatment (crisp dark ink with subtle warm translucent backdrop or clean borderless text with tighter crossfade/pop timing) and coalesce ultra-short caption cues. Increase tier label text from 10.8 px to >=15 px.",
+      "owner": "caption-designer / motion-graphics-designer",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-010 (video moderate)."
+    },
+    {
+      "order": 8,
+      "finding_ids": [
+        "MC-011"
+      ],
+      "priority": "P2",
+      "action": "Simplify to borderless editorial rows on the warm paper canvas, drop redundant tier-pill repetition alongside the 5 stars (or enlarge text), clip accent bars, and wrap/enlarge citations to >=13\u201314 px while keeping the clean >=4 s hold.",
+      "owner": "motion-graphics-designer",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-011 (video moderate)."
+    },
+    {
+      "order": 9,
+      "finding_ids": [
+        "MC-012"
+      ],
+      "priority": "P2",
+      "action": "Remove enclosing white box borders around charts, switch bar caps to small rx (2\u20133 px), and place subtle ghosted standing-leg reference ticks (+12.4% / +9.2%) behind the seated bars so the contrast lands in one glance.",
+      "owner": "motion-graphics-designer",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-012 (video moderate)."
+    },
+    {
+      "order": 10,
+      "finding_ids": [
+        "MC-013"
+      ],
+      "priority": "P2",
+      "action": "Push closer on the leg cutaway (s2) and single-leg heel drop (s4/s9) so the knee-to-foot mechanism dominates the frame, and flatten/zoom the s10 corridor pullback so all six stations fill a wider horizontal band with larger readable silhouettes.",
+      "owner": "visual-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-013 (video moderate)."
+    },
+    {
+      "order": 11,
+      "finding_ids": [
+        "MC-014"
+      ],
+      "priority": "P2",
+      "action": "Lower Kokoro speed toward 0.95-1.02 (especially s6, s7, s10), trim redundant leading/trailing clip silence before assembly, and assign beat-appropriate inter-scene pauses (0.5-0.9s). Defer cognitive-load evaluation to narration-critic.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-014 (audio moderate)."
+    },
+    {
+      "order": 12,
+      "finding_ids": [
+        "MC-015"
+      ],
+      "priority": "P2",
+      "action": "Enforce >=100-120ms debounce (suppress background 'rep' thuds when a stamp/pop/tick fires), prune swells to major scale transitions only, and consider real-sfx recorded micro-Foley.",
+      "owner": "real-sfx",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-015 (audio moderate)."
+    }
+  ]
+}

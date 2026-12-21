@@ -1,0 +1,1184 @@
+{
+  "critic": "media-critic",
+  "status": "partial",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/series-gym-101/hamstrings-training-guide",
+    "title": "How Hamstrings Workouts Actually Work",
+    "duration_seconds": 154.3,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "stale",
+    "version_or_fingerprint": "3ec051fc93d6e3021eacf5da02a012217e7580a382a9b0230b14e6dc57635607"
+  },
+  "verdict": {
+    "overall_status": "needs_substantial_work",
+    "release_recommendation": "revise_before_release",
+    "confidence": "low",
+    "summary": "Separate domain scores for hamstrings-training-guide \u2014 Video: 50.8/100 (needs_substantial_work), Audio: 54.9/100 partial (35% weight, needs_substantial_work), Narration: 70.8/100 (usable_with_revisions). Verdict: needs_substantial_work (revise_before_release).",
+    "rationale": [
+      "Video: 50.8/100 (needs_substantial_work, 0 critical failure(s)).",
+      "Audio: 54.9/100 over 35/100 objective weight (partial; 0 critical failure(s)).",
+      "Narration: 70.8/100 (usable_with_revisions, 0 critical failure(s))."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 50.8,
+      "weighted_0_to_10": 5.08,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json",
+      "findings_count": 10,
+      "critical_failure_count": 0,
+      "summary": "Scored 50.8/100 (needs_substantial_work; no critical_failures, 5 major / 3 moderate / 2 polish findings). The film earns strong marks for cohesive Sinew Lab art direction (V8: 4/5), a clean live-motion corridor hook and closing wide reveal, and glitch-free rendering. However, major visual flaws hold it back: opaque dark shorts obscure ~70% of the posterior thigh and all glutes in a hamstrings explainer (blocking s2's two-joint and short-head anatomy lesson), s2\u2013s6 stamp one identical template and camera recipe across 75% of the runtime with zero diagrams/MRI charts/close-ups, three pins anchor generically to the hip/waistband out of sync with rep poses, centered dark captions overlap Tibi's feet across s1\u2013s5 (and fade to ~2.77:1 contrast), all body/citation SVG text sits below the 22.3 px floor with several WCAG contrast failures and clinical shorthand, and s7 flattens the corridor under a 94%-opaque text slide ending in a 2.6 s freeze (150.4\u2013153.0s).",
+      "not_assessed": [
+        "Audio track, voice quality, pronunciation, BGM loudness/selection, SFX placement, and A/V sync (owned by audio-critic).",
+        "Spoken script quality, hook wording, teaching order, factual accuracy, and conceptual pacing (owned by narration-critic and human fitness gate).",
+        "Frame-by-frame contiguous 30 fps scrubbing for sub-second easing/micro-jitter outside the 28 sampled timestamps and 16-tile contact sheet.",
+        "Physical playback testing on a small smartphone screen (mobile legibility was inferred from 1280x720 pixel font sizes vs --fs-floor).",
+        "Automated rig numeric checks (rig3d-check.js / anatomy3d-check.js) and human exercise-science sign-off."
+      ]
+    },
+    "audio": {
+      "status": "partial",
+      "weighted_0_to_100": 54.9,
+      "weighted_0_to_10": 5.5,
+      "confidence": "low",
+      "applicable_weight": 35,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json",
+      "findings_count": 9,
+      "critical_failure_count": 0,
+      "summary": "PARTIAL OBJECTIVE AUDIO REVIEW (54.9/100 over 35/100 applicable weight, 5.5/10, confidence: low, overall_status: needs_substantial_work; no confirmed critical failure; direct perceptual listening unavailable). While technical loudness, true-peak headroom (-17.1 LUFS ebur128 / -14.1 LUFS earshot dual-mono, -1.4 dBTP, 0 clipping), inter-scene narration consistency (0.6 LU spread), A/V stream duration (154.300 s), and zero-whoosh SFX cue coverage (61/61) are clean, the delivered mix fails three concrete engineering checks: (1) BGM sits ~13.7 LU integrated / 15.8 dB active-speech RMS below narration (~6-11 dB louder than brief.json's 22-25 dB MGL-011 target) with zero ducking and direct midband overlap (-3.0 dB mid, -3.3 dB lowmid); (2) audio/bgm.wav (01:15) and final.mp4 (01:43) are stale relative to audio/generate_bed_and_sfx.py (13:13, bed_under_voice_db=22.0); and (3) scripts/studio.py's amix dropout_transition=2 + loudnorm triggers a +5.87 dB outro BGM surge (150.3-152.75 s) while collapsing wide stereo BGM (L/R corr 0.0313) to mono. Additional moderate/polish issues: Kokoro 0.9.4 fallback used (VoiceStudio unreachable, requires user notice), two-engine ASR ambiguity in s6 ('miss direct' -> 'misdirect', 'flexed' -> 'flex'), relatively hot SFX gated RMS/peaks (~7.6 dB below narration gated RMS), brisk s1 hook (181.2 WPM), mechanical ~1.45 s inter-scene gaps, and clamped s6 word timings in words.json. Human perceptual listening is required before final release to assess A1-A4, A7, and A9.",
+      "not_assessed": [
+        "Direct perceptual listening to renders/landscape/final.mp4 and audio stems: read_file with AudioOptions provided auto-generated text transcripts only (for s1.wav, s2.wav, s6.wav, s7.wav), not raw audible waveforms. Consequently listening-dependent dimensions A1, A2, A3, A4, A7, and A9 are marked not_assessed.",
+        "A1: Perceptual speech intelligibility, sibilance, mouth clicks, breath noise, and perceived masking under BGM.",
+        "A2: Human-ear verification of pronunciation, stress, and consonant clarity for 'biceps femoris', 'Romanian deadlift', 'miss direct', 'flexed', 'half-trained?', and 'Meta-analyses'.",
+        "A3: Synthetic voice naturalness, robotic artifacts, phoneme joins, and edit-boundary clicks/glitches.",
+        "A4: Vocal expressiveness, intonation, emphasis, and emotional energy.",
+        "A7: Musical suitability of 'menu-playful' ('Menu Background Music' by Sunsai) relative to 'calm confidence' / 'evidence-graded' tone and listener fatigue over 3.2 loop repeats.",
+        "A9: Timbral quality, physicality, and perceptual restraint/annoyance of numpy-synthesized SFX (28 rep thuds, 17 ticks, 11 pops, 4 stamps, 1 spark).",
+        "A11: Frame-level audio-to-visual synchronization (e.g., whether rep thuds match 3D Tibi's visible concentric starts); handed off to video-critic.",
+        "Perceptual delivery-rate judgement (whether 181.2 WPM in s1 or 165.0 WPM overall sounds rushed) and cognitive/conceptual pacing (handed off to narration-critic).",
+        "audio/s3.wav, audio/s4.wav, and audio/s5.wav were not inspected via read_file AudioOptions (only via DSP measurements, audio/narration-full.wav, and audio/words.json)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 70.8,
+      "weighted_0_to_10": 7.08,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json",
+      "findings_count": 8,
+      "critical_failure_count": 0,
+      "summary": "Usable with revisions (70.8/100, medium confidence, 0 critical failures). 'How Hamstrings Workouts Actually Work' has a crisp, honest squat-day hook, clean seven-scene structure, strong mid-video re-hooks (s5, s6), disciplined compliance with core do_not_claim bans (zero EMG percentages, explicit anti-isolation line, zero injury-prevention claims), and practical NSCA-aligned form cues. The three highest-impact script revisions are: (1) F1 [major, N11] scoping s4's 'peaked in the Romanian deadlift' line to the four tested exercises (with GHR tie) and explicitly distinguishing single-session EMG activity from long-term hypertrophy; (2) F2 [major, N5] adding the missing causal sentence in s3 explaining *why* simultaneous hip+knee bending limits hamstring demand (total length stays roughly unchanged); and (3) F3 [major, N7] unpacking s7's dense 10.3s programming burst (hard sets, stretched ROM, concrete reps-in-reserve anchor, and naming RDL vs conventional deadlift). Secondary fixes cover plain-language jargon consistency (F4), noting lying leg curls remain effective / home-access nuance (F5), bringing back the 'two-joint cable' analogy (F6), two minor precision edits ('heads' vs 'muscles', 'research reviews' vs 'meta-analyses', F7), and back-syncing storyboard.json drift (F8).",
+      "not_assessed": [
+        "Direct audible listening/re-transcription of final.mp4 to confirm every spoken word matches captions/hamstrings-training-guide.vtt (delegated to audio-critic; spoken_content_verified=false).",
+        "Vocal quality, naturalness, emotion, articulation, audible pronunciation (e.g., 'biceps femoris'), speaking speed feel, breath/pause execution, music, SFX, and loudness mix (owned by audio-critic).",
+        "Visual execution, 3D kinematics, muscle glow accuracy, camera work, on-screen text legibility/dwell time, and visual-to-speech alignment (owned by video-critic).",
+        "Independent external literature search beyond the project's pre-verified research/dossier.json records (not requested).",
+        "Predicted audience retention, click-through rate, or platform algorithm performance."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-001",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 10.05,
+      "time_end_seconds": 126.28,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Opaque dark athletic shorts on both male and female 3D Tibi rigs obscure ~70% of the posterior thigh and all of the glutes across s2, s4, s5, and s6. Hero hamstring activation highlights appear only as small coral stubs just behind the knee and dark bruise-like bleed through black fabric, with no anatomical cutaway or distinct visual separation between the 3 biarticular muscles and the knee-only biceps femoris short head in s2 (borders critical for a hamstrings-anatomy explainer).",
+      "impact": "Viewers cannot actually see the hamstrings crossing the hip joint, cannot distinguish the 3 biarticular heads from the short head, and lose the core anatomical payoff of the entire film.",
+      "recommendation": "Use a dedicated anatomical mode from fitness-anatomy (translucent/ghosted skin or cutaway window, or unoccluded hamstring-colored muscle overlay without dark shorts covering the posterior thigh) in s2 and posterior-view beats, and visually separate the 3 biarticular bellies from the knee-only short head with distinct color/path highlights.",
+      "likely_owner": "fitness-anatomy / 3D rig (src/studio/kits/fitness/) + scene visual direction",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-002",
+          "dimension": "V6",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 10.05,
+      "time_end_seconds": 126.28,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "For ~116 seconds (75% of the video), s2\u2013s6 repeat the exact same template: left vertical bar + kicker + 2-line title + 3 dot bullets + citation, right single 3D Tibi with identical 4-beat camera recipe (side -> drift -> rear 3/4 -> side) at dist 2200\u20132600, one horizontal pill pin, and bottom caption box. No close-ups, split comparisons, MRI/EMG charts, rep HUDs, or joint-angle arcs appear.",
+      "impact": "Creates strong visual monotony and template fatigue across a 2.5-minute explainer; key evidence claims (squat vs RDL joint mechanics, seated vs lying MRI hypertrophy, volume/ROM/effort) remain text-only instead of visually demonstrated.",
+      "recommendation": "Break the template per narrative job: add a true posterior-thigh close-up/cutaway in s2, a side-by-side squat-vs-RDL hip/knee joint-angle comparison (FX.angle + split view) in s3/s4, a clean borderless seated-vs-lying MRI growth visual in s6, and reuse FX.hud / FX.trail where tempo or bar path is discussed.",
+      "likely_owner": "creative-director / composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-003",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 39.26,
+      "time_end_seconds": 99.15,
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Three callout pins are anchored to Tibi's hip/waistband regardless of what they name, and un-synced exercise looping puts Tibi in contradictory poses: 'Quads & glutes lead \u00b7 hams assist' (40.01s) points to the side waistband; 'Soft knees \u00b7 bar close to thighs' (62.53s, 72.3s) points to the hip while Tibi stands nearly upright at 62.53s with the near barbell plate hiding her thighs/knees; 'Bar over midfoot \u00b7 tall lockout' (87.4s, 91.6s) points to the hip while Tibi is bent over mid-floor-pull.",
+      "impact": "Misdirects viewer attention away from the actual joint, bar path, or lockout pose being taught and makes the pins look auto-stamped rather than biomechanically precise.",
+      "recommendation": "Anchor each pin to the exact bone/prop it describes (e.g., knee + bar line for RDL, midfoot plumb line for deadlift, anterior quad for squat) and phase-sync rep timing via exercises3d phase controls so the figure actually hits the stretched hinge or tall lockout when that cue fires.",
+      "likely_owner": "composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-004",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 91.6,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The centered dark caption pill (bottom: 58px) directly overlaps Tibi's white shoes, ankles, and occasionally the lower barbell plate across s1\u2013s5 frames (0.5s, 2.5s, 4.8s, 14.5s, 20.11s, 24.1s, 30.98s, 40.01s, 62.53s, 66.0s, 72.3s, 76.0s, 87.4s, 91.6s). In s1\u2013s5 mid-fade transitions, the dark pill turns translucent grey (~2.77:1 white text, ~1.70:1 highlight) over bright floor and shoes.",
+      "impact": "Obscures ground contact/foot positioning (especially relevant for deadlift 'over midfoot' and squat stance) and drops caption contrast sharply during fade transitions while adding heavy visual clutter to a light theme.",
+      "recommendation": "Raise the camera target ty (or move the figure slightly higher and right, e.g., shifting bottom clearance ~110\u2013130 px), or shift the landscape caption lane cleanly under the left text column / use a dedicated light-theme borderless caption treatment with snappier opacity ramps.",
+      "likely_owner": "caption-designer / composition author (src/index.html, specs/caption-presets.json)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-005",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 10.05,
+      "time_end_seconds": 153.9,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All SVG overlay text except headlines falls below studio-base.css --fs-floor (22.3 px): cues 20 px, subtitles 15.5 px, kickers 15 px, blueprint tags/disclaimer 14 px, station citations 13 px, blueprint citation 12 px, corridor tags 18 px, pins 19 px. WCAG contrast also fails on GOLD on paper (2.65:1), EMERALD on paper (2.92:1), white on GOLD pill (2.93:1), white on EMERALD pill (3.24:1), and CORAL small text (3.51:1). On-screen cues also include unexplained shorthand/notations ('>', '=', 'n=20', 'EMG', 'MRI RCT', 'NSCA 4e', 'ROM').",
+      "impact": "Small low-contrast kickers, subtitles, pills, and citations become hard to read on mobile YouTube playback, and formal clinical shorthand adds friction for everyday gym-goers.",
+      "recommendation": "Enforce >= 22 px for all primary cues/subtitles/pins (raising citations to a crisp readable floor or clean condensed footer >= 16\u201318 px in dark ink), darken accent text tokens to >= 4.5:1 against #F6F3EC (and use dark ink on gold or deeper gold/emerald fills >= 4.5:1), and replace '>', '=', 'n=20', 'EMG', 'MRI RCT', and 'ROM' with plain-language phrasing or visual comparisons.",
+      "likely_owner": "style system (sinew-lab.css) + composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-01",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Delivered BGM is ~6-11 dB louder relative to speech than brief.json's explicit '~22-25 dB below speech post-mux (MGL-011)' requirement. Pre-mux stems are -34.6 LUFS (stereo bgm) vs -27.4 LUFS (mono narration) = 7.2 LU raw ebur128 delta (10.1 LU on equal-power mono basis; 10.2 LU via earshot). Direct least-squares fit inside final.mp4 (residual -29 to -33.8 dB) shows BGM sits ~-13.7 LU integrated, -15.8 dB during active speech frames (65.3% of film), -13.35 to -15.01 dB across 15 s windows, and only -9.7 dB at BGM p90 vs narration p50, with zero speech-aware ducking.",
+      "impact": "Directly violates the project's low-BGM constraint and elevates background energy under narration across the entire 150.3 s voice track, increasing listener fatigue and masking risk (pending perceptual confirmation).",
+      "recommendation": "Rebuild audio/bgm.wav using bed_under_voice_db=22.0 (or slightly lower, ~23-24 dB if accounting for studio.py mono downmix and loudnorm) so post-mux BGM measures 22-25 dB below active speech, and consider light sidechain ducking (e.g., 3-4 dB dip under speech) in scripts/studio.py.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-02",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/generate_bed_and_sfx.py (mtime Dec 20 13:13) is ~11.5-12 hours newer than audio/bgm.wav (Dec 20 01:15) and renders/landscape/final.mp4 (Dec 20 01:43). The script specifies bed_under_voice_db=22.0 (~-47.04 dB target mono RMS, '~26.4 dB below speech post-mux'), whereas the built bgm.wav measures -40.45 dB gated mono RMS (15.4 dB below narration gated RMS -25.04 dB) \u2014 ~6.6 dB hotter than the script would produce.",
+      "impact": "The delivered MP4 does not reflect the repository's updated low-BGM code; anyone reading the script or brief believes the render obeys MGL-011 when the exported file does not.",
+      "recommendation": "Re-run audio/generate_bed_and_sfx.py (after checking the exact mono/stereo RMS convention in sinew_sound.py) and re-mux renders/landscape/final.mp4 without re-rendering visuals.mp4, then re-verify post-mux delta.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-03",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 150.3,
+      "time_end_seconds": 152.75,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Once narration ends at 150.3 s, (final - bgm) ramps smoothly from +6.92 dB (150.00-150.25 s) to +12.79 dB (152.25-152.75 s) \u2014 a +5.87 dB surge peaking at -22.6 dB RMS (151.50-151.75 s) right before the 152.8-154.3 s fade-out. This matches scripts/studio.py line 1721 using amix=inputs=3:duration=longest:dropout_transition=2 (default normalize=1 re-normalizes 3->2 inputs by +3.52 dB) compounded by single-pass loudnorm raising gain during the quiet tail.",
+      "impact": "Creates an unintended post-narration volume swell over the closing 2.5 seconds (overlapping the 150.4-153.0 s visual hold noted in metrics.json) instead of a steady low bed tapering out.",
+      "recommendation": "In scripts/studio.py, set normalize=0 on amix (with explicit pre-mix gains) and drop dropout_transition gain ramping; verify the outro bed stays level before fade-out using a 2-pass linear loudnorm or fixed post-mix gain.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F1",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 61.97,
+      "time_end_seconds": 70.41,
+      "scene_ids": [],
+      "section_ids": [
+        "s4"
+      ],
+      "beat_ids": [],
+      "observation": "In s4, the script states 'Lab studies found hamstring activity peaked in the Romanian deadlift \u2014 outpacing the lower back while taking the quads out of the driver's seat,' omitting three qualifiers from research/dossier.json: (a) McAllister 2014 (n=12 men) found EMG maximized in BOTH the RDL and the glute-ham raise among four hamstring exercises tested; (b) acute surface EMG measures single-session electrical activity, not proven long-term muscle growth; (c) Lee 2018 (n=21 men) showed lower rectus femoris/glute-max demand and knee/ankle moments specifically compared to the conventional deadlift (which is not introduced until s5).",
+      "impact": "Overstates universality of the RDL finding and blurs the film's central evidence distinction between acute EMG activity (s3\u2013s5) and longitudinal MRI hypertrophy (s6), weakening trust with evidence-minded viewers and risking violating the spirit of dossier.json's conflicting_evidence warning.",
+      "recommendation": "Scope the sentence to the tested comparison and distinguish acute EMG from hypertrophy. Example replacement: 'In small lab studies measuring single-session muscle activity, the Romanian deadlift matched the top hamstring reading\u2014ahead of the lower back, with less quad share than a deadlift from the floor\u2014though activity alone doesn't prove more growth.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F2",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 33.23,
+      "time_end_seconds": 48.63,
+      "scene_ids": [],
+      "section_ids": [
+        "s3"
+      ],
+      "beat_ids": [],
+      "observation": "s3 states that hips and knees bend and straighten together during a squat, then jumps straight to 'your quads and glutes carry the main load. Your hamstrings stay secondary helpers,' without explaining why simultaneous bending limits hamstring demand (the two-joint length-tension tradeoff: hip flexion lengthens the biarticular hamstrings while knee flexion shortens them, leaving overall length relatively unchanged).",
+      "impact": "Viewers hear two adjacent facts without the causal 'why,' missing the core biomechanics insight that connects s2's two-joint anatomy directly to s3's squat limitation, s4's soft-knee hinge, and s6's flexed-hip curl.",
+      "recommendation": "Insert one concise causal sentence right after 'straighten together on the way up' and optionally revive the 'two-joint cable' analogy from research.json. Example: 'Because those three muscles cross both joints, bending the hip lengthens them while bending the knee shortens them\u2014so their total length barely changes, leaving quads and glutes to drive the lift.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F3",
+          "dimension": "N7",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 126.73,
+      "time_end_seconds": 150.3,
+      "scene_ids": [],
+      "section_ids": [
+        "s7"
+      ],
+      "beat_ids": [],
+      "observation": "s7 introduces three brand-new training-science concepts\u2014weekly hard sets, full stretched range of motion, and stopping close to failure\u2014inside a 10.26s window (135.13\u2013145.39s) of the outro, without defining 'hard sets' or giving a concrete anchor for 'close to failure' (e.g., 1\u20133 clean reps in reserve), and without naming either hinge lift (RDL or conventional deadlift) in speech.",
+      "impact": "Cognitive overload hits right when the viewer expects simple synthesis and closure. Beginners leave knowing they should do 'weekly hard sets close to failure' without knowing what counts as a hard set, how close to failure to stop, or which hinge lift to pick on leg day.",
+      "recommendation": "Trim or unpack the programming levers into concrete, plain-English action and explicitly name the two hinge options (mirroring storyboard.json's on-screen text). Example: 'Keep squats for quads and glutes. Each week, pick one hip hinge\u2014Romanian deadlift for hamstring focus, or conventional deadlift for heavy floor strength\u2014plus seated leg curls. Take each working set through a full stretch and stop one to three clean reps shy of failure; more hard sets like those drive growth over time.' (Also tighten the 'meta-analyses' attribution since Kassiano 2023 is a systematic review without pooled meta-analysis.)",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-006",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 99.95,
+      "time_end_seconds": 120.5,
+      "scene_ids": [
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In the seated leg curl scene, Tibi's elbows jut backward and hands pass behind/inside the seat frame rail; the cam disc floats on a thin lever without a cable or weight stack; the rear orbit camera (az=132 at 120.5s) puts the opaque dark chair backrest directly between the camera and Tibi's hamstrings; and the emerald pin pill crosses right over the backrest.",
+      "impact": "Weakens physical plausibility of the machine rig and wastes the rear-orbit beat on the back of a flat dark chair instead of showing active knee flexion.",
+      "recommendation": "Fix Tibi's hand grip onto side handles outside the seat rail, add minimal weight-stack/cable geometry or clean mechanical anchor, keep s6's camera on the open side/front-three-quarter angle (az 55\u201395\u00b0) with an optional translucent seat/thigh-pad view, and move curlPin clear of the chair backrest.",
+      "likely_owner": "fitness 3D rig (src/studio/kits/fitness/exercises3d.js) + src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-007",
+          "dimension": "V3",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 132.85,
+      "time_end_seconds": 154.3,
+      "scene_ids": [
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "s7 covers the 4-station corridor with a 94%-opaque cream rectangle (endBg) for ~21 s, leaving faint muddy silhouettes directly behind the blueprint copy and citation footer. After speech ends at 150.3s, the only animation is bp drifting -8 px over ~21 s (~0.38 px/s), triggering FFmpeg's freeze detector at 150.4\u2013153.0s (2.6 s).",
+      "impact": "Abruptly flattens the strongest spatial visual right after the 130.2s wide reveal and produces an unresponsive, visibly frozen outro tail.",
+      "recommendation": "Keep the live 4-station corridor visibly framed (e.g., upper half or cleanly masked solid cream panel with zero muddy ghost overlap) and animate concrete blueprint icons/mini-diagrams (weekly set tally, stretched-ROM arc, RIR meter) with a clean subtle resolve motion through the tail (and align timeline duration to 154.3s to eliminate timeline_past_end).",
+      "likely_owner": "composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-008",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 50.2,
+      "time_end_seconds": 99.95,
+      "scene_ids": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Adjacent corridor station figures/plates visibly peek through the far left edge of the frame at s4_start (50.2s), s5_start (76.0s), and s6_start (99.95s) because T3.bind keeps stations visible within 1300 z-units of camera tz even when not in a wide shot.",
+      "impact": "Produces distracting stray grey/blue fragments drifting behind the left-column wash during scene entries.",
+      "recommendation": "Fade or cull non-active stations when not in a wide corridor pullback (e.g., tighter z-threshold or per-station opacity window during close station shots).",
+      "likely_owner": "composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-04",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/bgm.wav is wide stereo (48 kHz, L/R correlation 0.0313), but final.mp4 delivers mono (1 ch, 48 kHz, 191.8 kbps AAC) because FFmpeg amix inherits the mono layout of its first input (narration-full.wav, 24 kHz mono). Additionally, continuous BGM lifts earshot's measured noise floor from -77.2 dBFS (narration) to -36.1 dBFS (final mix).",
+      "impact": "Collapsing nearly uncorrelated stereo music to mono discards stereo width and risks comb-filtering or instrumental balance shifts; delivering 192 kbps mono wastes bitrate headroom compared to stereo.",
+      "recommendation": "Preserve stereo output in scripts/studio.py (e.g., center-pan mono narration and SFX via pan=stereo|c0=c0|c1=c0 or aformat=channel_layouts=stereo before amix) and check mono fold-down compatibility after rebuilding BGM.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-05",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "earshot measure shows bgm.wav concentrates almost all energy in lowmid (-3.3 dB) and mid (-3.0 dB), with presence at -35.7 dB and bandwidth 6450 Hz, directly overlapping narration-full.wav (lowmid -3.0 dB, mid -10.8 dB, brightness 1637 Hz) with no EQ pocket or speech-triggered ducking.",
+      "impact": "Even after lowering overall BGM volume, midband concentration increases objective spectral masking pressure against vocal fundamentals and lower formants.",
+      "recommendation": "Apply a gentle static EQ dip (e.g., -3 to -4 dB wide bell around 400 Hz-2.5 kHz) and/or sidechain ducking on the music bed, or audition a sparser bed from assets/audio/bgm/quiet/.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-06",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 104.78,
+      "time_end_seconds": 110.6,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Two independent transcribers \u2014 Whisper small.en (audio/words.json, s6 coverage 0.92) and read_file AudioOptions on audio/s6.wav \u2014 both rendered 'miss direct loading' (104.78 s) as 'misdirect loading' and 'hips flexed stretches' (110.38 s) as 'hips flex stretches'. Whisper also heard 'half-drained?' for 'half-trained?' (s1, 2.25 s) and 'Med analyses' for 'Meta-analyses' (s7, 135.12 s), though read_file transcribed s1/s7 accurately.",
+      "impact": "'Misdirect loading' flips the literal meaning of the sentence in s6 if listeners hear the merged boundary the same way both ASR engines did; 'flex' loses the past-participle /t/. Direct perceptual listening has not yet confirmed whether the audio sounds ambiguous to humans.",
+      "recommendation": "Audition s6 at 104-112 s (plus s1 2.0-3.3 s and s7 134.8-136.0 s) by ear; if 'miss direct' runs together, add a micro-pause/prosody break or reword in narration (routed through story-writer), e.g., 'skip direct loading', and check phonetic articulation on 'flexed'.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-07",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/timeline.json records fallback_used=true (intended_provider='voicestudio', engine='voicestudio:mlx-audio:kokoro') because http://127.0.0.1:3900 failed with '[Errno 1] Operation not permitted'. Audio was synthesized via local kokoro 0.9.4 (hexgrad/Kokoro-82M, am_michael, 24 kHz, prosody='raw').",
+      "impact": "Bypasses any VoiceStudio preprocessing/glossary/cleanup features and requires a mandatory user-facing fallback notice per AGENTS.md and voice-director.",
+      "recommendation": "Ensure the user receives the fallback disclosure; for final release, re-run TTS through VoiceStudio when reachable (outside sandbox restriction) or formally accept local Kokoro 0.9.4 after human listening sign-off.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-08",
+          "dimension": "A9",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.1,
+      "time_end_seconds": 145.365,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "61 numpy-synthesized micro-SFX events measure -40.0 LUFS ebur128 (-37.0 earshot), -16.0 dBTP, and -31.19 dB gated RMS. With studio.py volume=0.85 (-1.41 dB) and fitted mix gain cs=2.90-3.12 (+9.24 to +9.89 dB), SFX gated RMS sits only ~7.6 dB below narration gated RMS (-25.04 dB) vs the 12-18 dB Motion Lab guideline, and tick peaks (-15.9 dBFS pre-mux) project near -6.4 dBFS post-mux (~5 dB below -1.4 dBTP final peak). SFX are code-synthesized rather than real-sfx recordings.",
+      "impact": "Short ticks and stamps may poke sharply above speech (or sound toy-like over 28 repeated rep thuds), though short duration lowers perceived loudness vs peak. Perceptual listening is needed to confirm annoyance or restraint.",
+      "recommendation": "Audition ticks/stamps/reps in final.mp4; reduce sfx volume (e.g., studio.py volume=0.5 or lower sfx_peak in sinew_sound.py from 0.16 to ~0.08-0.10) to sit 12-18 dB below voice, and consider real-sfx recordings for key cues if synthetic timbre feels thin.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F4",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 19.39,
+      "time_end_seconds": 119.36,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "beat_ids": [],
+      "observation": "Several anatomical and lifting terms are introduced without plain-language gloss or consistent naming despite brief.json targeting 'jargon-free hamstring biomechanics': 'short head of the biceps femoris' lacks a spatial cue (outer back of thigh), 'hip hinge' is used in s2 before explanation in s4, 'lower back' (s4) switches to 'spinal erectors' (s5) without linking them, 'lockout' / 'brace hard' / 'midfoot' (s5) are unglossed, 'hips flexed' (s6) replaces the plain 'bend' phrasing used in s2\u2013s3, and 'whole-hamstring volume' (s6) means 3D muscle size rather than training volume.",
+      "impact": "Everyday gym-goers, runners, and home trainers may misread 'hips flexed' as tensing the hips rather than bending them to sit, confuse 'muscle volume' with weekly sets, or lose fluency on unexplained lifting shorthand.",
+      "recommendation": "Standardize on plain, consistent words: gloss the short head briefly ('a smaller knee-only muscle on the outer back of your thigh'), link 'spinal erectors\u2014the muscles running up your lower back,' say 'sitting with your hips bent' instead of 'hips flexed,' say 'whole-hamstring size' instead of 'volume,' and briefly gloss 'brace hard' ('take a breath and stiffen your trunk') and 'lockout' ('standing tall').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F5",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 113.49,
+      "time_end_seconds": 126.28,
+      "scene_ids": [],
+      "section_ids": [
+        "s6"
+      ],
+      "beat_ids": [],
+      "observation": "s6 reports that 'In a twelve-week MRI trial, seated curls grew more whole-hamstring volume than lying curls' and then gives seated machine cues only, omitting dossier.json's nuance that lying leg curls still produced meaningful hamstring growth (Maeo 2021 is a single n=20 trial) and giving no alternative for the home trainers named in brief.json who lack a seated leg curl machine.",
+      "impact": "Listeners may falsely conclude lying leg curls are ineffective or have no actionable knee-flexion option outside a commercial gym.",
+      "recommendation": "Add one short qualifying clause immediately after the MRI finding: 'Lying curls still build muscle if that's the machine you have\u2014the big lesson is loading knee flexion through a full stretch.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F6",
+          "dimension": "N6",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 10.05,
+      "time_end_seconds": 30.18,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s3"
+      ],
+      "beat_ids": [],
+      "observation": "The 'two-joint cable' mental model designed in research.json never appears in the spoken narration, leaving s2 (5 concepts in 20.1s) purely abstract before jumping straight into the anti-isolation rule and hinge+curl prescription.",
+      "impact": "Misses the single most intuitive physical image for unifying the whole episode (squat moves both ends together; hinge pulls from the top; seated curl bends from the bottom).",
+      "recommendation": "Replace 'Look under the hood' with the concrete cable/strap metaphor: 'Picture a strap spanning the back of your thigh from hip to knee' and callback to it in s3, s4, and s6. Save the explicit 'pair one hip hinge with one knee curl' payoff until after s3 so viewers discover *why* first.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F7",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 11.83,
+      "time_end_seconds": 141.42,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s7"
+      ],
+      "beat_ids": [],
+      "observation": "Two minor technical-precision slips against research/dossier.json: (1) s2 calls the group 'four hamstring muscles' (OpenStax 11.6 defines three hamstring muscles\u2014biceps femoris, semitendinosus, semimembranosus\u2014with biceps femoris split into long and short heads, i.e., four bellies/heads); (2) s7 says 'Meta-analyses show weekly hard sets drive muscle growth, and full stretched range of motion pays off,' slightly lumping Kassiano 2023 (systematic review without pooled meta-analysis) under 'meta-analyses.'",
+      "impact": "Low risk to everyday listeners, but pedantic/clinical reviewers will spot both inaccuracies in a science-forward fitness series.",
+      "recommendation": "Change s2 to 'Three of the four hamstring heads cross both your hip and your knee' (or 'three hamstring muscles\u2014with the biceps femoris split into two heads'), and change s7 to 'Research reviews show weekly hard sets drive muscle growth, and full stretched range of motion pays off.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-009",
+          "dimension": "V5",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 9.4,
+      "time_end_seconds": 30.6,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Camera travels Station 01 (s1) -> forward to Station 02 (s2 anatomy) -> backward to Station 01 (s3 squat) -> forward to Station 02 (s4 RDL), and briefly drops all labels at 9.8s before s2 enters.",
+      "impact": "Minor spatial backtracking interrupts the otherwise clean 01 -> 02 -> 03 -> 04 corridor progression.",
+      "recommendation": "Either perform s2 anatomy on Station 01 (or a dedicated center anatomical turntable ahead of Station 01) so the corridor proceeds monotonically 01 -> 02 -> 03 -> 04, and keep station identity gently bridged during the dive into s2.",
+      "likely_owner": "story-writer / composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-010",
+          "dimension": "V12",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 6.8,
+      "time_end_seconds": 154.3,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "qa/frame-review/report.json reports 1 timeline_past_end warning (timeline 154.80s vs data-duration 154.3s) and 13 line_unread warnings for 0.2s caption words (e.g., 6.8s, 7.2s, 10.6s, 36.4s, 50.2s, 130.0s, 147.8s). Also, giant wall numerals ('01'\u2013'04' at 0.22 alpha) measure 1.20\u20131.36:1 contrast against the wall.",
+      "impact": "Very brief caption flashes reduce reading comfort, 0.5 s tail motion is clipped, and background wall numerals read slightly washed out rather than crisply architectural.",
+      "recommendation": "Trim the final tween to end within 154.3s, group ultra-short single-word caption cues into natural phrases (>= 0.4s), and lift wall numeral opacity modestly (e.g., 0.30\u20130.36) if intended as visible spatial signage.",
+      "likely_owner": "caption-designer / composition author (src/index.html, captions.js)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-09",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Scene s1 hook speaks at 181.2 WPM (speed 1.08) vs 165.0 WPM overall (s5 is 153.2 WPM). All 6 inter-scene gaps fall tightly between 1.37 and 1.48 s (baked 0.36-0.42 s head + 0.54-0.65 s tail silence + 0.45 s pause.wav). In audio/words.json, s6 has 0.92 coverage and an out-of-bounds ASR final timestamp (27.8 s > 26.675 s clip, clamping lead/trail to 0.000 s), and 5 aligned words (s1 'to', s2 'single', s3 'As'/'\u2014', s7 'one') have <=0.01 s duration.",
+      "impact": "Uniform ~1.45 s breaks can feel metronomic across chapter turns, 181.2 WPM in the opening hook risks feeling brisk on first listen, and clamped s6 word timings degrade caption accuracy at the end of s6.",
+      "recommendation": "Trim uniform clip head/tail silence so pause durations vary intentionally by boundary weight (e.g., 0.5-0.9 s), check s1 pacing at speed 1.03-1.05 by ear, and clamp/re-align s6 word timings in audio/words.json if captions drift visually.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-027",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "F8",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "beat_ids": [],
+      "observation": "Process/source-of-truth drift: delivered src/narration.json (which matches captions/hamstrings-training-guide.vtt and audio/timeline.json verbatim) differs in wording from storyboard.json across all seven scenes\u2014for example, s1's hook was rewritten and s6 dropped the word 'biarticular' (actually improving jargon clarity). Additionally, audio/words.json's per-clip SHA-256 values did not match the raw bytes of audio/s1.wav\u2013s7.wav on disk.",
+      "impact": "Does not degrade viewer comprehension directly (in fact, delivered s1 and s6 read cleaner than storyboard.json), but breaks traceability between approved phase-2 story review (qa/story-review.json) and rendered wording.",
+      "recommendation": "Back-sync final approved wording into storyboard.json (or note the revision pass in qa/story-review.json) and verify why audio/words.json clip hashes differ from audio/s*.wav.",
+      "likely_owner": "studio-orchestrator",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Cohesive, bright Sinew Lab art direction and clean warm-paper typography system across the entire film with zero dark-theme drift or mixed 2D/3D Tibi.",
+      "evidence": "contact-sheet.jpg and all 28 sampled 1280x720 frames maintain unified #F6F3EC paper, #EDE6D6 corridor wall, floor grid halos, cobalt Tibi, and Outfit/Inter/JetBrains Mono hierarchy.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong spatial hook and corridor payoff: frame 0 launches immediately in live squat motion, and wide corridor pull-backs frame all four stations clearly with color-coded tags.",
+      "evidence": "open_00.5_t000.50.jpg -> open_02.5_t002.50.jpg -> t6.5.jpg -> t9.8.jpg and closing wide shot t130.2.jpg cleanly orient all four exercises in one connected space.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean, legible anterior-quad and lower-back erector spinae highlighting on visible skin surfaces, plus smooth, glitch-free WebGL/H.264 rendering with zero black gaps.",
+      "evidence": "open_02.5_t002.50.jpg and s3_mid_t040.01.jpg clearly show quad engagement in back squats; t14.5.jpg, t24.1.jpg, t66.0.jpg, and t91.6.jpg show crisp erector spinae stripes. metrics.json reports black_intervals: [] and frame-review reports 0 errors / 0 console errors.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean container metadata and exact A/V duration synchronization",
+      "evidence": "Single AAC audio stream at 48 kHz / 191818 bps; both video and audio report start_time 0.000000 s and duration 154.300000 s.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Delivered loudness and true-peak headroom meet project.json targets with zero clipping",
+      "evidence": "ffmpeg ebur128: -17.1 LUFS (target -16 +/- 2 LUFS), -1.4 dBTP, LRA 2.6 LU; earshot: -14.1 LUFS (dual-mono convention). 0 clipped samples and DC offset 0.00001 across narration, bgm, and sfx stems.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Highly consistent inter-scene narration level and ultra-clean voice stem floor",
+      "evidence": "Per-scene loudness spans -27.1 to -27.7 LUFS (0.6 LU spread) and RMS -27.55 to -27.99 dB (0.44 dB spread); earshot noise floor on narration-full.wav is -77.2 dBFS.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Crisp, audience-relevant opening hook and honest two-job promise resolved neatly at the end.",
+      "evidence": "'Are heavy squats leaving your hamstrings half-trained? If you only squat on leg day, you could be missing one of the two jobs your hamstrings are built to do.' Directly echoes in s7 ('Train both joints, control the stretch, and build the whole back of your legs').",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong compliance with major fitness do_not_claim guardrails and anti-hype discipline.",
+      "evidence": "Zero EMG activation percentages, explicit anti-isolation statement ('No single lift isolates one head'), acknowledges squats beat leg press rather than claiming zero hamstring work, zero injury-prevention/rehab claims, and no invented universal weekly set threshold.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Well-motivated question transitions sustain forward momentum into s5 and s6.",
+      "evidence": "'What about pulling from the floor?' (s5) and mid-video re-hook 'Hinges cover the hip \u2014 so why add a leg curl?' (s6) clearly motivate each new exercise station.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "detail": "Audio review is partial (35/100 weight assessed); read_file AudioOptions provided ASR transcripts rather than human-equivalent perceptual monitor listening.",
+      "impact": "Purely perceptual dimensions (timbre, naturalness, prosody, masking under speech) remain unverified until a live listening pass."
+    },
+    {
+      "domain": "audio",
+      "issue_type": "stale_target",
+      "severity": "warning",
+      "detail": "audio-review noted render_freshness='stale' (source modified after final.mp4).",
+      "impact": "Re-render required before verifying current source state."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/video-review.json",
+        "notes": "Schema-validated independent video-critic subagent report."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "partial",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/audio-review.json",
+        "notes": "Schema-validated independent audio-critic subagent report."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/hamstrings-training-guide/qa/media-review/narration-review.json",
+        "notes": "Schema-validated independent narration-critic subagent report."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/series-gym-101/hamstrings-training-guide/renders/landscape/final.mp4",
+      "/tmp/gym101-critic/hamstrings-training-guide/contact-sheet.jpg",
+      "/tmp/gym101-critic/hamstrings-training-guide/metrics.json",
+      "projects/fitness/series-gym-101/hamstrings-training-guide/src/narration.json",
+      "projects/fitness/series-gym-101/hamstrings-training-guide/audio/timeline.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Three independent first-pass specialist subagent waves (video-critic, audio-critic, narration-critic) validated against JSON Schemas and reconciled without averaging domain scores."
+  },
+  "not_assessed": [
+    "A11: Frame-level audio-to-visual synchronization (e.g., whether rep thuds match 3D Tibi's visible concentric starts); handed off to video-critic.",
+    "A1: Perceptual speech intelligibility, sibilance, mouth clicks, breath noise, and perceived masking under BGM.",
+    "A2: Human-ear verification of pronunciation, stress, and consonant clarity for 'biceps femoris', 'Romanian deadlift', 'miss direct', 'flexed', 'half-trained?', and 'Meta-analyses'.",
+    "A3: Synthetic voice naturalness, robotic artifacts, phoneme joins, and edit-boundary clicks/glitches.",
+    "A4: Vocal expressiveness, intonation, emphasis, and emotional energy.",
+    "A7: Musical suitability of 'menu-playful' ('Menu Background Music' by Sunsai) relative to 'calm confidence' / 'evidence-graded' tone and listener fatigue over 3.2 loop repeats.",
+    "A9: Timbral quality, physicality, and perceptual restraint/annoyance of numpy-synthesized SFX (28 rep thuds, 17 ticks, 11 pops, 4 stamps, 1 spark).",
+    "Audio track, voice quality, pronunciation, BGM loudness/selection, SFX placement, and A/V sync (owned by audio-critic).",
+    "Automated rig numeric checks (rig3d-check.js / anatomy3d-check.js) and human exercise-science sign-off.",
+    "Direct audible listening/re-transcription of final.mp4 to confirm every spoken word matches captions/hamstrings-training-guide.vtt (delegated to audio-critic; spoken_content_verified=false).",
+    "Direct perceptual listening to renders/landscape/final.mp4 and audio stems: read_file with AudioOptions provided auto-generated text transcripts only (for s1.wav, s2.wav, s6.wav, s7.wav), not raw audible waveforms. Consequently listening-dependent dimensions A1, A2, A3, A4, A7, and A9 are marked not_assessed.",
+    "Frame-by-frame contiguous 30 fps scrubbing for sub-second easing/micro-jitter outside the 28 sampled timestamps and 16-tile contact sheet.",
+    "Independent external literature search beyond the project's pre-verified research/dossier.json records (not requested).",
+    "Perceptual delivery-rate judgement (whether 181.2 WPM in s1 or 165.0 WPM overall sounds rushed) and cognitive/conceptual pacing (handed off to narration-critic).",
+    "Physical playback testing on a small smartphone screen (mobile legibility was inferred from 1280x720 pixel font sizes vs --fs-floor).",
+    "Predicted audience retention, click-through rate, or platform algorithm performance.",
+    "Spoken script quality, hook wording, teaching order, factual accuracy, and conceptual pacing (owned by narration-critic and human fitness gate).",
+    "Visual execution, 3D kinematics, muscle glow accuracy, camera work, on-screen text legibility/dwell time, and visual-to-speech alignment (owned by video-critic)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P1",
+      "action": "Use a dedicated anatomical mode from fitness-anatomy (translucent/ghosted skin or cutaway window, or unoccluded hamstring-colored muscle overlay without dark shorts covering the posterior thigh) in s2 and posterior-view beats, and visually separate the 3 biarticular bellies from the knee-only short head with distinct color/path highlights.",
+      "owner": "fitness-anatomy / 3D rig (src/studio/kits/fitness/) + scene visual direction",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-001 (video major)."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002"
+      ],
+      "priority": "P1",
+      "action": "Break the template per narrative job: add a true posterior-thigh close-up/cutaway in s2, a side-by-side squat-vs-RDL hip/knee joint-angle comparison (FX.angle + split view) in s3/s4, a clean borderless seated-vs-lying MRI growth visual in s6, and reuse FX.hud / FX.trail where tempo or bar path is discussed.",
+      "owner": "creative-director / composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-002 (video major)."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-003"
+      ],
+      "priority": "P1",
+      "action": "Anchor each pin to the exact bone/prop it describes (e.g., knee + bar line for RDL, midfoot plumb line for deadlift, anterior quad for squat) and phase-sync rep timing via exercises3d phase controls so the figure actually hits the stretched hinge or tall lockout when that cue fires.",
+      "owner": "composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-003 (video major)."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-004"
+      ],
+      "priority": "P1",
+      "action": "Raise the camera target ty (or move the figure slightly higher and right, e.g., shifting bottom clearance ~110\u2013130 px), or shift the landscape caption lane cleanly under the left text column / use a dedicated light-theme borderless caption treatment with snappier opacity ramps.",
+      "owner": "caption-designer / composition author (src/index.html, specs/caption-presets.json)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-004 (video major)."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "Enforce >= 22 px for all primary cues/subtitles/pins (raising citations to a crisp readable floor or clean condensed footer >= 16\u201318 px in dark ink), darken accent text tokens to >= 4.5:1 against #F6F3EC (and use dark ink on gold or deeper gold/emerald fills >= 4.5:1), and replace '>', '=', 'n=20', 'EMG', 'MRI RCT', and 'ROM' with plain-language phrasing or visual comparisons.",
+      "owner": "style system (sinew-lab.css) + composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-005 (video major)."
+    },
+    {
+      "order": 6,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P1",
+      "action": "Rebuild audio/bgm.wav using bed_under_voice_db=22.0 (or slightly lower, ~23-24 dB if accounting for studio.py mono downmix and loudnorm) so post-mux BGM measures 22-25 dB below active speech, and consider light sidechain ducking (e.g., 3-4 dB dip under speech) in scripts/studio.py.",
+      "owner": "audio-mix",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-006 (audio major)."
+    },
+    {
+      "order": 7,
+      "finding_ids": [
+        "MC-012"
+      ],
+      "priority": "P2",
+      "action": "Fix Tibi's hand grip onto side handles outside the seat rail, add minimal weight-stack/cable geometry or clean mechanical anchor, keep s6's camera on the open side/front-three-quarter angle (az 55\u201395\u00b0) with an optional translucent seat/thigh-pad view, and move curlPin clear of the chair backrest.",
+      "owner": "fitness 3D rig (src/studio/kits/fitness/exercises3d.js) + src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-012 (video moderate)."
+    },
+    {
+      "order": 8,
+      "finding_ids": [
+        "MC-013"
+      ],
+      "priority": "P2",
+      "action": "Keep the live 4-station corridor visibly framed (e.g., upper half or cleanly masked solid cream panel with zero muddy ghost overlap) and animate concrete blueprint icons/mini-diagrams (weekly set tally, stretched-ROM arc, RIR meter) with a clean subtle resolve motion through the tail (and align timeline duration to 154.3s to eliminate timeline_past_end).",
+      "owner": "composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-013 (video moderate)."
+    },
+    {
+      "order": 9,
+      "finding_ids": [
+        "MC-014"
+      ],
+      "priority": "P2",
+      "action": "Fade or cull non-active stations when not in a wide corridor pullback (e.g., tighter z-threshold or per-station opacity window during close station shots).",
+      "owner": "composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-014 (video moderate)."
+    },
+    {
+      "order": 10,
+      "finding_ids": [
+        "MC-015"
+      ],
+      "priority": "P2",
+      "action": "Preserve stereo output in scripts/studio.py (e.g., center-pan mono narration and SFX via pan=stereo|c0=c0|c1=c0 or aformat=channel_layouts=stereo before amix) and check mono fold-down compatibility after rebuilding BGM.",
+      "owner": "audio-pipeline",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-015 (audio moderate)."
+    },
+    {
+      "order": 11,
+      "finding_ids": [
+        "MC-016"
+      ],
+      "priority": "P2",
+      "action": "Apply a gentle static EQ dip (e.g., -3 to -4 dB wide bell around 400 Hz-2.5 kHz) and/or sidechain ducking on the music bed, or audition a sparser bed from assets/audio/bgm/quiet/.",
+      "owner": "audio-mix",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-016 (audio moderate)."
+    },
+    {
+      "order": 12,
+      "finding_ids": [
+        "MC-017"
+      ],
+      "priority": "P2",
+      "action": "Audition s6 at 104-112 s (plus s1 2.0-3.3 s and s7 134.8-136.0 s) by ear; if 'miss direct' runs together, add a micro-pause/prosody break or reword in narration (routed through story-writer), e.g., 'skip direct loading', and check phonetic articulation on 'flexed'.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-017 (audio moderate)."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 // Each cue carries its words, so Studio.comp.captions highlights the word being spoken.
 // The preset (font, size, plate, lane per role) comes from specs/caption-presets.json; see docs/caption-design.md.
 window.STUDIO_CAPTION_PRESET = {
-  "id": "clean-plate",
+  "id": "bare-text",
   "format": "landscape",
   "enter": "fade",
   "roles": {
@@ -23,23 +23,18 @@ window.STUDIO_CAPTION_PRESET = {
 };
 window.STUDIO_CAPTIONS = [
   {
-    "start": 0.24,
-    "end": 0.84,
-    "text": "Most people do",
+    "start": 0.07,
+    "end": 0.85,
+    "text": "Most beginners",
     "words": [
       {
         "text": "Most",
-        "start": 0.24,
-        "end": 0.28
+        "start": 0.07,
+        "end": 0.26
       },
       {
-        "text": "people",
-        "start": 0.28,
-        "end": 0.7
-      },
-      {
-        "text": "do",
-        "start": 0.7,
+        "text": "beginners",
+        "start": 0.26,
         "end": 0.84
       }
     ],
@@ -47,2153 +42,2289 @@ window.STUDIO_CAPTIONS = [
     "lane": "lower"
   },
   {
-    "start": 0.84,
-    "end": 1.69,
+    "start": 0.85,
+    "end": 1.44,
+    "text": "start with",
+    "words": [
+      {
+        "text": "start",
+        "start": 0.85,
+        "end": 1.18
+      },
+      {
+        "text": "with",
+        "start": 1.18,
+        "end": 1.44
+      }
+    ],
+    "role": "hook",
+    "lane": "lower"
+  },
+  {
+    "start": 1.44,
+    "end": 2.23,
     "text": "the wrong calf",
     "words": [
       {
         "text": "the",
-        "start": 0.84,
-        "end": 1.05
+        "start": 1.44,
+        "end": 1.57
       },
       {
         "text": "wrong",
-        "start": 1.05,
-        "end": 1.4
+        "start": 1.64,
+        "end": 1.93
       },
       {
         "text": "calf",
-        "start": 1.4,
-        "end": 1.65
+        "start": 1.98,
+        "end": 2.23
       }
     ],
     "role": "hook",
     "lane": "lower"
   },
   {
-    "start": 1.69,
-    "end": 2.81,
-    "text": "exercise first.",
+    "start": 2.23,
+    "end": 2.97,
+    "text": "exercise.",
     "words": [
       {
-        "text": "exercise",
-        "start": 1.69,
-        "end": 2.25
-      },
-      {
-        "text": "first.",
-        "start": 2.25,
-        "end": 2.74
+        "text": "exercise.",
+        "start": 2.23,
+        "end": 2.95
       }
     ],
     "role": "hook",
     "lane": "lower"
   },
   {
-    "start": 2.81,
-    "end": 3.31,
+    "start": 2.97,
+    "end": 3.6,
     "text": "So which move",
     "words": [
       {
         "text": "So",
-        "start": 2.81,
-        "end": 2.84
+        "start": 2.97,
+        "end": 3.12
       },
       {
         "text": "which",
-        "start": 2.84,
-        "end": 3.1
+        "start": 3.12,
+        "end": 3.33
       },
       {
         "text": "move",
-        "start": 3.1,
-        "end": 3.31
+        "start": 3.39,
+        "end": 3.6
       }
     ],
     "role": "hook",
     "lane": "lower"
   },
   {
-    "start": 3.31,
-    "end": 4.08,
-    "text": "actually builds",
+    "start": 3.6,
+    "end": 4.33,
+    "text": "actually makes",
     "words": [
       {
         "text": "actually",
-        "start": 3.31,
-        "end": 3.73
+        "start": 3.6,
+        "end": 4.02
       },
       {
-        "text": "builds",
-        "start": 3.73,
-        "end": 4.08
+        "text": "makes",
+        "start": 4.02,
+        "end": 4.29
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 4.08,
-    "end": 4.95,
-    "text": "real size?",
+    "start": 4.33,
+    "end": 5.19,
+    "text": "your calves bigger?",
     "words": [
       {
-        "text": "real",
-        "start": 4.08,
-        "end": 4.4
+        "text": "your",
+        "start": 4.33,
+        "end": 4.45
       },
       {
-        "text": "size?",
-        "start": 4.4,
-        "end": 4.83
+        "text": "calves",
+        "start": 4.51,
+        "end": 4.75
+      },
+      {
+        "text": "bigger?",
+        "start": 4.75,
+        "end": 5.07
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 6.06,
-    "end": 6.92,
-    "text": "Your calf has two",
+    "start": 5.441,
+    "end": 6.011,
+    "text": "You only need",
     "words": [
       {
-        "text": "Your",
-        "start": 6.06,
-        "end": 6.12
+        "text": "You",
+        "start": 5.441,
+        "end": 5.571
       },
       {
-        "text": "calf",
-        "start": 6.12,
-        "end": 6.4
+        "text": "only",
+        "start": 5.571,
+        "end": 5.791
       },
       {
-        "text": "has",
-        "start": 6.5,
-        "end": 6.64
-      },
-      {
-        "text": "two",
-        "start": 6.73,
-        "end": 6.92
+        "text": "need",
+        "start": 5.791,
+        "end": 6.011
       }
     ],
     "role": "body"
   },
   {
-    "start": 6.92,
-    "end": 7.68,
-    "text": "muscles.",
+    "start": 6.011,
+    "end": 6.511,
+    "text": "to know two",
     "words": [
       {
-        "text": "muscles.",
-        "start": 6.92,
-        "end": 7.56
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 7.68,
-    "end": 8.68,
-    "text": "The gastrocnemius",
-    "words": [
-      {
-        "text": "The",
-        "start": 7.68,
-        "end": 7.77
+        "text": "to",
+        "start": 6.011,
+        "end": 6.121
       },
       {
-        "text": "gastrocnemius",
-        "start": 7.77,
-        "end": 8.68
+        "text": "know",
+        "start": 6.121,
+        "end": 6.321
+      },
+      {
+        "text": "two",
+        "start": 6.341,
+        "end": 6.511
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 8.68,
-    "end": 9.4,
-    "text": "is the big upper",
+    "start": 6.511,
+    "end": 7.441,
+    "text": "muscles back here.",
     "words": [
       {
-        "text": "is",
-        "start": 8.68,
-        "end": 8.77
+        "text": "muscles",
+        "start": 6.511,
+        "end": 6.901
+      },
+      {
+        "text": "back",
+        "start": 6.901,
+        "end": 7.071
+      },
+      {
+        "text": "here.",
+        "start": 7.141,
+        "end": 7.401
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 7.441,
+    "end": 8.091,
+    "text": "There's the big",
+    "words": [
+      {
+        "text": "There's",
+        "start": 7.441,
+        "end": 7.771
       },
       {
         "text": "the",
-        "start": 8.77,
-        "end": 8.92
+        "start": 7.771,
+        "end": 7.921
       },
       {
         "text": "big",
-        "start": 8.92,
-        "end": 9.1
-      },
+        "start": 7.931,
+        "end": 8.091
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 8.091,
+    "end": 8.921,
+    "text": "upper calf muscle",
+    "words": [
       {
         "text": "upper",
-        "start": 9.1,
-        "end": 9.4
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 9.4,
-    "end": 10.04,
-    "text": "muscle you see,",
-    "words": [
+        "start": 8.091,
+        "end": 8.341
+      },
+      {
+        "text": "calf",
+        "start": 8.361,
+        "end": 8.571
+      },
       {
         "text": "muscle",
-        "start": 9.4,
-        "end": 9.72
-      },
-      {
-        "text": "you",
-        "start": 9.72,
-        "end": 9.88
-      },
-      {
-        "text": "see,",
-        "start": 9.88,
-        "end": 10.04
+        "start": 8.571,
+        "end": 8.921
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 10.04,
-    "end": 10.68,
-    "text": "starting above",
+    "start": 8.921,
+    "end": 9.521,
+    "text": "you can see",
     "words": [
       {
-        "text": "starting",
-        "start": 10.04,
-        "end": 10.44
+        "text": "you",
+        "start": 8.921,
+        "end": 9.071
+      },
+      {
+        "text": "can",
+        "start": 9.141,
+        "end": 9.321
+      },
+      {
+        "text": "see",
+        "start": 9.321,
+        "end": 9.521
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 9.521,
+    "end": 10.021,
+    "text": "— it starts",
+    "words": [
+      {
+        "text": "—",
+        "start": 9.521,
+        "end": 9.561
+      },
+      {
+        "text": "it",
+        "start": 9.561,
+        "end": 9.641
+      },
+      {
+        "text": "starts",
+        "start": 9.641,
+        "end": 10.021
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 10.021,
+    "end": 10.461,
+    "text": "up above",
+    "words": [
+      {
+        "text": "up",
+        "start": 10.021,
+        "end": 10.141
       },
       {
         "text": "above",
-        "start": 10.44,
-        "end": 10.68
+        "start": 10.141,
+        "end": 10.441
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 10.68,
-    "end": 11.24,
+    "start": 10.461,
+    "end": 11.041,
     "text": "your knee.",
     "words": [
       {
         "text": "your",
-        "start": 10.68,
-        "end": 10.84
+        "start": 10.461,
+        "end": 10.711
       },
       {
         "text": "knee.",
-        "start": 10.84,
-        "end": 11.12
+        "start": 10.711,
+        "end": 11.001
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 11.36,
-    "end": 12.25,
-    "text": "Deeper underneath",
+    "start": 11.041,
+    "end": 11.761,
+    "text": "And tucked right",
     "words": [
       {
-        "text": "Deeper",
-        "start": 11.36,
-        "end": 11.6
+        "text": "And",
+        "start": 11.041,
+        "end": 11.161
       },
+      {
+        "text": "tucked",
+        "start": 11.161,
+        "end": 11.491
+      },
+      {
+        "text": "right",
+        "start": 11.491,
+        "end": 11.761
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 11.761,
+    "end": 12.651,
+    "text": "underneath it sits",
+    "words": [
       {
         "text": "underneath",
-        "start": 11.64,
-        "end": 12.25
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 12.25,
-    "end": 12.68,
-    "text": "sits the",
-    "words": [
+        "start": 11.761,
+        "end": 12.311
+      },
+      {
+        "text": "it",
+        "start": 12.311,
+        "end": 12.441
+      },
       {
         "text": "sits",
-        "start": 12.25,
-        "end": 12.5
+        "start": 12.481,
+        "end": 12.651
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 12.651,
+    "end": 13.161,
+    "text": "a smaller,",
+    "words": [
+      {
+        "text": "a",
+        "start": 12.651,
+        "end": 12.701
       },
       {
-        "text": "the",
-        "start": 12.5,
-        "end": 12.68
+        "text": "smaller,",
+        "start": 12.701,
+        "end": 13.161
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 12.68,
-    "end": 13.12,
-    "text": "soleus,",
+    "start": 13.161,
+    "end": 13.911,
+    "text": "deeper lower",
     "words": [
       {
-        "text": "soleus,",
-        "start": 12.68,
-        "end": 13.06
+        "text": "deeper",
+        "start": 13.161,
+        "end": 13.601
+      },
+      {
+        "text": "lower",
+        "start": 13.601,
+        "end": 13.861
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 13.12,
-    "end": 14.28,
-    "text": "starting below it.",
+    "start": 13.911,
+    "end": 14.721,
+    "text": "muscle starting",
     "words": [
+      {
+        "text": "muscle",
+        "start": 13.911,
+        "end": 14.241
+      },
       {
         "text": "starting",
-        "start": 13.12,
-        "end": 13.57
-      },
-      {
-        "text": "below",
-        "start": 13.57,
-        "end": 13.89
-      },
-      {
-        "text": "it.",
-        "start": 13.89,
-        "end": 14.28
+        "start": 14.281,
+        "end": 14.721
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 14.28,
-    "end": 14.91,
+    "start": 14.721,
+    "end": 15.741,
+    "text": "below your knee.",
+    "words": [
+      {
+        "text": "below",
+        "start": 14.721,
+        "end": 15.021
+      },
+      {
+        "text": "your",
+        "start": 15.021,
+        "end": 15.261
+      },
+      {
+        "text": "knee.",
+        "start": 15.261,
+        "end": 15.661
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 15.741,
+    "end": 16.561,
     "text": "Bend your knee,",
     "words": [
       {
         "text": "Bend",
-        "start": 14.28,
-        "end": 14.49
+        "start": 15.741,
+        "end": 15.981
       },
       {
         "text": "your",
-        "start": 14.49,
-        "end": 14.7
+        "start": 15.981,
+        "end": 16.261
       },
       {
         "text": "knee,",
-        "start": 14.7,
-        "end": 14.91
+        "start": 16.261,
+        "end": 16.511
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 14.91,
-    "end": 15.73,
-    "text": "and that big upper",
+    "start": 16.561,
+    "end": 16.951,
+    "text": "and that big",
     "words": [
       {
         "text": "and",
-        "start": 14.91,
-        "end": 15.05
+        "start": 16.561,
+        "end": 16.641
       },
       {
         "text": "that",
-        "start": 15.07,
-        "end": 15.28
+        "start": 16.661,
+        "end": 16.831
       },
       {
         "text": "big",
-        "start": 15.28,
-        "end": 15.42
-      },
-      {
-        "text": "upper",
-        "start": 15.45,
-        "end": 15.65
+        "start": 16.831,
+        "end": 16.951
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 15.73,
-    "end": 17.12,
-    "text": "muscle goes slack.",
+    "start": 16.951,
+    "end": 17.481,
+    "text": "upper muscle",
     "words": [
       {
+        "text": "upper",
+        "start": 16.951,
+        "end": 17.121
+      },
+      {
         "text": "muscle",
-        "start": 15.73,
-        "end": 16.16
+        "start": 17.171,
+        "end": 17.371
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 17.481,
+    "end": 18.101,
+    "text": "basically goes",
+    "words": [
+      {
+        "text": "basically",
+        "start": 17.481,
+        "end": 17.901
       },
       {
         "text": "goes",
-        "start": 16.16,
-        "end": 16.45
-      },
-      {
-        "text": "slack.",
-        "start": 16.45,
-        "end": 17.0
+        "start": 17.901,
+        "end": 18.101
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 18.04,
-    "end": 18.41,
-    "text": "First, the",
+    "start": 18.101,
+    "end": 18.751,
+    "text": "loose and takes",
+    "words": [
+      {
+        "text": "loose",
+        "start": 18.101,
+        "end": 18.351
+      },
+      {
+        "text": "and",
+        "start": 18.351,
+        "end": 18.501
+      },
+      {
+        "text": "takes",
+        "start": 18.501,
+        "end": 18.751
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 18.751,
+    "end": 19.371,
+    "text": "a break.",
+    "words": [
+      {
+        "text": "a",
+        "start": 18.751,
+        "end": 18.801
+      },
+      {
+        "text": "break.",
+        "start": 18.801,
+        "end": 19.251
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 19.562,
+    "end": 20.092,
+    "text": "First,",
     "words": [
       {
         "text": "First,",
-        "start": 18.04,
-        "end": 18.21
-      },
-      {
-        "text": "the",
-        "start": 18.21,
-        "end": 18.41
+        "start": 19.562,
+        "end": 19.992
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 18.41,
-    "end": 19.2,
-    "text": "standing calf",
+    "start": 20.092,
+    "end": 21.052,
+    "text": "the standing calf",
     "words": [
       {
+        "text": "the",
+        "start": 20.092,
+        "end": 20.222
+      },
+      {
         "text": "standing",
-        "start": 18.41,
-        "end": 18.94
+        "start": 20.222,
+        "end": 20.812
       },
       {
         "text": "calf",
-        "start": 18.94,
-        "end": 19.2
+        "start": 20.812,
+        "end": 21.052
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 19.2,
-    "end": 19.78,
+    "start": 21.052,
+    "end": 21.562,
     "text": "raise.",
     "words": [
       {
         "text": "raise.",
-        "start": 19.2,
-        "end": 19.74
+        "start": 21.052,
+        "end": 21.492
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 19.78,
-    "end": 20.47,
+    "start": 21.562,
+    "end": 22.162,
     "text": "Straight knees",
     "words": [
       {
         "text": "Straight",
-        "start": 19.78,
-        "end": 20.19
+        "start": 21.562,
+        "end": 21.902
       },
       {
         "text": "knees",
-        "start": 20.19,
-        "end": 20.47
+        "start": 21.902,
+        "end": 22.162
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 20.47,
-    "end": 21.36,
-    "text": "stretch that upper",
+    "start": 22.162,
+    "end": 22.992,
+    "text": "stretch that big",
     "words": [
       {
         "text": "stretch",
-        "start": 20.47,
-        "end": 20.86
+        "start": 22.162,
+        "end": 22.532
       },
       {
         "text": "that",
-        "start": 20.86,
-        "end": 21.08
+        "start": 22.532,
+        "end": 22.792
       },
+      {
+        "text": "big",
+        "start": 22.792,
+        "end": 22.992
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 22.992,
+    "end": 23.732,
+    "text": "upper muscle",
+    "words": [
       {
         "text": "upper",
-        "start": 21.08,
-        "end": 21.36
+        "start": 22.992,
+        "end": 23.122
+      },
+      {
+        "text": "muscle",
+        "start": 23.522,
+        "end": 23.732
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 21.36,
-    "end": 21.94,
-    "text": "calf long.",
+    "start": 23.732,
+    "end": 24.212,
+    "text": "all the way",
     "words": [
       {
-        "text": "calf",
-        "start": 21.36,
-        "end": 21.54
+        "text": "all",
+        "start": 23.732,
+        "end": 23.862
       },
       {
-        "text": "long.",
-        "start": 21.83,
-        "end": 21.94
-      }
-    ],
-    "role": "body"
-  },
-  {
-    "start": 21.94,
-    "end": 22.63,
-    "text": "One twelve-week",
-    "words": [
-      {
-        "text": "One",
-        "start": 21.94,
-        "end": 22.07
+        "text": "the",
+        "start": 23.912,
+        "end": 24.052
       },
       {
-        "text": "twelve-week",
-        "start": 22.07,
-        "end": 22.51
+        "text": "way",
+        "start": 24.052,
+        "end": 24.212
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 22.8,
-    "end": 23.26,
-    "text": "study saw twelve",
+    "start": 24.212,
+    "end": 24.882,
+    "text": "out.",
     "words": [
       {
-        "text": "study",
-        "start": 22.8,
-        "end": 22.83
-      },
-      {
-        "text": "saw",
-        "start": 22.83,
-        "end": 22.98
-      },
-      {
-        "text": "twelve",
-        "start": 23.08,
-        "end": 23.26
+        "text": "out.",
+        "start": 24.212,
+        "end": 24.812
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 23.26,
-    "end": 23.86,
-    "text": "percent growth,",
+    "start": 24.882,
+    "end": 25.682,
+    "text": "In one twelve-week",
     "words": [
       {
-        "text": "percent",
-        "start": 23.26,
-        "end": 23.47
-      },
-      {
-        "text": "growth,",
-        "start": 23.47,
-        "end": 23.86
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 23.86,
-    "end": 24.83,
-    "text": "and machines work",
-    "words": [
-      {
-        "text": "and",
-        "start": 23.86,
-        "end": 24.04
-      },
-      {
-        "text": "machines",
-        "start": 24.05,
-        "end": 24.57
-      },
-      {
-        "text": "work",
-        "start": 24.57,
-        "end": 24.83
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 24.83,
-    "end": 25.27,
-    "text": "too.",
-    "words": [
-      {
-        "text": "too.",
-        "start": 24.83,
-        "end": 25.27
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 25.27,
-    "end": 26.08,
-    "text": "Five out of five,",
-    "words": [
-      {
-        "text": "Five",
-        "start": 25.27,
-        "end": 25.52
-      },
-      {
-        "text": "out",
-        "start": 25.52,
-        "end": 25.69
-      },
-      {
-        "text": "of",
-        "start": 25.78,
-        "end": 25.83
-      },
-      {
-        "text": "five,",
-        "start": 25.83,
-        "end": 26.08
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 26.08,
-    "end": 26.71,
-    "text": "epic: aim",
-    "words": [
-      {
-        "text": "epic:",
-        "start": 26.08,
-        "end": 26.52
-      },
-      {
-        "text": "aim",
-        "start": 26.68,
-        "end": 26.71
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 26.71,
-    "end": 27.92,
-    "text": "for three to four sets",
-    "words": [
-      {
-        "text": "for",
-        "start": 26.71,
-        "end": 26.89
-      },
-      {
-        "text": "three",
-        "start": 26.91,
-        "end": 27.21
-      },
-      {
-        "text": "to",
-        "start": 27.21,
-        "end": 27.33
-      },
-      {
-        "text": "four",
-        "start": 27.33,
-        "end": 27.62
-      },
-      {
-        "text": "sets",
-        "start": 27.62,
-        "end": 27.92
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 27.92,
-    "end": 28.78,
-    "text": "of ten to fourteen",
-    "words": [
-      {
-        "text": "of",
-        "start": 27.92,
-        "end": 27.97
-      },
-      {
-        "text": "ten",
-        "start": 27.97,
-        "end": 28.31
-      },
-      {
-        "text": "to",
-        "start": 28.38,
-        "end": 28.43
-      },
-      {
-        "text": "fourteen",
-        "start": 28.43,
-        "end": 28.78
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 28.78,
-    "end": 29.3,
-    "text": "reps, twice",
-    "words": [
-      {
-        "text": "reps,",
-        "start": 28.78,
-        "end": 29.01
-      },
-      {
-        "text": "twice",
-        "start": 29.01,
-        "end": 29.3
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 29.3,
-    "end": 29.93,
-    "text": "a week.",
-    "words": [
-      {
-        "text": "a",
-        "start": 29.3,
-        "end": 29.31
-      },
-      {
-        "text": "week.",
-        "start": 29.57,
-        "end": 29.81
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 31.015,
-    "end": 31.845,
-    "text": "Two, single-leg",
-    "words": [
-      {
-        "text": "Two,",
-        "start": 31.015,
-        "end": 31.22
-      },
-      {
-        "text": "single-leg",
-        "start": 31.22,
-        "end": 31.835
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 31.845,
-    "end": 32.975,
-    "text": "step raises.",
-    "words": [
-      {
-        "text": "step",
-        "start": 31.845,
-        "end": 32.215
-      },
-      {
-        "text": "raises.",
-        "start": 32.215,
-        "end": 32.975
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 32.975,
-    "end": 33.605,
-    "text": "All your weight",
-    "words": [
-      {
-        "text": "All",
-        "start": 32.975,
-        "end": 33.115
-      },
-      {
-        "text": "your",
-        "start": 33.115,
-        "end": 33.295
-      },
-      {
-        "text": "weight",
-        "start": 33.295,
-        "end": 33.565
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 33.605,
-    "end": 34.275,
-    "text": "sits on one leg,",
-    "words": [
-      {
-        "text": "sits",
-        "start": 33.605,
-        "end": 33.755
-      },
-      {
-        "text": "on",
-        "start": 33.755,
-        "end": 33.845
+        "text": "In",
+        "start": 24.882,
+        "end": 24.922
       },
       {
         "text": "one",
-        "start": 33.845,
-        "end": 33.985
+        "start": 24.922,
+        "end": 25.082
       },
       {
-        "text": "leg,",
-        "start": 33.985,
-        "end": 34.215
+        "text": "twelve-week",
+        "start": 25.082,
+        "end": 25.682
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 34.275,
-    "end": 34.775,
-    "text": "heel dropping",
+    "start": 25.682,
+    "end": 26.582,
+    "text": "study, people grew",
     "words": [
       {
-        "text": "heel",
-        "start": 34.275,
-        "end": 34.375
+        "text": "study,",
+        "start": 25.682,
+        "end": 26.112
       },
       {
-        "text": "dropping",
-        "start": 34.375,
-        "end": 34.775
+        "text": "people",
+        "start": 26.112,
+        "end": 26.372
+      },
+      {
+        "text": "grew",
+        "start": 26.372,
+        "end": 26.462
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 34.775,
-    "end": 35.315,
-    "text": "below the step",
+    "start": 26.832,
+    "end": 27.492,
+    "text": "that outer calf",
     "words": [
       {
-        "text": "below",
-        "start": 34.775,
-        "end": 34.965
+        "text": "that",
+        "start": 26.832,
+        "end": 26.932
       },
       {
-        "text": "the",
-        "start": 34.965,
-        "end": 35.095
+        "text": "outer",
+        "start": 26.932,
+        "end": 27.182
       },
       {
-        "text": "step",
-        "start": 35.095,
-        "end": 35.315
+        "text": "calf",
+        "start": 27.232,
+        "end": 27.482
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 35.315,
-    "end": 36.335,
-    "text": "for a deep stretch.",
+    "start": 27.492,
+    "end": 28.212,
+    "text": "about twelve",
+    "words": [
+      {
+        "text": "about",
+        "start": 27.492,
+        "end": 27.942
+      },
+      {
+        "text": "twelve",
+        "start": 27.942,
+        "end": 28.212
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 28.212,
+    "end": 28.642,
+    "text": "percent —",
+    "words": [
+      {
+        "text": "percent",
+        "start": 28.212,
+        "end": 28.527
+      },
+      {
+        "text": "—",
+        "start": 28.527,
+        "end": 28.572
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 28.642,
+    "end": 29.582,
+    "text": "and calf machines",
+    "words": [
+      {
+        "text": "and",
+        "start": 28.642,
+        "end": 28.772
+      },
+      {
+        "text": "calf",
+        "start": 28.772,
+        "end": 29.042
+      },
+      {
+        "text": "machines",
+        "start": 29.042,
+        "end": 29.582
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 29.582,
+    "end": 30.682,
+    "text": "work great too.",
+    "words": [
+      {
+        "text": "work",
+        "start": 29.582,
+        "end": 29.852
+      },
+      {
+        "text": "great",
+        "start": 29.852,
+        "end": 30.132
+      },
+      {
+        "text": "too.",
+        "start": 30.132,
+        "end": 30.612
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 30.682,
+    "end": 31.212,
+    "text": "Five out of",
+    "words": [
+      {
+        "text": "Five",
+        "start": 30.682,
+        "end": 30.842
+      },
+      {
+        "text": "out",
+        "start": 30.842,
+        "end": 31.032
+      },
+      {
+        "text": "of",
+        "start": 31.032,
+        "end": 31.142
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 31.212,
+    "end": 31.702,
+    "text": "five: aim",
+    "words": [
+      {
+        "text": "five:",
+        "start": 31.212,
+        "end": 31.492
+      },
+      {
+        "text": "aim",
+        "start": 31.552,
+        "end": 31.702
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 31.702,
+    "end": 32.632,
+    "text": "for three to four",
     "words": [
       {
         "text": "for",
-        "start": 35.315,
-        "end": 35.445
+        "start": 31.702,
+        "end": 31.872
       },
-      {
-        "text": "a",
-        "start": 35.445,
-        "end": 35.575
-      },
-      {
-        "text": "deep",
-        "start": 35.575,
-        "end": 35.765
-      },
-      {
-        "text": "stretch.",
-        "start": 35.765,
-        "end": 36.335
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 36.335,
-    "end": 37.163,
-    "text": "Four out of five,",
-    "words": [
-      {
-        "text": "Four",
-        "start": 36.335,
-        "end": 36.545
-      },
-      {
-        "text": "out",
-        "start": 36.545,
-        "end": 36.755
-      },
-      {
-        "text": "of",
-        "start": 36.755,
-        "end": 36.895
-      },
-      {
-        "text": "five,",
-        "start": 36.895,
-        "end": 37.163
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 37.163,
-    "end": 38.1,
-    "text": "strengthmaxxing:",
-    "words": [
-      {
-        "text": "strengthmaxxing:",
-        "start": 37.163,
-        "end": 38.1
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 38.1,
-    "end": 39.295,
-    "text": "three sets of ten",
-    "words": [
       {
         "text": "three",
-        "start": 38.1,
-        "end": 38.435
+        "start": 31.872,
+        "end": 32.172
       },
       {
+        "text": "to",
+        "start": 32.172,
+        "end": 32.242
+      },
+      {
+        "text": "four",
+        "start": 32.242,
+        "end": 32.632
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 32.632,
+    "end": 33.282,
+    "text": "sets of ten",
+    "words": [
+      {
         "text": "sets",
-        "start": 38.435,
-        "end": 38.715
+        "start": 32.632,
+        "end": 32.742
       },
       {
         "text": "of",
-        "start": 38.715,
-        "end": 38.855
+        "start": 32.842,
+        "end": 32.892
       },
       {
         "text": "ten",
-        "start": 38.855,
-        "end": 39.295
+        "start": 32.892,
+        "end": 33.252
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 39.295,
-    "end": 40.075,
-    "text": "to fourteen reps",
+    "start": 33.282,
+    "end": 33.992,
+    "text": "to fourteen reps,",
     "words": [
       {
         "text": "to",
-        "start": 39.295,
-        "end": 39.455
+        "start": 33.282,
+        "end": 33.382
       },
       {
         "text": "fourteen",
-        "start": 39.455,
-        "end": 39.825
-      },
-      {
-        "text": "reps",
-        "start": 39.825,
-        "end": 40.075
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 40.075,
-    "end": 40.735,
-    "text": "per leg, twice",
-    "words": [
-      {
-        "text": "per",
-        "start": 40.075,
-        "end": 40.255
-      },
-      {
-        "text": "leg,",
-        "start": 40.255,
-        "end": 40.385
-      },
-      {
-        "text": "twice",
-        "start": 40.435,
-        "end": 40.735
-      }
-    ],
-    "role": "body"
-  },
-  {
-    "start": 40.735,
-    "end": 41.255,
-    "text": "a week.",
-    "words": [
-      {
-        "text": "a",
-        "start": 40.735,
-        "end": 40.755
-      },
-      {
-        "text": "week.",
-        "start": 41.095,
-        "end": 41.135
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 42.31,
-    "end": 43.09,
-    "text": "Three, the donkey",
-    "words": [
-      {
-        "text": "Three,",
-        "start": 42.31,
-        "end": 42.34
-      },
-      {
-        "text": "the",
-        "start": 42.34,
-        "end": 42.57
-      },
-      {
-        "text": "donkey",
-        "start": 42.57,
-        "end": 43.09
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 43.09,
-    "end": 43.81,
-    "text": "raise.",
-    "words": [
-      {
-        "text": "raise.",
-        "start": 43.09,
-        "end": 43.81
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 43.81,
-    "end": 44.37,
-    "text": "Hinge at the hips,",
-    "words": [
-      {
-        "text": "Hinge",
-        "start": 43.81,
-        "end": 43.99
-      },
-      {
-        "text": "at",
-        "start": 44.05,
-        "end": 44.09
-      },
-      {
-        "text": "the",
-        "start": 44.09,
-        "end": 44.21
-      },
-      {
-        "text": "hips,",
-        "start": 44.21,
-        "end": 44.37
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 44.37,
-    "end": 44.92,
-    "text": "straight knees,",
-    "words": [
-      {
-        "text": "straight",
-        "start": 44.37,
-        "end": 44.69
-      },
-      {
-        "text": "knees,",
-        "start": 44.69,
-        "end": 44.9
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 44.92,
-    "end": 45.33,
-    "text": "weight on your",
-    "words": [
-      {
-        "text": "weight",
-        "start": 44.92,
-        "end": 45.09
-      },
-      {
-        "text": "on",
-        "start": 45.09,
-        "end": 45.17
-      },
-      {
-        "text": "your",
-        "start": 45.17,
-        "end": 45.33
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 45.33,
-    "end": 45.94,
-    "text": "back.",
-    "words": [
-      {
-        "text": "back.",
-        "start": 45.33,
-        "end": 45.94
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 45.94,
-    "end": 46.77,
-    "text": "Same deep stretch,",
-    "words": [
-      {
-        "text": "Same",
-        "start": 45.94,
-        "end": 46.13
-      },
-      {
-        "text": "deep",
-        "start": 46.13,
-        "end": 46.31
-      },
-      {
-        "text": "stretch,",
-        "start": 46.31,
-        "end": 46.65
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 46.94,
-    "end": 47.77,
-    "text": "though not directly",
-    "words": [
-      {
-        "text": "though",
-        "start": 46.94,
-        "end": 47.05
-      },
-      {
-        "text": "not",
-        "start": 47.05,
-        "end": 47.24
-      },
-      {
-        "text": "directly",
-        "start": 47.24,
-        "end": 47.76
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 47.77,
-    "end": 48.462,
-    "text": "lab-tested.",
-    "words": [
-      {
-        "text": "lab-tested.",
-        "start": 47.77,
-        "end": 48.462
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 48.462,
-    "end": 49.277,
-    "text": "Four out of five,",
-    "words": [
-      {
-        "text": "Four",
-        "start": 48.462,
-        "end": 48.77
-      },
-      {
-        "text": "out",
-        "start": 48.77,
-        "end": 48.92
-      },
-      {
-        "text": "of",
-        "start": 48.92,
-        "end": 49.03
-      },
-      {
-        "text": "five,",
-        "start": 49.1,
-        "end": 49.277
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 49.277,
-    "end": 49.898,
-    "text": "strengthmaxxing:",
-    "words": [
-      {
-        "text": "strengthmaxxing:",
-        "start": 49.277,
-        "end": 49.898
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 49.898,
-    "end": 50.78,
-    "text": "three sets of ten",
-    "words": [
-      {
-        "text": "three",
-        "start": 49.898,
-        "end": 50.12
-      },
-      {
-        "text": "sets",
-        "start": 50.12,
-        "end": 50.16
-      },
-      {
-        "text": "of",
-        "start": 50.16,
-        "end": 50.52
-      },
-      {
-        "text": "ten",
-        "start": 50.52,
-        "end": 50.78
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 50.78,
-    "end": 51.49,
-    "text": "to fifteen reps,",
-    "words": [
-      {
-        "text": "to",
-        "start": 50.78,
-        "end": 50.89
-      },
-      {
-        "text": "fifteen",
-        "start": 50.89,
-        "end": 51.22
+        "start": 33.382,
+        "end": 33.752
       },
       {
         "text": "reps,",
-        "start": 51.22,
-        "end": 51.49
+        "start": 33.752,
+        "end": 33.872
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 51.49,
-    "end": 52.37,
+    "start": 33.992,
+    "end": 34.952,
     "text": "twice a week.",
     "words": [
       {
         "text": "twice",
-        "start": 51.49,
-        "end": 51.77
+        "start": 33.992,
+        "end": 34.292
       },
       {
         "text": "a",
-        "start": 51.77,
-        "end": 51.83
+        "start": 34.292,
+        "end": 34.362
       },
       {
         "text": "week.",
-        "start": 52.04,
-        "end": 52.25
+        "start": 34.362,
+        "end": 34.832
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 53.475,
-    "end": 54.665,
-    "text": "Four, the seated",
+    "start": 35.333,
+    "end": 37.263,
+    "text": "Second, single-leg",
     "words": [
       {
-        "text": "Four,",
-        "start": 53.475,
-        "end": 54.115
+        "text": "Second,",
+        "start": 35.333,
+        "end": 36.433
       },
+      {
+        "text": "single-leg",
+        "start": 36.433,
+        "end": 37.263
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 37.263,
+    "end": 38.023,
+    "text": "raises on",
+    "words": [
+      {
+        "text": "raises",
+        "start": 37.263,
+        "end": 37.813
+      },
+      {
+        "text": "on",
+        "start": 37.813,
+        "end": 37.903
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 38.023,
+    "end": 38.563,
+    "text": "a step.",
+    "words": [
+      {
+        "text": "a",
+        "start": 38.023,
+        "end": 38.043
+      },
+      {
+        "text": "step.",
+        "start": 38.493,
+        "end": 38.513
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 38.563,
+    "end": 39.263,
+    "text": "All your weight",
+    "words": [
+      {
+        "text": "All",
+        "start": 38.563,
+        "end": 38.723
+      },
+      {
+        "text": "your",
+        "start": 38.723,
+        "end": 38.943
+      },
+      {
+        "text": "weight",
+        "start": 39.063,
+        "end": 39.143
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 39.563,
+    "end": 40.123,
+    "text": "rides on one",
+    "words": [
+      {
+        "text": "rides",
+        "start": 39.563,
+        "end": 39.773
+      },
+      {
+        "text": "on",
+        "start": 39.773,
+        "end": 39.913
+      },
+      {
+        "text": "one",
+        "start": 39.913,
+        "end": 40.123
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 40.123,
+    "end": 40.783,
+    "text": "foot, letting",
+    "words": [
+      {
+        "text": "foot,",
+        "start": 40.123,
+        "end": 40.413
+      },
+      {
+        "text": "letting",
+        "start": 40.463,
+        "end": 40.783
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 40.783,
+    "end": 41.683,
+    "text": "your heel drop below",
+    "words": [
+      {
+        "text": "your",
+        "start": 40.783,
+        "end": 40.993
+      },
+      {
+        "text": "heel",
+        "start": 40.993,
+        "end": 41.053
+      },
+      {
+        "text": "drop",
+        "start": 41.053,
+        "end": 41.473
+      },
+      {
+        "text": "below",
+        "start": 41.473,
+        "end": 41.683
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 41.683,
+    "end": 42.093,
+    "text": "the edge",
+    "words": [
       {
         "text": "the",
-        "start": 54.225,
-        "end": 54.335
+        "start": 41.683,
+        "end": 41.843
       },
       {
-        "text": "seated",
-        "start": 54.335,
-        "end": 54.645
+        "text": "edge",
+        "start": 41.843,
+        "end": 42.093
       }
     ],
     "role": "body"
   },
   {
-    "start": 54.665,
-    "end": 55.345,
+    "start": 42.093,
+    "end": 43.603,
+    "text": "for a deep stretch.",
+    "words": [
+      {
+        "text": "for",
+        "start": 42.093,
+        "end": 42.333
+      },
+      {
+        "text": "a",
+        "start": 42.333,
+        "end": 42.413
+      },
+      {
+        "text": "deep",
+        "start": 42.413,
+        "end": 42.733
+      },
+      {
+        "text": "stretch.",
+        "start": 42.733,
+        "end": 43.553
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 43.603,
+    "end": 44.113,
+    "text": "Four out",
+    "words": [
+      {
+        "text": "Four",
+        "start": 43.603,
+        "end": 43.803
+      },
+      {
+        "text": "out",
+        "start": 43.873,
+        "end": 44.113
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 44.113,
+    "end": 45.253,
+    "text": "of five: three sets",
+    "words": [
+      {
+        "text": "of",
+        "start": 44.113,
+        "end": 44.193
+      },
+      {
+        "text": "five:",
+        "start": 44.573,
+        "end": 44.773
+      },
+      {
+        "text": "three",
+        "start": 44.773,
+        "end": 45.033
+      },
+      {
+        "text": "sets",
+        "start": 45.033,
+        "end": 45.253
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 45.253,
+    "end": 45.723,
+    "text": "of ten to",
+    "words": [
+      {
+        "text": "of",
+        "start": 45.253,
+        "end": 45.373
+      },
+      {
+        "text": "ten",
+        "start": 45.373,
+        "end": 45.593
+      },
+      {
+        "text": "to",
+        "start": 45.593,
+        "end": 45.723
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 45.723,
+    "end": 46.283,
+    "text": "fourteen reps",
+    "words": [
+      {
+        "text": "fourteen",
+        "start": 45.723,
+        "end": 46.133
+      },
+      {
+        "text": "reps",
+        "start": 46.133,
+        "end": 46.163
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 46.463,
+    "end": 47.173,
+    "text": "on each leg,",
+    "words": [
+      {
+        "text": "on",
+        "start": 46.463,
+        "end": 46.553
+      },
+      {
+        "text": "each",
+        "start": 46.553,
+        "end": 46.843
+      },
+      {
+        "text": "leg,",
+        "start": 46.843,
+        "end": 47.053
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 47.443,
+    "end": 48.273,
+    "text": "twice a week.",
+    "words": [
+      {
+        "text": "twice",
+        "start": 47.443,
+        "end": 47.553
+      },
+      {
+        "text": "a",
+        "start": 47.553,
+        "end": 47.623
+      },
+      {
+        "text": "week.",
+        "start": 47.623,
+        "end": 48.153
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 48.449,
+    "end": 49.889,
+    "text": "Third, the donkey",
+    "words": [
+      {
+        "text": "Third,",
+        "start": 48.449,
+        "end": 49.049
+      },
+      {
+        "text": "the",
+        "start": 49.159,
+        "end": 49.329
+      },
+      {
+        "text": "donkey",
+        "start": 49.329,
+        "end": 49.889
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 49.889,
+    "end": 50.849,
     "text": "calf raise.",
     "words": [
       {
         "text": "calf",
-        "start": 54.665,
-        "end": 54.825
+        "start": 49.889,
+        "end": 50.169
       },
       {
         "text": "raise.",
-        "start": 55.175,
-        "end": 55.345
+        "start": 50.169,
+        "end": 50.809
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 55.345,
-    "end": 56.075,
-    "text": "Bent knees make",
+    "start": 50.849,
+    "end": 51.559,
+    "text": "Lean forward with",
     "words": [
       {
-        "text": "Bent",
-        "start": 55.345,
-        "end": 55.565
+        "text": "Lean",
+        "start": 50.849,
+        "end": 50.969
       },
       {
-        "text": "knees",
-        "start": 55.565,
-        "end": 55.845
+        "text": "forward",
+        "start": 50.969,
+        "end": 51.139
       },
       {
-        "text": "make",
-        "start": 55.845,
-        "end": 56.045
+        "text": "with",
+        "start": 51.139,
+        "end": 51.559
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 56.075,
-    "end": 56.865,
-    "text": "the upper calf go",
+    "start": 51.559,
+    "end": 52.049,
+    "text": "straight knees,",
     "words": [
       {
-        "text": "the",
-        "start": 56.075,
-        "end": 56.235
+        "text": "straight",
+        "start": 51.559,
+        "end": 51.739
       },
       {
-        "text": "upper",
-        "start": 56.235,
-        "end": 56.515
-      },
-      {
-        "text": "calf",
-        "start": 56.515,
-        "end": 56.735
-      },
-      {
-        "text": "go",
-        "start": 56.735,
-        "end": 56.825
+        "text": "knees,",
+        "start": 51.739,
+        "end": 52.049
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 56.865,
-    "end": 57.365,
-    "text": "slack, so it",
+    "start": 52.049,
+    "end": 52.569,
+    "text": "hands on",
     "words": [
       {
-        "text": "slack,",
-        "start": 56.865,
-        "end": 57.215
+        "text": "hands",
+        "start": 52.049,
+        "end": 52.459
       },
       {
-        "text": "so",
-        "start": 57.215,
-        "end": 57.275
-      },
-      {
-        "text": "it",
-        "start": 57.275,
-        "end": 57.365
+        "text": "on",
+        "start": 52.459,
+        "end": 52.569
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 57.365,
-    "end": 57.855,
-    "text": "barely grew",
+    "start": 52.569,
+    "end": 53.089,
+    "text": "a box, and",
     "words": [
       {
-        "text": "barely",
-        "start": 57.365,
-        "end": 57.655
+        "text": "a",
+        "start": 52.569,
+        "end": 52.689
       },
       {
-        "text": "grew",
-        "start": 57.655,
-        "end": 57.855
+        "text": "box,",
+        "start": 52.689,
+        "end": 53.009
+      },
+      {
+        "text": "and",
+        "start": 53.009,
+        "end": 53.089
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 57.855,
-    "end": 58.535,
-    "text": "in that trial,",
+    "start": 53.089,
+    "end": 53.629,
+    "text": "a little weight",
     "words": [
       {
-        "text": "in",
-        "start": 57.855,
-        "end": 58.015
+        "text": "a",
+        "start": 53.089,
+        "end": 53.169
       },
       {
-        "text": "that",
-        "start": 58.015,
-        "end": 58.135
+        "text": "little",
+        "start": 53.169,
+        "end": 53.359
       },
       {
-        "text": "trial,",
-        "start": 58.135,
-        "end": 58.535
+        "text": "weight",
+        "start": 53.449,
+        "end": 53.629
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 58.535,
-    "end": 59.275,
-    "text": "while that lower",
+    "start": 53.629,
+    "end": 53.979,
+    "text": "resting on",
     "words": [
       {
-        "text": "while",
-        "start": 58.535,
-        "end": 58.755
+        "text": "resting",
+        "start": 53.629,
+        "end": 53.889
       },
       {
-        "text": "that",
-        "start": 58.755,
-        "end": 58.935
-      },
-      {
-        "text": "lower",
-        "start": 59.005,
-        "end": 59.275
+        "text": "on",
+        "start": 53.899,
+        "end": 53.979
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 59.275,
-    "end": 60.175,
-    "text": "muscle still grew.",
-    "words": [
-      {
-        "text": "muscle",
-        "start": 59.275,
-        "end": 59.615
-      },
-      {
-        "text": "still",
-        "start": 59.705,
-        "end": 59.915
-      },
-      {
-        "text": "grew.",
-        "start": 59.915,
-        "end": 60.175
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 60.175,
-    "end": 61.035,
-    "text": "Three out of five,",
-    "words": [
-      {
-        "text": "Three",
-        "start": 60.175,
-        "end": 60.475
-      },
-      {
-        "text": "out",
-        "start": 60.475,
-        "end": 60.575
-      },
-      {
-        "text": "of",
-        "start": 60.575,
-        "end": 60.705
-      },
-      {
-        "text": "five,",
-        "start": 60.705,
-        "end": 61.035
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 61.035,
-    "end": 61.565,
-    "text": "great for",
-    "words": [
-      {
-        "text": "great",
-        "start": 61.035,
-        "end": 61.365
-      },
-      {
-        "text": "for",
-        "start": 61.365,
-        "end": 61.565
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 61.565,
-    "end": 62.635,
-    "text": "your deeper calf:",
+    "start": 53.979,
+    "end": 55.209,
+    "text": "your back.",
     "words": [
       {
         "text": "your",
-        "start": 61.565,
-        "end": 61.825
+        "start": 53.979,
+        "end": 54.169
       },
       {
-        "text": "deeper",
-        "start": 61.825,
-        "end": 62.265
-      },
-      {
-        "text": "calf:",
-        "start": 62.265,
-        "end": 62.635
+        "text": "back.",
+        "start": 54.209,
+        "end": 55.169
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 62.635,
-    "end": 63.105,
-    "text": "three sets",
+    "start": 55.209,
+    "end": 55.919,
+    "text": "Same great deep",
     "words": [
       {
+        "text": "Same",
+        "start": 55.209,
+        "end": 55.379
+      },
+      {
+        "text": "great",
+        "start": 55.379,
+        "end": 55.499
+      },
+      {
+        "text": "deep",
+        "start": 55.499,
+        "end": 55.919
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 55.919,
+    "end": 56.729,
+    "text": "stretch, though it",
+    "words": [
+      {
+        "text": "stretch,",
+        "start": 55.919,
+        "end": 56.309
+      },
+      {
+        "text": "though",
+        "start": 56.349,
+        "end": 56.629
+      },
+      {
+        "text": "it",
+        "start": 56.629,
+        "end": 56.729
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 56.729,
+    "end": 57.559,
+    "text": "hasn't been tested",
+    "words": [
+      {
+        "text": "hasn't",
+        "start": 56.729,
+        "end": 57.039
+      },
+      {
+        "text": "been",
+        "start": 57.039,
+        "end": 57.069
+      },
+      {
+        "text": "tested",
+        "start": 57.529,
+        "end": 57.559
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 57.559,
+    "end": 58.279,
+    "text": "head-to-head in",
+    "words": [
+      {
+        "text": "head-to-head",
+        "start": 57.559,
+        "end": 58.129
+      },
+      {
+        "text": "in",
+        "start": 58.179,
+        "end": 58.249
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 58.279,
+    "end": 58.769,
+    "text": "a lab.",
+    "words": [
+      {
+        "text": "a",
+        "start": 58.279,
+        "end": 58.329
+      },
+      {
+        "text": "lab.",
+        "start": 58.329,
+        "end": 58.719
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 58.769,
+    "end": 59.429,
+    "text": "Four out of",
+    "words": [
+      {
+        "text": "Four",
+        "start": 58.769,
+        "end": 58.919
+      },
+      {
+        "text": "out",
+        "start": 58.919,
+        "end": 59.059
+      },
+      {
+        "text": "of",
+        "start": 59.059,
+        "end": 59.429
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 59.429,
+    "end": 60.009,
+    "text": "five: three sets",
+    "words": [
+      {
+        "text": "five:",
+        "start": 59.429,
+        "end": 59.567
+      },
+      {
         "text": "three",
-        "start": 62.635,
-        "end": 62.835
+        "start": 59.567,
+        "end": 59.739
       },
       {
         "text": "sets",
-        "start": 62.835,
-        "end": 63.105
+        "start": 59.799,
+        "end": 60.009
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 63.105,
-    "end": 64.175,
-    "text": "of twelve to sixteen",
+    "start": 60.009,
+    "end": 60.367,
+    "text": "of ten to",
     "words": [
       {
         "text": "of",
-        "start": 63.105,
-        "end": 63.235
+        "start": 60.009,
+        "end": 60.069
       },
       {
-        "text": "twelve",
-        "start": 63.235,
-        "end": 63.545
+        "text": "ten",
+        "start": 60.179,
+        "end": 60.291
       },
       {
         "text": "to",
-        "start": 63.635,
-        "end": 63.765
-      },
-      {
-        "text": "sixteen",
-        "start": 63.765,
-        "end": 64.055
+        "start": 60.291,
+        "end": 60.367
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 64.175,
-    "end": 64.785,
+    "start": 60.367,
+    "end": 61.369,
+    "text": "fifteen reps,",
+    "words": [
+      {
+        "text": "fifteen",
+        "start": 60.367,
+        "end": 60.629
+      },
+      {
+        "text": "reps,",
+        "start": 61.089,
+        "end": 61.269
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 61.369,
+    "end": 61.749,
+    "text": "twice a",
+    "words": [
+      {
+        "text": "twice",
+        "start": 61.369,
+        "end": 61.689
+      },
+      {
+        "text": "a",
+        "start": 61.689,
+        "end": 61.749
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 61.749,
+    "end": 62.249,
+    "text": "week.",
+    "words": [
+      {
+        "text": "week.",
+        "start": 61.749,
+        "end": 62.129
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 62.567,
+    "end": 63.787,
+    "text": "Fourth, the seated",
+    "words": [
+      {
+        "text": "Fourth,",
+        "start": 62.567,
+        "end": 63.057
+      },
+      {
+        "text": "the",
+        "start": 63.057,
+        "end": 63.297
+      },
+      {
+        "text": "seated",
+        "start": 63.297,
+        "end": 63.787
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 63.787,
+    "end": 64.967,
+    "text": "calf raise.",
+    "words": [
+      {
+        "text": "calf",
+        "start": 63.787,
+        "end": 64.117
+      },
+      {
+        "text": "raise.",
+        "start": 64.117,
+        "end": 64.847
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 65.007,
+    "end": 65.577,
+    "text": "Because your knees",
+    "words": [
+      {
+        "text": "Because",
+        "start": 65.007,
+        "end": 65.167
+      },
+      {
+        "text": "your",
+        "start": 65.167,
+        "end": 65.207
+      },
+      {
+        "text": "knees",
+        "start": 65.477,
+        "end": 65.577
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 65.577,
+    "end": 66.027,
+    "text": "are bent,",
+    "words": [
+      {
+        "text": "are",
+        "start": 65.577,
+        "end": 65.707
+      },
+      {
+        "text": "bent,",
+        "start": 65.707,
+        "end": 65.967
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 66.027,
+    "end": 66.627,
+    "text": "that big upper",
+    "words": [
+      {
+        "text": "that",
+        "start": 66.027,
+        "end": 66.217
+      },
+      {
+        "text": "big",
+        "start": 66.217,
+        "end": 66.237
+      },
+      {
+        "text": "upper",
+        "start": 66.377,
+        "end": 66.627
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 66.627,
+    "end": 67.477,
+    "text": "calf goes slack",
+    "words": [
+      {
+        "text": "calf",
+        "start": 66.627,
+        "end": 66.797
+      },
+      {
+        "text": "goes",
+        "start": 67.057,
+        "end": 67.127
+      },
+      {
+        "text": "slack",
+        "start": 67.157,
+        "end": 67.477
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 67.477,
+    "end": 68.387,
+    "text": "and barely grew",
+    "words": [
+      {
+        "text": "and",
+        "start": 67.477,
+        "end": 67.657
+      },
+      {
+        "text": "barely",
+        "start": 67.677,
+        "end": 68.087
+      },
+      {
+        "text": "grew",
+        "start": 68.137,
+        "end": 68.387
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 68.387,
+    "end": 69.207,
+    "text": "in that study",
+    "words": [
+      {
+        "text": "in",
+        "start": 68.387,
+        "end": 68.417
+      },
+      {
+        "text": "that",
+        "start": 68.527,
+        "end": 68.807
+      },
+      {
+        "text": "study",
+        "start": 68.807,
+        "end": 69.207
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 69.207,
+    "end": 69.597,
+    "text": "— while",
+    "words": [
+      {
+        "text": "—",
+        "start": 69.207,
+        "end": 69.467
+      },
+      {
+        "text": "while",
+        "start": 69.467,
+        "end": 69.597
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 69.597,
+    "end": 70.487,
+    "text": "the deeper muscle",
+    "words": [
+      {
+        "text": "the",
+        "start": 69.597,
+        "end": 69.667
+      },
+      {
+        "text": "deeper",
+        "start": 69.937,
+        "end": 70.107
+      },
+      {
+        "text": "muscle",
+        "start": 70.157,
+        "end": 70.427
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 70.487,
+    "end": 71.377,
+    "text": "underneath still",
+    "words": [
+      {
+        "text": "underneath",
+        "start": 70.487,
+        "end": 71.057
+      },
+      {
+        "text": "still",
+        "start": 71.057,
+        "end": 71.257
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 71.517,
+    "end": 72.167,
+    "text": "grew fine.",
+    "words": [
+      {
+        "text": "grew",
+        "start": 71.517,
+        "end": 71.577
+      },
+      {
+        "text": "fine.",
+        "start": 71.577,
+        "end": 72.047
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 72.207,
+    "end": 72.677,
+    "text": "Three out of",
+    "words": [
+      {
+        "text": "Three",
+        "start": 72.207,
+        "end": 72.347
+      },
+      {
+        "text": "out",
+        "start": 72.347,
+        "end": 72.407
+      },
+      {
+        "text": "of",
+        "start": 72.407,
+        "end": 72.677
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 72.677,
+    "end": 73.307,
+    "text": "five, handy",
+    "words": [
+      {
+        "text": "five,",
+        "start": 72.677,
+        "end": 73.007
+      },
+      {
+        "text": "handy",
+        "start": 73.007,
+        "end": 73.307
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 73.307,
+    "end": 74.647,
+    "text": "for that lower calf:",
+    "words": [
+      {
+        "text": "for",
+        "start": 73.307,
+        "end": 73.447
+      },
+      {
+        "text": "that",
+        "start": 73.577,
+        "end": 73.727
+      },
+      {
+        "text": "lower",
+        "start": 73.727,
+        "end": 73.957
+      },
+      {
+        "text": "calf:",
+        "start": 74.257,
+        "end": 74.527
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 74.687,
+    "end": 75.157,
+    "text": "three sets of",
+    "words": [
+      {
+        "text": "three",
+        "start": 74.687,
+        "end": 74.807
+      },
+      {
+        "text": "sets",
+        "start": 74.807,
+        "end": 74.887
+      },
+      {
+        "text": "of",
+        "start": 74.887,
+        "end": 75.157
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 75.157,
+    "end": 76.037,
+    "text": "twelve to sixteen",
+    "words": [
+      {
+        "text": "twelve",
+        "start": 75.157,
+        "end": 75.477
+      },
+      {
+        "text": "to",
+        "start": 75.477,
+        "end": 75.587
+      },
+      {
+        "text": "sixteen",
+        "start": 75.587,
+        "end": 75.917
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 76.057,
+    "end": 76.477,
     "text": "reps, twice",
     "words": [
       {
         "text": "reps,",
-        "start": 64.175,
-        "end": 64.415
+        "start": 76.057,
+        "end": 76.257
       },
       {
         "text": "twice",
-        "start": 64.465,
-        "end": 64.755
+        "start": 76.257,
+        "end": 76.477
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 64.785,
-    "end": 65.295,
+    "start": 76.477,
+    "end": 77.147,
     "text": "a week.",
     "words": [
       {
         "text": "a",
-        "start": 64.785,
-        "end": 64.825
+        "start": 76.477,
+        "end": 76.737
       },
       {
         "text": "week.",
-        "start": 64.825,
-        "end": 65.175
+        "start": 76.737,
+        "end": 77.027
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 66.2,
-    "end": 66.62,
-    "text": "Five, jumps",
+    "start": 77.425,
+    "end": 78.715,
+    "text": "Fifth, jumping",
     "words": [
       {
-        "text": "Five,",
-        "start": 66.2,
-        "end": 66.24
+        "text": "Fifth,",
+        "start": 77.425,
+        "end": 78.285
       },
       {
-        "text": "jumps",
-        "start": 66.24,
-        "end": 66.62
+        "text": "jumping",
+        "start": 78.335,
+        "end": 78.655
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 66.62,
-    "end": 67.81,
-    "text": "and skipping.",
-    "words": [
-      {
-        "text": "and",
-        "start": 66.62,
-        "end": 66.83
-      },
-      {
-        "text": "skipping.",
-        "start": 66.87,
-        "end": 67.71
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 67.81,
-    "end": 68.32,
-    "text": "Fun for spring",
-    "words": [
-      {
-        "text": "Fun",
-        "start": 67.81,
-        "end": 67.86
-      },
-      {
-        "text": "for",
-        "start": 67.86,
-        "end": 67.98
-      },
-      {
-        "text": "spring",
-        "start": 68.03,
-        "end": 68.32
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 68.32,
-    "end": 69.31,
-    "text": "and speed, but each",
+    "start": 78.715,
+    "end": 79.725,
+    "text": "and skipping rope.",
     "words": [
       {
         "text": "and",
-        "start": 68.32,
-        "end": 68.49
-      },
-      {
-        "text": "speed,",
-        "start": 68.49,
-        "end": 68.95
-      },
-      {
-        "text": "but",
-        "start": 68.95,
-        "end": 69.08
-      },
-      {
-        "text": "each",
-        "start": 69.08,
-        "end": 69.22
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 69.31,
-    "end": 70.22,
-    "text": "bounce is light.",
-    "words": [
-      {
-        "text": "bounce",
-        "start": 69.31,
-        "end": 69.55
-      },
-      {
-        "text": "is",
-        "start": 69.55,
-        "end": 69.7
-      },
-      {
-        "text": "light.",
-        "start": 69.7,
-        "end": 70.22
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 70.22,
-    "end": 70.92,
-    "text": "Two out of five,",
-    "words": [
-      {
-        "text": "Two",
-        "start": 70.22,
-        "end": 70.52
-      },
-      {
-        "text": "out",
-        "start": 70.52,
-        "end": 70.61
-      },
-      {
-        "text": "of",
-        "start": 70.61,
-        "end": 70.73
-      },
-      {
-        "text": "five,",
-        "start": 70.73,
-        "end": 70.92
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 70.92,
-    "end": 71.38,
-    "text": "average",
-    "words": [
-      {
-        "text": "average",
-        "start": 70.92,
-        "end": 71.34
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 71.38,
-    "end": 72.34,
-    "text": "for growth: two",
-    "words": [
-      {
-        "text": "for",
-        "start": 71.38,
-        "end": 71.56
-      },
-      {
-        "text": "growth:",
-        "start": 71.56,
-        "end": 72.17
-      },
-      {
-        "text": "two",
-        "start": 72.17,
-        "end": 72.34
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 72.34,
-    "end": 73.14,
-    "text": "to three short sets",
-    "words": [
-      {
-        "text": "to",
-        "start": 72.34,
-        "end": 72.44
-      },
-      {
-        "text": "three",
-        "start": 72.53,
-        "end": 72.62
-      },
-      {
-        "text": "short",
-        "start": 72.62,
-        "end": 72.86
-      },
-      {
-        "text": "sets",
-        "start": 72.95,
-        "end": 73.14
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 73.14,
-    "end": 73.6,
-    "text": "of twenty",
-    "words": [
-      {
-        "text": "of",
-        "start": 73.14,
-        "end": 73.25
-      },
-      {
-        "text": "twenty",
-        "start": 73.25,
-        "end": 73.6
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 73.6,
-    "end": 74.22,
-    "text": "to thirty hops,",
-    "words": [
-      {
-        "text": "to",
-        "start": 73.6,
-        "end": 73.71
-      },
-      {
-        "text": "thirty",
-        "start": 73.71,
-        "end": 74.06
-      },
-      {
-        "text": "hops,",
-        "start": 74.06,
-        "end": 74.22
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 74.22,
-    "end": 75.1,
-    "text": "once or twice",
-    "words": [
-      {
-        "text": "once",
-        "start": 74.22,
-        "end": 74.64
-      },
-      {
-        "text": "or",
-        "start": 74.64,
-        "end": 74.75
-      },
-      {
-        "text": "twice",
-        "start": 74.75,
-        "end": 75.01
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 75.1,
-    "end": 75.63,
-    "text": "a week.",
-    "words": [
-      {
-        "text": "a",
-        "start": 75.1,
-        "end": 75.15
-      },
-      {
-        "text": "week.",
-        "start": 75.15,
-        "end": 75.51
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 76.505,
-    "end": 77.105,
-    "text": "Six, walking,",
-    "words": [
-      {
-        "text": "Six,",
-        "start": 76.505,
-        "end": 76.525
-      },
-      {
-        "text": "walking,",
-        "start": 76.525,
-        "end": 77.105
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 77.105,
-    "end": 78.525,
-    "text": "stairs and hills.",
-    "words": [
-      {
-        "text": "stairs",
-        "start": 77.105,
-        "end": 77.595
-      },
-      {
-        "text": "and",
-        "start": 77.595,
-        "end": 77.845
-      },
-      {
-        "text": "hills.",
-        "start": 77.845,
-        "end": 78.475
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 78.525,
-    "end": 79.145,
-    "text": "Awesome daily",
-    "words": [
-      {
-        "text": "Awesome",
-        "start": 78.525,
+        "start": 78.715,
         "end": 78.875
       },
       {
-        "text": "daily",
+        "text": "skipping",
         "start": 78.875,
-        "end": 79.105
+        "end": 79.165
+      },
+      {
+        "text": "rope.",
+        "start": 79.585,
+        "end": 79.725
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 79.145,
-    "end": 79.875,
-    "text": "cardio, but too",
+    "start": 79.725,
+    "end": 80.415,
+    "text": "Great for feeling",
     "words": [
       {
-        "text": "cardio,",
-        "start": 79.145,
-        "end": 79.515
+        "text": "Great",
+        "start": 79.725,
+        "end": 79.955
       },
       {
-        "text": "but",
-        "start": 79.515,
-        "end": 79.675
+        "text": "for",
+        "start": 79.955,
+        "end": 80.095
       },
       {
-        "text": "too",
-        "start": 79.745,
-        "end": 79.875
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 79.875,
-    "end": 80.535,
-    "text": "light per step",
-    "words": [
-      {
-        "text": "light",
-        "start": 79.875,
-        "end": 80.085
-      },
-      {
-        "text": "per",
-        "start": 80.165,
-        "end": 80.275
-      },
-      {
-        "text": "step",
-        "start": 80.335,
+        "text": "feeling",
+        "start": 80.095,
         "end": 80.415
       }
     ],
@@ -2201,884 +2332,1344 @@ window.STUDIO_CAPTIONS = [
     "lane": "lower"
   },
   {
-    "start": 80.535,
-    "end": 81.245,
-    "text": "for real size.",
+    "start": 80.415,
+    "end": 80.825,
+    "text": "bouncy and",
     "words": [
       {
-        "text": "for",
-        "start": 80.535,
+        "text": "bouncy",
+        "start": 80.415,
         "end": 80.685
       },
       {
-        "text": "real",
+        "text": "and",
         "start": 80.685,
-        "end": 80.855
-      },
-      {
-        "text": "size.",
-        "start": 80.895,
-        "end": 81.245
+        "end": 80.825
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 81.245,
-    "end": 82.172,
-    "text": "One out of five,",
+    "start": 80.825,
+    "end": 81.655,
+    "text": "athletic, but each",
     "words": [
       {
-        "text": "One",
-        "start": 81.245,
-        "end": 81.625
+        "text": "athletic,",
+        "start": 80.825,
+        "end": 81.215
+      },
+      {
+        "text": "but",
+        "start": 81.315,
+        "end": 81.405
+      },
+      {
+        "text": "each",
+        "start": 81.505,
+        "end": 81.605
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 81.655,
+    "end": 82.335,
+    "text": "hop is pretty",
+    "words": [
+      {
+        "text": "hop",
+        "start": 81.655,
+        "end": 81.895
+      },
+      {
+        "text": "is",
+        "start": 81.975,
+        "end": 82.025
+      },
+      {
+        "text": "pretty",
+        "start": 82.145,
+        "end": 82.335
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 82.335,
+    "end": 83.225,
+    "text": "light for building",
+    "words": [
+      {
+        "text": "light",
+        "start": 82.335,
+        "end": 82.59
+      },
+      {
+        "text": "for",
+        "start": 82.59,
+        "end": 82.845
+      },
+      {
+        "text": "building",
+        "start": 82.845,
+        "end": 83.225
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 83.225,
+    "end": 83.645,
+    "text": "size.",
+    "words": [
+      {
+        "text": "size.",
+        "start": 83.225,
+        "end": 83.645
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 83.645,
+    "end": 84.165,
+    "text": "Two out of",
+    "words": [
+      {
+        "text": "Two",
+        "start": 83.645,
+        "end": 83.845
       },
       {
         "text": "out",
-        "start": 81.625,
-        "end": 81.775
+        "start": 83.845,
+        "end": 83.885
       },
       {
         "text": "of",
-        "start": 81.775,
-        "end": 81.875
-      },
-      {
-        "text": "five,",
-        "start": 81.925,
-        "end": 82.172
+        "start": 83.935,
+        "end": 84.045
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 82.172,
-    "end": 82.995,
-    "text": "okayish: keep it",
+    "start": 84.365,
+    "end": 84.995,
+    "text": "five: save it",
     "words": [
       {
-        "text": "okayish:",
-        "start": 82.172,
-        "end": 82.605
+        "text": "five:",
+        "start": 84.365,
+        "end": 84.665
       },
       {
-        "text": "keep",
-        "start": 82.605,
-        "end": 82.865
+        "text": "save",
+        "start": 84.665,
+        "end": 84.885
       },
       {
         "text": "it",
-        "start": 82.865,
-        "end": 82.995
+        "start": 84.885,
+        "end": 84.995
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 82.995,
-    "end": 83.573,
-    "text": "for twenty",
+    "start": 84.995,
+    "end": 85.785,
+    "text": "for warmups —",
     "words": [
       {
         "text": "for",
-        "start": 82.995,
-        "end": 83.135
+        "start": 84.995,
+        "end": 85.155
       },
       {
-        "text": "twenty",
-        "start": 83.185,
-        "end": 83.573
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 83.573,
-    "end": 84.475,
-    "text": "to forty minutes",
-    "words": [
-      {
-        "text": "to",
-        "start": 83.573,
-        "end": 83.702
-      },
-      {
-        "text": "forty",
-        "start": 83.702,
-        "end": 84.025
-      },
-      {
-        "text": "minutes",
-        "start": 84.025,
-        "end": 84.475
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 84.475,
-    "end": 85.515,
-    "text": "of daily cardio.",
-    "words": [
-      {
-        "text": "of",
-        "start": 84.475,
-        "end": 84.605
-      },
-      {
-        "text": "daily",
-        "start": 84.605,
-        "end": 84.895
-      },
-      {
-        "text": "cardio.",
-        "start": 84.925,
-        "end": 85.395
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 86.62,
-    "end": 87.19,
-    "text": "Three quick",
-    "words": [
-      {
-        "text": "Three",
-        "start": 86.62,
-        "end": 86.75
-      },
-      {
-        "text": "quick",
-        "start": 86.75,
-        "end": 87.11
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 87.19,
-    "end": 87.92,
-    "text": "upgrades.",
-    "words": [
-      {
-        "text": "upgrades.",
-        "start": 87.19,
-        "end": 87.92
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 87.92,
-    "end": 88.57,
-    "text": "First, pause low",
-    "words": [
-      {
-        "text": "First,",
-        "start": 87.92,
-        "end": 88.22
-      },
-      {
-        "text": "pause",
-        "start": 88.26,
-        "end": 88.44
-      },
-      {
-        "text": "low",
-        "start": 88.44,
-        "end": 88.57
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 88.57,
-    "end": 89.09,
-    "text": "at the bottom",
-    "words": [
-      {
-        "text": "at",
-        "start": 88.57,
-        "end": 88.65
-      },
-      {
-        "text": "the",
-        "start": 88.65,
-        "end": 88.78
-      },
-      {
-        "text": "bottom",
-        "start": 88.78,
-        "end": 89.09
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 89.09,
-    "end": 89.45,
-    "text": "instead of",
-    "words": [
-      {
-        "text": "instead",
-        "start": 89.09,
-        "end": 89.34
-      },
-      {
-        "text": "of",
-        "start": 89.35,
-        "end": 89.45
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 89.45,
-    "end": 90.32,
-    "text": "bouncing.",
-    "words": [
-      {
-        "text": "bouncing.",
-        "start": 89.45,
-        "end": 90.26
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 90.32,
-    "end": 91.03,
-    "text": "Second, after",
-    "words": [
-      {
-        "text": "Second,",
-        "start": 90.32,
-        "end": 90.62
-      },
-      {
-        "text": "after",
-        "start": 90.63,
-        "end": 90.91
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 91.18,
-    "end": 91.66,
-    "text": "failure — meaning",
-    "words": [
-      {
-        "text": "failure",
-        "start": 91.18,
-        "end": 91.33
+        "text": "warmups",
+        "start": 85.155,
+        "end": 85.785
       },
       {
         "text": "—",
-        "start": 91.33,
-        "end": 91.33
-      },
-      {
-        "text": "meaning",
-        "start": 91.33,
-        "end": 91.66
+        "start": 85.785,
+        "end": 85.785
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 91.66,
-    "end": 92.03,
-    "text": "you can't",
+    "start": 85.785,
+    "end": 86.375,
+    "text": "two or three",
     "words": [
       {
-        "text": "you",
-        "start": 91.66,
-        "end": 91.8
-      },
-      {
-        "text": "can't",
-        "start": 91.8,
-        "end": 92.03
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 92.03,
-    "end": 92.77,
-    "text": "push one more full",
-    "words": [
-      {
-        "text": "push",
-        "start": 92.03,
-        "end": 92.12
-      },
-      {
-        "text": "one",
-        "start": 92.12,
-        "end": 92.48
-      },
-      {
-        "text": "more",
-        "start": 92.48,
-        "end": 92.55
-      },
-      {
-        "text": "full",
-        "start": 92.55,
-        "end": 92.65
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 92.82,
-    "end": 93.39,
-    "text": "rep — keep going",
-    "words": [
-      {
-        "text": "rep",
-        "start": 92.82,
-        "end": 92.97
-      },
-      {
-        "text": "—",
-        "start": 92.97,
-        "end": 92.97
-      },
-      {
-        "text": "keep",
-        "start": 92.97,
-        "end": 93.16
-      },
-      {
-        "text": "going",
-        "start": 93.16,
-        "end": 93.36
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 93.39,
-    "end": 94.31,
-    "text": "with small half-reps",
-    "words": [
-      {
-        "text": "with",
-        "start": 93.39,
-        "end": 93.58
-      },
-      {
-        "text": "small",
-        "start": 93.58,
-        "end": 93.77
-      },
-      {
-        "text": "half-reps",
-        "start": 93.85,
-        "end": 94.31
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 94.31,
-    "end": 94.99,
-    "text": "in the bottom",
-    "words": [
-      {
-        "text": "in",
-        "start": 94.31,
-        "end": 94.58
-      },
-      {
-        "text": "the",
-        "start": 94.58,
-        "end": 94.61
-      },
-      {
-        "text": "bottom",
-        "start": 94.61,
-        "end": 94.97
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 94.99,
-    "end": 95.64,
-    "text": "stretch.",
-    "words": [
-      {
-        "text": "stretch.",
-        "start": 94.99,
-        "end": 95.52
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 95.88,
-    "end": 96.412,
-    "text": "Studies show ten",
-    "words": [
-      {
-        "text": "Studies",
-        "start": 95.88,
-        "end": 96.02
-      },
-      {
-        "text": "show",
-        "start": 96.02,
-        "end": 96.27
-      },
-      {
-        "text": "ten",
-        "start": 96.27,
-        "end": 96.412
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 96.412,
-    "end": 97.25,
-    "text": "percent inner-calf",
-    "words": [
-      {
-        "text": "percent",
-        "start": 96.412,
-        "end": 96.744
-      },
-      {
-        "text": "inner-calf",
-        "start": 96.744,
-        "end": 97.17
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 97.25,
-    "end": 98.01,
-    "text": "growth versus",
-    "words": [
-      {
-        "text": "growth",
-        "start": 97.25,
-        "end": 97.62
-      },
-      {
-        "text": "versus",
-        "start": 97.62,
-        "end": 97.89
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 98.25,
-    "end": 98.64,
-    "text": "seven, or matched",
-    "words": [
-      {
-        "text": "seven,",
-        "start": 98.25,
-        "end": 98.27
+        "text": "two",
+        "start": 85.785,
+        "end": 85.935
       },
       {
         "text": "or",
-        "start": 98.28,
-        "end": 98.33
+        "start": 86.035,
+        "end": 86.105
       },
       {
-        "text": "matched",
-        "start": 98.35,
-        "end": 98.64
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 98.64,
-    "end": 99.29,
-    "text": "growth in half",
-    "words": [
-      {
-        "text": "growth",
-        "start": 98.64,
-        "end": 98.89
-      },
-      {
-        "text": "in",
-        "start": 98.89,
-        "end": 98.97
-      },
-      {
-        "text": "half",
-        "start": 98.97,
-        "end": 99.17
+        "text": "three",
+        "start": 86.105,
+        "end": 86.325
       }
     ],
     "role": "body"
   },
   {
-    "start": 99.44,
-    "end": 100.17,
-    "text": "the sets.",
+    "start": 86.375,
+    "end": 86.845,
+    "text": "quick sets",
+    "words": [
+      {
+        "text": "quick",
+        "start": 86.375,
+        "end": 86.605
+      },
+      {
+        "text": "sets",
+        "start": 86.725,
+        "end": 86.845
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 86.845,
+    "end": 87.825,
+    "text": "of twenty to thirty",
+    "words": [
+      {
+        "text": "of",
+        "start": 86.845,
+        "end": 86.915
+      },
+      {
+        "text": "twenty",
+        "start": 86.915,
+        "end": 87.405
+      },
+      {
+        "text": "to",
+        "start": 87.405,
+        "end": 87.455
+      },
+      {
+        "text": "thirty",
+        "start": 87.455,
+        "end": 87.825
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 87.825,
+    "end": 88.405,
+    "text": "hops.",
+    "words": [
+      {
+        "text": "hops.",
+        "start": 87.825,
+        "end": 88.285
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 88.616,
+    "end": 90.036,
+    "text": "Sixth, walking,",
+    "words": [
+      {
+        "text": "Sixth,",
+        "start": 88.616,
+        "end": 89.166
+      },
+      {
+        "text": "walking,",
+        "start": 89.386,
+        "end": 89.916
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 90.066,
+    "end": 91.616,
+    "text": "stairs, and hills.",
+    "words": [
+      {
+        "text": "stairs,",
+        "start": 90.066,
+        "end": 90.546
+      },
+      {
+        "text": "and",
+        "start": 90.546,
+        "end": 90.816
+      },
+      {
+        "text": "hills.",
+        "start": 90.816,
+        "end": 91.566
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 91.616,
+    "end": 92.286,
+    "text": "Awesome for",
+    "words": [
+      {
+        "text": "Awesome",
+        "start": 91.616,
+        "end": 92.026
+      },
+      {
+        "text": "for",
+        "start": 92.026,
+        "end": 92.166
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 92.386,
+    "end": 93.346,
+    "text": "your heart and daily",
+    "words": [
+      {
+        "text": "your",
+        "start": 92.386,
+        "end": 92.486
+      },
+      {
+        "text": "heart",
+        "start": 92.486,
+        "end": 92.816
+      },
+      {
+        "text": "and",
+        "start": 92.816,
+        "end": 92.916
+      },
+      {
+        "text": "daily",
+        "start": 93.076,
+        "end": 93.346
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 93.346,
+    "end": 94.226,
+    "text": "energy, just way",
+    "words": [
+      {
+        "text": "energy,",
+        "start": 93.346,
+        "end": 93.766
+      },
+      {
+        "text": "just",
+        "start": 93.836,
+        "end": 94.026
+      },
+      {
+        "text": "way",
+        "start": 94.026,
+        "end": 94.226
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 94.226,
+    "end": 94.956,
+    "text": "too light per",
+    "words": [
+      {
+        "text": "too",
+        "start": 94.226,
+        "end": 94.366
+      },
+      {
+        "text": "light",
+        "start": 94.586,
+        "end": 94.756
+      },
+      {
+        "text": "per",
+        "start": 94.756,
+        "end": 94.956
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 94.956,
+    "end": 95.636,
+    "text": "step to grow",
+    "words": [
+      {
+        "text": "step",
+        "start": 94.956,
+        "end": 95.116
+      },
+      {
+        "text": "to",
+        "start": 95.266,
+        "end": 95.346
+      },
+      {
+        "text": "grow",
+        "start": 95.396,
+        "end": 95.636
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 95.636,
+    "end": 96.536,
+    "text": "bigger calves.",
+    "words": [
+      {
+        "text": "bigger",
+        "start": 95.636,
+        "end": 96.026
+      },
+      {
+        "text": "calves.",
+        "start": 96.026,
+        "end": 96.416
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 96.716,
+    "end": 97.126,
+    "text": "One out of",
+    "words": [
+      {
+        "text": "One",
+        "start": 96.716,
+        "end": 96.826
+      },
+      {
+        "text": "out",
+        "start": 96.826,
+        "end": 96.946
+      },
+      {
+        "text": "of",
+        "start": 97.026,
+        "end": 97.126
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 97.126,
+    "end": 97.766,
+    "text": "five: keep it",
+    "words": [
+      {
+        "text": "five:",
+        "start": 97.126,
+        "end": 97.486
+      },
+      {
+        "text": "keep",
+        "start": 97.486,
+        "end": 97.636
+      },
+      {
+        "text": "it",
+        "start": 97.706,
+        "end": 97.766
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 97.766,
+    "end": 98.346,
+    "text": "as your daily",
+    "words": [
+      {
+        "text": "as",
+        "start": 97.766,
+        "end": 97.886
+      },
+      {
+        "text": "your",
+        "start": 97.886,
+        "end": 97.996
+      },
+      {
+        "text": "daily",
+        "start": 98.146,
+        "end": 98.346
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 98.346,
+    "end": 99.046,
+    "text": "cardio, twenty",
+    "words": [
+      {
+        "text": "cardio,",
+        "start": 98.346,
+        "end": 98.766
+      },
+      {
+        "text": "twenty",
+        "start": 98.826,
+        "end": 99.046
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 99.046,
+    "end": 100.036,
+    "text": "to forty minutes.",
+    "words": [
+      {
+        "text": "to",
+        "start": 99.046,
+        "end": 99.066
+      },
+      {
+        "text": "forty",
+        "start": 99.146,
+        "end": 99.336
+      },
+      {
+        "text": "minutes.",
+        "start": 99.586,
+        "end": 99.916
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 100.205,
+    "end": 101.345,
+    "text": "Three quick tips",
+    "words": [
+      {
+        "text": "Three",
+        "start": 100.205,
+        "end": 100.555
+      },
+      {
+        "text": "quick",
+        "start": 100.555,
+        "end": 100.945
+      },
+      {
+        "text": "tips",
+        "start": 100.945,
+        "end": 101.255
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 101.345,
+    "end": 102.135,
+    "text": "to make every",
+    "words": [
+      {
+        "text": "to",
+        "start": 101.345,
+        "end": 101.395
+      },
+      {
+        "text": "make",
+        "start": 101.455,
+        "end": 101.705
+      },
+      {
+        "text": "every",
+        "start": 101.855,
+        "end": 102.135
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 102.135,
+    "end": 103.045,
+    "text": "set count.",
+    "words": [
+      {
+        "text": "set",
+        "start": 102.135,
+        "end": 102.355
+      },
+      {
+        "text": "count.",
+        "start": 102.465,
+        "end": 102.965
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 103.045,
+    "end": 103.955,
+    "text": "First, pause down",
+    "words": [
+      {
+        "text": "First,",
+        "start": 103.045,
+        "end": 103.425
+      },
+      {
+        "text": "pause",
+        "start": 103.605,
+        "end": 103.725
+      },
+      {
+        "text": "down",
+        "start": 103.725,
+        "end": 103.955
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 103.955,
+    "end": 104.605,
+    "text": "at the bottom",
+    "words": [
+      {
+        "text": "at",
+        "start": 103.955,
+        "end": 104.065
+      },
+      {
+        "text": "the",
+        "start": 104.065,
+        "end": 104.235
+      },
+      {
+        "text": "bottom",
+        "start": 104.235,
+        "end": 104.605
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 104.605,
+    "end": 105.095,
+    "text": "instead of",
+    "words": [
+      {
+        "text": "instead",
+        "start": 104.605,
+        "end": 104.925
+      },
+      {
+        "text": "of",
+        "start": 104.925,
+        "end": 105.025
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 105.095,
+    "end": 105.925,
+    "text": "bouncing back up.",
+    "words": [
+      {
+        "text": "bouncing",
+        "start": 105.095,
+        "end": 105.405
+      },
+      {
+        "text": "back",
+        "start": 105.405,
+        "end": 105.665
+      },
+      {
+        "text": "up.",
+        "start": 105.665,
+        "end": 105.805
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 106.385,
+    "end": 107.025,
+    "text": "Second, once you",
+    "words": [
+      {
+        "text": "Second,",
+        "start": 106.385,
+        "end": 106.415
+      },
+      {
+        "text": "once",
+        "start": 106.425,
+        "end": 106.725
+      },
+      {
+        "text": "you",
+        "start": 106.725,
+        "end": 106.945
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 107.025,
+    "end": 108.045,
+    "text": "can't do another",
+    "words": [
+      {
+        "text": "can't",
+        "start": 107.025,
+        "end": 107.335
+      },
+      {
+        "text": "do",
+        "start": 107.335,
+        "end": 107.475
+      },
+      {
+        "text": "another",
+        "start": 107.565,
+        "end": 107.925
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 108.075,
+    "end": 108.705,
+    "text": "full rep,",
+    "words": [
+      {
+        "text": "full",
+        "start": 108.075,
+        "end": 108.335
+      },
+      {
+        "text": "rep,",
+        "start": 108.335,
+        "end": 108.685
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 108.705,
+    "end": 109.265,
+    "text": "keep going",
+    "words": [
+      {
+        "text": "keep",
+        "start": 108.705,
+        "end": 108.915
+      },
+      {
+        "text": "going",
+        "start": 108.915,
+        "end": 109.265
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 109.265,
+    "end": 110.165,
+    "text": "with small half-reps",
+    "words": [
+      {
+        "text": "with",
+        "start": 109.265,
+        "end": 109.425
+      },
+      {
+        "text": "small",
+        "start": 109.425,
+        "end": 109.635
+      },
+      {
+        "text": "half-reps",
+        "start": 109.825,
+        "end": 110.165
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 110.165,
+    "end": 110.525,
+    "text": "right down",
+    "words": [
+      {
+        "text": "right",
+        "start": 110.165,
+        "end": 110.335
+      },
+      {
+        "text": "down",
+        "start": 110.405,
+        "end": 110.525
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 110.525,
+    "end": 111.065,
+    "text": "in that bottom",
+    "words": [
+      {
+        "text": "in",
+        "start": 110.525,
+        "end": 110.605
+      },
+      {
+        "text": "that",
+        "start": 110.605,
+        "end": 110.765
+      },
+      {
+        "text": "bottom",
+        "start": 110.765,
+        "end": 110.955
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 111.065,
+    "end": 111.815,
+    "text": "stretch —",
+    "words": [
+      {
+        "text": "stretch",
+        "start": 111.065,
+        "end": 111.455
+      },
+      {
+        "text": "—",
+        "start": 111.455,
+        "end": 111.815
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 111.815,
+    "end": 112.276,
+    "text": "studies saw ten",
+    "words": [
+      {
+        "text": "studies",
+        "start": 111.815,
+        "end": 111.895
+      },
+      {
+        "text": "saw",
+        "start": 111.895,
+        "end": 112.115
+      },
+      {
+        "text": "ten",
+        "start": 112.115,
+        "end": 112.276
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 112.276,
+    "end": 113.135,
+    "text": "percent inner-calf",
+    "words": [
+      {
+        "text": "percent",
+        "start": 112.276,
+        "end": 112.652
+      },
+      {
+        "text": "inner-calf",
+        "start": 112.652,
+        "end": 113.135
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 113.135,
+    "end": 113.975,
+    "text": "growth instead",
+    "words": [
+      {
+        "text": "growth",
+        "start": 113.135,
+        "end": 113.525
+      },
+      {
+        "text": "instead",
+        "start": 113.525,
+        "end": 113.975
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 113.975,
+    "end": 114.665,
+    "text": "of seven, or",
+    "words": [
+      {
+        "text": "of",
+        "start": 113.975,
+        "end": 114.085
+      },
+      {
+        "text": "seven,",
+        "start": 114.105,
+        "end": 114.315
+      },
+      {
+        "text": "or",
+        "start": 114.315,
+        "end": 114.665
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 114.665,
+    "end": 115.395,
+    "text": "the same growth",
     "words": [
       {
         "text": "the",
-        "start": 99.44,
-        "end": 99.47
+        "start": 114.665,
+        "end": 114.745
+      },
+      {
+        "text": "same",
+        "start": 114.745,
+        "end": 114.965
+      },
+      {
+        "text": "growth",
+        "start": 115.225,
+        "end": 115.395
+      }
+    ],
+    "role": "body",
+    "lane": "lower"
+  },
+  {
+    "start": 115.395,
+    "end": 116.645,
+    "text": "in half the sets.",
+    "words": [
+      {
+        "text": "in",
+        "start": 115.395,
+        "end": 115.435
+      },
+      {
+        "text": "half",
+        "start": 115.525,
+        "end": 115.735
+      },
+      {
+        "text": "the",
+        "start": 115.805,
+        "end": 115.975
       },
       {
         "text": "sets.",
-        "start": 99.47,
-        "end": 100.17
+        "start": 115.975,
+        "end": 116.525
       }
     ],
     "role": "body",
     "lane": "lower"
   },
   {
-    "start": 100.17,
-    "end": 100.75,
-    "text": "Third, pair",
+    "start": 116.885,
+    "end": 117.525,
+    "text": "Third, do both",
     "words": [
       {
         "text": "Third,",
-        "start": 100.17,
-        "end": 100.54
+        "start": 116.885,
+        "end": 116.995
       },
       {
-        "text": "pair",
-        "start": 100.74,
-        "end": 100.75
+        "text": "do",
+        "start": 116.995,
+        "end": 117.215
+      },
+      {
+        "text": "both",
+        "start": 117.215,
+        "end": 117.445
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 100.75,
-    "end": 101.34,
+    "start": 117.525,
+    "end": 118.265,
     "text": "straight-leg",
     "words": [
       {
         "text": "straight-leg",
-        "start": 100.75,
-        "end": 101.34
+        "start": 117.525,
+        "end": 118.265
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 101.34,
-    "end": 101.87,
-    "text": "raises with",
+    "start": 118.265,
+    "end": 119.365,
+    "text": "and seated raises",
     "words": [
       {
-        "text": "raises",
-        "start": 101.34,
-        "end": 101.66
+        "text": "and",
+        "start": 118.265,
+        "end": 118.425
       },
-      {
-        "text": "with",
-        "start": 101.66,
-        "end": 101.87
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 101.87,
-    "end": 102.55,
-    "text": "seated ones.",
-    "words": [
       {
         "text": "seated",
-        "start": 101.87,
-        "end": 102.23
+        "start": 118.575,
+        "end": 118.885
       },
       {
-        "text": "ones.",
-        "start": 102.23,
-        "end": 102.43
+        "text": "raises",
+        "start": 118.975,
+        "end": 119.365
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 103.59,
-    "end": 104.09,
-    "text": "Make standing",
+    "start": 119.365,
+    "end": 120.265,
+    "text": "in your week.",
     "words": [
       {
-        "text": "Make",
-        "start": 103.59,
-        "end": 103.6
+        "text": "in",
+        "start": 119.365,
+        "end": 119.415
+      },
+      {
+        "text": "your",
+        "start": 119.765,
+        "end": 119.795
+      },
+      {
+        "text": "week.",
+        "start": 119.795,
+        "end": 120.145
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 120.618,
+    "end": 121.198,
+    "text": "Build your week",
+    "words": [
+      {
+        "text": "Build",
+        "start": 120.618,
+        "end": 120.818
+      },
+      {
+        "text": "your",
+        "start": 120.818,
+        "end": 121.008
+      },
+      {
+        "text": "week",
+        "start": 121.008,
+        "end": 121.198
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 121.198,
+    "end": 121.878,
+    "text": "around standing",
+    "words": [
+      {
+        "text": "around",
+        "start": 121.198,
+        "end": 121.478
       },
       {
         "text": "standing",
-        "start": 103.6,
-        "end": 104.09
+        "start": 121.478,
+        "end": 121.878
       }
     ],
-    "role": "outro",
-    "lane": "lower"
+    "role": "outro"
   },
   {
-    "start": 104.09,
-    "end": 104.83,
+    "start": 121.878,
+    "end": 122.598,
     "text": "and step raises",
     "words": [
       {
         "text": "and",
-        "start": 104.09,
-        "end": 104.21
+        "start": 121.878,
+        "end": 122.028
       },
       {
         "text": "step",
-        "start": 104.21,
-        "end": 104.45
+        "start": 122.088,
+        "end": 122.168
       },
       {
         "text": "raises",
-        "start": 104.53,
-        "end": 104.83
+        "start": 122.248,
+        "end": 122.548
       }
     ],
-    "role": "outro",
-    "lane": "lower"
+    "role": "outro"
   },
   {
-    "start": 104.83,
-    "end": 106.15,
-    "text": "your base twice a week,",
+    "start": 122.598,
+    "end": 123.218,
+    "text": "twice a week,",
     "words": [
       {
-        "text": "your",
-        "start": 104.83,
-        "end": 105.08
-      },
-      {
-        "text": "base",
-        "start": 105.08,
-        "end": 105.32
-      },
-      {
         "text": "twice",
-        "start": 105.38,
-        "end": 105.68
+        "start": 122.598,
+        "end": 122.868
       },
       {
         "text": "a",
-        "start": 105.68,
-        "end": 105.74
+        "start": 122.868,
+        "end": 122.928
       },
       {
         "text": "week,",
-        "start": 105.74,
-        "end": 106.14
+        "start": 122.928,
+        "end": 123.218
       }
     ],
-    "role": "outro",
-    "lane": "lower"
+    "role": "outro"
   },
   {
-    "start": 106.15,
-    "end": 106.98,
-    "text": "add seated work,",
+    "start": 123.218,
+    "end": 124.178,
+    "text": "sprinkle in seated",
     "words": [
       {
-        "text": "add",
-        "start": 106.15,
-        "end": 106.31
+        "text": "sprinkle",
+        "start": 123.218,
+        "end": 123.658
+      },
+      {
+        "text": "in",
+        "start": 123.658,
+        "end": 123.778
       },
       {
         "text": "seated",
-        "start": 106.31,
-        "end": 106.65
-      },
-      {
-        "text": "work,",
-        "start": 106.65,
-        "end": 106.98
+        "start": 123.778,
+        "end": 124.178
       }
     ],
-    "role": "outro",
-    "lane": "lower"
+    "role": "outro"
   },
   {
-    "start": 106.98,
-    "end": 107.49,
-    "text": "save hops",
+    "start": 124.178,
+    "end": 125.018,
+    "text": "raises, and save",
     "words": [
       {
-        "text": "save",
-        "start": 106.98,
-        "end": 107.19
-      },
-      {
-        "text": "hops",
-        "start": 107.19,
-        "end": 107.39
-      }
-    ],
-    "role": "outro",
-    "lane": "lower"
-  },
-  {
-    "start": 107.49,
-    "end": 108.35,
-    "text": "for warmups.",
-    "words": [
-      {
-        "text": "for",
-        "start": 107.49,
-        "end": 107.73
-      },
-      {
-        "text": "warmups.",
-        "start": 107.73,
-        "end": 108.35
-      }
-    ],
-    "role": "outro",
-    "lane": "lower"
-  },
-  {
-    "start": 108.35,
-    "end": 108.98,
-    "text": "Sets and reps",
-    "words": [
-      {
-        "text": "Sets",
-        "start": 108.35,
-        "end": 108.59
+        "text": "raises,",
+        "start": 124.178,
+        "end": 124.538
       },
       {
         "text": "and",
-        "start": 108.59,
-        "end": 108.75
+        "start": 124.538,
+        "end": 124.698
       },
       {
-        "text": "reps",
-        "start": 108.75,
-        "end": 108.98
+        "text": "save",
+        "start": 124.738,
+        "end": 125.018
       }
     ],
-    "role": "outro",
-    "lane": "lower"
+    "role": "outro"
   },
   {
-    "start": 108.98,
-    "end": 109.72,
-    "text": "are on screen —",
+    "start": 125.018,
+    "end": 126.128,
+    "text": "hops for warming",
     "words": [
+      {
+        "text": "hops",
+        "start": 125.018,
+        "end": 125.338
+      },
+      {
+        "text": "for",
+        "start": 125.338,
+        "end": 125.578
+      },
+      {
+        "text": "warming",
+        "start": 125.578,
+        "end": 126.128
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 126.128,
+    "end": 126.578,
+    "text": "up.",
+    "words": [
+      {
+        "text": "up.",
+        "start": 126.128,
+        "end": 126.538
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 126.578,
+    "end": 127.008,
+    "text": "Which one are",
+    "words": [
+      {
+        "text": "Which",
+        "start": 126.578,
+        "end": 126.738
+      },
+      {
+        "text": "one",
+        "start": 126.778,
+        "end": 126.878
+      },
       {
         "text": "are",
-        "start": 108.98,
-        "end": 109.15
-      },
-      {
-        "text": "on",
-        "start": 109.15,
-        "end": 109.26
-      },
-      {
-        "text": "screen",
-        "start": 109.26,
-        "end": 109.72
-      },
-      {
-        "text": "—",
-        "start": 109.72,
-        "end": 109.72
+        "start": 126.878,
+        "end": 127.008
       }
     ],
-    "role": "outro",
-    "lane": "lower"
+    "role": "outro"
   },
   {
-    "start": 109.72,
-    "end": 110.47,
-    "text": "which move hits",
+    "start": 127.008,
+    "end": 127.568,
+    "text": "you trying next",
     "words": [
       {
-        "text": "which",
-        "start": 109.72,
-        "end": 110.0
+        "text": "you",
+        "start": 127.008,
+        "end": 127.138
       },
       {
-        "text": "move",
-        "start": 110.01,
-        "end": 110.24
-      },
-      {
-        "text": "hits",
-        "start": 110.24,
-        "end": 110.47
-      }
-    ],
-    "role": "outro",
-    "lane": "lower"
-  },
-  {
-    "start": 110.47,
-    "end": 111.47,
-    "text": "your next leg day?",
-    "words": [
-      {
-        "text": "your",
-        "start": 110.47,
-        "end": 110.69
+        "text": "trying",
+        "start": 127.138,
+        "end": 127.398
       },
       {
         "text": "next",
-        "start": 110.69,
-        "end": 110.84
-      },
+        "start": 127.398,
+        "end": 127.568
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 127.568,
+    "end": 128.098,
+    "text": "leg day?",
+    "words": [
       {
         "text": "leg",
-        "start": 110.84,
-        "end": 111.15
+        "start": 127.568,
+        "end": 127.698
       },
       {
         "text": "day?",
-        "start": 111.15,
-        "end": 111.35
+        "start": 127.698,
+        "end": 127.978
       }
     ],
     "role": "outro"

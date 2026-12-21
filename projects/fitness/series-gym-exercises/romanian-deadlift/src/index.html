@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Romanian Deadlift</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Off-white sharp minimal standard for series-gym-exercises.
+     * Zero boxes, outlines, fills, pills, or formal slide notations (MGL-012). */
+    #root {
+      background: #F6F3EC;
+      color: #1B1D29;
+      font-family: 'Inter', sans-serif;
+    }
+    #gl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    .ex-title-wrap {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 132px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .ex-title-mask {
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+    .ex-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: 46px;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #1B1D29;
+    }
+    .ex-rule {
+      width: 148px;
+      height: 2px;
+      margin-top: 8px;
+      background: #C2381F;
+      transform-origin: 0% 50%;
+    }
+    .ex-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4A4E60;
+    }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="38.6">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * Romanian Deadlift — series-gym-exercises flagship sample (portrait 720x1280 @ 30 fps).
+ * Common rules: off-white #F6F3EC, sharp unboxed objects & text (MGL-012), sharp-thin bare captions
+ * (#4A4E60 base, #C2381F spoken-word highlight), plain beginner language (MGL-013), upbeat-loop BGM.
+ * Variable opening craft: crane-drop 3/4 -> side camera move + live vertical bar-path plumb line draw
+ * + kinetic split-mask title reveal with hairline underline sweep.
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, D = C.duration || 38.6, W = 720, H = 1280, D2R = Math.PI / 180;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, T3 = K.t3d, FX = T3.film, EQ = T3.equipment, X3 = T3.exercises;
+
+  var PAPER = '#F6F3EC', INK = '#1B1D29', INK2 = '#4A4E60', RULE = '#CFC7B7';
+  var ACCENT = '#C2381F', OK = '#0F766E', COBALT = '#2A4FD8';
+
+  function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function pref(p, o) { var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+  function merge() { var r = {}; for (var i = 0; i < arguments.length; i++) for (var k in arguments[i]) r[k] = arguments[i][k]; return r; }
+
+  // ------------------------------------------------------------------ Light #F6F3EC 3D stage + sharp radial grid
+  var stage = T3.stage(document.getElementById('gl'), {
+    width: W, height: H, grid: false, dark: false, bg: PAPER, far: 16000, fog: [2900, 9200]
+  });
+
+  function canvasTex(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+  var gridTex = canvasTex(512, 512, function (x, w, h) {
+    x.strokeStyle = 'rgba(27,29,41,0.14)';
+    x.lineWidth = 1.5;
+    for (var i = 0; i <= 8; i++) {
+      var q = i * w / 8;
+      x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+      x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+    }
+    x.globalCompositeOperation = 'destination-in';
+    var rg = x.createRadialGradient(256, 256, 30, 256, 256, 256);
+    rg.addColorStop(0, 'rgba(0,0,0,1)');
+    rg.addColorStop(0.58, 'rgba(0,0,0,0.65)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+  });
+  var gridMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1700, 1700),
+    new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, depthWrite: false })
+  );
+  gridMesh.rotation.x = -Math.PI / 2;
+  gridMesh.position.set(0, 0.2, 0);
+  stage.world.add(gridMesh);
+
+  // Subtle floor reference line under mid-foot (sharp architectural datum)
+  var datumGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-420, 0.6, 0), new THREE.Vector3(420, 0.6, 0)
+  ]);
+  var datumLine = new THREE.Line(datumGeo, new THREE.LineBasicMaterial({ color: 0xC2381F, transparent: true, opacity: 0.35 }));
+  stage.world.add(datumLine);
+
+  // Soft ground shadow tied cleanly to figure
+  var shadow = stage.blob(460, 290, 0, 0, 0);
+
+  // ------------------------------------------------------------------ Single continuous 3D Tibi (male, unoccluded posterior view)
+  var rdlDef = X3['romanian-deadlift'];
+  var m = T3.motion();
+  var sc = T3.scene(stage, 'romanian-deadlift', { figId: 'a', gender: 'm', motion: m, at: 0, reps: 0, period: 3.9 });
+  var fig = sc.fig;
+  fig.props.push(shadow);
+  m.paths = []; // clear automatic reps; author exact word-synced reps below
+
+  // Exact secondary rounded-back RDL pose function for the s5 mistake beat (same planted feet, same bar-over-midfoot!).
+  var fx = 50, yaw = 8, grip = fig.spec.shx + 20;
+  var barZ = (T3.HEEL.z + T3.TIP.z) / 2 * Math.cos(yaw * D2R);
+  var rdlBaseCfg = merge({ ly: fig.spec.shy - 150, dxs: grip - fig.spec.shx, fx: fx, barZ: barZ, slack: 6, plate: 98 }, rdlDef.solver);
+  var solveFlat = fig.solve;
+  var solveRound = T3.hingeSolver(merge(rdlBaseCfg, { bottom: 162, round: 38, gapTop: 2.5, gapBottom: 6 }));
+
+  // Helper replicating buildHinge's arm wrist orientation for arbitrary solver output
+  var armVec = new THREE.Vector3(), shVec = new THREE.Vector3(), bpVec = new THREE.Vector3(), nU = new THREE.Vector3(), X_AX = new THREE.Vector3(1, 0, 0);
+  function poseFrom(solve, s, extraLean) {
+    var g = solve(s), pr = g.pitch * D2R, r = 262.8;
+    var leanVal = g.lean + (extraLean || 0);
+    var q = {
+      x: 0, y: g.H[0] + 6 * Math.cos(pr), z: g.H[1] + 6 * Math.sin(pr),
+      pitch: g.pitch, lean: leanVal, neckF: -0.3 * g.phi, headF: 0
+    };
+    ['L', 'R'].forEach(function (sd) {
+      var sg = sd === 'L' ? 1 : -1;
+      shVec.set(sg * fig.spec.shx, g.S[0], g.S[1]);
+      bpVec.set(sg * grip, g.barY, g.barZ);
+      armVec.copy(bpVec).sub(shVec).normalize();
+      nU.crossVectors(X_AX, armVec).normalize();
+      var wv = armVec.multiplyScalar(238.0);
+      q['hx' + sd] = wv.x; q['hy' + sd] = wv.y; q['hz' + sd] = wv.z;
+    });
+    return pref('a.', q);
+  }
+  function flatPose(s) { return fig.pose(s); }
+  function blendPose(p0, p1, u) {
+    var out = {};
+    for (var k in p0) out[k] = lerp(p0[k], p1[k], u);
+    return out;
+  }
+
+  // Frame 0 starts MID-HINGE (s=0.38) so hook is live on frame 1!
+  m.base(flatPose(0.38));
+
+  // s1 Hook (0.00 - 4.26): crisp opening hinge down -> tall stand
+  m.path(0.00, 1.85, function (u) { return flatPose(lerp(0.38, 0.96, u)); }, 'sine.inOut');
+  m.path(1.85, 2.15, function (u) { return flatPose(lerp(0.96, 0.00, u)); }, 'power2.inOut');
+
+  // s2 Target & Setup (4.26 - 11.56): slow rep showing lit back-of-thighs & glutes, then stand tall & soften knees
+  m.path(4.26, 2.35, function (u) { return flatPose(lerp(0.00, 0.88, u)); }, 'sine.inOut');
+  m.path(6.61, 1.95, function (u) { return flatPose(lerp(0.88, 0.00, u)); }, 'power2.inOut');
+  // Subtle athletic knee-soften + grip settle during "Stand tall, grip just outside your thighs, slightly soften your knees"
+  m.path(8.56, 1.40, function (u) { return flatPose(lerp(0.00, 0.06, u)); }, 'sine.inOut');
+  m.path(9.96, 1.50, function (u) { return flatPose(lerp(0.06, 0.14, u)); }, 'sine.inOut');
+
+  // s3 Hip Hinge (11.56 - 18.86): textbook slow eccentric hinge down, synced to "push your hips straight back"
+  m.path(11.56, 1.30, function (u) { return flatPose(lerp(0.14, 0.02, u)); }, 'sine.inOut');
+  m.path(12.86, 4.75, function (u) { return flatPose(lerp(0.02, 1.00, u)); }, 'sine.inOut');
+  m.path(17.61, 1.25, function (u) { return flatPose(lerp(1.00, 0.94, u)); }, 'sine.inOut'); // alive bottom hold
+
+  // s4 Drive Up (18.86 - 23.12): flat back -> squeeze glutes -> drive hips forward tall
+  m.path(18.86, 0.55, function (u) { return flatPose(lerp(0.94, 1.00, u)); }, 'sine.inOut');
+  m.path(19.41, 2.65, function (u) { return flatPose(lerp(1.00, 0.00, u)); }, 'power2.inOut');
+  m.path(22.06, 1.06, function (u) { return flatPose(lerp(0.00, 0.04, u)); }, 'sine.inOut');
+
+  // s5 Mistake & Fix (23.12 - 30.90): rounded spine mistake -> snap higher with flat spine -> stand tall
+  m.path(23.12, 0.50, function (u) { return flatPose(lerp(0.04, 0.00, u)); }, 'sine.inOut');
+  m.path(23.62, 2.35, function (u) { return poseFrom(solveRound, lerp(0.00, 0.96, u)); }, 'sine.inOut');
+  m.path(25.97, 0.85, function (u) { return blendPose(poseFrom(solveRound, 0.96), poseFrom(solveRound, 1.00), u); }, 'sine.inOut');
+  // Snap cleanly from rounded bottom -> higher flat-spine stop (s = 0.72) on "Stop higher with a flat spine instead"
+  m.path(26.82, 0.95, function (u) { return blendPose(poseFrom(solveRound, 1.00), flatPose(0.76), u); }, 'power2.out');
+  m.path(27.77, 0.80, function (u) { return flatPose(lerp(0.76, 0.84, u)); }, 'sine.inOut');
+  m.path(28.57, 2.33, function (u) { return flatPose(lerp(0.84, 0.00, u)); }, 'power2.inOut');
+
+  // s6 Takeaway & Close (30.90 - 38.60): one crisp textbook rep + slow living breathe settle
+  m.path(30.90, 2.25, function (u) { return flatPose(lerp(0.00, 0.95, u)); }, 'sine.inOut');
+  m.path(33.15, 2.15, function (u) { return flatPose(lerp(0.95, 0.00, u)); }, 'power2.inOut');
+  m.path(35.30, 3.30, function (u) { return flatPose(lerp(0.00, 0.06, u)); }, 'sine.inOut');
+
+  // Smooth muscle effort ramps (slow >= 0.55 s ramps -> zero colour popping!)
+  function rampMuscles(t0, t1, vals) { m.to(t0, Math.max(0.55, t1 - t0), pref('a.', vals), 'sine.inOut'); }
+  m.base(pref('a.', { 'act.hams': 0.70, 'act.glute': 0.55, 'act.erector': 0.28, 'act.adductor': 0.25, 'act.flexor': 0.25 }));
+  rampMuscles(4.50, 5.60, { 'act.hams': 1.00, 'act.glute': 0.92, 'act.erector': 0.35 });
+  rampMuscles(7.40, 8.60, { 'act.hams': 0.45, 'act.glute': 0.35, 'act.erector': 0.22 });
+  rampMuscles(12.60, 14.20, { 'act.hams': 1.00, 'act.glute': 0.78, 'act.erector': 0.45 });
+  rampMuscles(19.30, 20.60, { 'act.hams': 0.85, 'act.glute': 1.00, 'act.erector': 0.40 });
+  rampMuscles(23.50, 24.80, { 'act.hams': 0.30, 'act.glute': 0.25, 'act.erector': 0.95 }); // lower back overloaded during rounded mistake
+  rampMuscles(26.90, 28.00, { 'act.hams': 1.00, 'act.glute': 0.88, 'act.erector': 0.35 }); // back of thighs takes work again
+  rampMuscles(31.20, 32.40, { 'act.hams': 0.95, 'act.glute': 0.85, 'act.erector': 0.36 });
+  rampMuscles(35.00, 36.40, { 'act.hams': 0.45, 'act.glute': 0.40, 'act.erector': 0.20 });
+
+  // ------------------------------------------------------------------ Camera Choreography (portrait 720x1280)
+  // ty ~ 205..235 + dist ~ 2740..3020 frames Tibi in y~300..860: spotless sky above AND spotless caption lane below shoes!
+  m.base({ 'cam.az': 38, 'cam.el': 21, 'cam.dist': 2940, 'cam.tx': 0, 'cam.ty': 220, 'cam.tz': -10, 'cam.fov': 26, 'cam.roll': 0 });
+
+  // Opening variable camera movement (0.00 - 3.60): crane elevation drop + orbit settle (high 3/4 -> crisp side)
+  FX.shot(m, 0.00, 3.60, { az: 72, el: 7, dist: 2940, tx: 0, ty: 255, tz: -24 }, 'power2.inOut');
+  // s2: swing behind Tibi to expose back-of-thighs & glutes, then orbit to front 3/4 for grip & soft-knee setup
+  FX.shot(m, 4.26, 1.50, { az: 150, el: 13, dist: 2820, tx: 0, ty: 225, tz: 0 }, 'power2.inOut');
+  FX.shot(m, 7.35, 1.85, { az: 34, el: 10, dist: 2940, tx: 0, ty: 230, tz: 0 }, 'power2.inOut');
+  FX.shot(m, 9.20, 2.20, { az: 44, el: 9, dist: 2880, tx: 0, ty: 230, tz: 0 }, 'sine.inOut');
+  // s3: true side profile push-in (bar over midfoot + hip angle arc + still knees)
+  FX.shot(m, 11.56, 1.35, { az: 74, el: 6, dist: 2980, tx: 0, ty: 255, tz: -26 }, 'power2.inOut');
+  FX.shot(m, 12.91, 5.95, { az: 78, el: 7, dist: 2860, tx: 0, ty: 230, tz: -32 }, 'sine.inOut');
+  // s4: gentle glide forward-3/4 as hips drive tall
+  FX.shot(m, 18.86, 4.26, { az: 64, el: 8, dist: 2920, tx: 0, ty: 240, tz: -12 }, 'sine.inOut');
+  // s5: clean side lock with micro drift so rounded vs flat spine contrast reads razor-sharp (zero freeze!)
+  FX.shot(m, 23.12, 0.85, { az: 76, el: 6, dist: 2860, tx: 0, ty: 240, tz: -24 }, 'power2.inOut');
+  FX.shot(m, 23.97, 6.93, { az: 80, el: 7, dist: 2880, tx: 0, ty: 250, tz: -24 }, 'sine.inOut');
+  // s6: wide pullback + continuous graceful orbit through the closing frame (zero freeze!)
+  FX.shot(m, 30.90, 4.10, { az: 42, el: 9, dist: 3020, tx: 0, ty: 265, tz: -8 }, 'power2.inOut');
+  FX.shot(m, 35.00, 3.60, { az: 24, el: 12, dist: 3180, tx: 0, ty: 295, tz: 0 }, 'sine.inOut');
+
+  // ------------------------------------------------------------------ Unboxed Kinetic Title (DOM mask reveal + hairline underline)
+  var titleWrap = document.createElement('div');
+  titleWrap.className = 'ex-title-wrap';
+  titleWrap.innerHTML =
+    '<div class="ex-title-mask"><div class="ex-title" id="ex-title">Romanian Deadlift</div></div>' +
+    '<div class="ex-rule" id="ex-rule"></div>';
+  root.appendChild(titleWrap);
+  // Frame 0 already carries the crisp hook title mid-settle (never blank on frame 0!)
+  tl.fromTo('#ex-title', { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.0);
+  tl.fromTo('#ex-rule', { scaleX: 0.35 }, { scaleX: 1, duration: 0.58, ease: 'power2.out' }, 0.0);
+  tl.to(titleWrap, { opacity: 0, y: -12, duration: 0.38, ease: 'power2.in' }, 2.75);
+
+  // ------------------------------------------------------------------ Sharp Unboxed SVG Overlay Layer (below captions!)
+  var ov = FX.overlay(root, { width: W, height: H });
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || ov).appendChild(e);
+    return e;
+  }
+
+  // 1) Opening motion-graphic object animation: live vertical bar-path plumb line + crosshair dot
+  var plumbG = svgEl('g', { opacity: 0 });
+  var plumbLine = svgEl('line', { stroke: ACCENT, 'stroke-width': 2.0, 'stroke-dasharray': '7 6', 'stroke-linecap': 'butt' }, plumbG);
+  var plumbFloorTick = svgEl('line', { stroke: ACCENT, 'stroke-width': 2.0 }, plumbG);
+  var plumbDot = svgEl('circle', { r: 6.5, fill: 'none', stroke: ACCENT, 'stroke-width': 2.2 }, plumbG);
+  var plumbCrossH = svgEl('line', { stroke: ACCENT, 'stroke-width': 1.6 }, plumbG);
+  var plumbCrossV = svgEl('line', { stroke: ACCENT, 'stroke-width': 1.6 }, plumbG);
+  var plumbTxt = svgEl('text', {
+    'font-family': "'JetBrains Mono', monospace", 'font-size': 15, 'font-weight': 500,
+    'letter-spacing': '0.08em', fill: ACCENT
+  }, plumbG);
+  plumbTxt.textContent = 'BAR PATH';
+
+  // 2) Bare muscle / alignment pins (ZERO boxes, pills, or outlines!)
+  var pinHams = FX.pin(ov, { text: 'Back of thighs', color: ACCENT, ink: INK, bare: true, size: 23, dx: -36, dy: -22 });
+  var pinGlute = FX.pin(ov, { text: 'Glutes', color: ACCENT, ink: INK, bare: true, size: 23, dx: 36, dy: -34 });
+  var pinKnee = FX.pin(ov, { text: 'Soft knees', color: COBALT, ink: INK, bare: true, size: 23, dx: 40, dy: 8 });
+  var pinBackStill = FX.pin(ov, { text: 'Knees stay still', color: COBALT, ink: INK, bare: true, size: 22, dx: 38, dy: 14 });
+
+  // 3) Live hip-angle arc sweep (s3, anchored to valid bone 'hips'!)
+  var hipArcG = svgEl('g', { opacity: 0 });
+  var hipThighRay = svgEl('line', { stroke: INK2, 'stroke-width': 1.6, 'stroke-dasharray': '4 4' }, hipArcG);
+  var hipTorsoRay = svgEl('line', { stroke: ACCENT, 'stroke-width': 1.8 }, hipArcG);
+  var hipArcPath = svgEl('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 2.4 }, hipArcG);
+  var hipDeg = svgEl('text', {
+    'font-family': "'Outfit', sans-serif", 'font-size': 28, 'font-weight': 400, fill: INK
+  }, hipArcG);
+  var hipNote = svgEl('text', {
+    'font-family': "'JetBrains Mono', monospace", 'font-size': 13, 'font-weight': 500,
+    'letter-spacing': '0.06em', fill: INK2
+  }, hipArcG);
+  hipNote.textContent = 'HIP ANGLE · ILLUSTRATIVE';
+
+  // 4) Minimal hairline tempo bar (s3 - s4, zero pill / zero box!)
+  var tempoG = svgEl('g', { opacity: 0, transform: 'translate(43 142)' });
+  var tempoLabel = svgEl('text', {
+    x: 0, y: 0, 'font-family': "'JetBrains Mono', monospace", 'font-size': 15,
+    'font-weight': 500, 'letter-spacing': '0.09em', fill: INK2
+  }, tempoG);
+  tempoLabel.textContent = 'HIPS BACK';
+  svgEl('line', { x1: 0, y1: 12, x2: 210, y2: 12, stroke: RULE, 'stroke-width': 2.5 }, tempoG);
+  var tempoFill = svgEl('line', { x1: 0, y1: 12, x2: 0, y2: 12, stroke: ACCENT, 'stroke-width': 2.5 }, tempoG);
+
+  // 5) Spine contrast curve (s5: rounded #C2381F dashed arc -> flat #0F766E straight line)
+  var spineG = svgEl('g', { opacity: 0 });
+  var spineCurve = svgEl('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 4.0, 'stroke-linecap': 'round' }, spineG);
+  var spineLabel = svgEl('text', {
+    'font-family': "'Outfit', sans-serif", 'font-size': 28, 'font-weight': 400, fill: ACCENT
+  }, spineG);
+  var spineSub = svgEl('text', {
+    'font-family': "'JetBrains Mono', monospace", 'font-size': 14, 'font-weight': 500,
+    'letter-spacing': '0.06em', fill: INK2
+  }, spineG);
+
+  // 6) Three-cue bare takeaway list (s6, zero boxes!)
+  var cueG = svgEl('g', { opacity: 0, transform: 'translate(43 152)' });
+  var cueDefs = [
+    { t: C.w.cue_hips, label: 'Hips back' },
+    { t: C.w.cue_bar,  label: 'Bar close' },
+    { t: C.w.cue_flat, label: 'Flat back' }
+  ];
+  var cueRows = cueDefs.map(function (cd, i) {
+    var rg = svgEl('g', { opacity: 0, transform: 'translate(0 ' + (i * 46) + ')' }, cueG);
+    var tk = svgEl('line', { x1: 0, y1: -9, x2: 18, y2: -9, stroke: ACCENT, 'stroke-width': 2.2 }, rg);
+    var tx = svgEl('text', {
+      x: 28, y: 0, 'font-family': "'Outfit', sans-serif", 'font-size': 30, 'font-weight': 300,
+      'letter-spacing': '-0.015em', fill: INK
+    }, rg);
+    tx.textContent = cd.label;
+    return { g: rg, t: cd.t };
+  });
+
+  // 7) Subtle unboxed Sinew closing mark + general-education line (top sky — huge clearance above head!)
+  var endG = svgEl('g', { opacity: 0 });
+  var endMark = svgEl('text', {
+    x: 43, y: 152, 'font-family': "'Outfit', sans-serif", 'font-size': 42, 'font-weight': 300,
+    'letter-spacing': '-0.025em', fill: INK
+  }, endG);
+  endMark.textContent = 'Sinew';
+  svgEl('circle', { cx: 164, cy: 129, r: 4.5, fill: ACCENT }, endG);
+  var endLine = svgEl('text', {
+    x: 43, y: 179, 'font-family': "'Inter', sans-serif", 'font-size': 16, 'font-weight': 400,
+    fill: INK2
+  }, endG);
+  endLine.textContent = 'See what your body is doing.';
+  var disc = svgEl('text', {
+    x: 43, y: 201, 'font-family': "'JetBrains Mono', monospace", 'font-size': 12.5, 'font-weight': 500,
+    fill: INK2, opacity: 0.85
+  }, endG);
+  disc.textContent = 'General education, not medical advice.';
+
+  // ------------------------------------------------------------------ Deterministic per-frame overlay update
+  var barPos = new THREE.Vector3(), floorPos = new THREE.Vector3();
+  var barWorld = new THREE.Vector3();
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    // Live vertical bar-path plumb line (s1 opening draw + s3 execution proof)
+    var aPlumbS1 = FX.win(t, 0.0, 4.10, 0.0, 0.40);
+    var aPlumbS3 = FX.win(t, 12.10, 22.80, 0.40, 0.45);
+    var aPlumb = Math.max(aPlumbS1, aPlumbS3);
+    plumbG.setAttribute('opacity', aPlumb.toFixed(2));
+    if (aPlumb > 0 && fig.bar) {
+      fig.bar.getWorldPosition(barWorld);
+      barPos.set(0, barWorld.y, barWorld.z); // centerline over midfoot
+      floorPos.set(0, 0, barWorld.z);
+      var pBar = stage.project(barPos), pFl = stage.project(floorPos);
+      // Opening draw progress (frame 0 already 40% drawn!)
+      var drawU = t < 1.2 ? Math.min(1, 0.40 + 0.60 * smooth(t / 0.85)) : 1;
+      var yEnd = lerp(pBar.y, pFl.y, drawU);
+      plumbLine.setAttribute('x1', pBar.x.toFixed(1)); plumbLine.setAttribute('y1', pBar.y.toFixed(1));
+      plumbLine.setAttribute('x2', pFl.x.toFixed(1));  plumbLine.setAttribute('y2', yEnd.toFixed(1));
+      plumbFloorTick.setAttribute('x1', (pFl.x - 20).toFixed(1)); plumbFloorTick.setAttribute('x2', (pFl.x + 20).toFixed(1));
+      plumbFloorTick.setAttribute('y1', pFl.y.toFixed(1));        plumbFloorTick.setAttribute('y2', pFl.y.toFixed(1));
+      plumbFloorTick.setAttribute('opacity', drawU > 0.85 ? '1' : '0');
+      plumbDot.setAttribute('cx', pBar.x.toFixed(1)); plumbDot.setAttribute('cy', pBar.y.toFixed(1));
+      plumbCrossH.setAttribute('x1', (pBar.x - 10).toFixed(1)); plumbCrossH.setAttribute('x2', (pBar.x + 10).toFixed(1));
+      plumbCrossH.setAttribute('y1', pBar.y.toFixed(1));        plumbCrossH.setAttribute('y2', pBar.y.toFixed(1));
+      plumbCrossV.setAttribute('x1', pBar.x.toFixed(1));        plumbCrossV.setAttribute('x2', pBar.x.toFixed(1));
+      plumbCrossV.setAttribute('y1', (pBar.y - 10).toFixed(1)); plumbCrossV.setAttribute('y2', (pBar.y + 10).toFixed(1));
+      // Place BAR PATH cleanly to the right of the floor tick in pure open off-white paper!
+      plumbTxt.setAttribute('x', (pFl.x + 76).toFixed(1)); plumbTxt.setAttribute('y', (pFl.y + 4).toFixed(1));
+      plumbTxt.setAttribute('opacity', drawU > 0.65 ? '1' : '0');
+    }
+
+    // Bare anatomical / setup pins (s2 & s3 — pushed clear into open off-white paper!)
+    var pHams = stage.project(fig.world('hams@L'));
+    var pGlute = stage.project(fig.world('glute@L'));
+    var pKnee = stage.project(fig.world('knL'));
+    pinHams.set(pHams, FX.win(t, 5.15, 7.35, 0.32, 0.35), -54, 140);
+    pinGlute.set(pGlute, FX.win(t, 6.15, 7.55, 0.30, 0.35), 96, -86);
+    pinKnee.set(pKnee, FX.win(t, 9.65, 11.45, 0.30, 0.35), 76, 22);
+    pinBackStill.set(pKnee, FX.win(t, 12.15, 14.30, 0.30, 0.35), 92, 42);
+
+    // Live hip-angle arc sweep (s3: valid bone 'hips'!)
+    var aHip = FX.win(t, 13.00, 18.70, 0.35, 0.35);
+    hipArcG.setAttribute('opacity', aHip.toFixed(2));
+    if (aHip > 0) {
+      var pH = stage.project(fig.world('hips'));
+      var pCh = stage.project(fig.world('chest'));
+      var pKn = stage.project(fig.world('knL'));
+      var a1 = Math.atan2(pCh.y - pH.y, pCh.x - pH.x);
+      var a2 = Math.atan2(pKn.y - pH.y, pKn.x - pH.x);
+      var rad = 66;
+      hipTorsoRay.setAttribute('x1', pH.x.toFixed(1)); hipTorsoRay.setAttribute('y1', pH.y.toFixed(1));
+      hipTorsoRay.setAttribute('x2', (pH.x + Math.cos(a1) * 116).toFixed(1)); hipTorsoRay.setAttribute('y2', (pH.y + Math.sin(a1) * 116).toFixed(1));
+      hipThighRay.setAttribute('x1', pH.x.toFixed(1)); hipThighRay.setAttribute('y1', pH.y.toFixed(1));
+      hipThighRay.setAttribute('x2', (pH.x + Math.cos(a2) * 116).toFixed(1)); hipThighRay.setAttribute('y2', (pH.y + Math.sin(a2) * 116).toFixed(1));
+      var da = a2 - a1;
+      while (da > Math.PI) da -= Math.PI * 2;
+      while (da < -Math.PI) da += Math.PI * 2;
+      var sx = pH.x + Math.cos(a1) * rad, sy = pH.y + Math.sin(a1) * rad;
+      var ex = pH.x + Math.cos(a1 + da) * rad, ey = pH.y + Math.sin(a1 + da) * rad;
+      var sweep = da >= 0 ? 1 : 0;
+      hipArcPath.setAttribute('d', 'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' A ' + rad + ' ' + rad + ' 0 0 ' + sweep + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
+      var degVal = Math.round(Math.abs(da) * 180 / Math.PI);
+      // Place degree readout cleanly in open sky right behind the hip joint (never over shorts/thighs!)
+      hipDeg.setAttribute('x', (pH.x + 86).toFixed(1));
+      hipDeg.setAttribute('y', (pH.y - 44).toFixed(1));
+      hipDeg.setAttribute('fill', ACCENT);
+      hipDeg.textContent = degVal + '°';
+      hipNote.setAttribute('x', '43');
+      hipNote.setAttribute('y', '186');
+    }
+
+    // Minimal hairline tempo bar (s3 - s4)
+    var aTempo = FX.win(t, 12.60, 22.70, 0.35, 0.40);
+    tempoG.setAttribute('opacity', aTempo.toFixed(2));
+    if (aTempo > 0) {
+      if (t < 17.61) {
+        tempoLabel.textContent = 'HIPS BACK · LOWER SLOW';
+        tempoFill.setAttribute('x2', (210 * smooth((t - 12.86) / 4.75)).toFixed(1));
+        tempoFill.setAttribute('stroke', ACCENT);
+      } else if (t < 19.41) {
+        tempoLabel.textContent = 'HOLD · BACK FLAT';
+        tempoFill.setAttribute('x2', '210');
+        tempoFill.setAttribute('stroke', OK);
+      } else {
+        tempoLabel.textContent = 'SQUEEZE · DRIVE FORWARD';
+        tempoFill.setAttribute('x2', (210 * (1 - smooth((t - 19.41) / 2.65))).toFixed(1));
+        tempoFill.setAttribute('stroke', COBALT);
+      }
+    }
+
+    // Spine contrast overlay (s5: clearly OUTSIDE dorsal silhouette! rounded #C2381F dashed -> flat #0F766E straight)
+    var aSp = FX.win(t, 24.05, 29.55, 0.28, 0.38);
+    spineG.setAttribute('opacity', aSp.toFixed(2));
+    if (aSp > 0) {
+      var pS0 = stage.project(fig.world('hips'));
+      var pS1 = stage.project(fig.world('chest'));
+      var isFix = t >= 26.85;
+      var colSp = isFix ? OK : ACCENT;
+      var vx = pS1.x - pS0.x, vy = pS1.y - pS0.y, len = Math.hypot(vx, vy) || 1;
+      var nx = -vy / len, ny = vx / len;
+      if (ny > 0) { nx = -nx; ny = -ny; }
+      var mx = (pS0.x + pS1.x) * 0.5, my = (pS0.y + pS1.y) * 0.5;
+      var bulge = isFix ? 0 : 48 * smooth((t - 24.05) / 1.35);
+      // Offset cleanly above/outside the dorsal skin contour
+      var off = 50;
+      var bx0 = pS0.x + nx * off, by0 = pS0.y + ny * off;
+      var bx1 = pS1.x + nx * off, by1 = pS1.y + ny * off;
+      var cpx = mx + nx * (off + bulge), cpy = my + ny * (off + bulge);
+      spineCurve.setAttribute('d', 'M ' + bx0.toFixed(1) + ' ' + by0.toFixed(1) + ' Q ' + cpx.toFixed(1) + ' ' + cpy.toFixed(1) + ' ' + bx1.toFixed(1) + ' ' + by1.toFixed(1));
+      spineCurve.setAttribute('stroke', colSp);
+      spineCurve.setAttribute('stroke-dasharray', isFix ? 'none' : '9 7');
+      spineLabel.setAttribute('x', '43'); spineLabel.setAttribute('y', '152');
+      spineLabel.setAttribute('fill', colSp);
+      spineLabel.textContent = isFix ? 'Stop higher · flat spine' : 'Rounded back';
+      spineSub.setAttribute('x', '43'); spineSub.setAttribute('y', '176');
+      spineSub.textContent = isFix ? 'BACK OF THIGHS DO THE WORK' : 'DON’T REACH LOWER BY ROUNDING';
+    }
+
+    // Three-cue bare takeaway list (s6)
+    var aCues = FX.win(t, 30.80, 35.10, 0.25, 0.40);
+    cueG.setAttribute('opacity', aCues.toFixed(2));
+    cueRows.forEach(function (cr) {
+      var u = smooth((t - (cr.t - 0.08)) / 0.30);
+      cr.g.setAttribute('opacity', u.toFixed(2));
+    });
+
+    // Closing Sinew mark (s6 tail: 35.15 - 38.60)
+    endG.setAttribute('opacity', FX.win(t, 35.15, D + 0.1, 0.45, 0.0).toFixed(2));
+  });
+
+  // ------------------------------------------------------------------ Sharp-Thin Bare Captions (chained .schedule(tl)!)
+  Studio.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

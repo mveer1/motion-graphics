@@ -1,0 +1,1399 @@
+{
+  "critic": "media-critic",
+  "status": "partial",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/series-gym-101/back-training-guide",
+    "title": "How Back Workouts Actually Work",
+    "duration_seconds": 154.5,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "current",
+    "version_or_fingerprint": "36c2631dc0d347d1dee8c3a8f4e125a37440110bbae612036bab117037746b33"
+  },
+  "verdict": {
+    "overall_status": "fail_critical_issue",
+    "release_recommendation": "hold",
+    "confidence": "low",
+    "summary": "Separate domain scores for back-training-guide \u2014 Video: 53.0/100 (fail_critical_issue), Audio: 59.5/100 partial (40% weight, usable_with_revisions), Narration: 68.6/100 (usable_with_revisions). Verdict: fail_critical_issue (hold).",
+    "rationale": [
+      "Video: 53.0/100 (fail_critical_issue, 1 critical failure(s)).",
+      "Audio: 59.5/100 over 40/100 objective weight (partial; 0 critical failure(s)).",
+      "Narration: 68.6/100 (usable_with_revisions, 0 critical failure(s))."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 53.0,
+      "weighted_0_to_10": 5.3,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "fail_critical_issue",
+      "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json",
+      "findings_count": 12,
+      "critical_failure_count": 1,
+      "summary": "Overall: 53.0/100 (5.3/10) \u2014 FAIL / REQUIRES FIX (1 critical release-blocking defect). While 'How Back Workouts Actually Work' has a strong warm-paper 3D corridor concept, live reps from frame 0, clean male back muscle heatmaps, and borderless MGL-012 left-column headlines, it suffers from a release-blocking end-card collision where the Sinew logo obscures the word 'exercise' in the mandatory medical disclaimer (144.3-154.5s). Major visual defects also include opening headline collision (s1, 4.39s), alternating male/female avatars with a black sports bra cutting straight across the mid-back during the anatomy lesson (s2) and one-arm row (s6), a misplaced grip-width pin anchored to the back of Tibi's head from a side profile (s4, 67.8s), s2 failing to deliver a close-up back view, 7.07s of detected freeze intervals in the closing card (139.2-153.8s), and missing visual comparisons for grip width and lumbar load. Moderate polish fixes include replacing the heavy dark caption pill that hides feet/benches, hiding orphaned floor shadow blobs, wrapping the corridor wall for s6, varying the repeated s2-s6 left-column template (with formal '01 / 04' tags and tiny 12.5-13px citations), and improving hand-grip geometry and white shoe contrast.",
+      "not_assessed": [
+        "Audio mixing, loudness, SFX, BGM, voice quality, intelligibility, and pronunciation (owned by audio-critic).",
+        "Narration script quality, hook wording, teaching clarity, conceptual pacing, and scientific accuracy of claims/EMG studies (owned by narration-critic and human fitness gate).",
+        "Frame-by-frame micro-easing, interpolation jitter, flicker, or transient clipping between sampled timestamps (no contiguous frame strips extracted).",
+        "Actual mobile phone display playback legibility test (inferred from pixel sizes at 1280x720).",
+        "Sibling critic reports (not read, per independence constraint)."
+      ]
+    },
+    "audio": {
+      "status": "partial",
+      "weighted_0_to_100": 59.5,
+      "weighted_0_to_10": 5.95,
+      "confidence": "low",
+      "applicable_weight": 40,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json",
+      "findings_count": 10,
+      "critical_failure_count": 0,
+      "summary": "PARTIAL OBJECTIVE AUDIO REVIEW \u2014 59.5/100 (5.95/10, applicable weight 40/100, confidence: low, overall_status: usable_with_revisions, 0 critical failures). Direct perceptual listening was unavailable (read_file returned ASR transcripts only for isolated s1-s7 WAVs and omitted final-mix.wav), so 60/100 weight (A1-A4, A7, A9) is honestly marked not_assessed and a human listening pass is mandatory before shipping. Measured strengths: clean 48 kHz AAC encoding with zero clipping and exact 154.500 s duration, -17.0 LUFS meeting project target (-16 +/- 2 LU) with 0.47 dB per-scene RMS spread, and well-paced 149.8 WPM delivery (53.2 WPM slower than calf-training-ranked's 203.0 WPM). Key objective defects to fix: (1) BGM sits 14.0 LU below narration inside mono amix (6-11 dB hotter than brief.json's 20-25 dB target) due to sinew_sound.py:183 alimiter=limit=-6dB default auto-level (+6.02 dB) compounded by (L+R)/2 vs swresample mono downmix (+3.01 dB); (2) single-pass loudnorm in studio.py:1723 pumps the music-only outro tail (150.5-153.0 s) up by +8.4 dB to -24.00 dBFS RMS / -8.45 dBFS peak; (3) studio.py:1721 collapses wide stereo BGM (corr=0.031) to mono because narration is input 0 to amix; (4) VoiceStudio was unreachable (fallback_used=true to local Kokoro 0.9.4); (5) recurring -58.5 to -35.1 dBFS BGM loop-seam dips every 46.5 s and uniform 1.36-1.49 s inter-scene pauses.",
+      "not_assessed": [
+        "A1 (14%): Direct perceptual speech intelligibility, consonant clarity, sibilance, and masking under music in final.mp4 (read_file yielded ASR transcripts of isolated s1-s7 WAVs only, and omitted final-mix.wav).",
+        "A2 (10%): Actual phoneme execution, vowel quality, and stress placement (notably 'lat pulldown', transcribed as 'pulldon' by ASR in s1.wav and s4.wav).",
+        "A3 (10%): Voice naturalness, synthetic/robotic timbre artifacts, phoneme joins, clicks, and breath quality on local Kokoro 0.9.4 fallback output.",
+        "A4 (10%): Vocal expression, prosody, intonation, emphasis, and emotional fit of prosody='raw' Kokoro delivery.",
+        "A7 (7%): Musical mood, instrumentation appropriateness, zero-vocal ear verification, and repetition fatigue of Menu Background Music (Sunsai, CC BY 4.0).",
+        "A9 (9%): Timbral quality, realism, and perceived intrusiveness/balance of synthesized SFX palette (pop, rep, tick, stamp, spark).",
+        "Perceptual audibility of the 46.5/93.0/139.5 s BGM crossfade loop dips (-58.5 to -35.1 dBFS), stereo-to-mono comb-filtering/phase effects on corr=0.031 BGM, codec ringing, and watched frame-by-frame A/V sync.",
+        "Narration teaching/cognitive quality and visual composition quality (out of scope; owned by narration-critic and video-critic)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 68.6,
+      "weighted_0_to_10": 6.86,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json",
+      "findings_count": 11,
+      "critical_failure_count": 0,
+      "summary": "A clear, well-structured, hype-free 154.5 s mid-form explainer (68.6/100, usable_with_revisions; medium confidence) that nails every do_not_claim red line (zero activation percentages, zero isolation myths, zero posture/pain-cure promises, zero exact set thresholds) and delivers a strong myth hook, midpoint re-hook, and full-circle close. Its main weaknesses are (1) subtle scoping, conflation, and over-certainty slips across all five evidence scenes (s3\u2013s7) relative to research/dossier.json\u2014most notably s3 merging Youdas 2010 and Dickie 2017, s4 omitting the acute-EMG-vs-hypertrophy caveat and Signorile/Andersen tension, and s6 stating preliminary standing-row evidence (Fenwick 2009) as settled bench-row fact; (2) unexplained jargon ('electromyography', 'neutral grips', 'unilateral', 'lumbar load', 'meta-analyses', 'weekly hard sets', 'close to failure'); (3) dense 27\u201335 word sentences in s3, s6, and s7; and (4) missing practical bridges (pull-up substitution, s4 setup/stretch cues, s5 scapular-retraction cue, worked back-day example) plus claim-before-cue inversion relative to brief.json's 'sinew-coach' signature move.",
+      "not_assessed": [
+        "Independent audio-to-text verification of the actual spoken words in renders/landscape/final.mp4 (captions are timeline-derived with character-proportional internal timing; no Whisper/ASR run permitted in this review).",
+        "Vocal delivery, timbre, audible pronunciation accuracy, physical speaking rate, breaths, pause execution, music bed, SFX, and loudness mix (owned by audio-critic).",
+        "Visual framing, 3D Tibi biomechanics, on-screen evidence-grade badges, citation legibility, rendered medical disclaimer, and caption-to-visual sync (owned by video-critic).",
+        "Independent external literature verification of the 14 primary papers beyond the workspace-audited research/dossier.json records."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-CRIT-01",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 144.3,
+      "time_end_seconds": 154.5,
+      "scene_ids": [
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "On the closing blueprint screen, the Sinew lockup icon (G.logo placed at y=556, size=28) renders upward across y=522 and directly obscures the word 'exercise' in the mandatory legal/safety disclaimer 'General education about exercise biomechanics, not individual medical advice.' (confirmed in end_minus2.5_t152.00.jpg, end_minus0.4_t154.10.jpg, and contact sheet 02:29.7; note qa/frame-review/report.json sampled t=152.0s and missed this collision).",
+      "impact": "Release-blocking visual defect: the brand logo visibly defaces and renders unreadable a key word of the mandatory medical disclaimer required by brief.json for the final ~10 seconds of the video.",
+      "recommendation": "Shift the Sinew lockup down by at least 36-48px (or shift the footnote/disclaimer block up to y=476/502) and re-check SVG bounding boxes in frame-review so zero overlap remains; add bounding-box overlap detection for SVG logo/text elements in frame-review.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-01",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 4.15,
+      "time_end_seconds": 4.6,
+      "scene_ids": [
+        "s1"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "At s1_mid_t004.39.jpg, hook1 ('SINEW \u00b7 BACK WORKOUTS / Wider grip = / wider back?', fading out from C.s1_mid-0.15=4.15s over 0.3s) and centered hook2 ('Or does grip direction matter more than width? / 4 core back lifts \u00b7 vertical & horizontal pulling', entering at C.s1_mid=4.3s) collide directly in the upper-left quadrant.",
+      "impact": "Creates an unreadable tangle of overlapping display headlines inside the critical first 5 seconds of the hook.",
+      "recommendation": "Finish hook1 exit before hook2 enters (e.g., end hook1 fade-out by s1_mid - 0.15s and start hook2 fade-in at s1_mid + 0.08s), or morph/replace within a single left-aligned anchor slot.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-02",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 126.3,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Within one continuous 4-station corridor, Tibi alternates gender/wardrobe: Station 01 (pull-up) and 03 (seated row) use shirtless male Tibi, while Station 02 (lat pulldown) and 04 (one-arm row) use female Tibi with a black sports bra and ponytail. Worse, the solid black sports bra band cuts straight horizontally across the mid/lower back musculature in s1, s2 (the anatomy lesson!), s4, and s6.",
+      "impact": "Breaks character continuity between consecutive exercises and physically occludes the exact mid-trap, rhomboid, and lat borders that the viewer is being taught to see in s2 and s6.",
+      "recommendation": "Use a consistent avatar across the film (or explicitly motivate dual presenters in the story), and for posterior anatomy/back-muscle scenes use an unobstructed back surface (e.g., anatomically clear costume/ghosted back cutaway window in the fitness-anatomy kit) so no band bisects the teaching muscles.",
+      "likely_owner": "fitness-anatomy / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-03",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 60.5,
+      "time_end_seconds": 75.5,
+      "scene_ids": [
+        "s4"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s4_mid_t067.80.jpg (and contact sheet 01:12.4), the blue pill 'Front overhand \u00b7 medium width' anchors its white target dot squarely onto the back of Tibi's head via headPt(st1.fig, 95), while the near-side camera (az=96) hides grip width entirely. Source code similarly uses headPt/chestPt approximations for chinPin (00:53.1 contact sheet), torsoPin (01:41.4), and hipPin (02:00.7).",
+      "impact": "Misleading visual pointer confuses the viewer about what cue is being highlighted, and grip width cannot be verified from a side profile.",
+      "recommendation": "Anchor pins to the actual anatomical landmark or equipment bone being named (hand/bar midpoint for grip width from a back/front view; chin/bar for chin-over-bar; elbow/hip for dumbbell row arc; spine midpoint for tall torso) rather than headPt/chestPt proxies.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-04",
+          "dimension": "V4",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 9.225,
+      "time_end_seconds": 31.375,
+      "scene_ids": [
+        "s2"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "s2 fails to deliver storyboard.json's planned 'close-up' back-view anatomy study: s2_start_t009.57.jpg and s2_mid_t020.30.jpg reuse the lat pulldown tower at almost the identical back 3/4 distance as s1 (dist 1900-2400 vs 2150-2450), and the fading 'Lats: pull arm down & back' pin sits across Tibi's back and the dark weight stack at 20.3s.",
+      "impact": "The foundational 'under the hood' anatomy beat feels visually recycled from the hook instead of opening a crisp, unobstructed close-up of the two pulling muscle systems.",
+      "recommendation": "Stage s2 as a dedicated unobstructed posterior close-up (pure back view, machine faded or neutral standing pose, tight torso crop with downward humerus-pull and inward scapula-retraction vector arrows drawn directly on the anatomy).",
+      "likely_owner": "visual-director / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-05",
+          "dimension": "V3",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 134.5,
+      "time_end_seconds": 154.5,
+      "scene_ids": [
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "endBg (opacity 0.94) hides almost all 3D corridor motion during the closing blueprint, and metrics.json records three freeze intervals >2s: 139.20-141.27s (2.07s), 146.27-148.77s (2.50s), and 151.27-153.77s (2.50s), totaling 7.07s frozen despite a slow 8px vertical drift tween (~0.4 px/s).",
+      "impact": "Violates Motion Lab's Anti-Laziness Mandate in the final 20 seconds, making the ending feel like a stagnant slide deck instead of a living 3D wrap-up.",
+      "recommendation": "Keep the live 4-station corridor visibly active behind or beside the blueprint (e.g., upper/right band at full opacity or split layout) and stagger meaningful row highlights/checkmarks/station pulses tied to speech instead of a sub-pixel vertical drift.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-06",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 56.3,
+      "time_end_seconds": 126.3,
+      "scene_ids": [
+        "s4",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The film's headline payoff ('1x to 2x shoulder width: similar', front overhand vs behind-the-neck/underhand in s4) and row stability claim ('lowers lumbar load vs bent-over rows' in s6) are never visually demonstrated \u2014 only the single recommended movement runs in each scene.",
+      "impact": "Key comparisons rely solely on text bullets and narration rather than showing the viewer why the wide-grip myth fails or how bench support alters spinal loading.",
+      "recommendation": "Add brief visual comparison beats (e.g., animated shoulder-width vs 2x bar-grip marker overlay on the lat pulldown bar from behind, and a subtle ghosted bent-over row silhouette vs bench-supported flat back in s6).",
+      "likely_owner": "visual-director / story-writer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-001",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In studio.py's exact mono amix=inputs=3 filtergraph (pre-loudnorm), narration is -37.0 LUFS and BGM (volume=0.6, downmixed to mono) is -51.0 LUFS \u2014 only 14.0 LU below speech, which is 6-11 dB hotter than brief.json's '20-25 dB below speech' requirement (and 12.0 dB hotter than generate_bed_and_sfx.py's '~26.0 dB post-mux' comment). Root cause is twofold: (a) sinew_sound.py:183 runs alimiter=limit=-6dB without level=false, activating FFmpeg's default auto-level makeup gain (+6.02 dB, bringing bgm.wav mono-avg RMS from -46.67 target to -41.08 dBFS), and (b) read_wav() averages (L+R)/2 (-3.0 dB on uncorrelated stereo, corr=0.031) while FFmpeg swresample mono downmix preserves RMS (+3.01 dB hotter).",
+      "impact": "The background music sits 6-11 dB louder than specified in the project brief throughout narration, increasing risk of midrange masking over coaching cues (masking itself unverified by ear).",
+      "recommendation": "Set level=false on alimiter (alimiter=limit=-6dB:level=false) in .claude/skills/fitness/scripts/sinew_sound.py:183, measure stereo BGM loudness with ebur128 (or RMS matching the target channel layout) instead of (L+R)/2 averaging, and recalibrate bed_under_voice_db so post-mux BGM measures 20-25 LU below narration inside the delivered mix (plus optional sidechaincompress ducking under speech).",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-002",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 150.5,
+      "time_end_seconds": 154.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "After narration ends at 150.475 s, single-pass dynamic loudnorm in studio.py:1723 rides gain up by +8.4 dB on the music-only outro tail relative to steady inter-scene gaps (+23.79..+23.97 dB net gain vs (L+R)/2 baseline -> +26.22 dB at 150.5-151.5 s, +30.45 dB at 151.5-152.5 s, +32.33 dB at 152.5-153.0 s), lifting BGM alone to -24.00 dBFS RMS and -8.45 dBFS peak (~6.8 dB below average speech RMS -17.2 dBFS) before the fade drops it.",
+      "impact": "Produces an unintended, abrupt music surge in the final 3.5 seconds right after the narrator finishes speaking, creating audible pumping and uneven ending loudness.",
+      "recommendation": "Replace single-pass loudnorm in scripts/studio.py:1723 with two-pass loudnorm (measured_I/TP/LRA/thresh/offset, linear=true) \u2014 or pre-sum with normalize=0 and apply static gain + true-peak limiter \u2014 so the outro music tail receives the exact same fixed gain as the rest of the film.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F01",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 79.65,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s4"
+      ],
+      "beat_ids": [
+        "b1",
+        "b4"
+      ],
+      "observation": "s1 asks whether ultra-wide pulldowns 'build a wider back' (hypertrophy), while s4 answers purely with acute EMG ('lat activity') without stating dossier.json's key limitation that single-session EMG does not prove long-term growth. s4 also smooths over conflicting_evidence (Signorile 2002, n=10 men favored front wide grip vs. Andersen 2014, n=15 men finding similar lat EMG from 1x\u20132x width), omits narrow (1x) alongside medium (1.5x) for heavier 6RM loads, and drops the comparison baseline ('than a wide grip').",
+      "impact": "Viewers infer a settled hypertrophy verdict from small, acute, male-only EMG studies that actually show nuanced tension and no longitudinal growth data.",
+      "recommendation": "In s4, explicitly qualify the evidence type, conflict, and baseline\u2014e.g.: 'In small single-session lab tests \u2014 not long-term growth trials \u2014 pulling overhand in front of your face beat behind-the-neck and underhand grips for lat activity. On width, results are mixed, with a newer test finding similar lat activity from shoulder-width to double shoulder-width, while narrow and medium grips allowed slightly heavier loads than going wide.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F02",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 35.179,
+      "time_end_seconds": 45.241,
+      "scene_ids": [],
+      "section_ids": [
+        "s3"
+      ],
+      "beat_ids": [
+        "b3"
+      ],
+      "observation": "s3 claims 'an overhand grip recruited more middle and lower trapezius than underhand or neutral grips,' merging two separate pairwise findings from research/dossier.json: Youdas 2010 (n=25) found pull-ups > chin-ups for lower trapezius, and Dickie 2017 (n=19) found pronated > neutral for middle trapezius.",
+      "impact": "States a broader 2x2 muscle-by-grip comparison than either supplied study actually measured.",
+      "recommendation": "Split the phrasing precisely: 'Compared with chin-ups, overhand pull-ups recruited more lower trapezius \u2014 and compared with neutral grips, more middle trapezius \u2014 in small single-session lab tests.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F03",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 107.734,
+      "time_end_seconds": 121.013,
+      "scene_ids": [],
+      "section_ids": [
+        "s6"
+      ],
+      "beat_ids": [
+        "b6"
+      ],
+      "observation": "s6 states definitively that 'planting one hand and knee on a bench spares your lower back from the heavy lumbar load of unsupported bent-over rows,' presenting claim c5 (graded 'preliminary' in dossier.json) with the same certainty as established anatomy. Fenwick 2009 (n=7 men) tested a standing one-arm cable row\u2014not a bench-supported dumbbell row\u2014and Andersen 2012's abstract does not specify bench vs. standing setup.",
+      "impact": "Overstates indirect biomechanical extrapolation and tiny-sample preliminary data as directly proven bench-row evidence.",
+      "recommendation": "Qualify c5 honestly and soften 'spares': 'Preliminary tests show one-arm rows hit the mid and lower traps more than the upper traps. Supporting your hand and knee on a bench also takes much of the balancing load off your lower back compared with standing bent-over rows.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F04",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 35.179,
+      "time_end_seconds": 143.723,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "beat_ids": [
+        "b3",
+        "b6",
+        "b7"
+      ],
+      "observation": "Multiple specialist terms appear without plain-English definitions despite brief.json's 'jargon-free biomechanics' goal: 'electromyography' (s3, used once and never explained), 'neutral grips' (s3), 'unilateral' (s6), 'lumbar load' right after 'lower back' (s6), 'meta-analyses' (s7), 'weekly hard sets' (s7), and 'close to failure' (s7).",
+      "impact": "Forces everyday gym-goers and home trainers to decode anatomy/research vocabulary while tracking exercise form and programming rules.",
+      "recommendation": "Replace or gloss each term in place: 'electromyography' -> 'muscle-signal sensors (EMG)' or simply 'single-session muscle-activity tests'; 'neutral grips' -> 'neutral, palms-facing grips'; 'unilateral control' -> 'training one side at a time'; drop 'lumbar' or say 'lower-back strain'; 'meta-analyses' -> 'pooled research reviews'; define 'close to failure' as 'ending each set with about one to three good reps left.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F05",
+          "dimension": "N7",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 35.179,
+      "time_end_seconds": 143.723,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "beat_ids": [
+        "b3",
+        "b6",
+        "b7"
+      ],
+      "observation": "Conceptual load spikes in three long multi-clause sentences: s3 (28-word EMG claim followed by a 27-word 3-cue chain), s6 (a 35-word sentence fusing Andersen 2012 and Fenwick 2009 across an em-dash), and s7 (a 27-word sentence packing four programming concepts\u2014meta-analyses, weekly hard sets, stretched bottom, close to failure\u2014into ~12.15 s).",
+      "impact": "Compresses distinct claims and instructions faster than a listener can mentally separate, visualize, and retain them, especially in the decisive closing blueprint.",
+      "recommendation": "Break s3, s6, and s7 into short single-idea sentences (10\u201318 words each) with explicit breathing beats\u2014e.g., give each of s7's three rules its own short sentence tied back to the lifts ('First, aim for steady challenging sets each week... Second, use the full stretch \u2014 dead hang on pull-ups, full reach on rows... Third, stop one to three good reps shy of failure.').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-07",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 141.0,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Captions use the heavy dark charcoal rounded box ('clean-plate' preset) across the bottom ~15-20% of an airy warm-paper (#F6F3EC) frame, covering feet, ankles, knees, and bench supports across open_00.5 through s7_start. captions.js also notes approximate proportional character timing rather than word-level timestamps, and frame-review reports 'bar.' flashing for 0.2s at 55.4s.",
+      "impact": "Creates an incongruous dark block competing for visual weight on a light editorial design, prevents verifying ground contact and dead-hang clearance, and introduces rushed/orphan caption flashes.",
+      "recommendation": "Switch to a lighter translucent/ink-on-paper or slimmer borderless caption treatment suited to sinew-lab's warm off-white stage, run word-level caption timing (`studio.py captions --timing words`), and lift camera ty slightly so feet/benches sit cleanly above the caption lane.",
+      "likely_owner": "caption-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-08",
+          "dimension": "V5",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 127.12,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "stage.blob floor shadows render unconditionally at all four Z coordinates even when adjacent figures are hidden (fg.setVisible(false)), creating orphaned shadows floating on the floor grid far right in s6_start, s6_mid, and s7_start (and left edge in s1/s2). Meanwhile, ghosted neighbor stations bleed behind incoming titles (s4_start, s5_start), and oversized wall numerals '02'/'03' collide behind Tibi's head and cable posts (s4_mid, s5_mid). In s6_start, the camera leaves the corridor wall behind completely, exposing empty beige space and a clipped wall/floor corner at bottom-right.",
+      "impact": "Produces ungrounded visual artifacts that make the 3D space look hastily culled and clutter text/silhouette separation.",
+      "recommendation": "Toggle each station's floor shadow blob visibility together with its figure/rig, extend or wrap the corridor wall/backdrop for s6's camera azimuth, raise leftWash opacity behind incoming titles (or hide outgoing stations sooner), and lower/reposition wall numerals away from character head-height.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-09",
+          "dimension": "V6",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 9.225,
+      "time_end_seconds": 126.325,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Five consecutive scenes (~117s, 76% of the film) repeat the identical left-column layout with vertical accent bar, formal slash-index numbering ('01 / 04' through '04 / 04'), uppercase monospace kickers, solid colored rounded pill pins (6 FX.pin + 4 corridor tags), jargon ('EMG', '6RM', '\u00a711.5'), math inequality operators ('>'), and 12.5-13px monospace citations.",
+      "impact": "Creates a templated, clinical slide-deck rhythm that undercuts the brief's plain-spoken 'sinew-coach' tone and reduces legibility on mobile screens.",
+      "recommendation": "Vary scene composition by function (e.g., centered anatomy cutaway in s2, side-by-side grip diagram in s4, clean horizontal split in s5), replace slash-indices and 'EMG' shorthand with plainer viewer labels, and enlarge source citations to >=15-16px at 720p (or tuck compact tags cleanly along the lower margin).",
+      "likely_owner": "creative-director / story-writer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-003",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/bgm.wav is wide stereo (48 kHz, 2 ch, L/R correlation 0.031), but renders/landscape/final.mp4 is 1-ch mono because studio.py:1721 puts mono narration-full.wav first in amix=inputs=3, forcing mono output. This collapses the stereo bed to mono (with potential comb-filtering/phase cancellation unverified by ear) and creates a 3.0 dB discrepancy between standalone stereo bgm_lufs (-34.2) and mono-mix contribution.",
+      "impact": "Loses stereo width on YouTube playback, degrades stereo music fidelity when nearly uncorrelated L/R are summed, and misleads pre-mux QA comparisons of stereo bgm_lufs vs mono narration_lufs.",
+      "recommendation": "Upmix mono narration and SFX to dual-mono stereo (aformat=channel_layouts=stereo or pan=stereo|c0=c0|c1=c0) before amix in scripts/studio.py, or list the stereo layout explicitly so final YouTube exports deliver 48 kHz stereo AAC with centered voice and intact music bed.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-004",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.475,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/timeline.json records fallback_used=true because VoiceStudio was unreachable at http://127.0.0.1:3900 (Errno 61: Connection refused). Narration was synthesized via local kokoro 0.9.4 (hexgrad/Kokoro-82M, 24 kHz mono, prosody='raw') instead of intended voicestudio:mlx-audio:kokoro.",
+      "impact": "May differ in voice polish, prosody handling, and artifact profile from the intended VoiceStudio path; perceptual impact requires human listening review.",
+      "recommendation": "Confirm whether local Kokoro 0.9.4 meets Sinew brand quality by ear, or re-synthesize with VoiceStudio running (127.0.0.1:3900) if a cleaner voice pass is required; ensure fallback notices are surfaced to the producer.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-005",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 45.0,
+      "time_end_seconds": 141.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All three 1.5 s triangular crossfade seams (menu-playful.wav 48.0 s loop repeated around 46.5 s, 93.0 s, and 139.5 s) show identical 0.25 s RMS envelope dips down to -58.5 dBFS immediately followed by a +23.4 dB jump to -35.1 dBFS.",
+      "impact": "Recurring amplitude dips and downbeat hits every 46.5 s risk distracting audible loop seams, especially given the music is 6-11 dB hotter than the brief target.",
+      "recommendation": "Verify loop seams at 45-48 s, 91.5-94.5 s, and 138-141 s by ear; trim leading/trailing quiet bars of menu-playful.wav or use equal-power (c1=qsin:c2=qsin) beat-aligned crossfades in sinew_sound.py:prepare_bgm.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-006",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 1.0,
+      "time_end_seconds": 58.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "read_file ASR transcripts rendered 'lat pulldown' as 'lat pulldon' in both s1.wav (00:01-00:02) and s4.wav (00:01). All other anatomical terms transcribed cleanly.",
+      "impact": "Possible vowel/stress mispronunciation on a recurring core exercise name ('lat pulldown'); cannot confirm without listening directly.",
+      "recommendation": "Have a human listener check 'lat pulldown' in s1.wav (0:01) and s4.wav (0:57); if mispronounced, add a phonetic respelling (e.g., 'pull-down') to the voice-director pronunciation glossary and re-synthesize only s1 and s4.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "low",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F06",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 80.1,
+      "time_end_seconds": 95.586,
+      "scene_ids": [],
+      "section_ids": [
+        "s5"
+      ],
+      "beat_ids": [
+        "b5"
+      ],
+      "observation": "s5 says 'lab comparisons recorded the highest middle-trapezius and rhomboid activity,' pluralizing what research/dossier.json c4 traces to a single study (Lehman 2004, n=10 men) and omitting the scoping qualifier 'of the four back exercises tested.' Its lead-in ('Vertical pulls cover the lats, so why add rows?') also slightly erases s3's point that overhand pull-ups recruit mid/lower traps.",
+      "impact": "Creates an exaggerated impression that seated cable rows beat every possible exercise across multiple studies, and slightly contradicts s3's multi-muscle framing.",
+      "recommendation": "Revise lead-in to 'Vertical pulls already hit your lats hard \u2014 so why add rows?' and scope the finding to 'In one lab comparison of four back exercises, the seated cable row produced the highest mid-trap and rhomboid activity alongside strong lat work.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F07",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 131.569,
+      "time_end_seconds": 148.906,
+      "scene_ids": [],
+      "section_ids": [
+        "s7"
+      ],
+      "beat_ids": [
+        "b7"
+      ],
+      "observation": "s7 groups Kassiano 2023\u2014a systematic review WITHOUT pooled meta-analysis whose results vary by muscle and exercise\u2014under 'Across meta-analyses.' It also drops 'more' from Schoenfeld 2017's graded dose-response ('weekly hard sets drive growth') and simplifies Andersen 2014 vs. Signorile 2002 to 'Skip the ultra-wide grip myth.'",
+      "impact": "Introduces subtle methodological inaccuracy in the summary and slightly overstates the null width difference as debunking wide grips entirely.",
+      "recommendation": "Change 'Across meta-analyses' to 'Across research reviews'; clarify 'more weekly hard sets generally build more muscle'; and soften the final callback to 'Skip the idea that wider automatically means better.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F08",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 59.827,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "beat_ids": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "observation": "Four small structural seams weaken the opening arc: (1) s1 focuses solely on lat pulldowns without signaling the full four-exercise back guide promised by the title; (2) s1 uses vague 'grip direction'; (3) s2 opens 'To answer that' before deferring the answer for ~47 s until s4; and (4) s2 omits lower trapezius and scapular depression (both used in s3) and leaps from 'no single lift isolates one muscle' straight to 'pair two pulling directions.'",
+      "impact": "Viewers clicking for a complete back guide hear a pulldown-only tip first, wait nearly a minute after 'To answer that,' and meet minor missing prerequisites in s3.",
+      "recommendation": "Broaden s2's bridge ('To answer that \u2014 and map your whole back \u2014 look under the hood.'), briefly add 'down and' or mention lower traps when describing shoulder-blade control, and explain the link explicitly: 'Vertical pulls load the lats heavily from overhead; horizontal rows shift more work to the mid-back \u2014 so smart back training pairs both.' Replace 'grip direction' in s1 with 'how you grip and where you pull.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F09",
+          "dimension": "N6",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 31.825,
+      "time_end_seconds": 143.723,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "beat_ids": [
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "observation": "Several high-value practical application cues are absent compared with storyboard.json and everyday gym needs: no pull-up regression/substitution link to lat pulldowns (s3), no thigh-pad/torso-stability/controlled-return cue on lat pulldowns (s4), no handle description or explicit scapular-retraction cue on seated cable rows (s5), no explanation of why avoiding upper-trap dominance matters (s6), no analogy illustrating vertical vs. horizontal pull axes (research.json's crane/draw metaphor is unused), and no worked example back-day pairing (s7).",
+      "impact": "Beginners who cannot do strict pull-ups or execute rows without shrugging lack the actionable bridge from biomechanics to their actual next workout.",
+      "recommendation": "Add one concise practical line where missing: tell viewers pulldowns fill the pull-up slot if strict pull-ups are out of reach; cue 'lock your thighs under the pad and control the bar all the way back up' in s4; cue 'squeeze your shoulder blades together at your lower ribs' in s5; add 'instead of shrugging' in s6; and give one concrete s7 pairing example ('for example, lat pulldowns plus seated cable rows').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F10",
+          "dimension": "N9",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 31.825,
+      "time_end_seconds": 126.325,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "beat_ids": [
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "observation": "brief.json specifies voice.personality 'sinew-coach', humour 'light', and signature move 'cue before claim: show the elbow path and shoulder-blade motion on 3D Tibi, then state what the study measured.' In the script, all four exercise scenes (s3\u2013s6) run claim-before-cue instead, with neutral textbook-like phrasing ('For unilateral control', 'look under the hood', 'Put it together simply') and no light wit.",
+      "impact": "Missed opportunity to build a recognizable Sinew coaching voice and let viewers anchor movement cues before hearing lab findings.",
+      "recommendation": "Flip at least s3 and s5 to cue-before-claim ('Start hanging long, elbows driving to your ribs \u2014 that's why lab tests find the lats leading...') and swap formal connectors for plain, lightly warm coach language without adding comedy during evidence lines.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-027",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-10",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 91.89,
+      "scene_ids": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Hands gripping the pull-up and lat pulldown bars render as flat blue paddle/mitten lobes extending above the bar without curled fingers or thumbs (open_00.5, s3_start, s3_mid, s4_start), and white sneakers nearly disappear against the pale floor/footplate in s5_start and s5_mid.",
+      "impact": "Weakens grip clarity during a video centered on grip direction/width and reduces foot-contact legibility on the seated row footplate.",
+      "recommendation": "Add simple wrapped hand/thumb geometry (or contrasting wrist/grip cue markers) for pull bars in tibi3d.js, and darken Tibi's shoe sole/upper slightly against the warm-paper floor and pale footplate.",
+      "likely_owner": "fitness-animation / src/studio/kits/fitness/tibi3d.js",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-028",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VC-11",
+          "dimension": "V12",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 154.5,
+      "time_end_seconds": 154.5,
+      "scene_ids": [
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "qa/frame-review/report.json flags timeline_past_end: GSAP timeline runs 155.00s while data-duration is 154.5s (0.5s tail never renders).",
+      "impact": "Minor timeline/duration mismatch; tail tween after 154.5s is silently clipped.",
+      "recommendation": "Trim trailing tweens to finish cleanly at or before 154.5s (or match data-duration to the final tween).",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-029",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-007",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 8.256,
+      "time_end_seconds": 127.15,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Each Kokoro scene clip contains 0.373-0.426 s leading silence and 0.519-0.655 s trailing silence (-45 dB threshold). Stacked with pause.wav (0.45 s), every inter-scene pause becomes a uniform 1.357-1.491 s gap (e.g., s1->s2 1.357 s, s2->s3 1.389 s, s3->s4 1.491 s, s4->s5 1.425 s).",
+      "impact": "Noticeably uniform, slightly prolonged gaps between scenes can feel mechanical in a 154.5 s mid-form explainer.",
+      "recommendation": "Trim leading/trailing silence on synthesized scene WAVs before joining with pause.wav (or reduce pause.wav to 0.1-0.2 s when clips already include ~0.4-0.6 s padding) so inter-scene pauses sit intentionally around 0.6-0.9 s.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-030",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-008",
+          "dimension": "A11",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 31.825,
+      "time_end_seconds": 150.475,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Two minor cue mismatches: (1) generate_bed_and_sfx.py schedules 6 'rep' SFX per station (s3-s6) while src/index.html animates 7 T3.reps cycles per station (omitting the 7th rep thud before each scene end); (2) the 'spark' sonic logo fires at 144.3 s (matching logo reveal at C.s7_close + 0.8), 6.175 s before speech_end (150.475 s), overlapping the closing spoken sentence.",
+      "impact": "Final animated rep in each station lacks matching tactile feedback, and the closing chime plays underneath active narration rather than punctuating the end.",
+      "recommendation": "Match 'rep' SFX count to the 7 animated cycles (or verify whether the 7th rep is cut mid-phase visually) and consider anchoring 'spark' and the final logo reveal at/after speech_end (150.475 s) if a clean sonic-logo landing is desired.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-031",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-009",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 6.251,
+      "time_end_seconds": 154.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "True peak measures -1.4 dBFS (56 PCM samples >= -1.5 dBFS, max -1.470 dBFS, first at 6.251 s), slightly exceeding loudnorm's TP=-1.5 dBTP ceiling by 0.1 dB after AAC encoding. LRA is compressed to 2.3 LU alongside +19.9 dB single-pass loudnorm gain from -36.9 LUFS (post-amix /3).",
+      "impact": "Benign inter-sample overshoot (no clipping), though tighter than -1.0/-1.5 dBTP delivery margins on lossy transcodes; switching to two-pass linear loudnorm would preserve natural dynamics.",
+      "recommendation": "When migrating to two-pass loudnorm (AUD-002), use TP=-1.5 or -2.0 dBTP with linear=true to leave transcoding headroom after AAC re-encode and preserve original LRA (~3.1 LU).",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-032",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "AUD-010",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "File modification time of audio/generate_bed_and_sfx.py (2026-12-20 13:13:04) is ~12 hours newer than audio/bgm.wav, audio/sfx-track.wav, audio/narration-full.wav, and renders/landscape/final.mp4 (all 2026-12-20 01:15:47), although measured bgm.wav mono-avg RMS (-41.08 dBFS) matches the script's bed_under_voice_db=21.6 plus alimiter +6.02 dB auto-level (-40.65 dBFS).",
+      "impact": "Ambiguous build provenance prevents confirming from timestamps alone that final.mp4 reflects the current audio script without re-running or checking build stamps.",
+      "recommendation": "Record build input hashes in a manifest or rebuild audio/mux after verifying generate_bed_and_sfx.py changes (ideally bundled with the AUD-001/AUD-002 fixes).",
+      "likely_owner": "QA",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-033",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F11",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.475,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "beat_ids": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "observation": "Authored script text leaves raw anatomical/technical words ('latissimus dorsi', 'trapezius', 'rhomboids') without applying research.json's phonetic_lexicon respellings, uses 6 em-dashes ('\u2014' across s1, s2, s4, s6) and 9 hyphenated compound tokens ('pull-up', 'behind-the-neck', two 'shoulder-width', 'middle-trapezius', 'one-arm'/'One-arm', 'bent-over', 'meta-analyses', 'ultra-wide'), and uses 'around your spine' instead of 'toward your spine' in s2.",
+      "impact": "Em-dashes and un-respelled anatomical/compound tokens risk awkward phrasing or mispronunciation in TTS (actual audible execution is not judged here\u2014handed off to audio-critic). 'Around your spine' is slightly inaccurate anatomically.",
+      "recommendation": "Change 'around your spine' to 'toward your spine', replace em-dashes with commas or periods in TTS input text, and pass research.json's phonetic respellings (or VoiceStudio glossary entries) to the TTS pipeline rather than relying on raw spelling.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "narration",
+      "confidence": "medium",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Cohesive warm off-white editorial 3D aesthetic (sinew-lab #F6F3EC/#EDE6D6) with disciplined color-coded axes (cobalt vertical, emerald seated row, gold one-arm row) and zero 2D/3D Tibi mixing.",
+      "evidence": "Observed consistently across all 17 inspected frames and contact sheet; matches brief.json direction-a light palette.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Unobstructed male back muscle activation heatmaps (pull-up at 43.66s, seated row at 91.89s) clearly differentiate lats, mid/lower traps, rhomboids, and rear delts in sync with live exercise poses.",
+      "evidence": "Verified in s3_mid_t043.66.jpg and s5_mid_t091.89.jpg; active weight-stack plates also visibly lift off base stacks in s4_mid and s5_mid.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong spatial premise: opening directly on a live rep at frame 0.5s and resolving via a wide 4-station corridor pull-back showing all four exercises moving together.",
+      "evidence": "Verified in open_00.5_t000.50.jpg, open_02.5_t002.50.jpg, s1_mid_t004.39.jpg, and contact-sheet.jpg (02:10.4).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Well-paced measured speech rate with strong room to breathe relative to sibling calf-training-ranked.",
+      "evidence": "149.8 WPM overall (per-scene 141.8-164.1 WPM, speeds 1.03-1.08) vs calf-training-ranked 203.0 WPM (168.2-219.1 WPM) \u2014 53.2 WPM (26.2%) slower for nearly identical word count (369 vs 365).",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Delivered integrated loudness meets project.json target with tight scene-to-scene consistency and zero clipping.",
+      "evidence": "FFmpeg ebur128: -17.0 LUFS vs target -16 +/- 2 LU; per-scene final-mix RMS spans -17.32 to -16.85 dBFS (0.47 dB spread); 0 clipped samples, flat_factor 0.0, DC offset 0.000010, noise floor -78.68 dB.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean technical timeline alignment, boundary integrity, and smooth final fade-out.",
+      "evidence": "Video/audio durations both exact 154.500 s; src/cues.js matches timeline.json to 0.000 s on all 7 scenes; scene-boundary max_abs_diff <= 0.027 (no clicks); final 200 ms RMS -65.14 dBFS / peak -50.74 dBFS.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strict compliance with all five do_not_claim safety and science red lines.",
+      "evidence": "Zero activation percentages, zero isolation claims (explicitly refuted in s2), zero 'width vs. thickness' anatomical laws, zero posture-fixing or pain-prevention claims, and zero invented exact weekly set thresholds across src/narration.json and captions/back-training-guide.vtt.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean, non-clickbait hook question with an explicit callback and full-circle resolution.",
+      "evidence": "s1 asks about wide grip vs. grip direction on the lat pulldown; s4 explicitly answers it ('and the answer to our opening question'); s7 circles back ('Skip the ultra-wide grip myth').",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong midpoint re-hook pivoting from vertical pulls to horizontal rows.",
+      "evidence": "'Vertical pulls cover the lats, so why add rows? Watch what happens when the pull turns horizontal.' re-opens curiosity right at the halfway mark of a 154.5 s film.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "detail": "Audio review is partial (40/100 weight assessed); read_file AudioOptions provided ASR transcripts rather than human-equivalent perceptual monitor listening.",
+      "impact": "Purely perceptual dimensions (timbre, naturalness, prosody, masking under speech) remain unverified until a live listening pass."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/video-review.json",
+        "notes": "Schema-validated independent video-critic subagent report."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "partial",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/audio-review.json",
+        "notes": "Schema-validated independent audio-critic subagent report."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/back-training-guide/qa/media-review/narration-review.json",
+        "notes": "Schema-validated independent narration-critic subagent report."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/series-gym-101/back-training-guide/renders/landscape/final.mp4",
+      "/tmp/gym101-critic/back-training-guide/contact-sheet.jpg",
+      "/tmp/gym101-critic/back-training-guide/metrics.json",
+      "projects/fitness/series-gym-101/back-training-guide/src/narration.json",
+      "projects/fitness/series-gym-101/back-training-guide/audio/timeline.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Three independent first-pass specialist subagent waves (video-critic, audio-critic, narration-critic) validated against JSON Schemas and reconciled without averaging domain scores."
+  },
+  "not_assessed": [
+    "A1 (14%): Direct perceptual speech intelligibility, consonant clarity, sibilance, and masking under music in final.mp4 (read_file yielded ASR transcripts of isolated s1-s7 WAVs only, and omitted final-mix.wav).",
+    "A2 (10%): Actual phoneme execution, vowel quality, and stress placement (notably 'lat pulldown', transcribed as 'pulldon' by ASR in s1.wav and s4.wav).",
+    "A3 (10%): Voice naturalness, synthetic/robotic timbre artifacts, phoneme joins, clicks, and breath quality on local Kokoro 0.9.4 fallback output.",
+    "A4 (10%): Vocal expression, prosody, intonation, emphasis, and emotional fit of prosody='raw' Kokoro delivery.",
+    "A7 (7%): Musical mood, instrumentation appropriateness, zero-vocal ear verification, and repetition fatigue of Menu Background Music (Sunsai, CC BY 4.0).",
+    "A9 (9%): Timbral quality, realism, and perceived intrusiveness/balance of synthesized SFX palette (pop, rep, tick, stamp, spark).",
+    "Actual mobile phone display playback legibility test (inferred from pixel sizes at 1280x720).",
+    "Audio mixing, loudness, SFX, BGM, voice quality, intelligibility, and pronunciation (owned by audio-critic).",
+    "Frame-by-frame micro-easing, interpolation jitter, flicker, or transient clipping between sampled timestamps (no contiguous frame strips extracted).",
+    "Independent audio-to-text verification of the actual spoken words in renders/landscape/final.mp4 (captions are timeline-derived with character-proportional internal timing; no Whisper/ASR run permitted in this review).",
+    "Independent external literature verification of the 14 primary papers beyond the workspace-audited research/dossier.json records.",
+    "Narration script quality, hook wording, teaching clarity, conceptual pacing, and scientific accuracy of claims/EMG studies (owned by narration-critic and human fitness gate).",
+    "Narration teaching/cognitive quality and visual composition quality (out of scope; owned by narration-critic and video-critic).",
+    "Perceptual audibility of the 46.5/93.0/139.5 s BGM crossfade loop dips (-58.5 to -35.1 dBFS), stereo-to-mono comb-filtering/phase effects on corr=0.031 BGM, codec ringing, and watched frame-by-frame A/V sync.",
+    "Sibling critic reports (not read, per independence constraint).",
+    "Visual framing, 3D Tibi biomechanics, on-screen evidence-grade badges, citation legibility, rendered medical disclaimer, and caption-to-visual sync (owned by video-critic).",
+    "Vocal delivery, timbre, audible pronunciation accuracy, physical speaking rate, breaths, pause execution, music bed, SFX, and loudness mix (owned by audio-critic)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P0",
+      "action": "Shift the Sinew lockup down by at least 36-48px (or shift the footnote/disclaimer block up to y=476/502) and re-check SVG bounding boxes in frame-review so zero overlap remains; add bounding-box overlap detection for SVG logo/text elements in frame-review.",
+      "owner": "motion-graphics-designer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-001 (video critical)."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002"
+      ],
+      "priority": "P1",
+      "action": "Finish hook1 exit before hook2 enters (e.g., end hook1 fade-out by s1_mid - 0.15s and start hook2 fade-in at s1_mid + 0.08s), or morph/replace within a single left-aligned anchor slot.",
+      "owner": "motion-graphics-designer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-002 (video major)."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-003"
+      ],
+      "priority": "P1",
+      "action": "Use a consistent avatar across the film (or explicitly motivate dual presenters in the story), and for posterior anatomy/back-muscle scenes use an unobstructed back surface (e.g., anatomically clear costume/ghosted back cutaway window in the fitness-anatomy kit) so no band bisects the teaching muscles.",
+      "owner": "fitness-anatomy / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-003 (video major)."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-004"
+      ],
+      "priority": "P1",
+      "action": "Anchor pins to the actual anatomical landmark or equipment bone being named (hand/bar midpoint for grip width from a back/front view; chin/bar for chin-over-bar; elbow/hip for dumbbell row arc; spine midpoint for tall torso) rather than headPt/chestPt proxies.",
+      "owner": "motion-graphics-designer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-004 (video major)."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "Stage s2 as a dedicated unobstructed posterior close-up (pure back view, machine faded or neutral standing pose, tight torso crop with downward humerus-pull and inward scapula-retraction vector arrows drawn directly on the anatomy).",
+      "owner": "visual-director / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-005 (video major)."
+    },
+    {
+      "order": 6,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P1",
+      "action": "Keep the live 4-station corridor visibly active behind or beside the blueprint (e.g., upper/right band at full opacity or split layout) and stagger meaningful row highlights/checkmarks/station pulses tied to speech instead of a sub-pixel vertical drift.",
+      "owner": "motion-graphics-designer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-006 (video major)."
+    },
+    {
+      "order": 7,
+      "finding_ids": [
+        "MC-007"
+      ],
+      "priority": "P1",
+      "action": "Add brief visual comparison beats (e.g., animated shoulder-width vs 2x bar-grip marker overlay on the lat pulldown bar from behind, and a subtle ghosted bent-over row silhouette vs bench-supported flat back in s6).",
+      "owner": "visual-director / story-writer",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-007 (video major)."
+    },
+    {
+      "order": 8,
+      "finding_ids": [
+        "MC-015"
+      ],
+      "priority": "P2",
+      "action": "Switch to a lighter translucent/ink-on-paper or slimmer borderless caption treatment suited to sinew-lab's warm off-white stage, run word-level caption timing (`studio.py captions --timing words`), and lift camera ty slightly so feet/benches sit cleanly above the caption lane.",
+      "owner": "caption-designer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-015 (video moderate)."
+    },
+    {
+      "order": 9,
+      "finding_ids": [
+        "MC-016"
+      ],
+      "priority": "P2",
+      "action": "Toggle each station's floor shadow blob visibility together with its figure/rig, extend or wrap the corridor wall/backdrop for s6's camera azimuth, raise leftWash opacity behind incoming titles (or hide outgoing stations sooner), and lower/reposition wall numerals away from character head-height.",
+      "owner": "motion-graphics-designer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-016 (video moderate)."
+    },
+    {
+      "order": 10,
+      "finding_ids": [
+        "MC-017"
+      ],
+      "priority": "P2",
+      "action": "Vary scene composition by function (e.g., centered anatomy cutaway in s2, side-by-side grip diagram in s4, clean horizontal split in s5), replace slash-indices and 'EMG' shorthand with plainer viewer labels, and enlarge source citations to >=15-16px at 720p (or tuck compact tags cleanly along the lower margin).",
+      "owner": "creative-director / story-writer / src/index.html",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-017 (video moderate)."
+    },
+    {
+      "order": 11,
+      "finding_ids": [
+        "MC-018"
+      ],
+      "priority": "P2",
+      "action": "Upmix mono narration and SFX to dual-mono stereo (aformat=channel_layouts=stereo or pan=stereo|c0=c0|c1=c0) before amix in scripts/studio.py, or list the stereo layout explicitly so final YouTube exports deliver 48 kHz stereo AAC with centered voice and intact music bed.",
+      "owner": "audio-pipeline",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-018 (audio moderate)."
+    },
+    {
+      "order": 12,
+      "finding_ids": [
+        "MC-019"
+      ],
+      "priority": "P2",
+      "action": "Confirm whether local Kokoro 0.9.4 meets Sinew brand quality by ear, or re-synthesize with VoiceStudio running (127.0.0.1:3900) if a cleaner voice pass is required; ensure fallback notices are surfaced to the producer.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-019 (audio moderate)."
+    },
+    {
+      "order": 13,
+      "finding_ids": [
+        "MC-020"
+      ],
+      "priority": "P2",
+      "action": "Verify loop seams at 45-48 s, 91.5-94.5 s, and 138-141 s by ear; trim leading/trailing quiet bars of menu-playful.wav or use equal-power (c1=qsin:c2=qsin) beat-aligned crossfades in sinew_sound.py:prepare_bgm.",
+      "owner": "audio-pipeline",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-020 (audio moderate)."
+    }
+  ]
+}

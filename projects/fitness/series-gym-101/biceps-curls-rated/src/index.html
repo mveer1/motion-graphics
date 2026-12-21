@@ -1,735 +1,390 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <title>Biceps Curls, Rated</title>
   <link rel="stylesheet" href="_studio/studio-base.css">
   <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
-  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style id="studio-format">
+    :root {
+      --w: 1280px;
+      --h: 720px;
+      --u: 7.2px;
+      --safe-top: 43px;
+      --safe-right: 64px;
+      --safe-bottom: 58px;
+      --safe-left: 64px;
+    }
+  </style>
   <style>
-    * { box-sizing: border-box; }
+    /* Dark 3D Obsidian Gym 101 standard — FULL 2D portrait -> 3D landscape rebuild! */
     #root {
+      background: #0C1019;
+      color: #F4F6FB;
       font-family: 'Outfit', 'Inter', sans-serif;
-      background: #F6F3EC;
-      color: #1B1D29;
-      overflow: hidden;
     }
-    #camera, #world, #art, #props, #cards, #ui {
-      position: absolute; left: 0; top: 0; width: 720px; height: 1280px;
-    }
-    #camera { transform-origin: 360px 670px; }
-    #ui { overflow: visible; pointer-events: none; }
-    #props { pointer-events: none; }
-    .cap-wrap { z-index: 40; }
-    /* Keep portrait captions crisp & clear below the stage floor (y=900) and above safe-bottom */
-    .st-cap-lane { pointer-events: none; }
-    .bcr-card {
+
+    #gl {
       position: absolute;
-      left: 43px;
-      width: 634px;
-      top: 118px;
-      padding: 20px 24px 20px 24px;
-      background: rgba(255, 253, 248, 0.96);
-      border: 2px solid #E5DEC9;
-      border-radius: 20px;
-      box-shadow: 0 12px 30px rgba(27, 29, 41, 0.06);
-      opacity: 0;
-    }
-    .bcr-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #2F56E0;
-      margin-bottom: 6px;
-    }
-    .bcr-kicker.coral { color: #F2553D; }
-    .bcr-kicker.emerald { color: #12A36E; }
-    .bcr-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 40px;
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: #1B1D29;
-      margin: 0 0 8px 0;
-    }
-    .bcr-title em { font-style: normal; color: #F2553D; }
-    .bcr-title .blue { color: #2F56E0; }
-    .bcr-title .green { color: #12A36E; }
-    .bcr-sub {
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.32;
-      color: #4A4E60;
-      margin: 0 0 12px 0;
-    }
-    .bcr-meters {
-      display: flex;
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .bcr-meter {
-      flex: 1;
-      background: #F6F3EC;
-      border: 1.5px solid #E5DEC9;
-      border-radius: 14px;
-      padding: 10px 14px;
-    }
-    .bcr-meter-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-    }
-    .bcr-meter-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #4A4E60;
-    }
-    .bcr-meter-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 800;
-      color: #1B1D29;
-    }
-    .bcr-pips {
-      display: flex;
-      gap: 6px;
-    }
-    .bcr-pip {
-      height: 10px;
-      flex: 1;
-      border-radius: 99px;
-      background: #E2DAC6;
-    }
-    .bcr-pip.growth-on { background: #F2553D; }
-    .bcr-pip.ease-on { background: #2F56E0; }
-    .bcr-note {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(18, 163, 110, 0.10);
-      border-left: 4px solid #12A36E;
-      font-family: 'Inter', sans-serif;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: #14533C;
-    }
-    .bcr-note.warn {
-      background: rgba(255, 178, 36, 0.16);
-      border-left-color: #D98218;
-      color: #6E4200;
-    }
-    .bcr-note.neutral {
-      background: rgba(47, 86, 224, 0.08);
-      border-left-color: #2F56E0;
-      color: #1D358F;
-    }
-    .bcr-grid {
-      position: absolute;
-      left: 43px;
-      top: 118px;
-      width: 634px;
-      background: rgba(255, 253, 248, 0.98);
-      border: 2px solid #E5DEC9;
-      border-radius: 22px;
-      padding: 20px 22px;
-      box-shadow: 0 14px 36px rgba(27, 29, 41, 0.07);
-      opacity: 0;
-    }
-    .bcr-grid-row {
-      display: grid;
-      grid-template-columns: 36px 1fr 56px 56px;
-      align-items: center;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 17px;
-      font-weight: 600;
-      border-bottom: 1px solid #EFE9D8;
-    }
-    .bcr-grid-row:last-child { border-bottom: none; }
-    .bcr-grid-row.hdr {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #686D80;
-      padding-bottom: 6px;
-    }
-    .bcr-grid-row.tested {
-      background: rgba(18, 163, 110, 0.11);
-    }
-    .bcr-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      color: #2F56E0;
-    }
-    .bcr-score-g { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #F2553D; text-align: center; }
-    .bcr-score-e { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #2F56E0; text-align: center; }
-    .bcr-pill-row {
-      position: absolute;
-      left: 43px;
-      top: 56px;
-      width: 634px;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      z-index: 25;
-    }
-    .bcr-step {
-      flex: 1;
-      height: 28px;
-      border-radius: 99px;
-      background: #E8E1CF;
-      color: #6E6A5E;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .bcr-step.done { background: #1B1D29; color: #F6F3EC; }
-    .bcr-step.active { background: #F2553D; color: #FFFFFF; }
-    .bcr-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: #EFE9D8;
-      color: #1B1D29;
-      margin-right: 6px;
-      margin-top: 4px;
-    }
-    .bcr-tag.coral { background: rgba(242, 85, 61, 0.14); color: #B8311D; }
-    .bcr-tag.blue { background: rgba(47, 86, 224, 0.12); color: #2140B3; }
-    .bcr-tag.emerald { background: rgba(18, 163, 110, 0.14); color: #0F7A52; }
-    .bcr-tag.gold { background: rgba(255, 178, 36, 0.24); color: #7C4B00; }
-    .bcr-end-card {
-      position: absolute;
-      left: 43px;
-      top: 160px;
-      width: 634px;
-      background: rgba(255, 253, 248, 0.98);
-      border: 2px solid #E5DEC9;
-      border-radius: 24px;
-      padding: 30px 28px 30px 28px;
-      text-align: center;
-      box-shadow: 0 18px 44px rgba(27, 29, 41, 0.08);
-      opacity: 0;
-    }
-    .bcr-pillars {
-      display: flex;
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .bcr-pillar {
-      flex: 1;
-      padding: 14px 10px;
-      border-radius: 16px;
-      background: #F6F3EC;
-      border: 1.5px solid #E5DEC9;
-    }
-    .bcr-pillar b {
-      display: block;
-      font-family: 'Outfit', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .bcr-pillar span {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      color: #4A4E60;
-      font-weight: 600;
-    }
-    .bcr-disclaimer {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      color: #686D80;
-      margin-top: 18px;
-      line-height: 1.35;
-    }
-    .bcr-logo-slot {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 44px;
-    }
-    .bcr-badge-float {
-      position: absolute;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: #1B1D29;
-      color: #F6F3EC;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 20px rgba(27, 29, 41, 0.14);
-      opacity: 0;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 720px;
     }
   </style>
   <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
 </head>
+
 <body>
-<div id="root"
-     data-composition-id="root"
-     data-format="portrait"
-     data-width="720"
-     data-height="1280"
-     data-fps="30"
-     data-duration="150">
-  <div id="camera">
-    <svg id="world" viewBox="0 0 720 1280" aria-hidden="true"></svg>
-    <div id="art"></div>
-    <svg id="props" viewBox="0 0 720 1280" aria-hidden="true"></svg>
+  <div id="root" data-composition-id="root" data-format="landscape" data-theme="dark" data-width="1280"
+    data-height="720" data-fps="30" data-duration="134.0">
+    <div id="gl"></div>
   </div>
-  <div id="progress" class="bcr-pill-row" aria-hidden="true"></div>
-  <div id="cards"></div>
-  <svg id="ui" viewBox="0 0 720 1280" aria-hidden="true"></svg>
-</div>
+  <script src="_studio/studio-core.js"></script>
+  <script src="_studio/studio-draw.js"></script>
+  <script src="_studio/studio-type.js"></script>
+  <script src="_studio/studio-motion.js"></script>
+  <script src="_studio/studio-compositions.js"></script>
+  <script src="_studio/studio-rig.js"></script>
+  <script src="_studio/kits/fitness/brand.js"></script>
+  <script src="_studio/kits/fitness/sculpt-data.js"></script>
+  <script src="_studio/kits/fitness/graphics.js"></script>
+  <script src="_studio/kits/fitness/tibi3d.js"></script>
+  <script src="_studio/kits/fitness/anatomy3d.js"></script>
+  <script src="_studio/kits/fitness/exercises3d.js"></script>
+  <script src="_studio/kits/fitness/film3d.js"></script>
+  <script src="cues.js"></script>
+  <script src="captions.js"></script>
+  <script>
+    /*
+     * Biceps Curls, Rated — Gym 101 Dark 3D Obsidian Landscape Edition (1280x720).
+     * Full rebuild from 2D portrait: 10 authentic UNIQUE 3D curl stations along one obsidian corridor:
+     *   1 Standing DB · 2 Barbell/EZ-bar · 3 Hammer · 4 Incline DB · 5 Preacher
+     *   6 Bayesian cable · 7 Standing cable · 8 Spider · 9 Concentration · 10 Supinated chin-up
+     * Zero boxes, zero outlines, zero fills, zero formal notations, no leaked "Re-hook:", bare #FFB224 captions.
+     */
+    Studio.build(function (tl, f, S) {
+      var C = window.CUES, END = C.speech_end, D = C.duration;
+      var root = document.getElementById('root');
+      var K = S.kit.fitness, G = K.graphics, T3 = K.t3d, FX = T3.film, EQ = T3.equipment;
+      var W = 1280, H = 720;
+      var stage = T3.stage(document.getElementById('gl'), {
+        width: W, height: H, grid: false, dark: true, bg: '#0C1019', far: 30000, fog: [3200, 17500]
+      });
+      var m = T3.motion();
+      var INK = '#F4F6FB', INK2 = '#9BA8C6', BLUE = '#5A82FF', CORAL = '#FF6248', GOLD = '#FFB224', EMERALD = '#1FD18D';
 
-<script src="_studio/studio-core.js"></script>
-<script src="_studio/studio-draw.js"></script>
-<script src="_studio/studio-type.js"></script>
-<script src="_studio/studio-motion.js"></script>
-<script src="_studio/studio-compositions.js"></script>
-<script src="_studio/studio-film.js"></script>
-<script src="_studio/studio-explain.js"></script>
-<script src="_studio/studio-rig.js"></script>
-<script src="_studio/kits/fitness/brand.js"></script>
-<script src="_studio/kits/fitness/sculpt-data.js"></script>
-<script src="_studio/kits/fitness/sculpt.js"></script>
-<script src="_studio/kits/fitness/exercises.js"></script>
-<script src="_studio/kits/fitness/anatomy.js"></script>
-<script src="_studio/kits/fitness/graphics.js"></script>
-<script src="_studio/kits/fitness/library.js"></script>
-<script src="_studio/kits/fitness/stations.js"></script>
-<script src="captions.js"></script>
-<script>
-Studio.build(function (tl, f, S) {
-  var K = S.kit.fitness, G = K.graphics;
-  var W = f.width, H = f.height, D = f.duration;
+      // 10 stations, 1200 units apart on z
+      var Z = []; for (var zi = 0; zi < 10; zi++) Z.push(-zi * 1200);
+      var NUMCOL = [EMERALD, BLUE, GOLD, CORAL, BLUE, GOLD, BLUE, CORAL, EMERALD, BLUE];
 
-  // Measured VoiceStudio VoxCPM2 narration timestamps (audio/timeline.json)
-  var T = {
-    s1: 0.0,     s1e: 3.976,
-    s2: 4.476,   s2e: 13.562,
-    s3: 14.062,  s3e: 24.902,
-    s4: 25.402,  s4e: 33.241,
-    s5: 33.741,  s5e: 43.181,
-    s6: 43.681,  s6e: 51.926,
-    s7: 52.426,  s7e: 63.627,
-    s8: 64.127,  s8e: 75.306,
-    s9: 75.806,  s9e: 82.493,
-    s10: 82.993, s10e: 92.433,
-    s11: 92.933, s11e: 100.575,
-    s12: 101.075,s12e: 109.875,
-    s13: 110.375,s13e: 125.575,
-    s14: 126.075,s14e: 135.127,
-    s15: 135.627,s15e: 147.889
-  };
+      function plain(col) { return new THREE.MeshLambertMaterial({ color: col }); }
+      function box(w, h, d, col) { return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plain(col)); }
+      function cyl(r, h, col) { return new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16), plain(col)); }
+      function pref(p, o) { var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+      function merge() { var r = {}; for (var i = 0; i < arguments.length; i++) for (var k in arguments[i]) r[k] = arguments[i][k]; return r; }
+      function lerp(a, b, s) { return a + (b - a) * s; }
+      function canvasTex(w, h, draw) {
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        draw(c.getContext('2d'), w, h);
+        var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+      }
 
-  // Gym world (portrait bands: header 118..430, stage 440..895, floor 890, captions below)
-  var stageLayout = K.layout({ stageTop: 0.344, floorAt: 0.695 });
-  var FLOOR = stageLayout.floor, RAIL = stageLayout.rail.y;
-  G.env.gym(document.getElementById('world'), {
-    w: W, h: H, floor: FLOOR, railY: RAIL, railX: stageLayout.rail.x, dumbbellX: 78
-  });
+      var floorTex = canvasTex(512, 512, function (x, w, h) {
+        x.strokeStyle = 'rgba(130,165,255,0.16)'; x.lineWidth = 2;
+        for (var i = 0; i <= 10; i++) {
+          var q = i * w / 10;
+          x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+          x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+        }
+        x.globalCompositeOperation = 'destination-in';
+        var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+        rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.72)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = rg; x.fillRect(0, 0, w, h);
+      });
+      var wall = new THREE.Mesh(new THREE.PlaneGeometry(24000, 5600), new THREE.MeshBasicMaterial({ color: 0x111726 }));
+      wall.rotation.y = Math.PI / 2; wall.position.set(-880, 2000, -5400); stage.world.add(wall);
+      var base = box(12, 40, 24000, 0x1E2842); base.position.set(-874, 20, -5400); stage.world.add(base);
+      var floorPlane = new THREE.Mesh(new THREE.PlaneGeometry(9000, 26000), new THREE.MeshBasicMaterial({ color: 0x0A0E17 }));
+      floorPlane.rotation.x = -Math.PI / 2; floorPlane.position.set(0, -1, -5400); stage.world.add(floorPlane);
 
-  // 10-station progress bar
-  var progEl = document.getElementById('progress');
-  var stepEls = [];
-  for (var i = 1; i <= 10; i++) {
-    var el = document.createElement('div');
-    el.className = 'bcr-step';
-    el.textContent = (i < 10 ? '0' : '') + i;
-    progEl.appendChild(el);
-    stepEls.push(el);
-  }
-  function setStationProg(activeIdx, at) {
-    // Schedule crisp class transitions via timeline callback + deterministic fallback color tweens
-    stepEls.forEach(function (se, idx) {
-      var bg = idx < activeIdx ? '#1B1D29' : (idx === activeIdx ? '#F2553D' : '#E8E1CF');
-      var col = idx <= activeIdx ? '#FFFFFF' : '#6E6A5E';
-      tl.to(se, { backgroundColor: bg, color: col, duration: 0.22, ease: 'power2.out' }, at);
+      var blobs = [];
+      Z.forEach(function (z, i) {
+        var fl = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+        fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+        var tex = canvasTex(512, 512, function (x, w, h) {
+          x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.25;
+          x.font = '800 390px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillText(String(i + 1), w / 2, h / 2 + 12);
+        });
+        var num = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+        num.rotation.y = Math.PI / 2; num.position.set(-862, 500, z); stage.world.add(num);
+        blobs.push(stage.blob(520, 320, 0, z, 0));
+      });
+
+      // Helper: continuous cyclic elbow-curl animation on a Tibi rig
+      function curlLoop(fig, poseFn, at, per, reps, peaks) {
+        var p = fig.id + '.';
+        T3.reps(m, at, per, reps, poseFn, { down: [0.08, 0.48], up: [0.56, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' });
+        T3.envelope(m, p, peaks || { biceps: 1.0, flexor: 0.55 }, at, per, reps);
+      }
+      function addCableTower(fig, x0, z0, pulleyY) {
+        var g = new THREE.Group(); g.position.set(x0, 0, z0);
+        var foot = box(150, 14, 150, 0x222A3E); foot.position.y = 7; g.add(foot);
+        var col = box(34, 680, 34, 0x3A4666); col.position.y = 340; g.add(col);
+        var stack = box(92, 220, 56, 0x2C3650); stack.position.set(0, 130, -34); g.add(stack);
+        var pWheel = cyl(18, 18, 0x8AA0D6); pWheel.rotation.z = Math.PI / 2; pWheel.position.set(0, pulleyY, 26); g.add(pWheel);
+        stage.world.add(g); fig.props.push(g);
+        var lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        var cable = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xFFB224 }));
+        stage.world.add(cable); fig.props.push(cable);
+        return {
+          update: function (handWorld) {
+            var o = new THREE.Vector3(x0, pulleyY, z0 + 26);
+            lineGeo.setFromPoints([o, handWorld]);
+          }
+        };
+      }
+      function addBench(fig, x0, z0, tiltRad, seatY, backLen, dzBack) {
+        var g = new THREE.Group(); g.position.set(x0, 0, z0);
+        var frame = 0x3A4666, pad = 0x262E44;
+        var rail = box(40, 18, 360, frame); rail.position.set(0, 9, dzBack || 0); g.add(rail);
+        var postF = box(24, seatY, 24, frame); postF.position.set(0, seatY / 2, (dzBack || 0) + 120); g.add(postF);
+        var seat = box(136, 22, 130, pad); seat.position.set(0, seatY, (dzBack || 0) + 115); g.add(seat);
+        var back = box(128, 22, backLen, pad);
+        back.position.set(0, seatY + Math.sin(tiltRad) * (backLen * 0.5), (dzBack || 0) + 50 - Math.cos(tiltRad) * (backLen * 0.5));
+        back.rotation.x = tiltRad; g.add(back);
+        var postB = box(24, seatY + 70, 24, frame); postB.position.set(0, (seatY + 70) / 2, (dzBack || 0) - 90); g.add(postB);
+        stage.world.add(g); fig.props.push(g);
+        return g;
+      }
+
+      // ---- Station 1 (index 0): Standing Dumbbell Curl (real kit exercise!)
+      var st0 = T3.scene(stage, 'curl', { figId: 'a0', gender: 'm', motion: m, z: Z[0], at: 0.0, reps: 55, period: 3.1 });
+      var figs = [st0.fig];
+
+      // ---- Station 2 (index 1): Barbell / EZ-bar Curl (two-handed bar linked to both hands)
+      var f1 = stage.tibi({ gender: 'm', id: 'a1' }); f1.roles({ biceps: 3, flexor: 2, 'delt-front': 1 });
+      var ezBar = EQ.barbell({ half: 220, plate: 38 }); stage.world.add(ezBar); f1.props.push(ezBar);
+      function poseEZ(s) {
+        return pref('a1.', { x: 0, y: 372, z: Z[1], fxL: 48, fzL: Z[1], fxR: -48, fzR: Z[1], shL: 4 + s * 10, shR: 4 + s * 10, plL: 88, plR: 88, elL: 12 + s * 116, elR: 12 + s * 116, prL: -85, prR: -85, lean: -s * 4, neckF: 4 });
+      }
+      m.base(poseEZ(0)); curlLoop(f1, poseEZ, 0.2, 3.1, 55); figs.push(f1);
+
+      // ---- Station 3 (index 2): Hammer Curl (neutral handshake grip pr=0)
+      var f2 = stage.tibi({ gender: 'f', id: 'a2' }); f2.roles({ biceps: 2, flexor: 3 });
+      f2.hold('L', EQ.dumbbell(0.95)); f2.hold('R', EQ.dumbbell(0.95));
+      function poseHam(s) {
+        return pref('a2.', { x: 0, y: 372, z: Z[2], fxL: 44, fzL: Z[2], fxR: -44, fzR: Z[2], shL: 6 + s * 8, shR: 6 + s * 8, plL: 85, plR: 85, elL: 10 + s * 118, elR: 10 + s * 118, prL: 0, prR: 0 });
+      }
+      m.base(poseHam(0)); curlLoop(f2, poseHam, 0.4, 3.0, 55, { biceps: 0.75, flexor: 1.0 }); figs.push(f2);
+
+      // ---- Station 4 (index 3): Incline Dumbbell Curl (arms trail behind torso on 45° bench)
+      var f3 = stage.tibi({ gender: 'm', id: 'a3' }); f3.roles({ biceps: 3, flexor: 1 });
+      addBench(f3, 0, Z[3], 0.85, 195, 310, -55);
+      f3.hold('L', EQ.dumbbell(0.9)); f3.hold('R', EQ.dumbbell(0.9));
+      function poseInc(s) {
+        return pref('a3.', {
+          x: 0, y: 224, z: Z[3] + 45, fxL: 52, fzL: Z[3] + 210, fxR: -52, fzR: Z[3] + 210, pitch: -40, lean: -8, neckF: 28,
+          shL: -26 + s * 6, shR: -26 + s * 6, plL: 92, plR: 92, elL: 8 + s * 118, elR: 8 + s * 118, prL: -85, prR: -85
+        });
+      }
+      m.base(poseInc(0)); curlLoop(f3, poseInc, 0.3, 3.1, 55); figs.push(f3);
+
+      // ---- Station 5 (index 4): Preacher Curl (pad angled cleanly UNDER upper arms, ZERO clipping!)
+      var f4 = stage.tibi({ gender: 'm', id: 'a4' }); f4.roles({ biceps: 3, flexor: 2 });
+      var pBench = new THREE.Group(); pBench.position.set(0, 0, Z[4]);
+      var pSeat = box(136, 22, 130, 0x262E44); pSeat.position.set(0, 195, -75); pBench.add(pSeat);
+      var pPost1 = box(26, 195, 26, 0x3A4666); pPost1.position.set(0, 97, -75); pBench.add(pPost1);
+      var pPad = box(160, 20, 155, 0x344363); pPad.position.set(0, 286, 108); pPad.rotation.x = 0.88; pBench.add(pPad);
+      var pPost2 = box(26, 278, 26, 0x3A4666); pPost2.position.set(0, 139, 122); pBench.add(pPost2);
+      var pRail = box(140, 16, 270, 0x3A4666); pRail.position.set(0, 8, 24); pBench.add(pRail);
+      stage.world.add(pBench); f4.props.push(pBench);
+      var ezPreach = EQ.barbell({ half: 190, plate: 36 }); stage.world.add(ezPreach); f4.props.push(ezPreach);
+      function posePreach(s) {
+        return pref('a4.', {
+          x: 0, y: 215, z: Z[4] - 74, fxL: 52, fzL: Z[4] + 82, fxR: -52, fzR: Z[4] + 82, lean: 14, neckF: -8,
+          shL: 54, shR: 54, plL: 90, plR: 90, elL: 16 + s * 102, elR: 16 + s * 102, prL: -85, prR: -85
+        });
+      }
+      m.base(posePreach(0)); curlLoop(f4, posePreach, 0.5, 3.1, 55, { biceps: 0.9, flexor: 0.95 }); figs.push(f4);
+
+      // ---- Station 6 (index 5): Bayesian Cable Curl (rear pulley tower, arm trailing behind torso!)
+      var f5 = stage.tibi({ gender: 'f', id: 'a5' }); f5.roles({ biceps: 3, flexor: 1 });
+      var cab5 = addCableTower(f5, 70, Z[5] - 320, 165);
+      function poseBay(s) {
+        return pref('a5.', {
+          x: 0, y: 372, z: Z[5] + 40, fxL: 46, fzL: Z[5] + 100, fxR: -46, fzR: Z[5] - 20, lean: 14, neckF: -8,
+          shL: -24 + s * 8, plL: 90, elL: 12 + s * 116, prL: -80, shR: 8, plR: 45, elR: 18
+        });
+      }
+      m.base(poseBay(0)); curlLoop(f5, poseBay, 0.2, 3.1, 55); figs.push(f5);
+
+      // ---- Station 7 (index 6): Standing Cable Curl (clean front low-pulley spacing + bar handle!)
+      var f6 = stage.tibi({ gender: 'm', id: 'a6' }); f6.roles({ biceps: 3, flexor: 2 });
+      var cab6 = addCableTower(f6, 0, Z[6] + 290, 72);
+      var cabBar = cyl(10, 185, 0xB8C5E3); cabBar.rotation.z = Math.PI / 2; stage.world.add(cabBar); f6.props.push(cabBar);
+      function poseCab(s) {
+        return pref('a6.', {
+          x: 0, y: 372, z: Z[6] - 20, fxL: 48, fzL: Z[6] - 20, fxR: -48, fzR: Z[6] - 20,
+          shL: 8 + s * 8, shR: 8 + s * 8, plL: 88, plR: 88, elL: 18 + s * 110, elR: 18 + s * 110, prL: -85, prR: -85
+        });
+      }
+      m.base(poseCab(0)); curlLoop(f6, poseCab, 0.3, 3.0, 55); figs.push(f6);
+
+      // ---- Station 8 (index 7): Spider Curl (chest braced ON TOP of pad, arms hang cleanly in front of pad edge!)
+      var f7 = stage.tibi({ gender: 'm', id: 'a7' }); f7.roles({ biceps: 3, flexor: 1 });
+      var sBench = new THREE.Group(); sBench.position.set(0, 0, Z[7]);
+      var sPad = box(106, 20, 260, 0x344363); sPad.position.set(0, 326, 90); sPad.rotation.x = -0.68; sBench.add(sPad);
+      var sPost1 = box(26, 330, 26, 0x3A4666); sPost1.position.set(0, 165, 165); sBench.add(sPost1);
+      var sPost2 = box(26, 224, 26, 0x3A4666); sPost2.position.set(0, 112, 32); sBench.add(sPost2);
+      var sRail = box(140, 16, 245, 0x3A4666); sRail.position.set(0, 8, 98); sBench.add(sRail);
+      stage.world.add(sBench); f7.props.push(sBench);
+      f7.hold('L', EQ.dumbbell(0.95)); f7.hold('R', EQ.dumbbell(0.95));
+      function poseSpider(s) {
+        return pref('a7.', {
+          x: 0, y: 344, z: Z[7] + 22, fxL: 54, fzL: Z[7] - 72, fxR: -54, fzR: Z[7] - 72, lean: 48, neckF: -18,
+          shL: 48, shR: 48, plL: 90, plR: 90, elL: 10 + s * 116, elR: 10 + s * 116, prL: -85, prR: -85
+        });
+      }
+      m.base(poseSpider(0)); curlLoop(f7, poseSpider, 0.4, 3.0, 55); figs.push(f7);
+
+      // ---- Station 9 (index 8): Concentration Curl (seated bench, elbow braced inside thigh, crisp visible DB!)
+      var f8 = stage.tibi({ gender: 'f', id: 'a8' }); f8.roles({ 'biceps@R': 3, 'flexor@R': 1 });
+      var cBench = EQ.bench({ x: 0, z: Z[8], y: 198, w: 140, l: 320, yaw: 0 }); stage.world.add(cBench); f8.props.push(cBench);
+      f8.hold('R', EQ.dumbbell(1.15));
+      function poseConc(s) {
+        return pref('a8.', {
+          x: 0, y: 218, z: Z[8] + 15, fxL: 85, fzL: Z[8] + 185, fxR: -85, fzR: Z[8] + 185, lean: 32, neckF: -12,
+          shR: 38, plR: 72, elR: 16 + s * 114, prR: -85, shL: 34, plL: 72, elL: 56
+        });
+      }
+      m.base(poseConc(0)); curlLoop(f8, poseConc, 0.5, 3.1, 55, { 'biceps@R': 1.0 }); figs.push(f8);
+
+      // ---- Station 10 (index 9): Chin-up (REAL rig3d-solved pull-up rack — hands LOCKED onto the bar!)
+      var st9 = T3.scene(stage, 'pull-up', { figId: 'a9', gender: 'm', motion: m, z: Z[9], at: 0.2, reps: 55, period: 3.2 });
+      figs.push(st9.fig);
+
+      figs.forEach(function (fg, i) { if (blobs[i]) fg.props.push(blobs[i]); });
+
+      // ------------------------------------------------------------------ dynamic 3D camera across all 10 stations!
+      function camSt(k, o) {
+        var baseTy = [415, 415, 415, 360, 355, 415, 415, 355, 330, 560][k];
+        var baseDist = [2150, 2200, 2150, 2350, 2300, 2300, 2350, 2300, 2200, 2900][k];
+        return Object.assign({ az: 52, el: 10, dist: baseDist, tx: 0, ty: baseTy, tz: Z[k] + 190, fov: 26 }, o || {});
+      }
+      function glide(tzFrom, k, at, dur, o) {
+        var to = camSt(k, o);
+        FX.shot(m, at, dur * 0.5, { az: to.az + 10, el: to.el + 2, dist: to.dist + 800, tz: (tzFrom + to.tz) / 2 }, 'power2.in');
+        FX.shot(m, at + dur * 0.5, dur * 0.5, to, 'power2.out');
+      }
+
+      FX.camera(m, camSt(0, { az: 26, el: 10, dist: 1950 }));
+      FX.shot(m, 0.15, Math.max(0.8, C.s2 - 0.3), camSt(0, { az: 58, el: 12, dist: 2150 }), 'sine.inOut');
+      // s2 anatomy push-in on biceps/brachialis
+      FX.shot(m, C.s2, Math.max(1.0, C.s3 - C.s2 - 0.3), camSt(0, { az: 36, el: 11, dist: 1580, ty: 445, tz: Z[0] + 120 }), 'power2.inOut');
+      // s3 standing DB
+      FX.shot(m, C.s3 - 0.1, 0.9, camSt(0, { az: 50, el: 10, dist: 2150 }), 'power2.inOut');
+      // s4 EZ-bar -> s5 hammer -> s6 incline -> s7 preacher -> s8 bayesian -> s9 cable -> s10 spider -> s11 conc -> s12 chinup
+      glide(Z[0] + 190, 1, C.s4 - 0.2, 0.9, { az: 46 });
+      glide(Z[1] + 190, 2, C.s5 - 0.2, 0.9, { az: 64 });
+      glide(Z[2] + 190, 3, C.s6 - 0.2, 0.9, { az: 84 });
+      glide(Z[3] + 190, 4, C.s7 - 0.2, 0.9, { az: 78 });
+      glide(Z[4] + 190, 5, C.s8 - 0.2, 0.9, { az: 82 });
+      FX.shot(m, C.s8 + 0.75, Math.max(0.8, C.s9 - C.s8 - 1.05), camSt(5, { az: 104, el: 12, dist: 2520 }), 'sine.inOut');
+      glide(Z[5] + 190, 6, C.s9 - 0.2, 0.9, { az: 66 });
+      glide(Z[6] + 190, 7, C.s10 - 0.2, 0.9, { az: 86 });
+      glide(Z[7] + 190, 8, C.s11 - 0.2, 0.9, { az: 24 });
+      FX.shot(m, C.s11 + 0.75, Math.max(0.8, C.s12 - C.s11 - 1.05), camSt(8, { az: 52, el: 13, dist: 2420 }), 'sine.inOut');
+      glide(Z[8] + 190, 9, C.s12 - 0.2, 1.0, { az: 148, el: 8, dist: 3400, ty: 565 });
+      // s13 evidence pullback -> continuous orbit -> s14-s15 sweeping full-corridor orbit through final frame (zero freezes!)
+      FX.shot(m, C.s13 - 0.2, 2.2, { az: 64, el: 16, dist: 8800, tx: 0, ty: 440, tz: -4800, fov: 26 }, 'power2.inOut');
+      FX.shot(m, C.s13 + 2.05, Math.max(1.0, C.s14 - C.s13 - 2.3), { az: 56, el: 19, dist: 10200, tx: 0, ty: 450, tz: -5100, fov: 26 }, 'sine.inOut');
+      FX.shot(m, C.s14 - 0.2, Math.max(2.0, D - C.s14 + 0.25), { az: 40, el: 22, dist: 10200, tx: 0, ty: 460, tz: -5400, fov: 26 }, 'none');
+
+      // ------------------------------------------------------------------ ZERO-BOX BARE TYPOGRAPHY OVERLAY (MGL-012)
+      var ov = FX.overlay(root, { width: W, height: H });
+      var ui = S.svg('g', {}, ov);
+      function text(parent, x, y, str, o) {
+        o = o || {};
+        var e = S.svg('text', {
+          x: x, y: y, 'text-anchor': o.anchor || 'start',
+          'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+          'font-weight': o.weight || 700, 'font-size': o.size || 24,
+          fill: o.fill || INK, 'letter-spacing': o.ls || 0
+        }, parent);
+        e.textContent = str; return e;
+      }
+      function inout(g, a, b, d) {
+        tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: d || 0.34, ease: 'power2.out', immediateRender: true }, a);
+        tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.22, ease: 'power2.in', immediateRender: false }, b);
+      }
+
+      var h1 = S.svg('g', { opacity: 0 }, ui);
+      text(h1, 68, 124, 'Ten curls.', { size: 58, weight: 800, fill: INK });
+      text(h1, 68, 184, 'Same growth?', { size: 54, weight: 800, fill: CORAL });
+      inout(h1, 0.05, C.s2 - 0.2, 0.3);
+
+      var ana = S.svg('g', { opacity: 0 }, ui);
+      text(ana, 68, 124, 'Front arm + helpers', { size: 50, weight: 800, fill: INK });
+      text(ana, 70, 160, 'main bump · outer arm · forearm', { font: "'Inter', sans-serif", size: 22, weight: 600, fill: INK2 });
+      inout(ana, C.s2, C.s3 - 0.2, 0.3);
+
+      // Clean bare ratings (Growth / Ease — NO boxes, NO outlines, NO fills, NO "Re-hook:" leak!)
+      var ITEMS = [
+        [C.s3, C.s4, 'Standing DB', '5 / 5', 'growth 5 · ease 5', EMERALD],
+        [C.s4, C.s5, 'Barbell / EZ-bar', '4 / 4', 'growth 4 · ease 4', BLUE],
+        [C.s5, C.s6, 'Hammer curl', '3 / 5', 'handshake grip · thumbs up', GOLD],
+        [C.s6, C.s7, 'Incline DB', '4 / 3', 'elbows behind torso', CORAL],
+        [C.s7, C.s8, 'Preacher curl', '4 / 4', '12-wk study · n=21', BLUE],
+        [C.s8, C.s9, 'Bayesian cable', '4 / 2', 'matched preacher · 10 wks', GOLD],
+        [C.s9, C.s10, 'Standing cable', '4 / 3', 'smooth pulley line', BLUE],
+        [C.s10, C.s11, 'Spider curl', '3 / 3', 'chest braced · zero swing', CORAL],
+        [C.s11, C.s12, 'One-arm curl', '3 / 4', 'elbow braced on knee', EMERALD],
+        [C.s12, C.s13, 'Chin-up', '3 / 2', 'palms-in body pull', BLUE]
+      ];
+      ITEMS.forEach(function (it) {
+        var g = S.svg('g', { opacity: 0 }, ui);
+        text(g, 68, 124, it[2], { size: 50, weight: 800, fill: INK });
+        text(g, 70, 160, it[4], { font: "'Inter', sans-serif", size: 22, weight: 600, fill: INK2 });
+        text(g, 68, 250, it[3], { size: 60, weight: 800, fill: it[5] });
+        inout(g, it[0], it[1] - 0.18, 0.3);
+      });
+
+      var endG = S.svg('g', { opacity: 0 }, ui);
+      text(endG, 640, 102, 'Pick one you can progress.', { anchor: 'middle', size: 44, weight: 800, fill: INK });
+      text(endG, 640, 138, 'Incline vs preacher (12 wks) · Bayesian vs preacher (10 wks)', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 500, fill: INK2 });
+      G.logo(endG, { variant: 'wordmark', size: 26, x: 590, y: 572, ink: INK });
+      tl.fromTo(endG, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s14);
+
+      var streaks = S.svg('g', { opacity: 0 }, ui), ST = [];
+      for (var sk = 0; sk < 14; sk++) {
+        var yy = 45 + sk * 46 + (sk % 3) * 8;
+        ST.push({ e: S.svg('rect', { x: 0, y: yy, width: 220 + (sk * 53) % 240, height: 2 + sk % 2, rx: 1, fill: 'rgba(90,130,255,0.40)' }, streaks), w: 220 + (sk * 53) % 240, sp: 1.2 + (sk % 5) * 0.35 });
+      }
+
+      // Update attached barbells, cable lines, and station visibility
+      T3.bind(tl, stage, m, D, function (v, t) {
+        var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+        figs.forEach(function (fg, k) { fg.setVisible(wide || Math.abs(tz - (Z[k] + 190)) < 1200); });
+        // EZ-bar rides hands on station 2 and station 5
+        [[f1, ezBar], [f4, ezPreach], [f6, cabBar]].forEach(function (pair) {
+          var l = pair[0].world('handL'), r = pair[0].world('handR');
+          pair[1].position.set((l.x + r.x) / 2, (l.y + r.y) / 2, (l.z + r.z) / 2);
+        });
+        cab5.update(f5.world('handL'));
+        cab6.update(new THREE.Vector3((f6.world('handL').x + f6.world('handR').x) / 2, (f6.world('handL').y + f6.world('handR').y) / 2, (f6.world('handL').z + f6.world('handR').z) / 2));
+
+        var vz = Math.abs(tz - m.at(Math.max(0, t - 0.05))['cam.tz']) / 0.05, sa = Math.max(0, Math.min(1, (vz - 750) / 2200));
+        streaks.setAttribute('opacity', (sa * 0.85).toFixed(2));
+        if (sa > 0) ST.forEach(function (s, i) { s.e.setAttribute('x', (((1280 + s.w) - ((t * 900 * s.sp + i * 97) % (1280 + s.w))) - s.w).toFixed(1)); });
+      });
+
+      S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
     });
-  }
-
-  // Captions placed cleanly in lower lane (below stage floor, above safe-bottom)
-  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
-  K.captionLane(caps, { layout: stageLayout, all: true });
-  caps.schedule(tl);
-
-  // Helper to build a rich HTML card with independent Growth & Ease 1-5 meters
-  var cardsRoot = document.getElementById('cards');
-  function makeCard(opts) {
-    var c = document.createElement('div');
-    c.className = 'bcr-card';
-    var html = '<div class="bcr-kicker ' + (opts.kickerCls || '') + '">' + opts.kicker + '</div>';
-    html += '<h2 class="bcr-title">' + opts.title + '</h2>';
-    if (opts.sub) html += '<p class="bcr-sub">' + opts.sub + '</p>';
-    if (opts.tags) {
-      html += '<div>' + opts.tags.map(function (tg) {
-        return '<span class="bcr-tag ' + (tg.cls || '') + '">' + tg.text + '</span>';
-      }).join('') + '</div>';
-    }
-    if (opts.growth != null || opts.ease != null) {
-      html += '<div class="bcr-meters">';
-      if (opts.growth != null) {
-        html += '<div class="bcr-meter"><div class="bcr-meter-head"><span class="bcr-meter-lbl">Growth case</span><span class="bcr-meter-val">' + opts.growth + '/5</span></div><div class="bcr-pips">';
-        for (var g = 1; g <= 5; g++) html += '<div class="bcr-pip' + (g <= opts.growth ? ' growth-on' : '') + '"></div>';
-        html += '</div></div>';
-      }
-      if (opts.ease != null) {
-        html += '<div class="bcr-meter"><div class="bcr-meter-head"><span class="bcr-meter-lbl">Ease of setup</span><span class="bcr-meter-val">' + opts.ease + '/5</span></div><div class="bcr-pips">';
-        for (var e = 1; e <= 5; e++) html += '<div class="bcr-pip' + (e <= opts.ease ? ' ease-on' : '') + '"></div>';
-        html += '</div></div>';
-      }
-      html += '</div>';
-    }
-    if (opts.note) html += '<div class="bcr-note ' + (opts.noteCls || '') + '">' + opts.note + '</div>';
-    c.innerHTML = html;
-    cardsRoot.appendChild(c);
-    return c;
-  }
-
-  function showCard(el, start, end, enterDur) {
-    enterDur = enterDur || 0.32;
-    tl.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: enterDur, ease: 'power3.out', immediateRender: true }, start);
-    // Animate rating pips smoothly when present
-    var pips = el.querySelectorAll('.bcr-pip.growth-on, .bcr-pip.ease-on');
-    if (pips.length) {
-      tl.fromTo(pips, { scaleX: 0, transformOrigin: 'left center' }, {
-        scaleX: 1, duration: 0.28, stagger: 0.08, ease: 'power2.out', immediateRender: true
-      }, start + 0.35);
-    }
-    if (end != null) {
-      tl.to(el, { opacity: 0, y: -12, duration: 0.26, ease: 'power2.in' }, end - 0.26);
-    }
-  }
-
-  // Stage prop overlays (SVG equipment / setup markers anchored to Tibi's stage)
-  var propsSvg = document.getElementById('props');
-  function makeProp(drawFn) {
-    var g = S.svg('g', { opacity: 0 }, propsSvg);
-    drawFn(g);
-    return g;
-  }
-  function showProp(g, start, end) {
-    tl.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', immediateRender: true }, start);
-    if (end != null) tl.to(g, { opacity: 0, duration: 0.24, ease: 'power2.in' }, end - 0.24);
-  }
-
-  var barProp = makeProp(function (g) {
-    // Barbell / EZ-bar silhouette + callout
-    S.svg('line', { x1: 420, y1: 685, x2: 590, y2: 685, stroke: '#1B1D29', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
-    S.svg('rect', { x: 416, y: 656, width: 14, height: 58, rx: 4, fill: '#2F56E0' }, g);
-    S.svg('rect', { x: 580, y: 656, width: 14, height: 58, rx: 4, fill: '#2F56E0' }, g);
-    S.svg('rect', { x: 462, y: 500, width: 176, height: 34, rx: 10, fill: '#1B1D29' }, g);
-    var t = S.svg('text', { x: 550, y: 522, 'text-anchor': 'middle', fill: '#F6F3EC', 'font-family': 'JetBrains Mono, monospace', 'font-size': 14, 'font-weight': 700 }, g);
-    t.textContent = 'BILATERAL BAR';
-  });
-
-  var hammerProp = makeProp(function (g) {
-    S.svg('rect', { x: 454, y: 500, width: 192, height: 34, rx: 10, fill: '#1B1D29' }, g);
-    var t = S.svg('text', { x: 550, y: 522, 'text-anchor': 'middle', fill: '#FFB224', 'font-family': 'JetBrains Mono, monospace', 'font-size': 14, 'font-weight': 700 }, g);
-    t.textContent = 'NEUTRAL GRIP 0°';
-    S.svg('line', { x1: 500, y1: 560, x2: 500, y2: 685, stroke: '#FFB224', 'stroke-width': 4, 'stroke-dasharray': '7 6' }, g);
-  });
-
-  var preacherProp = makeProp(function (g) {
-    // Preacher pad silhouette
-    S.svg('polygon', { points: '440,635 502,695 490,708 428,648', fill: '#2F56E0', opacity: 0.9 }, g);
-    S.svg('line', { x1: 486, y1: 702, x2: 486, y2: 888, stroke: '#1B1D29', 'stroke-width': 10, 'stroke-linecap': 'round' }, g);
-    S.svg('rect', { x: 454, y: 874, width: 76, height: 16, rx: 5, fill: '#1B1D29' }, g);
-    S.svg('rect', { x: 446, y: 492, width: 198, height: 34, rx: 10, fill: '#12A36E' }, g);
-    var t = S.svg('text', { x: 545, y: 514, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13, 'font-weight': 700 }, g);
-    t.textContent = '12-WK TRIAL · n=21';
-  });
-
-  var cableLowProp = makeProp(function (g) {
-    // Low pulley tower + tension cable line
-    S.svg('rect', { x: 104, y: 480, width: 28, height: 408, rx: 6, fill: '#1B1D29' }, g);
-    S.svg('circle', { cx: 118, cy: 842, r: 16, fill: '#2F56E0' }, g);
-    S.svg('line', { x1: 132, y1: 836, x2: 332, y2: 710, stroke: '#F2553D', 'stroke-width': 4, 'stroke-dasharray': '8 5' }, g);
-    S.svg('rect', { x: 450, y: 492, width: 194, height: 34, rx: 10, fill: '#F2553D' }, g);
-    var t = S.svg('text', { x: 547, y: 514, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13, 'font-weight': 700 }, g);
-    t.textContent = 'ARM BEHIND TORSO';
-  });
-
-  var cableStandProp = makeProp(function (g) {
-    S.svg('rect', { x: 104, y: 480, width: 28, height: 408, rx: 6, fill: '#1B1D29' }, g);
-    S.svg('circle', { cx: 118, cy: 842, r: 16, fill: '#2F56E0' }, g);
-    S.svg('line', { x1: 132, y1: 840, x2: 375, y2: 720, stroke: '#2F56E0', 'stroke-width': 4, 'stroke-dasharray': '8 5' }, g);
-    S.svg('rect', { x: 456, y: 492, width: 184, height: 34, rx: 10, fill: '#2F56E0' }, g);
-    var t = S.svg('text', { x: 548, y: 514, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13, 'font-weight': 700 }, g);
-    t.textContent = 'ELBOWS QUIET';
-  });
-
-  var spiderProp = makeProp(function (g) {
-    S.svg('polygon', { points: '425,670 545,825 524,840 404,685', fill: '#4A4E60' }, g);
-    S.svg('line', { x1: 458, y1: 718, x2: 458, y2: 888, stroke: '#1B1D29', 'stroke-width': 10 }, g);
-    S.svg('rect', { x: 446, y: 492, width: 196, height: 34, rx: 10, fill: '#1B1D29' }, g);
-    var t = S.svg('text', { x: 544, y: 514, 'text-anchor': 'middle', fill: '#F6F3EC', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13, 'font-weight': 700 }, g);
-    t.textContent = 'CHEST SUPPORTED';
-  });
-
-  var concProp = makeProp(function (g) {
-    S.svg('rect', { x: 452, y: 492, width: 188, height: 34, rx: 10, fill: '#FFB224' }, g);
-    var t = S.svg('text', { x: 546, y: 514, 'text-anchor': 'middle', fill: '#1B1D29', 'font-family': 'JetBrains Mono, monospace', 'font-size': 13, 'font-weight': 700 }, g);
-    t.textContent = 'THIGH BRACE · 1 ARM';
-  });
-
-  // Tibi stations spanning the full 150s film (continuous live movement from frame 0!)
-  var st = K.stations(['#art', '#cards'], [
-    { exercise: 'dumbbell-curl', start: 0,      end: T.s6,   card: false },
-    { exercise: 'incline-curl',  start: T.s6,   end: T.s7,   card: false },
-    { exercise: 'dumbbell-curl', start: T.s7,   end: T.s12,  card: false },
-    { exercise: 'pull-up',       start: T.s12,  end: T.s13,  card: false },
-    { exercise: 'dumbbell-curl', start: T.s13,  end: D,      card: false }
-  ], { layout: stageLayout, fade: 0.35 });
-  st.schedule(tl);
-
-  // Subtle camera motion per chapter so frame is NEVER static while narration speaks
-  var cam = document.getElementById('camera');
-  tl.fromTo(cam, { scale: 1.0, y: 0 }, { scale: 1.03, y: -6, duration: T.s2, ease: 'sine.inOut' }, 0);
-  tl.to(cam, { scale: 1.05, y: 4, duration: T.s4 - T.s2, ease: 'sine.inOut' }, T.s2);
-  tl.to(cam, { scale: 1.01, y: -4, duration: T.s6 - T.s4, ease: 'sine.inOut' }, T.s4);
-  tl.to(cam, { scale: 1.04, y: 2, duration: T.s8 - T.s6, ease: 'sine.inOut' }, T.s6);
-  tl.to(cam, { scale: 1.02, y: -6, duration: T.s10 - T.s8, ease: 'sine.inOut' }, T.s8);
-  tl.to(cam, { scale: 1.05, y: 4, duration: T.s12 - T.s10, ease: 'sine.inOut' }, T.s10);
-  tl.to(cam, { scale: 1.0, y: 0, duration: T.s13 - T.s12, ease: 'sine.inOut' }, T.s12);
-  tl.to(cam, { scale: 1.03, y: -4, duration: D - T.s13, ease: 'sine.inOut' }, T.s13);
-
-  // ------------------------------------------------------------------ SCENE CARDS & PROGRESS
-  // s1 Hook
-  var c1 = makeCard({
-    kicker: 'SINEW · 10-STATION TOUR',
-    kickerCls: 'coral',
-    title: 'People curl in many ways. <em>Alike?</em>',
-    sub: 'Same elbow bend — very different setups, grips, and trade-offs.',
-    tags: [{ text: '10 setups', cls: 'coral' }, { text: '2 scores', cls: 'blue' }, { text: '2 trials', cls: 'emerald' }]
-  });
-  showCard(c1, 0.0, T.s2, 0.25);
-
-  // s2 Anatomy
-  var c2 = makeCard({
-    kicker: 'SHARED ANATOMY',
-    title: 'A curl <span class="blue">shares</span> the job',
-    sub: 'The biceps bends the elbow and rotates the palm up. Brachialis and brachioradialis assist.',
-    tags: [
-      { text: 'Biceps brachii', cls: 'coral' },
-      { text: 'Brachialis', cls: 'blue' },
-      { text: 'Brachioradialis', cls: 'gold' }
-    ]
-  });
-  showCard(c2, T.s2, T.s3);
-
-  // s3 Rubric + Station 01 Standing DB Curl
-  var c3 = makeCard({
-    kicker: '01 / 10 · REFERENCE & RUBRIC',
-    title: 'Standing DB curl',
-    sub: 'Turn your palm up as you bend. Two separate 1–5 scores.',
-    growth: 5, ease: 5,
-    note: 'Scores are practical judgments — not measured growth predictions.',
-    noteCls: 'warn'
-  });
-  showCard(c3, T.s3, T.s4);
-  setStationProg(0, T.s3);
-
-  // s4 Station 02 Barbell / EZ-bar
-  var c4 = makeCard({
-    kicker: '02 / 10 · BILATERAL LOAD',
-    title: 'Barbell or EZ-bar curl',
-    sub: 'Both arms share a simple, loadable pattern. Use a grip you can control.',
-    growth: 4, ease: 4,
-    tags: [{ text: 'Easy to progress', cls: 'blue' }]
-  });
-  showCard(c4, T.s4, T.s5);
-  showProp(barProp, T.s4 + 0.15, T.s5);
-  setStationProg(1, T.s4);
-
-  // s5 Station 03 Hammer curl
-  var c5 = makeCard({
-    kicker: '03 / 10 · NEUTRAL GRIP',
-    title: 'Hammer curl',
-    sub: 'Handshake grip; simple to learn. Several elbow flexors share the lift.',
-    growth: 3, ease: 5,
-    note: 'Re-hook: Does changing grip or shoulder angle change growth?',
-    noteCls: 'neutral'
-  });
-  showCard(c5, T.s5, T.s6);
-  showProp(hammerProp, T.s5 + 0.15, T.s6);
-  setStationProg(2, T.s5);
-
-  // s6 Station 04 Incline DB curl
-  var c6 = makeCard({
-    kicker: '04 / 10 · SHOULDER EXTENDED',
-    title: 'Incline DB curl',
-    sub: 'Lean back so upper arms sit slightly behind your torso. Curl without swinging.',
-    growth: 4, ease: 3,
-    tags: [{ text: 'Bench setup', cls: 'gold' }, { text: 'No swing', cls: 'coral' }]
-  });
-  showCard(c6, T.s6, T.s7);
-  setStationProg(3, T.s6);
-
-  // s7 Station 05 Preacher curl + 12-week trial
-  var c7 = makeCard({
-    kicker: '05 / 10 · DIRECT COMPARISON',
-    kickerCls: 'emerald',
-    title: 'Preacher curl <span class="green">vs Incline</span>',
-    sub: '12-week trial · 21 untrained adults',
-    growth: 4, ease: 3,
-    note: 'Incline favored biceps; preacher favored brachialis & brachioradialis. Total flexor growth was similar.'
-  });
-  showCard(c7, T.s7, T.s8);
-  showProp(preacherProp, T.s7 + 0.15, T.s8);
-  setStationProg(4, T.s7);
-
-  // s8 Station 06 Bayesian cable curl + 10-week trial
-  var c8 = makeCard({
-    kicker: '06 / 10 · CABLE BEHIND BODY',
-    kickerCls: 'emerald',
-    title: 'Bayesian cable curl',
-    sub: 'Arm starts behind you under pulley tension.',
-    growth: 4, ease: 2,
-    note: 'Small 10-week trial: matched preacher & Bayesian cable curls had similar outcomes.'
-  });
-  showCard(c8, T.s8, T.s9);
-  showProp(cableLowProp, T.s8 + 0.15, T.s9);
-  setStationProg(5, T.s8);
-
-  // s9 Station 07 Standing cable curl
-  var c9 = makeCard({
-    kicker: '07 / 10 · CONSTANT LINE',
-    title: 'Standing cable curl',
-    sub: 'Line up with the pulley and keep elbows quiet. Setup takes dialing in.',
-    growth: 4, ease: 3,
-    tags: [{ text: 'Cable line', cls: 'blue' }]
-  });
-  showCard(c9, T.s9, T.s10);
-  showProp(cableStandProp, T.s9 + 0.15, T.s10);
-  setStationProg(6, T.s9);
-
-  // s10 Station 08 Spider curl
-  var c10 = makeCard({
-    kicker: '08 / 10 · CHEST SUPPORTED',
-    title: 'Spider curl',
-    sub: 'Chest rests on an angled bench, helping limit torso swing.',
-    growth: 3, ease: 3,
-    tags: [{ text: 'Specialized bench', cls: 'gold' }]
-  });
-  showCard(c10, T.s10, T.s11);
-  showProp(spiderProp, T.s10 + 0.15, T.s11);
-  setStationProg(7, T.s10);
-
-  // s11 Station 09 Concentration curl
-  var c11 = makeCard({
-    kicker: '09 / 10 · SINGLE-ARM BRACE',
-    title: 'Concentration curl',
-    sub: 'Brace one elbow inside your thigh. Easy to monitor — one arm at a time.',
-    growth: 3, ease: 4,
-    tags: [{ text: 'Unilateral', cls: 'blue' }]
-  });
-  showCard(c11, T.s11, T.s12);
-  showProp(concProp, T.s11 + 0.15, T.s12);
-  setStationProg(8, T.s11);
-
-  // s12 Station 10 Supinated chin-up
-  var c12 = makeCard({
-    kicker: '10 / 10 · COMPOUND PULL',
-    kickerCls: 'coral',
-    title: 'Supinated chin-up',
-    sub: 'Palms face you as you pull. Needs a bar and pulling strength.',
-    growth: 3, ease: 2,
-    note: 'Compound pull — not a pure isolation curl.',
-    noteCls: 'warn'
-  });
-  showCard(c12, T.s12, T.s13);
-  setStationProg(9, T.s12);
-
-  // s13 Summary 10-station matrix (tested pairs highlighted in emerald)
-  var gridData = [
-    ['01', 'Standing DB curl', 5, 5, false],
-    ['02', 'Barbell / EZ-bar curl', 4, 4, false],
-    ['03', 'Hammer curl', 3, 5, false],
-    ['04', 'Incline DB curl', 4, 3, true],
-    ['05', 'Preacher curl', 4, 3, true],
-    ['06', 'Bayesian cable curl', 4, 2, true],
-    ['07', 'Standing cable curl', 4, 3, false],
-    ['08', 'Spider curl', 3, 3, false],
-    ['09', 'Concentration curl', 3, 4, false],
-    ['10', 'Supinated chin-up', 3, 2, false]
-  ];
-  var grid = document.createElement('div');
-  grid.className = 'bcr-grid';
-  var gHtml = '<div class="bcr-kicker emerald">ANSWER · 10-STATION MAP</div>';
-  gHtml += '<div class="bcr-title" style="font-size:30px;margin-bottom:10px;">Not alike — <span class="green">shaded = tested pairs</span></div>';
-  gHtml += '<div class="bcr-grid-row hdr"><span>#</span><span>Variation</span><span style="text-align:center;">Grow</span><span style="text-align:center;">Ease</span></div>';
-  gridData.forEach(function (r) {
-    gHtml += '<div class="bcr-grid-row' + (r[4] ? ' tested' : '') + '"><span class="bcr-num">' + r[0] + '</span><span>' + r[1] + '</span><span class="bcr-score-g">' + r[2] + '</span><span class="bcr-score-e">' + r[3] + '</span></div>';
-  });
-  gHtml += '<div class="bcr-note warn" style="margin-top:10px;font-size:15px;">Ratings = practical judgments, not predictions.</div>';
-  grid.innerHTML = gHtml;
-  cardsRoot.appendChild(grid);
-  tl.fromTo(grid, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: true }, T.s13);
-  tl.to('#art', { opacity: 0.14, duration: 0.35, ease: 'power2.out' }, T.s13);
-  tl.to('#art', { opacity: 1.0, duration: 0.35, ease: 'power2.out' }, T.s14 - 0.15);
-  tl.fromTo(grid.querySelectorAll('.bcr-grid-row:not(.hdr)'), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.28, stagger: 0.08, ease: 'power2.out', immediateRender: true }, T.s13 + 0.35);
-  tl.to(grid, { opacity: 0, y: -12, duration: 0.3, ease: 'power2.in' }, T.s14 - 0.3);
-
-  // s14 Repeatability takeaway
-  var c14 = makeCard({
-    kicker: 'YOUR TAKEAWAY',
-    title: 'Pick what you can <span class="blue">repeat</span>',
-    sub: 'No single curl is best for everyone. Pick your next arm-day move.',
-    tags: [
-      { text: 'Set up', cls: 'blue' },
-      { text: 'Control', cls: 'coral' },
-      { text: 'Progress', cls: 'emerald' }
-    ]
-  });
-  showCard(c14, T.s14, T.s15);
-
-  // s15 Closing blueprint + Sinew lockup (zero overlap with disclaimer!)
-  var endCard = document.createElement('div');
-  endCard.className = 'bcr-end-card';
-  endCard.innerHTML =
-    '<div class="bcr-kicker coral" style="text-align:center;">NEXT ARM DAY</div>' +
-    '<h2 class="bcr-title" style="font-size:36px;">Choose one curl.<br><em>Log reps. Add load slowly.</em></h2>' +
-    '<div class="bcr-pillars">' +
-      '<div class="bcr-pillar"><b style="color:#2F56E0;">Ease</b><span>Match setup & confidence</span></div>' +
-      '<div class="bcr-pillar"><b style="color:#F2553D;">Growth</b><span>Practical guide, not a promise</span></div>' +
-    '</div>' +
-    '<div class="bcr-disclaimer">General education about exercise biomechanics, not individual medical advice.</div>' +
-    '<div class="bcr-logo-slot" style="height:78px;margin-top:34px;"><svg id="end-logo" width="240" height="78" viewBox="0 0 240 78" style="overflow:visible;" aria-hidden="true"></svg></div>';
-  cardsRoot.appendChild(endCard);
-  G.logo(endCard.querySelector('#end-logo'), { variant: 'lockup', size: 32, x: 42, y: 28 });
-  tl.fromTo(endCard, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', immediateRender: true }, T.s15);
-  tl.to('#art', { opacity: 0.14, duration: 0.4, ease: 'power2.out' }, T.s15);
-  // Subtle alive drift to end of film (stops before D)
-  tl.fromTo(endCard, { y: 0 }, { y: -8, duration: Math.max(0.2, D - T.s15 - 0.6), ease: 'none', immediateRender: false }, T.s15 + 0.5);
-
-  // Soft fade out on progress bar at the final closing card
-  tl.to(progEl, { opacity: 0, duration: 0.35 }, T.s15);
-});
-</script>
+  </script>
 </body>
+
 </html>

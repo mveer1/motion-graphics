@@ -66,20 +66,22 @@
     // o.center: the label sits centred on (point + dy), e.g. a tag over a head (a side-anchored tag clipped at the frame edge)
     var w = (o.text || '').length * size * 0.56 + size * 1.1;
     var bx = function (ww) { return o.center ? -ww / 2 : dx < 0 ? -ww : 0; };
-    var bg = el('rect', { x: bx(w), y: -size * 0.95, width: w, height: size * 1.55, rx: size * 0.5, fill: col }, lab);
-    var tx = el('text', { x: bx(w) + w / 2, y: size * 0.18, 'text-anchor': 'middle', 'font-family': FONT_D, 'font-weight': 700, 'font-size': size, fill: o.ink || '#FFFFFF' }, lab);
+    // o.bare (MGL-012): no box, no outline, no fill — pure text + subtle leader line + tiny joint dot
+    var bg = o.bare ? null : el('rect', { x: bx(w), y: -size * 0.95, width: w, height: size * 1.55, rx: size * 0.5, fill: col }, lab);
+    var tx = el('text', { x: o.bare ? (o.center ? 0 : (dx < 0 ? -8 : 8)) : (bx(w) + w / 2), y: size * 0.18, 'text-anchor': o.bare ? (o.center ? 'middle' : (dx < 0 ? 'end' : 'start')) : 'middle', 'font-family': FONT_D, 'font-weight': 700, 'font-size': size, fill: o.bare ? (o.ink || col) : (o.ink || '#FFFFFF') }, lab);
     tx.textContent = o.text || '';
+    if (o.bare) { ring.setAttribute('r', o.center ? 0 : 6); ring.setAttribute('fill', col); ring.setAttribute('stroke', 'none'); lead.setAttribute('stroke-width', o.center ? 0 : 1.8); lead.setAttribute('opacity', '0.72'); }
     if (o.center) { dx = 0; ring.setAttribute('r', 0); lead.setAttribute('stroke-width', 0); }
     var curW = w;
     return {
       g: g,
-      text: function (s) { tx.textContent = s; curW = s.length * size * 0.56 + size * 1.1; bg.setAttribute('width', curW); bg.setAttribute('x', bx(curW)); tx.setAttribute('x', bx(curW) + curW / 2); },
+      text: function (s) { tx.textContent = s; curW = s.length * size * 0.56 + size * 1.1; if (bg) { bg.setAttribute('width', curW); bg.setAttribute('x', bx(curW)); tx.setAttribute('x', bx(curW) + curW / 2); } },
       /** set(p, alpha[, dx, dy]): dx/dy override the offsets for this frame, so one pin can serve several exercises (a negative dx puts the label left of the point). */
       set: function (p, a, odx, ody) {
         g.setAttribute('opacity', r2(a * 100) / 100);
         if (a <= 0) return;
         var ddx = odx === undefined ? dx : odx, ddy = ody === undefined ? dy : ody;
-        if (odx !== undefined && !o.center) { var sh = ddx < 0 ? -curW : 0; bg.setAttribute('x', sh); tx.setAttribute('x', sh + curW / 2); }
+        if (odx !== undefined && !o.center) { if (bg) { var sh = ddx < 0 ? -curW : 0; bg.setAttribute('x', sh); tx.setAttribute('x', sh + curW / 2); } else { tx.setAttribute('text-anchor', ddx < 0 ? 'end' : 'start'); tx.setAttribute('x', ddx < 0 ? -8 : 8); } }
         ring.setAttribute('cx', r2(p.x)); ring.setAttribute('cy', r2(p.y));
         lead.setAttribute('x1', r2(p.x)); lead.setAttribute('y1', r2(p.y));
         lead.setAttribute('x2', r2(p.x + ddx * 0.8)); lead.setAttribute('y2', r2(p.y + ddy + size * 0.3));
@@ -301,19 +303,22 @@
   FX.bars = function (parent, o) {
     var g = el('g', { opacity: 0, transform: 'translate(' + (o.x || 0) + ' ' + (o.y || 0) + ')' }, parent);
     var w = o.width || 560, rowH = o.rowH || 50, lab = o.labelW || 170;
-    var bgp = el('rect', { x: -18, y: -58, width: w + 36, height: (o.rows.length * rowH) + 88 + (o.foot ? 26 : 0), rx: 18, fill: 'rgba(255,255,255,0.92)', stroke: '#1B1D29', 'stroke-width': 2 }, g);
-    var title = el('text', { x: 0, y: -22, 'font-family': FONT_D, 'font-weight': 800, 'font-size': 24, fill: '#1B1D29' }, g); title.textContent = o.title || '';
+    var ink = o.ink || '#1B1D29', ink2 = o.ink2 || '#4A4E60';
+    if (!o.bare) {
+      el('rect', { x: -18, y: -58, width: w + 36, height: (o.rows.length * rowH) + 88 + (o.foot ? 26 : 0), rx: 18, fill: 'rgba(255,255,255,0.92)', stroke: '#1B1D29', 'stroke-width': 2 }, g);
+    }
+    var title = el('text', { x: 0, y: -22, 'font-family': FONT_D, 'font-weight': 800, 'font-size': o.titleSize || 24, fill: ink }, g); title.textContent = o.title || '';
     var bars = [], vals = [];
     o.rows.forEach(function (r, i) {
       var y = i * rowH + 6;
-      var t1 = el('text', { x: 0, y: y + 24, 'font-family': FONT_D, 'font-weight': 700, 'font-size': 20, fill: '#1B1D29' }, g); t1.textContent = r.label;
+      var t1 = el('text', { x: 0, y: y + 24, 'font-family': FONT_D, 'font-weight': 700, 'font-size': o.labelSize || 20, fill: ink }, g); t1.textContent = r.label;
       var full = (w - lab - 70) * r.value / o.max;
-      var b = el('rect', { x: lab, y: y + 4, width: 0, height: rowH - 18, rx: 7, fill: r.color || '#2F56E0' }, g);
-      var v = el('text', { x: lab + 8, y: y + 25, 'font-family': FONT_M, 'font-weight': 700, 'font-size': 19, fill: '#1B1D29', opacity: 0 }, g);
+      var b = el('rect', { x: lab, y: y + 6, width: 0, height: rowH - 20, rx: 4, fill: r.color || '#446BF5' }, g);
+      var v = el('text', { x: lab + 8, y: y + 25, 'font-family': FONT_M, 'font-weight': 700, 'font-size': o.valSize || 19, fill: o.bare ? (r.color || ink) : ink, opacity: 0 }, g);
       v.textContent = r.text || String(r.value);
-      bars.push({ el: b, full: Math.max(4, full) }); vals.push({ el: v, x: lab + Math.max(4, full) + 10 });
+      bars.push({ el: b, full: Math.max(4, full) }); vals.push({ el: v, x: lab + Math.max(4, full) + 12 });
     });
-    if (o.foot) { var ft = el('text', { x: 0, y: o.rows.length * rowH + 22, 'font-family': FONT_M, 'font-weight': 500, 'font-size': 15, fill: '#4A4E60' }, g); ft.textContent = o.foot; }
+    if (o.foot) { var ft = el('text', { x: 0, y: o.rows.length * rowH + 24, 'font-family': FONT_M, 'font-weight': 500, 'font-size': o.footSize || 15, fill: ink2 }, g); ft.textContent = o.foot; }
     return {
       g: g,
       /** step: seconds between rows, or an array of absolute reveal times (one per row, to snap rows to spoken words). */

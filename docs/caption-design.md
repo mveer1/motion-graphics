@@ -29,12 +29,13 @@ All fonts are bundled with HyperFrames, so they render offline. Sizes are in `--
 | `serif-quiet` | archival, cinematic-dark, mythic-paper, shadow-lantern, painted-folio, carved-relief | documentary, history, reflective, myth | EB Garamond 600 | 7.2u (52 px) | 4.8u (35 px) | style plate, 94 % | fade |
 | `paper-label` | paper-cut | playful, handmade, storybook | Nunito 800 | 6.8u (49 px) | 4.5u (32 px) | style plate, round | rise |
 | `mono-type` | dark-tech | technical, terminal | JetBrains Mono 600 | 5.8u (42 px) | 3.9u (28 px) | style plate, 94 % | fade |
+| `bare-text` | sinew-lab (global default for borderless films) | clean, editorial, cinema-minimal | Inter 700, sentence case | 6.4u (46 px) | 4.4u (32 px) | **none** (no box, no outline, no fill, no shadow) | fade |
 
 Why these choices:
 - A sans-serif with a clear bold (Inter, Montserrat, Nunito) is the dependable default for captions over moving picture; thin or light weights vanish on busy backgrounds. Serifs and monospace are used only where the film's tone is the point, and run at a different size to hold the same apparent size.
 - Match the caption tone to the content. A hype style on a calm explainer fights the film.
-- The spoken word turns `--c-caption-hl` (the style's third accent). A number or amount keeps that colour for the whole cue. Nothing else is highlighted: a highlight on every word is no highlight.
-- Plate or outline, never neither. Plate-less light text vanished on a light canvas in testing, so only `bold-pop` runs without a plate and it carries an eight-way outline.
+- The spoken word turns `--c-caption-hl` (chosen complementary to `--c-accent`, e.g., `#FFB224` marigold amber against cobalt `#2F56E0`). A number or amount keeps that colour for the whole cue. Nothing else is highlighted: a highlight on every word is no highlight.
+- For `bare-text` (required globally under MGL-012 for all borderless films), **never** add a box, plate, outline, fill, or text-shadow; ensure readability purely through strong contrast against clean empty backdrop space (default bottom, or upper/open space when the lower band holds key visuals). Legacy presets keep their historical plates/outlines.
 
 ## 2. Lanes: where the plate sits
 

@@ -1,0 +1,707 @@
+{
+  "critic": "video-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/fitness/series-gym-101/back-training-guide/renders/landscape/final.mp4",
+    "title": "How Back Workouts Actually Work",
+    "duration_seconds": 154.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "unknown"
+  },
+  "score": {
+    "weighted_0_to_100": 53.0,
+    "weighted_0_to_10": 5.3,
+    "confidence": "medium",
+    "applicable_weight": 100,
+    "overall_status": "fail_critical_issue"
+  },
+  "dimensions": [
+    {
+      "id": "V1",
+      "name": "Visual storytelling and relevance",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The 4-station 3D corridor maps cleanly onto vertical vs horizontal pulling and opens in motion with active reps and role-colored muscle activation heatmaps. However, it misses key visual demonstrations promised by the brief and narration: no grip-width or behind-the-neck comparison in s4, no unsupported bent-over row contrast in s6, a sports bra occluding the mid-back during the anatomy lesson (s2), and a misplaced head-anchored grip pin in s4.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 4.39,
+          "scene_id": "s1",
+          "observation": "Opening frames show live 3D lat pulldown progression from extended reach (0.5s) to mid-pull (4.39s) with coral/gold back activation visible, matching the hook topic.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/open_00.5_t000.50.jpg; s1_mid_t004.39.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 56.3,
+          "time_end_seconds": 72.4,
+          "scene_id": "s4",
+          "observation": "Text states '1x to 2x shoulder width: similar' and 'Beat behind-the-neck & underhand for lat EMG', yet only a single medium-width front pulldown is shown with no visual grip-width or bar-path comparison.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s4_mid_t067.80.jpg; contact-sheet.jpg (01:12.4)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 104.47,
+          "time_end_seconds": 120.7,
+          "scene_id": "s6",
+          "observation": "Text states 'Bench support lowers lumbar load vs bent-over rows', but only the bench-supported one-arm row is shown with no unsupported row silhouette or lumbar contrast.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s6_mid_t115.22.jpg; contact-sheet.jpg (02:00.7)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 130.4,
+          "time_end_seconds": 130.4,
+          "scene_id": "s7",
+          "observation": "Wide corridor pull-back displays all four live stations ('01 Pull-up', '02 Lat pulldown', '03 Seated row', '04 One-arm row') simultaneously, reinforcing the whole-back pairing concept.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/contact-sheet.jpg (02:10.4)",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Composition, framing and hierarchy",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Multiple severe layout collisions and framing flaws undermine hierarchy: the Sinew logo overlaps the closing disclaimer word 'exercise', two hook headlines collide mid-transition in s1, a heavy dark caption bar obscures feet/ankles/benches across almost every scene, ghosted neighbor stations bleed behind left-column titles, oversized wall numerals sit behind heads/posts, and s6 leaves nearly half the frame empty save for an orphaned shadow.",
+      "evidence": [
+        {
+          "time_start_seconds": 152.0,
+          "time_end_seconds": 154.1,
+          "scene_id": "s7",
+          "observation": "Blue rounded-square Sinew icon with flame directly covers the word 'exercise' in 'General education about exercise biomechanics, not individual medical advice.'",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/end_minus2.5_t152.00.jpg; end_minus0.4_t154.10.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 4.39,
+          "time_end_seconds": 4.39,
+          "scene_id": "s1",
+          "observation": "Outgoing headline 'Wider grip = wider back?' and incoming centered headline 'Or does grip direction matter more than width?' overlap directly at the top-left of the frame.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s1_mid_t004.39.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 56.3,
+          "time_end_seconds": 80.45,
+          "scene_id": "s4",
+          "observation": "Ghosted neighbor stations bleed behind left-column titles at scene entry (pull-up behind 'Lat pulldown' at 56.3s; lat pulldown behind 'Seated cable row' at 80.45s), while wall numerals '02' and '03' sit directly behind Tibi's head and cable uprights.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s4_start_t056.30.jpg; s5_start_t080.45.jpg; s4_mid_t067.80.jpg; s5_mid_t091.89.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 104.47,
+          "time_end_seconds": 115.22,
+          "scene_id": "s6",
+          "observation": "Right ~45% of the frame is empty beige floor grid with an orphaned floating shadow blob; heavy dark caption pill cuts across Tibi's standing foot and bench support.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s6_start_t104.47.jpg; s6_mid_t115.22.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Animation quality and choreography",
+      "weight": 11,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Across sampled start/mid frames, all four 3D stations progress through recognizable rep phases with rising weight stacks. However, FFmpeg detects three >2s freeze intervals totaling 7.07s during the closing blueprint card (violating the Anti-Laziness Mandate despite an 8px vertical drift tween), s1 headlines collide mid-crossfade, and the s2 lat pin is caught mid-fade over the dark machine stack. Micro-easing smoothness was not assessed via contiguous frame strips.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 4.39,
+          "scene_id": "s1",
+          "observation": "Arms, bar, cable, and weight stack visibly advance from top extension (0.5s) through mid-pull (4.39s).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/open_00.5_t000.50.jpg; open_02.5_t002.50.jpg; s1_mid_t004.39.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 139.2,
+          "time_end_seconds": 153.77,
+          "scene_id": "s7",
+          "observation": "metrics.json freeze_intervals_gt_2s records three frozen stretches in the ending blueprint: 139.20-141.27s (2.07s), 146.27-148.77s (2.50s), and 151.27-153.77s (2.50s), totaling 7.07s; 152.0s and 154.1s frames are virtually indistinguishable.",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/metrics.json; end_minus2.5_t152.00.jpg; end_minus0.4_t154.10.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 20.3,
+          "time_end_seconds": 20.3,
+          "scene_id": "s2",
+          "observation": "Coral callout pill 'Lats: pull arm down & back' is partially faded out directly across Tibi's lower back and the dark weight stack, hurting readability.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s2_mid_t020.30.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 55.4,
+          "time_end_seconds": 55.6,
+          "scene_id": "s3",
+          "observation": "frame-review report flags single-word caption 'bar.' visible only 0.2s (plus two 3-word captions at 1.0s at 24.4s and 68.4s).",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/series-gym-101/back-training-guide/qa/frame-review/report.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Camera language and shot variation",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Moving between back 3/4, pure back, side profile, working-side 3/4, and wide corridor pull-backs is well-motivated in concept. In execution, s2 fails to push into the storyboarded back close-up (reusing s1's lat pulldown distance), s4 argues for 'medium width' from a side profile where grip width cannot be judged, and s6 swings away from the corridor wall into empty void.",
+      "evidence": [
+        {
+          "time_start_seconds": 9.57,
+          "time_end_seconds": 20.3,
+          "scene_id": "s2",
+          "observation": "Storyboard specifies size 'close-up', view 'back' for s2 anatomy, yet 9.57s and 20.3s stay on the lat pulldown tower at nearly the same back 3/4 framing as s1 (source dist 1900-2400 vs 2150-2450).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s2_start_t009.57.jpg; s2_mid_t020.30.jpg; storyboard.json; src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 67.8,
+          "time_end_seconds": 67.8,
+          "scene_id": "s4",
+          "observation": "Side profile (az=96) cleanly shows the front bar path, but the accompanying pin reads 'Front overhand · medium width' — width is invisible from the side.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s4_mid_t067.80.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 104.47,
+          "time_end_seconds": 104.47,
+          "scene_id": "s6",
+          "observation": "Camera azimuth (215-266 deg) looks away from the single corridor wall at x=-880, exposing empty beige background with a clipped wall/floor corner at bottom-right.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s6_start_t104.47.jpg; src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Transitions and visual continuity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Continuity breaks repeatedly inside the single 4-station corridor: Tibi alternates gender/wardrobe between adjacent stations (female at 02/04, male at 01/03), outgoing hook1 collides with incoming hook2 at 4.39s, ghosted neighboring rigs linger behind incoming titles, orphaned shadow blobs remain for hidden rigs, and s7 fades the live 3D corridor down to ~6% behind a flat 2D card.",
+      "evidence": [
+        {
+          "time_start_seconds": 32.17,
+          "time_end_seconds": 115.22,
+          "scene_id": "s3",
+          "observation": "Station 01 pull-up (43.66s) and 03 seated row (91.89s) use shirtless male Tibi, whereas Station 02 lat pulldown (56.3s) and 04 one-arm row (115.22s) use female Tibi with ponytail and sports bra; s4_start shows both side by side.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s4_start_t056.30.jpg; s3_mid_t043.66.jpg; s5_mid_t091.89.jpg; s6_mid_t115.22.jpg; src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 4.39,
+          "time_end_seconds": 4.39,
+          "scene_id": "s1",
+          "observation": "Hook 1 ('Wider grip = wider back?') has not cleared before Hook 2 ('Or does grip direction matter more than width?') renders over it.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s1_mid_t004.39.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 104.47,
+          "time_end_seconds": 127.12,
+          "scene_id": "s6",
+          "observation": "stage.blob floor shadows remain visible on the grid for stations hidden by fg.setVisible(false), producing floating shadows with no casters on the right of s6_start, s6_mid, and s7_start.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s6_start_t104.47.jpg; s6_mid_t115.22.jpg; s7_start_t127.12.jpg; src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 138.62,
+          "time_end_seconds": 154.1,
+          "scene_id": "s7",
+          "observation": "Warm paper rect endBg (opacity 0.94) nearly erases the live 4-station corridor, turning the final ~16s into a near-static 2D slide.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s7_mid_t138.62.jpg; end_minus2.5_t152.00.jpg; src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Visual variety and visual rhythm",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Equipment changes and distinct axis accent colors (blue vertical, emerald row, gold dumbbell row) plus the wide corridor bookends prevent total monotony. Still, s2 through s6 (~117s, 76% of the film) repeat one uniform left-text/right-3D-station template with identical vertical accent bar, kicker, bullets, and citation structure, without split comparisons or fault-vs-form contrasts.",
+      "evidence": [
+        {
+          "time_start_seconds": 9.57,
+          "time_end_seconds": 115.22,
+          "scene_id": "s2",
+          "observation": "Five consecutive scenes (s2, s3, s4, s5, s6) reuse stationBlock() with identical left-column layout (x=64 vertical color bar, monospace kicker, title, bullet stack, monospace citation) alongside right-side 3D station.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s2_mid_t020.30.jpg; s3_mid_t043.66.jpg; s4_mid_t067.80.jpg; s5_mid_t091.89.jpg; s6_mid_t115.22.jpg; src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 130.4,
+          "scene_id": "s7",
+          "observation": "Color coding cleanly differentiates exercise axes (blue 01/02, emerald 03, gold 04) and wide corridor pullback (02:10.4) breaks the left/right cycle.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/contact-sheet.jpg (02:10.4)",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Typography, diagrams and information design",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Font pairing (Outfit/Inter/JetBrains Mono) and borderless left-column text on warm paper are crisp and readable, respecting MGL-012. However, information design is undermined by two severe text/logo collisions (hook1/hook2 and logo/disclaimer), misleading 3D pin anchor positions (head dot for grip width), heavy dark rounded caption bar styling with approximate proportional timing, formal slash-index notations ('01 / 04') and EMG jargon, tiny 12.5-13px citations, and zero visual comparison diagrams.",
+      "evidence": [
+        {
+          "time_start_seconds": 67.8,
+          "time_end_seconds": 72.4,
+          "scene_id": "s4",
+          "observation": "Blue rounded pill 'Front overhand · medium width' anchors its circular dot squarely on the back of Tibi's head instead of hands or bar (source calls headPt(st1.fig, 95)).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s4_mid_t067.80.jpg; contact-sheet.jpg (01:12.4); src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 32.17,
+          "time_end_seconds": 115.22,
+          "scene_id": "s3",
+          "observation": "Left-column kickers use formal slash-index notation ('01 / 04 · VERTICAL PULL' through '04 / 04 · HORIZONTAL PULL'), dense jargon ('EMG', '6RM', '§11.5'), math comparison signs ('1x to 2x', '>'), and 12.5-13px monospace citation lines.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s3_mid_t043.66.jpg; s4_mid_t067.80.jpg; s5_mid_t091.89.jpg; s6_mid_t115.22.jpg; src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 138.62,
+          "scene_id": "s1",
+          "observation": "Captions render inside a large dark charcoal rounded pill box (clean-plate preset) with no word-level timing (captions.js notes approximate proportional character timing); borderless left-column text uses no card boxes, while all 3D callout pins and corridor tags use solid colored rounded pills.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/back-training-guide/src/captions.js; src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Art direction and visual consistency",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The warm off-white light editorial stage (#F6F3EC/#EDE6D6) with cobalt Tibi and coral/emerald/gold accents feels cohesive, calm, and aligned with sinew-lab — and 3D Tibi is never mixed with 2D Tibi sprites. Consistency slips due to the visually heavy dark caption rectangle fighting the airy light canvas, alternating male/female avatars, disappearing wall in s6, and low-contrast white shoes disappearing into the light floor and footplate.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 154.1,
+          "scene_id": "s1",
+          "observation": "Consistently light warm-paper background (#F6F3EC with #EDE6D6 wall) across the entire film; the sole large dark surface is the heavy charcoal caption box at the bottom.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/open_00.5_t000.50.jpg; s3_mid_t043.66.jpg; s5_mid_t091.89.jpg; end_minus0.4_t154.10.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 80.45,
+          "time_end_seconds": 91.89,
+          "scene_id": "s5",
+          "observation": "Tibi's white shoes nearly vanish against the pale grey/white seated-row footplate and light studio floor.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s5_start_t080.45.jpg; s5_mid_t091.89.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Creativity and originality",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Putting four full 3D exercise stations along one continuous warm-paper corridor with role-coded back muscle heatmaps and crane bookends is a thoughtful, brand-native concept. However, the film falls back on a predictable bullet-list-left/rig-right layout and leaves the brief's richest visual ideas (grip-width comparison, tall-trunk vs swinging-fault contrast) unbuilt.",
+      "evidence": [
+        {
+          "time_start_seconds": 130.4,
+          "time_end_seconds": 130.4,
+          "scene_id": "s7",
+          "observation": "Full 4-station corridor wide shot with tagged rigs ('01 Pull-up' through '04 One-arm row') provides a memorable spatial overview.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/contact-sheet.jpg (02:10.4)",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 138.62,
+          "time_end_seconds": 154.1,
+          "scene_id": "s7",
+          "observation": "Ending resolves onto a conventional 2D text summary card over a faded corridor rather than an iconic 3D closing tableau.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s7_mid_t138.62.jpg; end_minus2.5_t152.00.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Character, anatomy and physical plausibility",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Male stations (pull-up, seated row) show clear, readable back muscle heatmaps and believable cable/weight-stack separation (top active plates rise off base stack). However, female Tibi's black sports bra band cuts straight horizontally across the mid/lower back musculature in the anatomy lesson (s2), lat pulldown (s4), and one-arm row (s6), obscuring key teaching muscles; hands on pull bars read as flat blue paddles without curled fingers/thumbs; avatar gender alternates mid-corridor; and captions conceal feet/ground contacts in most shots.",
+      "evidence": [
+        {
+          "time_start_seconds": 9.57,
+          "time_end_seconds": 20.3,
+          "scene_id": "s2",
+          "observation": "Black sports bra band cuts horizontally across Tibi's mid-back during the exact anatomy explanation of lats vs mid-traps/rhomboids, blocking visual continuity of the active muscle surface.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s2_start_t009.57.jpg; s2_mid_t020.30.jpg; s6_mid_t115.22.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 43.66,
+          "scene_id": "s3",
+          "observation": "Hands gripping the pull-up and lat pulldown bars appear as flat, rounded blue paddle lobes extending above the bar without visible curled fingers or thumb wrap.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/open_00.5_t000.50.jpg; s3_start_t032.17.jpg; s3_mid_t043.66.jpg; s4_start_t056.30.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 43.66,
+          "time_end_seconds": 91.89,
+          "scene_id": "s5",
+          "observation": "Positive check: male back muscle heatmaps (lats, mid/lower traps, rhomboids, rear delts) render cleanly without garment occlusion, and active weight-stack plates visibly separate from stationary base plates.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s3_mid_t043.66.jpg; s5_mid_t091.89.jpg; s4_mid_t067.80.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Platform fit, format and safe areas",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Deliverable matches YouTube mid-form landscape (1280x720, 30fps, H.264) cleanly with left-column headlines respecting safe margins. Small monospace citation lines (12.5-13px at 720p) and sub-labels (15.5px) are marginal on phone screens, and the heavy caption bar crowds lower-frame subjects; end-card logo overlap impairs the mandatory disclaimer.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.5,
+          "scene_id": "s1",
+          "observation": "FFprobe metadata confirms 1280x720, 30/1 fps, H.264, 154.5s matching project.json landscape YouTube spec.",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 43.66,
+          "time_end_seconds": 154.1,
+          "scene_id": "s3",
+          "observation": "Source citations use 12.5-13px JetBrains Mono at 1280x720 (~1% of frame width), small for mobile YouTube viewing; left-column headlines respect --safe-left:64px and --safe-top:43px.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/back-training-guide/src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Technical visual integrity",
+      "weight": 2,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "No black gaps, tearing, macroblocking, console errors, or failed asset loads occur, and anti-aliasing on SVG typography is clean. Deductions reflect three >2s frozen intervals (7.07s total) at the ending, orphaned floor shadow blobs for hidden stations, a 0.5s timeline-past-end warning (155.0s vs 154.5s), and a clipped floor/wall corner artifact in s6_start.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.5,
+          "scene_id": "s1",
+          "observation": "metrics.json reports black_intervals: []; qa/frame-review/report.json reports errors: 0, console: [], failed_requests: [], plus warning timeline_past_end (155.00s vs data-duration 154.5s).",
+          "source_type": "qa_report",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/metrics.json; qa/frame-review/report.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 139.2,
+          "time_end_seconds": 153.77,
+          "scene_id": "s7",
+          "observation": "Three freeze intervals >2s: [139.2, 2.07s], [146.27, 2.50s], [151.27, 2.50s].",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 104.47,
+          "time_end_seconds": 104.47,
+          "scene_id": "s6",
+          "observation": "Clipped diagonal beige wall/floor corner pokes into bottom-right corner; orphaned shadow blob floats on right grid with no visible caster.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/back-training-guide/frames/s6_start_t104.47.jpg",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [
+    {
+      "id": "VC-CRIT-01",
+      "severity": "critical",
+      "dimension": "V2",
+      "time_start_seconds": 144.3,
+      "time_end_seconds": 154.5,
+      "scene_ids": ["s7"],
+      "observation": "On the closing blueprint screen, the Sinew lockup icon (G.logo placed at y=556, size=28) renders upward across y=522 and directly obscures the word 'exercise' in the mandatory legal/safety disclaimer 'General education about exercise biomechanics, not individual medical advice.' (confirmed in end_minus2.5_t152.00.jpg, end_minus0.4_t154.10.jpg, and contact sheet 02:29.7; note qa/frame-review/report.json sampled t=152.0s and missed this collision).",
+      "impact": "Release-blocking visual defect: the brand logo visibly defaces and renders unreadable a key word of the mandatory medical disclaimer required by brief.json for the final ~10 seconds of the video.",
+      "recommendation": "Shift the Sinew lockup down by at least 36-48px (or shift the footnote/disclaimer block up to y=476/502) and re-check SVG bounding boxes in frame-review so zero overlap remains; add bounding-box overlap detection for SVG logo/text elements in frame-review.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "confidence": "high"
+    }
+  ],
+  "findings": [
+    {
+      "id": "VC-01",
+      "severity": "major",
+      "dimension": "V2",
+      "time_start_seconds": 4.15,
+      "time_end_seconds": 4.6,
+      "scene_ids": ["s1"],
+      "observation": "At s1_mid_t004.39.jpg, hook1 ('SINEW · BACK WORKOUTS / Wider grip = / wider back?', fading out from C.s1_mid-0.15=4.15s over 0.3s) and centered hook2 ('Or does grip direction matter more than width? / 4 core back lifts · vertical & horizontal pulling', entering at C.s1_mid=4.3s) collide directly in the upper-left quadrant.",
+      "impact": "Creates an unreadable tangle of overlapping display headlines inside the critical first 5 seconds of the hook.",
+      "recommendation": "Finish hook1 exit before hook2 enters (e.g., end hook1 fade-out by s1_mid - 0.15s and start hook2 fade-in at s1_mid + 0.08s), or morph/replace within a single left-aligned anchor slot.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-02",
+      "severity": "major",
+      "dimension": "V10",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 126.3,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "observation": "Within one continuous 4-station corridor, Tibi alternates gender/wardrobe: Station 01 (pull-up) and 03 (seated row) use shirtless male Tibi, while Station 02 (lat pulldown) and 04 (one-arm row) use female Tibi with a black sports bra and ponytail. Worse, the solid black sports bra band cuts straight horizontally across the mid/lower back musculature in s1, s2 (the anatomy lesson!), s4, and s6.",
+      "impact": "Breaks character continuity between consecutive exercises and physically occludes the exact mid-trap, rhomboid, and lat borders that the viewer is being taught to see in s2 and s6.",
+      "recommendation": "Use a consistent avatar across the film (or explicitly motivate dual presenters in the story), and for posterior anatomy/back-muscle scenes use an unobstructed back surface (e.g., anatomically clear costume/ghosted back cutaway window in the fitness-anatomy kit) so no band bisects the teaching muscles.",
+      "likely_owner": "fitness-anatomy / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-03",
+      "severity": "major",
+      "dimension": "V7",
+      "time_start_seconds": 60.5,
+      "time_end_seconds": 75.5,
+      "scene_ids": ["s4"],
+      "observation": "In s4_mid_t067.80.jpg (and contact sheet 01:12.4), the blue pill 'Front overhand · medium width' anchors its white target dot squarely onto the back of Tibi's head via headPt(st1.fig, 95), while the near-side camera (az=96) hides grip width entirely. Source code similarly uses headPt/chestPt approximations for chinPin (00:53.1 contact sheet), torsoPin (01:41.4), and hipPin (02:00.7).",
+      "impact": "Misleading visual pointer confuses the viewer about what cue is being highlighted, and grip width cannot be verified from a side profile.",
+      "recommendation": "Anchor pins to the actual anatomical landmark or equipment bone being named (hand/bar midpoint for grip width from a back/front view; chin/bar for chin-over-bar; elbow/hip for dumbbell row arc; spine midpoint for tall torso) rather than headPt/chestPt proxies.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-04",
+      "severity": "major",
+      "dimension": "V4",
+      "time_start_seconds": 9.225,
+      "time_end_seconds": 31.375,
+      "scene_ids": ["s2"],
+      "observation": "s2 fails to deliver storyboard.json's planned 'close-up' back-view anatomy study: s2_start_t009.57.jpg and s2_mid_t020.30.jpg reuse the lat pulldown tower at almost the identical back 3/4 distance as s1 (dist 1900-2400 vs 2150-2450), and the fading 'Lats: pull arm down & back' pin sits across Tibi's back and the dark weight stack at 20.3s.",
+      "impact": "The foundational 'under the hood' anatomy beat feels visually recycled from the hook instead of opening a crisp, unobstructed close-up of the two pulling muscle systems.",
+      "recommendation": "Stage s2 as a dedicated unobstructed posterior close-up (pure back view, machine faded or neutral standing pose, tight torso crop with downward humerus-pull and inward scapula-retraction vector arrows drawn directly on the anatomy).",
+      "likely_owner": "visual-director / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-05",
+      "severity": "major",
+      "dimension": "V3",
+      "time_start_seconds": 134.5,
+      "time_end_seconds": 154.5,
+      "scene_ids": ["s7"],
+      "observation": "endBg (opacity 0.94) hides almost all 3D corridor motion during the closing blueprint, and metrics.json records three freeze intervals >2s: 139.20-141.27s (2.07s), 146.27-148.77s (2.50s), and 151.27-153.77s (2.50s), totaling 7.07s frozen despite a slow 8px vertical drift tween (~0.4 px/s).",
+      "impact": "Violates Motion Lab's Anti-Laziness Mandate in the final 20 seconds, making the ending feel like a stagnant slide deck instead of a living 3D wrap-up.",
+      "recommendation": "Keep the live 4-station corridor visibly active behind or beside the blueprint (e.g., upper/right band at full opacity or split layout) and stagger meaningful row highlights/checkmarks/station pulses tied to speech instead of a sub-pixel vertical drift.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-06",
+      "severity": "major",
+      "dimension": "V1",
+      "time_start_seconds": 56.3,
+      "time_end_seconds": 126.3,
+      "scene_ids": ["s4", "s6"],
+      "observation": "The film's headline payoff ('1x to 2x shoulder width: similar', front overhand vs behind-the-neck/underhand in s4) and row stability claim ('lowers lumbar load vs bent-over rows' in s6) are never visually demonstrated — only the single recommended movement runs in each scene.",
+      "impact": "Key comparisons rely solely on text bullets and narration rather than showing the viewer why the wide-grip myth fails or how bench support alters spinal loading.",
+      "recommendation": "Add brief visual comparison beats (e.g., animated shoulder-width vs 2x bar-grip marker overlay on the lat pulldown bar from behind, and a subtle ghosted bent-over row silhouette vs bench-supported flat back in s6).",
+      "likely_owner": "visual-director / story-writer",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-07",
+      "severity": "moderate",
+      "dimension": "V2",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 141.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+      "observation": "Captions use the heavy dark charcoal rounded box ('clean-plate' preset) across the bottom ~15-20% of an airy warm-paper (#F6F3EC) frame, covering feet, ankles, knees, and bench supports across open_00.5 through s7_start. captions.js also notes approximate proportional character timing rather than word-level timestamps, and frame-review reports 'bar.' flashing for 0.2s at 55.4s.",
+      "impact": "Creates an incongruous dark block competing for visual weight on a light editorial design, prevents verifying ground contact and dead-hang clearance, and introduces rushed/orphan caption flashes.",
+      "recommendation": "Switch to a lighter translucent/ink-on-paper or slimmer borderless caption treatment suited to sinew-lab's warm off-white stage, run word-level caption timing (`studio.py captions --timing words`), and lift camera ty slightly so feet/benches sit cleanly above the caption lane.",
+      "likely_owner": "caption-designer / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-08",
+      "severity": "moderate",
+      "dimension": "V5",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 127.12,
+      "scene_ids": ["s1", "s2", "s4", "s5", "s6", "s7"],
+      "observation": "stage.blob floor shadows render unconditionally at all four Z coordinates even when adjacent figures are hidden (fg.setVisible(false)), creating orphaned shadows floating on the floor grid far right in s6_start, s6_mid, and s7_start (and left edge in s1/s2). Meanwhile, ghosted neighbor stations bleed behind incoming titles (s4_start, s5_start), and oversized wall numerals '02'/'03' collide behind Tibi's head and cable posts (s4_mid, s5_mid). In s6_start, the camera leaves the corridor wall behind completely, exposing empty beige space and a clipped wall/floor corner at bottom-right.",
+      "impact": "Produces ungrounded visual artifacts that make the 3D space look hastily culled and clutter text/silhouette separation.",
+      "recommendation": "Toggle each station's floor shadow blob visibility together with its figure/rig, extend or wrap the corridor wall/backdrop for s6's camera azimuth, raise leftWash opacity behind incoming titles (or hide outgoing stations sooner), and lower/reposition wall numerals away from character head-height.",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-09",
+      "severity": "moderate",
+      "dimension": "V6",
+      "time_start_seconds": 9.225,
+      "time_end_seconds": 126.325,
+      "scene_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "observation": "Five consecutive scenes (~117s, 76% of the film) repeat the identical left-column layout with vertical accent bar, formal slash-index numbering ('01 / 04' through '04 / 04'), uppercase monospace kickers, solid colored rounded pill pins (6 FX.pin + 4 corridor tags), jargon ('EMG', '6RM', '§11.5'), math inequality operators ('>'), and 12.5-13px monospace citations.",
+      "impact": "Creates a templated, clinical slide-deck rhythm that undercuts the brief's plain-spoken 'sinew-coach' tone and reduces legibility on mobile screens.",
+      "recommendation": "Vary scene composition by function (e.g., centered anatomy cutaway in s2, side-by-side grip diagram in s4, clean horizontal split in s5), replace slash-indices and 'EMG' shorthand with plainer viewer labels, and enlarge source citations to >=15-16px at 720p (or tuck compact tags cleanly along the lower margin).",
+      "likely_owner": "creative-director / story-writer / src/index.html",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-10",
+      "severity": "polish",
+      "dimension": "V10",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 91.89,
+      "scene_ids": ["s1", "s3", "s4", "s5"],
+      "observation": "Hands gripping the pull-up and lat pulldown bars render as flat blue paddle/mitten lobes extending above the bar without curled fingers or thumbs (open_00.5, s3_start, s3_mid, s4_start), and white sneakers nearly disappear against the pale floor/footplate in s5_start and s5_mid.",
+      "impact": "Weakens grip clarity during a video centered on grip direction/width and reduces foot-contact legibility on the seated row footplate.",
+      "recommendation": "Add simple wrapped hand/thumb geometry (or contrasting wrist/grip cue markers) for pull bars in tibi3d.js, and darken Tibi's shoe sole/upper slightly against the warm-paper floor and pale footplate.",
+      "likely_owner": "fitness-animation / src/studio/kits/fitness/tibi3d.js",
+      "confidence": "high"
+    },
+    {
+      "id": "VC-11",
+      "severity": "polish",
+      "dimension": "V12",
+      "time_start_seconds": 154.5,
+      "time_end_seconds": 154.5,
+      "scene_ids": ["s7"],
+      "observation": "qa/frame-review/report.json flags timeline_past_end: GSAP timeline runs 155.00s while data-duration is 154.5s (0.5s tail never renders).",
+      "impact": "Minor timeline/duration mismatch; tail tween after 154.5s is silently clipped.",
+      "recommendation": "Trim trailing tweens to finish cleanly at or before 154.5s (or match data-duration to the final tween).",
+      "likely_owner": "motion-graphics-designer / src/index.html",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Cohesive warm off-white editorial 3D aesthetic (sinew-lab #F6F3EC/#EDE6D6) with disciplined color-coded axes (cobalt vertical, emerald seated row, gold one-arm row) and zero 2D/3D Tibi mixing.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.5,
+      "evidence": "Observed consistently across all 17 inspected frames and contact sheet; matches brief.json direction-a light palette."
+    },
+    {
+      "statement": "Unobstructed male back muscle activation heatmaps (pull-up at 43.66s, seated row at 91.89s) clearly differentiate lats, mid/lower traps, rhomboids, and rear delts in sync with live exercise poses.",
+      "time_start_seconds": 43.66,
+      "time_end_seconds": 91.89,
+      "evidence": "Verified in s3_mid_t043.66.jpg and s5_mid_t091.89.jpg; active weight-stack plates also visibly lift off base stacks in s4_mid and s5_mid."
+    },
+    {
+      "statement": "Strong spatial premise: opening directly on a live rep at frame 0.5s and resolving via a wide 4-station corridor pull-back showing all four exercises moving together.",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 130.4,
+      "evidence": "Verified in open_00.5_t000.50.jpg, open_02.5_t002.50.jpg, s1_mid_t004.39.jpg, and contact-sheet.jpg (02:10.4)."
+    },
+    {
+      "statement": "Borderless left-column scene typography honors MGL-012 cleanly without slide-like rectangular card boxes around headlines and bullets, and renders cleanly with zero black gaps or console errors.",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 138.62,
+      "evidence": "Verified across s1-s6 frames, metrics.json (black_intervals: []), and qa/frame-review/report.json (errors: 0)."
+    }
+  ],
+  "handoff_notes": [
+    "To narration-critic / audio-critic: src/captions.js uses approximate character-proportional timing rather than word-level timing (`studio.py captions --timing words`), causing frame-review warnings at 24.4s ('around your spine.' 1.0s), 55.4s ('bar.' 0.2s), and 68.4s ('What about width?' 1.0s). Confirm A/V alignment and spoken pacing separately.",
+    "To fitness domain / human fitness gate: Verify anatomical/biomechanical accuracy of muscle activation zones (especially male pull-up/seated row vs female lat pulldown/one-arm row) and EMG study claims — this critic scored visual clarity/occlusion only.",
+    "To caption-designer: Consider a light-theme-native caption style (or slimmer lower lane with adjusted camera elevation) so captions harmonize with #F6F3EC and stop cropping feet, ankles, and bench supports.",
+    "To QA tooling: Expand frame-review.py checks to flag SVG logo/text bounding-box collisions (missed end-card Sinew logo over disclaimer at t=152.0s) and cross-fade headline overlaps."
+  ],
+  "coverage": {
+    "sampled_timestamps_seconds": [
+      0.5,
+      2.5,
+      4.39,
+      9.57,
+      20.3,
+      32.17,
+      43.66,
+      56.3,
+      67.8,
+      80.45,
+      91.89,
+      104.47,
+      115.22,
+      127.12,
+      138.62,
+      152.0,
+      154.1
+    ],
+    "scenes_inspected": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+    ],
+    "motion_sequences_inspected": [],
+    "tools_used": [
+      "read_file (contact-sheet.jpg + 17 extracted full-res frames)",
+      "read_file (metrics.json, brief.json, project.json, storyboard.json, qa/frame-review/report.json, src/index.html, src/cues.js, src/captions.js)",
+      "stat / ls (render freshness mtime check)"
+    ],
+    "rendered_output_inspected": true,
+    "notes": "Inspected full contact sheet (16 tiles: 00:04.8 to 02:29.7; note contact-sheet black timestamp labels are FFmpeg overlays, not part of the rendered video) plus all 17 individual 1280x720 frames listed in sampled_timestamps_seconds. Filesystem mtimes on final.mp4 and src/* are identical (1797709547), so render_freshness is marked unknown though visual pixels align with inspected src/index.html. Contiguous frame-by-frame motion strips were not extracted for this pass; temporal judgments rely on metrics.json freeze detection plus start/mid/end frame deltas and contact-sheet progression."
+  },
+  "not_assessed": [
+    "Audio mixing, loudness, SFX, BGM, voice quality, intelligibility, and pronunciation (owned by audio-critic).",
+    "Narration script quality, hook wording, teaching clarity, conceptual pacing, and scientific accuracy of claims/EMG studies (owned by narration-critic and human fitness gate).",
+    "Frame-by-frame micro-easing, interpolation jitter, flicker, or transient clipping between sampled timestamps (no contiguous frame strips extracted).",
+    "Actual mobile phone display playback legibility test (inferred from pixel sizes at 1280x720).",
+    "Sibling critic reports (not read, per independence constraint)."
+  ],
+  "summary": "Overall: 53.0/100 (5.3/10) — FAIL / REQUIRES FIX (1 critical release-blocking defect). While 'How Back Workouts Actually Work' has a strong warm-paper 3D corridor concept, live reps from frame 0, clean male back muscle heatmaps, and borderless MGL-012 left-column headlines, it suffers from a release-blocking end-card collision where the Sinew logo obscures the word 'exercise' in the mandatory medical disclaimer (144.3-154.5s). Major visual defects also include opening headline collision (s1, 4.39s), alternating male/female avatars with a black sports bra cutting straight across the mid-back during the anatomy lesson (s2) and one-arm row (s6), a misplaced grip-width pin anchored to the back of Tibi's head from a side profile (s4, 67.8s), s2 failing to deliver a close-up back view, 7.07s of detected freeze intervals in the closing card (139.2-153.8s), and missing visual comparisons for grip width and lumbar load. Moderate polish fixes include replacing the heavy dark caption pill that hides feet/benches, hiding orphaned floor shadow blobs, wrapping the corridor wall for s6, varying the repeated s2-s6 left-column template (with formal '01 / 04' tags and tiny 12.5-13px citations), and improving hand-grip geometry and white shoe contrast."
+}

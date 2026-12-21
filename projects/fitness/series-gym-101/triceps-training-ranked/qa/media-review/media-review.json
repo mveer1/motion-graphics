@@ -1,0 +1,1601 @@
+{
+  "critic": "media-critic",
+  "status": "partial",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/series-gym-101/triceps-training-ranked",
+    "title": "Triceps Training Ranked",
+    "duration_seconds": 168.0,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "stale",
+    "version_or_fingerprint": "c5d45e1cd72da5147cbd79ed15648dce3ca2db3fd08c0db5136345fe04366bdc"
+  },
+  "verdict": {
+    "overall_status": "fail_critical_issue",
+    "release_recommendation": "hold",
+    "confidence": "low",
+    "summary": "Separate domain scores for triceps-training-ranked \u2014 Video: 34.2/100 (fail_critical_issue), Audio: 54.9/100 partial (35% weight, needs_substantial_work), Narration: 63.4/100 (usable_with_revisions). Verdict: fail_critical_issue (hold).",
+    "rationale": [
+      "Video: 34.2/100 (fail_critical_issue, 4 critical failure(s)).",
+      "Audio: 54.9/100 over 35/100 objective weight (partial; 0 critical failure(s)).",
+      "Narration: 63.4/100 (usable_with_revisions, 0 critical failure(s))."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 34.2,
+      "weighted_0_to_10": 3.42,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "fail_critical_issue",
+      "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json",
+      "findings_count": 16,
+      "critical_failure_count": 4,
+      "summary": "FAIL / REQUIRES FIX (34.2/100, 3.42/10). While the export is technically clean with cohesive Sinew colors, accurate s3 bar proportions, and a clear lower-lane caption zone, four critical failures block release: Rank #2 Lying triceps extension shows barbell-bench-press (s4, 47.0-66.6s), Rank #4 Cable triceps pushdown shows seated overhead-press with arms overhead (s6, 83.2-102.0s), Rank #6 Dumbbell kickback reuses a push-up (s8, 118.1-133.7s), and Tibi's head/arms/hands are cropped off the right edge across both s7 and s8 (31.7s, 18.9% of runtime). Beyond the critical mismatches, the film contradicts brief.json's selected Direction A (3D Three.js corridor, continuous camera choreography, borderless type) with a static 2D left-card/right-loop slideshow, heavy bordered boxes, 29+ sub-floor text elements, missing anatomy/upgrade visuals (s2, s9), badge/logo collisions (s3, s5, s10), 2D muscle-overlay artifacts, caption fade ghosting, a 2.43s end freeze, and a 2m14s stale render timestamp relative to src/index.html.",
+      "not_assessed": [
+        "Narration script quality, hook wording, teaching clarity, logical progression, and factual accuracy of scientific citations (owned by narration-critic and research gate).",
+        "Voice quality, pronunciation, BGM level/selection, SFX placement, mixing, loudness, and A/V sync (owned by audio-critic).",
+        "Sub-frame / 30fps contiguous motion smoothness between sampled scene-start and scene-mid stills (no new video frames were extracted)."
+      ]
+    },
+    "audio": {
+      "status": "partial",
+      "weighted_0_to_100": 54.9,
+      "weighted_0_to_10": 5.5,
+      "confidence": "low",
+      "applicable_weight": 35,
+      "overall_status": "needs_substantial_work",
+      "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json",
+      "findings_count": 10,
+      "critical_failure_count": 0,
+      "summary": "Partial objective audio review (listening unavailable; applicable_weight=35/100, partial score 54.9/100, status needs_substantial_work, confidence low). While final loudness (-17.0 LUFS, 0 clipped samples), scene consistency (0.41 dB spread across s2-s10), duration match (168.000 s), and speaking rate (154.4-159.1 WPM) are solid, three major pipeline defects need fixing before publish: (1) sinew_sound.py's alimiter (+6.0 dB auto-makeup bug) and mono (L+R)/2 metering leave BGM at -32.5 LUFS pre-mux and -12.4 LU below narration inside amix \u2014 7.6-12.6 dB louder than brief.json's 20-25 dB requirement; (2) menu-playful concentrates in 300-3400 Hz, sitting only -3.99 dB below narration at 1-2 kHz and -6.04 dB at 2-3.4 kHz with no ducking, plus 5.5 dB loop dips at 46.5/93.0/139.5 s; (3) studio.py's amix inherits 24 kHz mono from narration-full.wav, brickwalling audio above 12 kHz and collapsing stereo BGM (r=0.031) to mono. Additional moderate issues: 1.43-1.61 s stacked inter-scene silences (vs 0.55 s target), active Kokoro fallback (VoiceStudio voxcpm2 timed out), hardcoded SFX offsets drifting 0.79-2.97 s from spoken words, and single-pass loudnorm +19.9 dB boost / -1.4 dBTP overshoot. Human listening over final.mp4 is required to close A1-A4, A7, A9, and A11.",
+      "not_assessed": [
+        "Direct perceptual listening of final.mp4 or stems (read_file with AudioOptions returned automated transcript text for s1.wav, s2.wav, s10.wav, NOT acoustic waveform perception; final_mix_listened=false).",
+        "A1: Perceptual speech intelligibility, consonant clarity, sibilance, breath noise, and perceived masking.",
+        "A2: Audible pronunciation execution, stress placement, and phoneme correctness (Whisper small.en mismatches logged as unverified ASR clues only).",
+        "A3: Voice naturalness, synthetic/robotic artifacts, phoneme joins, and timbre consistency across clips.",
+        "A4: Vocal expression, prosody, intonation, emphasis, and emotional engagement.",
+        "A7: Musical suitability, genre/emotional fit, and subjective loop fatigue of menu-playful.",
+        "A9: Audible timbre, realism, and perceived pleasantness of the 49 numpy-synthesized SFX.",
+        "A11: Frame-accurate audio-to-visual synchronization (video frames were not inspected).",
+        "Perceptual codec/AAC artifacts, mono-sum phaseiness/hollowness, and single-pass loudnorm pumping.",
+        "Direct read_file transcript sampling of s3.wav through s9.wav (only s1, s2, s10 were read via read_file; all 10 scenes were analyzed via metrics.json, words.json, timeline.json, and signal measurements)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 63.4,
+      "weighted_0_to_10": 6.34,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json",
+      "findings_count": 11,
+      "critical_failure_count": 0,
+      "summary": "Usable with revisions (63.4/100, high confidence, 0 critical failures). Triceps Training Ranked delivers a clear, concise, plain-English core lesson across 10 well-ordered scenes (403 words, 164.625s speech / 168.0s final MP4), with strong biomechanics intuition on overhead stretch (s2) and kickback gravity loss (s8) and respectful handling of raw EMG and pushdown guardrails. The score is held back by five high-leverage script/teaching issues: (1) s1's 'leave half your growth on the table' overstates Maeo 2023's ~30-31% shortfall; (2) s3 quotes long-head gains (~29% vs ~20%) while s6 switches silently to whole-triceps growth (14%) without overhead's ~20% counterpart; (3) s5 ranks parallel-bar dips #3 using vague 'lab motion testing' (acute sEMG, n=13) ahead of pushdowns' 12-week growth trial without explaining the evidence gap; (4) the spoken narration omits the 1-5 ranking rubric, editorial-judgement caveat, study scoping (all 4 exercise trials are preliminary with small samples), and medical boundary; and (5) repeating '3 sets twice a week' per exercise without a shared weekly-volume rule risks listeners stacking 30+ weekly sets. Secondary fixes cover unsupported/extrapolated cues ('angled behind your head', unsourced diamond push-ups, plural 'studies show'), unscoped 'lock your upper arms' in s9, 'strength-maxing' tier wording for hypertrophy, numeric density in s3/s9, and flattening from revealing #1 first.",
+      "not_assessed": [
+        "Direct human/ear audition of final.mp4 audio track (spoken wording corroborated via Whisper small.en raw ASR and aligned VTT; audible delivery, pronunciation, speaking rate, breath/pause execution, music, SFX, and mix belong to audio-critic).",
+        "Visual execution, camera, animation, typography, anatomy rendering, on-screen text legibility, and visual dwell time (belong to video-critic).",
+        "Independent external PubMed/OpenStax full-text verification beyond the supplied project research/dossier.json and research.json records.",
+        "Predicted audience retention, click-through rate, or platform algorithm performance."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-001",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 47.025,
+      "time_end_seconds": 66.55,
+      "scene_ids": [
+        "s4"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Rank #2 'Lying triceps extension' (skull crushers, badge 'BEHIND-HEAD ANGLE') renders K.stations exercise 'barbell-bench-press' over mid-chest with pectoral and anterior-deltoid highlights instead of elbow extension behind the head.",
+      "impact": "Materially misleads viewers on exercise identity, bar path, and target muscle during the #2 ranked movement.",
+      "recommendation": "Author or integrate a dedicated lying triceps extension / skull-crusher exercise clip (ideally in 3D per brief.json) with elbow-pivot motion angled slightly behind the head and triceps long-head highlight.",
+      "likely_owner": "visual-director / fitness-animation",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-002",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 83.2,
+      "time_end_seconds": 102.0,
+      "scene_ids": [
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Rank #4 'Cable triceps pushdown' explicitly states 'Arms at your sides just cap the long-head stretch', but renders 'overhead-press' (seated dumbbell shoulder press, arms pressed overhead, zero cable apparatus).",
+      "impact": "Directly contradicts the spoken/written biomechanical point by demonstrating the opposite arm angle and a different muscle-group exercise.",
+      "recommendation": "Replace 'overhead-press' with an actual cable triceps pushdown station (cable stack, rope/bar attachment, elbows pinned at sides, elbow extension downward).",
+      "likely_owner": "visual-director / fitness-animation",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-003",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 118.1,
+      "time_end_seconds": 133.675,
+      "scene_ids": [
+        "s8"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Rank #6 'Dumbbell triceps kickback' (badge 'ZERO BOTTOM TENSION') continues displaying the 'push-up' animation from s7 with zero dumbbell, hinged torso, elbow kickback, or gravity dead-zone visual.",
+      "impact": "Principal demonstration is completely missing for the video's lowest-ranked exercise, making the gravity-torque critique impossible to read visually.",
+      "recommendation": "Replace the reused push-up with a bent-over dumbbell kickback animation overlaid with a vertical gravity arrow and zero-torque/low-tension bottom arc.",
+      "likely_owner": "visual-director / fitness-animation",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-004",
+          "dimension": "V11",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 102.0,
+      "time_end_seconds": 133.675,
+      "scene_ids": [
+        "s7",
+        "s8"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Across both s7 and s8 (31.68s, 18.9% of runtime), the push-up Tibi is positioned too far right so the head, neck, shoulders/arms, and right hand are cropped outside x=1280.",
+      "impact": "Destroys exercise visibility and form readability across two full consecutive rankings (#5 and #6).",
+      "recommendation": "Reframe horizontal floor-exercise stations to keep the full body, hands, and head comfortably inside safe margins (scale down or shift stage x left / use a 3/4 camera angle).",
+      "likely_owner": "visual-director / fitness-animation",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-001",
+          "dimension": "V8",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "brief.json selects Direction A ('One corridor, one camera (borderless)', Three.js 3D Tibi, continuous 3D camera glides, golden starburst finale) and explicitly avoids 'slide-like bordered boxes around text (MGL-012)'. The rendered video instead uses 2D Cobalt Sculpt Tibi, flat unshaded SVG gym geometry, 2px-bordered rounded cream cards with shadows and nested bordered boxes, and a 6-pill progress strip.",
+      "impact": "Delivers the exact slide-template visual identity the brief rejected, stripping the film of its planned brand polish and spatial premise.",
+      "recommendation": "Rebuild on the approved Direction A (3D Three.js corridor with borderless canvas typography per MGL-012), or formally amend brief.json and strip nested card borders and placeholder wall shapes.",
+      "likely_owner": "creative-director / visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-002",
+          "dimension": "V4",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "One fixed wide two-column view persists for 152.08s. #camera only shifts scale 1.00-1.05 and y -5px/+3px over 15-21s scenes while #cards and #prog remain completely stationary outside #camera.",
+      "impact": "Feels like a static web/PowerPoint slideshow with an embedded looping animation rather than a directed film.",
+      "recommendation": "Introduce motivated shot variation: corridor dolly moves between stations, tight shoulder/elbow close-ups in s2 and s9, side-by-side comparison framing in s3, and wide finale pullback in s10.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-003",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 6.625,
+      "time_end_seconds": 25.525,
+      "scene_ids": [
+        "s2",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "s2 ('Three triceps heads') loops overhead-triceps-extension without showing or labeling the lateral, medial, or long heads, scapula attachment, or arms-down vs overhead stretch. s9 ('Three quick form upgrades', 133.675-152.075s) repeats the same overhead extension without locking-elbow guides, paired-exercise framing, or RIR cues.",
+      "impact": "Forces viewers to read dense card prose to grasp the core biomechanical premise and practical upgrades.",
+      "recommendation": "Use a dedicated triceps anatomy cutaway/callouts comparing arm-down vs overhead long-head stretch in s2, and animate each of the three form upgrades visually in s9 (shoulder-lock arc, split overhead+pushdown pairing, effort gauge).",
+      "likely_owner": "visual-director / fitness-anatomy",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-004",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 36.0,
+      "time_end_seconds": 167.6,
+      "scene_ids": [
+        "s3",
+        "s5",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Badge '+28.5% LONG HEAD' covers Tibi's hand and dumbbell at 36.0s (s3_mid); 'BODYWEIGHT COMPOUND' covers Tibi's entire face/head at 74.6s (s5_mid); flame hair grazes/clips y=0 at 66.9s (s5_start); in s10 the blue Sinew icon overlaps row '#6 Dumbbell kickback' bottom border (158.35-167.6s) and ghosted dumbbell/leg poke outside ttr-board (152.42s).",
+      "impact": "Obscures focal body parts and produces unfinished graphic collisions in hero and closing frames.",
+      "recommendation": "Move stage callout badges to a non-overlapping lane (e.g., upper-right open corner or below stage rail), lower dip station camera scale/y offset, add vertical padding above the s10 footer lockup, and hide #art cleanly (opacity 0) at s10.",
+      "likely_owner": "visual-director / layout-author",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-005",
+          "dimension": "V6",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Identical card-left/character-right layout repeats across 9 consecutive scenes (90.5% of video). overhead-triceps-extension plays across s1-s3 and s9 (65.43s active = 38.9% of runtime; 48.4% including faded s10), and push-up repeats across s7-s8 (31.68s = 18.9%).",
+      "impact": "Visual monotony suppresses chapter distinction and reduces attention across a 2m48s mid-form explainer.",
+      "recommendation": "Give each scene distinct staging and ensure zero duplicate exercise clips across unrelated segments.",
+      "likely_owner": "creative-director / visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-006",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 6.97,
+      "time_end_seconds": 142.6,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s5",
+        "s6",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In side-profile overhead extension (6.97s, 15.8s, 36.0s, 142.6s), a bright red/coral vertical oval muscle patch sits on the front edge of the head/raised upper arm resembling a mouth/mask across Tibi's face. In s6_mid (92.33s), overhead-press flares sharp blue wing-like triangles below both armpits with flat detached red deltoid caps. In s5_mid (74.6s), the right hand disappears behind the hip.",
+      "impact": "Degrades anatomical credibility and mascot silhouette quality in an exercise-science brand piece.",
+      "recommendation": "Move to 3D Tibi per brief.json or fix 2D muscle layer ordering, posterior triceps placement, and lat/deltoid skinning on overhead-press and dip rigs.",
+      "likely_owner": "fitness-anatomy / fitness-animation",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-007",
+          "dimension": "V5",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All scene transitions s1-s9 repeat the same fade-up card replacement (0.26s out / 0.34s in) and 0.35s in-place character dissolve, ignoring storyboard wipe/push/pan cues. Progress pill '#6' stays highlighted red throughout s9 ('Three quick form upgrades').",
+      "impact": "Creates abrupt template page-turns without spatial continuity and mislabels s9 as still inside Rank #6.",
+      "recommendation": "Implement motivated transitions (e.g., corridor pans/wipes or shared-element rank transitions) and clear or replace the rank strip upon entering s9.",
+      "likely_owner": "visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-008",
+          "dimension": "V3",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 25.88,
+      "time_end_seconds": 166.53,
+      "scene_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Cards remain visually unchanged for 14-19s after initial entry. s3 bars animate at ~26.1s instead of syncing to spoken trial figures (~33-38s). Start frames of s3-s8 show empty beige pip tracks for 0.45s (scaleX: 0). s9_start (134.03s) leaves ~65% of the card empty with slow 4.5s item staggers. metrics.json detects a 2.43s freeze (164.10-166.53s) during s10's 6px linear drift.",
+      "impact": "Violates Motion Lab's Anti-Laziness Mandate during narration stretches and makes scene openings look half-rendered.",
+      "recommendation": "Sync data reveals (bars, study notes, rating pips, upgrade bullets) to measured word timestamps (studio.py words), show subtle dimmed pip placeholders or reveal pips with narration, and replace s10's sub-pixel drift with subtle animated highlights or a live finale ending.",
+      "likely_owner": "visual-director / animation-author",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-01",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Pre-mux bgm.wav (-32.5 LUFS stereo) is only 5.1 LU below narration-full.wav (-27.4 LUFS mono), despite generate_bed_and_sfx.py passing bed_under_voice_db=20.0 and brief.json requiring 'quiet BGM 20-25 dB below speech (MGL-011)'. Two bugs in .claude/skills/fitness/scripts/sinew_sound.py cause this: (1) alimiter=limit=-6dB lacks level=disabled, adding +6.0 dB unintended auto-makeup gain (verified on menu-playful.wav: -36.6 vs -30.6 LUFS); (2) read_wav() averages (L+R)/2 on a near-uncorrelated stereo track (r=0.031), under-reading stereo power. Even after studio.py volume=0.6 (-4.44 dB) and mono downmix (-2.8 dB), delivered BGM inside amix is -49.3 LUFS vs narration -36.9 LUFS (-12.4 LU delta).",
+      "impact": "BGM sits 7.6-12.6 dB louder than the explicit brief requirement (20-25 dB below speech) and 2.6-7.6 dB louder than the AGENTS.md 15-20 dB convention, raising listener fatigue and speech-masking risk.",
+      "recommendation": "Fix sinew_sound.py: add level=disabled to alimiter, measure stereo loudness using EBU R128 (or stereo RMS) rather than (L+R)/2 mono average, and re-generate audio/bgm.wav so delivered BGM sits 20-25 LU below narration inside the final mix.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-02",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Full-length (164.6 s) Welch PSD through studio.py's amix graph shows menu-playful concentrates almost all energy in 300-3400 Hz, sitting only -3.99 dB below narration in 1000-2000 Hz (-54.30 vs -50.31 dB) and -6.04 dB in 2000-3400 Hz (-59.07 vs -53.03 dB), with zero sidechain ducking or EQ carving. During inter-scene gaps BGM runs at -26.4 to -34.0 dBFS RMS, and at 165.5-166.0 s it swells to -21.76 dBFS RMS / -8.67 dBFS peak in final-mix.wav.",
+      "impact": "Direct energy overlap in the core speech-presence and consonant-intelligibility bands (1-3.4 kHz) substantially increases masking risk even though overall broadband delta is -12.4 LU.",
+      "recommendation": "Apply a gentle mid-band EQ dip (e.g., -3 to -5 dB bell around 1.2-2.5 kHz) and speech-keyed sidechain ducking (4-6 dB reduction under active narration) in the mix pipeline, in addition to lowering the base bed level (F-AUD-01), or select a sparser bed from the 'quiet' mood.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-03",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "scripts/studio.py lines 1701-1727 feed 24 kHz mono narration-full.wav as amix input 0, forcing FFmpeg to downsample bgm.wav (48 kHz stereo, r=0.031) and sfx-track.wav (44.1 kHz mono) to 24 kHz mono before loudnorm and aresample=48000. Confirmed in final-mix.wav: amix outputs sr=24000, ch=1; spectrum drops sharply at 12 kHz (8-11.5 kHz -41.86 dB, 11.5-12 kHz -60.10 dB, 12-16 kHz -63.96 dB, 16-24 kHz -106.55 dB); final.mp4 delivers 1 ch mono AAC.",
+      "impact": "Discards all audio energy above 12 kHz from BGM and SFX and collapses the near-uncorrelated stereo music bed into mono (losing ~2.8 dB power and risking hollow/phasey mono summing). The 48 kHz container sample rate only wraps upsampled 24 kHz content.",
+      "recommendation": "In scripts/studio.py, explicitly resample and upmix/format each stem before amix (e.g., aresample=48000,aformat=channel_layouts=stereo, pan/duplicate mono narration cleanly to dual-mono stereo) so stereo BGM width and 48 kHz SFX bandwidth survive to the delivered AAC stereo stream.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-01",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 6.075,
+      "scene_ids": [],
+      "section_ids": [
+        "s1"
+      ],
+      "beat_ids": [
+        "hook"
+      ],
+      "observation": "The hook asks why starter triceps exercises 'leave half your growth on the table?' without naming those moves. In Maeo 2023 (the supplied trial), neutral pushdowns grew the long head +19.6% vs +28.5% overhead (31.2% less, not 50% less) and whole triceps +13.9% vs +19.9% (30.2% less). Overhead produced ~43-45% more growth relative to pushdowns, which is inverted here into 'half' lost.",
+      "impact": "Overstates the magnitude of the deficit on the very first line, risks conflicting with do_not_claim against dismissing pushdowns/bench presses, and leaves attentive viewers noticing a gap versus the numbers given in s3 and s6.",
+      "recommendation": "Align the hook quantitatively with Maeo 2023 and signpost the ranking promise. Example replacement: 'The triceps move most lifters start with still works \u2014 so why did raising the arm overhead build nearly forty-five percent more growth? Let's rank six moves from Okayish to Epic.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-02",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.525,
+      "time_end_seconds": 101.45,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s6"
+      ],
+      "beat_ids": [
+        "rank-1-overhead",
+        "rank-4-pushdown"
+      ],
+      "observation": "s3 reports long-head growth ('almost twenty-nine percent versus twenty for pushdowns'), while s6 silently switches to whole-triceps growth ('fourteen percent in that twelve-week trial') without providing overhead's whole-triceps result (19.9% in Maeo 2023).",
+      "impact": "Listeners hear 29% -> 20% -> 14% across two scenes and can falsely conclude pushdowns dropped from 20% to 14% or compare 14% directly against 29%, distorting the magnitude of the overhead advantage.",
+      "recommendation": "Match metrics within each comparison sentence. In s6, say: 'In that twelve-week trial, pushdowns still grew the whole triceps fourteen percent \u2014 versus twenty percent overhead.' (Optionally note in s3 that the 29% vs 20% gap is specifically the long head.)",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-03",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 66.55,
+      "time_end_seconds": 82.65,
+      "scene_ids": [],
+      "section_ids": [
+        "s5"
+      ],
+      "beat_ids": [
+        "rank-3-dips"
+      ],
+      "observation": "s5 justifies ranking parallel-bar dips #3 (4/5) \u2014 above cable pushdowns (#4, 3/5), which have a 12-week hypertrophy trial \u2014 by stating dips beat bench dips 'in lab motion testing.' In research/dossier.json, McKenzie 2022 is an acute single-session surface EMG and kinematics study (n = 13 experienced men), not a longitudinal muscle-growth trial.",
+      "impact": "'Lab motion testing' blurs acute muscle electrical activity with actual hypertrophy outcomes and hides why dips outrank an exercise with direct growth-trial evidence.",
+      "recommendation": "Explicitly name the evidence type and editorial basis: 'In single-session muscle-activity testing, parallel-bar dips beat bench dips with less shoulder strain \u2014 no head-to-head growth trial yet, so this four-out-of-five reflects heavy loadability.' Also contrast 'stay upright' against leaning forward (chest focus).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-04",
+          "dimension": "N1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.525,
+      "time_end_seconds": 46.475,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "beat_ids": [
+        "hook",
+        "anatomy",
+        "rank-1-overhead"
+      ],
+      "observation": "The spoken narration never introduces the 1-5 rating rubric (stretch, loadability, evidence), never explains that ratings are Sinew's editorial judgement rather than lab measurements, and uses tier labels ('epic', 'strength-maxing', 'great', 'okay-ish') without defining them or noting why 2/5 ('Average') does not appear.",
+      "impact": "Audio-first listeners hear arbitrary labels without knowing the grading criteria or that the 1-5 scores are editorial judgements (a brief.json constraint and dossier do_not_claim item). Skipping from 3/5 to 1/5 can feel unexplained.",
+      "recommendation": "Add one crisp bridge line between s2 and s3: 'Here are six common moves ranked one to five \u2014 our editorial take weighing stretch, load, and trial data, from Okayish to Epic.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-05",
+          "dimension": "N6",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 40.635,
+      "time_end_seconds": 117.55,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s10"
+      ],
+      "beat_ids": [
+        "rank-1-overhead",
+        "rank-2-lying",
+        "rank-3-dips",
+        "rank-4-pushdown",
+        "rank-5-cgbp",
+        "plan"
+      ],
+      "observation": "Each of s3-s7 prescribes 'three sets ... twice a week' (s3: 'three to four sets') without ever clarifying that these are pick-and-choose options toward a shared weekly triceps total, not an additive program. research/dossier.json claim c8 describes 2x/week as cleanly splitting 6-8 weekly sets.",
+      "impact": "A literal everyday gym-goer could combine all five rated moves twice a week (30-32 weekly sets), sharply overshooting the dossier's practical target and leaving no concrete worked example of a single arm day.",
+      "recommendation": "State the shared-volume rule once in s3 or s9/s10 with a worked example: 'Pick two moves \u2014 say, three sets of overhead extensions and three sets of pushdowns, twice a week \u2014 for twelve hard weekly sets total, not every move on this list.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-06",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 31.565,
+      "time_end_seconds": 133.125,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s8"
+      ],
+      "beat_ids": [
+        "rank-1-overhead",
+        "rank-2-lying",
+        "rank-3-dips",
+        "rank-6-kickback"
+      ],
+      "observation": "All four primary exercise studies are graded 'preliminary' in research/dossier.json, with narrow samples (Maeo 2023: n=21 untrained adults, unilateral cables; Brandao 2020: n=43 young men, barbell; McKenzie 2022: n=13 experienced men, acute sEMG; Serbest 2025: n=14 women, acute rest-pause kickbacks). Zero sample sizes, population caveats, or evidence grades are spoken in narration.",
+      "impact": "Everyday (often trained) lifters may treat +28.5% in 12 weeks as a typical personal expectation and cannot tell a controlled hypertrophy trial apart from a 13-person acute EMG study. Also s3 never specifies 'cable' overhead extensions (the modality tested).",
+      "recommendation": "Insert brief, natural qualifiers without bogging down flow \u2014 e.g., in s3: 'in a small 12-week cable study of untrained adults'; in s4: 'in a 10-week barbell study of young men'; and in s8: 'in small lab testing' \u2014 keeping full n=/citations on screen.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-009",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 2.0,
+      "time_end_seconds": 160.0,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "qa/frame-review/report.json flags 29+ text_below_floor warnings under 18.7px (13px-18px across role pills, tier badges, kickers, prescriptions, bar labels/values, notes, disclaimer) plus low_contrast warnings on '+28.5%' (3.2:1), disclaimer (3.6:1), 'Epic' (4.2:1), and coral kickers (4.4:1). Bars in s3 omit metric/baseline axis labels; cards use unexplained shorthand ('n=21', 'n=43') and 'STRENGTH-MAX' vs narration 'strength-maxing'.",
+      "impact": "Weakens readability on smaller screens, lowers accessibility contrast, and creates minor terminology friction.",
+      "recommendation": "Raise text sizes to >=19px at 720p (or drop low-priority clutter), darken emerald/coral/disclaimer text to >=4.5:1, add metric/baseline label to the s3 bar chart, align tier naming ('Strength-maxing' or simplify), and plain-language '21 lifters'/'43 lifters'.",
+      "likely_owner": "motion-graphics-designer / caption-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-010",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 6.97,
+      "time_end_seconds": 152.42,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s10"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Caption preset clean-plate uses enter: 'fade', producing very faint ghosted text mid-transition on the dark floor (e.g., s2_start 'Your triceps', s3_mid 'almost twenty-nine', s4_mid 'bench pressing', s10_start 'Anchor your week'), matching 8 line_unread (0.2s) warnings in frame-review.",
+      "impact": "Momentarily impairs sound-off readability despite strong caption lane separation.",
+      "recommendation": "Switch caption entrance from slow opacity fade to crisp instant/cut or rapid <=0.08s snap, and lengthen short single-word cue display times where practical.",
+      "likely_owner": "caption-designer",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-011",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Rounded white mirror outlines in the background gym SVG peek out behind the #1-#6 progress strip and upper border of ttr-card.",
+      "impact": "Creates accidental edge clutter and visual tangencies along the top-left header.",
+      "recommendation": "Remove or reposition background wall mirrors to the open right stage only.",
+      "likely_owner": "visual-director / asset-author",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-04",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 5.475,
+      "time_end_seconds": 152.485,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All 9 inter-scene silences (-45 dB threshold) measure 1.43-1.61 s (mean ~1.52 s), nearly 3x the intended pause_sec of 0.55 s recorded in audio/timeline.json and brief.json. Individual Kokoro clips include 0.20-0.40 s leading silence and 0.025-0.70 s trailing silence, which stacks directly onto pause.wav (0.55 s). Additionally, audio/words.json shows three internal gaps >=0.50 s (s4 0.76 s after 'crushers.', s6 0.57 s after 'that', s7 0.50 s after 'ten').",
+      "impact": "Creates noticeably longer dead-speech pockets between scenes where un-ducked BGM jumps forward (~1.5 s per boundary, ~13.7 s total across 9 transitions).",
+      "recommendation": "Trim leading/trailing silence on synthesized clips (leaving ~40-60 ms safety padding) before concatenating with pause_sec=0.55 s so actual inter-scene gaps match the brief; confirm internal gaps in s4/s6/s7 by listening.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-05",
+          "dimension": "A3",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 164.625,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/timeline.json reports fallback_used: true because intended engine voicestudio:mlx-audio:voxcpm2 (apple-silicon-16gb default) timed out at http://127.0.0.1:3900. Narration was synthesized using fallback kokoro 0.9.4 (hexgrad/Kokoro-82M, voice am_michael) with prosody: 'raw'.",
+      "impact": "Delivers the fallback voice model instead of the higher-expressivity host-default VoxCPM2 engine, and triggers the AGENTS.md requirement to surface a user-facing fallback notice.",
+      "recommendation": "Surface the fallback notice explicitly to the user; if higher vocal naturalness/prosody is desired, restore VoiceStudio on 127.0.0.1:3900 and re-synthesize before final publish.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-027",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-06",
+          "dimension": "A9",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 38.92,
+      "time_end_seconds": 166.9,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "SFX timings use hardcoded offsets rather than words.json, missing spoken cue words by 0.79-2.97 s: s3 rating pips 38.92 s vs 'Five' 40.63 s (-1.71 s); s5 pips 78.45 s vs 'Four' 76.55 s (+1.90 s); s7 pips 113.40 s vs 'Three' 112.04 s (+1.36 s); s8 tick 129.10 s vs 'One' 128.10 s (+1.00 s); s9 tick 139.18 s vs 'Second,' 139.97 s (-0.79 s); s9 tick 145.18 s vs 'Third,' 148.15 s (-2.97 s). All 49 events (36 ticks, 9 pops, 3 stamps, 1 spark) are numpy-synthesized rather than real recorded Foley; spark at 164.70 s hits -19.79 dBFS RMS / -9.45 dBFS peak in the quiet tail.",
+      "impact": "High risk of audible cues landing out of sync with spoken ratings/points (subject to video-critic confirming visual timing), repetitive tick character, and slightly loud synthetic tail chime relative to active speech RMS (-16.9 dBFS).",
+      "recommendation": "Anchor SFX events to audio/words.json word timestamps (or verified animation cue export via from_hyperframes.py), verify spark tail level relative to speech/BGM, and evaluate real-sfx recorded micro-Foley to reduce tick repetition.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-028",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-07",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 44.5,
+      "time_end_seconds": 141.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "sinew_sound.py loops the 48.0 s menu-playful track using 1.5 s linear-triangular crossfades (c1=tri:c2=tri). Measured 1 s RMS dips ~5.5 dB identically at all three loop seams (46.5 s, 93.0 s, 139.5 s: -49.5 -> -54.5 -> -49.0 dB post-amix).",
+      "impact": "Linear triangular crossfades on uncorrelated stereo material (r=0.031) cause a predictable energy hole every 46.5 s, creating noticeable rhythmic continuity dips.",
+      "recommendation": "Switch acrossfade curves to equal-power (c1=qsin:c2=qsin) in sinew_sound.py or choose a longer BGM bed (>=168 s) from assets/audio/bgm/ to eliminate repeated loop seams.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-029",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-08",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Single-pass loudnorm=I=-16:TP=-1.5:LRA=11 applies +19.9 dB gain lift after amix's 1/3 scaling (-36.9 -> -17.0 LUFS), yields LRA 2.9 LU, and lands at -1.4 dBTP (0.1 dB above loudnorm's -1.5 dBTP ceiling, with every scene peaking -1.41 to -1.48 dBFS). Note Earshot reports -13.9 LUFS (+3.1 LU difference from FFmpeg mono ebur128 -17.0 LUFS due to dual-mono BS.1770 metering).",
+      "impact": "Minor true-peak overshoot (risking tiny inter-sample overs on lossy transcoding) and compressed dynamic range; single-pass loudnorm can also subtly pump quiet tails and inter-scene BGM gaps (raising Earshot noise_floor_dbfs to -33.6 dBFS).",
+      "recommendation": "Use two-pass loudnorm (or linear=true with verified measured_* params) at TP=-1.5 or -2.0 dBTP after fixing amix stereo 48 kHz routing (F-AUD-03) and lowering BGM (F-AUD-01), preventing unneeded +19.9 dB post-amix amplification.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-030",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-07",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 47.025,
+      "time_end_seconds": 147.835,
+      "scene_ids": [],
+      "section_ids": [
+        "s4",
+        "s7",
+        "s9"
+      ],
+      "beat_ids": [
+        "rank-2-lying",
+        "rank-5-cgbp",
+        "upgrades"
+      ],
+      "observation": "Three claims step beyond the supplied research/dossier.json: (a) s4 specifies 'angled slightly behind your head', which is absent from the brandao-2020 dossier summary; (b) s7 bundles 'close-grip pressing and diamond push-ups' as 'heavy pressing' for 6-10 reps, whereas brandao-2020 tested standard barbell bench press and dossier has no source for diamond push-ups; (c) s9 says 'studies show combining [overhead + press or pushdown] builds all three heads best', though dossier holds only one combination trial (brandao-2020: lying extension + bench press).",
+      "impact": "Individually minor extrapolations, collectively they blur what the cited papers directly tested versus general coaching advice (unsupported/extrapolated relative to dossier, not asserted false).",
+      "recommendation": "Qualify each accurately or add sources via technical-researcher: in s7 clarify close-grip bench vs bodyweight diamond push-ups (and note Brandao tested bench press); in s9 say 'one ten-week trial showed pairing extensions with pressing balanced all three heads \u2014 biomechanics suggests the same pairing works with overhead moves and pushdowns'; verify 'angled behind your head' in research if keeping it as a trial-linked claim.",
+      "likely_owner": "technical-researcher",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-031",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-08",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 59.885,
+      "time_end_seconds": 151.525,
+      "scene_ids": [],
+      "section_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s9"
+      ],
+      "beat_ids": [
+        "rank-2-lying",
+        "rank-3-dips",
+        "rank-4-pushdown",
+        "rank-5-cgbp",
+        "upgrades"
+      ],
+      "observation": "Three clarity gaps reduce instructional precision: (a) s9 Upgrade 1 says 'lock your upper arms in place' without scoping it to isolation exercises (upper arms must move on dips and close-grip pressing); (b) s4 and s5 call 3x8-12 hypertrophy prescriptions 'strength-maxing' without explanation; (c) rep-range shifts (8-12 in s3-s5, 10-15 in s6, 6-10 in s7) and Upgrade 3 ('within 1-2 reps of failure') omit the Schoenfeld 2017 causal rule explaining why load/rep ranges flex when taken near failure.",
+      "impact": "Beginners can misapply the shoulder-lock cue to compound presses/dips, mistake a 4/5 growth tier for a max-strength tier, and miss the link explaining why lighter overhead extensions still drove superior growth.",
+      "recommendation": "Change Upgrade 1 to 'On extensions, pushdowns, and kickbacks, lock your upper arms in place...'; add a brief clause to Upgrade 3 ('heavy or lighter reps grow similarly when pushed within 1-2 reps of failure'); and consider renaming 'strength-maxing' to a growth-clear label like 'Heavy Hitter' or 'Beast' if 4/5 is a hypertrophy tier.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-032",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-09",
+          "dimension": "N7",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.525,
+      "time_end_seconds": 151.525,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s9"
+      ],
+      "beat_ids": [
+        "rank-1-overhead",
+        "upgrades"
+      ],
+      "observation": "s3 packs 53 words and 11 numeric/ordinal tokens into 20.95s (rank, trial length, two percentages, 5/5 score, set range, rep range, frequency) immediately after s2 anatomy. s9 packs three unrelated coaching/programming upgrades (9 numeric/ordinal tokens) into 17.85s (~5-6s each) with no concrete example.",
+      "impact": "Concentrates high numeric and conceptual load into the two most important teaching beats, forcing listeners to juggle study stats, ratings, and prescriptions simultaneously without reinforcement.",
+      "recommendation": "Establish a baseline sentence once ('unless noted, aim for 3 sets twice a week') so exercise cards stay lighter, and split or trim s3's numbers (e.g., focus on the ~29% vs ~20% long-head gap and hold extra stats for the visual). In s9, add one 3-5s beat of space per rule or cut Upgrade 2's redundancy with s10.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-033",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-10",
+          "dimension": "N8",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.525,
+      "time_end_seconds": 117.55,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "beat_ids": [
+        "rank-1-overhead",
+        "rank-2-lying",
+        "rank-3-dips",
+        "rank-4-pushdown",
+        "rank-5-cgbp"
+      ],
+      "observation": "Descending straight from #1 (5/5 Epic) at 25.5s down to #6 (1/5 Okayish) reveals the winner immediately and uses an identical structural cadence for five straight scenes. Tied scores (#2/#3 at 4/5; #4/#5 at 3/5) are numbered ordinally without stating why the higher rank edges the tie.",
+      "impact": "Reduces curiosity momentum through the middle minute (s4-s7) and leaves viewers wondering whether #2 vs #3 or #4 vs #5 is meaningfully different.",
+      "recommendation": "Either order upward to build to the #1 reveal (1/5 -> 5/5) or, if keeping #1 first for quick value, add a mid-video re-hook before s6 ('So where does the gym's favorite pushdown land?') and one clause explaining ties ('tied at 4/5 \u2014 lying extensions edge dips for direct long-head stretch').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-034",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "V-012",
+          "dimension": "V12",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "renders/landscape/final.mp4 (2026-12-20 04:14:59) has an mtime 2m14s earlier than src/index.html (2026-12-20 04:17:13), even though sampled UI cards, badges, and wrong exercise slots visibly match src/index.html.",
+      "impact": "Prevents certifying render freshness as current without confirming post-render edits.",
+      "recommendation": "Re-render final.mp4 cleanly after visual fixes so source and deliverable timestamps align.",
+      "likely_owner": "video-assembler",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-035",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-09",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 164.625,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Whisper small.en ASR in audio/words.json diverges slightly from src/narration.json in 6 spots (s1 'exercise as', s2 'head' and 'shoulder to', s3 'pushstones' for 'pushdowns', s8 'stretch bottom half', s10 'which moves starts'), though sampled read_file transcripts for s1/s2/s10 matched the script text.",
+      "impact": "Low risk unless a human listener confirms 'pushstones' or missing plurals are actually audible in s3/s8.",
+      "recommendation": "Have a human listener spot-check s3 ('pushdowns' around 35-38 s) and s8 ('stretched bottom half', 'okay-ish'); if Kokoro misarticulates 'pushdowns', add a phonetic respelling.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "low",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-036",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "F-AUD-10",
+          "dimension": "A7",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Selected bed 'menu-playful' by Sunsai is licensed CC BY 4.0 (assets/audio/bgm/catalog.json), which requires attribution in published outputs.",
+      "impact": "Licensing compliance risk if credits are omitted from YouTube description or publishing metadata.",
+      "recommendation": "Confirm 'Menu Background Music' by Sunsai (CC BY 4.0, Freesound #415805) is credited in the publishing description via fitness-publish.",
+      "likely_owner": "QA",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-037",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-11",
+          "dimension": "N12",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 6.625,
+      "time_end_seconds": 164.625,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s5",
+        "s8",
+        "s10"
+      ],
+      "beat_ids": [
+        "anatomy",
+        "rank-3-dips",
+        "rank-6-kickback",
+        "plan"
+      ],
+      "observation": "Localized consistency and precision polish items: (a) s10 says 'add dips or pushdowns for the outer heads', drifting from s5 ('all three heads') and omitting close-grip press (s7); (b) s2 says 'crosses your shoulder too' without naming both joints (elbow and shoulder); (c) s8 says 'swap it for cables' without explaining cables keep tension at the bottom or which cable move is meant; (d) dossier's general-education/not-medical-advice boundary is never spoken (visual footer only); (e) src/narration.json bakes phonetic spellings ('strength-maxing', 'okay-ish') into script text while VTT uses 'strengthmaxxing'/'okayish', and research.json metadata lists max 165s vs brief.json 175s and final.mp4 168.0s.",
+      "impact": "Minor friction and cross-file drift; does not block comprehension but weakens editorial tightness.",
+      "recommendation": "Update s10 to 'add dips, pushdowns, or close-grip presses for heavy loading and the outer heads'; tighten s2 ('crosses both your elbow and your shoulder') and s8 ('swap for cables, which pull horizontally for bottom-end tension'); optionally add a quick spoken boundary ('general training info \u2014 adjust if your elbows complain'); keep display text clean in narration.json and place respellings in a phonetic map; sync research.json target_duration_sec.max to brief.json.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Cohesive Sinew color palette and font system across all 10 scenes.",
+      "evidence": "Warm cream (#F6F3EC), cobalt (#2F56E0), coral (#F2553D), emerald (#12A36E), marigold (#FFB224), and Outfit/Inter/JetBrains Mono remain consistent from s1 through the s10 Sinew lockup.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Lower-lane caption pill stays completely clear of the cards and character across the whole film.",
+      "evidence": "The dark navy lower floor strip cleanly isolates the high-contrast white/gold word-highlighted captions with zero overlap against ttr-card or Tibi (when at full opacity).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "s3 trial comparison bar chart encodes accurate visual proportions and clear typographic hierarchy.",
+      "evidence": "In s3_mid_t036.00.jpg, bar widths 95% vs 65% (ratio 1.462) faithfully match +28.5% vs +19.6% (ratio 1.454).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Delivered integrated loudness matches project.json's -16 \u00b1 2 LUFS target with zero clipping and clean signal integrity.",
+      "evidence": "ffmpeg ebur128: -17.0 LUFS, TP -1.4 dBFS; astats/earshot: 0 clipped samples, DC offset -0.000026, flat factor 0.0.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Per-scene narration levels and splice boundaries are highly consistent across all 10 scenes.",
+      "evidence": "Raw scene gated RMS spans only 0.82 dB (-25.45 to -24.63 dBFS); delivered s2-s10 RMS spans only 0.41 dB (-16.71 to -17.12 dBFS); first and last 5 ms peak -240.0 dBFS on every clip.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Container stream duration, sample rate label, fade-out, and absence of unintended dropouts are clean.",
+      "evidence": "AAC 48 kHz 191.8 kbps duration 168.000000 s matches H.264 video 168.000000 s; no silence >=0.35 s at -45 dB; smooth 2.0 s fade-out 166.0-168.0 s (-26.37 to -47.56 dBFS).",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Plain-English biomechanics explanation without jargon bloat",
+      "evidence": "Explains the long head crossing the shoulder and why arm angle dictates stretch using everyday language ('upper arm bone', 'arms down at your sides', 'overhead') while omitting unnecessary Latin terminology.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Memorable gravity-vector explanation on kickbacks with a practical alternative",
+      "evidence": "'Gravity pulls straight down, so the stretched bottom half has almost zero tension \u2014 and heavier weights break form fast' gives listeners a clear physical reason rather than an arbitrary low score, then offers 'light burnout' or cables.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Respects key dossier guardrails by avoiding raw EMG % and acknowledging pushdowns work",
+      "evidence": "Explicitly credits cable pushdowns with 'rock-solid stability and smooth tension' and '+14%' whole-triceps growth instead of calling them useless, and cites zero raw EMG activation percentages across the whole script.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "detail": "Audio review is partial (35/100 weight assessed); read_file AudioOptions provided ASR transcripts rather than human-equivalent perceptual monitor listening.",
+      "impact": "Purely perceptual dimensions (timbre, naturalness, prosody, masking under speech) remain unverified until a live listening pass."
+    },
+    {
+      "domain": "video",
+      "issue_type": "stale_target",
+      "severity": "warning",
+      "detail": "video-review noted render_freshness='stale' (source modified after final.mp4).",
+      "impact": "Re-render required before verifying current source state."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/video-review.json",
+        "notes": "Schema-validated independent video-critic subagent report."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "partial",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/audio-review.json",
+        "notes": "Schema-validated independent audio-critic subagent report."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/media-review/narration-review.json",
+        "notes": "Schema-validated independent narration-critic subagent report."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/series-gym-101/triceps-training-ranked/renders/landscape/final.mp4",
+      "/tmp/gym101-critic/triceps-training-ranked/contact-sheet.jpg",
+      "/tmp/gym101-critic/triceps-training-ranked/metrics.json",
+      "projects/fitness/series-gym-101/triceps-training-ranked/src/narration.json",
+      "projects/fitness/series-gym-101/triceps-training-ranked/audio/timeline.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Three independent first-pass specialist subagent waves (video-critic, audio-critic, narration-critic) validated against JSON Schemas and reconciled without averaging domain scores."
+  },
+  "not_assessed": [
+    "A11: Frame-accurate audio-to-visual synchronization (video frames were not inspected).",
+    "A1: Perceptual speech intelligibility, consonant clarity, sibilance, breath noise, and perceived masking.",
+    "A2: Audible pronunciation execution, stress placement, and phoneme correctness (Whisper small.en mismatches logged as unverified ASR clues only).",
+    "A3: Voice naturalness, synthetic/robotic artifacts, phoneme joins, and timbre consistency across clips.",
+    "A4: Vocal expression, prosody, intonation, emphasis, and emotional engagement.",
+    "A7: Musical suitability, genre/emotional fit, and subjective loop fatigue of menu-playful.",
+    "A9: Audible timbre, realism, and perceived pleasantness of the 49 numpy-synthesized SFX.",
+    "Direct human/ear audition of final.mp4 audio track (spoken wording corroborated via Whisper small.en raw ASR and aligned VTT; audible delivery, pronunciation, speaking rate, breath/pause execution, music, SFX, and mix belong to audio-critic).",
+    "Direct perceptual listening of final.mp4 or stems (read_file with AudioOptions returned automated transcript text for s1.wav, s2.wav, s10.wav, NOT acoustic waveform perception; final_mix_listened=false).",
+    "Direct read_file transcript sampling of s3.wav through s9.wav (only s1, s2, s10 were read via read_file; all 10 scenes were analyzed via metrics.json, words.json, timeline.json, and signal measurements).",
+    "Independent external PubMed/OpenStax full-text verification beyond the supplied project research/dossier.json and research.json records.",
+    "Narration script quality, hook wording, teaching clarity, logical progression, and factual accuracy of scientific citations (owned by narration-critic and research gate).",
+    "Perceptual codec/AAC artifacts, mono-sum phaseiness/hollowness, and single-pass loudnorm pumping.",
+    "Predicted audience retention, click-through rate, or platform algorithm performance.",
+    "Sub-frame / 30fps contiguous motion smoothness between sampled scene-start and scene-mid stills (no new video frames were extracted).",
+    "Visual execution, camera, animation, typography, anatomy rendering, on-screen text legibility, and visual dwell time (belong to video-critic).",
+    "Voice quality, pronunciation, BGM level/selection, SFX placement, mixing, loudness, and A/V sync (owned by audio-critic)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P0",
+      "action": "Author or integrate a dedicated lying triceps extension / skull-crusher exercise clip (ideally in 3D per brief.json) with elbow-pivot motion angled slightly behind the head and triceps long-head highlight.",
+      "owner": "visual-director / fitness-animation",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-001 (video critical)."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002"
+      ],
+      "priority": "P0",
+      "action": "Replace 'overhead-press' with an actual cable triceps pushdown station (cable stack, rope/bar attachment, elbows pinned at sides, elbow extension downward).",
+      "owner": "visual-director / fitness-animation",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-002 (video critical)."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-003"
+      ],
+      "priority": "P0",
+      "action": "Replace the reused push-up with a bent-over dumbbell kickback animation overlaid with a vertical gravity arrow and zero-torque/low-tension bottom arc.",
+      "owner": "visual-director / fitness-animation",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-003 (video critical)."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-004"
+      ],
+      "priority": "P0",
+      "action": "Reframe horizontal floor-exercise stations to keep the full body, hands, and head comfortably inside safe margins (scale down or shift stage x left / use a 3/4 camera angle).",
+      "owner": "visual-director / fitness-animation",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-004 (video critical)."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "Rebuild on the approved Direction A (3D Three.js corridor with borderless canvas typography per MGL-012), or formally amend brief.json and strip nested card borders and placeholder wall shapes.",
+      "owner": "creative-director / visual-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-005 (video major)."
+    },
+    {
+      "order": 6,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P1",
+      "action": "Introduce motivated shot variation: corridor dolly moves between stations, tight shoulder/elbow close-ups in s2 and s9, side-by-side comparison framing in s3, and wide finale pullback in s10.",
+      "owner": "visual-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-006 (video major)."
+    },
+    {
+      "order": 7,
+      "finding_ids": [
+        "MC-007"
+      ],
+      "priority": "P1",
+      "action": "Use a dedicated triceps anatomy cutaway/callouts comparing arm-down vs overhead long-head stretch in s2, and animate each of the three form upgrades visually in s9 (shoulder-lock arc, split overhead+pushdown pairing, effort gauge).",
+      "owner": "visual-director / fitness-anatomy",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-007 (video major)."
+    },
+    {
+      "order": 8,
+      "finding_ids": [
+        "MC-008"
+      ],
+      "priority": "P1",
+      "action": "Move stage callout badges to a non-overlapping lane (e.g., upper-right open corner or below stage rail), lower dip station camera scale/y offset, add vertical padding above the s10 footer lockup, and hide #art cleanly (opacity 0) at s10.",
+      "owner": "visual-director / layout-author",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-008 (video major)."
+    },
+    {
+      "order": 9,
+      "finding_ids": [
+        "MC-009"
+      ],
+      "priority": "P1",
+      "action": "Give each scene distinct staging and ensure zero duplicate exercise clips across unrelated segments.",
+      "owner": "creative-director / visual-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-009 (video major)."
+    },
+    {
+      "order": 10,
+      "finding_ids": [
+        "MC-010"
+      ],
+      "priority": "P1",
+      "action": "Move to 3D Tibi per brief.json or fix 2D muscle layer ordering, posterior triceps placement, and lat/deltoid skinning on overhead-press and dip rigs.",
+      "owner": "fitness-anatomy / fitness-animation",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-010 (video major)."
+    },
+    {
+      "order": 11,
+      "finding_ids": [
+        "MC-022"
+      ],
+      "priority": "P2",
+      "action": "Raise text sizes to >=19px at 720p (or drop low-priority clutter), darken emerald/coral/disclaimer text to >=4.5:1, add metric/baseline label to the s3 bar chart, align tier naming ('Strength-maxing' or simplify), and plain-language '21 lifters'/'43 lifters'.",
+      "owner": "motion-graphics-designer / caption-designer",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-022 (video moderate)."
+    },
+    {
+      "order": 12,
+      "finding_ids": [
+        "MC-023"
+      ],
+      "priority": "P2",
+      "action": "Switch caption entrance from slow opacity fade to crisp instant/cut or rapid <=0.08s snap, and lengthen short single-word cue display times where practical.",
+      "owner": "caption-designer",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-023 (video moderate)."
+    },
+    {
+      "order": 13,
+      "finding_ids": [
+        "MC-024"
+      ],
+      "priority": "P2",
+      "action": "Remove or reposition background wall mirrors to the open right stage only.",
+      "owner": "visual-director / asset-author",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-024 (video moderate)."
+    },
+    {
+      "order": 14,
+      "finding_ids": [
+        "MC-025"
+      ],
+      "priority": "P2",
+      "action": "Trim leading/trailing silence on synthesized clips (leaving ~40-60 ms safety padding) before concatenating with pause_sec=0.55 s so actual inter-scene gaps match the brief; confirm internal gaps in s4/s6/s7 by listening.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-025 (audio moderate)."
+    },
+    {
+      "order": 15,
+      "finding_ids": [
+        "MC-026"
+      ],
+      "priority": "P2",
+      "action": "Surface the fallback notice explicitly to the user; if higher vocal naturalness/prosody is desired, restore VoiceStudio on 127.0.0.1:3900 and re-synthesize before final publish.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-026 (audio moderate)."
+    },
+    {
+      "order": 16,
+      "finding_ids": [
+        "MC-027"
+      ],
+      "priority": "P2",
+      "action": "Anchor SFX events to audio/words.json word timestamps (or verified animation cue export via from_hyperframes.py), verify spark tail level relative to speech/BGM, and evaluate real-sfx recorded micro-Foley to reduce tick repetition.",
+      "owner": "real-sfx",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-027 (audio moderate)."
+    }
+  ]
+}

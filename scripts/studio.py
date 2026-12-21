@@ -1700,7 +1700,7 @@ def build_plan(pdir: Path, quality: Optional[str], only: Optional[List[str]]) ->
         idx = 1
         if project["audio"]["narration"]:
             inputs += ["-i", "audio/narration-full.wav"]
-            filters.append(f"[{idx}:a]volume=1.0[a{idx}]")
+            filters.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[a{idx}]")
             labels.append(f"[a{idx}]")
             idx += 1
         music = project["audio"]["music"]
@@ -1708,17 +1708,17 @@ def build_plan(pdir: Path, quality: Optional[str], only: Optional[List[str]]) ->
             inputs += ["-stream_loop", "-1", "-i", music["file"]]  # a bed shorter than the film loops; -t below trims it
             fade = music.get("fade_out_sec", 1.5)
             start = max(0.0, project["duration_sec"] - fade)
-            filters.append(f"[{idx}:a]volume=0.6,afade=t=out:st={start:g}:d={fade:g}[a{idx}]")
+            filters.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.6,afade=t=out:st={start:g}:d={fade:g}[a{idx}]")
             labels.append(f"[a{idx}]")
             idx += 1
         if project["audio"]["sfx"]:
             inputs += ["-i", "audio/sfx-track.wav"]
-            filters.append(f"[{idx}:a]volume=0.85[a{idx}]")
+            filters.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[a{idx}]")
             labels.append(f"[a{idx}]")
             idx += 1
         final = f"renders/{fid}/final.mp4"
         if labels:
-            mix = ";".join(filters) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:duration=longest:dropout_transition=2"
+            mix = ";".join(filters) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:duration=longest:dropout_transition=2:normalize=0"
             if target is not None:
                 mix += f",loudnorm=I={target:g}:TP=-1.5:LRA=11,aresample=48000[aout]"  # loudnorm upsamples to 192 kHz; deliver 48 kHz
             else:

@@ -1,0 +1,1500 @@
+{
+  "critic": "media-critic",
+  "status": "partial",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/series-gym-101/biceps-curls-rated",
+    "title": "Biceps Curls, Rated",
+    "duration_seconds": 150.0,
+    "platform": "instagram-reels",
+    "video_type": "mid",
+    "render_freshness": "current",
+    "version_or_fingerprint": "df65692c87ff4ca808d888a1166e103771c927946fe48924bb0ad3a77390eb41"
+  },
+  "verdict": {
+    "overall_status": "fail_critical_issue",
+    "release_recommendation": "hold",
+    "confidence": "medium",
+    "summary": "Separate domain scores for biceps-curls-rated \u2014 Video: 40.2/100 (fail_critical_issue), Audio: 52.9/100 partial (59% weight, fail_critical_issue), Narration: 58.6/100 (usable_with_revisions). Verdict: fail_critical_issue (hold).",
+    "rationale": [
+      "Video: 40.2/100 (fail_critical_issue, 2 critical failure(s)).",
+      "Audio: 52.9/100 over 59/100 objective weight (partial; 1 critical failure(s)).",
+      "Narration: 58.6/100 (usable_with_revisions, 0 critical failure(s))."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 40.2,
+      "weighted_0_to_10": 4.02,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "fail_critical_issue",
+      "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json",
+      "findings_count": 13,
+      "critical_failure_count": 2,
+      "summary": "Biceps Curls, Rated ships a technically clean, current, glitch-free 720x1280 2D portrait render with cohesive Sinew Lab styling, readable captions, and a solid incline dumbbell curl pose. However, it receives a FAIL / critical issue status (40.2/100) because 7 of 10 exercise stations recycle the exact same standing dumbbell-curl animation beside disconnected flat props\u2014including dashed cable lines terminating in Tibi's thigh/glute (s8, s9), an untouched preacher pad (s7), a floating slanted plank (s10), and no thigh brace (s11)\u2014while Station 10 (s12) clips Tibi's head behind the top card and shows a rear-view wide-grip pull-up instead of supinated biceps flexion. Major secondary issues include the leaked 'Re-hook:' meta label on Station 03, absence of the brief's moving camera tour/elbow close-ups, heavy template repetition across 110+ seconds, 42 sub-floor tiny-text warnings, and ambiguous unbroken shading across rows 04\u201306 in the s13 summary matrix.",
+      "not_assessed": [
+        "Audio quality, voice intelligibility, pronunciation, loudness, background music, SFX, and A/V sync feel (owned by audio-critic).",
+        "Spoken narration quality, logical progression, scientific accuracy of ratings/trials, and teaching clarity (owned by narration-critic and human fitness gate).",
+        "Continuous 30 fps real-time scrubbing of all 4,500 frames (fine easing curves, micro-jitter, and sub-second pops between sampled stills were not directly played back).",
+        "Live Instagram Reels in-app UI overlays (safe-area checks use project CSS preset constants: top 128px, right 72px, bottom 300px, left 43px).",
+        "Landscape or square exports (deliverable is portrait-only 720x1280)."
+      ]
+    },
+    "audio": {
+      "status": "partial",
+      "weighted_0_to_100": 52.9,
+      "weighted_0_to_10": 5.3,
+      "confidence": "medium",
+      "applicable_weight": 59,
+      "overall_status": "fail_critical_issue",
+      "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json",
+      "findings_count": 11,
+      "critical_failure_count": 1,
+      "summary": "Partial audio review (52.9/100 across 59/100 objectively verifiable weight; 4 perceptual dimensions totaling 41/100 marked not_assessed) \u2014 OVERALL STATUS: fail_critical_issue. Despite hitting -16.4 LUFS / -1.5 dBTP with zero clipping, clean SFX restraint (no whooshes), and accurate anatomy terms, the film fails release due to a critical pronunciation error in s3 (14.8\u201316.6 s) where '1-to-5 scores' is spoken as 'one to negative five scores' (dual-confirmed by Whisper and read_file audio ingestion), inverting the rubric. Additional major issues include 'EZ-bar' spoken as 'Es-Bar' (s4, dual-confirmed), raw 'incline/preacher' likely spoken with literal 'slash' (s13, Whisper ASR), and a ~6-second BGM dead-air loop hole (115.0\u2013121.0 s, down to -69.85 dBFS) right inside climax evidence scene s13. Moderate issues include zero sidechain ducking with 10.9 dB per-scene BGM-to-voice swings (-10.6 dB in s3), 3.88 dB narration RMS spread from peak-only clip normalization, stereo-to-mono BGM collapse in studio.py amix, synthesized rather than recorded SFX with inconsistent tick counts, a 0.54 s audio lag on s13's matrix row ticks, and doubled ~1.0 s inter-scene silences from un-trimmed TTS padding.",
+      "not_assessed": [
+        "A1 Speech intelligibility and articulation (14% weight): human-equivalent listening for consonant crispness, sibilance, breath noise, mouth clicks, and subtle midrange masking under BGM was unavailable.",
+        "A3 Voice naturalness, consistency and artifact control (10% weight): human-equivalent listening for robotic timbre, phoneme joins, breath clipping, clicks, and timbre shifts between 2026-12-06 and 2026-12-07 TTS batches was unavailable.",
+        "A4 Vocal expression, prosody and emphasis (10% weight): intonation, word stress, conversational warmth, emotional restraint, and monotony cannot be judged reliably without perceptual listening.",
+        "A7 Music suitability and emotional fit (7% weight): musicality of the loop seam, tonal match to educational fitness evidence beats, and repetition fatigue require human listening.",
+        "Ultra-high-frequency AAC artifacts above 12 kHz, calibrated phone/headphone speaker translation, and perceptual stereo width of the un-collapsed stereo bgm.wav stem.",
+        "Visual-frame-by-visual-frame inspection of renders/portrait/final.mp4 (sync checks used src/index.html, audio/timeline.json, and audio/generate_sfx.py only; visual craft belongs to video-critic).",
+        "Narrative teaching quality, factual accuracy, script wording choices, and cognitive pacing (belong to narration-critic)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 58.6,
+      "weighted_0_to_10": 5.86,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json",
+      "findings_count": 11,
+      "critical_failure_count": 0,
+      "summary": "Biceps Curls, Rated delivers an unusually honest, myth-free, hype-free 150s explainer (58.6/100, usable with revisions; medium confidence pending audio listening and human scientific sign-off). Its hook-to-callback arc, plain-language anatomy, zero do_not_claim violations, and actionable progression takeaway work well. Three major defects hold it back: (1) Station 5 (Preacher curl) is omitted from spoken definition and scoring despite s2 promising ten scored setups and s7/s8 comparing against it; (2) the central 1-to-5 Growth-case scale lacks spoken criteria and differentiators (why Standing DB is the sole 5/5 while Spider and Concentration score 3), and drops the supination cue on s3; and (3) TTS-hostile tokens ('1-to-5', 'EZ-bar', 'incline/preacher') produce corrupted raw Whisper ASR readings ('one to negative five', 'Es-Bar', 'incline slash preacher') requiring clean spoken text and acoustic verification by audio-critic. Moderate fixes include adding Attarieh 2025's population ('15 young men') and 'matched resistance profile' qualifier (s8), 'small-to-moderate' magnitude (s7), resolving s5's dangling grip question, identifying Bayesian as a cable pulley curl up front (s8), fixing beginner shorthand ('EZ-bar', 'elbows quiet'), and merging the redundant double ending (s14-s15) to free space for Standing DB and Preacher curl beats.",
+      "not_assessed": [
+        "Direct human listening to rendered audio (spoken_content_verified=false); Whisper small.en ASR discrepancies in s3 ('negative five'), s4 ('Es-Bar'), s11/s12 ('Grow'), and s13 ('slash') require audio-critic confirmation.",
+        "Vocal quality, prosody, articulation, audible pronunciation, physical speaking rate, breaths, pause execution, SFX, music mix, and loudness (owned by audio-critic).",
+        "Visual execution of Station 5 Preacher curl, on-screen source lines, graphics/labels, animations, camera, captions placement, and >=2s end-card disclaimer (owned by video-critic).",
+        "Independent external verification of cited academic papers (PubMed / Europe PMC / OpenStax); comparison relied on supplied research/dossier.json, which is marked verdict='draft' pending human scientific-accuracy sign-off.",
+        "Predicted retention, views, saves, shares, or platform algorithm performance."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-1",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 25.4,
+      "time_end_seconds": 101.08,
+      "scene_ids": [
+        "first-options",
+        "incline-preacher",
+        "cable-options"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Seven of the ten exercise stations (02 Barbell/EZ-bar, 03 Hammer curl, 05 Preacher curl vs Incline, 06 Bayesian cable curl, 07 Standing cable curl, 08 Spider curl, 09 Concentration curl) reuse the identical standing side-profile dumbbell-curl clip beside disconnected static SVG props. In s8 (69.72s) and s9 (79.15s) the dashed cable line connects the low pulley to Tibi's thigh/glute while she holds a dumbbell in front of her body; in s7 (58.03s) she curls beside an unused preacher pad; in s10 (87.71s) she stands upright beside a floating diagonal plank; and in s11 (96.75s) no bench or thigh brace exists.",
+      "impact": "Actively misrepresents exercise setup, grip, line of pull, and equipment contact across 70% of the featured variations\u2014violating the brief's core requirement that each movement has a clear, sound-off readable demonstration.",
+      "recommendation": "Author dedicated 2D or 3D exercise poses/animations in src/studio/kits/fitness/ for each distinct setup (barbell/EZ-bar, neutral-grip hammer, preacher seated pad contact, Bayesian arm-behind-body cable held in hand, standing cable facing pulley, chest-supported spider bench, seated thigh-braced concentration curl), or explicitly reduce the tour to the movements supported by verified rig animations. Never attach floating dashed cables to the pelvis/legs or leave props disconnected from the character.",
+      "likely_owner": "visual-director / fitness-animation (src/studio/kits/fitness/)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-2",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 101.08,
+      "time_end_seconds": 110.38,
+      "scene_ids": [
+        "cable-options"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Station 10 (Supinated chin-up) uses a rear-view pull-up animation whose pull-up bar floats above the blue chair rail in the header area with no uprights. At peak pull (105.47s) Tibi's entire head and flame are occluded behind the Station 10 card; at bottom hang (101.42s) angular deltoid/lat wing flaps show abrupt seams; and the rear view highlights lats/traps/rhomboids like a wide-grip pronated pull-up instead of showing supinated palms facing the lifter and elbow-flexor focus.",
+      "impact": "The key visual subject (head, grip, arms) is clipped/obscured at peak repetition and visually depicts the wrong grip/muscle emphasis for a biceps-curl comparison video.",
+      "recommendation": "Lower the chin-up bar and rig inside the stage band (below y=440) with vertical uprights anchored to the floor, use a front/three-quarter supinated-grip chin-up showing biceps engagement, fix the shoulder/lat wing seam geometry at bottom hang, and ensure headroom clears the card at peak pull.",
+      "likely_owner": "fitness-animation / fitness-anatomy (src/studio/kits/fitness/)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-CRIT-1",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 14.78,
+      "time_end_seconds": 16.56,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s3 (rating rubric definition), src/narration.json 'Two separate 1-to-5 scores' is spoken as 'Two separate one to negative five scores' \u2014 independently confirmed by Whisper small.en raw ASR ({'text':'negative','start':1,'end':1.5}) and read_file audio inspection on both test_s3.wav and c02.wav.",
+      "impact": "Directly inverts the meaning of the film's core 1\u20135 rating scale right when the viewer is first taught how to read the scores.",
+      "recommendation": "Respell '1-to-5' as 'one to five' (no hyphens) in src/narration.json (and check for similar hyphenated numeric ranges), re-synthesize only s3 via build-audio.py, re-verify with Whisper ASR + listening, rebuild captions/timeline, and remux.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-1",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 33.74,
+      "time_end_seconds": 43.68,
+      "scene_ids": [
+        "first-options"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The Station 03 (Hammer curl) card prints internal story-writing metadata directly to viewers: 'Re-hook: Does changing grip or shoulder angle change growth?' (visible at 34.09s and 38.46s).",
+      "impact": "Breaks fourth wall and damages credibility/polish by exposing draft script labels on screen.",
+      "recommendation": "Remove the 'Re-hook:' prefix so the card reads cleanly as a viewer-facing question ('Does changing grip or shoulder angle change growth?'). Add a lint check against internal labels ('Re-hook:', 'Hook:', 'CTA:', 'Beat:') in studio.py validate.",
+      "likely_owner": "story-writer / composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-2",
+          "dimension": "V4",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The film is 100% flat 2D SVG with one fixed camera distance and angle across 150s (ambient breathing only: scale 1.0\u20131.05x, y -6..+4px), never implementing direction-a's moving corridor tour, elbow push-ins, side-to-3/4 orbits, or summary pull-back.",
+      "impact": "Creates a 150s static stacked-dashboard feeling, prevents viewers from seeing elbow/grip/muscle anatomy up close (especially in s2), and fails the brief's stated motion language.",
+      "recommendation": "Consider migrating this multi-station tour to the 3D kit (tibi3d.js/scenes3d.js) or authoring true 2D camera tracking/close-ups: track horizontally between distinct stations, push in to ~1.7\u20132.2x on the working elbow during s2 anatomy and grip cues, and pull back smoothly for the summary.",
+      "likely_owner": "visual-director / composition author",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-3",
+          "dimension": "V6",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 110.38,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Identical stacked template (10-pill bar + white rounded card + blue divider + centered side-profile Tibi + dark navy floor + dark caption pill) repeats across s1\u2013s12 with minimal layout or shot variation\u201448 consecutive seconds (s7\u2013s11) reuse the same standing pose, framing, and card geometry.",
+      "impact": "Induces visual monotony and undermines viewer retention across a 2.5-minute mid-form reel.",
+      "recommendation": "Alternate shot layouts by narrative job: full-stage elbow close-up for anatomy (s2), split two-column visual comparison for the 12-week incline-vs-preacher trial (s7) and 10-week preacher-vs-Bayesian trial (s8), tighter stage framing with integrated lightweight labels instead of persistent boxed cards, and varied camera angles across stations.",
+      "likely_owner": "creative-director / visual-director",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-4",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 110.38,
+      "time_end_seconds": 126.08,
+      "scene_ids": [
+        "answer"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s13 (117.97s), the summary matrix shades rows 04 (Incline DB), 05 (Preacher), and 06 (Bayesian cable) in one unbroken green rectangle labeled 'shaded = tested pairs', visually blurring which two separate pairs were tested (04 vs 05 in a 12-week trial; 05 vs 06 in a 10-week trial). Also, neither trial displays an author/year source citation anywhere on-screen (s7, s8, s13).",
+      "impact": "Misrepresents the study structure (implying a single 3-way trial or 04 vs 06 test) and omits the on-screen source lines required by brief.json.",
+      "recommendation": "Replace the single green fill with two bracketed/labeled connectors ('12-wk: 04 vs 05' and '10-wk: 05 vs 06') and render compact on-screen source citations in s7, s8, and s13.",
+      "likely_owner": "information design / composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-5",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 1.5,
+      "time_end_seconds": 149.6,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "qa/frame-review/report.json flags 42 text_below_floor warnings under 18.7px (2.6% of 720px width): kickers (15px), tags (13px), meter labels (13px), note text (15\u201317px), matrix headers (12px), matrix numbers (14px), matrix exercise rows (17px), end-card pillar subtext (14px), disclaimer (14px), and floating stage pills (13\u201314px). Visually confirmed small on 720x1280 portrait frames.",
+      "impact": "Reduces phone-screen legibility for Instagram Reels viewers, especially on dense cards like s13 matrix and s7/s8 trial notes.",
+      "recommendation": "Raise critical body/label/matrix text to >=19px (at 720px width) or pare back copy so fewer elements compete for space; replace verbose sentences inside cards with crisp scannable phrases and let narration carry the rest.",
+      "likely_owner": "composition author / design profile (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F1",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 115.0,
+      "time_end_seconds": 121.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "BGM drops into near-silence (-47.05 to -69.85 dBFS; effective -39.77 dB below narration) across 115.0\u2013121.0 s during s13, causing final.mp4 to cross below -45 dB at 117.16\u2013117.61 s (0.452 s). Source track guitar-synth-beat.wav (121.791 s) naturally fades to -48.1 to -67.0 dBFS after 116 s and opens softly at -31.5 dBFS (0\u20132 s), so tail-to-intro crossfading created a 6-second music hole.",
+      "impact": "Abruptly loses the continuous music bed during the climax evidence-synthesis scene, exposing dry inter-sentence gaps and producing an unintentional mid-film dropout.",
+      "recommendation": "Trim the source track's silent tail and soft intro (keep active groove ~6\u2013112 s, matched on beat/bar) before crossfade-looping to 150 s, and verify no 0.5 s window falls below -38 dBFS except the final 2 s fade-out.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F2",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 26.34,
+      "time_end_seconds": 26.96,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s4, 'EZ-bar curl' is spoken as 'Es-Bar Curl' \u2014 independently confirmed by Whisper small.en raw ASR ({'text':'Es-Bar','start':0.94,'end':1.56}) and read_file audio inspection on c02.wav and c03.wav.",
+      "impact": "Mispronounces a foundational gym equipment name ('E-Z bar'), reducing credibility and clarity for beginners learning equipment terminology.",
+      "recommendation": "Add phonetic respelling 'ee-zee bar' (or 'E Z bar') for TTS synthesis in s4 while keeping 'EZ-bar' for display captions, re-synthesize s4, and verify.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F3",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 118.23,
+      "time_end_seconds": 118.45,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "src/narration.json leaves raw punctuation 'incline/preacher' in s13; Whisper small.en raw ASR explicitly emits {'text':'slash','start':7.85,'end':8.07} (0.22 s). read_file normalized the transcript as 'incline/preacher'.",
+      "impact": "Likely speaks the literal punctuation word 'slash' aloud, sounding synthetic and distracting during the key evidence summary.",
+      "recommendation": "Replace 'incline/preacher' with 'incline and preacher' (or 'incline versus preacher') in src/narration.json, re-synthesize s13, and confirm via ASR + listening.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-01",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 52.426,
+      "time_end_seconds": 63.627,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "beat_ids": [
+        "anatomy",
+        "incline-preacher",
+        "cable-options"
+      ],
+      "observation": "s2 promises 'Ten curl setups, two scores: growth case and ease.' Across s3-s12 only nine exercises are defined and scored aloud. Station 5 (Preacher curl, listed as Growth 4 / Ease 4 in research.md and planned for s7 in storyboard.json) is never introduced, never described (e.g., upper arm braced on an angled pad), and never given spoken scores, even though both s7 and s8 use it as the trial comparator.",
+      "impact": "Breaks the spoken 10-for-10 contract and leaves eyes-off or sound-first listeners comparing incline and Bayesian curls against an undefined, unscored exercise.",
+      "recommendation": "Add a brief Preacher curl introduction and score sentence before the trial in s7 (e.g., 'Preacher curl: brace your upper arm on an angled pad. Growth four; ease four. Easy to standardize.'), then deliver the 12-week comparison. Re-synthesize s7 and confirm visual alignment.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-02",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 14.062,
+      "time_end_seconds": 24.902,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s10",
+        "s11"
+      ],
+      "beat_ids": [
+        "rubric",
+        "first-options",
+        "cable-options"
+      ],
+      "observation": "s3 omits the Growth-case scoring criteria from brief.json ('directness, controllable range, and progression potential') and never clarifies whether Growth means biceps-specific or total elbow-flexor growth. Standing dumbbell curl (s3) drops beatmap.json's 'turn your palm up' cue and stands as the sole 5/5 growth score without explaining why it edges out 4/4 Barbell/EZ-bar (s4) or 4/3 Incline (s6). Spider (s10, 'helps limit torso swing') and Concentration (s11, 'Easy to monitor') both praise control traits yet receive Growth 3 without a spoken reason (and research.md itself provides no growth-case rationale for Concentration curl's 3).",
+      "impact": "Without stated criteria or differentiators, the 5 vs 4 vs 3 ratings sound arbitrary, and giving only Standing DB curl a 5/5 creates an unexplained #1 pedestal that subtly undercuts the 'not a universal winner' conclusion.",
+      "recommendation": "State the criteria briefly in s3 ('Growth weighs direct tension, control, and load progression\u2014with a slight biceps lens\u2014while Ease weighs gear, setup, and learning curve'), restore the 'turn your palm up' cue for Standing DB curl, and add a 3-5 word growth rationale for scores departing from 4 (especially DB 5 vs Barbell 4, and Spider/Concentration 3; or confirm Concentration/Spider editorial scores with technical-researcher).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-03",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 14.782,
+      "time_end_seconds": 16.682,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s13"
+      ],
+      "beat_ids": [
+        "rubric",
+        "first-options",
+        "answer"
+      ],
+      "observation": "src/narration.json feeds punctuated/symbolic tokens directly into TTS without spoken respellings: '1-to-5' (s3), 'EZ-bar' (s4), and 'incline/preacher' (s13). Raw Whisper small.en ASR in audio/words.json transcribes these as 'one to negative five' (s3, 15.062-15.562s film-relative, 0.50s for 'negative'), 'Es-Bar' (s4, 26.342-26.962s), and 'incline slash preacher' (s13, 118.225-118.445s). Script-aligned captions/biceps-curls-rated.vtt mask these differences by printing the script tokens. Acoustic listening was not performed in this review.",
+      "impact": "If spoken as transcribed, 'one to negative five' materially corrupts the stated rating scale at the exact moment the rubric is defined, 'incline slash preacher' reads punctuation aloud, and 'Es-Bar' obscures a standard term for beginners.",
+      "recommendation": "Use clean spoken forms in src/narration.json ('one to five', 'E-Z bar' or 'easy bar', 'incline and preacher' or 'incline versus preacher') separately from display caption formatting, re-synthesize s3/s4/s13, and have audio-critic verify the current clips acoustically before finalizing.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "narration",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-6",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The hero stage band (y=440\u2013890) covers only ~35% of the 1280px portrait height (half of design-profile.json's 70% target), leaving wide empty beige flanks around Tibi and a ~390px dark navy floor slab at bottom (~290px blank space beneath the caption pill). Simultaneously, four faint empty white window rectangles from G.env.gym peek awkwardly behind card edges and beneath card bottoms across nearly every scene.",
+      "impact": "Makes the video read like a tiny mascot parked beneath a heavy dashboard card rather than a bold, mobile-first exercise demonstration; peeking window outlines look like stray placeholder cards.",
+      "recommendation": "Rebalance portrait proportions so Tibi and equipment occupy 55\u201365% of the frame, streamline top cards into leaner borderless typographic headers + compact meters (removing excess nested boxes/pills), drop or reposition G.env.gym light panels so they never peek behind cards, and lighten/integrate the floor slab so the lower zone feels cohesive with the warm paper palette while preserving IG Reels bottom safe space.",
+      "likely_owner": "composition author / fitness graphics kit (src/studio/kits/fitness/graphics.js)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-7",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 110.38,
+      "time_end_seconds": 150.0,
+      "scene_ids": [
+        "answer",
+        "s15"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s13 (117.97s) and s15 (141.76s, 147.50s), tall overlay cards cover Tibi's head and torso while #art fades to 0.14 opacity, leaving disembodied ghosted legs protruding from below the card. At s13_start (110.72s) the card also sits mostly empty white for ~0.35s while rows stagger in.",
+      "impact": "Creates awkward visual cropping and a brief empty-card flash on the final answer reveal.",
+      "recommendation": "Fade #art cleanly to 0 (or shift Tibi aside/below cleanly) when full-screen summary/closing cards appear, start row 01 already entering at T.s13+0.05s with faster stagger, and add a crisp rep-log/load-step visual inside s15 to accompany the narration.",
+      "likely_owner": "composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-8",
+          "dimension": "V11",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 126.08,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Top 10-pill progress bar sits at y=56px and .bcr-card/.bcr-grid start at y=118px (above --safe-top: 128px); card right edges sit at x=677px (29px into --safe-right: 72px).",
+      "impact": "Risk of top progress pills, card borders, and right-edge meter numbers colliding with Instagram Reels' top username/status bar or right-side action buttons.",
+      "recommendation": "Anchor progress indicator and card edges strictly inside safe margins (top >= 128px, left >= 43px, right <= 648px) and slim the card width/padding accordingly.",
+      "likely_owner": "composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-9",
+          "dimension": "V8",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 149.6,
+      "scene_ids": [
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "s15"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Color coding diverges from brief.json direction-a: brief assigns marigold=ease, emerald=growth-case, and coral reserved strictly for muscle anatomy, whereas src/index.html uses coral for Growth case (sharing muscle anatomy's hue), cobalt for Ease (sharing Tibi's body hue), and emerald for trials/evidence. Also coral/emerald kickers and matrix score digits measure 3.2\u20133.4:1 contrast (<4.5:1) against off-white.",
+      "impact": "Weakens instant visual separation between anatomy highlights and editorial ratings, and slightly softens small kicker/digit contrast.",
+      "recommendation": "Align color semantics across brief.json and rendered CSS (or update brief.json if sinew-lab defaults are intentional), and darken small kicker/score text tokens (e.g., deeper coral #C43A24, deeper emerald #0B7A51) to achieve >=4.5:1 contrast.",
+      "likely_owner": "design system / composition author (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F4",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 14.06,
+      "time_end_seconds": 135.13,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Zero sidechain ducking in scripts/studio.py (fixed volume=0.6). Effective BGM-minus-narration RMS swings 10.9 dB across active scenes (excluding the s13 hole): -10.64 dB (s3), -11.17 dB (s12), -11.46 dB (s5) vs -20.31 dB (s9), -20.52 dB (s1), -21.53 dB (s14). LRA of bgm_eff is 9.2 LU.",
+      "impact": "BGM runs hotter than Motion Lab's 15\u201320 dB below voice convention during s3, s5, and s12 (including s3's critical rubric definition) and much quieter elsewhere, causing uneven bed presence and masking risk.",
+      "recommendation": "Apply gentle music compression (or loudness-level the loop) plus speech-keyed sidechain ducking (e.g., ffmpeg sidechaincompress targeting ~-16 to -19 dB below speech, relaxing slightly in pauses).",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F5",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 147.89,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Per-scene narration clips are peak-normalized to -2.0 dBFS instead of loudness-normalized, producing a 3.88 dB RMS swing from s15 (-19.86 dBFS), s10 (-19.75 dBFS), and s3 (-19.59 dBFS) up to s4 (-15.98 dBFS) \u2014 including a +3.61 dB narration jump (+3.39 dB final mix jump) at the s3\u2192s4 boundary.",
+      "impact": "Creates noticeable loudness bumps across scene cuts (especially entering s4) that compound BGM balance variance.",
+      "recommendation": "Loudness-normalize each scene WAV to a consistent integrated LUFS target (with true-peak limiting) before concatenating narration-full.wav, instead of peak-only normalization.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F6",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "scripts/studio.py line 1721 invokes amix with mono 24 kHz narration-full.wav as input 1, collapsing the stereo 48 kHz bgm.wav stem (L/R correlation 0.583) into mono and discarding ~1.02 dB of uncorrelated energy and all stereo width. All three stems use different sample rates (24 kHz / 48 kHz / 44.1 kHz).",
+      "impact": "Flattens music imaging on headphones/stereo playback and causes subtle level discrepancies between stereo stem LUFS measurements and delivered mono mix.",
+      "recommendation": "Upmix mono narration and SFX cleanly to stereo center (aformat=channel_layouts=stereo or pan=stereo|c0=c0|c1=c0) and resample all inputs to 48 kHz before amix to preserve stereo BGM width; also consider normalize=0 with explicit stem gains before two-pass loudnorm.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F7",
+          "dimension": "A9",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.08,
+      "time_end_seconds": 147.9,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "SFX are generated with numpy synthesis via sinew_sound.py (sine sweeps and filtered noise) rather than real recorded tactile sounds via real-sfx; rating-card tick counts (3\u20135) do not match animated pip counts (5\u201310) or even max(growth, ease) consistently (s5 3/5\u21924 ticks, s8 4/2\u21923, s11 3/4\u21923).",
+      "impact": "Synthesized ticks/pops are less tactile than real recordings and stop partway through the pip meter animations, leaving the second half of the bar silent or mismatched to the numerical ratings.",
+      "recommendation": "Swap synthesized cues for verified CC0/recorded micro-SFX via real-sfx (keeping zero transition whooshes), and derive tick count and step directly from the rendered pip animation config (e.g., match animated pip count or explicitly fire once for Growth and once for Ease).",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F8",
+          "dimension": "A11",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 110.72,
+      "time_end_seconds": 111.98,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s13, 10 matrix-row ticks fire at T.s13 + 0.35 s with step 0.14 s (110.725\u2013111.985 s), while src/index.html line 696 staggers the 10 visual rows at stagger=0.08 s (110.725\u2013111.445 s) \u2014 a 0.54 s cumulative audio lag. Additionally, s2 (+0.8, +3.0, +5.8 s) and s14 (+1.0, +2.2 s) tick cues fire with no corresponding visual tag staggers.",
+      "impact": "Produces audible trailing ticks after the grid rows have settled on screen in s13, and unanchored clicks in s2 and s14.",
+      "recommendation": "Generate sfx-track.wav cue times from the same cue/stagger constants (or extracted HyperFrames motion events via from_hyperframes.py) so s13 uses step=0.08 s and s2/s14 match actual visual reveals (or drop unanchored ticks).",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F9",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 3.62,
+      "time_end_seconds": 135.78,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Effective inter-scene silence gaps measure 0.797\u20131.131 s (14/14 boundaries) despite pause_sec=0.500 s, because un-trimmed per-scene TTS clips add 0.14\u20130.31 s leading and 0.05\u20130.37 s trailing padding. s3.wav ends tightly with only 0.05 s trailing silence before the 0.50 s pause.",
+      "impact": "Doubles intended scene-break pauses (~1 s), slightly dragging momentum between brisk exercise cards, while risking a tight/abrupt tail on s3.wav.",
+      "recommendation": "Auto-trim leading/trailing silence (with safe ~0.06\u20130.10 s fade-buffered margin so clips like s3 retain breathing room) before inserting the configured pause_sec=0.50 s (or tighten pause_sec to 0.30\u20130.40 s on rapid card scenes).",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-04",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 52.426,
+      "time_end_seconds": 75.306,
+      "scene_ids": [],
+      "section_ids": [
+        "s7",
+        "s8",
+        "s13"
+      ],
+      "beat_ids": [
+        "incline-preacher",
+        "cable-options",
+        "answer"
+      ],
+      "observation": "Relative to research/dossier.json and brief.json success criteria ('study population and duration, and the limits are stated in plain language'): s7 states Kobayashi 2026's '21 untrained adults' and '12-week' duration but omits that differences were 'small-to-moderate' and within-person; s8 ('small ten-week trial, matched preacher and Bayesian cable curls had similar outcomes') omits '15 young men', what 'matched' means ('resistance profiles'), and measured outcomes ('thickness and strength'); and narration never states explicitly that only these two pairs have direct trials in the dossier.",
+      "impact": "Slightly overstates the muscle-level split in s7 and leaves beginners guessing what was matched, measured, or studied in s8.",
+      "recommendation": "Say 'small-to-moderate' in s7, revise s8 to 'In a 10-week trial of 15 young men, preacher and Bayesian cable curls with matched tension produced similar thickness and strength gains,' and add one short clause in s13 noting that only those two pairs have direct trials cited here.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-05",
+          "dimension": "N2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 41.501,
+      "time_end_seconds": 43.161,
+      "scene_ids": [],
+      "section_ids": [
+        "s5",
+        "s6",
+        "s13"
+      ],
+      "beat_ids": [
+        "first-options",
+        "incline-preacher",
+        "answer"
+      ],
+      "observation": "s5 ends with the explicit question 'Does grip change growth?', but the film never answers it directly: s6 switches to incline curl (shoulder position), s7 compares incline vs preacher, and s13 says only 'Grip, shoulder position and cable direction change the task.'",
+      "impact": "Creates an unfulfilled curiosity loop mid-video that lowers narrative trust and leaves beginners unsure whether hammer curls hurt growth.",
+      "recommendation": "Either answer honestly right after the question ('It shifts which flexors share the pull, though we have no direct long-term grip trial here to rank them.') or pivot directly to the shoulder-angle question that s6-s7 actually answer.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-027",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-06",
+          "dimension": "N12",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 126.075,
+      "time_end_seconds": 147.889,
+      "scene_ids": [],
+      "section_ids": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "beat_ids": [
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "observation": "s14 ('Choose the variation you can set up, control, and progress consistently. No single curl is best for everyone. Pick your next arm-day move.') reads as a complete ending, after which s15 restarts with overlapping advice ('Choose one curl you can control...') before introducing the concrete progression tactic ('log your reps, and add load gradually'). The 'practical judgment / guide, not prediction / promise' caveat is also stated three times (s3, s13, s15), and s13 omits the Bayesian trial from its recap.",
+      "impact": "Produces a double ending across ~21.3s (~16% of runtime) that dilutes punch at closure and starves earlier scenes (s3, s7) of breathing room.",
+      "recommendation": "Recap both tested pairs once in s13, then merge s14 and s15 into a single ~10-12s ending that keeps 'Ease -> setup fit, Growth -> guide' and 'log your reps, add load gradually', cutting the false ending and duplicate 'Choose...' sentence. Reallocate saved time to Standing DB (s3) and Preacher curl (s7).",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-028",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-07",
+          "dimension": "N1",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 64.127,
+      "time_end_seconds": 82.493,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s4",
+        "s8",
+        "s9"
+      ],
+      "beat_ids": [
+        "anatomy",
+        "first-options",
+        "cable-options"
+      ],
+      "observation": "Beginner-facing orientation drops in four places: s8 says 'Bayesian curl: arm starts behind you' without mentioning cable/pulley until 9.3 seconds later (73.437s) even though s6 also said 'upper arms sit slightly behind your torso'; s4 says 'EZ-bar' without explaining it is an angled bar; s9 says 'keep elbows quiet' (gym shorthand); and s2 lists 'brachialis and brachioradialis' without quick location cues.",
+      "impact": "Beginners listening without constant screen focus can confuse Bayesian cable curls with incline curls and miss what 'EZ-bar' or 'quiet elbows' means.",
+      "recommendation": "Open s8 with 'Bayesian cable curl: face away from a low pulley so the arm starts behind you'; change 'keep elbows quiet' to 'keep elbows still by your sides' in s9; gloss 'angled EZ-bar' in s4; and add concise spatial words ('under the biceps', 'along your forearm') in s2 if timing permits.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-029",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-08",
+          "dimension": "N10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 14.062,
+      "time_end_seconds": 24.902,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s7",
+        "s8",
+        "s14",
+        "s15"
+      ],
+      "beat_ids": [
+        "rubric",
+        "incline-preacher",
+        "cable-options",
+        "ending",
+        "s15"
+      ],
+      "observation": "Conceptual load is unevenly packed: s3 combines scale range, two definitions, the epistemic disclaimer, AND Station 1's demo/scores inside 10.84s; s8 combines Station 6, its scores, a rhetorical question, and the 10-week study inside 11.18s; meanwhile s14-s15 spend 21.31s on a redundant ending.",
+      "impact": "Front-loads too many new conceptual rules right as the first rating arrives, while over-spending time at the end.",
+      "recommendation": "Separate the rubric definition (s3) from Station 1 (Standing DB curl), give Preacher curl its own concise card before the s7 trial, and trim s14+s15 into one scene to keep total runtime near 150s.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-030",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-10",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 43.68,
+      "time_end_seconds": 52.43,
+      "scene_ids": [
+        "incline-preacher"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In s6 (incline-curl), the angled bench backrest ends abruptly below Tibi's shoulders with no upper back/headrest pad; in standing side views (s1\u2013s5, s7\u2013s11, s14), the back calf/heel pokes slightly behind the front leg creating a slightly pinched single-leg silhouette.",
+      "impact": "Minor illustration polish defects on otherwise clean poses.",
+      "recommendation": "Extend the incline bench backrest slightly behind the upper thoracic/head zone and add subtle front/back leg depth separation (slight stride or darker rear leg shade) in standing side-profile Tibi.",
+      "likely_owner": "fitness-animation (src/studio/kits/fitness/exercises.js)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-031",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "F-11",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 18.4,
+      "time_end_seconds": 145.2,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "frame-review reports 11 brief line_unread warnings (0.2s display on fast function words inside word-timed captions), and frame-review ran with system fonts rather than --fonts google.",
+      "impact": "Minor rapid-flash highlight rhythm on single-word cues; final.mp4 captions themselves render cleanly with Outfit/Inter contrast and zero overlap.",
+      "recommendation": "Keep current caption legibility/lane styling, consider grouping short prepositions slightly longer or easing word-highlight transitions, and re-run frame-review with --fonts google on final QA passes.",
+      "likely_owner": "caption-designer / QA workflow",
+      "root_cause_category": "visual",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-032",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F10",
+          "dimension": "A2",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 96.63,
+      "time_end_seconds": 106.47,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Whisper small.en transcribed 'Growth three' as 'Grow three' in both s11 (clip 3.70\u20133.84 s) and s12 (clip 5.19\u20135.39 s), whereas read_file audio inspection transcribed 'Growth three'.",
+      "impact": "Minor potential /\u03b8/ coarticulation softening before 'three' \u2014 unlikely to confuse viewers given on-screen score cards, but worth listening on speakers during s11/s12 re-QA.",
+      "recommendation": "Audition s11 (96.6 s) and s12 (106.5 s) on speakers; if 'Growth' sounds clipped before 'three', add a brief comma pause ('Growth, three') or regenerate with slower articulation.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "low",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-033",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-09",
+          "dimension": "N9",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 25.402,
+      "time_end_seconds": 109.875,
+      "scene_ids": [],
+      "section_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "beat_ids": [
+        "first-options",
+        "cable-options"
+      ],
+      "observation": "While appropriately restrained on evidence beats, s4-s12 repeat an almost identical colon-template syntax ('[Name]: [short cue]. Growth X; ease Y. [5-word tag].'), delivering very little of the 'curious-wit' / light coaching humour specified in brief.json.",
+      "impact": "Clear and credible, yet slightly mechanical across nine consecutive stations.",
+      "recommendation": "Keep evidence beats (s7, s8, s13) exact and dry, and vary phrasing lightly on 2-3 demo stations (e.g., conversational transitions and one understated gym-relatable aside) while avoiding comedy during trial findings.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-034",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-10",
+          "dimension": "N6",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 135.627,
+      "time_end_seconds": 147.889,
+      "scene_ids": [],
+      "section_ids": [
+        "s15"
+      ],
+      "beat_ids": [
+        "s15"
+      ],
+      "observation": "The wrap-up states the two-score rule abstractly ('Use Ease to match your setup and confidence') without a concrete worked trade-off showing why a viewer might choose a 3/5 or 4/2 movement over the 5/5 reference.",
+      "impact": "Viewers grasp the individual cards and general progression tip, but miss a quick demonstration of the two-axis decision tool in action.",
+      "recommendation": "Add one short worked-choice line to the merged ending (e.g., 'Short on gear or time? Pick an Ease 5. Have a pulley and want behind-the-body tension? That is why a 4-and-2 option is still on the list.').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-035",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-11",
+          "dimension": "N3",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 10.546,
+      "time_end_seconds": 13.556,
+      "scene_ids": [],
+      "section_ids": [
+        "s2",
+        "s12"
+      ],
+      "beat_ids": [
+        "anatomy",
+        "cable-options"
+      ],
+      "observation": "s2 introduces 'Ten curl setups', whereas s12 correctly notes the supinated chin-up is a 'Compound pull, not a curl.'",
+      "impact": "Minor label inconsistency.",
+      "recommendation": "Change 'Ten curl setups' in s2 to 'Ten biceps moves' or 'Nine curls and a chin-up'.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Clean, legible, glitch-free native portrait render with crisp Google webfonts and current source stamp.",
+      "evidence": "final.mp4 (720x1280, 30 fps, h264, 150.00s) has zero black intervals, zero pixel-freeze intervals >2s, zero console/asset errors, and 100% SHA-256 match to visuals.stamp.json.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "High-contrast, unobtrusive word-highlighted captions placed cleanly below the stage floor.",
+      "evidence": "Across all 32 inspected rendered frames, dark rounded caption pills sit cleanly below y=890 with bright white/marigold text and zero collision with Tibi or the top card.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Well-grounded incline dumbbell curl pose demonstrates extended-shoulder positioning convincingly.",
+      "evidence": "s6_start_t044.03.jpg and s6_mid_t047.80.jpg show proper seated hip/thigh alignment, planted feet, angled bench, and upper arm dropping behind the torso.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Final mix loudness and true peak hit delivery targets cleanly with zero digital clipping.",
+      "evidence": "ffmpeg ebur128: -16.4 LUFS (target -16 \u00b1 2 LUFS), LRA 3.1 LU, true peak -1.5 dBTP; 0 clipped samples across all three stems; flat factor 0.000.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean SFX restraint: zero transition whooshes, appropriate overall level, and clean outro chime decay.",
+      "evidence": "generate_sfx.py omits whoosh/swell cues entirely; isolated amix level is -18.3 LU below narration (-45.1 vs -26.8 LUFS); spark chime at 147.9 s decays to -87.2 dBFS by 149.8 s.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Specialist anatomy and research terms render clearly in dual-model checks.",
+      "evidence": "'brachialis', 'brachioradialis' (s2, s7) and 'Bayesian' (s8) transcribed accurately in both Whisper small.en and read_file audio inspection.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Exemplary epistemic restraint against fitness myths and do_not_claim violations.",
+      "evidence": "Zero activation percentages, pump/soreness-as-growth claims, isolation claims ('several elbow flexors help', s5), medical advice, or universal-winner declarations; explicit judgment disclaimers appear in s3, s13, and s15.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean, honest hook-to-callback architecture with zero clickbait.",
+      "evidence": "s1 asks 'People curl in many ways. Do they train your arms alike?' and s13 directly answers 'Do they train your arms the same way? Not exactly.'",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong plain-language anatomy and compound-vs-curl differentiation.",
+      "evidence": "s2 accurately captures elbow flexion + palm-up supination and helper elbow flexors; s12 clearly defines supinated chin-up as 'palms face you as you pull. Compound pull, not a curl.'",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "detail": "Audio review is partial (59/100 weight assessed); read_file AudioOptions provided ASR transcripts rather than human-equivalent perceptual monitor listening.",
+      "impact": "Purely perceptual dimensions (timbre, naturalness, prosody, masking under speech) remain unverified until a live listening pass."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/video-review.json",
+        "notes": "Schema-validated independent video-critic subagent report."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "partial",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/audio-review.json",
+        "notes": "Schema-validated independent audio-critic subagent report."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/media-review/narration-review.json",
+        "notes": "Schema-validated independent narration-critic subagent report."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/series-gym-101/biceps-curls-rated/renders/portrait/final.mp4",
+      "/tmp/gym101-critic/biceps-curls-rated/contact-sheet.jpg",
+      "/tmp/gym101-critic/biceps-curls-rated/metrics.json",
+      "projects/fitness/series-gym-101/biceps-curls-rated/src/narration.json",
+      "projects/fitness/series-gym-101/biceps-curls-rated/audio/timeline.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Three independent first-pass specialist subagent waves (video-critic, audio-critic, narration-critic) validated against JSON Schemas and reconciled without averaging domain scores."
+  },
+  "not_assessed": [
+    "A1 Speech intelligibility and articulation (14% weight): human-equivalent listening for consonant crispness, sibilance, breath noise, mouth clicks, and subtle midrange masking under BGM was unavailable.",
+    "A3 Voice naturalness, consistency and artifact control (10% weight): human-equivalent listening for robotic timbre, phoneme joins, breath clipping, clicks, and timbre shifts between 2026-12-06 and 2026-12-07 TTS batches was unavailable.",
+    "A4 Vocal expression, prosody and emphasis (10% weight): intonation, word stress, conversational warmth, emotional restraint, and monotony cannot be judged reliably without perceptual listening.",
+    "A7 Music suitability and emotional fit (7% weight): musicality of the loop seam, tonal match to educational fitness evidence beats, and repetition fatigue require human listening.",
+    "Audio quality, voice intelligibility, pronunciation, loudness, background music, SFX, and A/V sync feel (owned by audio-critic).",
+    "Continuous 30 fps real-time scrubbing of all 4,500 frames (fine easing curves, micro-jitter, and sub-second pops between sampled stills were not directly played back).",
+    "Direct human listening to rendered audio (spoken_content_verified=false); Whisper small.en ASR discrepancies in s3 ('negative five'), s4 ('Es-Bar'), s11/s12 ('Grow'), and s13 ('slash') require audio-critic confirmation.",
+    "Independent external verification of cited academic papers (PubMed / Europe PMC / OpenStax); comparison relied on supplied research/dossier.json, which is marked verdict='draft' pending human scientific-accuracy sign-off.",
+    "Landscape or square exports (deliverable is portrait-only 720x1280).",
+    "Live Instagram Reels in-app UI overlays (safe-area checks use project CSS preset constants: top 128px, right 72px, bottom 300px, left 43px).",
+    "Narrative teaching quality, factual accuracy, script wording choices, and cognitive pacing (belong to narration-critic).",
+    "Predicted retention, views, saves, shares, or platform algorithm performance.",
+    "Spoken narration quality, logical progression, scientific accuracy of ratings/trials, and teaching clarity (owned by narration-critic and human fitness gate).",
+    "Ultra-high-frequency AAC artifacts above 12 kHz, calibrated phone/headphone speaker translation, and perceptual stereo width of the un-collapsed stereo bgm.wav stem.",
+    "Visual execution of Station 5 Preacher curl, on-screen source lines, graphics/labels, animations, camera, captions placement, and >=2s end-card disclaimer (owned by video-critic).",
+    "Visual-frame-by-visual-frame inspection of renders/portrait/final.mp4 (sync checks used src/index.html, audio/timeline.json, and audio/generate_sfx.py only; visual craft belongs to video-critic).",
+    "Vocal quality, prosody, articulation, audible pronunciation, physical speaking rate, breaths, pause execution, SFX, music mix, and loudness (owned by audio-critic)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P0",
+      "action": "Author dedicated 2D or 3D exercise poses/animations in src/studio/kits/fitness/ for each distinct setup (barbell/EZ-bar, neutral-grip hammer, preacher seated pad contact, Bayesian arm-behind-body cable held in hand, standing cable facing pulley, chest-supported spider bench, seated thigh-braced concentration curl), or explicitly reduce the tour to the movements supported by verified rig animations. Never attach floating dashed cables to the pelvis/legs or leave props disconnected from the character.",
+      "owner": "visual-director / fitness-animation (src/studio/kits/fitness/)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-001 (video critical)."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002"
+      ],
+      "priority": "P0",
+      "action": "Lower the chin-up bar and rig inside the stage band (below y=440) with vertical uprights anchored to the floor, use a front/three-quarter supinated-grip chin-up showing biceps engagement, fix the shoulder/lat wing seam geometry at bottom hang, and ensure headroom clears the card at peak pull.",
+      "owner": "fitness-animation / fitness-anatomy (src/studio/kits/fitness/)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-002 (video critical)."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-003"
+      ],
+      "priority": "P0",
+      "action": "Respell '1-to-5' as 'one to five' (no hyphens) in src/narration.json (and check for similar hyphenated numeric ranges), re-synthesize only s3 via build-audio.py, re-verify with Whisper ASR + listening, rebuild captions/timeline, and remux.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-003 (audio critical)."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-004"
+      ],
+      "priority": "P1",
+      "action": "Remove the 'Re-hook:' prefix so the card reads cleanly as a viewer-facing question ('Does changing grip or shoulder angle change growth?'). Add a lint check against internal labels ('Re-hook:', 'Hook:', 'CTA:', 'Beat:') in studio.py validate.",
+      "owner": "story-writer / composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-004 (video major)."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "Consider migrating this multi-station tour to the 3D kit (tibi3d.js/scenes3d.js) or authoring true 2D camera tracking/close-ups: track horizontally between distinct stations, push in to ~1.7\u20132.2x on the working elbow during s2 anatomy and grip cues, and pull back smoothly for the summary.",
+      "owner": "visual-director / composition author",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-005 (video major)."
+    },
+    {
+      "order": 6,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P1",
+      "action": "Alternate shot layouts by narrative job: full-stage elbow close-up for anatomy (s2), split two-column visual comparison for the 12-week incline-vs-preacher trial (s7) and 10-week preacher-vs-Bayesian trial (s8), tighter stage framing with integrated lightweight labels instead of persistent boxed cards, and varied camera angles across stations.",
+      "owner": "creative-director / visual-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-006 (video major)."
+    },
+    {
+      "order": 7,
+      "finding_ids": [
+        "MC-007"
+      ],
+      "priority": "P1",
+      "action": "Replace the single green fill with two bracketed/labeled connectors ('12-wk: 04 vs 05' and '10-wk: 05 vs 06') and render compact on-screen source citations in s7, s8, and s13.",
+      "owner": "information design / composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-007 (video major)."
+    },
+    {
+      "order": 8,
+      "finding_ids": [
+        "MC-008"
+      ],
+      "priority": "P1",
+      "action": "Raise critical body/label/matrix text to >=19px (at 720px width) or pare back copy so fewer elements compete for space; replace verbose sentences inside cards with crisp scannable phrases and let narration carry the rest.",
+      "owner": "composition author / design profile (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-008 (video major)."
+    },
+    {
+      "order": 9,
+      "finding_ids": [
+        "MC-009"
+      ],
+      "priority": "P1",
+      "action": "Trim the source track's silent tail and soft intro (keep active groove ~6\u2013112 s, matched on beat/bar) before crossfade-looping to 150 s, and verify no 0.5 s window falls below -38 dBFS except the final 2 s fade-out.",
+      "owner": "audio-pipeline",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-009 (audio major)."
+    },
+    {
+      "order": 10,
+      "finding_ids": [
+        "MC-015"
+      ],
+      "priority": "P2",
+      "action": "Rebalance portrait proportions so Tibi and equipment occupy 55\u201365% of the frame, streamline top cards into leaner borderless typographic headers + compact meters (removing excess nested boxes/pills), drop or reposition G.env.gym light panels so they never peek behind cards, and lighten/integrate the floor slab so the lower zone feels cohesive with the warm paper palette while preserving IG Reels bottom safe space.",
+      "owner": "composition author / fitness graphics kit (src/studio/kits/fitness/graphics.js)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-015 (video moderate)."
+    },
+    {
+      "order": 11,
+      "finding_ids": [
+        "MC-016"
+      ],
+      "priority": "P2",
+      "action": "Fade #art cleanly to 0 (or shift Tibi aside/below cleanly) when full-screen summary/closing cards appear, start row 01 already entering at T.s13+0.05s with faster stagger, and add a crisp rep-log/load-step visual inside s15 to accompany the narration.",
+      "owner": "composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-016 (video moderate)."
+    },
+    {
+      "order": 12,
+      "finding_ids": [
+        "MC-017"
+      ],
+      "priority": "P2",
+      "action": "Anchor progress indicator and card edges strictly inside safe margins (top >= 128px, left >= 43px, right <= 648px) and slim the card width/padding accordingly.",
+      "owner": "composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-017 (video moderate)."
+    },
+    {
+      "order": 13,
+      "finding_ids": [
+        "MC-018"
+      ],
+      "priority": "P2",
+      "action": "Align color semantics across brief.json and rendered CSS (or update brief.json if sinew-lab defaults are intentional), and darken small kicker/score text tokens (e.g., deeper coral #C43A24, deeper emerald #0B7A51) to achieve >=4.5:1 contrast.",
+      "owner": "design system / composition author (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-018 (video moderate)."
+    },
+    {
+      "order": 14,
+      "finding_ids": [
+        "MC-019"
+      ],
+      "priority": "P2",
+      "action": "Apply gentle music compression (or loudness-level the loop) plus speech-keyed sidechain ducking (e.g., ffmpeg sidechaincompress targeting ~-16 to -19 dB below speech, relaxing slightly in pauses).",
+      "owner": "audio-mix",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-019 (audio moderate)."
+    },
+    {
+      "order": 15,
+      "finding_ids": [
+        "MC-020"
+      ],
+      "priority": "P2",
+      "action": "Loudness-normalize each scene WAV to a consistent integrated LUFS target (with true-peak limiting) before concatenating narration-full.wav, instead of peak-only normalization.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-020 (audio moderate)."
+    }
+  ]
+}

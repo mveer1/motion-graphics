@@ -144,11 +144,26 @@ def pick_bgm(mood: str = 'playful', track: Optional[str] = None) -> dict:
     raise KeyError(f'No BGM tracks found for mood {mood!r} in {BGM_ROOT / "catalog.json"}')
 
 
+def lufs_of(path: Path) -> float:
+    """Measure true EBU R128 integrated loudness (LUFS) via FFmpeg ebur128."""
+    import re
+    res = subprocess.run(
+        ['ffmpeg', '-hide_banner', '-i', str(path), '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+        capture_output=True, text=True
+    ).stderr
+    m = re.findall(r'I:\s+(-?\d+\.?\d*)\s+LUFS', res)
+    if not m:
+        mono, _ = read_wav(path)
+        return rms_db(mono, 0.001)
+    return float(m[-1])
+
+
 def prepare_bgm(out_wav: Path, duration: float, target_rms_db: float,
                 mood: str = 'playful', track: Optional[str] = None,
                 bed_file: Optional[Path] = None, crossfade: float = 1.5,
-                fade_in: float = 1.0, fade_out: float = 2.0) -> dict:
-    """Loop/trim and gain-match a curated BGM track into 48kHz stereo PCM WAV."""
+                fade_in: float = 0.8, fade_out: float = 1.5,
+                target_lufs: Optional[float] = None) -> dict:
+    """Loop/trim and LUFS-match a curated BGM track into 48kHz stereo PCM WAV (no alimiter auto-makeup)."""
     meta = {'id': 'custom', 'title': 'Custom bed', 'creator': 'Unknown', 'license': 'Verified'}
     src_path = Path(bed_file) if bed_file else None
     if src_path is None:
@@ -160,7 +175,7 @@ def prepare_bgm(out_wav: Path, duration: float, target_rms_db: float,
         'ffprobe', '-v', 'error', '-show_entries', 'format=duration',
         '-of', 'default=nw=1:nk=1', str(src_path)
     ], text=True).strip())
-    # Concatenate with acrossfade until merged duration safely exceeds target duration
+    # Concatenate with equal-power acrossfade (qsin) so loop seams never dip
     step = max(2.0, src_dur - crossfade)
     copies = 1
     while src_dur + (copies - 1) * step < duration + 1.0:
@@ -176,7 +191,7 @@ def prepare_bgm(out_wav: Path, duration: float, target_rms_db: float,
         prev = '[0:a]'
         for idx in range(1, copies):
             lbl = f'[m{idx}]'
-            chains.append(f'{prev}[{idx}:a]acrossfade=d={crossfade:.2f}:c1=tri:c2=tri{lbl}')
+            chains.append(f'{prev}[{idx}:a]acrossfade=d={crossfade:.2f}:c1=qsin:c2=qsin{lbl}')
             prev = lbl
         chains.append(
             f'{prev}atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,'
@@ -185,12 +200,16 @@ def prepare_bgm(out_wav: Path, duration: float, target_rms_db: float,
         flt = ';'.join(chains)
     cmd.extend(['-filter_complex', flt, '-map', '[out]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', str(tmp_raw)])
     subprocess.run(cmd, check=True)
-    # Match RMS to target_rms_db so studio.py mux / amix sits cleanly at -14..-20 dB below voice
-    raw_mono, _ = read_wav(tmp_raw)
-    gain_db = target_rms_db - rms_db(raw_mono, 0.001)
+    # Level using true EBU R128 integrated LUFS (or mono RMS fallback), with alimiter level=disabled
+    # so FFmpeg does NOT apply +6 dB automatic makeup gain.
+    if target_lufs is not None:
+        gain_db = target_lufs - lufs_of(tmp_raw)
+    else:
+        raw_mono, _ = read_wav(tmp_raw)
+        gain_db = target_rms_db - rms_db(raw_mono, 0.001)
     subprocess.run([
         'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', str(tmp_raw),
-        '-af', f'volume={gain_db:.2f}dB,alimiter=limit=-6dB',
+        '-af', f'volume={gain_db:.2f}dB,alimiter=limit=-6dB:level=disabled',
         '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', str(out_wav)
     ], check=True)
     tmp_raw.unlink(missing_ok=True)
@@ -201,6 +220,7 @@ def prepare_bgm(out_wav: Path, duration: float, target_rms_db: float,
         'bgm_creator': meta.get('creator'),
         'bgm_license': meta.get('license'),
         'bgm_rms_db': round(rms_db(leveled, 0.0), 1),
+        'bgm_lufs': round(lufs_of(out_wav), 1),
     }
 
 
@@ -233,17 +253,22 @@ def rms_db(x: np.ndarray, gate: float = 0.01) -> float:
 
 def build(project_dir: Path, duration: float, events: Iterable[Tuple[float, str]],
           sections: Optional[Sequence[Tuple[float, str]]] = None,
-          bed_under_voice_db: float = 15.0, sfx_peak: float = 0.16, seed: int = 11,
+          bed_under_voice_db: float = 22.0, sfx_peak: float = 0.16, seed: int = 11,
           gains: Optional[dict] = None, mood: str = 'playful',
-          bgm_track: Optional[str] = None, bed_file: Optional[Path] = None) -> dict:
-    """Write audio/bgm.wav (from assets/audio/bgm/) and audio/sfx-track.wav for a project."""
+          bgm_track: Optional[str] = None, bed_file: Optional[Path] = None,
+          fade_out: float = 1.5) -> dict:
+    """Write audio/bgm.wav (from assets/audio/bgm/, LUFS-leveled below narration) and audio/sfx-track.wav."""
     project_dir = Path(project_dir)
     rng = np.random.default_rng(seed)
-    voice, _ = read_wav(project_dir / 'audio' / 'narration-full.wav')
+    narr_path = project_dir / 'audio' / 'narration-full.wav'
+    voice, _ = read_wav(narr_path)
     v_db = rms_db(voice)
+    v_lufs = lufs_of(narr_path)
     bgm_info = prepare_bgm(
         project_dir / 'audio' / 'bgm.wav', duration=duration,
-        target_rms_db=v_db - bed_under_voice_db, mood=mood, track=bgm_track, bed_file=bed_file
+        target_rms_db=v_db - bed_under_voice_db,
+        target_lufs=v_lufs - bed_under_voice_db,
+        mood=mood, track=bgm_track, bed_file=bed_file, fade_out=fade_out,
     )
     n = int(duration * SR)
     track = np.zeros(n)
@@ -263,7 +288,10 @@ def build(project_dir: Path, duration: float, events: Iterable[Tuple[float, str]
     write_wav(project_dir / 'audio' / 'sfx-track.wav', track)
     return {
         'voice_rms_db': round(v_db, 1),
+        'voice_lufs': round(v_lufs, 1),
         'bgm_rms_db': bgm_info['bgm_rms_db'],
+        'bgm_lufs': bgm_info['bgm_lufs'],
+        'bgm_delta_lu': round(v_lufs - bgm_info['bgm_lufs'], 1),
         'bgm_track': bgm_info['bgm_id'],
         'bgm_license': bgm_info['bgm_license'],
         'sfx_events': count,

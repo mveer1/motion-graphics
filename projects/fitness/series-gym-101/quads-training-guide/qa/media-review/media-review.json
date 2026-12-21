@@ -1,0 +1,1185 @@
+{
+  "critic": "media-critic",
+  "status": "partial",
+  "target": {
+    "type": "studio_project",
+    "path_or_slug": "projects/fitness/series-gym-101/quads-training-guide",
+    "title": "How Quads Workouts Actually Work",
+    "duration_seconds": 140.5,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "stale",
+    "version_or_fingerprint": "b92dcfb0c79475d620fae917f742264acc61e0e6b1aa9413b5a80cbadec1a27b"
+  },
+  "verdict": {
+    "overall_status": "fail_critical_issue",
+    "release_recommendation": "hold",
+    "confidence": "low",
+    "summary": "Separate domain scores for quads-training-guide \u2014 Video: 50.2/100 (fail_critical_issue), Audio: 59.5/100 partial (44% weight, usable_with_revisions), Narration: 64.6/100 (usable_with_revisions). Verdict: fail_critical_issue (hold).",
+    "rationale": [
+      "Video: 50.2/100 (fail_critical_issue, 1 critical failure(s)).",
+      "Audio: 59.5/100 over 44/100 objective weight (partial; 0 critical failure(s)).",
+      "Narration: 64.6/100 (usable_with_revisions, 0 critical failure(s))."
+    ]
+  },
+  "domain_summaries": {
+    "video": {
+      "status": "complete",
+      "weighted_0_to_100": 50.2,
+      "weighted_0_to_10": 5.02,
+      "confidence": "high",
+      "applicable_weight": 100,
+      "overall_status": "fail_critical_issue",
+      "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json",
+      "findings_count": 9,
+      "critical_failure_count": 1,
+      "summary": "quads-training-guide scores 50.2/100 (5.0/10) with status fail_critical_issue due to a critical runtime pin-anchoring bug (CF-01): fig.world('pelvis') silently returns origin (0,0,0) because the bone is named 'hips', burying 'Rectus femoris: hip + knee' behind the dark caption bar in s2 (~9.3 s) and clipping detached 'Hips glued to pad \u00b7 knees over toes' off the left frame edge in s4 (~9.1 s). While the sunlit 3D corridor, continuous reps, borderless typography, and Sinew branding provide a clean foundation, major weaknesses limit visual teaching and polish: (1) zero geometric diagrams or color-coded vasti-vs-rectus-femoris visual separation (V1=2), (2) 75.6% layout repetition across s2-s6 (V6=2), (3) heavy dark caption bars covering feet/heels across s1-s3 and s5 including the 'front heel flat' cue (V2=2), and (4) two >2 s static-frame freezes during closing narration in s7 (129.13-131.30 s, 135.63-137.77 s) failing Gate G4 (V12=2). Fixing CF-01, VF-04, caption clearance, mis-anchored/overflowing pins (VF-05), and adding visual mechanisms (VF-01/VF-02) would elevate this film substantially.",
+      "not_assessed": [
+        "Narration writing quality, conceptual pacing, argument structure, and spoken scientific accuracy (owned by narration-critic and human fitness gate G1).",
+        "Voice quality, pronunciation, loudness, BGM mix, SFX sync, and Kokoro fallback audibility (owned by audio-critic).",
+        "Automated qa/frame-review/report.json (absent from project directory).",
+        "Live interactive HyperFrames snapshots or fresh re-render verification (prohibited by review constraints; render_freshness marked 'unknown' because source and final.mp4 share identical checkout mtime 2026-12-20 01:15:48).",
+        "Real-time 30 fps frame-by-frame playback across full duration (assessed via sampled stills, contact sheet, ffmpeg freeze/black metrics, and 3 targeted tile strips)."
+      ]
+    },
+    "audio": {
+      "status": "partial",
+      "weighted_0_to_100": 59.5,
+      "weighted_0_to_10": 5.95,
+      "confidence": "low",
+      "applicable_weight": 44,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json",
+      "findings_count": 8,
+      "critical_failure_count": 0,
+      "summary": "Partial objective audio review (59.5/100 across 44/100 applicable weight, status: partial, confidence: low, verdict: usable_with_revisions; 0 confirmed critical failures, though direct perceptual listening was unavailable so A1, A2, A3, A4, A7, and A11 are not_assessed). Technical delivery is clean: single 48 kHz mono AAC stream matching the 140.500s picture, -17.0 LUFS (-14.0 LUFS earshot mono BS.1770 convention, within -16 +/- 2 LU target), -1.4 dBTP headroom, 0 clipped samples, tight 0.54 dB cross-scene speech RMS spread, restrained SFX (-13.9 LU below voice, zero whooshes), and clean 1.5s loop seams. Main defects to fix: (1) BGM sits only 15.9 LU below voice in the exact studio.py amix simulation (9.1-12.1 dB louder than brief.json's 25-28 dB target, no ducking, and +6.7 dB hotter than the newer generate_bed_and_sfx.py script), (2) VoiceStudio fell back to local kokoro 0.9.4 due to Errno 1 on 127.0.0.1:3900 (verify mandatory user notice), (3) s2 spikes to 188.2 WPM on core anatomy terms while all 6 inter-scene pauses stack to 1.40-1.53s (>3x pause_sec=0.45), (4) bgm.wav jumps +14.6 dB at 139.0s right as the 1.5s outro fade begins (final.mp4 tail jumps from -45.56 to -30.78 dBFS), (5) amix collapses wide stereo BGM (lr_corr=0.031) to mono, and (6) two rep SFX spill past scene ends (8.330s, 69.303s). Human perceptual listening is required before release sign-off.",
+      "not_assessed": [
+        "Direct perceptual audio listening was NOT available in this environment: read_file with AudioOptions returned text transcripts only for s1.wav, s2.wav, and s7.wav, not raw acoustic perception, and final.mp4 itself was not aurally played.",
+        "A1 (Speech intelligibility and articulation): consonant clarity, slurring, breath noise, harsh sibilance, and perceived speech intelligibility over BGM/SFX.",
+        "A2 (Pronunciation execution and terminology clarity): phoneme/stress accuracy of 'vasti', 'rectus femoris', 'quadriceps', and whether s7 actually spoke 'stretch' or 'stretched'.",
+        "A3 (Voice naturalness, consistency and artifact control): robotic/synthetic timbre, phoneme joins, clicks, crackle, metallic codec artifacts, and clip-boundary audibility.",
+        "A4 (Vocal expression, prosody and emphasis): pitch variation, word stress, intonation, coaching tone, and monotony.",
+        "A7 (Music suitability and emotional fit): subjective mood match of 'menu-playful', loop fatigue across ~2.9x repeats, and independent vocal-free acoustic verification (relied on catalog metadata).",
+        "A9 perceptual sub-criteria: timbral pleasantness and audible distraction of the numpy-synthesized SFX.",
+        "A11 (Audio-visual synchronization): visual frame alignment of SFX and narration cues with 3D Tibi's visible movement (video frames not inspected).",
+        "s3.wav, s4.wav, s5.wav, and s6.wav were not sampled via read_file AudioOptions transcripts (only signal/RMS/WPM/silence measurements covered all 7 scenes)."
+      ]
+    },
+    "narration": {
+      "status": "complete",
+      "weighted_0_to_100": 64.6,
+      "weighted_0_to_10": 6.46,
+      "confidence": "medium",
+      "applicable_weight": 100,
+      "overall_status": "usable_with_revisions",
+      "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json",
+      "findings_count": 9,
+      "critical_failure_count": 0,
+      "summary": "Usable with targeted revisions (64.6/100; medium confidence). The film earns attention with a sharp, honest squat-only paradox hook, smartly chunks anatomy to avoid Latin overload, follows every do_not_claim rule (zero EMG percentages, no teardrop isolation myths, no arbitrary set counts), and closes on a crisp callback. Three major issues lower its score: (1) s2's 'shortens at the top while stretching at the bottom' wording collides with squat-rep terminology and omits the net-length-cancellation punchline; (2) s6 splices two separate RCTs (Zabaleta-Korta 2021 5-week Smith-squat trial in men and Pedrosa 2022 12-week ROM trial in untrained women) into one sentence; and (3) s4/s5 blur acute EMG activity with fatigue and hypertrophy, pluralize a single n=9 study, and introduce an unsubstantiated 'far less spinal load' claim absent from research/dossier.json. Secondary fixes address s2's high concept density (~188 wpm word rate despite pace: 'slow'), the 62.5-second gap between s2 and s6 without linking s4/s5 back to the rectus-femoris catch, undefined 'three regions' in s6, late undefined 'weekly hard sets / close to failure' in s7, and study-scoping / 'pain-free' qualifiers.",
+      "not_assessed": [
+        "Actual audible spoken words in renders/landscape/final.mp4 / audio/narration-full.wav (no transcription/ASR or listening was run; captions/*.vtt are character-proportional script files rather than verified transcripts).",
+        "Vocal delivery, naturalness, emotional performance, pronunciation execution, audible speaking rate, breaths/pause execution, background music, SFX, and mix loudness (owned by audio-critic).",
+        "Visual execution, 3D Tibi biomechanics, on-screen citations/evidence grades, disclaimer end card rendering, caption readability, and audio-visual sync (owned by video-critic).",
+        "Independent external verification of primary PubMed/DOI publications beyond the summaries recorded in research/dossier.json and research.json."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "MC-001",
+      "priority": "P0",
+      "severity": "critical",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "CF-01",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 18.34,
+      "time_end_seconds": 68.68,
+      "scene_ids": [
+        "s2",
+        "s4"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Both pelvis-anchored callout pins fail in the rendered video due to calling fig.world('pelvis') instead of the valid bone name 'hips' (tibi3d.js:908-914 silently returns Vector3(0,0,0), which bypasses the fallback to 'head'). In s2 (18.34-27.60 s, t_22.0.jpg), 'Rectus femoris: hip + knee' renders at world origin behind the dark caption box with only 'moris: hip + knee' peeking out. In s4 (59.57-68.68 s, t_60.5.jpg, t_64.5.jpg, t_65.9.jpg, strip_s4_rep.jpg), 'Hips glued to pad \u00b7 knees over toes' projects off-center from Station 1 (z=-1500) to the far left border (x=0), clipping off-screen with missing leader/dot and colliding with the caption box for ~9.1 s.",
+      "impact": "18.4 seconds of key anatomical and form callouts (13% of the entire film) are visibly broken, clipped outside the deliverable frame, or buried behind subtitles, undermining credibility and polish on release.",
+      "recommendation": "Replace 'pelvis' with 'hips' (verified bone in tibi3d.js) in src/index.html bonePt/pin calls, add viewport safe-area clamping and caption-lane clearance inside FX.pin (src/studio/kits/fitness/film3d.js), and consider making worldOf(unknownName) warn loudly during validation so silent origin fallback cannot recur.",
+      "likely_owner": "phase-3-visuals / studio-runtime (src/index.html + src/studio/kits/fitness/tibi3d.js, film3d.js)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-002",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-01",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 8.78,
+      "time_end_seconds": 115.03,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The film never visually distinguishes the three single-joint vasti from the biarticular rectus femoris, nor does it include any joint-angle arcs, two-joint tendon line, vertical bar-path plumb line, deep-vs-shallow squat visual, floor train-tracks lines, or proximal/mid/distal rectus femoris growth visual \u2014 despite brief.json and storyboard.json specifying them.",
+      "impact": "Viewers hear the biomechanical reason squat-only training misses rectus femoris, but see the same blended front-thigh highlight across squats and leg extensions, weakening visual comprehension and sound-off clarity.",
+      "recommendation": "Add clean borderless vector overlays anchored to Tibi: (1) distinct color-coded vasti vs two-joint rectus femoris tendon indicator with hip+knee angle arcs in s2; (2) vertical bar-path line over midfoot and simple deep-vs-shallow silhouette marker in s3; (3) floor track lines in s5; (4) fixed-hip vs moving-knee angle arc and 3-region RF diagram in s6.",
+      "likely_owner": "phase-3-visuals / storyboard (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-003",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-02",
+          "dimension": "V6",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 8.78,
+      "time_end_seconds": 115.03,
+      "scene_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Five consecutive scenes (106.25 s, 75.6% of total runtime) share the identical stationBlock left-column bullet-list layout with medium full-body Tibi positioned on the right third.",
+      "impact": "The film feels template-driven and visually monotonous after the s1 hook; neither the s5 unilateral re-hook nor the s6 payoff creates a distinct visual shift.",
+      "recommendation": "Vary shot scale and composition by narrative job: true hip/thigh close-up with schematic overlay for s2 anatomy; side-by-side depth/angle inset for s3; split comparison or rotated floor-level view for s5 re-hook; dramatic tight pivot+hip-angle framing and regional RF chart payoff for s6.",
+      "likely_owner": "phase-3-visuals / creative-direction (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-004",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-03",
+          "dimension": "V2",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 89.93,
+      "scene_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "The dark rounded clean-plate caption bar (rgba(27,29,41,0.86), ~74% width on two-line cues) visually clashes with the warm-paper light design system and completely obscures Tibi's feet, ankles, and floor contact in s1, s2, s3, and s5 \u2014 notably hiding the front foot/heel at t=87.0 s while narration cues 'your front heel flat'.",
+      "impact": "Key lower-body form cues (whole-foot drive, midfoot balance, flat front heel) cannot be verified on screen, and the dark slab dominates the light Sinew aesthetic.",
+      "recommendation": "Raise Tibi's vertical framing target (ty slightly lower in camera / lift stage floor above caption zone) or move captions to a lighter, more compact borderless/tinted lower-margin treatment (e.g., compact single-line or warm translucent strip within bottom 58-100 px) with caption_lane reviewed per scene.",
+      "likely_owner": "phase-3-visuals / caption-designer (src/index.html + sinew-lab caption preset)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-005",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-04",
+          "dimension": "V12",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 129.13,
+      "time_end_seconds": 137.77,
+      "scene_ids": [
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Two measured static-frame freezes > 2 s occur during active closing narration: 129.13-131.30 s (2.17 s) and 135.63-137.77 s (2.13 s), verified in metrics.json, strip_freeze1.jpg, and qa/gates.json (G4 automated FAIL). The blueprint drifts only 8 px over 17.26 s (~0.46 px/s) above opacity-0.94 faded corridor silhouettes.",
+      "impact": "Violates Motion Lab's Anti-Laziness Mandate and fails Gate G4 automated export QA during the closing takeaway.",
+      "recommendation": "Replace the imperceptible 8 px slide with meaningful progressive visual closure (e.g., highlight each blueprint row as narrated, subtly animate a 4-station mini-corridor band or progress underline below the rows, or lower endBg opacity selectively inside a clean framed window) so the picture evolves steadily through 138.3 s.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-006",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F01",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 140.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "In the simulated studio.py amix filtergraph, bgm.wav (-52.6 LUFS) sits only 15.9 LU below narration (-36.7 LUFS) \u2014 raw stereo delta is 8.6 LU (-35.8 vs -27.2 LUFS) and mono downmix delta is 11.5 LU \u2014 with no sidechain ducking and bgm energy peaking in lowmid/mid speech bands (-3.4/-3.0 dB). Meanwhile generate_bed_and_sfx.py (mtime 1797752584, ~12 h newer than bgm.wav/final.mp4 mtime 1797709548) targets -48.30 dB (bed_under_voice_db=23.5), which is 6.73 dB quieter than the rendered bgm.wav (-41.57 dB gated 0.001).",
+      "impact": "Violates brief.json's explicit constraint of BGM ~25-28 dB below speech post-mux (MGL-011) by 9.1-12.1 dB, risks midrange masking of narration (unconfirmed perceptually without listening), and leaves the rendered film out of sync with its audio generator script.",
+      "recommendation": "Re-run audio/generate_bed_and_sfx.py (re-checking bed_under_voice_db calibrated against integrated LUFS rather than gated RMS 0.001/0.01 mismatch), add genuine sidechaincompress ducking under speech in scripts/studio.py, verify final post-mux delta lands 25-28 dB below speech, and re-mux final.mp4.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-007",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F02",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 138.3,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/timeline.json records fallback_used=true: intended provider voicestudio (voicestudio:mlx-audio:kokoro) was unreachable at http://127.0.0.1:3900 (<urlopen error [Errno 1] Operation not permitted>), so all 7 scenes synthesized via local kokoro 0.9.4 (hexgrad/Kokoro-82M, am_michael).",
+      "impact": "The deliverable did not use the primary VoiceStudio synthesis stack (and any pronunciation glossary/DSP presets configured there). Policy also requires a mandatory user-facing fallback notice whenever fallback_used=true.",
+      "recommendation": "Confirm the user received the mandatory Kokoro fallback notice; for the next revision, run TTS with VoiceStudio reachable (outside sandbox localhost restrictions) or explicitly approve local kokoro 0.9.4 in the project record.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-008",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F01",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 22.628,
+      "time_end_seconds": 27.9,
+      "scene_ids": [],
+      "section_ids": [
+        "s2"
+      ],
+      "beat_ids": [
+        "b2"
+      ],
+      "observation": "s2 explains the biarticular rectus femoris catch with 'When your hip folds in a squat, it shortens at the top while stretching at the bottom.' Across s3, s4, s6, and s7, 'at the top' and 'at the bottom' denote rep positions (standing vs hole), not anatomical ends (proximal/hip vs distal/knee). The sentence also omits the causal punchline that those opposing actions cancel out net length change.",
+      "impact": "Everyday lifters can misread the single most important mechanism in the video as referring to squat rep phases, leaving them unsure why squats fail to fully stretch the rectus femoris.",
+      "recommendation": "Replace top/bottom with hip-end/knee-end wording, restore the taut-cable/rope mental model from research.json, and explicitly state the net-length cancellation\u2014e.g.: 'Think of it like a two-joint cable. When your hip folds in a squat, it slackens at the hip end while pulling at the knee end\u2014so its overall length barely changes.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-009",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F02",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 101.585,
+      "time_end_seconds": 111.649,
+      "scene_ids": [],
+      "section_ids": [
+        "s6"
+      ],
+      "beat_ids": [
+        "b6"
+      ],
+      "observation": "One sentence splices two separate RCTs: 'In a randomized trial, all three regions of the rectus femoris grew significantly with leg extensions \u2014 especially when you control the deep stretched bottom.' In research/dossier.json, Zabaleta-Korta 2021 (5 weeks, n=38 trained men) compared leg extensions against Smith-machine squats (not barbell back squats), whereas Pedrosa 2022 (12 weeks, n=45 untrained women) compared long-length vs shortened-only knee-extension ROM (not tempo control).",
+      "impact": "Makes two distinct study populations, durations, and experimental manipulations sound like one trial directly refuting heavy barbell squats, overstating precision and scope.",
+      "recommendation": "Separate the two findings in two short clauses and name the comparator honestly\u2014e.g.: 'In a five-week trial, all three zones grew with leg extensions where Smith squats fell short. Another trial found the biggest payoff came from training through the deep, bent-knee stretch.'",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-010",
+      "priority": "P1",
+      "severity": "major",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F03",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 51.833,
+      "time_end_seconds": 82.154,
+      "scene_ids": [],
+      "section_ids": [
+        "s4",
+        "s5"
+      ],
+      "beat_ids": [
+        "b4",
+        "b5"
+      ],
+      "observation": "Two source-fidelity slips appear in the acute-EMG exercise scenes: (1) s5 says 'studies show quad and glute activity comparable to back squats with far less spinal load'\u2014pluralizing a single preliminary acute-EMG study (DeForest 2014, n=9 men), omitting dossier.json's EMG-is-not-hypertrophy caveat, and asserting 'far less spinal load' with no supporting citation in dossier.json; (2) s4 states 'less hamstring and lower-back fatigue than squats,' conflating acute EMG hamstring activity (Escamilla 1998, n=10 men) with fatigue and adding unreferenced 'lower-back fatigue.'",
+      "impact": "Blurs the distinction between preliminary single-session EMG measurements and multi-week hypertrophy RCTs, and slips an unverified biomechanical magnitude claim ('far less spinal load') past the research gate.",
+      "recommendation": "Qualify s5 as a small muscle-activity study and either source or soften 'far less spinal load' (e.g., 'In a small muscle-activity study, split squats worked the quads and glutes similarly to back squats without a heavy bar across your back'\u2014and add a note in technical-researcher's dossier if making a spinal-load comparison). In s4, replace 'hamstring and lower-back fatigue' with 'hamstring demand' (matching Escamilla 1998) and drop or source 'lower-back fatigue.'",
+      "likely_owner": "story-writer / technical-researcher",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-011",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-05",
+          "dimension": "V7",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 39.05,
+      "time_end_seconds": 89.63,
+      "scene_ids": [
+        "s3",
+        "s5"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Two surviving knee-anchored pins carry mismatched labels and safe-area overflow: in s3 (t_39.5.jpg, t_48.3.jpg), 'Bar over midfoot \u00b7 deep controlled range' points at the knee rather than the bar/midfoot and extends near x=1245 (past safe_right=1216); in s5 (t_83.4.jpg, t_87.0.jpg), 'Train-tracks stance \u00b7 front heel flat' points at the front knee rather than the feet.",
+      "impact": "Misleading pointer anchors weaken trust in biomechanical callouts, and right-edge overflow risks UI/crop clipping on YouTube players.",
+      "recommendation": "Anchor 'Bar over midfoot' to the barbell/midfoot line (or rename/split pins), anchor 'Train-tracks stance' at ankle/foot level with floor markers, shorten pin strings or flip dx left when near the right safe margin, and keep all pins strictly within x=64..1216.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-012",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-06",
+          "dimension": "V5",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 48.6,
+      "time_end_seconds": 140.1,
+      "scene_ids": [
+        "s2",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Translucent leftWash creates pale ghosted silhouettes of retreating stations behind fading titles during s3->s4 (t=49.73 s) and s5->s6 (t=90.72 s shoe fragment); Station 02 intrudes visibly behind Station 01 at s2_start (t=9.12 s); and s7's opacity-0.94 overlay leaves blurry ~6%-opacity smears behind the blueprint text.",
+      "impact": "Background bleed makes transitions and the end card look slightly unpolished and visually noisy.",
+      "recommendation": "Fade outgoing station visibility cleanly before it enters the leftWash region, widen station Z-spacing or cull adjacent stations outside active wide shots, delay incoming station headline slightly until the camera settles, and make s7's end card either fully opaque warm paper (opacity 1) or intentionally framed around clear live mini-stations.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-013",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-07",
+          "dimension": "V10",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 18.34,
+      "time_end_seconds": 102.7,
+      "scene_ids": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Stylized 3D rig/clothing details reduce biomechanical clarity: barbell squat hands are un-gripped flat paddles at a wide asymmetric-looking angle (crop_squat_s2.jpg); black shorts hide the proximal rectus femoris hip attachment and merge with low contrast into the dark charcoal leg-press seat pad (crop_legpress_bot.jpg); leg-press ponytail points stiffly behind the backrest; and the leg-extension cam disc floats without a cable stack or housing (crop_ext_s6.jpg).",
+      "impact": "Makes hip-to-pad contact harder to judge on the leg press and gives barbell grip/equipment silhouettes an unfinished look up close.",
+      "recommendation": "Lighten the leg-press seat pad or add subtle rim/seam contrast so the black shorts/pelvis silhouette separates cleanly; review squat hand/grip width and pose in exercises3d.js (canonical src/studio/ kit); soften ponytail hang/collision on reclined pads; and add minimal frame/cable geometry to the leg extension machine.",
+      "likely_owner": "studio-runtime / fitness-3d-kit (src/studio/kits/fitness/exercises3d.js, tibi3d.js)",
+      "root_cause_category": "visual",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-014",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F03",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 8.775,
+      "time_end_seconds": 27.9,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Scene s2 runs at 188.2 WPM (60 words / 19.125s, speed=1.03) \u2014 +28.0 WPM (+17.5%) faster than the film's 160.2 WPM overall rate and +44.1 WPM faster than s1 (144.1 WPM) \u2014 while introducing the film's key anatomical terms ('quadriceps', 'vasti', 'rectus femoris').",
+      "impact": "Marked physical speed spike creates inconsistent vocal pacing and increases articulation/intelligibility risk during specialist terminology (cognitive comprehension load handed off to narration-critic).",
+      "recommendation": "Lower s2 TTS speed below 1.03 (e.g., 0.95-0.98) or add brief clause pauses around 'the vasti' and 'the rectus femoris' after verifying with listening, and ask narration-critic whether s2 should be trimmed or split.",
+      "likely_owner": "voice-director",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-015",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F04",
+          "dimension": "A5",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 7.787,
+      "time_end_seconds": 115.859,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "All 6 inter-scene silence gaps measure 1.40-1.53s (7.79-9.19s: 1.40s; 27.30-28.71s: 1.42s; 48.38-49.80s: 1.42s; 68.31-69.84s: 1.53s; 89.31-90.80s: 1.49s; 114.43-115.86s: 1.43s) \u2014 over 3x the configured pause_sec=0.45 because each TTS clip retains ~0.4-0.6s head/tail padding around the 0.45s digital-zero pause.wav.",
+      "impact": "Produces unnaturally long dead-air breaks between scenes (which BGM + loudnorm then fill up to -26.74 to -33.49 dBFS), slowing acoustic rhythm and creating ~5-6s of unintended slack.",
+      "recommendation": "Trim leading/trailing silence (e.g., threshold -45 dB leaving ~0.08-0.12s guard) on per-scene TTS WAVs before concatenating pause.wav, so actual scene breaks match pause_sec (0.45-0.65s intended).",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-016",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F05",
+          "dimension": "A8",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 138.3,
+      "time_end_seconds": 140.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "After narration ends at 138.3s, bgm.wav jumps +14.6 dB between 138.3-139.0s (-56.88 dBFS) and 139.0-139.5s (-42.30 dBFS) just as studio.py's afade=t=out:st=139:d=1.5 starts, causing final.mp4 tail RMS to surge from -45.56 dBFS (138.3-139.0s) to -30.78 dBFS (139.0-140.0s) before dropping to -54.05 dBFS (140.0-140.5s).",
+      "impact": "Creates an abrupt audible music bump right after the closing line instead of a smooth outro fade.",
+      "recommendation": "Start the music fade-out earlier (e.g., st=137.5, d=3.0) or shift the track loop offset so a decaying musical phrase lands under 138.3-140.5s; verify with listening and two-pass loudnorm.",
+      "likely_owner": "audio-mix",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-017",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F06",
+          "dimension": "A6",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 140.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "audio/bgm.wav is wide stereo (48 kHz, 2ch, lr_corr=0.031) while narration-full.wav is mono (24 kHz, 1ch) and sfx-track.wav is mono (44.1 kHz, 1ch). scripts/studio.py amix takes channel layout from input 1 (mono), collapsing the entire final.mp4 mix to mono (1ch, 48 kHz) and shifting BGM down -2.9 LU (from -35.8 stereo to -38.7 mono).",
+      "impact": "Eliminates stereo separation between music and centered voice (increasing midrange masking potential on headphones/speakers) and causes stereo pre-mux LUFS checks to misrepresent mono post-mux balance.",
+      "recommendation": "Upmix mono narration/SFX cleanly to center-panned stereo (aformat=channel_layouts=stereo) before amix in studio.py so YouTube receives a stereo 48 kHz master with music separated from centered speech (and check mono compatibility), and measure stems after matching channel layouts.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-018",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F07",
+          "dimension": "A9",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 68.975,
+      "time_end_seconds": 69.425,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Two rep thuds scheduled by tops() spill past their scene boundaries: s4's 6th rep fires at 69.303s (0.328s after s4_end 68.975s, 0.122s before s5 begins), raising s4->s5 gap RMS to -26.74 dBFS in final.mp4; s1's 3rd rep fires at 8.330s (5 ms past s1_end 8.325s). Additionally, all 61 SFX are numpy-synthesized rather than real recorded foley.",
+      "impact": "A stray thud in the s4->s5 pause risks feeling mistimed during the station transition, and synthesized micro-SFX may read less tactile/organic than real-sfx recordings (requires listening to judge).",
+      "recommendation": "Clamp rep event generation to <= scene_end - 0.15s in audio/generate_bed_and_sfx.py (fixing s4's 6th rep and s1's 3rd rep), and consider auditioning real-sfx recorded micro-foley replacements via earshot.",
+      "likely_owner": "real-sfx",
+      "root_cause_category": "audio",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-019",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F04",
+          "dimension": "N7",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 8.775,
+      "time_end_seconds": 27.9,
+      "scene_ids": [],
+      "section_ids": [
+        "s2"
+      ],
+      "beat_ids": [
+        "b2"
+      ],
+      "observation": "s2 packs 60 words into 19.125 s (~188.2 wpm word density, >25 wpm higher than every other scene despite storyboard.json setting pace: 'slow'), introducing two unglossed Latin terms ('vasti', 'rectus femoris'), single-joint vs two-joint anatomy, deep-bend stretch, and opposing joint actions with zero plain-English spatial anchor or brief recap.",
+      "impact": "Creates the sharpest cognitive-load spike in the video right when first-time listeners must build the mental model everything after s2 relies on.",
+      "recommendation": "Add ~3-5 seconds of breathing room or trim filler words, anchor each term visually/spatially ('three outer, inner, and middle heads\u2014the vasti' and 'one straight strap down the middle\u2014the rectus femoris'), and end s2 with a 6-word recap line summarizing the net-length catch.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-020",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F05",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 49.375,
+      "time_end_seconds": 89.925,
+      "scene_ids": [],
+      "section_ids": [
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "beat_ids": [
+        "b4",
+        "b5",
+        "b7"
+      ],
+      "observation": "For ~62.5 seconds between s2 (27.9 s) and s6 (90.375 s), s4 and s5 teach leg press and split squat without tying either lift back to the 3-vs-1 rectus-femoris thesis. Then s7 says 'Pair a deep compound knee bend with seated leg extensions... Keep the squat as your anchor' without reminding viewers that leg press and split squat qualify as that compound slot.",
+      "impact": "Makes the middle 40 seconds feel like a detached exercise checklist rather than an escalating argument, and slightly strands the two lifts after giving them ~29% of spoken runtime.",
+      "recommendation": "Add one short connective clause in s4/s5 flagging the shared two-joint catch (e.g., 'Like squats, your hip still folds here, so it's mainly another vasti builder'), and explicitly echo 'squat, leg press, or split squat' inside s7's blueprint line\u2014which also serves home dumbbell lifters.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-021",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F06",
+          "dimension": "N7",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 123.238,
+      "time_end_seconds": 132.328,
+      "scene_ids": [],
+      "section_ids": [
+        "s7"
+      ],
+      "beat_ids": [
+        "b7"
+      ],
+      "observation": "Two brand-new programming concepts\u2014'weekly hard sets' and 'close to failure'\u2014arrive for the first time inside a single 23-word conclusion sentence with no definition or practical translation.",
+      "impact": "Everyday lifters may leave uncertain what separates a 'hard set' from warm-up sets or how close to failure to train (form breakdown vs leaving 1-3 controlled reps in reserve).",
+      "recommendation": "Give a brief plain-English translation right in s7\u2014e.g., 'stack up challenging working sets each week, stopping just a couple good reps short of failure'\u2014or break s7's closing rule into two short sentences so each pillar registers cleanly.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-022",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F07",
+          "dimension": "N5",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 96.426,
+      "time_end_seconds": 111.649,
+      "scene_ids": [],
+      "section_ids": [
+        "s6"
+      ],
+      "beat_ids": [
+        "b6"
+      ],
+      "observation": "s6 introduces 'all three regions of the rectus femoris' without defining upper, middle, and lower (proximal/central/distal), shortly after three scenes repeatedly referring to 'the three vasti.' It also says 'without slack' without previously explaining the slack/tension analogy.",
+      "impact": "Listeners tracking audio alone can easily confuse 'three regions of the rectus femoris' with 'the three vasti' heads, blurring the core four-head taxonomy.",
+      "recommendation": "Say 'from hip to knee\u2014the upper, middle, and lower rectus femoris' (or 'the whole length of the rectus femoris'), and swap 'without slack' for 'through its full working range' unless the cable/slack metaphor is planted in s2.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-023",
+      "priority": "P2",
+      "severity": "moderate",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F08",
+          "dimension": "N11",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 138.3,
+      "scene_ids": [],
+      "section_ids": [
+        "s1",
+        "s3",
+        "s7"
+      ],
+      "beat_ids": [
+        "b1",
+        "b3",
+        "b7"
+      ],
+      "observation": "Additional scoping and safety-boundary omissions relative to research/dossier.json: s1 says 'ten-week training trials' (plural; only Kubo 2019, n=17 untrained young men, ran 10 weeks) and paraphrases non-significant volume change as 'barely budged'; s3 says 'In randomized trials' without noting small untrained-male samples (and only Kubo separated RF from VL/VM/VI); s7 says 'Research shows' without noting Fonseca 2014 tested varied compounds (not leg extensions) in untrained men; and s3 says 'deepest controlled range' without 'pain-free' (specified in dossier.json conflicting_evidence and medical_boundary).",
+      "impact": "Slightly overstates generalizability of small young-male trials to all lifters and omits the low-cost 'pain-free' guardrail for deep loaded squats.",
+      "recommendation": "Make s1 singular ('In a ten-week training trial... barely showed measurable growth'), briefly scope s3 ('In small trials of young men'), add the single word 'pain-free' to s3 ('deepest pain-free controlled range'), and keep s7's phrasing accurate to Fonseca 2014 ('combining lower-body patterns').",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-024",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "video",
+      "source_findings": [
+        {
+          "domain": "video",
+          "finding_id": "VF-08",
+          "dimension": "V8",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ],
+      "time_start_seconds": 5.8,
+      "time_end_seconds": 136.0,
+      "scene_ids": [
+        "s1",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "Minor polish items: (a) corridor tags partially overlap wall stencils '02'/'03'/'04' in wide shots (t_7.5.jpg, t_118.5.jpg); (b) in s5 (t_83.4.jpg), wall stencil '04' appears crisper behind the split-squat figure than '03'; (c) s3 cue bullet uses '>' notation ('Deep squats > shallow reps'); (d) s7 citation line is 12 px mono; (e) alternating male/female Tibi figures across 01/03 vs 02/04 are visually coherent in palette but unremarked in brief.",
+      "impact": "Minor clutter and small-screen legibility friction rather than comprehension blockers.",
+      "recommendation": "Lift corridor tags slightly or fade stencils during wide shots, shift stencil x/z alignment so s5 keeps '03' visible, write plain English ('build more size than'), bump s7 citations to >=14-15 px (two wrapped lines if needed), and optionally document the alternating Sinew Tibi pair in series guidelines.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "root_cause_category": "visual",
+      "confidence": "high",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-025",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "audio",
+      "source_findings": [
+        {
+          "domain": "audio",
+          "finding_id": "A-F08",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ],
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 140.5,
+      "scene_ids": [],
+      "section_ids": [],
+      "beat_ids": [],
+      "observation": "scripts/studio.py uses single-pass FFmpeg loudnorm=I=-16:TP=-1.5:LRA=11, compressing LRA from 3.8-4.0 LU (narration) to 3.0 LU, landing at -17.0 LUFS (-1.0 LU below -16 target, within +/-2 LU) and -1.4 dBTP (0.1 dB over the -1.5 dBTP ceiling), while lifting quiet inter-scene gaps to -26.74 to -33.49 dBFS.",
+      "impact": "Single-pass dynamic loudnorm slightly pumps BGM upward during narration pauses and lets AAC inter-sample peaks nudge 0.1 dB past -1.5 dBTP.",
+      "recommendation": "Switch studio.py to two-pass linear loudnorm (measured_I/LRA/TP/thresh, linear=true) with TP=-2.0 for extra AAC encoding margin so pauses are not dynamically pumped.",
+      "likely_owner": "audio-pipeline",
+      "root_cause_category": "workflow_or_pipeline",
+      "confidence": "medium",
+      "synthesis_only": false
+    },
+    {
+      "id": "MC-026",
+      "priority": "P3",
+      "severity": "polish",
+      "domain": "narration",
+      "source_findings": [
+        {
+          "domain": "narration",
+          "finding_id": "N-F09",
+          "dimension": "N9",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ],
+      "time_start_seconds": 28.35,
+      "time_end_seconds": 115.025,
+      "scene_ids": [],
+      "section_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "beat_ids": [
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "observation": "Transitions follow an outline pattern ('Start with...', 'Next...', 'Now for the answer...', 'Put all four heads together.'), tone has minimal lightness despite brief.json selecting humour: 'light', several coaching cues omit a 3-word 'why' (e.g., knee-pivot alignment in s6; hips on pad in s4), and s5 uses 'bilateral lifts' unglossed and omits unilateral/home-lifter practicality.",
+      "impact": "Polished and credible, yet reads slightly like structured coaching copy rather than a memorable Sinew narrator; small 'why' phrases would also convert commands into retained understanding.",
+      "recommendation": "Swap outline signposts for cause-led bridges, replace 'bilateral lifts' with 'two-leg lifts', add quick 'why' tails on key cues (e.g., 'keep your hips glued to the pad so your lower back stays out of it'; 'line your knee up with the pivot so the arm tracks your joint'), and add one wry or warm beat without forcing jokes.",
+      "likely_owner": "story-writer",
+      "root_cause_category": "narration",
+      "confidence": "medium",
+      "synthesis_only": false
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Distinctive continuous 3D four-station corridor premise with bookending crane pull-backs (s1 and s7) gives the film strong spatial coherence and immediate live-action hook from frame 0.",
+      "evidence": "open_00.5_t000.50.jpg opens on Tibi actively squatting; t_7.5.jpg and t_118.5.jpg pull back cleanly over all four moving stations.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Clean borderless scene typography (Outfit, Inter, JetBrains Mono) on warm paper (#F6F3EC) achieves high primary contrast, crisp hierarchy, and honors MGL-012 without slide-box cards.",
+      "evidence": "Verified across open_00.5, s2_mid, s3_mid, s4_mid, s5_mid, s6_mid, and end_minus0.4_t140.10.jpg.",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Smooth, continuous 3D exercise cycles and motivated camera orbits (including front-three-quarter view at s5 az 26 deg and side knee-to-pivot framing at s6) keep the characters readable and aligned with machine pivots.",
+      "evidence": "Verified in t_83.4.jpg (train-tracks azimuth), strip_s4_rep.jpg (smooth sled cycle), and crop_ext_s6.jpg (clean knee-to-pivot hub alignment and ankle-roller contact).",
+      "source_dimensions": [
+        {
+          "domain": "video",
+          "dimension": "V1",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Delivered loudness hits project specification with clean headroom and zero clipping.",
+      "evidence": "ffmpeg ebur128: -17.0 LUFS (target -16 +/- 2 LU), true peak -1.4 dBTP, flat factor 0.0; 0 clipped samples across all WAV stems.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Cross-scene narration level consistency is exceptionally tight.",
+      "evidence": "Pre-mux scene RMS spans -28.01 to -27.20 dBFS (0.81 dB spread); final.mp4 speech RMS spans -16.94 to -17.48 dBFS (0.54 dB spread).",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Restrained SFX level and zero transition whooshes match educational explainer norms.",
+      "evidence": "Simulated amix_sfx_only sits at -50.6 LUFS (13.9 LU below voice) with -28.4 dBFS peak (-15.0 dB below voice peak); 0 cross-dissolve whooshes; closing spark finishes cleanly before 138.3s.",
+      "source_dimensions": [
+        {
+          "domain": "audio",
+          "dimension": "A10",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strong, hype-free empirical-paradox hook with an explicit, honest payoff.",
+      "evidence": "Opens immediately with 'Do heavy squats really grow all four quad muscles?' and explicitly answers it at 90.375 s ('Now for the answer to our opening question.').",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Strict compliance with every do_not_claim guardrail in the research dossier.",
+      "evidence": "Zero EMG activation percentages, zero 'teardrop'/vastus-isolation claims, no knees-over-toes fearmongering, and no invented universal weekly set threshold across all 362 spoken words.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    },
+    {
+      "statement": "Smart anatomical chunking avoids Latin name overload.",
+      "evidence": "Groups vastus lateralis, medialis, and intermedius together as 'the vasti' rather than reciting four Latin names consecutively.",
+      "source_dimensions": [
+        {
+          "domain": "narration",
+          "dimension": "N4",
+          "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json",
+          "evidence_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json"
+        }
+      ]
+    }
+  ],
+  "specialist_integrity": [
+    {
+      "domain": "audio",
+      "issue_type": "coverage_gap",
+      "severity": "warning",
+      "detail": "Audio review is partial (44/100 weight assessed); read_file AudioOptions provided ASR transcripts rather than human-equivalent perceptual monitor listening.",
+      "impact": "Purely perceptual dimensions (timbre, naturalness, prosody, masking under speech) remain unverified until a live listening pass."
+    },
+    {
+      "domain": "audio",
+      "issue_type": "stale_target",
+      "severity": "warning",
+      "detail": "audio-review noted render_freshness='stale' (source modified after final.mp4).",
+      "impact": "Re-render required before verifying current source state."
+    }
+  ],
+  "coverage": {
+    "delegation_mode": "parallel",
+    "specialist_attempts": [
+      {
+        "domain": "video",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/video-review.json",
+        "notes": "Schema-validated independent video-critic subagent report."
+      },
+      {
+        "domain": "audio",
+        "execution_mode": "parallel",
+        "status": "partial",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/audio-review.json",
+        "notes": "Schema-validated independent audio-critic subagent report."
+      },
+      {
+        "domain": "narration",
+        "execution_mode": "parallel",
+        "status": "complete",
+        "target_match": "match",
+        "report_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/media-review/narration-review.json",
+        "notes": "Schema-validated independent narration-critic subagent report."
+      }
+    ],
+    "reviewed_assets": [
+      "projects/fitness/series-gym-101/quads-training-guide/renders/landscape/final.mp4",
+      "/tmp/gym101-critic/quads-training-guide/contact-sheet.jpg",
+      "/tmp/gym101-critic/quads-training-guide/metrics.json",
+      "projects/fitness/series-gym-101/quads-training-guide/src/narration.json",
+      "projects/fitness/series-gym-101/quads-training-guide/audio/timeline.json"
+    ],
+    "timeline_reconciliation_performed": true,
+    "notes": "Three independent first-pass specialist subagent waves (video-critic, audio-critic, narration-critic) validated against JSON Schemas and reconciled without averaging domain scores."
+  },
+  "not_assessed": [
+    "A1 (Speech intelligibility and articulation): consonant clarity, slurring, breath noise, harsh sibilance, and perceived speech intelligibility over BGM/SFX.",
+    "A11 (Audio-visual synchronization): visual frame alignment of SFX and narration cues with 3D Tibi's visible movement (video frames not inspected).",
+    "A2 (Pronunciation execution and terminology clarity): phoneme/stress accuracy of 'vasti', 'rectus femoris', 'quadriceps', and whether s7 actually spoke 'stretch' or 'stretched'.",
+    "A3 (Voice naturalness, consistency and artifact control): robotic/synthetic timbre, phoneme joins, clicks, crackle, metallic codec artifacts, and clip-boundary audibility.",
+    "A4 (Vocal expression, prosody and emphasis): pitch variation, word stress, intonation, coaching tone, and monotony.",
+    "A7 (Music suitability and emotional fit): subjective mood match of 'menu-playful', loop fatigue across ~2.9x repeats, and independent vocal-free acoustic verification (relied on catalog metadata).",
+    "A9 perceptual sub-criteria: timbral pleasantness and audible distraction of the numpy-synthesized SFX.",
+    "Actual audible spoken words in renders/landscape/final.mp4 / audio/narration-full.wav (no transcription/ASR or listening was run; captions/*.vtt are character-proportional script files rather than verified transcripts).",
+    "Automated qa/frame-review/report.json (absent from project directory).",
+    "Direct perceptual audio listening was NOT available in this environment: read_file with AudioOptions returned text transcripts only for s1.wav, s2.wav, and s7.wav, not raw acoustic perception, and final.mp4 itself was not aurally played.",
+    "Independent external verification of primary PubMed/DOI publications beyond the summaries recorded in research/dossier.json and research.json.",
+    "Live interactive HyperFrames snapshots or fresh re-render verification (prohibited by review constraints; render_freshness marked 'unknown' because source and final.mp4 share identical checkout mtime 2026-12-20 01:15:48).",
+    "Narration writing quality, conceptual pacing, argument structure, and spoken scientific accuracy (owned by narration-critic and human fitness gate G1).",
+    "Real-time 30 fps frame-by-frame playback across full duration (assessed via sampled stills, contact sheet, ffmpeg freeze/black metrics, and 3 targeted tile strips).",
+    "Visual execution, 3D Tibi biomechanics, on-screen citations/evidence grades, disclaimer end card rendering, caption readability, and audio-visual sync (owned by video-critic).",
+    "Vocal delivery, naturalness, emotional performance, pronunciation execution, audible speaking rate, breaths/pause execution, background music, SFX, and mix loudness (owned by audio-critic).",
+    "Voice quality, pronunciation, loudness, BGM mix, SFX sync, and Kokoro fallback audibility (owned by audio-critic).",
+    "s3.wav, s4.wav, s5.wav, and s6.wav were not sampled via read_file AudioOptions transcripts (only signal/RMS/WPM/silence measurements covered all 7 scenes)."
+  ],
+  "action_sequence": [
+    {
+      "order": 1,
+      "finding_ids": [
+        "MC-001"
+      ],
+      "priority": "P0",
+      "action": "Replace 'pelvis' with 'hips' (verified bone in tibi3d.js) in src/index.html bonePt/pin calls, add viewport safe-area clamping and caption-lane clearance inside FX.pin (src/studio/kits/fitness/film3d.js), and consider making worldOf(unknownName) warn loudly during validation so silent origin fallback cannot recur.",
+      "owner": "phase-3-visuals / studio-runtime (src/index.html + src/studio/kits/fitness/tibi3d.js, film3d.js)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-001 (video critical)."
+    },
+    {
+      "order": 2,
+      "finding_ids": [
+        "MC-002"
+      ],
+      "priority": "P1",
+      "action": "Add clean borderless vector overlays anchored to Tibi: (1) distinct color-coded vasti vs two-joint rectus femoris tendon indicator with hip+knee angle arcs in s2; (2) vertical bar-path line over midfoot and simple deep-vs-shallow silhouette marker in s3; (3) floor track lines in s5; (4) fixed-hip vs moving-knee angle arc and 3-region RF diagram in s6.",
+      "owner": "phase-3-visuals / storyboard (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-002 (video major)."
+    },
+    {
+      "order": 3,
+      "finding_ids": [
+        "MC-003"
+      ],
+      "priority": "P1",
+      "action": "Vary shot scale and composition by narrative job: true hip/thigh close-up with schematic overlay for s2 anatomy; side-by-side depth/angle inset for s3; split comparison or rotated floor-level view for s5 re-hook; dramatic tight pivot+hip-angle framing and regional RF chart payoff for s6.",
+      "owner": "phase-3-visuals / creative-direction (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-003 (video major)."
+    },
+    {
+      "order": 4,
+      "finding_ids": [
+        "MC-004"
+      ],
+      "priority": "P1",
+      "action": "Raise Tibi's vertical framing target (ty slightly lower in camera / lift stage floor above caption zone) or move captions to a lighter, more compact borderless/tinted lower-margin treatment (e.g., compact single-line or warm translucent strip within bottom 58-100 px) with caption_lane reviewed per scene.",
+      "owner": "phase-3-visuals / caption-designer (src/index.html + sinew-lab caption preset)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-004 (video major)."
+    },
+    {
+      "order": 5,
+      "finding_ids": [
+        "MC-005"
+      ],
+      "priority": "P1",
+      "action": "Replace the imperceptible 8 px slide with meaningful progressive visual closure (e.g., highlight each blueprint row as narrated, subtly animate a 4-station mini-corridor band or progress underline below the rows, or lower endBg opacity selectively inside a clean framed window) so the picture evolves steadily through 138.3 s.",
+      "owner": "phase-3-visuals (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-005 (video major)."
+    },
+    {
+      "order": 6,
+      "finding_ids": [
+        "MC-006"
+      ],
+      "priority": "P1",
+      "action": "Re-run audio/generate_bed_and_sfx.py (re-checking bed_under_voice_db calibrated against integrated LUFS rather than gated RMS 0.001/0.01 mismatch), add genuine sidechaincompress ducking under speech in scripts/studio.py, verify final post-mux delta lands 25-28 dB below speech, and re-mux final.mp4.",
+      "owner": "audio-mix",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-006 (audio major)."
+    },
+    {
+      "order": 7,
+      "finding_ids": [
+        "MC-007"
+      ],
+      "priority": "P1",
+      "action": "Confirm the user received the mandatory Kokoro fallback notice; for the next revision, run TTS with VoiceStudio reachable (outside sandbox localhost restrictions) or explicitly approve local kokoro 0.9.4 in the project record.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-007 (audio major)."
+    },
+    {
+      "order": 8,
+      "finding_ids": [
+        "MC-011"
+      ],
+      "priority": "P2",
+      "action": "Anchor 'Bar over midfoot' to the barbell/midfoot line (or rename/split pins), anchor 'Train-tracks stance' at ankle/foot level with floor markers, shorten pin strings or flip dx left when near the right safe margin, and keep all pins strictly within x=64..1216.",
+      "owner": "phase-3-visuals (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-011 (video moderate)."
+    },
+    {
+      "order": 9,
+      "finding_ids": [
+        "MC-012"
+      ],
+      "priority": "P2",
+      "action": "Fade outgoing station visibility cleanly before it enters the leftWash region, widen station Z-spacing or cull adjacent stations outside active wide shots, delay incoming station headline slightly until the camera settles, and make s7's end card either fully opaque warm paper (opacity 1) or intentionally framed around clear live mini-stations.",
+      "owner": "phase-3-visuals (src/index.html)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-012 (video moderate)."
+    },
+    {
+      "order": 10,
+      "finding_ids": [
+        "MC-013"
+      ],
+      "priority": "P2",
+      "action": "Lighten the leg-press seat pad or add subtle rim/seam contrast so the black shorts/pelvis silhouette separates cleanly; review squat hand/grip width and pose in exercises3d.js (canonical src/studio/ kit); soften ponytail hang/collision on reclined pads; and add minimal frame/cable geometry to the leg extension machine.",
+      "owner": "studio-runtime / fitness-3d-kit (src/studio/kits/fitness/exercises3d.js, tibi3d.js)",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-013 (video moderate)."
+    },
+    {
+      "order": 11,
+      "finding_ids": [
+        "MC-014"
+      ],
+      "priority": "P2",
+      "action": "Lower s2 TTS speed below 1.03 (e.g., 0.95-0.98) or add brief clause pauses around 'the vasti' and 'the rectus femoris' after verifying with listening, and ask narration-critic whether s2 should be trimmed or split.",
+      "owner": "voice-director",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-014 (audio moderate)."
+    },
+    {
+      "order": 12,
+      "finding_ids": [
+        "MC-015"
+      ],
+      "priority": "P2",
+      "action": "Trim leading/trailing silence (e.g., threshold -45 dB leaving ~0.08-0.12s guard) on per-scene TTS WAVs before concatenating pause.wav, so actual scene breaks match pause_sec (0.45-0.65s intended).",
+      "owner": "audio-pipeline",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-015 (audio moderate)."
+    },
+    {
+      "order": 13,
+      "finding_ids": [
+        "MC-016"
+      ],
+      "priority": "P2",
+      "action": "Start the music fade-out earlier (e.g., st=137.5, d=3.0) or shift the track loop offset so a decaying musical phrase lands under 138.3-140.5s; verify with listening and two-pass loudnorm.",
+      "owner": "audio-mix",
+      "depends_on": [],
+      "expected_effect": "Resolves MC-016 (audio moderate)."
+    }
+  ]
+}

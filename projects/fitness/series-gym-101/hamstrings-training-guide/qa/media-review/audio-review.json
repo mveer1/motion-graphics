@@ -1,0 +1,555 @@
+{
+  "critic": "audio-critic",
+  "status": "partial",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/fitness/series-gym-101/hamstrings-training-guide/renders/landscape/final.mp4",
+    "title": "How Hamstrings Workouts Actually Work",
+    "duration_seconds": 154.3,
+    "audio_streams": 1,
+    "final_mix_inspected": true,
+    "render_freshness": "stale",
+    "platform": "youtube",
+    "video_type": "mid"
+  },
+  "score": {
+    "weighted_0_to_100": 54.9,
+    "weighted_0_to_10": 5.5,
+    "confidence": "low",
+    "applicable_weight": 35,
+    "overall_status": "needs_substantial_work"
+  },
+  "dimensions": [
+    {
+      "id": "A1",
+      "name": "Speech intelligibility and articulation",
+      "weight": 14,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Direct perceptual listening to the delivered mix was unavailable (read_file with AudioOptions returned auto-transcript text only, not audible waveforms). Objective ASR indicators (s6 coverage 0.92; two-engine 'misdirect'/'flex' mismatch; Whisper 'half-drained?'/'Med analyses') and BGM midband spectral overlap flag elevated intelligibility risk, so this dimension is marked not_assessed pending human listening.",
+      "evidence": [
+        {
+          "time_start_seconds": 104.78,
+          "time_end_seconds": 110.6,
+          "stream_or_stem": "audio/s6.wav",
+          "observation": "Lowest Whisper small.en coverage (0.92) across all scenes; both Whisper and read_file transcription mapped 'miss direct' -> 'misdirect' and 'flexed' -> 'flex'.",
+          "source_type": "source_file",
+          "source_reference": "audio/words.json; read_file AudioOptions transcript of audio/s6.wav",
+          "confidence": "medium"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/bgm.wav vs audio/narration-full.wav",
+          "observation": "earshot shows BGM energy concentrated in lowmid (-3.3 dB) and mid (-3.0 dB), directly overlapping narration's lowmid (-3.0 dB) and mid (-10.8 dB) speech band at ~13.7 LU below narration post-mux.",
+          "source_type": "measurement",
+          "source_reference": ".venv/bin/earshot measure on stems",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Pronunciation execution and terminology clarity",
+      "weight": 10,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Human-ear verification of phoneme execution, stress, and anatomical terms was unavailable. Cross-checking src/narration.json against audio/words.json and read_file transcripts confirms 'biceps femoris' transcribed cleanly in s2/s6, while 'miss direct' and 'flexed' in s6 failed both recognizers and require direct listening.",
+      "evidence": [
+        {
+          "time_start_seconds": 104.78,
+          "time_end_seconds": 105.31,
+          "stream_or_stem": "audio/s6.wav",
+          "observation": "Script 'miss direct loading' was transcribed as 'misdirect loading' by both Whisper small.en and read_file AudioOptions.",
+          "source_type": "source_file",
+          "source_reference": "src/narration.json; audio/words.json; audio/s6.wav transcript",
+          "confidence": "medium"
+        },
+        {
+          "time_start_seconds": 110.38,
+          "time_end_seconds": 110.7,
+          "stream_or_stem": "audio/s6.wav",
+          "observation": "Script 'hips flexed stretches' was transcribed as 'hips flex stretches' by both Whisper small.en and read_file AudioOptions (final -ed/-t cluster before 'stretches').",
+          "source_type": "source_file",
+          "source_reference": "src/narration.json; audio/words.json; audio/s6.wav transcript",
+          "confidence": "medium"
+        },
+        {
+          "time_start_seconds": 2.25,
+          "time_end_seconds": 135.78,
+          "stream_or_stem": "audio/s1.wav; audio/s7.wav",
+          "observation": "Whisper small.en misheard 'half-trained?' as 'half-drained?' (s1, 2.25s) and 'Meta-analyses' as 'Med analyses' (s7, 135.12s); read_file AudioOptions transcribed both accurately in s1.wav and s7.wav.",
+          "source_type": "source_file",
+          "source_reference": "audio/words.json; audio/s1.wav and audio/s7.wav transcripts",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Voice naturalness, consistency and artifact control",
+      "weight": 10,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Objective per-scene consistency is tight (0.6 LU loudness spread, 0.44 dB RMS spread, 0.00001 DC offset, 0 clipped samples, -77.2 dBFS noise floor), but judging synthetic timbre, phoneme joins, clicks, and Kokoro naturalness requires direct perceptual listening, so A3 is not_assessed.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/s1.wav..s7.wav",
+          "observation": "All 7 Kokoro scene clips span -27.1 to -27.7 LUFS (ebur128), -27.55 to -27.99 dB RMS, -3.4 to -7.3 dBTP, DC offset 0.00001, 0 clipped samples; pause.wav is clean 0.450 s silence (-240 dB).",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg ebur128 and sample stats on audio/s1.wav..s7.wav and audio/pause.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/timeline.json",
+          "observation": "Synthesized via local fallback kokoro 0.9.4 (hexgrad/Kokoro-82M, am_michael, prosody='raw') after VoiceStudio at 127.0.0.1:3900 returned Operation not permitted.",
+          "source_type": "metadata",
+          "source_reference": "audio/timeline.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Vocal expression, prosody and emphasis",
+      "weight": 10,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Intonation, emphasis, vocal energy, and emotional appropriateness cannot be assessed without directly listening to the audio waveform.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Perceptual prosody unavailable; timeline.json records prosody='raw' and per-scene speeds 1.03-1.08 with LRA 2.9 LU (objective metadata only, not a naturalness verdict).",
+          "source_type": "metadata",
+          "source_reference": "audio/timeline.json; metrics.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Spoken delivery timing and pause execution",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Objectively competent timing with zero word overlaps and overall 165.0 WPM (406 words / 147.6 s scene clips; 153.2-181.2 WPM per scene). Held at 3 because s1 hook runs brisk at 181.2 WPM (speed 1.08), all 6 inter-scene transitions share nearly identical mechanical ~1.37-1.48 s pauses (baked clip head/tail silence plus 0.45 s pause.wav), and s6 alignment has 0.92 coverage with a clamped trailing timestamp. Perceived rushing and breath naturalness require listening.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Speech rate averages 165.0 WPM across 406 words / 147.6 s scene audio: s1 181.2 (speed 1.08), s2 167.0 (1.03), s3 166.2 (1.04), s4 165.7 (1.04), s5 153.2 (1.04), s6 170.9 (1.04), s7 160.3 (1.05).",
+          "source_type": "measurement",
+          "source_reference": "/tmp/gym101-critic/hamstrings-training-guide/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/narration-full.wav",
+          "observation": "Full silencedetect (-45 dB, 0.25 s) found 47 pauses (min 0.262 s, median 0.513 s, max 1.483 s, total 27.33 s). The 6 inter-scene gaps measure 1.47, 1.42, 1.37, 1.43, 1.44, and 1.48 s due to 0.36-0.42 s head + 0.54-0.65 s tail clip padding plus 0.45 s pause.wav.",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg silencedetect on audio/narration-full.wav and per-scene clips",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 99.6,
+          "time_end_seconds": 126.275,
+          "stream_or_stem": "audio/words.json",
+          "observation": "0 overlaps across 406 words, 29 intra-scene gaps >0.25 s, 5 tiny/zero-duration tokens (<=0.01 s across s1/s2/s3/s7), and s6 ASR final word 'out.' extends to 27.8 s beyond the 26.675 s clip (clamping lead/trail to 0.000 s).",
+          "source_type": "source_file",
+          "source_reference": "audio/words.json audit",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Recording, encoding and source quality",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Clean, distortion-free technical delivery (48 kHz AAC 191.8 kbps, 0 clipped samples across all stems, -1.4 dBTP final, 0.00001 DC offset, -77.2 dBFS narration floor). Held at 3 due to mono collapse of nearly uncorrelated stereo BGM (L/R correlation 0.0313), 24 kHz fallback Kokoro source upsampled to 48 kHz (VoiceStudio unreachable), and final-mix noise floor elevated +41.1 dB to -36.1 dBFS by the continuous BGM bed.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "renders/landscape/final.mp4 stream #1",
+          "observation": "AAC mono (1 ch), 48000 Hz, 191818 bps, 154.300000 s (exact match to H.264 video stream); peak -1.5 dBFS, true peak -1.4 dBTP, 0 clipped samples across narration/bgm/sfx stems.",
+          "source_type": "metadata",
+          "source_reference": "ffprobe; earshot measure; metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "audio/bgm.wav -> final.mp4",
+          "observation": "audio/bgm.wav is 48 kHz stereo with L/R correlation 0.0313 (nearly decorrelated). scripts/studio.py amix inherits mono layout from narration-full.wav (24 kHz mono), collapsing the stereo bed into mono.",
+          "source_type": "measurement",
+          "source_reference": "numpy L/R correlation on audio/bgm.wav; scripts/studio.py lines 1703-1726",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "final-mix.wav vs audio/narration-full.wav",
+          "observation": "earshot noise floor shifts from -77.2 dBFS (narration-full.wav) to -36.1 dBFS (final-mix.wav), with brightness 1498 Hz vs 1637 Hz narration.",
+          "source_type": "measurement",
+          "source_reference": ".venv/bin/earshot measure",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Music suitability and emotional fit",
+      "weight": 7,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Musical fit, emotional tone, and repetition fatigue require direct listening. Metadata indicates 'Menu Background Music' by Sunsai (CC BY 4.0, mood='playful', 48.0 s loop repeated ~3.2x across 154.3 s), which should be auditioned against brief.json's 'calm confidence / evidence-graded / light' tone.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "audio/bgm.wav",
+          "observation": "Catalog track 'menu-playful' ('Menu Background Music', Sunsai, Freesound 415805, CC BY 4.0, 48.0 s 'Plucky playful background bed') looped ~3.2x across 154.3 s.",
+          "source_type": "metadata",
+          "source_reference": "assets/audio/bgm/catalog.json; audio/generate_bed_and_sfx.py; project.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "Music balance, ducking and continuity",
+      "weight": 9,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Weak objectively. Delivered BGM is ~6-11 dB hotter than brief.json's explicit '~22-25 dB below speech post-mux (MGL-011)' target (~13.7 LU integrated / 15.8 dB active-speech RMS / 9.7 dB p90-vs-median below narration), stale relative to audio/generate_bed_and_sfx.py (13:13 vs 01:15/01:43), uses zero speech-aware ducking, overlaps the vocal midband, and surges +5.9 dB in the outro (150.3-152.75 s) via amix dropout_transition=2 + loudnorm. Clean loop seams (~1.0 dB dip) and smooth 1.5 s fade-out prevent a score of 1.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "audio/bgm.wav; audio/narration-full.wav",
+          "observation": "Pre-mux ffmpeg ebur128: narration -27.4 LUFS (mono) vs bgm -34.6 LUFS (stereo) = 7.2 LU raw delta (10.1 LU on equal-power mono pan=0.707 basis at -37.5 LUFS; 10.2 LU via earshot dual-mono narration -24.4 LUFS). bgm.wav gated RMS (-40.45 dB mono) is 15.4 dB below narration gated RMS (-25.04 dB), not the 22.0 dB (-47.04 dB) coded in generate_bed_and_sfx.py.",
+          "source_type": "measurement",
+          "source_reference": "ffmpeg ebur128; earshot measure; numpy RMS check; metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.3,
+          "stream_or_stem": "renders/landscape/final.mp4",
+          "observation": "Direct least-squares fit of final-mix.wav onto resampled stems (residual -29.0 to -33.8 dB) yields cn=3.05-3.28 (+9.7 to +10.3 dB) and cb=2.05-2.16 (+6.25 to +6.67 dB). Effective post-mux BGM sits -13.35 to -15.01 dB below narration in 15 s windows, -15.8 dB during active speech frames (65.3% of film), ~-13.7 LU integrated, and only -9.7 dB (BGM p90 vs narration p50).",
+          "source_type": "measurement",
+          "source_reference": "least-squares stem decomposition of /tmp/audio-critic/final-mix.wav",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 150.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "renders/landscape/final.mp4",
+          "observation": "After narration stops at 150.3 s, (final - bgm) ramps from +6.92 dB (150.00-150.25 s) to +12.79 dB (152.25-152.75 s), a +5.87 dB surge (final RMS peaks -22.6 dB at 151.50-151.75 s) driven by studio.py amix=inputs=3:dropout_transition=2 (normalize=1) + loudnorm before the 152.8-154.3 s fade-out.",
+          "source_type": "measurement",
+          "source_reference": "0.25 s RMS ratio trace on final-mix.wav vs bgm.wav; scripts/studio.py line 1721",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 46.5,
+          "time_end_seconds": 141.0,
+          "stream_or_stem": "audio/bgm.wav",
+          "observation": "All three crossfade seams (47.25, 93.75, 140.25 s) maintain continuity (pre -41.12 dB, mid -42.18 dB, post -41.97 dB; ~1.0 dB dip); 15 s chunk RMS stays flat (-40.56 to -41.92 dB), confirming zero ducking.",
+          "source_type": "measurement",
+          "source_reference": "chunk and seam RMS analysis of audio/bgm.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "SFX quality, placement and restraint",
+      "weight": 9,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Synthesized SFX timbral quality, physicality, and perceptual annoyance/restraint require listening. Objectively, 61/61 scripted cues exist with zero transition whooshes (good for educational explainers) and 6.2% active 50 ms bins, though gated RMS (-31.19 dB) and tick/stamp peaks (-15.9 to -18.7 dBFS pre-mux) sit relatively hot post-mux at studio.py volume=0.85.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.1,
+          "time_end_seconds": 145.365,
+          "stream_or_stem": "audio/sfx-track.wav",
+          "observation": "All 61 numpy-synthesized events from generate_bed_and_sfx.py verified present (28 rep [-25.2..-18.4 dBFS], 17 tick [-20.3..-15.9], 11 pop [-26.4], 4 stamp [-20.1..-18.7], 1 spark [-20.3 at 143.56 s]); 0 missing, 0 transition whooshes, -40.0 LUFS ebur128 (-37.0 earshot), -16.0 dBTP, gated RMS -31.19 dB (7.6 dB below narration gated RMS after vol=0.85).",
+          "source_type": "measurement",
+          "source_reference": "audio/sfx-track.wav vs audio/generate_bed_and_sfx.py and src/cues.js; earshot measure",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Overall mix, dynamics, loudness and headroom",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Delivered loudness and headroom pass technical targets (-17.1 LUFS ebur128 vs project.json -16 +/- 2 LUFS; -14.1 LUFS earshot dual-mono; -1.4 dBTP; 0 clipping; steady 2.6 LU LRA). Held at 3 due to BGM level breaching the brief by ~6-11 dB, the +5.9 dB amix/loudnorm outro surge, mono collapse of wide stereo BGM, and relatively hot SFX transient peaks.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "renders/landscape/final.mp4",
+          "observation": "ffmpeg ebur128: -17.1 LUFS, LRA 2.6 LU, TP -1.4 dBFS (within project.json -16 +/- 2 LUFS). earshot measure (dual-mono convention for 1-ch): -14.1 LUFS, LRA 2.6 LU, peak -1.5 dBFS / -1.4 dBTP. silencedetect (-45 dB, 0.25 s) triggers only on final tail 154.03-154.30 s.",
+          "source_type": "measurement",
+          "source_reference": "metrics.json; earshot measure; ffmpeg silencedetect",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 150.3,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "renders/landscape/final.mp4",
+          "observation": "Outro BGM level jumps +5.87 dB relative to in-speech gain before fading out (152.8-154.3 s); post-mux SFX cs=2.90-3.12 (+9.24 to +9.89 dB) puts tick peaks near -6.4 dBFS est vs -1.4 dBTP final peak.",
+          "source_type": "measurement",
+          "source_reference": "least-squares stem decomposition and tail trace on final-mix.wav",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Audio continuity and audio-visual synchronization",
+      "weight": 5,
+      "applicability": "not_assessed",
+      "score_1_to_5": null,
+      "rationale": "Container/timeline continuity checks pass (exact 154.300 s A/V stream match, start_time 0.000 s, 0 dropouts, 61/61 SFX cues aligned to src/cues.js), but actual visual-to-audio synchronization (whether the 28 rep thuds hit 3D Tibi's visible concentric starts) was not inspected in video frames and is handed off to video-critic.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 154.3,
+          "stream_or_stem": "renders/landscape/final.mp4",
+          "observation": "Video and audio streams both start at 0.000000 s and end at 154.300000 s; narration ends at 150.300 s; last SFX activity ends at 145.365 s (spark started 143.56 s). No visual frame inspection was performed.",
+          "source_type": "metadata",
+          "source_reference": "ffprobe; src/cues.js; audio/sfx-track.wav",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "major",
+      "dimension": "A8",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "stream_or_stem": "renders/landscape/final.mp4 (bgm vs narration)",
+      "observation": "Delivered BGM is ~6-11 dB louder relative to speech than brief.json's explicit '~22-25 dB below speech post-mux (MGL-011)' requirement. Pre-mux stems are -34.6 LUFS (stereo bgm) vs -27.4 LUFS (mono narration) = 7.2 LU raw ebur128 delta (10.1 LU on equal-power mono basis; 10.2 LU via earshot). Direct least-squares fit inside final.mp4 (residual -29 to -33.8 dB) shows BGM sits ~-13.7 LU integrated, -15.8 dB during active speech frames (65.3% of film), -13.35 to -15.01 dB across 15 s windows, and only -9.7 dB at BGM p90 vs narration p50, with zero speech-aware ducking.",
+      "impact": "Directly violates the project's low-BGM constraint and elevates background energy under narration across the entire 150.3 s voice track, increasing listener fatigue and masking risk (pending perceptual confirmation).",
+      "recommendation": "Rebuild audio/bgm.wav using bed_under_voice_db=22.0 (or slightly lower, ~23-24 dB if accounting for studio.py mono downmix and loudnorm) so post-mux BGM measures 22-25 dB below active speech, and consider light sidechain ducking (e.g., 3-4 dB dip under speech) in scripts/studio.py.",
+      "likely_owner": "audio-mix",
+      "confidence": "high"
+    },
+    {
+      "id": "F-02",
+      "severity": "major",
+      "dimension": "A8",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "stream_or_stem": "audio/generate_bed_and_sfx.py -> audio/bgm.wav -> final.mp4",
+      "observation": "audio/generate_bed_and_sfx.py (mtime Dec 20 13:13) is ~11.5-12 hours newer than audio/bgm.wav (Dec 20 01:15) and renders/landscape/final.mp4 (Dec 20 01:43). The script specifies bed_under_voice_db=22.0 (~-47.04 dB target mono RMS, '~26.4 dB below speech post-mux'), whereas the built bgm.wav measures -40.45 dB gated mono RMS (15.4 dB below narration gated RMS -25.04 dB) — ~6.6 dB hotter than the script would produce.",
+      "impact": "The delivered MP4 does not reflect the repository's updated low-BGM code; anyone reading the script or brief believes the render obeys MGL-011 when the exported file does not.",
+      "recommendation": "Re-run audio/generate_bed_and_sfx.py (after checking the exact mono/stereo RMS convention in sinew_sound.py) and re-mux renders/landscape/final.mp4 without re-rendering visuals.mp4, then re-verify post-mux delta.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    },
+    {
+      "id": "F-03",
+      "severity": "major",
+      "dimension": "A8",
+      "time_start_seconds": 150.3,
+      "time_end_seconds": 152.75,
+      "stream_or_stem": "renders/landscape/final.mp4 (scripts/studio.py amix)",
+      "observation": "Once narration ends at 150.3 s, (final - bgm) ramps smoothly from +6.92 dB (150.00-150.25 s) to +12.79 dB (152.25-152.75 s) — a +5.87 dB surge peaking at -22.6 dB RMS (151.50-151.75 s) right before the 152.8-154.3 s fade-out. This matches scripts/studio.py line 1721 using amix=inputs=3:duration=longest:dropout_transition=2 (default normalize=1 re-normalizes 3->2 inputs by +3.52 dB) compounded by single-pass loudnorm raising gain during the quiet tail.",
+      "impact": "Creates an unintended post-narration volume swell over the closing 2.5 seconds (overlapping the 150.4-153.0 s visual hold noted in metrics.json) instead of a steady low bed tapering out.",
+      "recommendation": "In scripts/studio.py, set normalize=0 on amix (with explicit pre-mix gains) and drop dropout_transition gain ramping; verify the outro bed stays level before fade-out using a 2-pass linear loudnorm or fixed post-mix gain.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    },
+    {
+      "id": "F-04",
+      "severity": "moderate",
+      "dimension": "A6",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "stream_or_stem": "renders/landscape/final.mp4 stream #1",
+      "observation": "audio/bgm.wav is wide stereo (48 kHz, L/R correlation 0.0313), but final.mp4 delivers mono (1 ch, 48 kHz, 191.8 kbps AAC) because FFmpeg amix inherits the mono layout of its first input (narration-full.wav, 24 kHz mono). Additionally, continuous BGM lifts earshot's measured noise floor from -77.2 dBFS (narration) to -36.1 dBFS (final mix).",
+      "impact": "Collapsing nearly uncorrelated stereo music to mono discards stereo width and risks comb-filtering or instrumental balance shifts; delivering 192 kbps mono wastes bitrate headroom compared to stereo.",
+      "recommendation": "Preserve stereo output in scripts/studio.py (e.g., center-pan mono narration and SFX via pan=stereo|c0=c0|c1=c0 or aformat=channel_layouts=stereo before amix) and check mono fold-down compatibility after rebuilding BGM.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    },
+    {
+      "id": "F-05",
+      "severity": "moderate",
+      "dimension": "A8",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "stream_or_stem": "audio/bgm.wav vs audio/narration-full.wav",
+      "observation": "earshot measure shows bgm.wav concentrates almost all energy in lowmid (-3.3 dB) and mid (-3.0 dB), with presence at -35.7 dB and bandwidth 6450 Hz, directly overlapping narration-full.wav (lowmid -3.0 dB, mid -10.8 dB, brightness 1637 Hz) with no EQ pocket or speech-triggered ducking.",
+      "impact": "Even after lowering overall BGM volume, midband concentration increases objective spectral masking pressure against vocal fundamentals and lower formants.",
+      "recommendation": "Apply a gentle static EQ dip (e.g., -3 to -4 dB wide bell around 400 Hz-2.5 kHz) and/or sidechain ducking on the music bed, or audition a sparser bed from assets/audio/bgm/quiet/.",
+      "likely_owner": "audio-mix",
+      "confidence": "high"
+    },
+    {
+      "id": "F-06",
+      "severity": "moderate",
+      "dimension": "A2",
+      "time_start_seconds": 104.78,
+      "time_end_seconds": 110.6,
+      "stream_or_stem": "audio/s6.wav (also s1.wav 2.25 s, s7.wav 135.12 s)",
+      "observation": "Two independent transcribers — Whisper small.en (audio/words.json, s6 coverage 0.92) and read_file AudioOptions on audio/s6.wav — both rendered 'miss direct loading' (104.78 s) as 'misdirect loading' and 'hips flexed stretches' (110.38 s) as 'hips flex stretches'. Whisper also heard 'half-drained?' for 'half-trained?' (s1, 2.25 s) and 'Med analyses' for 'Meta-analyses' (s7, 135.12 s), though read_file transcribed s1/s7 accurately.",
+      "impact": "'Misdirect loading' flips the literal meaning of the sentence in s6 if listeners hear the merged boundary the same way both ASR engines did; 'flex' loses the past-participle /t/. Direct perceptual listening has not yet confirmed whether the audio sounds ambiguous to humans.",
+      "recommendation": "Audition s6 at 104-112 s (plus s1 2.0-3.3 s and s7 134.8-136.0 s) by ear; if 'miss direct' runs together, add a micro-pause/prosody break or reword in narration (routed through story-writer), e.g., 'skip direct loading', and check phonetic articulation on 'flexed'.",
+      "likely_owner": "voice-director",
+      "confidence": "medium"
+    },
+    {
+      "id": "F-07",
+      "severity": "moderate",
+      "dimension": "A6",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "stream_or_stem": "audio/narration-full.wav",
+      "observation": "audio/timeline.json records fallback_used=true (intended_provider='voicestudio', engine='voicestudio:mlx-audio:kokoro') because http://127.0.0.1:3900 failed with '[Errno 1] Operation not permitted'. Audio was synthesized via local kokoro 0.9.4 (hexgrad/Kokoro-82M, am_michael, 24 kHz, prosody='raw').",
+      "impact": "Bypasses any VoiceStudio preprocessing/glossary/cleanup features and requires a mandatory user-facing fallback notice per AGENTS.md and voice-director.",
+      "recommendation": "Ensure the user receives the fallback disclosure; for final release, re-run TTS through VoiceStudio when reachable (outside sandbox restriction) or formally accept local Kokoro 0.9.4 after human listening sign-off.",
+      "likely_owner": "voice-director",
+      "confidence": "high"
+    },
+    {
+      "id": "F-08",
+      "severity": "moderate",
+      "dimension": "A9",
+      "time_start_seconds": 0.1,
+      "time_end_seconds": 145.365,
+      "stream_or_stem": "audio/sfx-track.wav",
+      "observation": "61 numpy-synthesized micro-SFX events measure -40.0 LUFS ebur128 (-37.0 earshot), -16.0 dBTP, and -31.19 dB gated RMS. With studio.py volume=0.85 (-1.41 dB) and fitted mix gain cs=2.90-3.12 (+9.24 to +9.89 dB), SFX gated RMS sits only ~7.6 dB below narration gated RMS (-25.04 dB) vs the 12-18 dB Motion Lab guideline, and tick peaks (-15.9 dBFS pre-mux) project near -6.4 dBFS post-mux (~5 dB below -1.4 dBTP final peak). SFX are code-synthesized rather than real-sfx recordings.",
+      "impact": "Short ticks and stamps may poke sharply above speech (or sound toy-like over 28 repeated rep thuds), though short duration lowers perceived loudness vs peak. Perceptual listening is needed to confirm annoyance or restraint.",
+      "recommendation": "Audition ticks/stamps/reps in final.mp4; reduce sfx volume (e.g., studio.py volume=0.5 or lower sfx_peak in sinew_sound.py from 0.16 to ~0.08-0.10) to sit 12-18 dB below voice, and consider real-sfx recordings for key cues if synthetic timbre feels thin.",
+      "likely_owner": "real-sfx",
+      "confidence": "medium"
+    },
+    {
+      "id": "F-09",
+      "severity": "polish",
+      "dimension": "A5",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "stream_or_stem": "audio/narration-full.wav; audio/words.json",
+      "observation": "Scene s1 hook speaks at 181.2 WPM (speed 1.08) vs 165.0 WPM overall (s5 is 153.2 WPM). All 6 inter-scene gaps fall tightly between 1.37 and 1.48 s (baked 0.36-0.42 s head + 0.54-0.65 s tail silence + 0.45 s pause.wav). In audio/words.json, s6 has 0.92 coverage and an out-of-bounds ASR final timestamp (27.8 s > 26.675 s clip, clamping lead/trail to 0.000 s), and 5 aligned words (s1 'to', s2 'single', s3 'As'/'—', s7 'one') have <=0.01 s duration.",
+      "impact": "Uniform ~1.45 s breaks can feel metronomic across chapter turns, 181.2 WPM in the opening hook risks feeling brisk on first listen, and clamped s6 word timings degrade caption accuracy at the end of s6.",
+      "recommendation": "Trim uniform clip head/tail silence so pause durations vary intentionally by boundary weight (e.g., 0.5-0.9 s), check s1 pacing at speed 1.03-1.05 by ear, and clamp/re-align s6 word timings in audio/words.json if captions drift visually.",
+      "likely_owner": "audio-pipeline",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Clean container metadata and exact A/V duration synchronization",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "stream_or_stem": "renders/landscape/final.mp4",
+      "evidence": "Single AAC audio stream at 48 kHz / 191818 bps; both video and audio report start_time 0.000000 s and duration 154.300000 s."
+    },
+    {
+      "statement": "Delivered loudness and true-peak headroom meet project.json targets with zero clipping",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "stream_or_stem": "renders/landscape/final.mp4; audio stems",
+      "evidence": "ffmpeg ebur128: -17.1 LUFS (target -16 +/- 2 LUFS), -1.4 dBTP, LRA 2.6 LU; earshot: -14.1 LUFS (dual-mono convention). 0 clipped samples and DC offset 0.00001 across narration, bgm, and sfx stems."
+    },
+    {
+      "statement": "Highly consistent inter-scene narration level and ultra-clean voice stem floor",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.3,
+      "stream_or_stem": "audio/s1.wav..s7.wav; audio/narration-full.wav",
+      "evidence": "Per-scene loudness spans -27.1 to -27.7 LUFS (0.6 LU spread) and RMS -27.55 to -27.99 dB (0.44 dB spread); earshot noise floor on narration-full.wav is -77.2 dBFS."
+    },
+    {
+      "statement": "Zero mid-film dropouts, clean BGM crossfade seams, and clean final fade-out",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 154.3,
+      "stream_or_stem": "audio/bgm.wav; renders/landscape/final.mp4",
+      "evidence": "BGM seams at 47.25, 93.75, and 140.25 s dip only ~1.0 dB (pre -41.12, mid -42.18, post -41.97 dB). Final silencedetect (-45 dB, 0.25 s) fires only at 154.03-154.30 s after the 1.5 s fade."
+    },
+    {
+      "statement": "All 61 scripted SFX cues rendered with zero educational-explainer transition whooshes",
+      "time_start_seconds": 0.1,
+      "time_end_seconds": 145.365,
+      "stream_or_stem": "audio/sfx-track.wav",
+      "evidence": "Verification against audio/generate_bed_and_sfx.py and src/cues.js confirmed 61/61 present (28 rep, 17 tick, 11 pop, 4 stamp, 1 spark), 0 missing, and no cross-dissolve whooshes."
+    }
+  ],
+  "handoff_notes": [
+    "To video-critic: Verify visual-to-audio sync of the 28 rep thuds (tops(...) schedule in audio/generate_bed_and_sfx.py) against 3D Tibi's visible concentric peaks, check s6 caption timing near 125.6-126.275 s (clamped ASR end in words.json), and inspect the 150.4-153.0 s freeze interval noted in metrics.json which overlaps the +5.9 dB outro BGM surge.",
+    "To narration-critic: Evaluate cognitive load/information pacing at 165.0 WPM overall (181.2 WPM hook) without conflating delivery speed with teaching pace. If human listening confirms the s6 'miss direct loading' -> 'misdirect' ambiguity, consider clearer phrasing (e.g., 'skip direct loading'). Note CC BY 4.0 credit requirement for Sunsai's 'Menu Background Music' (Freesound 415805) in publishing metadata.",
+    "To human reviewer / audio engineer: Complete a direct listening pass over renders/landscape/final.mp4 before release to close not_assessed dimensions A1-A4, A7, and A9, specifically auditioning s6 (104-112 s), s1 (2.0-3.3 s), s7 (134.8-136.0 s), BGM masking/mood fit, SFX peak sharpness, and the 150.3-154.3 s outro swell."
+  ],
+  "coverage": {
+    "listened_intervals": [],
+    "streams_inspected": [
+      "renders/landscape/final.mp4 stream #1 (aac, 48000 Hz, 1 ch mono, 191818 bps, 154.300 s)"
+    ],
+    "stems_inspected": [
+      "audio/narration-full.wav",
+      "audio/s1.wav",
+      "audio/s2.wav",
+      "audio/s3.wav",
+      "audio/s4.wav",
+      "audio/s5.wav",
+      "audio/s6.wav",
+      "audio/s7.wav",
+      "audio/pause.wav",
+      "audio/bgm.wav",
+      "audio/sfx-track.wav",
+      "assets/audio/bgm/playful/menu-playful.wav (RMS/peak stats only)",
+      "/tmp/audio-critic/final-mix.wav (extracted 24-bit PCM diagnostic copy)"
+    ],
+    "tools_used": [
+      "ffprobe",
+      "ffmpeg (ebur128, astats, silencedetect, pan, PCM extraction)",
+      ".venv/bin/earshot measure",
+      "Python/NumPy (least-squares stem decomposition, L/R correlation, chunk/seam RMS, words.json & SFX cue audit)",
+      "read_file with AudioOptions (returned auto-transcript text ONLY, not raw perceptual audio, on s1.wav, s2.wav, s6.wav, s7.wav)"
+    ],
+    "final_mix_listened": false,
+    "metrics": [
+      "final.mp4 ebur128: -17.1 LUFS, LRA 2.6 LU, TP -1.4 dBFS; earshot dual-mono: -14.1 LUFS, peak -1.5 dBFS / -1.4 dBTP, noise floor -36.1 dBFS, brightness 1498 Hz",
+      "narration-full.wav ebur128: -27.4 LUFS, LRA 2.9 LU, TP -3.4 dBFS; earshot dual-mono: -24.4 LUFS, noise floor -77.2 dBFS, rms_gated -25.04 dB",
+      "bgm.wav stereo ebur128 & earshot: -34.6 LUFS, LRA 3.1 LU, TP -19.0 dBFS, L/R corr 0.0313; mono pan=0.707 ebur128: -37.5 LUFS (pan=0.5: -40.5 LUFS); rms_gated mono -40.45 dB",
+      "sfx-track.wav ebur128: -40.0 LUFS, LRA 6.8 LU, TP -16.0 dBFS; earshot dual-mono: -37.0 LUFS, rms_gated -31.19 dB, 61 events",
+      "Post-mux fitted gains (residual -29 to -33.8 dB): cn=+9.7..+10.3 dB, cb=+6.25..+6.67 dB, cs=+9.24..+9.89 dB; BGM vs narration -13.7 LU integrated / -15.8 dB active-speech RMS / -9.7 dB p90-vs-median",
+      "Outro ramp 150.00-152.75 s: (final - bgm) +6.92 dB -> +12.79 dB (+5.87 dB surge)",
+      "Speech WPM: 165.0 overall (406 words / 147.6 s clips); range 153.2 (s5) to 181.2 (s1); 47 narration silences >=0.25 s at -45 dB (max 1.483 s)"
+    ],
+    "notes": "ffmpeg ebur128 reports 1-channel mono loudness directly (final -17.1, narr -27.4, sfx -40.0 LUFS), while earshot measure applies a +3.0 dB dual-mono convention to 1-ch inputs (final -14.1, narr -24.4, sfx -37.0 LUFS) and matches ebur128 identically on stereo bgm.wav (-34.6 LUFS). Post-mux BGM-vs-narration ratios are verified directly inside mono final.mp4 via least-squares decomposition, removing mono/stereo weighting ambiguity. read_file with AudioOptions returned text transcripts only, so final_mix_listened is false and listened_intervals is empty."
+  },
+  "not_assessed": [
+    "Direct perceptual listening to renders/landscape/final.mp4 and audio stems: read_file with AudioOptions provided auto-generated text transcripts only (for s1.wav, s2.wav, s6.wav, s7.wav), not raw audible waveforms. Consequently listening-dependent dimensions A1, A2, A3, A4, A7, and A9 are marked not_assessed.",
+    "A1: Perceptual speech intelligibility, sibilance, mouth clicks, breath noise, and perceived masking under BGM.",
+    "A2: Human-ear verification of pronunciation, stress, and consonant clarity for 'biceps femoris', 'Romanian deadlift', 'miss direct', 'flexed', 'half-trained?', and 'Meta-analyses'.",
+    "A3: Synthetic voice naturalness, robotic artifacts, phoneme joins, and edit-boundary clicks/glitches.",
+    "A4: Vocal expressiveness, intonation, emphasis, and emotional energy.",
+    "A7: Musical suitability of 'menu-playful' ('Menu Background Music' by Sunsai) relative to 'calm confidence' / 'evidence-graded' tone and listener fatigue over 3.2 loop repeats.",
+    "A9: Timbral quality, physicality, and perceptual restraint/annoyance of numpy-synthesized SFX (28 rep thuds, 17 ticks, 11 pops, 4 stamps, 1 spark).",
+    "A11: Frame-level audio-to-visual synchronization (e.g., whether rep thuds match 3D Tibi's visible concentric starts); handed off to video-critic.",
+    "Perceptual delivery-rate judgement (whether 181.2 WPM in s1 or 165.0 WPM overall sounds rushed) and cognitive/conceptual pacing (handed off to narration-critic).",
+    "audio/s3.wav, audio/s4.wav, and audio/s5.wav were not inspected via read_file AudioOptions (only via DSP measurements, audio/narration-full.wav, and audio/words.json)."
+  ],
+  "summary": "PARTIAL OBJECTIVE AUDIO REVIEW (54.9/100 over 35/100 applicable weight, 5.5/10, confidence: low, overall_status: needs_substantial_work; no confirmed critical failure; direct perceptual listening unavailable). While technical loudness, true-peak headroom (-17.1 LUFS ebur128 / -14.1 LUFS earshot dual-mono, -1.4 dBTP, 0 clipping), inter-scene narration consistency (0.6 LU spread), A/V stream duration (154.300 s), and zero-whoosh SFX cue coverage (61/61) are clean, the delivered mix fails three concrete engineering checks: (1) BGM sits ~13.7 LU integrated / 15.8 dB active-speech RMS below narration (~6-11 dB louder than brief.json's 22-25 dB MGL-011 target) with zero ducking and direct midband overlap (-3.0 dB mid, -3.3 dB lowmid); (2) audio/bgm.wav (01:15) and final.mp4 (01:43) are stale relative to audio/generate_bed_and_sfx.py (13:13, bed_under_voice_db=22.0); and (3) scripts/studio.py's amix dropout_transition=2 + loudnorm triggers a +5.87 dB outro BGM surge (150.3-152.75 s) while collapsing wide stereo BGM (L/R corr 0.0313) to mono. Additional moderate/polish issues: Kokoro 0.9.4 fallback used (VoiceStudio unreachable, requires user notice), two-engine ASR ambiguity in s6 ('miss direct' -> 'misdirect', 'flexed' -> 'flex'), relatively hot SFX gated RMS/peaks (~7.6 dB below narration gated RMS), brisk s1 hook (181.2 WPM), mechanical ~1.45 s inter-scene gaps, and clamped s6 word timings in words.json. Human perceptual listening is required before final release to assess A1-A4, A7, and A9."
+}

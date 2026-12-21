@@ -3,12 +3,12 @@
 // Each cue carries its words, so Studio.comp.captions highlights the word being spoken.
 // The preset (font, size, plate, lane per role) comes from specs/caption-presets.json; see docs/caption-design.md.
 window.STUDIO_CAPTION_PRESET = {
-  "id": "clean-plate",
-  "format": "portrait",
+  "id": "bare-text",
+  "format": "landscape",
   "enter": "fade",
   "roles": {
     "hook": {
-      "lane": "mid",
+      "lane": "lower",
       "scale": 1.15
     },
     "body": {
@@ -23,3126 +23,3062 @@ window.STUDIO_CAPTION_PRESET = {
 };
 window.STUDIO_CAPTIONS = [
   {
-    "start": 0.21,
-    "end": 0.99,
+    "start": 0.04,
+    "end": 0.55,
     "text": "People curl",
     "words": [
       {
         "text": "People",
-        "start": 0.21,
-        "end": 0.59
+        "start": 0.04,
+        "end": 0.3
       },
       {
         "text": "curl",
-        "start": 0.59,
-        "end": 0.99
+        "start": 0.38,
+        "end": 0.55
       }
     ],
-    "role": "hook",
-    "lane": "lower"
+    "role": "hook"
   },
   {
-    "start": 0.99,
-    "end": 2.15,
-    "text": "in many ways.",
+    "start": 0.55,
+    "end": 1.26,
+    "text": "weights ten",
     "words": [
       {
-        "text": "in",
-        "start": 0.99,
-        "end": 1.19
+        "text": "weights",
+        "start": 0.55,
+        "end": 0.87
       },
       {
-        "text": "many",
-        "start": 1.19,
-        "end": 1.59
-      },
-      {
-        "text": "ways.",
-        "start": 1.59,
-        "end": 2.15
+        "text": "ten",
+        "start": 0.95,
+        "end": 1.26
       }
     ],
-    "role": "hook",
-    "lane": "lower"
+    "role": "hook"
   },
   {
-    "start": 2.15,
-    "end": 2.7,
-    "text": "Do they train",
+    "start": 1.26,
+    "end": 2.0,
+    "text": "different ways",
+    "words": [
+      {
+        "text": "different",
+        "start": 1.26,
+        "end": 1.75
+      },
+      {
+        "text": "ways",
+        "start": 1.75,
+        "end": 2.0
+      }
+    ],
+    "role": "hook"
+  },
+  {
+    "start": 2.0,
+    "end": 2.25,
+    "text": "at",
+    "words": [
+      {
+        "text": "at",
+        "start": 2.0,
+        "end": 2.25
+      }
+    ],
+    "role": "hook"
+  },
+  {
+    "start": 2.25,
+    "end": 3.06,
+    "text": "the gym.",
+    "words": [
+      {
+        "text": "the",
+        "start": 2.25,
+        "end": 2.56
+      },
+      {
+        "text": "gym.",
+        "start": 3.0,
+        "end": 3.02
+      }
+    ],
+    "role": "hook"
+  },
+  {
+    "start": 3.06,
+    "end": 3.59,
+    "text": "Do they really",
     "words": [
       {
         "text": "Do",
-        "start": 2.15,
-        "end": 2.25
-      },
-      {
-        "text": "they",
-        "start": 2.25,
-        "end": 2.42
-      },
-      {
-        "text": "train",
-        "start": 2.46,
-        "end": 2.7
-      }
-    ],
-    "role": "hook",
-    "lane": "lower"
-  },
-  {
-    "start": 2.7,
-    "end": 3.59,
-    "text": "your arms alike?",
-    "words": [
-      {
-        "text": "your",
-        "start": 2.7,
-        "end": 2.9
-      },
-      {
-        "text": "arms",
-        "start": 2.9,
+        "start": 3.06,
         "end": 3.1
       },
       {
-        "text": "alike?",
-        "start": 3.1,
-        "end": 3.47
-      }
-    ],
-    "role": "hook",
-    "lane": "lower"
-  },
-  {
-    "start": 4.696,
-    "end": 5.346,
-    "text": "The biceps bends",
-    "words": [
-      {
-        "text": "The",
-        "start": 4.696,
-        "end": 4.706
+        "text": "they",
+        "start": 3.12,
+        "end": 3.3
       },
       {
-        "text": "biceps",
-        "start": 4.706,
-        "end": 5.046
+        "text": "really",
+        "start": 3.3,
+        "end": 3.59
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 3.59,
+    "end": 4.16,
+    "text": "work your arms",
+    "words": [
+      {
+        "text": "work",
+        "start": 3.59,
+        "end": 3.78
+      },
+      {
+        "text": "your",
+        "start": 3.78,
+        "end": 3.89
+      },
+      {
+        "text": "arms",
+        "start": 3.97,
+        "end": 4.16
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 4.16,
+    "end": 5.01,
+    "text": "differently?",
+    "words": [
+      {
+        "text": "differently?",
+        "start": 4.16,
+        "end": 4.89
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 5.164,
+    "end": 6.124,
+    "text": "It's simple:",
+    "words": [
+      {
+        "text": "It's",
+        "start": 5.164,
+        "end": 5.444
+      },
+      {
+        "text": "simple:",
+        "start": 5.444,
+        "end": 6.094
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 6.124,
+    "end": 6.774,
+    "text": "the big bump",
+    "words": [
+      {
+        "text": "the",
+        "start": 6.124,
+        "end": 6.294
+      },
+      {
+        "text": "big",
+        "start": 6.294,
+        "end": 6.464
+      },
+      {
+        "text": "bump",
+        "start": 6.534,
+        "end": 6.774
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 6.774,
+    "end": 7.194,
+    "text": "on the front",
+    "words": [
+      {
+        "text": "on",
+        "start": 6.774,
+        "end": 6.854
+      },
+      {
+        "text": "the",
+        "start": 6.854,
+        "end": 6.934
+      },
+      {
+        "text": "front",
+        "start": 7.054,
+        "end": 7.194
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 7.194,
+    "end": 7.794,
+    "text": "of your upper",
+    "words": [
+      {
+        "text": "of",
+        "start": 7.194,
+        "end": 7.244
+      },
+      {
+        "text": "your",
+        "start": 7.244,
+        "end": 7.394
+      },
+      {
+        "text": "upper",
+        "start": 7.454,
+        "end": 7.794
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 7.794,
+    "end": 8.324,
+    "text": "arm bends",
+    "words": [
+      {
+        "text": "arm",
+        "start": 7.794,
+        "end": 7.974
       },
       {
         "text": "bends",
-        "start": 5.046,
-        "end": 5.226
+        "start": 8.044,
+        "end": 8.324
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 5.416,
-    "end": 6.066,
-    "text": "your elbow",
+    "start": 8.324,
+    "end": 9.074,
+    "text": "your elbow and",
     "words": [
       {
         "text": "your",
-        "start": 5.416,
-        "end": 5.706
+        "start": 8.324,
+        "end": 8.574
       },
       {
         "text": "elbow",
-        "start": 5.706,
-        "end": 6.066
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 6.066,
-    "end": 6.646,
-    "text": "and turns",
-    "words": [
+        "start": 8.574,
+        "end": 8.614
+      },
       {
         "text": "and",
-        "start": 6.066,
-        "end": 6.286
-      },
+        "start": 9.004,
+        "end": 9.074
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 9.074,
+    "end": 9.634,
+    "text": "turns your",
+    "words": [
       {
         "text": "turns",
-        "start": 6.286,
-        "end": 6.646
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 6.646,
-    "end": 7.636,
-    "text": "your palm up.",
-    "words": [
+        "start": 9.074,
+        "end": 9.344
+      },
       {
         "text": "your",
-        "start": 6.646,
-        "end": 6.936
-      },
-      {
-        "text": "palm",
-        "start": 6.936,
-        "end": 7.196
-      },
-      {
-        "text": "up.",
-        "start": 7.306,
-        "end": 7.516
+        "start": 9.414,
+        "end": 9.634
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 7.656,
-    "end": 8.236,
-    "text": "Brachialis",
+    "start": 9.634,
+    "end": 10.084,
+    "text": "palm up,",
     "words": [
       {
-        "text": "Brachialis",
-        "start": 7.656,
-        "end": 8.236
+        "text": "palm",
+        "start": 9.634,
+        "end": 9.814
+      },
+      {
+        "text": "up,",
+        "start": 9.934,
+        "end": 10.054
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 8.236,
-    "end": 9.536,
-    "text": "and brachioradialis",
+    "start": 10.084,
+    "end": 10.644,
+    "text": "and a couple",
     "words": [
       {
         "text": "and",
-        "start": 8.236,
-        "end": 8.266
+        "start": 10.084,
+        "end": 10.154
       },
       {
-        "text": "brachioradialis",
-        "start": 8.456,
-        "end": 9.536
+        "text": "a",
+        "start": 10.284,
+        "end": 10.334
+      },
+      {
+        "text": "couple",
+        "start": 10.334,
+        "end": 10.644
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 9.536,
-    "end": 10.436,
-    "text": "help bend it.",
+    "start": 10.644,
+    "end": 11.844,
+    "text": "of forearm helpers",
     "words": [
       {
-        "text": "help",
-        "start": 9.536,
-        "end": 9.776
+        "text": "of",
+        "start": 10.644,
+        "end": 11.044
       },
       {
-        "text": "bend",
-        "start": 9.916,
-        "end": 10.116
+        "text": "forearm",
+        "start": 11.044,
+        "end": 11.364
       },
       {
-        "text": "it.",
-        "start": 10.116,
-        "end": 10.316
+        "text": "helpers",
+        "start": 11.364,
+        "end": 11.844
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 10.546,
-    "end": 11.356,
-    "text": "Ten curl setups,",
+    "start": 11.844,
+    "end": 12.324,
+    "text": "chip in.",
+    "words": [
+      {
+        "text": "chip",
+        "start": 11.844,
+        "end": 12.124
+      },
+      {
+        "text": "in.",
+        "start": 12.124,
+        "end": 12.294
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 12.324,
+    "end": 13.284,
+    "text": "Ten curls,",
     "words": [
       {
         "text": "Ten",
-        "start": 10.546,
-        "end": 10.656
+        "start": 12.324,
+        "end": 12.654
       },
       {
-        "text": "curl",
-        "start": 10.716,
-        "end": 10.886
-      },
-      {
-        "text": "setups,",
-        "start": 10.886,
-        "end": 11.356
+        "text": "curls,",
+        "start": 12.714,
+        "end": 13.204
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 11.356,
-    "end": 12.076,
-    "text": "two scores:",
+    "start": 13.284,
+    "end": 14.044,
+    "text": "two one-to-five",
     "words": [
       {
         "text": "two",
-        "start": 11.356,
-        "end": 11.546
+        "start": 13.284,
+        "end": 13.374
       },
       {
-        "text": "scores:",
-        "start": 11.546,
-        "end": 12.076
+        "text": "one-to-five",
+        "start": 13.444,
+        "end": 14.044
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 12.076,
-    "end": 12.866,
-    "text": "growth case",
+    "start": 14.044,
+    "end": 14.934,
+    "text": "scores: growth",
     "words": [
       {
-        "text": "growth",
-        "start": 12.076,
-        "end": 12.546
+        "text": "scores:",
+        "start": 14.044,
+        "end": 14.554
       },
       {
-        "text": "case",
-        "start": 12.546,
-        "end": 12.866
+        "text": "growth",
+        "start": 14.614,
+        "end": 14.934
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 12.866,
-    "end": 13.556,
+    "start": 14.934,
+    "end": 15.614,
     "text": "and ease.",
     "words": [
       {
         "text": "and",
-        "start": 12.866,
-        "end": 13.036
+        "start": 14.934,
+        "end": 15.094
       },
       {
         "text": "ease.",
-        "start": 13.136,
-        "end": 13.436
+        "start": 15.094,
+        "end": 15.494
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 14.252,
-    "end": 14.782,
-    "text": "Two separate",
+    "start": 15.776,
+    "end": 16.246,
+    "text": "Both scores",
     "words": [
       {
-        "text": "Two",
-        "start": 14.252,
-        "end": 14.372
+        "text": "Both",
+        "start": 15.776,
+        "end": 15.916
       },
       {
-        "text": "separate",
-        "start": 14.372,
-        "end": 14.712
+        "text": "scores",
+        "start": 16.066,
+        "end": 16.246
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 14.782,
-    "end": 16.682,
-    "text": "1-to-5 scores:",
+    "start": 16.246,
+    "end": 17.056,
+    "text": "are just our honest",
     "words": [
-      {
-        "text": "1-to-5",
-        "start": 14.782,
-        "end": 15.832,
-        "em": true
-      },
-      {
-        "text": "scores:",
-        "start": 15.932,
-        "end": 16.562
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 16.872,
-    "end": 17.322,
-    "text": "muscle-growth",
-    "words": [
-      {
-        "text": "muscle-growth",
-        "start": 16.872,
-        "end": 17.322
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 17.322,
-    "end": 18.182,
-    "text": "case, and ease",
-    "words": [
-      {
-        "text": "case,",
-        "start": 17.322,
-        "end": 17.732
-      },
-      {
-        "text": "and",
-        "start": 17.732,
-        "end": 17.922
-      },
-      {
-        "text": "ease",
-        "start": 17.922,
-        "end": 18.062
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 18.182,
-    "end": 18.632,
-    "text": "of setup",
-    "words": [
-      {
-        "text": "of",
-        "start": 18.182,
-        "end": 18.312
-      },
-      {
-        "text": "setup",
-        "start": 18.312,
-        "end": 18.632
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 18.632,
-    "end": 19.562,
-    "text": "and execution.",
-    "words": [
-      {
-        "text": "and",
-        "start": 18.632,
-        "end": 18.802
-      },
-      {
-        "text": "execution.",
-        "start": 19.072,
-        "end": 19.562
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 19.562,
-    "end": 19.972,
-    "text": "These are",
-    "words": [
-      {
-        "text": "These",
-        "start": 19.562,
-        "end": 19.952
-      },
       {
         "text": "are",
-        "start": 19.952,
-        "end": 19.972
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 19.972,
-    "end": 20.582,
-    "text": "our judgments,",
-    "words": [
-      {
-        "text": "our",
-        "start": 19.972,
-        "end": 20.092
+        "start": 16.246,
+        "end": 16.396
       },
       {
-        "text": "judgments,",
-        "start": 20.092,
-        "end": 20.582
+        "text": "just",
+        "start": 16.396,
+        "end": 16.566
+      },
+      {
+        "text": "our",
+        "start": 16.616,
+        "end": 16.746
+      },
+      {
+        "text": "honest",
+        "start": 16.746,
+        "end": 17.036
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 20.582,
-    "end": 22.002,
-    "text": "not measured outcomes.",
+    "start": 17.056,
+    "end": 17.966,
+    "text": "coaching guide,",
+    "words": [
+      {
+        "text": "coaching",
+        "start": 17.056,
+        "end": 17.496
+      },
+      {
+        "text": "guide,",
+        "start": 17.496,
+        "end": 17.966
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 17.966,
+    "end": 19.296,
+    "text": "not lab numbers.",
     "words": [
       {
         "text": "not",
-        "start": 20.582,
-        "end": 20.742
+        "start": 17.966,
+        "end": 18.206
       },
       {
-        "text": "measured",
-        "start": 20.772,
-        "end": 21.142
+        "text": "lab",
+        "start": 18.206,
+        "end": 18.446
       },
       {
-        "text": "outcomes.",
-        "start": 21.262,
-        "end": 21.882
+        "text": "numbers.",
+        "start": 18.446,
+        "end": 19.256
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 22.212,
-    "end": 22.872,
-    "text": "Standing dumbbell",
+    "start": 19.296,
+    "end": 20.326,
+    "text": "First, standing",
     "words": [
       {
-        "text": "Standing",
-        "start": 22.212,
-        "end": 22.392
+        "text": "First,",
+        "start": 19.296,
+        "end": 19.746
       },
+      {
+        "text": "standing",
+        "start": 19.746,
+        "end": 20.266
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 20.326,
+    "end": 21.326,
+    "text": "dumbbell curl:",
+    "words": [
       {
         "text": "dumbbell",
-        "start": 22.462,
-        "end": 22.872
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 22.872,
-    "end": 24.052,
-    "text": "curl: growth five,",
-    "words": [
-      {
-        "text": "curl:",
-        "start": 22.872,
-        "end": 23.262
+        "start": 20.326,
+        "end": 20.866
       },
       {
+        "text": "curl:",
+        "start": 20.866,
+        "end": 21.256
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 21.326,
+    "end": 22.316,
+    "text": "growth five,",
+    "words": [
+      {
         "text": "growth",
-        "start": 23.262,
-        "end": 23.662
+        "start": 21.326,
+        "end": 21.756
       },
       {
         "text": "five,",
-        "start": 23.662,
-        "end": 24.052
+        "start": 21.806,
+        "end": 22.316
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 24.052,
-    "end": 24.922,
+    "start": 22.316,
+    "end": 23.256,
     "text": "ease five.",
     "words": [
       {
         "text": "ease",
-        "start": 24.052,
-        "end": 24.182
+        "start": 22.316,
+        "end": 22.336
       },
       {
         "text": "five.",
-        "start": 24.412,
-        "end": 24.802
+        "start": 22.806,
+        "end": 23.136
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 25.652,
-    "end": 26.962,
-    "text": "Barbell or EZ-bar",
-    "words": [
-      {
-        "text": "Barbell",
-        "start": 25.652,
-        "end": 26.132
-      },
-      {
-        "text": "or",
-        "start": 26.132,
-        "end": 26.342
-      },
-      {
-        "text": "EZ-bar",
-        "start": 26.342,
-        "end": 26.962
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 26.962,
-    "end": 27.972,
-    "text": "curl: both arms",
-    "words": [
-      {
-        "text": "curl:",
-        "start": 26.962,
-        "end": 27.552
-      },
-      {
-        "text": "both",
-        "start": 27.552,
-        "end": 27.762
-      },
-      {
-        "text": "arms",
-        "start": 27.762,
-        "end": 27.972
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 27.972,
-    "end": 28.842,
-    "text": "share a simple,",
-    "words": [
-      {
-        "text": "share",
-        "start": 27.972,
-        "end": 28.242
-      },
-      {
-        "text": "a",
-        "start": 28.242,
-        "end": 28.302
-      },
-      {
-        "text": "simple,",
-        "start": 28.432,
-        "end": 28.842
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 28.842,
-    "end": 29.922,
-    "text": "loadable pattern.",
-    "words": [
-      {
-        "text": "loadable",
-        "start": 28.842,
-        "end": 29.152
-      },
-      {
-        "text": "pattern.",
-        "start": 29.212,
-        "end": 29.802
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 30.052,
-    "end": 30.722,
-    "text": "Growth four;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 30.052,
-        "end": 30.302
-      },
-      {
-        "text": "four;",
-        "start": 30.302,
-        "end": 30.662
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 30.722,
-    "end": 31.482,
-    "text": "ease four.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 30.722,
-        "end": 31.042
-      },
-      {
-        "text": "four.",
-        "start": 31.042,
-        "end": 31.482
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 31.482,
-    "end": 32.352,
-    "text": "Use a grip you",
-    "words": [
-      {
-        "text": "Use",
-        "start": 31.482,
-        "end": 31.592
-      },
-      {
-        "text": "a",
-        "start": 31.592,
-        "end": 31.882
-      },
-      {
-        "text": "grip",
-        "start": 31.882,
-        "end": 32.112
-      },
-      {
-        "text": "you",
-        "start": 32.112,
-        "end": 32.352
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 32.352,
-    "end": 33.312,
-    "text": "can control.",
-    "words": [
-      {
-        "text": "can",
-        "start": 32.352,
-        "end": 32.592
-      },
-      {
-        "text": "control.",
-        "start": 32.592,
-        "end": 33.192
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 33.951,
-    "end": 35.241,
-    "text": "Hammer curl:",
-    "words": [
-      {
-        "text": "Hammer",
-        "start": 33.951,
-        "end": 34.531
-      },
-      {
-        "text": "curl:",
-        "start": 34.531,
-        "end": 35.241
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 35.241,
-    "end": 36.161,
-    "text": "handshake grip.",
-    "words": [
-      {
-        "text": "handshake",
-        "start": 35.241,
-        "end": 35.781
-      },
-      {
-        "text": "grip.",
-        "start": 35.781,
-        "end": 36.041
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 36.301,
-    "end": 37.311,
-    "text": "Simple to learn;",
-    "words": [
-      {
-        "text": "Simple",
-        "start": 36.301,
-        "end": 36.631
-      },
-      {
-        "text": "to",
-        "start": 36.631,
-        "end": 36.761
-      },
-      {
-        "text": "learn;",
-        "start": 36.761,
-        "end": 37.191
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 37.481,
-    "end": 38.111,
-    "text": "several elbow",
-    "words": [
-      {
-        "text": "several",
-        "start": 37.481,
-        "end": 37.781
-      },
-      {
-        "text": "elbow",
-        "start": 37.781,
-        "end": 38.101
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 38.111,
-    "end": 39.041,
-    "text": "flexors help.",
-    "words": [
-      {
-        "text": "flexors",
-        "start": 38.111,
-        "end": 38.571
-      },
-      {
-        "text": "help.",
-        "start": 38.571,
-        "end": 38.921
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 39.551,
-    "end": 40.571,
-    "text": "Growth three;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 39.551,
-        "end": 39.931
-      },
-      {
-        "text": "three;",
-        "start": 39.991,
-        "end": 40.451
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 40.691,
-    "end": 41.501,
-    "text": "ease five.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 40.691,
-        "end": 41.001
-      },
-      {
-        "text": "five.",
-        "start": 41.001,
-        "end": 41.501
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 41.501,
-    "end": 42.441,
-    "text": "Does grip change",
-    "words": [
-      {
-        "text": "Does",
-        "start": 41.501,
-        "end": 41.881
-      },
-      {
-        "text": "grip",
-        "start": 41.881,
-        "end": 42.051
-      },
-      {
-        "text": "change",
-        "start": 42.051,
-        "end": 42.441
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 42.441,
-    "end": 43.161,
-    "text": "growth?",
-    "words": [
-      {
-        "text": "growth?",
-        "start": 42.441,
-        "end": 43.041
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 43.841,
-    "end": 44.911,
-    "text": "Incline dumbbell",
-    "words": [
-      {
-        "text": "Incline",
-        "start": 43.841,
-        "end": 44.251
-      },
-      {
-        "text": "dumbbell",
-        "start": 44.251,
-        "end": 44.911
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 44.911,
-    "end": 45.941,
-    "text": "curl: lean back,",
-    "words": [
-      {
-        "text": "curl:",
-        "start": 44.911,
-        "end": 45.361
-      },
-      {
-        "text": "lean",
-        "start": 45.391,
-        "end": 45.581
-      },
-      {
-        "text": "back,",
-        "start": 45.581,
-        "end": 45.821
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 46.111,
-    "end": 46.551,
-    "text": "let your upper",
-    "words": [
-      {
-        "text": "let",
-        "start": 46.111,
-        "end": 46.141
-      },
-      {
-        "text": "your",
-        "start": 46.141,
-        "end": 46.361
-      },
-      {
-        "text": "upper",
-        "start": 46.361,
-        "end": 46.551
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 46.551,
-    "end": 47.441,
-    "text": "arms sit slightly",
-    "words": [
-      {
-        "text": "arms",
-        "start": 46.551,
-        "end": 46.681
-      },
-      {
-        "text": "sit",
-        "start": 46.681,
-        "end": 47.071
-      },
-      {
-        "text": "slightly",
-        "start": 47.241,
-        "end": 47.441
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 47.441,
-    "end": 48.571,
-    "text": "behind your torso,",
-    "words": [
-      {
-        "text": "behind",
-        "start": 47.441,
-        "end": 47.681
-      },
-      {
-        "text": "your",
-        "start": 47.681,
-        "end": 47.921
-      },
-      {
-        "text": "torso,",
-        "start": 47.921,
-        "end": 48.451
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 48.591,
-    "end": 48.961,
-    "text": "and curl",
-    "words": [
-      {
-        "text": "and",
-        "start": 48.591,
-        "end": 48.701
-      },
-      {
-        "text": "curl",
-        "start": 48.701,
-        "end": 48.961
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 48.961,
-    "end": 49.801,
-    "text": "without swinging.",
-    "words": [
-      {
-        "text": "without",
-        "start": 48.961,
-        "end": 49.271
-      },
-      {
-        "text": "swinging.",
-        "start": 49.391,
-        "end": 49.681
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 49.951,
-    "end": 50.971,
-    "text": "Growth four;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 49.951,
-        "end": 50.341
-      },
-      {
-        "text": "four;",
-        "start": 50.341,
-        "end": 50.971
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 50.971,
-    "end": 51.941,
-    "text": "ease three.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 50.971,
-        "end": 51.121
-      },
-      {
-        "text": "three.",
-        "start": 51.391,
-        "end": 51.821
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 52.676,
-    "end": 54.076,
-    "text": "One 12-week trial",
-    "words": [
-      {
-        "text": "One",
-        "start": 52.676,
-        "end": 52.686
-      },
-      {
-        "text": "12-week",
-        "start": 52.686,
-        "end": 53.586,
-        "em": true
-      },
-      {
-        "text": "trial",
-        "start": 53.586,
-        "end": 53.956
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 54.076,
-    "end": 55.176,
-    "text": "followed 21",
-    "words": [
-      {
-        "text": "followed",
-        "start": 54.076,
-        "end": 54.646
-      },
-      {
-        "text": "21",
-        "start": 54.686,
-        "end": 55.176,
-        "em": true
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 55.176,
-    "end": 56.546,
-    "text": "untrained adults.",
-    "words": [
-      {
-        "text": "untrained",
-        "start": 55.176,
-        "end": 55.926
-      },
-      {
-        "text": "adults.",
-        "start": 55.926,
-        "end": 56.546
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 56.546,
-    "end": 57.336,
-    "text": "Incline curls",
-    "words": [
-      {
-        "text": "Incline",
-        "start": 56.546,
-        "end": 57.006
-      },
-      {
-        "text": "curls",
-        "start": 57.006,
-        "end": 57.336
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 57.336,
-    "end": 58.546,
-    "text": "favored biceps;",
-    "words": [
-      {
-        "text": "favored",
-        "start": 57.336,
-        "end": 57.806
-      },
-      {
-        "text": "biceps;",
-        "start": 57.806,
-        "end": 58.426
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 58.596,
-    "end": 59.176,
-    "text": "preacher curls",
-    "words": [
-      {
-        "text": "preacher",
-        "start": 58.596,
-        "end": 58.886
-      },
-      {
-        "text": "curls",
-        "start": 58.886,
-        "end": 59.176
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 59.176,
-    "end": 60.186,
-    "text": "favored brachialis",
-    "words": [
-      {
-        "text": "favored",
-        "start": 59.176,
-        "end": 59.586
-      },
-      {
-        "text": "brachialis",
-        "start": 59.586,
-        "end": 60.186
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 60.186,
-    "end": 61.586,
-    "text": "and brachioradialis.",
-    "words": [
-      {
-        "text": "and",
-        "start": 60.186,
-        "end": 60.336
-      },
-      {
-        "text": "brachioradialis.",
-        "start": 60.436,
-        "end": 61.466
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 61.726,
-    "end": 62.426,
-    "text": "Total elbow-flexor",
-    "words": [
-      {
-        "text": "Total",
-        "start": 61.726,
-        "end": 61.766
-      },
-      {
-        "text": "elbow-flexor",
-        "start": 61.766,
-        "end": 62.426
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 62.426,
-    "end": 62.796,
-    "text": "growth",
-    "words": [
-      {
-        "text": "growth",
-        "start": 62.426,
-        "end": 62.796
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 62.796,
-    "end": 63.746,
-    "text": "was similar.",
-    "words": [
-      {
-        "text": "was",
-        "start": 62.796,
-        "end": 62.976
-      },
-      {
-        "text": "similar.",
-        "start": 62.976,
-        "end": 63.626
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 64.377,
-    "end": 65.407,
-    "text": "Bayesian curl:",
-    "words": [
-      {
-        "text": "Bayesian",
-        "start": 64.377,
-        "end": 64.777
-      },
-      {
-        "text": "curl:",
-        "start": 64.807,
-        "end": 65.407
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 65.407,
-    "end": 66.407,
-    "text": "arm starts behind",
-    "words": [
-      {
-        "text": "arm",
-        "start": 65.407,
-        "end": 65.597
-      },
-      {
-        "text": "starts",
-        "start": 65.607,
-        "end": 66.007
-      },
-      {
-        "text": "behind",
-        "start": 66.007,
-        "end": 66.407
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 66.407,
-    "end": 66.897,
-    "text": "you.",
-    "words": [
-      {
-        "text": "you.",
-        "start": 66.407,
-        "end": 66.887
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 66.897,
-    "end": 67.977,
-    "text": "Growth four;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 66.897,
-        "end": 67.437
-      },
-      {
-        "text": "four;",
-        "start": 67.437,
-        "end": 67.977
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 67.977,
-    "end": 68.837,
-    "text": "ease two.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 67.977,
-        "end": 68.337
-      },
-      {
-        "text": "two.",
-        "start": 68.337,
-        "end": 68.717
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 68.927,
-    "end": 69.447,
-    "text": "Could it beat",
-    "words": [
-      {
-        "text": "Could",
-        "start": 68.927,
-        "end": 69.097
-      },
-      {
-        "text": "it",
-        "start": 69.097,
-        "end": 69.117
-      },
-      {
-        "text": "beat",
-        "start": 69.227,
-        "end": 69.447
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 69.447,
-    "end": 70.187,
-    "text": "preacher?",
-    "words": [
-      {
-        "text": "preacher?",
-        "start": 69.447,
-        "end": 70.127
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 70.187,
-    "end": 70.807,
-    "text": "In a small",
-    "words": [
-      {
-        "text": "In",
-        "start": 70.187,
-        "end": 70.247
-      },
-      {
-        "text": "a",
-        "start": 70.247,
-        "end": 70.357
-      },
-      {
-        "text": "small",
-        "start": 70.477,
-        "end": 70.687
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 70.947,
-    "end": 71.717,
-    "text": "ten-week trial,",
-    "words": [
-      {
-        "text": "ten-week",
-        "start": 70.947,
-        "end": 71.317
-      },
-      {
-        "text": "trial,",
-        "start": 71.317,
-        "end": 71.717
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 71.717,
-    "end": 72.597,
-    "text": "matched preacher",
-    "words": [
-      {
-        "text": "matched",
-        "start": 71.717,
-        "end": 72.127
-      },
-      {
-        "text": "preacher",
-        "start": 72.127,
-        "end": 72.597
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 72.597,
-    "end": 73.207,
-    "text": "and Bayesian",
-    "words": [
-      {
-        "text": "and",
-        "start": 72.597,
-        "end": 72.767
-      },
-      {
-        "text": "Bayesian",
-        "start": 72.767,
-        "end": 73.087
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 73.437,
-    "end": 73.807,
-    "text": "cable curls",
-    "words": [
-      {
-        "text": "cable",
-        "start": 73.437,
-        "end": 73.517
-      },
-      {
-        "text": "curls",
-        "start": 73.517,
-        "end": 73.807
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 73.807,
-    "end": 75.107,
-    "text": "had similar outcomes.",
-    "words": [
-      {
-        "text": "had",
-        "start": 73.807,
-        "end": 73.977
-      },
-      {
-        "text": "similar",
-        "start": 73.977,
-        "end": 74.387
-      },
-      {
-        "text": "outcomes.",
-        "start": 74.387,
-        "end": 74.987
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 76.036,
-    "end": 76.866,
-    "text": "Standing cable",
-    "words": [
-      {
-        "text": "Standing",
-        "start": 76.036,
-        "end": 76.446
-      },
-      {
-        "text": "cable",
-        "start": 76.476,
-        "end": 76.866
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 76.866,
-    "end": 77.606,
-    "text": "curl: line up",
-    "words": [
-      {
-        "text": "curl:",
-        "start": 76.866,
-        "end": 77.336
-      },
-      {
-        "text": "line",
-        "start": 77.406,
-        "end": 77.516
-      },
-      {
-        "text": "up",
-        "start": 77.516,
-        "end": 77.606
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 77.606,
-    "end": 78.386,
-    "text": "with the pulley;",
-    "words": [
-      {
-        "text": "with",
-        "start": 77.606,
-        "end": 77.766
-      },
-      {
-        "text": "the",
-        "start": 77.826,
-        "end": 77.876
-      },
-      {
-        "text": "pulley;",
-        "start": 77.976,
-        "end": 78.266
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 78.416,
-    "end": 79.636,
-    "text": "keep elbows quiet.",
-    "words": [
-      {
-        "text": "keep",
-        "start": 78.416,
-        "end": 78.526
-      },
-      {
-        "text": "elbows",
-        "start": 78.526,
-        "end": 78.906
-      },
-      {
-        "text": "quiet.",
-        "start": 78.906,
-        "end": 79.636
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 79.636,
-    "end": 80.456,
-    "text": "Growth four;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 79.636,
-        "end": 80.086
-      },
-      {
-        "text": "four;",
-        "start": 80.086,
-        "end": 80.456
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 80.456,
-    "end": 81.106,
-    "text": "ease three.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 80.456,
-        "end": 80.756
-      },
-      {
-        "text": "three.",
-        "start": 80.756,
-        "end": 81.086
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 81.106,
-    "end": 81.656,
-    "text": "Setup takes",
-    "words": [
-      {
-        "text": "Setup",
-        "start": 81.106,
-        "end": 81.316
-      },
-      {
-        "text": "takes",
-        "start": 81.406,
-        "end": 81.586
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 81.656,
-    "end": 82.316,
-    "text": "dialing in.",
-    "words": [
-      {
-        "text": "dialing",
-        "start": 81.656,
-        "end": 82.016
-      },
-      {
-        "text": "in.",
-        "start": 82.016,
-        "end": 82.196
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 83.213,
-    "end": 84.143,
-    "text": "Spider curl:",
-    "words": [
-      {
-        "text": "Spider",
-        "start": 83.213,
-        "end": 83.803
-      },
-      {
-        "text": "curl:",
-        "start": 83.803,
-        "end": 84.023
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 84.583,
-    "end": 85.203,
-    "text": "chest rests on",
-    "words": [
-      {
-        "text": "chest",
-        "start": 84.583,
-        "end": 84.713
-      },
-      {
-        "text": "rests",
-        "start": 84.713,
-        "end": 85.073
-      },
-      {
-        "text": "on",
-        "start": 85.073,
-        "end": 85.203
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 85.203,
-    "end": 86.193,
-    "text": "an angled bench,",
-    "words": [
-      {
-        "text": "an",
-        "start": 85.203,
-        "end": 85.353
-      },
-      {
-        "text": "angled",
-        "start": 85.353,
-        "end": 85.793
-      },
-      {
-        "text": "bench,",
-        "start": 85.793,
-        "end": 86.193
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 86.193,
-    "end": 87.183,
-    "text": "which helps limit",
-    "words": [
-      {
-        "text": "which",
-        "start": 86.193,
-        "end": 86.503
-      },
-      {
-        "text": "helps",
-        "start": 86.533,
-        "end": 86.823
-      },
-      {
-        "text": "limit",
-        "start": 86.883,
-        "end": 87.083
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 87.183,
-    "end": 87.833,
-    "text": "torso swing.",
-    "words": [
-      {
-        "text": "torso",
-        "start": 87.183,
-        "end": 87.473
-      },
-      {
-        "text": "swing.",
-        "start": 87.473,
-        "end": 87.833
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 87.833,
-    "end": 89.013,
-    "text": "Growth three;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 87.833,
-        "end": 88.623
-      },
-      {
-        "text": "three;",
-        "start": 88.623,
-        "end": 89.013
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 89.013,
-    "end": 89.993,
-    "text": "ease three.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 89.013,
-        "end": 89.553
-      },
-      {
-        "text": "three.",
-        "start": 89.553,
-        "end": 89.993
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 89.993,
-    "end": 91.203,
-    "text": "Setup is more",
-    "words": [
-      {
-        "text": "Setup",
-        "start": 89.993,
-        "end": 90.653
-      },
-      {
-        "text": "is",
-        "start": 90.653,
-        "end": 90.723
-      },
-      {
-        "text": "more",
-        "start": 90.793,
-        "end": 91.203
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 91.203,
-    "end": 92.553,
-    "text": "specialized.",
-    "words": [
-      {
-        "text": "specialized.",
-        "start": 91.203,
-        "end": 92.433
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 93.183,
-    "end": 93.993,
-    "text": "Concentration",
-    "words": [
-      {
-        "text": "Concentration",
-        "start": 93.183,
-        "end": 93.993
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 93.993,
-    "end": 95.003,
-    "text": "curl: brace one",
-    "words": [
-      {
-        "text": "curl:",
-        "start": 93.993,
-        "end": 94.473
-      },
-      {
-        "text": "brace",
-        "start": 94.603,
-        "end": 94.803
-      },
-      {
-        "text": "one",
-        "start": 94.803,
-        "end": 95.003
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 95.003,
-    "end": 95.853,
-    "text": "elbow inside",
-    "words": [
-      {
-        "text": "elbow",
-        "start": 95.003,
-        "end": 95.373
-      },
-      {
-        "text": "inside",
-        "start": 95.373,
-        "end": 95.783
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 95.853,
-    "end": 96.633,
-    "text": "your thigh.",
-    "words": [
-      {
-        "text": "your",
-        "start": 95.853,
-        "end": 96.083
-      },
-      {
-        "text": "thigh.",
-        "start": 96.083,
-        "end": 96.593
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 96.633,
-    "end": 97.133,
-    "text": "Growth three;",
-    "words": [
-      {
-        "text": "Growth",
-        "start": 96.633,
-        "end": 96.773
-      },
-      {
-        "text": "three;",
-        "start": 96.943,
-        "end": 97.133
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 97.133,
-    "end": 98.073,
-    "text": "ease four.",
-    "words": [
-      {
-        "text": "ease",
-        "start": 97.133,
-        "end": 97.533
-      },
-      {
-        "text": "four.",
-        "start": 97.533,
-        "end": 97.953
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 98.183,
-    "end": 99.083,
-    "text": "Easy to monitor,",
+    "start": 23.316,
+    "end": 23.746,
+    "text": "Easy to learn",
     "words": [
       {
         "text": "Easy",
-        "start": 98.183,
-        "end": 98.373
+        "start": 23.316,
+        "end": 23.386
       },
       {
         "text": "to",
-        "start": 98.373,
-        "end": 98.493
+        "start": 23.436,
+        "end": 23.486
       },
       {
-        "text": "monitor,",
-        "start": 98.493,
-        "end": 98.963
+        "text": "learn",
+        "start": 23.486,
+        "end": 23.746
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 99.083,
-    "end": 99.613,
-    "text": "but one arm",
+    "start": 23.746,
+    "end": 24.316,
+    "text": "anywhere.",
     "words": [
       {
-        "text": "but",
-        "start": 99.083,
-        "end": 99.173
+        "text": "anywhere.",
+        "start": 23.746,
+        "end": 24.196
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 24.535,
+    "end": 25.235,
+    "text": "Second,",
+    "words": [
+      {
+        "text": "Second,",
+        "start": 24.535,
+        "end": 25.115
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 25.465,
+    "end": 26.625,
+    "text": "barbell or E-Z",
+    "words": [
+      {
+        "text": "barbell",
+        "start": 25.465,
+        "end": 26.085
+      },
+      {
+        "text": "or",
+        "start": 26.085,
+        "end": 26.265
+      },
+      {
+        "text": "E-Z",
+        "start": 26.265,
+        "end": 26.625
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 26.625,
+    "end": 27.605,
+    "text": "bar curl.",
+    "words": [
+      {
+        "text": "bar",
+        "start": 26.625,
+        "end": 26.895
+      },
+      {
+        "text": "curl.",
+        "start": 26.895,
+        "end": 27.555
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 27.605,
+    "end": 28.255,
+    "text": "Both hands",
+    "words": [
+      {
+        "text": "Both",
+        "start": 27.605,
+        "end": 27.805
+      },
+      {
+        "text": "hands",
+        "start": 27.875,
+        "end": 28.135
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 28.485,
+    "end": 28.705,
+    "text": "share one steady",
+    "words": [
+      {
+        "text": "share",
+        "start": 28.485,
+        "end": 28.505
       },
       {
         "text": "one",
-        "start": 99.173,
-        "end": 99.393
+        "start": 28.505,
+        "end": 28.705
+      },
+      {
+        "text": "steady",
+        "start": 28.705,
+        "end": 28.705
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 28.705,
+    "end": 30.445,
+    "text": "bar so adding",
+    "words": [
+      {
+        "text": "bar",
+        "start": 28.705,
+        "end": 29.015
+      },
+      {
+        "text": "so",
+        "start": 29.015,
+        "end": 29.095
+      },
+      {
+        "text": "adding",
+        "start": 29.095,
+        "end": 30.445
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 30.445,
+    "end": 31.2,
+    "text": "weight is",
+    "words": [
+      {
+        "text": "weight",
+        "start": 30.445,
+        "end": 30.695
+      },
+      {
+        "text": "is",
+        "start": 31.035,
+        "end": 31.2
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 31.2,
+    "end": 31.735,
+    "text": "simple.",
+    "words": [
+      {
+        "text": "simple.",
+        "start": 31.2,
+        "end": 31.695
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 31.735,
+    "end": 32.755,
+    "text": "Growth four,",
+    "words": [
+      {
+        "text": "Growth",
+        "start": 31.735,
+        "end": 32.145
+      },
+      {
+        "text": "four,",
+        "start": 32.245,
+        "end": 32.725
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 32.755,
+    "end": 33.845,
+    "text": "ease four.",
+    "words": [
+      {
+        "text": "ease",
+        "start": 32.755,
+        "end": 33.095
+      },
+      {
+        "text": "four.",
+        "start": 33.095,
+        "end": 33.725
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 36.351,
+    "end": 37.351,
+    "text": "Third, hammer",
+    "words": [
+      {
+        "text": "Third,",
+        "start": 36.351,
+        "end": 36.871
+      },
+      {
+        "text": "hammer",
+        "start": 36.971,
+        "end": 37.351
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 37.351,
+    "end": 37.971,
+    "text": "curl.",
+    "words": [
+      {
+        "text": "curl.",
+        "start": 37.351,
+        "end": 37.931
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 37.971,
+    "end": 38.416,
+    "text": "Hold them like",
+    "words": [
+      {
+        "text": "Hold",
+        "start": 37.971,
+        "end": 38.121
+      },
+      {
+        "text": "them",
+        "start": 38.121,
+        "end": 38.241
+      },
+      {
+        "text": "like",
+        "start": 38.241,
+        "end": 38.416
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 38.416,
+    "end": 39.071,
+    "text": "a handshake —",
+    "words": [
+      {
+        "text": "a",
+        "start": 38.416,
+        "end": 38.591
+      },
+      {
+        "text": "handshake",
+        "start": 38.591,
+        "end": 39.071
+      },
+      {
+        "text": "—",
+        "start": 39.071,
+        "end": 39.071
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 39.071,
+    "end": 39.691,
+    "text": "thumbs up.",
+    "words": [
+      {
+        "text": "thumbs",
+        "start": 39.071,
+        "end": 39.201
+      },
+      {
+        "text": "up.",
+        "start": 39.451,
+        "end": 39.651
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 39.691,
+    "end": 40.311,
+    "text": "Easy to learn",
+    "words": [
+      {
+        "text": "Easy",
+        "start": 39.691,
+        "end": 39.881
+      },
+      {
+        "text": "to",
+        "start": 39.881,
+        "end": 39.961
+      },
+      {
+        "text": "learn",
+        "start": 39.961,
+        "end": 40.311
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 40.311,
+    "end": 40.901,
+    "text": "and hits more",
+    "words": [
+      {
+        "text": "and",
+        "start": 40.311,
+        "end": 40.451
+      },
+      {
+        "text": "hits",
+        "start": 40.451,
+        "end": 40.651
+      },
+      {
+        "text": "more",
+        "start": 40.671,
+        "end": 40.901
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 40.901,
+    "end": 41.891,
+    "text": "outer forearm.",
+    "words": [
+      {
+        "text": "outer",
+        "start": 40.901,
+        "end": 40.931
+      },
+      {
+        "text": "forearm.",
+        "start": 41.321,
+        "end": 41.851
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 41.891,
+    "end": 42.611,
+    "text": "Growth three,",
+    "words": [
+      {
+        "text": "Growth",
+        "start": 41.891,
+        "end": 42.131
+      },
+      {
+        "text": "three,",
+        "start": 42.131,
+        "end": 42.611
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 42.611,
+    "end": 43.511,
+    "text": "ease five.",
+    "words": [
+      {
+        "text": "ease",
+        "start": 42.611,
+        "end": 42.851
+      },
+      {
+        "text": "five.",
+        "start": 42.881,
+        "end": 43.391
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 43.796,
+    "end": 44.706,
+    "text": "Fourth, incline",
+    "words": [
+      {
+        "text": "Fourth,",
+        "start": 43.796,
+        "end": 44.206
+      },
+      {
+        "text": "incline",
+        "start": 44.206,
+        "end": 44.706
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 44.706,
+    "end": 45.706,
+    "text": "dumbbell curl.",
+    "words": [
+      {
+        "text": "dumbbell",
+        "start": 44.706,
+        "end": 45.266
+      },
+      {
+        "text": "curl.",
+        "start": 45.276,
+        "end": 45.706
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 45.706,
+    "end": 46.146,
+    "text": "Lean back so",
+    "words": [
+      {
+        "text": "Lean",
+        "start": 45.706,
+        "end": 45.866
+      },
+      {
+        "text": "back",
+        "start": 45.866,
+        "end": 45.996
+      },
+      {
+        "text": "so",
+        "start": 45.996,
+        "end": 46.146
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 46.146,
+    "end": 46.836,
+    "text": "your elbows sit",
+    "words": [
+      {
+        "text": "your",
+        "start": 46.146,
+        "end": 46.346
+      },
+      {
+        "text": "elbows",
+        "start": 46.346,
+        "end": 46.666
+      },
+      {
+        "text": "sit",
+        "start": 46.666,
+        "end": 46.826
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 46.836,
+    "end": 47.436,
+    "text": "behind you",
+    "words": [
+      {
+        "text": "behind",
+        "start": 46.836,
+        "end": 47.156
+      },
+      {
+        "text": "you",
+        "start": 47.156,
+        "end": 47.316
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 47.476,
+    "end": 48.156,
+    "text": "and curl without",
+    "words": [
+      {
+        "text": "and",
+        "start": 47.476,
+        "end": 47.496
+      },
+      {
+        "text": "curl",
+        "start": 47.496,
+        "end": 47.656
+      },
+      {
+        "text": "without",
+        "start": 47.756,
+        "end": 48.156
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 48.156,
+    "end": 48.836,
+    "text": "swinging.",
+    "words": [
+      {
+        "text": "swinging.",
+        "start": 48.156,
+        "end": 48.836
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 48.836,
+    "end": 49.926,
+    "text": "Growth four,",
+    "words": [
+      {
+        "text": "Growth",
+        "start": 48.836,
+        "end": 49.456
+      },
+      {
+        "text": "four,",
+        "start": 49.456,
+        "end": 49.926
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 49.926,
+    "end": 50.876,
+    "text": "ease three.",
+    "words": [
+      {
+        "text": "ease",
+        "start": 49.926,
+        "end": 50.246
+      },
+      {
+        "text": "three.",
+        "start": 50.246,
+        "end": 50.756
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 51.154,
+    "end": 52.484,
+    "text": "Fifth, preacher",
+    "words": [
+      {
+        "text": "Fifth,",
+        "start": 51.154,
+        "end": 51.534
+      },
+      {
+        "text": "preacher",
+        "start": 51.834,
+        "end": 52.484
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 52.484,
+    "end": 53.964,
+    "text": "curl: growth four,",
+    "words": [
+      {
+        "text": "curl:",
+        "start": 52.484,
+        "end": 53.044
+      },
+      {
+        "text": "growth",
+        "start": 53.044,
+        "end": 53.504
+      },
+      {
+        "text": "four,",
+        "start": 53.504,
+        "end": 53.964
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 53.964,
+    "end": 54.834,
+    "text": "ease four.",
+    "words": [
+      {
+        "text": "ease",
+        "start": 53.964,
+        "end": 54.194
+      },
+      {
+        "text": "four.",
+        "start": 54.284,
+        "end": 54.834
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 54.834,
+    "end": 55.704,
+    "text": "In a twelve-week",
+    "words": [
+      {
+        "text": "In",
+        "start": 54.834,
+        "end": 54.964
+      },
+      {
+        "text": "a",
+        "start": 54.964,
+        "end": 55.024
+      },
+      {
+        "text": "twelve-week",
+        "start": 55.024,
+        "end": 55.704
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 55.704,
+    "end": 56.174,
+    "text": "study of",
+    "words": [
+      {
+        "text": "study",
+        "start": 55.704,
+        "end": 56.034
+      },
+      {
+        "text": "of",
+        "start": 56.054,
+        "end": 56.174
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 56.174,
+    "end": 57.354,
+    "text": "twenty-one beginners,",
+    "words": [
+      {
+        "text": "twenty-one",
+        "start": 56.174,
+        "end": 56.334
+      },
+      {
+        "text": "beginners,",
+        "start": 56.734,
+        "end": 57.234
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 57.364,
+    "end": 58.044,
+    "text": "incline favored",
+    "words": [
+      {
+        "text": "incline",
+        "start": 57.364,
+        "end": 57.554
+      },
+      {
+        "text": "favored",
+        "start": 58.024,
+        "end": 58.044
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 58.044,
+    "end": 58.504,
+    "text": "the front",
+    "words": [
+      {
+        "text": "the",
+        "start": 58.044,
+        "end": 58.174
+      },
+      {
+        "text": "front",
+        "start": 58.224,
+        "end": 58.504
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 58.504,
+    "end": 59.074,
+    "text": "bump while",
+    "words": [
+      {
+        "text": "bump",
+        "start": 58.504,
+        "end": 58.774
+      },
+      {
+        "text": "while",
+        "start": 58.904,
+        "end": 59.074
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 59.074,
+    "end": 59.974,
+    "text": "preacher favored",
+    "words": [
+      {
+        "text": "preacher",
+        "start": 59.074,
+        "end": 59.094
+      },
+      {
+        "text": "favored",
+        "start": 59.574,
+        "end": 59.964
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 59.974,
+    "end": 61.254,
+    "text": "the helper muscles.",
+    "words": [
+      {
+        "text": "the",
+        "start": 59.974,
+        "end": 60.154
+      },
+      {
+        "text": "helper",
+        "start": 60.154,
+        "end": 60.274
+      },
+      {
+        "text": "muscles.",
+        "start": 60.674,
+        "end": 61.134
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 61.264,
+    "end": 61.934,
+    "text": "Total arm growth",
+    "words": [
+      {
+        "text": "Total",
+        "start": 61.264,
+        "end": 61.414
       },
       {
         "text": "arm",
-        "start": 99.393,
-        "end": 99.613
+        "start": 61.414,
+        "end": 61.454
+      },
+      {
+        "text": "growth",
+        "start": 61.454,
+        "end": 61.934
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 99.613,
-    "end": 100.363,
+    "start": 61.934,
+    "end": 62.614,
+    "text": "came out pretty",
+    "words": [
+      {
+        "text": "came",
+        "start": 61.934,
+        "end": 62.074
+      },
+      {
+        "text": "out",
+        "start": 62.124,
+        "end": 62.234
+      },
+      {
+        "text": "pretty",
+        "start": 62.304,
+        "end": 62.614
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 62.614,
+    "end": 63.214,
+    "text": "close.",
+    "words": [
+      {
+        "text": "close.",
+        "start": 62.614,
+        "end": 63.094
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 63.397,
+    "end": 63.987,
+    "text": "Sixth,",
+    "words": [
+      {
+        "text": "Sixth,",
+        "start": 63.397,
+        "end": 63.867
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 64.167,
+    "end": 64.937,
+    "text": "behind-the-back",
+    "words": [
+      {
+        "text": "behind-the-back",
+        "start": 64.167,
+        "end": 64.937
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 64.937,
+    "end": 65.827,
+    "text": "cable curl —",
+    "words": [
+      {
+        "text": "cable",
+        "start": 64.937,
+        "end": 65.337
+      },
+      {
+        "text": "curl",
+        "start": 65.337,
+        "end": 65.827
+      },
+      {
+        "text": "—",
+        "start": 65.827,
+        "end": 65.827
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 65.827,
+    "end": 66.777,
+    "text": "called a Bayesian",
+    "words": [
+      {
+        "text": "called",
+        "start": 65.827,
+        "end": 66.287
+      },
+      {
+        "text": "a",
+        "start": 66.287,
+        "end": 66.357
+      },
+      {
+        "text": "Bayesian",
+        "start": 66.357,
+        "end": 66.777
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 66.777,
+    "end": 67.377,
+    "text": "curl.",
+    "words": [
+      {
+        "text": "curl.",
+        "start": 66.777,
+        "end": 67.377
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 67.377,
+    "end": 68.007,
+    "text": "The cable keeps",
+    "words": [
+      {
+        "text": "The",
+        "start": 67.377,
+        "end": 67.477
+      },
+      {
+        "text": "cable",
+        "start": 67.477,
+        "end": 67.777
+      },
+      {
+        "text": "keeps",
+        "start": 67.777,
+        "end": 67.887
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 68.127,
+    "end": 68.497,
+    "text": "pulling",
+    "words": [
+      {
+        "text": "pulling",
+        "start": 68.127,
+        "end": 68.497
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 68.497,
+    "end": 69.527,
+    "text": "from behind you.",
+    "words": [
+      {
+        "text": "from",
+        "start": 68.497,
+        "end": 68.677
+      },
+      {
+        "text": "behind",
+        "start": 68.777,
+        "end": 69.057
+      },
+      {
+        "text": "you.",
+        "start": 69.107,
+        "end": 69.407
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 69.547,
+    "end": 70.137,
+    "text": "Growth",
+    "words": [
+      {
+        "text": "Growth",
+        "start": 69.547,
+        "end": 70.017
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 70.327,
+    "end": 71.497,
+    "text": "four, ease two.",
+    "words": [
+      {
+        "text": "four,",
+        "start": 70.327,
+        "end": 70.577
+      },
+      {
+        "text": "ease",
+        "start": 70.577,
+        "end": 70.877
+      },
+      {
+        "text": "two.",
+        "start": 70.977,
+        "end": 71.497
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 71.497,
+    "end": 72.347,
+    "text": "A small ten-week",
+    "words": [
+      {
+        "text": "A",
+        "start": 71.497,
+        "end": 71.557
+      },
+      {
+        "text": "small",
+        "start": 71.557,
+        "end": 71.817
+      },
+      {
+        "text": "ten-week",
+        "start": 71.817,
+        "end": 72.347
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 72.347,
+    "end": 72.877,
+    "text": "study saw it",
+    "words": [
+      {
+        "text": "study",
+        "start": 72.347,
+        "end": 72.617
+      },
+      {
+        "text": "saw",
+        "start": 72.617,
+        "end": 72.777
+      },
+      {
+        "text": "it",
+        "start": 72.777,
+        "end": 72.877
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 72.877,
+    "end": 73.307,
+    "text": "match the",
+    "words": [
+      {
+        "text": "match",
+        "start": 72.877,
+        "end": 73.147
+      },
+      {
+        "text": "the",
+        "start": 73.147,
+        "end": 73.257
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 73.307,
+    "end": 74.287,
+    "text": "preacher curl.",
+    "words": [
+      {
+        "text": "preacher",
+        "start": 73.307,
+        "end": 73.607
+      },
+      {
+        "text": "curl.",
+        "start": 73.887,
+        "end": 74.167
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 74.497,
+    "end": 76.097,
+    "text": "Seventh, standing",
+    "words": [
+      {
+        "text": "Seventh,",
+        "start": 74.497,
+        "end": 75.317
+      },
+      {
+        "text": "standing",
+        "start": 75.317,
+        "end": 76.037
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 76.097,
+    "end": 77.037,
+    "text": "cable curl.",
+    "words": [
+      {
+        "text": "cable",
+        "start": 76.097,
+        "end": 76.337
+      },
+      {
+        "text": "curl.",
+        "start": 76.337,
+        "end": 77.037
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 77.037,
+    "end": 77.977,
+    "text": "Face the machine,",
+    "words": [
+      {
+        "text": "Face",
+        "start": 77.037,
+        "end": 77.227
+      },
+      {
+        "text": "the",
+        "start": 77.227,
+        "end": 77.407
+      },
+      {
+        "text": "machine,",
+        "start": 77.407,
+        "end": 77.977
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 77.977,
+    "end": 78.657,
+    "text": "elbows glued",
+    "words": [
+      {
+        "text": "elbows",
+        "start": 77.977,
+        "end": 78.347
+      },
+      {
+        "text": "glued",
+        "start": 78.347,
+        "end": 78.657
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 78.657,
+    "end": 79.477,
+    "text": "to your sides,",
+    "words": [
+      {
+        "text": "to",
+        "start": 78.657,
+        "end": 78.767
+      },
+      {
+        "text": "your",
+        "start": 78.767,
+        "end": 78.857
+      },
+      {
+        "text": "sides,",
+        "start": 79.287,
+        "end": 79.417
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 79.477,
+    "end": 79.827,
+    "text": "smooth",
+    "words": [
+      {
+        "text": "smooth",
+        "start": 79.477,
+        "end": 79.827
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 79.827,
+    "end": 80.347,
+    "text": "tension",
+    "words": [
+      {
+        "text": "tension",
+        "start": 79.827,
+        "end": 80.307
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 80.347,
+    "end": 81.317,
+    "text": "throughout.",
+    "words": [
+      {
+        "text": "throughout.",
+        "start": 80.347,
+        "end": 81.257
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 81.317,
+    "end": 82.067,
+    "text": "Growth four,",
+    "words": [
+      {
+        "text": "Growth",
+        "start": 81.317,
+        "end": 81.657
+      },
+      {
+        "text": "four,",
+        "start": 81.657,
+        "end": 82.047
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 82.067,
+    "end": 82.957,
+    "text": "ease three.",
+    "words": [
+      {
+        "text": "ease",
+        "start": 82.067,
+        "end": 82.307
+      },
+      {
+        "text": "three.",
+        "start": 82.307,
+        "end": 82.837
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 83.155,
+    "end": 84.345,
+    "text": "Eighth, spider",
+    "words": [
+      {
+        "text": "Eighth,",
+        "start": 83.155,
+        "end": 83.775
+      },
+      {
+        "text": "spider",
+        "start": 83.775,
+        "end": 84.345
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 84.345,
+    "end": 84.925,
+    "text": "curl.",
+    "words": [
+      {
+        "text": "curl.",
+        "start": 84.345,
+        "end": 84.925
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 84.925,
+    "end": 85.675,
+    "text": "Rest your chest",
+    "words": [
+      {
+        "text": "Rest",
+        "start": 84.925,
+        "end": 85.155
+      },
+      {
+        "text": "your",
+        "start": 85.155,
+        "end": 85.385
+      },
+      {
+        "text": "chest",
+        "start": 85.385,
+        "end": 85.675
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 85.675,
+    "end": 86.245,
+    "text": "on an angled",
+    "words": [
+      {
+        "text": "on",
+        "start": 85.675,
+        "end": 85.785
+      },
+      {
+        "text": "an",
+        "start": 85.785,
+        "end": 85.895
+      },
+      {
+        "text": "angled",
+        "start": 85.895,
+        "end": 86.245
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 86.245,
+    "end": 86.935,
+    "text": "bench so you",
+    "words": [
+      {
+        "text": "bench",
+        "start": 86.245,
+        "end": 86.495
+      },
+      {
+        "text": "so",
+        "start": 86.645,
+        "end": 86.735
+      },
+      {
+        "text": "you",
+        "start": 86.735,
+        "end": 86.865
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 86.935,
+    "end": 87.355,
+    "text": "can't swing",
+    "words": [
+      {
+        "text": "can't",
+        "start": 86.935,
+        "end": 87.115
+      },
+      {
+        "text": "swing",
+        "start": 87.115,
+        "end": 87.355
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 87.355,
+    "end": 88.355,
+    "text": "the weight up.",
+    "words": [
+      {
+        "text": "the",
+        "start": 87.355,
+        "end": 87.515
+      },
+      {
+        "text": "weight",
+        "start": 87.515,
+        "end": 87.675
+      },
+      {
+        "text": "up.",
+        "start": 87.705,
+        "end": 88.315
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 88.355,
+    "end": 89.165,
+    "text": "Growth three,",
+    "words": [
+      {
+        "text": "Growth",
+        "start": 88.355,
+        "end": 88.515
+      },
+      {
+        "text": "three,",
+        "start": 88.935,
+        "end": 89.165
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 89.165,
+    "end": 90.095,
+    "text": "ease three.",
+    "words": [
+      {
+        "text": "ease",
+        "start": 89.165,
+        "end": 89.475
+      },
+      {
+        "text": "three.",
+        "start": 89.475,
+        "end": 89.975
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 90.299,
+    "end": 91.379,
+    "text": "Ninth, seated",
+    "words": [
+      {
+        "text": "Ninth,",
+        "start": 90.299,
+        "end": 90.789
+      },
+      {
+        "text": "seated",
+        "start": 91.069,
+        "end": 91.379
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 91.379,
+    "end": 92.639,
+    "text": "one-arm curl.",
+    "words": [
+      {
+        "text": "one-arm",
+        "start": 91.379,
+        "end": 91.969
+      },
+      {
+        "text": "curl.",
+        "start": 91.969,
+        "end": 92.599
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 92.639,
+    "end": 93.409,
+    "text": "Brace your elbow",
+    "words": [
+      {
+        "text": "Brace",
+        "start": 92.639,
+        "end": 92.879
+      },
+      {
+        "text": "your",
+        "start": 92.879,
+        "end": 92.969
+      },
+      {
+        "text": "elbow",
+        "start": 93.309,
+        "end": 93.369
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 93.409,
+    "end": 93.939,
+    "text": "inside your",
+    "words": [
+      {
+        "text": "inside",
+        "start": 93.409,
+        "end": 93.719
+      },
+      {
+        "text": "your",
+        "start": 93.719,
+        "end": 93.939
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 93.939,
+    "end": 94.699,
+    "text": "knee and focus",
+    "words": [
+      {
+        "text": "knee",
+        "start": 93.939,
+        "end": 94.179
+      },
+      {
+        "text": "and",
+        "start": 94.239,
+        "end": 94.459
+      },
+      {
+        "text": "focus",
+        "start": 94.459,
+        "end": 94.579
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 94.999,
+    "end": 95.679,
+    "text": "on one side",
+    "words": [
+      {
+        "text": "on",
+        "start": 94.999,
+        "end": 95.069
+      },
+      {
+        "text": "one",
+        "start": 95.069,
+        "end": 95.329
+      },
+      {
+        "text": "side",
+        "start": 95.329,
+        "end": 95.679
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 95.679,
+    "end": 96.619,
     "text": "at a time.",
     "words": [
       {
         "text": "at",
-        "start": 99.613,
-        "end": 99.753
+        "start": 95.679,
+        "end": 95.809
       },
       {
         "text": "a",
-        "start": 99.753,
-        "end": 99.823
+        "start": 95.859,
+        "end": 95.929
       },
       {
         "text": "time.",
-        "start": 99.823,
-        "end": 100.243
+        "start": 95.929,
+        "end": 96.579
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 101.225,
-    "end": 102.655,
-    "text": "Supinated chin-up:",
-    "words": [
-      {
-        "text": "Supinated",
-        "start": 101.225,
-        "end": 101.925
-      },
-      {
-        "text": "chin-up:",
-        "start": 101.925,
-        "end": 102.655
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 102.655,
-    "end": 103.495,
-    "text": "palms face you",
-    "words": [
-      {
-        "text": "palms",
-        "start": 102.655,
-        "end": 103.005
-      },
-      {
-        "text": "face",
-        "start": 103.005,
-        "end": 103.285
-      },
-      {
-        "text": "you",
-        "start": 103.285,
-        "end": 103.495
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 103.495,
-    "end": 104.435,
-    "text": "as you pull.",
-    "words": [
-      {
-        "text": "as",
-        "start": 103.495,
-        "end": 103.635
-      },
-      {
-        "text": "you",
-        "start": 103.635,
-        "end": 103.845
-      },
-      {
-        "text": "pull.",
-        "start": 103.845,
-        "end": 104.315
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 104.465,
-    "end": 105.295,
-    "text": "Compound pull,",
-    "words": [
-      {
-        "text": "Compound",
-        "start": 104.465,
-        "end": 104.875
-      },
-      {
-        "text": "pull,",
-        "start": 104.875,
-        "end": 105.295
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 105.295,
-    "end": 106.235,
-    "text": "not a curl.",
-    "words": [
-      {
-        "text": "not",
-        "start": 105.295,
-        "end": 105.485
-      },
-      {
-        "text": "a",
-        "start": 105.485,
-        "end": 105.835
-      },
-      {
-        "text": "curl.",
-        "start": 105.835,
-        "end": 106.115
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 106.265,
-    "end": 107.075,
-    "text": "Growth three;",
+    "start": 96.619,
+    "end": 97.649,
+    "text": "Growth three,",
     "words": [
       {
         "text": "Growth",
-        "start": 106.265,
-        "end": 106.465
+        "start": 96.619,
+        "end": 96.949
       },
       {
-        "text": "three;",
-        "start": 106.465,
-        "end": 107.075
+        "text": "three,",
+        "start": 97.379,
+        "end": 97.649
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 107.075,
-    "end": 108.055,
-    "text": "ease two.",
+    "start": 97.649,
+    "end": 98.639,
+    "text": "ease four.",
     "words": [
       {
         "text": "ease",
-        "start": 107.075,
-        "end": 107.285
+        "start": 97.649,
+        "end": 97.979
       },
       {
-        "text": "two.",
-        "start": 107.635,
-        "end": 107.935
+        "text": "four.",
+        "start": 97.979,
+        "end": 98.519
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 108.135,
-    "end": 108.735,
-    "text": "You'll need a bar",
+    "start": 98.873,
+    "end": 100.46,
+    "text": "Tenth, palms-in",
     "words": [
       {
-        "text": "You'll",
-        "start": 108.135,
-        "end": 108.315
+        "text": "Tenth,",
+        "start": 98.873,
+        "end": 99.534
       },
       {
-        "text": "need",
-        "start": 108.315,
-        "end": 108.525
-      },
-      {
-        "text": "a",
-        "start": 108.525,
-        "end": 108.575
-      },
-      {
-        "text": "bar",
-        "start": 108.575,
-        "end": 108.735
+        "text": "palms-in",
+        "start": 99.534,
+        "end": 100.46
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 108.735,
-    "end": 109.925,
-    "text": "and pulling strength.",
+    "start": 100.46,
+    "end": 101.253,
+    "text": "chin-up.",
     "words": [
       {
-        "text": "and",
-        "start": 108.735,
-        "end": 108.895
+        "text": "chin-up.",
+        "start": 100.46,
+        "end": 101.253
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 101.253,
+    "end": 101.653,
+    "text": "You're pulling",
+    "words": [
+      {
+        "text": "You're",
+        "start": 101.253,
+        "end": 101.473
       },
       {
         "text": "pulling",
-        "start": 108.895,
-        "end": 109.165
-      },
-      {
-        "text": "strength.",
-        "start": 109.515,
-        "end": 109.805
+        "start": 101.473,
+        "end": 101.653
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 110.505,
-    "end": 111.105,
-    "text": "Do they train",
-    "words": [
-      {
-        "text": "Do",
-        "start": 110.505,
-        "end": 110.635
-      },
-      {
-        "text": "they",
-        "start": 110.635,
-        "end": 110.775
-      },
-      {
-        "text": "train",
-        "start": 110.785,
-        "end": 111.105
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 111.105,
-    "end": 112.475,
-    "text": "your arms the same way?",
+    "start": 101.653,
+    "end": 102.383,
+    "text": "your whole body",
     "words": [
       {
         "text": "your",
-        "start": 111.105,
-        "end": 111.365
+        "start": 101.653,
+        "end": 101.863
       },
       {
-        "text": "arms",
-        "start": 111.375,
-        "end": 111.635
+        "text": "whole",
+        "start": 102.143,
+        "end": 102.203
       },
       {
-        "text": "the",
-        "start": 111.645,
-        "end": 111.795
-      },
-      {
-        "text": "same",
-        "start": 111.875,
-        "end": 112.115
-      },
-      {
-        "text": "way?",
-        "start": 112.115,
-        "end": 112.355
+        "text": "body",
+        "start": 102.203,
+        "end": 102.383
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 112.815,
-    "end": 113.935,
-    "text": "Not exactly.",
+    "start": 102.383,
+    "end": 103.063,
+    "text": "up, so back",
     "words": [
-      {
-        "text": "Not",
-        "start": 112.815,
-        "end": 112.895
-      },
-      {
-        "text": "exactly.",
-        "start": 112.895,
-        "end": 113.815
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 114.015,
-    "end": 114.865,
-    "text": "Grip, shoulder",
-    "words": [
-      {
-        "text": "Grip,",
-        "start": 114.015,
-        "end": 114.205
-      },
-      {
-        "text": "shoulder",
-        "start": 114.505,
-        "end": 114.805
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 114.865,
-    "end": 115.875,
-    "text": "position and cable",
-    "words": [
-      {
-        "text": "position",
-        "start": 114.865,
-        "end": 115.325
-      },
-      {
-        "text": "and",
-        "start": 115.325,
-        "end": 115.455
-      },
-      {
-        "text": "cable",
-        "start": 115.455,
-        "end": 115.755
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 116.015,
-    "end": 116.885,
-    "text": "direction change",
-    "words": [
-      {
-        "text": "direction",
-        "start": 116.015,
-        "end": 116.425
-      },
-      {
-        "text": "change",
-        "start": 116.465,
-        "end": 116.885
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 116.885,
-    "end": 117.655,
-    "text": "the task.",
-    "words": [
-      {
-        "text": "the",
-        "start": 116.885,
-        "end": 117.035
-      },
-      {
-        "text": "task.",
-        "start": 117.105,
-        "end": 117.655
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 117.655,
-    "end": 118.945,
-    "text": "The incline/preacher",
-    "words": [
-      {
-        "text": "The",
-        "start": 117.655,
-        "end": 117.735
-      },
-      {
-        "text": "incline/preacher",
-        "start": 118.055,
-        "end": 118.945
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 118.945,
-    "end": 119.555,
-    "text": "trial found",
-    "words": [
-      {
-        "text": "trial",
-        "start": 118.945,
-        "end": 118.965
-      },
-      {
-        "text": "found",
-        "start": 119.415,
-        "end": 119.555
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 119.555,
-    "end": 120.115,
-    "text": "muscle-level",
-    "words": [
-      {
-        "text": "muscle-level",
-        "start": 119.555,
-        "end": 120.115
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 120.115,
-    "end": 120.875,
-    "text": "tradeoffs, not",
-    "words": [
-      {
-        "text": "tradeoffs,",
-        "start": 120.115,
-        "end": 120.615
-      },
-      {
-        "text": "not",
-        "start": 120.865,
-        "end": 120.875
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 120.875,
-    "end": 122.575,
-    "text": "a universal winner.",
-    "words": [
-      {
-        "text": "a",
-        "start": 120.875,
-        "end": 120.955
-      },
-      {
-        "text": "universal",
-        "start": 120.955,
-        "end": 121.755
-      },
-      {
-        "text": "winner.",
-        "start": 121.755,
-        "end": 122.575
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 122.575,
-    "end": 123.065,
-    "text": "These growth",
-    "words": [
-      {
-        "text": "These",
-        "start": 122.575,
-        "end": 122.595
-      },
-      {
-        "text": "growth",
-        "start": 123.055,
-        "end": 123.065
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 123.065,
-    "end": 123.465,
-    "text": "scores are",
-    "words": [
-      {
-        "text": "scores",
-        "start": 123.065,
-        "end": 123.305
-      },
-      {
-        "text": "are",
-        "start": 123.375,
-        "end": 123.465
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 123.465,
-    "end": 124.375,
-    "text": "practical judgments,",
-    "words": [
-      {
-        "text": "practical",
-        "start": 123.465,
-        "end": 123.805
-      },
-      {
-        "text": "judgments,",
-        "start": 124.255,
-        "end": 124.375
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 124.375,
-    "end": 125.495,
-    "text": "not predictions.",
-    "words": [
-      {
-        "text": "not",
-        "start": 124.375,
-        "end": 124.445
-      },
-      {
-        "text": "predictions.",
-        "start": 124.755,
-        "end": 125.375
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 126.345,
-    "end": 127.215,
-    "text": "Choose the variation",
-    "words": [
-      {
-        "text": "Choose",
-        "start": 126.345,
-        "end": 126.455
-      },
-      {
-        "text": "the",
-        "start": 126.455,
-        "end": 126.595
-      },
-      {
-        "text": "variation",
-        "start": 126.655,
-        "end": 127.215
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 127.215,
-    "end": 127.675,
-    "text": "you can",
-    "words": [
-      {
-        "text": "you",
-        "start": 127.215,
-        "end": 127.405
-      },
-      {
-        "text": "can",
-        "start": 127.405,
-        "end": 127.575
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 127.675,
-    "end": 129.175,
-    "text": "set up, control,",
-    "words": [
-      {
-        "text": "set",
-        "start": 127.675,
-        "end": 127.785
-      },
       {
         "text": "up,",
-        "start": 127.785,
-        "end": 127.925
+        "start": 102.383,
+        "end": 102.643
       },
       {
-        "text": "control,",
-        "start": 128.355,
-        "end": 129.175
+        "text": "so",
+        "start": 102.643,
+        "end": 102.793
+      },
+      {
+        "text": "back",
+        "start": 102.793,
+        "end": 103.063
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 129.175,
-    "end": 129.765,
-    "text": "and progress",
+    "start": 103.063,
+    "end": 103.993,
+    "text": "helps arms.",
     "words": [
       {
-        "text": "and",
-        "start": 129.175,
-        "end": 129.315
+        "text": "helps",
+        "start": 103.063,
+        "end": 103.253
       },
       {
-        "text": "progress",
-        "start": 129.345,
-        "end": 129.705
+        "text": "arms.",
+        "start": 103.613,
+        "end": 103.953
       }
     ],
-    "role": "body",
-    "lane": "lower"
+    "role": "body"
   },
   {
-    "start": 129.765,
-    "end": 130.835,
-    "text": "consistently.",
-    "words": [
-      {
-        "text": "consistently.",
-        "start": 129.765,
-        "end": 130.835
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 130.835,
-    "end": 131.735,
-    "text": "No single curl",
-    "words": [
-      {
-        "text": "No",
-        "start": 130.835,
-        "end": 131.105
-      },
-      {
-        "text": "single",
-        "start": 131.105,
-        "end": 131.435
-      },
-      {
-        "text": "curl",
-        "start": 131.435,
-        "end": 131.735
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 131.735,
-    "end": 133.275,
-    "text": "is best for everyone.",
-    "words": [
-      {
-        "text": "is",
-        "start": 131.735,
-        "end": 131.885
-      },
-      {
-        "text": "best",
-        "start": 131.885,
-        "end": 132.165
-      },
-      {
-        "text": "for",
-        "start": 132.205,
-        "end": 132.335
-      },
-      {
-        "text": "everyone.",
-        "start": 132.395,
-        "end": 133.275
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 133.275,
-    "end": 134.105,
-    "text": "Pick your next",
-    "words": [
-      {
-        "text": "Pick",
-        "start": 133.275,
-        "end": 133.545
-      },
-      {
-        "text": "your",
-        "start": 133.545,
-        "end": 133.635
-      },
-      {
-        "text": "next",
-        "start": 133.905,
-        "end": 134.075
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 134.105,
-    "end": 135.135,
-    "text": "arm-day move.",
-    "words": [
-      {
-        "text": "arm-day",
-        "start": 134.105,
-        "end": 134.465
-      },
-      {
-        "text": "move.",
-        "start": 134.525,
-        "end": 135.015
-      }
-    ],
-    "role": "body",
-    "lane": "lower"
-  },
-  {
-    "start": 135.777,
-    "end": 136.697,
-    "text": "Use Ease to match",
-    "words": [
-      {
-        "text": "Use",
-        "start": 135.777,
-        "end": 135.857
-      },
-      {
-        "text": "Ease",
-        "start": 135.857,
-        "end": 136.167
-      },
-      {
-        "text": "to",
-        "start": 136.167,
-        "end": 136.317
-      },
-      {
-        "text": "match",
-        "start": 136.317,
-        "end": 136.697
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 136.697,
-    "end": 137.387,
-    "text": "your setup",
-    "words": [
-      {
-        "text": "your",
-        "start": 136.697,
-        "end": 137.007
-      },
-      {
-        "text": "setup",
-        "start": 137.007,
-        "end": 137.297
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 137.387,
-    "end": 138.787,
-    "text": "and confidence; treat",
-    "words": [
-      {
-        "text": "and",
-        "start": 137.387,
-        "end": 137.617
-      },
-      {
-        "text": "confidence;",
-        "start": 137.617,
-        "end": 138.467
-      },
-      {
-        "text": "treat",
-        "start": 138.617,
-        "end": 138.787
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 138.787,
-    "end": 139.317,
-    "text": "Growth as",
+    "start": 103.993,
+    "end": 104.943,
+    "text": "Growth three,",
     "words": [
       {
         "text": "Growth",
-        "start": 138.787,
-        "end": 139.177
+        "start": 103.993,
+        "end": 104.313
       },
       {
-        "text": "as",
-        "start": 139.177,
-        "end": 139.277
+        "text": "three,",
+        "start": 104.313,
+        "end": 104.933
       }
     ],
-    "role": "outro",
-    "lane": "upper"
+    "role": "body"
   },
   {
-    "start": 139.317,
-    "end": 140.437,
-    "text": "a practical guide,",
+    "start": 104.943,
+    "end": 105.753,
+    "text": "ease two —",
     "words": [
       {
-        "text": "a",
-        "start": 139.317,
-        "end": 139.357
+        "text": "ease",
+        "start": 104.943,
+        "end": 105.293
       },
       {
-        "text": "practical",
-        "start": 139.367,
-        "end": 139.927
+        "text": "two",
+        "start": 105.293,
+        "end": 105.753
       },
       {
-        "text": "guide,",
-        "start": 139.947,
-        "end": 140.417
+        "text": "—",
+        "start": 105.753,
+        "end": 105.753
       }
     ],
-    "role": "outro",
-    "lane": "upper"
+    "role": "body"
   },
   {
-    "start": 140.437,
-    "end": 141.747,
-    "text": "not a promise.",
+    "start": 105.753,
+    "end": 106.373,
+    "text": "tough when you're",
     "words": [
       {
-        "text": "not",
-        "start": 140.437,
-        "end": 140.677
-      },
-      {
-        "text": "a",
-        "start": 140.677,
-        "end": 140.757
-      },
-      {
-        "text": "promise.",
-        "start": 140.757,
-        "end": 141.627
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 141.777,
-    "end": 142.537,
-    "text": "Choose one curl",
-    "words": [
-      {
-        "text": "Choose",
-        "start": 141.777,
-        "end": 142.037
-      },
-      {
-        "text": "one",
-        "start": 142.097,
-        "end": 142.257
-      },
-      {
-        "text": "curl",
-        "start": 142.257,
-        "end": 142.537
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 142.537,
-    "end": 143.627,
-    "text": "you can control,",
-    "words": [
-      {
-        "text": "you",
-        "start": 142.537,
-        "end": 142.747
-      },
-      {
-        "text": "can",
-        "start": 142.747,
-        "end": 142.957
-      },
-      {
-        "text": "control,",
-        "start": 142.957,
-        "end": 143.627
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 143.627,
-    "end": 144.777,
-    "text": "log your reps,",
-    "words": [
-      {
-        "text": "log",
-        "start": 143.627,
-        "end": 143.897
-      },
-      {
-        "text": "your",
-        "start": 143.897,
-        "end": 144.237
-      },
-      {
-        "text": "reps,",
-        "start": 144.237,
-        "end": 144.777
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 144.777,
-    "end": 145.237,
-    "text": "and add load",
-    "words": [
-      {
-        "text": "and",
-        "start": 144.777,
-        "end": 144.807
-      },
-      {
-        "text": "add",
-        "start": 144.807,
-        "end": 144.987
-      },
-      {
-        "text": "load",
-        "start": 144.997,
-        "end": 145.237
-      }
-    ],
-    "role": "outro",
-    "lane": "upper"
-  },
-  {
-    "start": 145.237,
-    "end": 146.087,
-    "text": "gradually when",
-    "words": [
-      {
-        "text": "gradually",
-        "start": 145.237,
-        "end": 145.777
+        "text": "tough",
+        "start": 105.753,
+        "end": 105.873
       },
       {
         "text": "when",
-        "start": 145.837,
-        "end": 146.037
+        "start": 105.963,
+        "end": 106.003
+      },
+      {
+        "text": "you're",
+        "start": 106.253,
+        "end": 106.373
       }
     ],
-    "role": "outro",
-    "lane": "upper"
+    "role": "body"
   },
   {
-    "start": 146.087,
-    "end": 146.807,
-    "text": "each set feels",
+    "start": 106.373,
+    "end": 106.993,
+    "text": "brand new.",
     "words": [
       {
-        "text": "each",
-        "start": 146.087,
-        "end": 146.297
+        "text": "brand",
+        "start": 106.373,
+        "end": 106.583
+      },
+      {
+        "text": "new.",
+        "start": 106.583,
+        "end": 106.873
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 107.173,
+    "end": 107.863,
+    "text": "Do all ten",
+    "words": [
+      {
+        "text": "Do",
+        "start": 107.173,
+        "end": 107.253
+      },
+      {
+        "text": "all",
+        "start": 107.253,
+        "end": 107.453
+      },
+      {
+        "text": "ten",
+        "start": 107.453,
+        "end": 107.863
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 107.863,
+    "end": 108.593,
+    "text": "hit your arms",
+    "words": [
+      {
+        "text": "hit",
+        "start": 107.863,
+        "end": 108.063
+      },
+      {
+        "text": "your",
+        "start": 108.063,
+        "end": 108.333
+      },
+      {
+        "text": "arms",
+        "start": 108.333,
+        "end": 108.563
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 108.593,
+    "end": 109.653,
+    "text": "identically?",
+    "words": [
+      {
+        "text": "identically?",
+        "start": 108.593,
+        "end": 109.603
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 109.653,
+    "end": 110.233,
+    "text": "Not quite —",
+    "words": [
+      {
+        "text": "Not",
+        "start": 109.653,
+        "end": 109.783
+      },
+      {
+        "text": "quite",
+        "start": 109.783,
+        "end": 110.193
+      },
+      {
+        "text": "—",
+        "start": 110.193,
+        "end": 110.233
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 110.233,
+    "end": 110.893,
+    "text": "grip, angle,",
+    "words": [
+      {
+        "text": "grip,",
+        "start": 110.233,
+        "end": 110.583
+      },
+      {
+        "text": "angle,",
+        "start": 110.583,
+        "end": 110.893
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 110.893,
+    "end": 111.683,
+    "text": "and cable line",
+    "words": [
+      {
+        "text": "and",
+        "start": 110.893,
+        "end": 111.043
+      },
+      {
+        "text": "cable",
+        "start": 111.073,
+        "end": 111.383
+      },
+      {
+        "text": "line",
+        "start": 111.383,
+        "end": 111.683
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 111.683,
+    "end": 112.283,
+    "text": "shift which",
+    "words": [
+      {
+        "text": "shift",
+        "start": 111.683,
+        "end": 112.003
+      },
+      {
+        "text": "which",
+        "start": 112.053,
+        "end": 112.283
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 112.283,
+    "end": 113.333,
+    "text": "helpers pitch in.",
+    "words": [
+      {
+        "text": "helpers",
+        "start": 112.283,
+        "end": 112.673
+      },
+      {
+        "text": "pitch",
+        "start": 112.673,
+        "end": 112.953
+      },
+      {
+        "text": "in.",
+        "start": 112.953,
+        "end": 113.243
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 113.333,
+    "end": 114.033,
+    "text": "Still, small",
+    "words": [
+      {
+        "text": "Still,",
+        "start": 113.333,
+        "end": 113.703
+      },
+      {
+        "text": "small",
+        "start": 113.703,
+        "end": 114.033
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 114.033,
+    "end": 115.223,
+    "text": "tradeoffs, not one",
+    "words": [
+      {
+        "text": "tradeoffs,",
+        "start": 114.033,
+        "end": 114.833
+      },
+      {
+        "text": "not",
+        "start": 114.903,
+        "end": 115.033
+      },
+      {
+        "text": "one",
+        "start": 115.073,
+        "end": 115.133
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 115.223,
+    "end": 116.143,
+    "text": "magic winner.",
+    "words": [
+      {
+        "text": "magic",
+        "start": 115.223,
+        "end": 115.403
+      },
+      {
+        "text": "winner.",
+        "start": 115.743,
+        "end": 116.023
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 116.341,
+    "end": 117.081,
+    "text": "Pick the curl",
+    "words": [
+      {
+        "text": "Pick",
+        "start": 116.341,
+        "end": 116.591
+      },
+      {
+        "text": "the",
+        "start": 116.591,
+        "end": 116.801
+      },
+      {
+        "text": "curl",
+        "start": 116.801,
+        "end": 117.081
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 117.081,
+    "end": 117.711,
+    "text": "you can set",
+    "words": [
+      {
+        "text": "you",
+        "start": 117.081,
+        "end": 117.291
+      },
+      {
+        "text": "can",
+        "start": 117.291,
+        "end": 117.381
       },
       {
         "text": "set",
-        "start": 146.297,
-        "end": 146.477
-      },
-      {
-        "text": "feels",
-        "start": 146.477,
-        "end": 146.717
+        "start": 117.531,
+        "end": 117.711
       }
     ],
-    "role": "outro",
-    "lane": "upper"
+    "role": "body"
   },
   {
-    "start": 146.807,
-    "end": 147.747,
-    "text": "manageable.",
+    "start": 117.711,
+    "end": 118.281,
+    "text": "up fast,",
     "words": [
       {
-        "text": "manageable.",
-        "start": 146.807,
-        "end": 147.627
+        "text": "up",
+        "start": 117.711,
+        "end": 117.851
+      },
+      {
+        "text": "fast,",
+        "start": 117.851,
+        "end": 118.281
       }
     ],
-    "role": "outro",
-    "lane": "upper"
+    "role": "body"
+  },
+  {
+    "start": 118.281,
+    "end": 119.091,
+    "text": "control without",
+    "words": [
+      {
+        "text": "control",
+        "start": 118.281,
+        "end": 118.631
+      },
+      {
+        "text": "without",
+        "start": 118.631,
+        "end": 119.091
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 119.091,
+    "end": 119.661,
+    "text": "swinging,",
+    "words": [
+      {
+        "text": "swinging,",
+        "start": 119.091,
+        "end": 119.631
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 119.661,
+    "end": 120.821,
+    "text": "and slowly build up",
+    "words": [
+      {
+        "text": "and",
+        "start": 119.661,
+        "end": 119.761
+      },
+      {
+        "text": "slowly",
+        "start": 119.881,
+        "end": 120.241
+      },
+      {
+        "text": "build",
+        "start": 120.241,
+        "end": 120.581
+      },
+      {
+        "text": "up",
+        "start": 120.581,
+        "end": 120.701
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 120.851,
+    "end": 121.381,
+    "text": "over time.",
+    "words": [
+      {
+        "text": "over",
+        "start": 120.851,
+        "end": 120.981
+      },
+      {
+        "text": "time.",
+        "start": 120.981,
+        "end": 121.261
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 121.541,
+    "end": 122.281,
+    "text": "There's no single",
+    "words": [
+      {
+        "text": "There's",
+        "start": 121.541,
+        "end": 121.871
+      },
+      {
+        "text": "no",
+        "start": 121.871,
+        "end": 121.971
+      },
+      {
+        "text": "single",
+        "start": 121.971,
+        "end": 122.281
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 122.281,
+    "end": 122.851,
+    "text": "best curl for",
+    "words": [
+      {
+        "text": "best",
+        "start": 122.281,
+        "end": 122.491
+      },
+      {
+        "text": "curl",
+        "start": 122.491,
+        "end": 122.581
+      },
+      {
+        "text": "for",
+        "start": 122.731,
+        "end": 122.851
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 122.851,
+    "end": 123.601,
+    "text": "everyone.",
+    "words": [
+      {
+        "text": "everyone.",
+        "start": 122.851,
+        "end": 123.481
+      }
+    ],
+    "role": "body"
+  },
+  {
+    "start": 123.764,
+    "end": 124.234,
+    "text": "Use ease",
+    "words": [
+      {
+        "text": "Use",
+        "start": 123.764,
+        "end": 123.944
+      },
+      {
+        "text": "ease",
+        "start": 123.944,
+        "end": 124.234
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 124.234,
+    "end": 125.564,
+    "text": "to start comfortably",
+    "words": [
+      {
+        "text": "to",
+        "start": 124.234,
+        "end": 124.374
+      },
+      {
+        "text": "start",
+        "start": 124.374,
+        "end": 124.734
+      },
+      {
+        "text": "comfortably",
+        "start": 124.734,
+        "end": 125.564
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 125.564,
+    "end": 126.294,
+    "text": "today, treat",
+    "words": [
+      {
+        "text": "today,",
+        "start": 125.564,
+        "end": 125.964
+      },
+      {
+        "text": "treat",
+        "start": 126.004,
+        "end": 126.184
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 126.294,
+    "end": 126.744,
+    "text": "growth as",
+    "words": [
+      {
+        "text": "growth",
+        "start": 126.294,
+        "end": 126.604
+      },
+      {
+        "text": "as",
+        "start": 126.604,
+        "end": 126.704
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 126.744,
+    "end": 127.604,
+    "text": "a simple guide,",
+    "words": [
+      {
+        "text": "a",
+        "start": 126.744,
+        "end": 126.764
+      },
+      {
+        "text": "simple",
+        "start": 126.764,
+        "end": 127.104
+      },
+      {
+        "text": "guide,",
+        "start": 127.164,
+        "end": 127.564
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 127.604,
+    "end": 128.104,
+    "text": "write down",
+    "words": [
+      {
+        "text": "write",
+        "start": 127.604,
+        "end": 127.784
+      },
+      {
+        "text": "down",
+        "start": 127.894,
+        "end": 128.104
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 128.104,
+    "end": 129.074,
+    "text": "your reps, and nudge",
+    "words": [
+      {
+        "text": "your",
+        "start": 128.104,
+        "end": 128.294
+      },
+      {
+        "text": "reps,",
+        "start": 128.344,
+        "end": 128.694
+      },
+      {
+        "text": "and",
+        "start": 128.694,
+        "end": 128.834
+      },
+      {
+        "text": "nudge",
+        "start": 128.834,
+        "end": 129.044
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 129.074,
+    "end": 129.404,
+    "text": "the weight",
+    "words": [
+      {
+        "text": "the",
+        "start": 129.074,
+        "end": 129.204
+      },
+      {
+        "text": "weight",
+        "start": 129.204,
+        "end": 129.404
+      }
+    ],
+    "role": "outro"
+  },
+  {
+    "start": 129.404,
+    "end": 130.134,
+    "text": "up slowly.",
+    "words": [
+      {
+        "text": "up",
+        "start": 129.404,
+        "end": 129.824
+      },
+      {
+        "text": "slowly.",
+        "start": 129.824,
+        "end": 130.014
+      }
+    ],
+    "role": "outro"
   }
 ];

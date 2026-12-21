@@ -1,0 +1,795 @@
+{
+  "critic": "video-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/fitness/series-gym-101/biceps-curls-rated/renders/portrait/final.mp4",
+    "title": "Biceps Curls, Rated",
+    "duration_seconds": 150.0,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "platform": "instagram-reels",
+    "video_type": "mid",
+    "render_freshness": "current"
+  },
+  "score": {
+    "weighted_0_to_100": 40.2,
+    "weighted_0_to_10": 4.02,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "fail_critical_issue"
+  },
+  "dimensions": [
+    {
+      "id": "V1",
+      "name": "Visual storytelling and relevance",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 1,
+      "rationale": "Critical failure: only 2 of the 10 named exercise stations (01 Standing DB curl and 04 Incline DB curl) actually depict the exercise being explained. Seven stations (02, 03, 05, 06, 07, 08, 09) recycle the identical standing side-profile dumbbell-curl animation beside disconnected flat SVG props—most egregiously sending cable tension lines into Tibi's thigh/glute while she holds a dumbbell in front of her body (s8, s9), leaving a preacher pad and slanted bench untouched (s7, s10), and omitting any bench or thigh brace for concentration curl (s11). Station 10 (s12) clips Tibi's head behind the top card and shows a rear-view wide-grip pull-up focused on lats/traps rather than supinated biceps flexion. Neither the 12-week nor 10-week trial receives a comparative visual diagram.",
+      "evidence": [
+        {
+          "time_start_seconds": 25.4,
+          "time_end_seconds": 33.74,
+          "scene_id": "first-options",
+          "observation": "Station 02 (Barbell or EZ-bar curl) plays dumbbell-curl while an unattached flat barbell graphic floats separately to the right of Tibi.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s4_mid_t029.32.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 52.43,
+          "time_end_seconds": 64.13,
+          "scene_id": "incline-preacher",
+          "observation": "Station 05 (Preacher curl vs Incline) shows Tibi standing upright curling a dumbbell behind an unused floating blue-topped preacher pad; no incline-vs-preacher side-by-side or muscle-growth comparison diagram appears.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s7_mid_t058.03.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 64.13,
+          "time_end_seconds": 82.99,
+          "scene_id": "cable-options",
+          "observation": "Stations 06 (Bayesian cable curl, 69.72s) and 07 (Standing cable curl, 79.15s) draw dashed cable lines from the low pulley directly into Tibi's thigh/glute while she faces right holding a black dumbbell in front of her torso.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s8_mid_t069.72.jpg; s9_mid_t079.15.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 82.99,
+          "time_end_seconds": 101.08,
+          "scene_id": "cable-options",
+          "observation": "Station 08 (Spider curl, 87.71s) shows standing dumbbell curl next to an unused diagonal bench plank; Station 09 (Concentration curl, 96.75s) shows standing dumbbell curl with no seated pose or thigh brace—only a floating pill reading 'THIGH BRACE · 1 ARM'.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s10_mid_t087.71.jpg; s11_mid_t096.75.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "src/index.html wires K.stations with only three animation ids ('dumbbell-curl', 'incline-curl', 'pull-up') across the entire 150s film.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/biceps-curls-rated/src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Composition, framing and hierarchy",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The card title > dual score meters > supporting note hierarchy is immediately readable, and captions sit below the stage floor without colliding with the top card or Tibi. However, the rigid three-band stacked layout (cream wall 0–440px, beige stage 440–890px, dark navy floor 890–1280px) traps the hero stage at ~35% of frame height—far below the design profile's 65%+ target (hero_occupancy_pct: 70). Roughly half of the beige stage horizontally is empty margins around a small centered 2D Tibi (~390px tall), four faint empty window rectangles peek awkwardly behind cards across nearly every scene, Tibi's head is hidden behind the card at chin-up peak (105.47s), and ghosted legs poke beneath overlay cards in s13 and s15.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 130.6,
+          "scene_id": null,
+          "observation": "Three horizontal bands dominate the 720x1280 frame: top white card over four faint empty rounded window rectangles (y≈128–430), beige stage band (~35% height) with small centered Tibi and wide empty flanks, and dark navy slab (y=890–1280, ~30% height) with ~290px blank space below the caption pill.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/open_00.5_t000.50.jpg; s3_mid_t019.48.jpg; s14_mid_t130.60.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 101.08,
+          "time_end_seconds": 110.38,
+          "scene_id": "cable-options",
+          "observation": "At peak chin-up (105.47s), Tibi's entire head and flame are occluded behind the Station 10 card; the pull-up bar floats above the blue chair rail in the header band.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s12_mid_t105.47.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 110.38,
+          "time_end_seconds": 150.0,
+          "scene_id": "answer",
+          "observation": "In s13 (117.97s) and s15 (141.76s, 147.50s), dimming #art to 0.14 leaves Tibi's disembodied pale legs sticking out below the tall overlay cards while her torso and head are hidden.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s13_mid_t117.97.jpg; s15_mid_t141.76.jpg; end_minus2.5_t147.50.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Animation quality and choreography",
+      "weight": 11,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Automated scanning finds zero static pixel-freeze intervals >2s, and card enters/pip fills/matrix row staggers work cleanly while Tibi curls continuously (including visibly changing biceps activation color from bottom to top of the curl and smooth seated incline-curl motion). However, choreography is highly repetitive—cycling the identical side-profile dumbbell-curl loop across ~130s of the 150s film—with no visual demonstrations synced to specific cues such as palm supination, 'arm starts behind you', or 'log reps, add load slowly'. At s13_start (110.72s) the overlay matrix card sits mostly blank white while rows stagger in, and s15 drifts only -8px vertically over ~13.8s without progressive visual payoff.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "metrics.json reports freeze_intervals_gt_2s: [] and black_intervals: [].",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 2.5,
+          "scene_id": "hook",
+          "observation": "Between 0.50s (forearm raised, muted muscle) and 2.50s (arm lowered, bright coral biceps highlight), the continuous curl motion and highlight toggle are visible, though muscle color appears more active at the lowered position (2.50s) than peak bend (0.50s).",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/open_00.5_t000.50.jpg; s1_mid_t001.99.jpg; open_02.5_t002.50.jpg",
+          "confidence": "medium"
+        },
+        {
+          "time_start_seconds": 110.38,
+          "time_end_seconds": 111.5,
+          "scene_id": "answer",
+          "observation": "At 110.72s the large matrix card opens largely blank inside before the 10 staggered rows fill in (0.35s delay + 0.08s stagger).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s13_start_t110.72.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 135.98,
+          "time_end_seconds": 149.6,
+          "scene_id": "s15",
+          "observation": "Across ~13.6s of the closing card, visual change consists only of a -8px vertical drift on the static card and a faded dumbbell-curl loop behind it; no rep-log or load-progression animation appears.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s15_start_t135.98.jpg; s15_mid_t141.76.jpg; end_minus2.5_t147.50.jpg; end_minus0.4_t149.60.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Camera language and shot variation",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The brief's selected creative direction ('direction-a: The moving curl corridor') specifies tracking down a station row, pushing in to the working elbow, orbiting from side to three-quarter, and pulling back for the summary. Actual execution is pure 2D SVG with one fixed straight-on side framing across almost the entire 150s film, using only subtle ambient scale/y breathing (1.0–1.05x, -6 to +4px) per chapter. There are zero close-ups on the elbow, forearm grip, or highlighted biceps/brachialis/brachioradialis even during the dedicated anatomy scene (s2), and zero camera travel between stations.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "src/index.html applies only #camera scale between 1.0 and 1.05 and y between -6px and +4px across 8 long tweens; no 3D camera, Three.js scene, close-up crop, or horizontal station-row tracking exists.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/biceps-curls-rated/src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 4.48,
+          "time_end_seconds": 14.06,
+          "scene_id": "anatomy",
+          "observation": "During the anatomy explanation (9.02s), framing stays at the same wide full-body side view where the biceps/brachialis/brachioradialis patches span only ~40–60px vertically.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s2_mid_t009.02.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Transitions and visual continuity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Individual card swaps fade cleanly without glitches, tearing, or black gaps. However, nearly every boundary from s1 to s12 mechanically repeats the exact same fade-up/fade-down card replacement over a static stage (contrary to storyboard.json specifying wipe, push, pan, and crossfade transitions), and disconnected station props simply pop on and off without spatial movement. Switching from the rear-view hanging chin-up (s12) back to a ghosted side-view standing curl (s13) breaks spatial continuity without a bridging cue.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 135.63,
+          "scene_id": null,
+          "observation": "Contact sheet across 16 evenly spaced points confirms the same card-slot replacement pattern repeated across stations 01–10 and cutaway/takeaway beats, with zero spatial tracking or shared-element transitions.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/contact-sheet.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 101.08,
+          "time_end_seconds": 117.97,
+          "scene_id": "cable-options",
+          "observation": "Abruptly jumps from full-opacity rear-view hanging chin-up (105.47s) to 0.14-opacity side-profile standing curl behind the 10-station matrix (110.72s, 117.97s).",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s12_mid_t105.47.jpg; s13_start_t110.72.jpg; s13_mid_t117.97.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Visual variety and visual rhythm",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The film feels heavily templated for over 75% of its runtime: s1–s12 repeat one identical card-over-side-profile-Tibi composition, changing only card text, progress pill fill, and a small static prop silhouette. Only s6 (incline bench pose), s12 (rear-view chin-up), s13 (10-row matrix), and s15 (closing lockup card) break the silhouette/layout rhythm—leaving a 48-second stretch (s7–s11, 52.4s–101.1s) of nearly indistinguishable standing curl frames.",
+      "evidence": [
+        {
+          "time_start_seconds": 52.43,
+          "time_end_seconds": 101.08,
+          "scene_id": "cable-options",
+          "observation": "Across five consecutive stations (05 Preacher, 06 Bayesian, 07 Standing cable, 08 Spider, 09 Concentration), Tibi remains the exact same size, angle, and standing dumbbell-curl silhouette in the center of the frame.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s7_mid_t058.03.jpg; s8_mid_t069.72.jpg; s9_mid_t079.15.jpg; s10_mid_t087.71.jpg; s11_mid_t096.75.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 4.7,
+          "time_end_seconds": 145.3,
+          "scene_id": null,
+          "observation": "16-tile contact sheet shows structural layout changes only at s13 (01:57.2) and s15 (02:15.9, 02:25.3); the other 13 tiles share one card-top/stage-mid/caption-bottom split.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/contact-sheet.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Typography, diagrams and information design",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Webfonts (Outfit, Inter, JetBrains Mono) render cleanly with strong headline hierarchy and intuitive 5-pip meters. However, information design suffers major flaws: (1) an internal script label—'Re-hook: Does changing grip or shoulder angle change growth?'—leaks directly onto the Station 03 card (33.74–43.68s); (2) excessive rounded-box/pill stacking (up to 5+ layered container/pill types simultaneously in one frame); (3) frame-review logs 42 text_below_floor warnings (12–17px vs 18.7px floor at 720px width), making kickers, tags, matrix headers/values, and disclaimers small on phone playback; (4) s13 shades rows 04, 05, and 06 as one continuous green band labeled 'shaded = tested pairs', obscuring which two separate pairs were tested (04 vs 05; 05 vs 06); (5) no author/year source citation appears on-screen for either trial; and (6) coral/emerald kickers and matrix scores show 3.2–3.4:1 contrast estimates (<4.5:1).",
+      "evidence": [
+        {
+          "time_start_seconds": 33.74,
+          "time_end_seconds": 43.68,
+          "scene_id": "first-options",
+          "observation": "Station 03 (Hammer curl) visibly renders internal editorial metadata on screen: 'Re-hook: Does changing grip or shoulder angle change growth?'.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s5_mid_t038.46.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 110.38,
+          "time_end_seconds": 126.08,
+          "scene_id": "answer",
+          "observation": "s13 matrix shades rows 04 Incline DB curl, 05 Preacher curl, and 06 Bayesian cable curl in one unbroken emerald block labeled 'shaded = tested pairs', with no bracket or label distinguishing the 12-week (04 vs 05) and 10-week (05 vs 06) trials, and tiny 12px/14px/17px text.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s13_mid_t117.97.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 1.5,
+          "time_end_seconds": 145.0,
+          "scene_id": null,
+          "observation": "qa/frame-review/report.json logs 42 text_below_floor warnings (12–17px < 18.7px floor) and 9 low_contrast notices (3.2–3.4:1 on coral/emerald kickers and matrix score digits; 4.0:1 on end-card disclaimer).",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/frame-review/report.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 25.4,
+          "time_end_seconds": 33.74,
+          "scene_id": "first-options",
+          "observation": "Frame stacks 10 progress pills, 4 wall rects behind the card, 1 outer rounded card, 1 inner tag pill, 2 nested meter boxes with 10 pips, 1 dark floating stage pill ('BILATERAL BAR'), and 1 dark caption pill.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s4_mid_t029.32.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Art direction and visual consistency",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The film preserves a recognizable, coherent Sinew Lab palette (warm paper, charcoal ink, cobalt Tibi, emerald evidence, coral highlights), consistent Outfit/Inter/JetBrains Mono typography, and a crisp closing Sinew lockup. It drops from Strong to Competent because: (1) flat geometric SVG props (unshaded black pulley bar, crude blue/black barbell, slanted gray slab) clash stylistically with sculpted Tibi; (2) the four faint window panels from G.env.gym peek awkwardly behind cards like wireframe ghosts; (3) the dark navy floor band visually severs the light editorial paper world; and (4) rendered meter colors drift from brief.json (coral used for both Growth case and muscle anatomy; cobalt used for both Ease and Tibi, rather than brief.json's marigold=ease / emerald=growth / anatomy-only coral).",
+      "evidence": [
+        {
+          "time_start_seconds": 64.13,
+          "time_end_seconds": 75.81,
+          "scene_id": "cable-options",
+          "observation": "Crude flat black vertical pulley rectangle with dashed red line clashes visually with the multi-toned sculpted Tibi figure and refined card typography.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s8_mid_t069.72.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 149.6,
+          "scene_id": null,
+          "observation": "G.env.gym draws 4 white bordered light-panel rectangles at y=h*0.1 (graphics.js line 345) that peek behind the left/right/bottom edges of .bcr-card and top of .bcr-end-card across the entire video.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/open_00.5_t000.50.jpg; s15_mid_t141.76.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 14.06,
+          "time_end_seconds": 25.4,
+          "scene_id": "rubric",
+          "observation": "Growth case meter pips render coral (#F2553D) and Ease pips render cobalt (#2F56E0), diverging from brief.json direction-a's stated marigold=ease, emerald=growth-case, coral=anatomy-only mapping.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s3_mid_t019.48.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Creativity and originality",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The brief's 'moving curl corridor' concept and two-score rating premise are genuinely appealing, and the flame-topped Tibi mascot adds distinct brand identity. However, the rendered film executes as a conventional stacked-card slideshow over a looping mascot with floating clip-art silhouettes—never delivering the continuous corridor tour, visual humor, inventive side-by-side trial comparisons, or a memorable progressive rep/load graphic at the close.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 149.6,
+          "scene_id": null,
+          "observation": "Despite brief.json promising a continuous camera tour through ten distinct gym stations with elbow close-ups and a pull-back summary, the visuals rely on one static template card over three recycled 2D clips.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/contact-sheet.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Character, anatomy and physical plausibility",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Tibi's incline dumbbell curl pose (s6) is anatomically plausible and well-grounded on seat and floor, and standing curl feet stay anchored cleanly. However, physical plausibility breaks down repeatedly across equipment interactions and the chin-up: dashed cable lines terminate in Tibi's thigh/glute while her hand holds a dumbbell (s8, s9); barbell/preacher pad/spider bench never contact her body (s4, s7, s10); the chin-up (s12) shows detached-looking angular deltoid/lat wing flaps at bottom hang (101.42s), clips the head behind the card at top (105.47s), and depicts a rear-view back-dominant pull-up rather than supinated biceps flexion; standing rear calf contour forms a slightly pinched double-leg silhouette; and tiny unlabelled muscle patches (~40–60px) obscure brachialis vs biceps differentiation.",
+      "evidence": [
+        {
+          "time_start_seconds": 43.68,
+          "time_end_seconds": 52.43,
+          "scene_id": "incline-preacher",
+          "observation": "Positive baseline: s6 incline-curl seats Tibi convincingly on the bench with planted feet and extended upper arm behind torso (only minor issue: short backrest ends below neck/head with no headrest pad).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s6_start_t044.03.jpg; s6_mid_t047.80.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 101.08,
+          "time_end_seconds": 110.38,
+          "scene_id": "cable-options",
+          "observation": "At bottom hang (101.42s) deltoid/lat regions flare out as angular wing shapes with abrupt seams; at top pull (105.47s) the head/flame disappear behind the card and rear muscles (lats/traps) are highlighted instead of supinated biceps.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s12_start_t101.42.jpg; s12_mid_t105.47.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 64.13,
+          "time_end_seconds": 82.99,
+          "scene_id": "cable-options",
+          "observation": "Dashed cable paths terminate at Tibi's pelvis/thigh instead of her hand/handle, contradicting pulley mechanics.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/frames/s8_mid_t069.72.jpg; s9_mid_t079.15.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Platform fit, format and safe areas",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Rendered natively in 720x1280 (9:16 portrait) rather than cropped from landscape, with legible high-contrast word-highlighted captions placed cleanly in the lower dark band above the 300px bottom safe-zone threshold. Deductions apply because the 10-pill progress bar (top: 56px) and top 10px of .bcr-card (top: 118px) intrude above --safe-top: 128px (likely overlapping IG Reels top chrome), card right edges (x=677px) extend 29px into --safe-right: 72px, and 12–17px micro-text is below the 18.7px mobile-legibility floor.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "src/index.html sets --safe-top:128px, --safe-right:72px, --safe-bottom:300px, --safe-left:43px, yet .bcr-pill-row sits at top:56px and .bcr-card/.bcr-grid sit at top:118px, left:43px, width:634px (right edge 677px vs 648px safe right edge).",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/biceps-curls-rated/src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 1.5,
+          "time_end_seconds": 116.0,
+          "scene_id": null,
+          "observation": "qa/frame-review/report.json flags 10 outside_safe_area notices on card kickers, titles, subtitles, and notes.",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/frame-review/report.json",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Technical visual integrity",
+      "weight": 2,
+      "applicability": "applicable",
+      "score_1_to_5": 4,
+      "rationale": "Clean, current H.264 720x1280 30 fps 150.00s export matching all src/ SHA-256 hashes in visuals.stamp.json (zero mismatches). Zero black intervals, zero pixel-freeze intervals >2s, zero console errors or failed requests, crisp anti-aliased vector shapes, and Google webfonts render properly in final.mp4. Minor deductions for the briefly empty white s13 matrix card interior on entry (110.72s) and cached frame-review having been run with system fonts rather than Google fonts.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "metrics.json confirms 720x1280 h264 30/1 fps, 150.0s, black_intervals: [], freeze_intervals_gt_2s: []; SHA-256 verification against visuals.stamp.json reports mismatches: [] (rendered_at 2026-12-19T20:19:14+00:00).",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/biceps-curls-rated/metrics.json; renders/portrait/visuals.stamp.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 150.0,
+          "scene_id": null,
+          "observation": "frame-review report.json records 0 console errors, 0 failed requests, 0 dead stretches (caveat: fonts='system' preview).",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/series-gym-101/biceps-curls-rated/qa/frame-review/report.json",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [
+    {
+      "id": "CF-1",
+      "severity": "critical",
+      "dimension": "V1",
+      "time_start_seconds": 25.4,
+      "time_end_seconds": 101.08,
+      "scene_ids": [
+        "first-options",
+        "incline-preacher",
+        "cable-options"
+      ],
+      "observation": "Seven of the ten exercise stations (02 Barbell/EZ-bar, 03 Hammer curl, 05 Preacher curl vs Incline, 06 Bayesian cable curl, 07 Standing cable curl, 08 Spider curl, 09 Concentration curl) reuse the identical standing side-profile dumbbell-curl clip beside disconnected static SVG props. In s8 (69.72s) and s9 (79.15s) the dashed cable line connects the low pulley to Tibi's thigh/glute while she holds a dumbbell in front of her body; in s7 (58.03s) she curls beside an unused preacher pad; in s10 (87.71s) she stands upright beside a floating diagonal plank; and in s11 (96.75s) no bench or thigh brace exists.",
+      "impact": "Actively misrepresents exercise setup, grip, line of pull, and equipment contact across 70% of the featured variations—violating the brief's core requirement that each movement has a clear, sound-off readable demonstration.",
+      "recommendation": "Author dedicated 2D or 3D exercise poses/animations in src/studio/kits/fitness/ for each distinct setup (barbell/EZ-bar, neutral-grip hammer, preacher seated pad contact, Bayesian arm-behind-body cable held in hand, standing cable facing pulley, chest-supported spider bench, seated thigh-braced concentration curl), or explicitly reduce the tour to the movements supported by verified rig animations. Never attach floating dashed cables to the pelvis/legs or leave props disconnected from the character.",
+      "likely_owner": "visual-director / fitness-animation (src/studio/kits/fitness/)",
+      "confidence": "high"
+    },
+    {
+      "id": "CF-2",
+      "severity": "critical",
+      "dimension": "V10",
+      "time_start_seconds": 101.08,
+      "time_end_seconds": 110.38,
+      "scene_ids": [
+        "cable-options"
+      ],
+      "observation": "Station 10 (Supinated chin-up) uses a rear-view pull-up animation whose pull-up bar floats above the blue chair rail in the header area with no uprights. At peak pull (105.47s) Tibi's entire head and flame are occluded behind the Station 10 card; at bottom hang (101.42s) angular deltoid/lat wing flaps show abrupt seams; and the rear view highlights lats/traps/rhomboids like a wide-grip pronated pull-up instead of showing supinated palms facing the lifter and elbow-flexor focus.",
+      "impact": "The key visual subject (head, grip, arms) is clipped/obscured at peak repetition and visually depicts the wrong grip/muscle emphasis for a biceps-curl comparison video.",
+      "recommendation": "Lower the chin-up bar and rig inside the stage band (below y=440) with vertical uprights anchored to the floor, use a front/three-quarter supinated-grip chin-up showing biceps engagement, fix the shoulder/lat wing seam geometry at bottom hang, and ensure headroom clears the card at peak pull.",
+      "likely_owner": "fitness-animation / fitness-anatomy (src/studio/kits/fitness/)",
+      "confidence": "high"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "dimension": "V7",
+      "time_start_seconds": 33.74,
+      "time_end_seconds": 43.68,
+      "scene_ids": [
+        "first-options"
+      ],
+      "observation": "The Station 03 (Hammer curl) card prints internal story-writing metadata directly to viewers: 'Re-hook: Does changing grip or shoulder angle change growth?' (visible at 34.09s and 38.46s).",
+      "impact": "Breaks fourth wall and damages credibility/polish by exposing draft script labels on screen.",
+      "recommendation": "Remove the 'Re-hook:' prefix so the card reads cleanly as a viewer-facing question ('Does changing grip or shoulder angle change growth?'). Add a lint check against internal labels ('Re-hook:', 'Hook:', 'CTA:', 'Beat:') in studio.py validate.",
+      "likely_owner": "story-writer / composition author (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-2",
+      "severity": "major",
+      "dimension": "V4",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "observation": "The film is 100% flat 2D SVG with one fixed camera distance and angle across 150s (ambient breathing only: scale 1.0–1.05x, y -6..+4px), never implementing direction-a's moving corridor tour, elbow push-ins, side-to-3/4 orbits, or summary pull-back.",
+      "impact": "Creates a 150s static stacked-dashboard feeling, prevents viewers from seeing elbow/grip/muscle anatomy up close (especially in s2), and fails the brief's stated motion language.",
+      "recommendation": "Consider migrating this multi-station tour to the 3D kit (tibi3d.js/scenes3d.js) or authoring true 2D camera tracking/close-ups: track horizontally between distinct stations, push in to ~1.7–2.2x on the working elbow during s2 anatomy and grip cues, and pull back smoothly for the summary.",
+      "likely_owner": "visual-director / composition author",
+      "confidence": "high"
+    },
+    {
+      "id": "F-3",
+      "severity": "major",
+      "dimension": "V6",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 110.38,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options"
+      ],
+      "observation": "Identical stacked template (10-pill bar + white rounded card + blue divider + centered side-profile Tibi + dark navy floor + dark caption pill) repeats across s1–s12 with minimal layout or shot variation—48 consecutive seconds (s7–s11) reuse the same standing pose, framing, and card geometry.",
+      "impact": "Induces visual monotony and undermines viewer retention across a 2.5-minute mid-form reel.",
+      "recommendation": "Alternate shot layouts by narrative job: full-stage elbow close-up for anatomy (s2), split two-column visual comparison for the 12-week incline-vs-preacher trial (s7) and 10-week preacher-vs-Bayesian trial (s8), tighter stage framing with integrated lightweight labels instead of persistent boxed cards, and varied camera angles across stations.",
+      "likely_owner": "creative-director / visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "F-4",
+      "severity": "major",
+      "dimension": "V7",
+      "time_start_seconds": 110.38,
+      "time_end_seconds": 126.08,
+      "scene_ids": [
+        "answer"
+      ],
+      "observation": "In s13 (117.97s), the summary matrix shades rows 04 (Incline DB), 05 (Preacher), and 06 (Bayesian cable) in one unbroken green rectangle labeled 'shaded = tested pairs', visually blurring which two separate pairs were tested (04 vs 05 in a 12-week trial; 05 vs 06 in a 10-week trial). Also, neither trial displays an author/year source citation anywhere on-screen (s7, s8, s13).",
+      "impact": "Misrepresents the study structure (implying a single 3-way trial or 04 vs 06 test) and omits the on-screen source lines required by brief.json.",
+      "recommendation": "Replace the single green fill with two bracketed/labeled connectors ('12-wk: 04 vs 05' and '10-wk: 05 vs 06') and render compact on-screen source citations in s7, s8, and s13.",
+      "likely_owner": "information design / composition author (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-5",
+      "severity": "major",
+      "dimension": "V7",
+      "time_start_seconds": 1.5,
+      "time_end_seconds": 149.6,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "observation": "qa/frame-review/report.json flags 42 text_below_floor warnings under 18.7px (2.6% of 720px width): kickers (15px), tags (13px), meter labels (13px), note text (15–17px), matrix headers (12px), matrix numbers (14px), matrix exercise rows (17px), end-card pillar subtext (14px), disclaimer (14px), and floating stage pills (13–14px). Visually confirmed small on 720x1280 portrait frames.",
+      "impact": "Reduces phone-screen legibility for Instagram Reels viewers, especially on dense cards like s13 matrix and s7/s8 trial notes.",
+      "recommendation": "Raise critical body/label/matrix text to >=19px (at 720px width) or pare back copy so fewer elements compete for space; replace verbose sentences inside cards with crisp scannable phrases and let narration carry the rest.",
+      "likely_owner": "composition author / design profile (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-6",
+      "severity": "moderate",
+      "dimension": "V2",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending",
+        "s15"
+      ],
+      "observation": "The hero stage band (y=440–890) covers only ~35% of the 1280px portrait height (half of design-profile.json's 70% target), leaving wide empty beige flanks around Tibi and a ~390px dark navy floor slab at bottom (~290px blank space beneath the caption pill). Simultaneously, four faint empty white window rectangles from G.env.gym peek awkwardly behind card edges and beneath card bottoms across nearly every scene.",
+      "impact": "Makes the video read like a tiny mascot parked beneath a heavy dashboard card rather than a bold, mobile-first exercise demonstration; peeking window outlines look like stray placeholder cards.",
+      "recommendation": "Rebalance portrait proportions so Tibi and equipment occupy 55–65% of the frame, streamline top cards into leaner borderless typographic headers + compact meters (removing excess nested boxes/pills), drop or reposition G.env.gym light panels so they never peek behind cards, and lighten/integrate the floor slab so the lower zone feels cohesive with the warm paper palette while preserving IG Reels bottom safe space.",
+      "likely_owner": "composition author / fitness graphics kit (src/studio/kits/fitness/graphics.js)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-7",
+      "severity": "moderate",
+      "dimension": "V2",
+      "time_start_seconds": 110.38,
+      "time_end_seconds": 150.0,
+      "scene_ids": [
+        "answer",
+        "s15"
+      ],
+      "observation": "In s13 (117.97s) and s15 (141.76s, 147.50s), tall overlay cards cover Tibi's head and torso while #art fades to 0.14 opacity, leaving disembodied ghosted legs protruding from below the card. At s13_start (110.72s) the card also sits mostly empty white for ~0.35s while rows stagger in.",
+      "impact": "Creates awkward visual cropping and a brief empty-card flash on the final answer reveal.",
+      "recommendation": "Fade #art cleanly to 0 (or shift Tibi aside/below cleanly) when full-screen summary/closing cards appear, start row 01 already entering at T.s13+0.05s with faster stagger, and add a crisp rep-log/load-step visual inside s15 to accompany the narration.",
+      "likely_owner": "composition author (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-8",
+      "severity": "moderate",
+      "dimension": "V11",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 126.08,
+      "scene_ids": [
+        "hook",
+        "anatomy",
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "ending"
+      ],
+      "observation": "Top 10-pill progress bar sits at y=56px and .bcr-card/.bcr-grid start at y=118px (above --safe-top: 128px); card right edges sit at x=677px (29px into --safe-right: 72px).",
+      "impact": "Risk of top progress pills, card borders, and right-edge meter numbers colliding with Instagram Reels' top username/status bar or right-side action buttons.",
+      "recommendation": "Anchor progress indicator and card edges strictly inside safe margins (top >= 128px, left >= 43px, right <= 648px) and slim the card width/padding accordingly.",
+      "likely_owner": "composition author (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-9",
+      "severity": "moderate",
+      "dimension": "V8",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 149.6,
+      "scene_ids": [
+        "rubric",
+        "first-options",
+        "incline-preacher",
+        "cable-options",
+        "answer",
+        "s15"
+      ],
+      "observation": "Color coding diverges from brief.json direction-a: brief assigns marigold=ease, emerald=growth-case, and coral reserved strictly for muscle anatomy, whereas src/index.html uses coral for Growth case (sharing muscle anatomy's hue), cobalt for Ease (sharing Tibi's body hue), and emerald for trials/evidence. Also coral/emerald kickers and matrix score digits measure 3.2–3.4:1 contrast (<4.5:1) against off-white.",
+      "impact": "Weakens instant visual separation between anatomy highlights and editorial ratings, and slightly softens small kicker/digit contrast.",
+      "recommendation": "Align color semantics across brief.json and rendered CSS (or update brief.json if sinew-lab defaults are intentional), and darken small kicker/score text tokens (e.g., deeper coral #C43A24, deeper emerald #0B7A51) to achieve >=4.5:1 contrast.",
+      "likely_owner": "design system / composition author (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-10",
+      "severity": "polish",
+      "dimension": "V10",
+      "time_start_seconds": 43.68,
+      "time_end_seconds": 52.43,
+      "scene_ids": [
+        "incline-preacher"
+      ],
+      "observation": "In s6 (incline-curl), the angled bench backrest ends abruptly below Tibi's shoulders with no upper back/headrest pad; in standing side views (s1–s5, s7–s11, s14), the back calf/heel pokes slightly behind the front leg creating a slightly pinched single-leg silhouette.",
+      "impact": "Minor illustration polish defects on otherwise clean poses.",
+      "recommendation": "Extend the incline bench backrest slightly behind the upper thoracic/head zone and add subtle front/back leg depth separation (slight stride or darker rear leg shade) in standing side-profile Tibi.",
+      "likely_owner": "fitness-animation (src/studio/kits/fitness/exercises.js)",
+      "confidence": "high"
+    },
+    {
+      "id": "F-11",
+      "severity": "polish",
+      "dimension": "V7",
+      "time_start_seconds": 18.4,
+      "time_end_seconds": 145.2,
+      "scene_ids": [],
+      "observation": "frame-review reports 11 brief line_unread warnings (0.2s display on fast function words inside word-timed captions), and frame-review ran with system fonts rather than --fonts google.",
+      "impact": "Minor rapid-flash highlight rhythm on single-word cues; final.mp4 captions themselves render cleanly with Outfit/Inter contrast and zero overlap.",
+      "recommendation": "Keep current caption legibility/lane styling, consider grouping short prepositions slightly longer or easing word-highlight transitions, and re-run frame-review with --fonts google on final QA passes.",
+      "likely_owner": "caption-designer / QA workflow",
+      "confidence": "medium"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Clean, legible, glitch-free native portrait render with crisp Google webfonts and current source stamp.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "evidence": "final.mp4 (720x1280, 30 fps, h264, 150.00s) has zero black intervals, zero pixel-freeze intervals >2s, zero console/asset errors, and 100% SHA-256 match to visuals.stamp.json."
+    },
+    {
+      "statement": "High-contrast, unobtrusive word-highlighted captions placed cleanly below the stage floor.",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 149.6,
+      "evidence": "Across all 32 inspected rendered frames, dark rounded caption pills sit cleanly below y=890 with bright white/marigold text and zero collision with Tibi or the top card."
+    },
+    {
+      "statement": "Well-grounded incline dumbbell curl pose demonstrates extended-shoulder positioning convincingly.",
+      "time_start_seconds": 43.68,
+      "time_end_seconds": 52.43,
+      "evidence": "s6_start_t044.03.jpg and s6_mid_t047.80.jpg show proper seated hip/thigh alignment, planted feet, angled bench, and upper arm dropping behind the torso."
+    },
+    {
+      "statement": "Scannable dual-meter rating card design and polished Sinew brand lockup close.",
+      "time_start_seconds": 14.06,
+      "time_end_seconds": 149.6,
+      "evidence": "Independent 5-pip Growth/Ease meters read clearly across s3–s12, s13 aggregates all 10 exercises cleanly in one view, and s15 holds a balanced Sinew lockup with clear disclaimer for >2 seconds."
+    },
+    {
+      "statement": "Cohesive Sinew Lab color and typography identity.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 150.0,
+      "evidence": "Warm paper, charcoal ink, cobalt, coral, marigold, and emerald harmonize with Outfit/Inter/JetBrains Mono across the entire film."
+    }
+  ],
+  "handoff_notes": [
+    "To narration-critic / human fitness gate: visually verify whether growth-case scores and trial claims (12-week incline vs preacher, n=21; 10-week matched preacher vs Bayesian) match research/dossier.json, and confirm whether Station 03's 'Re-hook:' copy also leaked into narration or storyboard fields.",
+    "To audio-critic: evaluate voice intelligibility, pacing (metrics.json notes 150.8 WPM overall), BGM/SFX balance, and exact sync between spoken cues and pip/card reveals; audio quality was not scored here.",
+    "To visual-director / fitness-animation: audit src/studio/kits/fitness/ to determine whether missing curl variants should be built in 3D (tibi3d.js/scenes3d.js) or dedicated 2D rigs so the series stops recycling standing dumbbell-curl with disconnected props."
+  ],
+  "coverage": {
+    "sampled_timestamps_seconds": [
+      0.5,
+      1.99,
+      2.5,
+      9.02,
+      14.41,
+      19.48,
+      25.75,
+      29.32,
+      34.09,
+      38.46,
+      44.03,
+      47.8,
+      52.78,
+      58.03,
+      64.48,
+      69.72,
+      76.16,
+      79.15,
+      83.34,
+      87.71,
+      93.28,
+      96.75,
+      101.42,
+      105.47,
+      110.72,
+      117.97,
+      126.42,
+      130.6,
+      135.98,
+      141.76,
+      147.5,
+      149.6
+    ],
+    "scenes_inspected": [
+      "hook (s1)",
+      "anatomy (s2)",
+      "rubric / 01 Standing DB curl (s3)",
+      "first-options / 02 Barbell or EZ-bar (s4)",
+      "first-options / 03 Hammer curl (s5)",
+      "incline-preacher / 04 Incline DB curl (s6)",
+      "incline-preacher / 05 Preacher vs Incline (s7)",
+      "cable-options / 06 Bayesian cable curl (s8)",
+      "cable-options / 07 Standing cable curl (s9)",
+      "cable-options / 08 Spider curl (s10)",
+      "cable-options / 09 Concentration curl (s11)",
+      "cable-options / 10 Supinated chin-up (s12)",
+      "answer / 10-station matrix (s13)",
+      "ending / repeatability takeaway (s14)",
+      "s15 / closing blueprint & Sinew lockup (s15)"
+    ],
+    "motion_sequences_inspected": [
+      "Opening curl cycle & highlight toggle: 0.50s -> 1.99s -> 2.50s",
+      "Incline curl bench entry & mid-rep: 44.03s -> 47.80s",
+      "Supinated chin-up bottom hang -> occluded top pull: 101.42s -> 105.47s",
+      "Stations 05-09 repeated standing curl progression: 58.03s -> 69.72s -> 79.15s -> 87.71s -> 96.75s",
+      "Matrix reveal entry -> populated table: 110.72s -> 117.97s",
+      "Closing card drift & hold: 135.98s -> 141.76s -> 147.50s -> 149.60s"
+    ],
+    "tools_used": [
+      "read_file (contact-sheet.jpg + 32 extracted JPEG frames + brief.json + project.json + storyboard.json + design-profile.json + src/index.html + qa/frame-review/report.json + renders/portrait/visuals.stamp.json + metrics.json)",
+      "run_command (SHA-256 render-freshness check, grep on graphics.js & captions.js, frame-review summary tally, jsonschema validation)"
+    ],
+    "rendered_output_inspected": true,
+    "notes": "Inspected 16-tile contact-sheet.jpg and 32 of 33 pre-extracted full-resolution frames (all except s2_start_t004.83.jpg) from renders/portrait/final.mp4. Confirmed render is 2D SVG/HTML (no 3D/WebGL/Blender) and current with src/."
+  },
+  "not_assessed": [
+    "Audio quality, voice intelligibility, pronunciation, loudness, background music, SFX, and A/V sync feel (owned by audio-critic).",
+    "Spoken narration quality, logical progression, scientific accuracy of ratings/trials, and teaching clarity (owned by narration-critic and human fitness gate).",
+    "Continuous 30 fps real-time scrubbing of all 4,500 frames (fine easing curves, micro-jitter, and sub-second pops between sampled stills were not directly played back).",
+    "Live Instagram Reels in-app UI overlays (safe-area checks use project CSS preset constants: top 128px, right 72px, bottom 300px, left 43px).",
+    "Landscape or square exports (deliverable is portrait-only 720x1280)."
+  ],
+  "summary": "Biceps Curls, Rated ships a technically clean, current, glitch-free 720x1280 2D portrait render with cohesive Sinew Lab styling, readable captions, and a solid incline dumbbell curl pose. However, it receives a FAIL / critical issue status (40.2/100) because 7 of 10 exercise stations recycle the exact same standing dumbbell-curl animation beside disconnected flat props—including dashed cable lines terminating in Tibi's thigh/glute (s8, s9), an untouched preacher pad (s7), a floating slanted plank (s10), and no thigh brace (s11)—while Station 10 (s12) clips Tibi's head behind the top card and shows a rear-view wide-grip pull-up instead of supinated biceps flexion. Major secondary issues include the leaked 'Re-hook:' meta label on Station 03, absence of the brief's moving camera tour/elbow close-ups, heavy template repetition across 110+ seconds, 42 sub-floor tiny-text warnings, and ambiguous unbroken shading across rows 04–06 in the s13 summary matrix."
+}

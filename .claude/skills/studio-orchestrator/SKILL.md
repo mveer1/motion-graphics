@@ -42,7 +42,7 @@ Pick the video form playbook cleanly: **`short-form`** (`20–60 s`, `45 s` targ
 
 ### Module & Series Placement
 When scaffolding into an organized module (`projects/<module>/module.json`, `specs/module-spec.json`) or series (`projects/<module>/series-<slug>/series.json`, `specs/series-spec.json`), pass `--module <mod>` (standalone video) or `--series <module>/<slug>` (series member) to `studio.py new` (or move/register via `studio.py module add-video` / `studio.py series add`):
-- **`fitness` (`projects/fitness/module.json`):** series folders `series-gym-101` (slug `gym-101`: muscle-group guides & rankings), `series-gym-related` (`gym-related`: tips, myths, comparisons, routines), `series-running-related` (`running-related`), `series-anatomy-related` (`anatomy-related`); standalone videos directly under `projects/fitness/`.
+- **`fitness` (`projects/fitness/module.json`):** series folders `series-gym-101` (slug `gym-101`: muscle-group guides & rankings), `series-gym-advanced` (`gym-advanced`: tips, myths, comparisons, routines), `series-running` (`running`), `series-anatomy` (`anatomy`); standalone videos directly under `projects/fitness/`.
 - **`mythology` (`projects/mythology/module.json`, titled "Mythical"):** standalone videos directly under `projects/mythology/` (and series once added).
 - If the prompt belongs to a new domain family without a module yet, ask or check with `python3 scripts/studio.py module list` before creating one. `studio.py` resolves project slugs across flat, category, module-standalone, and module+series paths automatically.
 

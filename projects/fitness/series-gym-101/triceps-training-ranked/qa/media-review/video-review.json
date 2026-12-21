@@ -1,0 +1,742 @@
+{
+  "critic": "video-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/fitness/series-gym-101/triceps-training-ranked/renders/landscape/final.mp4",
+    "title": "Triceps Training Ranked",
+    "duration_seconds": 168.0,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "stale"
+  },
+  "score": {
+    "weighted_0_to_100": 34.2,
+    "weighted_0_to_10": 3.42,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "fail_critical_issue"
+  },
+  "dimensions": [
+    {
+      "id": "V1",
+      "name": "Visual storytelling and relevance",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 1,
+      "rationale": "Three of the six ranked triceps exercises show the wrong exercise (bench press for skull crushers, seated overhead shoulder press for cable pushdown, cropped push-up for dumbbell kickback), and two key teaching scenes (s2 anatomy, s9 form upgrades) omit their core visual demonstrations. Only s3 and s5 clearly match their exercise labels.",
+      "evidence": [
+        {
+          "time_start_seconds": 47.025,
+          "time_end_seconds": 66.55,
+          "scene_id": "s4",
+          "observation": "Rank #2 'Lying triceps extension' (badge 'BEHIND-HEAD ANGLE') renders barbell-bench-press over mid-chest with pectoral and front-deltoid highlights.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s4_mid_t056.51.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 83.2,
+          "time_end_seconds": 102.0,
+          "scene_id": "s6",
+          "observation": "Rank #4 'Cable triceps pushdown' ('Arms at your sides just cap the long-head stretch') renders overhead-press (seated dumbbells raised overhead, no cable machine).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s6_mid_t092.33.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 118.1,
+          "time_end_seconds": 133.675,
+          "scene_id": "s8",
+          "observation": "Rank #6 'Dumbbell triceps kickback' ('ZERO BOTTOM TENSION') continues rendering a cropped push-up with no dumbbell, kickback motion, or gravity vector.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s8_mid_t125.61.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 6.625,
+          "time_end_seconds": 25.525,
+          "scene_id": "s2",
+          "observation": "Anatomy scene loops overhead-triceps-extension with no labeled long/lateral/medial heads, no scapula attachment graphic, and no arms-down comparison.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s2_mid_t015.80.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 133.675,
+          "time_end_seconds": 152.075,
+          "scene_id": "s9",
+          "observation": "Upgrades scene repeats overhead-triceps-extension with no visual cue for locking upper arms, pairing angles, or reps-in-reserve.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s9_mid_t142.60.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Composition, framing and hierarchy",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The 50/50 split gives clear headline hierarchy and separates captions into the dark lower floor lane, but rigid repeated card framing, 31.7s of right-edge cropping (s7-s8), top-edge grazing (s5_start), badge-over-subject collisions (s3, s5), Sinew logo overlap on row #6 (s10), dumbbell/leg bleed around the summary board (s10), and mirror outlines peeking behind the left card substantially degrade framing.",
+      "evidence": [
+        {
+          "time_start_seconds": 102.0,
+          "time_end_seconds": 133.675,
+          "scene_id": "s7",
+          "observation": "Push-up Tibi is cropped off the right edge of the 1280x720 frame from shoulders/head/hands onward across both s7 and s8.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s7_mid_t109.78.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 36.0,
+          "time_end_seconds": 36.0,
+          "scene_id": "s3",
+          "observation": "Green '+28.5% LONG HEAD' pill directly covers Tibi's raised hand/forearm and dumbbell.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s3_mid_t036.00.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 74.6,
+          "time_end_seconds": 74.6,
+          "scene_id": "s5",
+          "observation": "Blue 'BODYWEIGHT COMPOUND' pill sits directly over Tibi's head, face, and flame hair.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s5_mid_t074.60.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 152.42,
+          "time_end_seconds": 167.6,
+          "scene_id": "s10",
+          "observation": "Top of the blue Sinew logo icon touches/overlaps the bottom border of row '#6 Dumbbell kickback'; at 152.42s Tibi's ghosted dumbbell pokes above the top edge of ttr-board while a calf/shoe floats beneath it.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s10_mid_t158.35.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 134.03,
+          "time_end_seconds": 134.03,
+          "scene_id": "s9",
+          "observation": "Upper card holds title only with ~65% blank cream box below it before upgrade rows stagger in.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s9_start_t134.03.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Animation quality and choreography",
+      "weight": 11,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "2D exercise reps continuously animate across scene start/mid pairs and bars/pips animate on entrance. However, cards lock static after ~1.5s for 14-19s stretches, s3 bars animate at scene start rather than on the spoken metric (~33-38s), start frames expose empty beige pip tracks for 0.45s, s9 staggers items 4.5s apart after a blank start card, caption fades dip to near-invisible opacity mid-transition, and the ending freezes for 2.43s.",
+      "evidence": [
+        {
+          "time_start_seconds": 25.88,
+          "time_end_seconds": 36.0,
+          "scene_id": "s3",
+          "observation": "At 25.88s rating pips are empty beige track (scaleX: 0) and bars are unfilled; bars animate at start+0.55s (~26.1s) and pips finish ~26.7s, leaving ~20s with only a looping rep and one badge pop.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s3_start_t025.88.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 164.1,
+          "time_end_seconds": 166.53,
+          "scene_id": "s10",
+          "observation": "FFmpeg detected a 2.433s frozen interval (164.1-166.53s) as the 6px linear drift over ~15.4s sub-pixel quantizes.",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 134.03,
+          "time_end_seconds": 142.6,
+          "scene_id": "s9",
+          "observation": "Upgrades stagger every 4.5s (134.48s, 138.98s, 143.48s), so at 142.60s row 3 is still absent and at 134.03s all 3 rows are absent.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s9_mid_t142.60.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 6.97,
+          "time_end_seconds": 152.42,
+          "scene_id": null,
+          "observation": "Caption fade transitions render active cues at very low opacity on the dark navy floor (visible at 6.97s, 36.00s, 56.51s, 152.42s).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s4_mid_t056.51.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Camera language and shot variation",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 1,
+      "rationale": "One fixed wide 2-column framing runs from 0:00 to 2:32 (90.5% of the film). #camera only performs 1%-5% scale breathing and +/-2-5 px vertical drift while #cards and #prog remain completely locked outside #camera. Zero close-ups, push-ins, pans, corridor glides, or shot-size shifts occur despite brief.json selecting continuous 3D corridor camera choreography.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 152.075,
+          "scene_id": null,
+          "observation": "Contact sheet across s1-s9 shows identical static framing of left card column, #1-#6 progress strip, wall mirrors, blue rail, dumbbell rack, and right character lane.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/contact-sheet.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 152.075,
+          "scene_id": null,
+          "observation": "src/index.html places #cards and #prog outside #camera and restricts #camera tweens to scale 1.00-1.05 and y between -5px and +3px.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/triceps-training-ranked/src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Transitions and visual continuity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Every scene change s1-s9 repeats the same mechanical 0.26s/0.34s fade-up card replacement and 0.35s in-place character cross-fade. Storyboarded wipe, push, and pan transitions are absent. The #6 progress pill stays highlighted red during s9 (post-ranking upgrades), and s10 dims Tibi to 0.14 opacity behind the full-width board rather than clearing the character.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 152.075,
+          "scene_id": null,
+          "observation": "showCard() applies identical opacity+y fade across s1-s9 while K.stations uses a uniform fade: 0.35 cross-dissolve, contradicting storyboard wipe/push/pan entries.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/triceps-training-ranked/src/index.html",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 134.03,
+          "time_end_seconds": 142.6,
+          "scene_id": "s9",
+          "observation": "Top progress bar continues highlighting '#6' in red during 'Three quick form upgrades' because setRank is never reset at T.s9.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s9_mid_t142.60.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 152.075,
+          "time_end_seconds": 167.6,
+          "scene_id": "s10",
+          "observation": "Fading #art to opacity 0.14 leaves a translucent dumbbell above and blue leg/foot below the summary board.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s10_start_t152.42.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Visual variety and visual rhythm",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Nine consecutive scenes (152.08s, 90.5% of runtime) share one static SVG background, one rounded left card layout, and one top pill strip. Overhead-triceps-extension repeats verbatim across s1, s2, s3, and s9 (65.43s active = 38.9% of film; plus faded under s10 = 48.4%), and cropped push-up repeats across s7 and s8 (31.68s = 18.9%). Visual layout only changes once at s10.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 168.0,
+          "scene_id": null,
+          "observation": "16-panel contact sheet shows identical two-column card-left/character-right structure in 14 of 16 samples, changing only for the s10 table in the last two panels.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/contact-sheet.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 152.075,
+          "scene_id": null,
+          "observation": "Only 5 distinct 2D exercise clips appear across 10 scenes: overhead-triceps-extension runs s1-s3 (47.03s) and s9-s10 (34.33s), and push-up runs s7-s8 (31.68s).",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/triceps-training-ranked/src/index.html",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Typography, diagrams and information design",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Display titles, body copy, pip meters, s3 bar ratio (95:65 = 1.462 vs 28.5:19.6 = 1.454), and s10 summary grid are clean and legible. However, 29+ micro-text elements fall below the 18.7px 720p floor (13px-18px), 4 secondary labels fall below 4.5:1 contrast, core diagrams are absent (s2 anatomy, s8 gravity vector), s3 bars lack an explicit metric/baseline label, unexplained shorthand appears (n=21, n=43), and caption fades trigger 8 line_unread warnings.",
+      "evidence": [
+        {
+          "time_start_seconds": 2.0,
+          "time_end_seconds": 160.0,
+          "scene_id": null,
+          "observation": "frame-review report logs 0 errors and 47 warnings (passed: true), including text_below_floor on 13px role pills, 14px tier pills, 15px kickers/disclaimer, 16px rx/bar labels, 17px bar values/upgrade copy, 18px notes; low_contrast on '+28.5%' (3.2:1), disclaimer (3.6:1), 'Epic' (4.2:1), coral kickers (4.4:1); and 8 caption line_unread (0.2s) warnings.",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/series-gym-101/triceps-training-ranked/qa/frame-review/report.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 36.0,
+          "time_end_seconds": 36.0,
+          "scene_id": "s3",
+          "observation": "Maeo 2023 comparison bars omit a metric label ('long-head volume growth') and baseline axis, though bar lengths accurately match +28.5% vs +19.6%.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s3_mid_t036.00.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 56.51,
+          "time_end_seconds": 56.51,
+          "scene_id": "s4",
+          "observation": "Uses study shorthand '(Brandao 2020, n=43)' and tier label 'STRENGTH-MAX' vs storyboard/narration 'strength-maxing'; s3 uses 'n=21' and 'x' / mid-dot notations.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s4_mid_t056.51.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Art direction and visual consistency",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The Sinew color palette (warm cream #F6F3EC, cobalt, coral, emerald, marigold, dark floor) and Outfit/Inter/JetBrains Mono fonts are internally consistent. Yet the rendered film directly violates brief.json's chosen Direction A: it replaces borderless typography and 3D Three.js corridor staging with slide-like 2px-bordered rounded cream cards, nested bordered pills/notes, a 6-pill progress strip, and flat placeholder-like 2D gym SVG shapes (empty white square mirrors, gray stacked circles).",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 168.0,
+          "scene_id": null,
+          "observation": "brief.json prohibits 'slide-like bordered boxes around text (MGL-012)' and specifies '3D Tibi (Three.js kit, runtime 1.19.1)' in a sunlit corridor; rendered film uses 2D Cobalt Sculpt Tibi and heavily bordered/shadowed cards with nested bordered inner boxes.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/open_00.5_t000.50.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 158.35,
+          "scene_id": null,
+          "observation": "Background gym uses flat gray circles on a pole, blocky dumbbell rack silhouettes, and blank white rounded squares that clash in detail level with the saturated anatomical character.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s2_mid_t015.80.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Creativity and originality",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 1,
+      "rationale": "Visual execution relies on a generic card-left/loop-right explainer template plus a 2x3 closing grid. There is no distinctive visual hook in the opening, no corridor travel, no visual metaphor for the kickback gravity dead-zone, no angle comparison graphic in s2, and no golden starburst finale described in brief.json.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 3.04,
+          "scene_id": "s1",
+          "observation": "Opening hook is headline text inside a rounded cream card beside an already-looping overhead extension rep.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/open_00.5_t000.50.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 158.35,
+          "time_end_seconds": 167.6,
+          "scene_id": "s10",
+          "observation": "Ending settles on a plain 2x3 summary table card with no celebratory starburst or dynamic visual payoff.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/end_minus0.4_t167.60.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Character, anatomy and physical plausibility",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Visible 2D rig/overlay artifacts affect multiple exercises: overhead extension displays a bright red oval patch along the anterior edge of the head/raised arm (reading like a mouth/mask rather than posterior triceps); overhead press flares sharp blue wing-like triangles below the armpits with flat detached red deltoid ovals; dips partially occlude the right hand behind the hip; push-ups cut off the upper body and stack red shoulder plates awkwardly. Bench press silhouette and foot contact are cleaner, though misassigned to skull crushers.",
+      "evidence": [
+        {
+          "time_start_seconds": 6.97,
+          "time_end_seconds": 142.6,
+          "scene_id": "s2",
+          "observation": "In side-profile overhead extension, a flat red/coral vertical oval muscle patch appears on the front/right edge of the head/raised arm, overlapping the facial silhouette.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s2_start_t006.97.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 92.33,
+          "time_end_seconds": 92.33,
+          "scene_id": "s6",
+          "observation": "At overhead-press lockout, sharp blue triangular wing-like shapes jut downward below both armpits and large flat red oval deltoid caps appear detached over the shoulder joints.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s6_mid_t092.33.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 74.6,
+          "time_end_seconds": 74.6,
+          "scene_id": "s5",
+          "observation": "During parallel-bar dips, Tibi's right hand disappears awkwardly behind the hip/short line while red/gold deltoid and pec overlays appear pasted flat in front of the torso.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s5_mid_t074.60.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Platform fit, format and safe areas",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Container matches the YouTube landscape brief (1280x720, 30 fps) and the left card plus lower-lane caption pill stay comfortably inside frame margins. However, Tibi's head, arms, and hands are clipped outside the right edge across s7-s8 (31.68s, 18.9% of runtime), flame hair grazes/clips y=0 in s5_start, and 13px-17px micro-text impairs mobile landscape legibility.",
+      "evidence": [
+        {
+          "time_start_seconds": 102.35,
+          "time_end_seconds": 125.61,
+          "scene_id": "s7",
+          "observation": "Push-up head, neck, shoulders, and right hand extend past x=1280 in both s7_start, s7_mid, s8_start, and s8_mid.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s8_mid_t125.61.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 66.9,
+          "time_end_seconds": 66.9,
+          "scene_id": "s5",
+          "observation": "Top of Tibi's golden flame hair touches/clips the top border (y=0) during the top of the dip.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/frames/s5_start_t066.90.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Technical visual integrity",
+      "weight": 2,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "H.264 1280x720 30 fps export is clean with zero black intervals, zero corrupted frames, crisp vector rasterization, and zero console/network errors in frame-review. Deductions reflect one 2.43s frozen interval at the end (164.1-166.53s), z-order background mirror leaks behind the card/pills, faded dumbbell/leg bleed around s10's board, and stale render mtime relative to src/index.html.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 168.0,
+          "scene_id": null,
+          "observation": "metrics.json confirms 1280x720, 30/1 fps, h264, 168.0s, black_intervals: [], and one freeze_intervals_gt_2s: ['164.1', '2.433333'].",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/triceps-training-ranked/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 168.0,
+          "scene_id": null,
+          "observation": "src/index.html mtime (2026-12-20 04:17:13) is 2m14s newer than renders/landscape/final.mp4 (2026-12-20 04:14:59).",
+          "source_type": "metadata",
+          "source_reference": "projects/fitness/series-gym-101/triceps-training-ranked/renders/landscape/final.mp4",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [
+    {
+      "id": "CF-001",
+      "severity": "critical",
+      "dimension": "V1",
+      "time_start_seconds": 47.025,
+      "time_end_seconds": 66.55,
+      "scene_ids": ["s4"],
+      "observation": "Rank #2 'Lying triceps extension' (skull crushers, badge 'BEHIND-HEAD ANGLE') renders K.stations exercise 'barbell-bench-press' over mid-chest with pectoral and anterior-deltoid highlights instead of elbow extension behind the head.",
+      "impact": "Materially misleads viewers on exercise identity, bar path, and target muscle during the #2 ranked movement.",
+      "recommendation": "Author or integrate a dedicated lying triceps extension / skull-crusher exercise clip (ideally in 3D per brief.json) with elbow-pivot motion angled slightly behind the head and triceps long-head highlight.",
+      "likely_owner": "visual-director / fitness-animation",
+      "confidence": "high"
+    },
+    {
+      "id": "CF-002",
+      "severity": "critical",
+      "dimension": "V1",
+      "time_start_seconds": 83.2,
+      "time_end_seconds": 102.0,
+      "scene_ids": ["s6"],
+      "observation": "Rank #4 'Cable triceps pushdown' explicitly states 'Arms at your sides just cap the long-head stretch', but renders 'overhead-press' (seated dumbbell shoulder press, arms pressed overhead, zero cable apparatus).",
+      "impact": "Directly contradicts the spoken/written biomechanical point by demonstrating the opposite arm angle and a different muscle-group exercise.",
+      "recommendation": "Replace 'overhead-press' with an actual cable triceps pushdown station (cable stack, rope/bar attachment, elbows pinned at sides, elbow extension downward).",
+      "likely_owner": "visual-director / fitness-animation",
+      "confidence": "high"
+    },
+    {
+      "id": "CF-003",
+      "severity": "critical",
+      "dimension": "V1",
+      "time_start_seconds": 118.1,
+      "time_end_seconds": 133.675,
+      "scene_ids": ["s8"],
+      "observation": "Rank #6 'Dumbbell triceps kickback' (badge 'ZERO BOTTOM TENSION') continues displaying the 'push-up' animation from s7 with zero dumbbell, hinged torso, elbow kickback, or gravity dead-zone visual.",
+      "impact": "Principal demonstration is completely missing for the video's lowest-ranked exercise, making the gravity-torque critique impossible to read visually.",
+      "recommendation": "Replace the reused push-up with a bent-over dumbbell kickback animation overlaid with a vertical gravity arrow and zero-torque/low-tension bottom arc.",
+      "likely_owner": "visual-director / fitness-animation",
+      "confidence": "high"
+    },
+    {
+      "id": "CF-004",
+      "severity": "critical",
+      "dimension": "V11",
+      "time_start_seconds": 102.0,
+      "time_end_seconds": 133.675,
+      "scene_ids": ["s7", "s8"],
+      "observation": "Across both s7 and s8 (31.68s, 18.9% of runtime), the push-up Tibi is positioned too far right so the head, neck, shoulders/arms, and right hand are cropped outside x=1280.",
+      "impact": "Destroys exercise visibility and form readability across two full consecutive rankings (#5 and #6).",
+      "recommendation": "Reframe horizontal floor-exercise stations to keep the full body, hands, and head comfortably inside safe margins (scale down or shift stage x left / use a 3/4 camera angle).",
+      "likely_owner": "visual-director / fitness-animation",
+      "confidence": "high"
+    }
+  ],
+  "findings": [
+    {
+      "id": "V-001",
+      "severity": "major",
+      "dimension": "V8",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+      "observation": "brief.json selects Direction A ('One corridor, one camera (borderless)', Three.js 3D Tibi, continuous 3D camera glides, golden starburst finale) and explicitly avoids 'slide-like bordered boxes around text (MGL-012)'. The rendered video instead uses 2D Cobalt Sculpt Tibi, flat unshaded SVG gym geometry, 2px-bordered rounded cream cards with shadows and nested bordered boxes, and a 6-pill progress strip.",
+      "impact": "Delivers the exact slide-template visual identity the brief rejected, stripping the film of its planned brand polish and spatial premise.",
+      "recommendation": "Rebuild on the approved Direction A (3D Three.js corridor with borderless canvas typography per MGL-012), or formally amend brief.json and strip nested card borders and placeholder wall shapes.",
+      "likely_owner": "creative-director / visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "V-002",
+      "severity": "major",
+      "dimension": "V4",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"],
+      "observation": "One fixed wide two-column view persists for 152.08s. #camera only shifts scale 1.00-1.05 and y -5px/+3px over 15-21s scenes while #cards and #prog remain completely stationary outside #camera.",
+      "impact": "Feels like a static web/PowerPoint slideshow with an embedded looping animation rather than a directed film.",
+      "recommendation": "Introduce motivated shot variation: corridor dolly moves between stations, tight shoulder/elbow close-ups in s2 and s9, side-by-side comparison framing in s3, and wide finale pullback in s10.",
+      "likely_owner": "visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "V-003",
+      "severity": "major",
+      "dimension": "V1",
+      "time_start_seconds": 6.625,
+      "time_end_seconds": 25.525,
+      "scene_ids": ["s2", "s9"],
+      "observation": "s2 ('Three triceps heads') loops overhead-triceps-extension without showing or labeling the lateral, medial, or long heads, scapula attachment, or arms-down vs overhead stretch. s9 ('Three quick form upgrades', 133.675-152.075s) repeats the same overhead extension without locking-elbow guides, paired-exercise framing, or RIR cues.",
+      "impact": "Forces viewers to read dense card prose to grasp the core biomechanical premise and practical upgrades.",
+      "recommendation": "Use a dedicated triceps anatomy cutaway/callouts comparing arm-down vs overhead long-head stretch in s2, and animate each of the three form upgrades visually in s9 (shoulder-lock arc, split overhead+pushdown pairing, effort gauge).",
+      "likely_owner": "visual-director / fitness-anatomy",
+      "confidence": "high"
+    },
+    {
+      "id": "V-004",
+      "severity": "major",
+      "dimension": "V2",
+      "time_start_seconds": 36.0,
+      "time_end_seconds": 167.6,
+      "scene_ids": ["s3", "s5", "s10"],
+      "observation": "Badge '+28.5% LONG HEAD' covers Tibi's hand and dumbbell at 36.0s (s3_mid); 'BODYWEIGHT COMPOUND' covers Tibi's entire face/head at 74.6s (s5_mid); flame hair grazes/clips y=0 at 66.9s (s5_start); in s10 the blue Sinew icon overlaps row '#6 Dumbbell kickback' bottom border (158.35-167.6s) and ghosted dumbbell/leg poke outside ttr-board (152.42s).",
+      "impact": "Obscures focal body parts and produces unfinished graphic collisions in hero and closing frames.",
+      "recommendation": "Move stage callout badges to a non-overlapping lane (e.g., upper-right open corner or below stage rail), lower dip station camera scale/y offset, add vertical padding above the s10 footer lockup, and hide #art cleanly (opacity 0) at s10.",
+      "likely_owner": "visual-director / layout-author",
+      "confidence": "high"
+    },
+    {
+      "id": "V-005",
+      "severity": "major",
+      "dimension": "V6",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": ["s1", "s2", "s3", "s7", "s8", "s9"],
+      "observation": "Identical card-left/character-right layout repeats across 9 consecutive scenes (90.5% of video). overhead-triceps-extension plays across s1-s3 and s9 (65.43s active = 38.9% of runtime; 48.4% including faded s10), and push-up repeats across s7-s8 (31.68s = 18.9%).",
+      "impact": "Visual monotony suppresses chapter distinction and reduces attention across a 2m48s mid-form explainer.",
+      "recommendation": "Give each scene distinct staging and ensure zero duplicate exercise clips across unrelated segments.",
+      "likely_owner": "creative-director / visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "V-006",
+      "severity": "major",
+      "dimension": "V10",
+      "time_start_seconds": 6.97,
+      "time_end_seconds": 142.6,
+      "scene_ids": ["s2", "s3", "s5", "s6", "s9"],
+      "observation": "In side-profile overhead extension (6.97s, 15.8s, 36.0s, 142.6s), a bright red/coral vertical oval muscle patch sits on the front edge of the head/raised upper arm resembling a mouth/mask across Tibi's face. In s6_mid (92.33s), overhead-press flares sharp blue wing-like triangles below both armpits with flat detached red deltoid caps. In s5_mid (74.6s), the right hand disappears behind the hip.",
+      "impact": "Degrades anatomical credibility and mascot silhouette quality in an exercise-science brand piece.",
+      "recommendation": "Move to 3D Tibi per brief.json or fix 2D muscle layer ordering, posterior triceps placement, and lat/deltoid skinning on overhead-press and dip rigs.",
+      "likely_owner": "fitness-anatomy / fitness-animation",
+      "confidence": "high"
+    },
+    {
+      "id": "V-007",
+      "severity": "major",
+      "dimension": "V5",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+      "observation": "All scene transitions s1-s9 repeat the same fade-up card replacement (0.26s out / 0.34s in) and 0.35s in-place character dissolve, ignoring storyboard wipe/push/pan cues. Progress pill '#6' stays highlighted red throughout s9 ('Three quick form upgrades').",
+      "impact": "Creates abrupt template page-turns without spatial continuity and mislabels s9 as still inside Rank #6.",
+      "recommendation": "Implement motivated transitions (e.g., corridor pans/wipes or shared-element rank transitions) and clear or replace the rank strip upon entering s9.",
+      "likely_owner": "visual-director",
+      "confidence": "high"
+    },
+    {
+      "id": "V-008",
+      "severity": "major",
+      "dimension": "V3",
+      "time_start_seconds": 25.88,
+      "time_end_seconds": 166.53,
+      "scene_ids": ["s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+      "observation": "Cards remain visually unchanged for 14-19s after initial entry. s3 bars animate at ~26.1s instead of syncing to spoken trial figures (~33-38s). Start frames of s3-s8 show empty beige pip tracks for 0.45s (scaleX: 0). s9_start (134.03s) leaves ~65% of the card empty with slow 4.5s item staggers. metrics.json detects a 2.43s freeze (164.10-166.53s) during s10's 6px linear drift.",
+      "impact": "Violates Motion Lab's Anti-Laziness Mandate during narration stretches and makes scene openings look half-rendered.",
+      "recommendation": "Sync data reveals (bars, study notes, rating pips, upgrade bullets) to measured word timestamps (studio.py words), show subtle dimmed pip placeholders or reveal pips with narration, and replace s10's sub-pixel drift with subtle animated highlights or a live finale ending.",
+      "likely_owner": "visual-director / animation-author",
+      "confidence": "high"
+    },
+    {
+      "id": "V-009",
+      "severity": "moderate",
+      "dimension": "V7",
+      "time_start_seconds": 2.0,
+      "time_end_seconds": 160.0,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+      "observation": "qa/frame-review/report.json flags 29+ text_below_floor warnings under 18.7px (13px-18px across role pills, tier badges, kickers, prescriptions, bar labels/values, notes, disclaimer) plus low_contrast warnings on '+28.5%' (3.2:1), disclaimer (3.6:1), 'Epic' (4.2:1), and coral kickers (4.4:1). Bars in s3 omit metric/baseline axis labels; cards use unexplained shorthand ('n=21', 'n=43') and 'STRENGTH-MAX' vs narration 'strength-maxing'.",
+      "impact": "Weakens readability on smaller screens, lowers accessibility contrast, and creates minor terminology friction.",
+      "recommendation": "Raise text sizes to >=19px at 720p (or drop low-priority clutter), darken emerald/coral/disclaimer text to >=4.5:1, add metric/baseline label to the s3 bar chart, align tier naming ('Strength-maxing' or simplify), and plain-language '21 lifters'/'43 lifters'.",
+      "likely_owner": "motion-graphics-designer / caption-designer",
+      "confidence": "high"
+    },
+    {
+      "id": "V-010",
+      "severity": "moderate",
+      "dimension": "V7",
+      "time_start_seconds": 6.97,
+      "time_end_seconds": 152.42,
+      "scene_ids": ["s2", "s3", "s4", "s10"],
+      "observation": "Caption preset clean-plate uses enter: 'fade', producing very faint ghosted text mid-transition on the dark floor (e.g., s2_start 'Your triceps', s3_mid 'almost twenty-nine', s4_mid 'bench pressing', s10_start 'Anchor your week'), matching 8 line_unread (0.2s) warnings in frame-review.",
+      "impact": "Momentarily impairs sound-off readability despite strong caption lane separation.",
+      "recommendation": "Switch caption entrance from slow opacity fade to crisp instant/cut or rapid <=0.08s snap, and lengthen short single-word cue display times where practical.",
+      "likely_owner": "caption-designer",
+      "confidence": "high"
+    },
+    {
+      "id": "V-011",
+      "severity": "moderate",
+      "dimension": "V2",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 152.075,
+      "scene_ids": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"],
+      "observation": "Rounded white mirror outlines in the background gym SVG peek out behind the #1-#6 progress strip and upper border of ttr-card.",
+      "impact": "Creates accidental edge clutter and visual tangencies along the top-left header.",
+      "recommendation": "Remove or reposition background wall mirrors to the open right stage only.",
+      "likely_owner": "visual-director / asset-author",
+      "confidence": "high"
+    },
+    {
+      "id": "V-012",
+      "severity": "polish",
+      "dimension": "V12",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "scene_ids": [],
+      "observation": "renders/landscape/final.mp4 (2026-12-20 04:14:59) has an mtime 2m14s earlier than src/index.html (2026-12-20 04:17:13), even though sampled UI cards, badges, and wrong exercise slots visibly match src/index.html.",
+      "impact": "Prevents certifying render freshness as current without confirming post-render edits.",
+      "recommendation": "Re-render final.mp4 cleanly after visual fixes so source and deliverable timestamps align.",
+      "likely_owner": "video-assembler",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Cohesive Sinew color palette and font system across all 10 scenes.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "evidence": "Warm cream (#F6F3EC), cobalt (#2F56E0), coral (#F2553D), emerald (#12A36E), marigold (#FFB224), and Outfit/Inter/JetBrains Mono remain consistent from s1 through the s10 Sinew lockup."
+    },
+    {
+      "statement": "Lower-lane caption pill stays completely clear of the cards and character across the whole film.",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 160.0,
+      "evidence": "The dark navy lower floor strip cleanly isolates the high-contrast white/gold word-highlighted captions with zero overlap against ttr-card or Tibi (when at full opacity)."
+    },
+    {
+      "statement": "s3 trial comparison bar chart encodes accurate visual proportions and clear typographic hierarchy.",
+      "time_start_seconds": 28.0,
+      "time_end_seconds": 47.0,
+      "evidence": "In s3_mid_t036.00.jpg, bar widths 95% vs 65% (ratio 1.462) faithfully match +28.5% vs +19.6% (ratio 1.454)."
+    },
+    {
+      "statement": "s10 closing summary table consolidates rankings, scores, roles, citations, and brand lockup into one scannable reference frame.",
+      "time_start_seconds": 155.0,
+      "time_end_seconds": 168.0,
+      "evidence": "s10_mid_t158.35.jpg cleanly pairs all six ranked exercises with color-coded anchor/skip rows and study citations (minor logo overlap noted in V-004)."
+    },
+    {
+      "statement": "Clean technical video export with zero black gaps or console/request failures.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 168.0,
+      "evidence": "metrics.json confirms 1280x720, 30 fps H.264, black_intervals: []; frame-review reports 0 console errors and 0 failed requests."
+    }
+  ],
+  "handoff_notes": [
+    "narration-critic: Verify alignment of spoken rounding vs on-screen stats ('almost twenty-nine percent versus twenty' vs '+28.5%' / '+19.6%'; 'fourteen percent' vs '+13.9%'), tier label wording ('strength-maxing' in narration vs 'STRENGTH-MAX' on screen), and whether 'n=21' / 'n=43' jargon needs plain-English framing.",
+    "audio-critic: Audio streams, speech intelligibility, loudness, BGM level (MGL-011), SFX sync, and 1.5s inter-scene silence gaps in metrics.json were NOT assessed by video-critic.",
+    "fitness-qa / human fitness gate: After replacing the wrong exercise animations in s4, s6, and s8 (and fixing s2 anatomy and s7-s8 framing), perform human biomechanics and anatomy sign-off on all six exercises."
+  ],
+  "coverage": {
+    "sampled_timestamps_seconds": [
+      0.5, 2.5, 3.04, 6.97, 15.8, 25.88, 36.0, 47.38, 56.51, 66.9, 74.6,
+      83.55, 92.33, 102.35, 109.78, 118.45, 125.61, 134.03, 142.6, 152.42,
+      158.35, 165.5, 167.6
+    ],
+    "scenes_inspected": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+    "motion_sequences_inspected": [
+      "s1: 0.50s -> 2.50s -> 3.04s (overhead extension rep + card hold)",
+      "s2: 6.97s -> 15.80s (overhead extension rep + badge/caption fade)",
+      "s3: 25.88s -> 36.00s (bar/pip reveal + badge overlap + caption fade)",
+      "s4: 47.38s -> 56.51s (bench press vertical rep + pip fill)",
+      "s5: 66.90s -> 74.60s (dip top clip -> dip mid badge collision)",
+      "s6: 83.55s -> 92.33s (overhead press bottom -> lockout lat-wing flare)",
+      "s7: 102.35s -> 109.78s (cropped push-up progression)",
+      "s8: 118.45s -> 125.61s (reused cropped push-up progression)",
+      "s9: 134.03s -> 142.60s (empty upgrade card -> rows 1-2 staggered)",
+      "s10: 152.42s -> 158.35s -> 165.50s -> 167.60s (board reveal + end hold/freeze)"
+    ],
+    "tools_used": [
+      "read_file (images: contact-sheet.jpg + 23 individual rendered frames)",
+      "read_file (metrics.json, brief.json, project.json, storyboard.json, src/index.html, src/captions.js, qa/frame-review/report.json)",
+      "run_command (stat mtime freshness check, ls)"
+    ],
+    "rendered_output_inspected": true,
+    "notes": "Inspected all 23 pre-extracted frames plus the 16-panel contact sheet covering 0.5s to 167.6s of renders/landscape/final.mp4. No rendering, Playwright, HyperFrames, Whisper, TTS, or source modification was performed. No sibling critic reports were inspected."
+  },
+  "not_assessed": [
+    "Narration script quality, hook wording, teaching clarity, logical progression, and factual accuracy of scientific citations (owned by narration-critic and research gate).",
+    "Voice quality, pronunciation, BGM level/selection, SFX placement, mixing, loudness, and A/V sync (owned by audio-critic).",
+    "Sub-frame / 30fps contiguous motion smoothness between sampled scene-start and scene-mid stills (no new video frames were extracted)."
+  ],
+  "summary": "FAIL / REQUIRES FIX (34.2/100, 3.42/10). While the export is technically clean with cohesive Sinew colors, accurate s3 bar proportions, and a clear lower-lane caption zone, four critical failures block release: Rank #2 Lying triceps extension shows barbell-bench-press (s4, 47.0-66.6s), Rank #4 Cable triceps pushdown shows seated overhead-press with arms overhead (s6, 83.2-102.0s), Rank #6 Dumbbell kickback reuses a push-up (s8, 118.1-133.7s), and Tibi's head/arms/hands are cropped off the right edge across both s7 and s8 (31.7s, 18.9% of runtime). Beyond the critical mismatches, the film contradicts brief.json's selected Direction A (3D Three.js corridor, continuous camera choreography, borderless type) with a static 2D left-card/right-loop slideshow, heavy bordered boxes, 29+ sub-floor text elements, missing anatomy/upgrade visuals (s2, s9), badge/logo collisions (s3, s5, s10), 2D muscle-overlay artifacts, caption fade ghosting, a 2.43s end freeze, and a 2m14s stale render timestamp relative to src/index.html."
+}

@@ -272,9 +272,10 @@
     build: function (stage, fig, m, o) {
       o = o || {};
       var p = fig.id ? fig.id + '.' : '', at = o.at || 0, reps = o.reps || 3, per = o.period || 3.4;
+      var x0 = o.x || 0, z0 = o.z || 0;
       var dbs = [EQ.dumbbell(0.8), EQ.dumbbell(0.8)]; fig.hold('L', dbs[0]); fig.hold('R', dbs[1]);
       fig.roles(X3.raise.acts);
-      var stance = { fxL: 48, fzL: 0, fyawL: 6, fxR: -48, fzR: 0, fyawR: -6, x: 0, y: 370, z: 0, lean: 0, gazL: 1, gazR: 1 };
+      var stance = { fxL: x0 + 48, fzL: z0, fyawL: 6, fxR: x0 - 48, fzR: z0, fyawR: -6, x: x0, y: 370, z: z0, lean: 0, gazL: 1, gazR: 1 };
       var low = sym({ sh: 5, pl: 22, el: 14, wr: 0 }), high = sym({ sh: 88, pl: 14, el: 16, wr: -6 });
       m.base(pref(p, merge(stance, low)));
       var end = m.cycle(at, per, reps, [

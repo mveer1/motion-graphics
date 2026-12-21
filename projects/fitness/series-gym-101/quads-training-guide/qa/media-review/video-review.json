@@ -1,0 +1,680 @@
+{
+  "critic": "video-critic",
+  "status": "complete",
+  "target": {
+    "type": "rendered_video",
+    "path_or_slug": "projects/fitness/series-gym-101/quads-training-guide",
+    "title": "How Quads Workouts Actually Work",
+    "duration_seconds": 140.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "platform": "youtube",
+    "video_type": "mid",
+    "render_freshness": "unknown"
+  },
+  "score": {
+    "weighted_0_to_100": 50.2,
+    "weighted_0_to_10": 5.02,
+    "confidence": "high",
+    "applicable_weight": 100,
+    "overall_status": "fail_critical_issue"
+  },
+  "dimensions": [
+    {
+      "id": "V1",
+      "name": "Visual storytelling and relevance",
+      "weight": 14,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The four 3D stations clearly depict the four named exercises along a cohesive corridor, but the film never visually demonstrates its central biomechanical thesis. Across s1-s6, the front-thigh activation shader looks nearly identical during squats and leg extensions with no distinct color-coded separation between the three vasti and the biarticular rectus femoris, and black shorts hide the proximal hip origin. None of the joint-angle arcs, two-joint tendon schematics, bar-path plumb lines, deep-vs-shallow comparisons, floor track lines, or regional rectus femoris growth diagrams described in brief.json and storyboard.json appear in the render.",
+      "evidence": [
+        {
+          "time_start_seconds": 18.34,
+          "time_end_seconds": 22.0,
+          "scene_id": "s2",
+          "observation": "During the anatomy split ('three vasti cross only the knee' vs 'rectus femoris crosses both your hip and your knee'), Tibi shows the same blended coral/amber thigh highlight with no two-joint tendon line or hip/knee angle arc, and black shorts cover the proximal thigh/hip origin.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/crop_squat_s2.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 35.0,
+          "time_end_seconds": 48.3,
+          "scene_id": "s3",
+          "observation": "No vertical bar-path line over midfoot and no deep-vs-shallow squat visual comparison appear despite the cue bullets and storyboard plan; the 'Bar over midfoot' pin attaches to the knee instead of the bar or foot.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_39.5.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 102.7,
+          "time_end_seconds": 109.8,
+          "scene_id": "s6",
+          "observation": "Leg extension payoff shows no locked-hip vs moving-knee angle arc and no proximal/mid/distal rectus femoris region graphic; the thigh highlight blends across the front thigh similarly to squats in s2-s3.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/crop_ext_s6.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Composition, framing and hierarchy",
+      "weight": 12,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The intended left-column typography / right-two-thirds 3D Tibi layout creates clean breathing room and clear text hierarchy on warm paper, but multiple foreground collisions and framing defects degrade usability: the heavy dark caption bar covers Tibi's feet and floor contact in s1, s2, s3, and s5; rfPin is hidden behind the caption bar in s2; pressPin floats clipped at the left frame edge in s4; squatPin reaches past the right safe margin in s3; adjacent station geometry intrudes in s2; and faint ~6% background silhouettes bleed awkwardly behind s7 blueprint text.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 4.16,
+          "scene_id": "s1",
+          "observation": "The dark lower-lane caption pill spans roughly three-quarters of the frame width on two-line cues and covers Tibi's feet and ankles throughout the opening hook.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/frames/open_00.5_t000.50.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 9.12,
+          "time_end_seconds": 9.12,
+          "scene_id": "s2",
+          "observation": "Station 02 (45-degree leg press) enters visibly on the right third behind Station 01 during the s2 anatomy opener, creating a second competing focal subject.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/frames/s2_start_t009.12.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 22.0,
+          "time_end_seconds": 22.0,
+          "scene_id": "s2",
+          "observation": "The amber 'Rectus femoris: hip + knee' pin sits directly behind the dark caption bar; only 'moris: hip + knee' protrudes on the right.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_22.0.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 60.5,
+          "time_end_seconds": 65.9,
+          "scene_id": "s4",
+          "observation": "The blue 'Hips glued to pad · knees over toes' pin floats detached at x=0, clipped on the left edge and overlapped by the dark caption bar.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_64.5.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 126.89,
+          "time_end_seconds": 140.1,
+          "scene_id": "s7",
+          "observation": "The warm-paper overlay uses opacity 0.94, leaving four faint blurry silhouettes smudged behind the crisp blueprint rows and citations.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_136.0.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Animation quality and choreography",
+      "weight": 11,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "3D exercise cycles run smoothly and continuously across all four stations from frame 0, text bullets stagger in cleanly synced to speech cues, and corridor camera transitions glide smoothly. However, two measured static-frame freezes exceeding 2 seconds occur during active narration in s7 (129.13-131.30 s and 135.63-137.77 s) because the blueprint drifts only 8 px across 17.26 s (~0.46 px/s), triggering Gate G4 failure in qa/gates.json. Reps also loop uniformly without slowing or holding at teaching positions (such as the deep stretched bottom of squats or leg extensions).",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 2.5,
+          "scene_id": "s1",
+          "observation": "Tibi actively descends into the barbell back squat immediately in the opening two seconds rather than idling on a static pose.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/frames/open_00.5_t000.50.jpg -> open_02.5_t002.50.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 63.0,
+          "time_end_seconds": 66.6,
+          "scene_id": "s4",
+          "observation": "Leg press sled and limbs progress smoothly through a full extension-and-return cycle across the contiguous frame strip, while the detached pressPin tracks vertically at the far left edge.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/strip_s4_rep.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 129.13,
+          "time_end_seconds": 131.3,
+          "scene_id": "s7",
+          "observation": "FFmpeg freeze detection flags 2.17 s static interval (129.13-131.30 s) and 2.13 s static interval (135.63-137.77 s) while closing narration speaks; all 6 tiles in strip_freeze1.jpg (128.8-131.8 s) appear visually identical.",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/strip_freeze1.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 123.24,
+          "time_end_seconds": 140.5,
+          "scene_id": "s7",
+          "observation": "Source timeline applies only y: 0 -> -8 px over D - C.s7_meta (17.26 s), producing sub-pixel-per-second drift indistinguishable from a frozen slide.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/quads-training-guide/src/index.html#L308",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Camera language and shot variation",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The film executes genuine 3D camera movement: crane pull-backs in s1 and s7 frame the entire four-station corridor, corridor glides link stations s3 through s6, and azimuth orbits expose side depth (s3), front-three-quarter stance width (s5 at az 26), and side pivot alignment (s6). However, shot size and subject screen position stay almost uniform across s2-s6 (medium full-body right of center), with no true close-ups on the hip, knee, foot, or pivot despite storyboard.json labeling s2 and s6 as close-ups.",
+      "evidence": [
+        {
+          "time_start_seconds": 5.8,
+          "time_end_seconds": 7.5,
+          "scene_id": "s1",
+          "observation": "Wide crane pull-back reveals all four stations simultaneously along a diagonal corridor perspective with floating station tags.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_7.5.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 83.4,
+          "time_end_seconds": 87.0,
+          "scene_id": "s5",
+          "observation": "Camera orbits toward front-three-quarter (az 26 deg) to show horizontal spacing between feet during the 'train tracks' cue.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_83.4.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 13.2,
+          "time_end_seconds": 109.8,
+          "scene_id": "s2",
+          "observation": "Contact sheet confirms s2, s3, s4, s5, and s6 maintain nearly the same medium full-body framing height on the right half of the frame; no tight joint close-up appears in s2 or s6.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/contact-sheet.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Transitions and visual continuity",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Placing all four stations on one continuous Z-axis gives coherent spatial transitions with zero black gaps or hard-cut glitches. However, the persistent translucent leftWash gradient turns retreating stations into pale ghosted silhouettes behind fading headlines during station glides (s3->s4, s5->s6), and s7's incomplete opacity-0.94 overlay leaves faint background ghosts instead of a crisp transition to the blueprint.",
+      "evidence": [
+        {
+          "time_start_seconds": 48.6,
+          "time_end_seconds": 50.6,
+          "scene_id": "s4",
+          "observation": "During the s3->s4 glide, the '45-degree leg press' title fades in over Station 01 before Station 02 finishes entering, and Station 01 ghosts faintly through leftWash on tile 4 (49.73 s).",
+          "source_type": "frame_sequence",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/strip_s3_s4.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 90.72,
+          "time_end_seconds": 90.72,
+          "scene_id": "s6",
+          "observation": "A pale ghosted white shoe fragment from Station 03 lingers at the far bottom-left edge inside leftWash as s6 opens.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/frames/s6_start_t090.72.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 115.82,
+          "time_end_seconds": 118.5,
+          "scene_id": "s7",
+          "observation": "Pull-back transitions cleanly out of s6 to reveal the four active stations before resolving to the closing blueprint.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_118.5.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Visual variety and visual rhythm",
+      "weight": 10,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Across 106.25 seconds (s2 through s6, 75.6% of the 140.5 s runtime), every scene uses the exact same stationBlock layout: colored left bar, mono kicker, two-line display title, three dot-prefixed bullet pairs, mono citation, one pill pin, and 3D Tibi on the right. There is no distinct visual register for the s2 anatomy explanation, the s5 unilateral re-hook, or the s6 opening-question payoff.",
+      "evidence": [
+        {
+          "time_start_seconds": 8.78,
+          "time_end_seconds": 115.03,
+          "scene_id": "s2",
+          "observation": "Contact sheet tiles 2 through 13 repeat the identical left-column bullet-list template and right-side figure placement across five consecutive scenes (s2, s3, s4, s5, s6).",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/contact-sheet.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 69.77,
+          "time_end_seconds": 102.7,
+          "scene_id": "s5",
+          "observation": "Neither the s5 re-hook nor the s6 payoff ('Now for the answer to our opening question') breaks the visual template with a comparison, split-frame, diagram, or tighter shot size.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/frames/s6_start_t090.72.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Typography, diagrams and information design",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Primary borderless display and body typography (Outfit, Inter, JetBrains Mono) is crisp, legible, and free of slide-like cards in the left column and s7 blueprint. However, information design is severely undermined by two broken pelvis-anchored pins (occluded in s2, clipped off-screen left in s4), two semantically mis-anchored pins ('Bar over midfoot' and 'Train-tracks stance · front heel flat' both point to Tibi's knee), right-margin overflow on squatPin, complete absence of biomechanical diagrams, and small 12 px mono citations in s7.",
+      "evidence": [
+        {
+          "time_start_seconds": 22.0,
+          "time_end_seconds": 22.0,
+          "scene_id": "s2",
+          "observation": "'Rectus femoris: hip + knee' pin is buried behind the caption box, leaving only 'moris: hip + knee' visible.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_22.0.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 39.5,
+          "time_end_seconds": 48.3,
+          "scene_id": "s3",
+          "observation": "'Bar over midfoot · deep controlled range' pin attaches its white anchor circle to the knee rather than the barbell or midfoot, and its right edge extends near x=1245 past the 64 px right safe margin (x=1216). Cue bullet also uses symbolic '>' ('Deep squats > shallow reps').",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_48.3.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 60.5,
+          "time_end_seconds": 65.9,
+          "scene_id": "s4",
+          "observation": "'Hips glued to pad · knees over toes' is detached at the left frame border, missing its left endcap and leader dot, and partially occluded by the caption box.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_60.5.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 83.4,
+          "time_end_seconds": 87.0,
+          "scene_id": "s5",
+          "observation": "'Train-tracks stance · front heel flat' attaches its anchor circle to the front knee rather than the feet/stance/heel.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_83.4.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 136.0,
+          "time_end_seconds": 140.1,
+          "scene_id": "s7",
+          "observation": "Source citation line uses 12 px JetBrains Mono spanning most of the frame width, which is small for mobile YouTube playback.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_136.0.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Art direction and visual consistency",
+      "weight": 8,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "The Sinew palette (warm paper #F6F3EC, deep ink #1B1D29, cobalt #2F56E0, coral #E24E42, marigold #D98218, emerald #12A36E), font stack, station wall stencils, and Sinew logo lockup form a clean, cohesive visual identity, and borderless scene copy honors the light editorial directive. However, the oversized dark caption pill (rgba(27,29,41,0.86)) jars heavily against the airy warm-paper stage, and the solid colored FX.pin capsules introduce minor pill-box contrast. During s5's front-three-quarter orbit, the coral '04' stencil reads more prominently behind the split-squat figure than its own washed-out '03' stencil.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.5,
+          "time_end_seconds": 138.0,
+          "scene_id": "s1",
+          "observation": "The dark rounded clean-plate caption box creates a heavy dark slab across the bottom of an otherwise light warm-paper frame in every narrated shot.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/contact-sheet.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 83.4,
+          "time_end_seconds": 87.0,
+          "scene_id": "s5",
+          "observation": "Wall stencil '04' stands crisply behind the Station 03 split-squat figure while '03' fades nearly away into leftWash.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_83.4.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 140.1,
+          "time_end_seconds": 140.1,
+          "scene_id": "s7",
+          "observation": "Sinew mark and wordmark render crisply and consistently with brand palette on the warm-paper close.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/frames/end_minus0.4_t140.10.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Creativity and originality",
+      "weight": 7,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Framing all four quad exercises inside one continuous sunlit 3D corridor bookended by crane pull-backs (s1 and s7) gives the film a distinctive spatial premise beyond generic flat slides. Execution, however, settles into predictable left-bullet-column staging for 76% of the video without inventive visual metaphors for proximal rectus femoris slack, deep-vs-shallow growth, or regional hypertrophy.",
+      "evidence": [
+        {
+          "time_start_seconds": 5.8,
+          "time_end_seconds": 118.5,
+          "scene_id": "s1",
+          "observation": "Bookending crane pull-backs over four simultaneously moving 3D exercise stations give the opening and close clear spatial personality.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/crop_corr_s1.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 13.2,
+          "time_end_seconds": 109.8,
+          "scene_id": "s2",
+          "observation": "Between the wide corridor bookends, scenes rely on bullet-list text reveals rather than inventive mechanical visual storytelling.",
+          "source_type": "contact_sheet",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/contact-sheet.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Character, anatomy and physical plausibility",
+      "weight": 5,
+      "applicability": "applicable",
+      "score_1_to_5": 3,
+      "rationale": "Overall 3D Tibi proportions, squat/lunge/press silhouettes, knee-to-pivot alignment, and shin-roller contact on the leg extension read coherently. Notable visual limitations remain: barbell squat hands are un-gripped flat paddles positioned very wide/asymmetrically on the bar (s2); leg-press hand hovers as a flat paddle above the handle post; black shorts hide the proximal rectus femoris origin and blend with low contrast into the dark charcoal leg-press seat pad; thigh activation coloring does not visually distinguish vasti from rectus femoris; the ponytail sits stiffly angled behind the leg-press backrest; and the leg extension shows a floating-style circular cam without a visible cable stack or housing.",
+      "evidence": [
+        {
+          "time_start_seconds": 18.34,
+          "time_end_seconds": 18.34,
+          "scene_id": "s2",
+          "observation": "Squat hands render as flat un-gripped paddles with a wide, asymmetric-looking arm extension; black shorts obscure the upper-thigh/hip rectus femoris attachment; thigh glow merges coral and yellow unevenly between legs.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/crop_squat_s2.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 59.17,
+          "time_end_seconds": 64.5,
+          "scene_id": "s4",
+          "observation": "Black shorts merge visually with the dark charcoal seat cushion, reducing hip-to-pad contact legibility; near hand appears flat above the handle post; ponytail juts stiffly behind the backrest; angled rail geometry passes behind the footplate without visible full-length sled tracks.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/crop_legpress_top.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 102.7,
+          "time_end_seconds": 102.7,
+          "scene_id": "s6",
+          "observation": "Knee aligns cleanly with the silver pivot hub and ankle roller contacts lower shins properly, though the circular black counterweight/cam floats on a short bar with no cable housing.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/crop_ext_s6.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Platform fit, format and safe areas",
+      "weight": 3,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "The file delivers the specified 1280x720 (16:9) YouTube landscape aspect ratio with crisp primary headlines inside margins, but fails safe-area and lower-lane checks in multiple scenes: pressPin clips off the left edge (x=0) in s4, squatPin overflows past safe_right (x=1216) in s3, rfPin hides behind captions in s2, lower-lane captions bury feet/heels in s1-s3 and s5, and 12 px mono citations in s7 are undersized for mobile viewing.",
+      "evidence": [
+        {
+          "time_start_seconds": 39.5,
+          "time_end_seconds": 48.3,
+          "scene_id": "s3",
+          "observation": "Blue squatPin bar reaches near the far right edge (~x=1245), violating the 64 px safe_right margin (x=1216).",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_48.3.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 60.5,
+          "time_end_seconds": 65.9,
+          "scene_id": "s4",
+          "observation": "Blue pressPin clips directly at x=0 (left frame edge), cutting off its leading cap and text ('ips glued to pad').",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_60.5.jpg",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 87.0,
+          "time_end_seconds": 87.0,
+          "scene_id": "s5",
+          "observation": "During the caption 'your front heel flat, and drop straight down without bouncing', the caption bar completely covers Tibi's front foot and heel.",
+          "source_type": "rendered_frame",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/extra/t_87.0.jpg",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Technical visual integrity",
+      "weight": 2,
+      "applicability": "applicable",
+      "score_1_to_5": 2,
+      "rationale": "Encoding is clean (1280x720, 30 fps, H.264, 140.50 s, zero black intervals, no visible tearing or severe compression artifacts). However, two measured freeze intervals exceed 2 seconds during active narration in s7 (129.13-131.30 s and 135.63-137.77 s, failing Gate G4), and a silent world-anchor lookup defect (fig.world('pelvis') returning origin Vector3(0,0,0)) breaks both pelvis-pinned overlays in s2 and s4.",
+      "evidence": [
+        {
+          "time_start_seconds": 0.0,
+          "time_end_seconds": 140.5,
+          "scene_id": null,
+          "observation": "metrics.json confirms 1280x720, 30/1 fps, H.264, 140.5 s, zero black_intervals, and two freeze_intervals_gt_2s: [129.133333, 2.166667] and [135.633333, 2.133333].",
+          "source_type": "metadata",
+          "source_reference": "/tmp/gym101-critic/quads-training-guide/metrics.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 129.13,
+          "time_end_seconds": 137.77,
+          "scene_id": "s7",
+          "observation": "qa/gates.json Gate G4 records automated FAIL for frozen picture 129.13-131.3 s (2.2 s > 2 s) and 135.63-137.77 s (2.1 s > 2 s).",
+          "source_type": "qa_report",
+          "source_reference": "projects/fitness/series-gym-101/quads-training-guide/qa/gates.json",
+          "confidence": "high"
+        },
+        {
+          "time_start_seconds": 18.34,
+          "time_end_seconds": 68.68,
+          "scene_id": "s4",
+          "observation": "tibi3d.js worldOf('pelvis') returns an empty THREE.Vector3(0,0,0) because the skeleton bone is named 'hips', not 'pelvis', and Vector3(0,0,0) is truthy so the '|| fig.world(\"head\")' fallback in index.html never executes.",
+          "source_type": "source_file",
+          "source_reference": "projects/fitness/series-gym-101/quads-training-guide/src/_studio/kits/fitness/tibi3d.js#L908-L914",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "critical_failures": [
+    {
+      "id": "CF-01",
+      "severity": "critical",
+      "dimension": "V7",
+      "time_start_seconds": 18.34,
+      "time_end_seconds": 68.68,
+      "scene_ids": ["s2", "s4"],
+      "observation": "Both pelvis-anchored callout pins fail in the rendered video due to calling fig.world('pelvis') instead of the valid bone name 'hips' (tibi3d.js:908-914 silently returns Vector3(0,0,0), which bypasses the fallback to 'head'). In s2 (18.34-27.60 s, t_22.0.jpg), 'Rectus femoris: hip + knee' renders at world origin behind the dark caption box with only 'moris: hip + knee' peeking out. In s4 (59.57-68.68 s, t_60.5.jpg, t_64.5.jpg, t_65.9.jpg, strip_s4_rep.jpg), 'Hips glued to pad · knees over toes' projects off-center from Station 1 (z=-1500) to the far left border (x=0), clipping off-screen with missing leader/dot and colliding with the caption box for ~9.1 s.",
+      "impact": "18.4 seconds of key anatomical and form callouts (13% of the entire film) are visibly broken, clipped outside the deliverable frame, or buried behind subtitles, undermining credibility and polish on release.",
+      "recommendation": "Replace 'pelvis' with 'hips' (verified bone in tibi3d.js) in src/index.html bonePt/pin calls, add viewport safe-area clamping and caption-lane clearance inside FX.pin (src/studio/kits/fitness/film3d.js), and consider making worldOf(unknownName) warn loudly during validation so silent origin fallback cannot recur.",
+      "likely_owner": "phase-3-visuals / studio-runtime (src/index.html + src/studio/kits/fitness/tibi3d.js, film3d.js)",
+      "confidence": "high"
+    }
+  ],
+  "findings": [
+    {
+      "id": "VF-01",
+      "severity": "major",
+      "dimension": "V1",
+      "time_start_seconds": 8.78,
+      "time_end_seconds": 115.03,
+      "scene_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "observation": "The film never visually distinguishes the three single-joint vasti from the biarticular rectus femoris, nor does it include any joint-angle arcs, two-joint tendon line, vertical bar-path plumb line, deep-vs-shallow squat visual, floor train-tracks lines, or proximal/mid/distal rectus femoris growth visual — despite brief.json and storyboard.json specifying them.",
+      "impact": "Viewers hear the biomechanical reason squat-only training misses rectus femoris, but see the same blended front-thigh highlight across squats and leg extensions, weakening visual comprehension and sound-off clarity.",
+      "recommendation": "Add clean borderless vector overlays anchored to Tibi: (1) distinct color-coded vasti vs two-joint rectus femoris tendon indicator with hip+knee angle arcs in s2; (2) vertical bar-path line over midfoot and simple deep-vs-shallow silhouette marker in s3; (3) floor track lines in s5; (4) fixed-hip vs moving-knee angle arc and 3-region RF diagram in s6.",
+      "likely_owner": "phase-3-visuals / storyboard (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "VF-02",
+      "severity": "major",
+      "dimension": "V6",
+      "time_start_seconds": 8.78,
+      "time_end_seconds": 115.03,
+      "scene_ids": ["s2", "s3", "s4", "s5", "s6"],
+      "observation": "Five consecutive scenes (106.25 s, 75.6% of total runtime) share the identical stationBlock left-column bullet-list layout with medium full-body Tibi positioned on the right third.",
+      "impact": "The film feels template-driven and visually monotonous after the s1 hook; neither the s5 unilateral re-hook nor the s6 payoff creates a distinct visual shift.",
+      "recommendation": "Vary shot scale and composition by narrative job: true hip/thigh close-up with schematic overlay for s2 anatomy; side-by-side depth/angle inset for s3; split comparison or rotated floor-level view for s5 re-hook; dramatic tight pivot+hip-angle framing and regional RF chart payoff for s6.",
+      "likely_owner": "phase-3-visuals / creative-direction (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "VF-03",
+      "severity": "major",
+      "dimension": "V2",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 89.93,
+      "scene_ids": ["s1", "s2", "s3", "s5"],
+      "observation": "The dark rounded clean-plate caption bar (rgba(27,29,41,0.86), ~74% width on two-line cues) visually clashes with the warm-paper light design system and completely obscures Tibi's feet, ankles, and floor contact in s1, s2, s3, and s5 — notably hiding the front foot/heel at t=87.0 s while narration cues 'your front heel flat'.",
+      "impact": "Key lower-body form cues (whole-foot drive, midfoot balance, flat front heel) cannot be verified on screen, and the dark slab dominates the light Sinew aesthetic.",
+      "recommendation": "Raise Tibi's vertical framing target (ty slightly lower in camera / lift stage floor above caption zone) or move captions to a lighter, more compact borderless/tinted lower-margin treatment (e.g., compact single-line or warm translucent strip within bottom 58-100 px) with caption_lane reviewed per scene.",
+      "likely_owner": "phase-3-visuals / caption-designer (src/index.html + sinew-lab caption preset)",
+      "confidence": "high"
+    },
+    {
+      "id": "VF-04",
+      "severity": "major",
+      "dimension": "V12",
+      "time_start_seconds": 129.13,
+      "time_end_seconds": 137.77,
+      "scene_ids": ["s7"],
+      "observation": "Two measured static-frame freezes > 2 s occur during active closing narration: 129.13-131.30 s (2.17 s) and 135.63-137.77 s (2.13 s), verified in metrics.json, strip_freeze1.jpg, and qa/gates.json (G4 automated FAIL). The blueprint drifts only 8 px over 17.26 s (~0.46 px/s) above opacity-0.94 faded corridor silhouettes.",
+      "impact": "Violates Motion Lab's Anti-Laziness Mandate and fails Gate G4 automated export QA during the closing takeaway.",
+      "recommendation": "Replace the imperceptible 8 px slide with meaningful progressive visual closure (e.g., highlight each blueprint row as narrated, subtly animate a 4-station mini-corridor band or progress underline below the rows, or lower endBg opacity selectively inside a clean framed window) so the picture evolves steadily through 138.3 s.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "VF-05",
+      "severity": "moderate",
+      "dimension": "V7",
+      "time_start_seconds": 39.05,
+      "time_end_seconds": 89.63,
+      "scene_ids": ["s3", "s5"],
+      "observation": "Two surviving knee-anchored pins carry mismatched labels and safe-area overflow: in s3 (t_39.5.jpg, t_48.3.jpg), 'Bar over midfoot · deep controlled range' points at the knee rather than the bar/midfoot and extends near x=1245 (past safe_right=1216); in s5 (t_83.4.jpg, t_87.0.jpg), 'Train-tracks stance · front heel flat' points at the front knee rather than the feet.",
+      "impact": "Misleading pointer anchors weaken trust in biomechanical callouts, and right-edge overflow risks UI/crop clipping on YouTube players.",
+      "recommendation": "Anchor 'Bar over midfoot' to the barbell/midfoot line (or rename/split pins), anchor 'Train-tracks stance' at ankle/foot level with floor markers, shorten pin strings or flip dx left when near the right safe margin, and keep all pins strictly within x=64..1216.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "VF-06",
+      "severity": "moderate",
+      "dimension": "V5",
+      "time_start_seconds": 48.6,
+      "time_end_seconds": 140.1,
+      "scene_ids": ["s2", "s4", "s6", "s7"],
+      "observation": "Translucent leftWash creates pale ghosted silhouettes of retreating stations behind fading titles during s3->s4 (t=49.73 s) and s5->s6 (t=90.72 s shoe fragment); Station 02 intrudes visibly behind Station 01 at s2_start (t=9.12 s); and s7's opacity-0.94 overlay leaves blurry ~6%-opacity smears behind the blueprint text.",
+      "impact": "Background bleed makes transitions and the end card look slightly unpolished and visually noisy.",
+      "recommendation": "Fade outgoing station visibility cleanly before it enters the leftWash region, widen station Z-spacing or cull adjacent stations outside active wide shots, delay incoming station headline slightly until the camera settles, and make s7's end card either fully opaque warm paper (opacity 1) or intentionally framed around clear live mini-stations.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "confidence": "high"
+    },
+    {
+      "id": "VF-07",
+      "severity": "moderate",
+      "dimension": "V10",
+      "time_start_seconds": 18.34,
+      "time_end_seconds": 102.7,
+      "scene_ids": ["s2", "s4", "s6"],
+      "observation": "Stylized 3D rig/clothing details reduce biomechanical clarity: barbell squat hands are un-gripped flat paddles at a wide asymmetric-looking angle (crop_squat_s2.jpg); black shorts hide the proximal rectus femoris hip attachment and merge with low contrast into the dark charcoal leg-press seat pad (crop_legpress_bot.jpg); leg-press ponytail points stiffly behind the backrest; and the leg-extension cam disc floats without a cable stack or housing (crop_ext_s6.jpg).",
+      "impact": "Makes hip-to-pad contact harder to judge on the leg press and gives barbell grip/equipment silhouettes an unfinished look up close.",
+      "recommendation": "Lighten the leg-press seat pad or add subtle rim/seam contrast so the black shorts/pelvis silhouette separates cleanly; review squat hand/grip width and pose in exercises3d.js (canonical src/studio/ kit); soften ponytail hang/collision on reclined pads; and add minimal frame/cable geometry to the leg extension machine.",
+      "likely_owner": "studio-runtime / fitness-3d-kit (src/studio/kits/fitness/exercises3d.js, tibi3d.js)",
+      "confidence": "medium"
+    },
+    {
+      "id": "VF-08",
+      "severity": "polish",
+      "dimension": "V8",
+      "time_start_seconds": 5.8,
+      "time_end_seconds": 136.0,
+      "scene_ids": ["s1", "s3", "s5", "s7"],
+      "observation": "Minor polish items: (a) corridor tags partially overlap wall stencils '02'/'03'/'04' in wide shots (t_7.5.jpg, t_118.5.jpg); (b) in s5 (t_83.4.jpg), wall stencil '04' appears crisper behind the split-squat figure than '03'; (c) s3 cue bullet uses '>' notation ('Deep squats > shallow reps'); (d) s7 citation line is 12 px mono; (e) alternating male/female Tibi figures across 01/03 vs 02/04 are visually coherent in palette but unremarked in brief.",
+      "impact": "Minor clutter and small-screen legibility friction rather than comprehension blockers.",
+      "recommendation": "Lift corridor tags slightly or fade stencils during wide shots, shift stencil x/z alignment so s5 keeps '03' visible, write plain English ('build more size than'), bump s7 citations to >=14-15 px (two wrapped lines if needed), and optionally document the alternating Sinew Tibi pair in series guidelines.",
+      "likely_owner": "phase-3-visuals (src/index.html)",
+      "confidence": "high"
+    }
+  ],
+  "strengths": [
+    {
+      "statement": "Distinctive continuous 3D four-station corridor premise with bookending crane pull-backs (s1 and s7) gives the film strong spatial coherence and immediate live-action hook from frame 0.",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 118.5,
+      "evidence": "open_00.5_t000.50.jpg opens on Tibi actively squatting; t_7.5.jpg and t_118.5.jpg pull back cleanly over all four moving stations."
+    },
+    {
+      "statement": "Clean borderless scene typography (Outfit, Inter, JetBrains Mono) on warm paper (#F6F3EC) achieves high primary contrast, crisp hierarchy, and honors MGL-012 without slide-box cards.",
+      "time_start_seconds": 0.5,
+      "time_end_seconds": 140.1,
+      "evidence": "Verified across open_00.5, s2_mid, s3_mid, s4_mid, s5_mid, s6_mid, and end_minus0.4_t140.10.jpg."
+    },
+    {
+      "statement": "Smooth, continuous 3D exercise cycles and motivated camera orbits (including front-three-quarter view at s5 az 26 deg and side knee-to-pivot framing at s6) keep the characters readable and aligned with machine pivots.",
+      "time_start_seconds": 83.4,
+      "time_end_seconds": 109.8,
+      "evidence": "Verified in t_83.4.jpg (train-tracks azimuth), strip_s4_rep.jpg (smooth sled cycle), and crop_ext_s6.jpg (clean knee-to-pivot hub alignment and ankle-roller contact)."
+    },
+    {
+      "statement": "Cohesive Sinew brand identity and crisp closing logo lockup with zero black gaps, codec tearing, or compression glitches across 140.5 s.",
+      "time_start_seconds": 0.0,
+      "time_end_seconds": 140.5,
+      "evidence": "metrics.json confirms 1280x720, 30 fps, H.264, zero black_intervals; end_minus0.4_t140.10.jpg shows crisp Sinew lockup."
+    }
+  ],
+  "handoff_notes": [
+    "narration-critic: Check whether 'RF' abbreviation on s7 ('HIP-FIXED EXTENSION (RF)') and study citations/cue ordering match spoken context; narration quality and script soundness were not scored here.",
+    "audio-critic: Verify low BGM level, speech intelligibility, and Kokoro fallback voice quality noted in qa/fitness-review.json; audio was not scored here.",
+    "human-fitness-gate (G3): Independently verify biomechanical/scientific accuracy of 3D squat depth, 45-degree leg press mechanics, split-squat torso/knee tracking, and leg-extension range; automated checks and visual critic review cannot sign off G3.",
+    "orchestrator: Note discrepancy between qa/fitness-review.json (self-scored visual_consistency=4, character_consistency=4, animation_quality=4, information_density=4, pass_with_notes) and actual rendered-frame defects CF-01 (broken/clipped/occluded pelvis pins in s2 and s4) plus VF-04 (G4 freeze failures at 129.13-131.30 s and 135.63-137.77 s); qa/frame-review/ was also absent from the project directory."
+  ],
+  "coverage": {
+    "sampled_timestamps_seconds": [
+      0.5, 2.5, 4.16, 5.8, 7.5, 9.12, 13.2, 18.34, 22.0, 28.7, 35.0, 38.64,
+      39.5, 48.3, 49.73, 59.17, 60.5, 64.5, 65.9, 69.77, 79.67, 83.4, 87.0,
+      90.72, 96.0, 102.7, 109.8, 115.82, 118.5, 126.89, 129.5, 136.0, 138.0,
+      140.1
+    ],
+    "scenes_inspected": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+    "motion_sequences_inspected": [
+      "s1 opening descent (0.5-2.5 s)",
+      "s3->s4 corridor glide transition (48.6-50.6 s, 3x2 strip)",
+      "s4 leg-press full rep & detached pressPin drift (63.0-66.6 s, 4x2 strip)",
+      "s7 blueprint freeze interval 1 (128.8-131.8 s, 3x2 strip)"
+    ],
+    "tools_used": [
+      "read_file (pre-extracted contact sheet, 17 baseline frames, 17 extra frames, 3 motion strips, 5 cropped frames)",
+      "ffmpeg (read-only frame extraction and tiled strips into /tmp/gym101-critic/quads-training-guide/extra/)",
+      "stat (timestamp freshness check)",
+      "source/QA file inspection (brief.json, project.json, beatmap.json, storyboard.json, visual-plan.json, src/index.html, src/cues.js, src/captions.js, sinew-lab.css, tibi3d.js, film3d.js, qa/gates.json, qa/fitness-review.json, metrics.json)"
+    ],
+    "rendered_output_inspected": true,
+    "notes": "Inspected all 7 scenes across 34 distinct timestamps from renders/landscape/final.mp4 plus 16-tile contact sheet, 3 contiguous motion strips, and 5 cropped frames (4 anatomy/equipment close-ups plus 1 wide corridor crop). Did not run Playwright/HyperFrames/renders/TTS/Whisper and did not inspect sibling critic reports."
+  },
+  "not_assessed": [
+    "Narration writing quality, conceptual pacing, argument structure, and spoken scientific accuracy (owned by narration-critic and human fitness gate G1).",
+    "Voice quality, pronunciation, loudness, BGM mix, SFX sync, and Kokoro fallback audibility (owned by audio-critic).",
+    "Automated qa/frame-review/report.json (absent from project directory).",
+    "Live interactive HyperFrames snapshots or fresh re-render verification (prohibited by review constraints; render_freshness marked 'unknown' because source and final.mp4 share identical checkout mtime 2026-12-20 01:15:48).",
+    "Real-time 30 fps frame-by-frame playback across full duration (assessed via sampled stills, contact sheet, ffmpeg freeze/black metrics, and 3 targeted tile strips)."
+  ],
+  "summary": "quads-training-guide scores 50.2/100 (5.0/10) with status fail_critical_issue due to a critical runtime pin-anchoring bug (CF-01): fig.world('pelvis') silently returns origin (0,0,0) because the bone is named 'hips', burying 'Rectus femoris: hip + knee' behind the dark caption bar in s2 (~9.3 s) and clipping detached 'Hips glued to pad · knees over toes' off the left frame edge in s4 (~9.1 s). While the sunlit 3D corridor, continuous reps, borderless typography, and Sinew branding provide a clean foundation, major weaknesses limit visual teaching and polish: (1) zero geometric diagrams or color-coded vasti-vs-rectus-femoris visual separation (V1=2), (2) 75.6% layout repetition across s2-s6 (V6=2), (3) heavy dark caption bars covering feet/heels across s1-s3 and s5 including the 'front heel flat' cue (V2=2), and (4) two >2 s static-frame freezes during closing narration in s7 (129.13-131.30 s, 135.63-137.77 s) failing Gate G4 (V12=2). Fixing CF-01, VF-04, caption clearance, mis-anchored/overflowing pins (VF-05), and adding visual mechanisms (VF-01/VF-02) would elevate this film substantially."
+}

@@ -6,1539 +6,259 @@
   <title>How Chest Workouts Actually Work</title>
   <link rel="stylesheet" href="_studio/studio-base.css">
   <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
-  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style id="studio-format">
+    :root {
+      --w: 1280px;
+      --h: 720px;
+      --u: 7.2px;
+      --safe-top: 43px;
+      --safe-right: 64px;
+      --safe-bottom: 58px;
+      --safe-left: 64px;
+    }
+  </style>
   <style>
-    /* Fonts named literally so HyperFrames injects them: 'Outfit', 'Inter', 'JetBrains Mono'. */
+    /* Dark 3D Obsidian Gym 101 standard. Bare text only (MGL-012): no boxes, outlines, fills, or formal notations. */
     #root {
+      background: #0C1019;
+      color: #F4F6FB;
       font-family: 'Outfit', 'Inter', sans-serif;
-      background: var(--c-paper);
-      color: var(--c-ink);
-      --c-positive: #0b7a50;
     }
 
-    #stage-wrap,
-    #scenes,
-    #ov,
-    #ui {
+    #gl {
       position: absolute;
       left: 0;
       top: 0;
-      width: var(--w);
-      height: var(--h);
-    }
-
-    #stage-wrap {
-      z-index: 1;
-    }
-
-    #scenes {
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    #ov,
-    #ui {
-      z-index: 4;
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    #ov text {
-      paint-order: stroke fill;
-      stroke: #f6f3ec;
-      stroke-width: 5px;
-      stroke-linejoin: round;
-    }
-
-    #sc4 .left-col {
-      width: 430px;
-    }
-
-    #sc11 .left-col {
-      width: 475px;
-    }
-
-    #s7-foot,
-    #s11-foot {
-      max-width: 600px;
-    }
-
-    .st-captions {
-      z-index: 20 !important;
-    }
-
-    .scene {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: var(--w);
-      height: var(--h);
-      visibility: hidden;
-      opacity: 0;
-    }
-
-    /* Borderless editorial typography directly on #F6F3EC paper (MGL-012) */
-    .left-col {
-      position: absolute;
-      left: var(--safe-left);
-      top: 56px;
-      width: 500px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .left-col.under-upper {
-      top: 146px;
-    }
-
-    .kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--c-accent);
-      line-height: 1.15;
-    }
-
-    .h-display {
-      font-family: 'Outfit', sans-serif;
-      font-size: 46px;
-      font-weight: 800;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-      color: var(--c-ink);
-      margin: 0;
-    }
-
-    .h-mid {
-      font-family: 'Outfit', sans-serif;
-      font-size: 35px;
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--c-ink);
-      margin: 0;
-    }
-
-    .sub-lead {
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.32;
-      color: var(--c-ink-2);
-      margin: 0;
-    }
-
-    .cue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .cue-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 19.5px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--c-ink);
-    }
-
-    .cue-dot {
-      width: 10px;
-      height: 10px;
-      margin-top: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .coral {
-      color: var(--c-muscle);
-    }
-
-    .cobalt {
-      color: var(--c-cobalt);
-    }
-
-    .emerald {
-      color: var(--c-positive);
-    }
-
-    .amber {
-      color: #b86c00;
-    }
-
-    .crimson {
-      color: var(--c-negative);
-    }
-
-    .foot-note {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--c-ink-2);
-      letter-spacing: -0.01em;
-    }
-
-    .bottom-left-foot {
-      position: absolute;
-      left: var(--safe-left);
-      right: var(--safe-right);
-      bottom: 42px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Evidence badges (reserved pill treatment) */
-    .ev-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .ev-strong {
-      background: var(--c-positive);
-    }
-
-    .ev-moderate {
-      background: var(--c-cobalt);
-    }
-
-    .ev-prelim {
-      background: #b86c00;
-    }
-
-    /* Custom headline pair borderless overrides */
-    #s1-hl .st-hl-line,
-    #s6-hl .st-hl-line {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.03;
-      display: block;
-    }
-
-    #s1-hl .st-hl-line {
-      font-size: 48px;
-    }
-
-    #s6-hl {
-      position: absolute;
-      left: var(--safe-left);
-      right: var(--safe-right);
-      top: 142px;
-      text-align: center;
-    }
-
-    #s6-hl .st-hl-line {
-      font-size: 34px;
-      display: inline;
-      margin: 0 10px;
-    }
-
-    /* s2 highlight & anatomy tags (borderless directly on paper) */
-    #s2-head {
-      position: absolute;
-      left: var(--safe-left);
-      top: 56px;
-      width: 440px;
-    }
-
-    .term-hl {
-      display: inline-block;
-      padding: 0 6px;
-      border-radius: 4px;
-    }
-
-    /* s3 stations block */
-    #s3-stations {
-      position: relative;
-      height: 220px;
-      margin-top: 6px;
-    }
-
-    #s3-stations .st-station {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* s4 progression strip (borderless on paper) */
-    #s4-prog-items {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .prog-step {
-      padding-left: 14px;
-      border-left: 4px solid var(--c-rule);
-      transition: none;
-    }
-
-    .prog-step.hi {
-      border-left-color: var(--c-muscle);
-    }
-
-    .prog-step-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--c-ink-2);
-    }
-
-    .prog-step-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--c-ink);
-      line-height: 1.15;
-    }
-
-    .prog-step-sub {
-      font-family: 'Inter', sans-serif;
-      font-size: 19px;
-      font-weight: 500;
-      color: var(--c-ink-2);
-      margin-top: 2px;
-    }
-
-    #s4-prog-ui {
-      margin-top: 4px;
-      margin-bottom: 18px;
-    }
-
-    /* s5 & s8 split-stage custom layout inside studio split panes */
-    #s5-split {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 142px;
-      bottom: 52px;
-    }
-
-    #s5-split .st-split-pane.left {
-      position: absolute;
-      left: 48px;
-      top: 0;
-      width: 536px;
-      height: 100%;
-    }
-
-    #s5-split .st-split-divider {
-      position: absolute;
-      left: 604px;
-      top: 10px;
-      bottom: 16px;
-      width: 2px;
-      background: var(--c-rule);
-    }
-
-    #s5-split .st-split-badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--c-ink);
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      width: max-content;
-    }
-
-    #s5-split .st-split-pane.right {
-      position: absolute;
-      left: 684px;
-      top: 8px;
-      width: 532px;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    #s8-split {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 148px;
-      bottom: 50px;
-    }
-
-    #s8-split .st-split-pane.left {
-      position: absolute;
-      left: 48px;
-      top: 0;
-      width: 572px;
-      height: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-    }
-
-    #s8-split .st-split-divider {
-      position: absolute;
-      left: 640px;
-      top: 44px;
-      bottom: 48px;
-      width: 2px;
-      background: var(--c-rule);
-    }
-
-    #s8-split .st-split-badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--c-ink);
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      width: max-content;
-    }
-
-    #s8-split .st-split-pane.right {
-      position: absolute;
-      left: 660px;
-      top: 0;
-      width: 556px;
-      height: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-    }
-
-    /* s9 myth strike & correction */
-    #s9-myth-wrap {
-      position: absolute;
-      left: var(--safe-left);
-      top: 152px;
-      width: 470px;
-    }
-
-    #s9-myth-claim {
-      font-family: 'Outfit', sans-serif;
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.12;
-      color: var(--c-ink);
-      display: inline-block;
-    }
-
-    #s9-myth-fix {
-      font-family: 'Outfit', sans-serif;
-      font-size: 35px;
-      font-weight: 800;
-      line-height: 1.12;
-      color: var(--c-muscle);
-      margin-top: 8px;
-    }
-
-    /* s10 solid #F6F3EC canvas for pure full-frame dose-response chart */
-    #sc10 {
-      background: var(--c-paper);
-    }
-
-    #s10-body {
-      position: absolute;
-      left: var(--safe-left);
-      right: var(--safe-right);
-      top: 146px;
-      bottom: 48px;
-      display: flex;
-      gap: 44px;
-      align-items: stretch;
-    }
-
-    #s10-chart-col {
-      flex: 1.35;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    #s10-side-col {
-      flex: 0.9;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      justify-content: center;
-    }
-
-    .stat-row {
-      border-top: 2px solid var(--c-rule);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .stat-k {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--c-positive);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .stat-v {
-      font-family: 'Outfit', sans-serif;
-      font-size: 27px;
-      font-weight: 800;
-      color: var(--c-ink);
-      line-height: 1.14;
-    }
-
-    .stat-s {
-      font-family: 'Inter', sans-serif;
-      font-size: 19px;
-      font-weight: 500;
-      color: var(--c-ink-2);
-      line-height: 1.3;
-    }
-
-    /* s11 takeaway & endCard borderless overrides (descendant .st-end-card created by Studio.comp.endCard) */
-    #s11-endcard .st-end-card {
-      position: relative;
-      top: auto;
-      right: auto;
-      bottom: auto;
-      left: auto;
-      align-items: flex-start;
-      justify-content: flex-start;
-      text-align: left;
-      padding: 0;
-      gap: 6px;
-    }
-
-    #s11-endcard .st-end-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 1.08;
-      text-align: left;
-      color: var(--c-ink);
-      margin: 0 0 6px 0;
-    }
-
-    #s11-endcard .st-end-line {
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.28;
-      text-align: left;
-      color: var(--c-ink);
-      margin: 0 0 4px 0;
-    }
-
-    #s11-endcard .st-end-line:nth-of-type(1) {
-      color: var(--c-cobalt);
-    }
-
-    #s11-endcard .st-end-line:nth-of-type(2) {
-      color: #c63a24;
+      width: 1280px;
+      height: 720px;
     }
   </style>
   <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
 </head>
 
 <body>
-  <div id="root"
-     data-composition-id="root"
-     data-format="landscape"
-     data-width="1280"
-     data-height="720"
-     data-fps="30"
-     data-duration="166.9">
-
-    <div id="stage-wrap"></div>
-
-    <div id="scenes">
-      <!-- s1: Hook: Past 30° Shoulders Take Over -->
-      <div id="sc1" class="scene" data-scene="s1">
-        <div class="left-col" style="top:64px">
-          <span class="kicker" id="s1-kicker">SINEW LAB · CHEST BIOMECHANICS</span>
-          <div id="s1-hl">
-            <h1 id="s1-l1" class="h-big" style="margin:0;color:var(--c-ink)">BENCH ANGLE PAST 30°:</h1>
-            <h1 id="s1-l2" class="h-big" style="margin:2px 0 0 0;color:var(--c-accent-2);opacity:0">SHOULDERS TAKE OVER</h1>
-          </div>
-          <p class="sub-lead cobalt" id="s1-sub" style="margin-top:4px">
-            Bench sweep 0° → 30° → 60° · Chest Workouts
-          </p>
-          <div class="cue-list">
-            <div class="cue-item" id="s1-c1">
-              <span class="cue-dot" style="background:var(--c-muscle)"></span>
-              <span>30° incline: upper chest fibres align &amp; peak</span>
-            </div>
-            <div class="cue-item" id="s1-c2">
-              <span class="cue-dot" style="background:var(--c-accent-3)"></span>
-              <span>45°–60° steep: front shoulder takes over</span>
-            </div>
-          </div>
-          <div class="foot-note" id="s1-foot">Illustrative · Rodríguez-Ridao 2020</div>
-        </div>
-      </div>
-
-      <!-- s2: Chest Fan Anatomy Cutaway -->
-      <div id="sc2" class="scene" data-scene="s2">
-        <div id="s2-head" class="left-col">
-          <span class="kicker" id="s2-kicker">ANATOMY · CONVERGING FAN</span>
-          <h2 class="h-mid">Pectoralis major:<br><span id="s2-term" class="term-hl">two-head fan</span></h2>
-          <div class="cue-list" style="margin-top:8px">
-            <div class="cue-item" id="s2-c1">
-              <span class="cue-dot" style="background:var(--c-muscle)"></span>
-              <span>Clavicular head: collarbone → humerus</span>
-            </div>
-            <div class="cue-item" id="s2-c2">
-              <span class="cue-dot" style="background:var(--c-muscle)"></span>
-              <span>Sternocostal head: breastbone &amp; ribs → arm</span>
-            </div>
-            <div class="cue-item" id="s2-c3">
-              <span class="cue-dot" style="background:var(--c-cobalt)"></span>
-              <span>Horizontal adduction pulls arm across chest</span>
-            </div>
-            <div class="cue-item" id="s2-c4">
-              <span class="cue-dot" style="background:var(--c-accent-3)"></span>
-              <span>Front delt, triceps &amp; rib serratus always help</span>
-            </div>
-          </div>
-        </div>
-        <div class="bottom-left-foot" id="s2-foot" style="bottom:136px">
-          <span class="foot-note">OpenStax §11.5 · Stastny 2017</span>
-        </div>
-      </div>
-
-      <!-- s3: Flat Press: Barbell vs Dumbbell (caption_lane upper) -->
-      <div id="sc3" class="scene" data-scene="s3">
-        <div class="left-col under-upper">
-          <span class="kicker" id="s3-kicker">STATION 01 · 0° FLAT PRESS</span>
-          <h2 class="h-mid">Flat Bench Press:<br><span class="cobalt">Barbell vs Dumbbell</span></h2>
-          <div id="s3-stations"></div>
-        </div>
-        <div class="bottom-left-foot" id="s3-foot">
-          <span class="ev-pill ev-strong">sEMG Review</span>
-          <span class="foot-note">Stastny 2017 · Saeterbakken 2011</span>
-        </div>
-      </div>
-
-      <!-- s4: 30-Degree Incline Alignment (caption_lane upper) -->
-      <div id="sc4" class="scene" data-scene="s4">
-        <div class="left-col under-upper">
-          <span class="kicker" id="s4-kicker">LINE OF PULL · 30° INCLINE</span>
-          <h2 class="h-mid">30° Aligns Collarbone Fibres</h2>
-          <div id="s4-prog-items">
-            <div class="prog-step" id="s4-p0">
-              <div class="prog-step-num">STEP 01 · GEOMETRY</div>
-              <div class="prog-step-title">Upper fibres line up inline</div>
-              <div class="prog-step-sub">Press vector tracks straight down collarbone fibres</div>
-            </div>
-            <div class="prog-step" id="s4-p1">
-              <div class="prog-step-num">STEP 02 · RODRÍGUEZ-RIDAO 2020 (n=30)</div>
-              <div class="prog-step-title coral">30°: Upper chest sEMG peak</div>
-              <div class="prog-step-sub">Measured highest upper-chest activity at 30°</div>
-            </div>
-            <div class="prog-step" id="s4-p2">
-              <div class="prog-step-num">STEP 03 · PAST 45°–60°</div>
-              <div class="prog-step-title amber">Front shoulder takes over load</div>
-              <div class="prog-step-sub">Anterior deltoid spikes while chest tapers off</div>
-            </div>
-          </div>
-          <div id="s4-prog-ui"></div>
-        </div>
-        <div class="bottom-left-foot" id="s4-foot">
-          <span class="foot-note">Angle &amp; sEMG: illustrative · Rodríguez-Ridao 2020 · n=30</span>
-        </div>
-      </div>
-
-      <!-- s5: 8-Week Incline RCT Evidence (caption_lane upper) -->
-      <div id="sc5" class="scene" data-scene="s5">
-        <div id="s5-split"></div>
-        <div class="bottom-left-foot" id="s5-foot">
-          <span class="ev-pill ev-prelim">Preliminary Evidence</span>
-          <span class="foot-note">Chaves 2020 · 8-wk 44° Smith RCT · n=30 ultrasound (1x/wk untrained)</span>
-        </div>
-      </div>
-
-      <!-- s6: Press vs Fly: Sensor Paradox (caption_lane upper) -->
-      <div id="sc6" class="scene" data-scene="s6">
-        <div id="s6-hl"></div>
-        <div
-          style="position:absolute;left:48px;top:194px;width:572px;display:flex;justify-content:space-between;align-items:baseline"
-          id="s6-capL">
-          <span class="h-mid" style="font-size:24px">Barbell Bench Press</span>
-          <span class="foot-note cobalt">Higher whole-rep sEMG</span>
-        </div>
-        <div
-          style="position:absolute;left:660px;top:194px;width:572px;display:flex;justify-content:space-between;align-items:baseline"
-          id="s6-capR">
-          <span class="h-mid" style="font-size:24px">Dumbbell Fly</span>
-          <span class="foot-note coral">Bottom stretch: chest matches</span>
-        </div>
-        <div class="bottom-left-foot" id="s6-foot">
-          <span class="foot-note">Solstad 2020 · n=17 trained men · Fly uses higher biceps stabiliser · sEMG traces:
-            illustrative</span>
-        </div>
-      </div>
-
-      <!-- s7: 10-Week Growth & Lever Arm (caption_lane upper) -->
-      <div id="sc7" class="scene" data-scene="s7">
-        <div class="left-col under-upper" style="width:430px">
-          <span class="kicker" id="s7-kicker">10-WEEK OUTCOME VS MECHANICS</span>
-          <h2 class="h-mid">Sensors Aren’t Growth:<br><span id="s7-term" class="term-hl">Long Lever Arm Wins</span></h2>
-          <div class="cue-list" style="margin-top:4px">
-            <div class="cue-item" id="s7-c1">
-              <span class="cue-dot" style="background:var(--c-positive)"></span>
-              <span>DB fly matched DB bench across inner, middle &amp; outer sites (p ≥ 0.500)</span>
-            </div>
-            <div class="cue-item" id="s7-c2">
-              <span class="cue-dot" style="background:var(--c-muscle)"></span>
-              <span>Horizontal r⊥ builds high shoulder torque at long muscle length</span>
-            </div>
-          </div>
-          <div id="s7-bars-wrap" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--c-ink-2)">
-              10-WK GROWTH EQUAL (p ≥ 0.500)</div>
-            <div id="s7-reg-rows"></div>
-          </div>
-        </div>
-        <div class="bottom-left-foot" id="s7-foot">
-          <span class="ev-pill ev-moderate">Moderate Evidence</span>
-          <span class="foot-note">Dell'Avanzi 2026 (n=26) · Pedrosa 2026 (torque illustrative)</span>
-        </div>
-      </div>
-
-      <!-- s8: Push-Up Parity & Trunk Line (caption_lane upper) -->
-      <div id="sc8" class="scene" data-scene="s8">
-        <div id="s8-split"></div>
-        <div class="bottom-left-foot" id="s8-foot">
-          <span class="ev-pill ev-prelim">Small Trials</span>
-          <span class="foot-note">Kikuchi 2017 · Calatayud 2015 · Biceps grew only on bench</span>
-        </div>
-      </div>
-
-      <!-- s9: Wide Push-Up Myth Bust (caption_lane upper, data-depth for focus-shift) -->
-      <div id="sc9" class="scene" data-scene="s9">
-        <div id="s9-myth-wrap" data-depth="3">
-          <span class="kicker" id="s9-kicker">MYTH BUST · COGLEY 2005 (n=40)</span>
-          <div style="margin-top:10px">
-            <div id="s9-myth-claim">WIDE HANDS ISOLATE CHEST</div>
-          </div>
-          <div id="s9-myth-fix">NARROWER LED CHEST &amp; TRICEPS</div>
-          <div class="cue-list" style="margin-top:18px">
-            <div class="cue-item" id="s9-c1">
-              <span class="cue-dot" style="background:var(--c-muscle)"></span>
-              <span>Shoulder-width hands beat wide hands on chest &amp; triceps sEMG</span>
-            </div>
-            <div class="cue-item" id="s9-c2">
-              <span class="cue-dot" style="background:var(--c-cobalt)"></span>
-              <span>Whole chest fan trains together across every clean spacing</span>
-            </div>
-          </div>
-        </div>
-        <div data-depth="1" style="position:absolute;left:64px;bottom:42px" id="s9-foot">
-          <span class="foot-note">sEMG illustrative · Cogley 2005 · n=40</span>
-        </div>
-      </div>
-
-      <!-- s10: Weekly Hard Sets & Frequency (caption_lane upper, full-screen paper chart) -->
-      <div id="sc10" class="scene" data-scene="s10">
-        <div id="s10-body">
-          <div id="s10-chart-col">
-            <span class="kicker">PROGRAMMING LEVERS · META-ANALYSES</span>
-            <h2 class="h-mid">Weekly Hard Sets Drive Growth</h2>
-            <div id="s10-svg-host" style="flex:1;position:relative"></div>
-          </div>
-          <div id="s10-side-col">
-            <div class="stat-row" id="s10-r1">
-              <span class="stat-k">Weekly Volume · 15 Studies (p=0.002)</span>
-              <div class="stat-v">Graded Slope · No Cutoff</div>
-              <div class="stat-s">Higher weekly sets drive progressively more growth without a hard ceiling</div>
-            </div>
-            <div class="stat-row" id="s10-r2">
-              <span class="stat-k">Load Flexibility · 21 Studies</span>
-              <div class="stat-v">Light or Heavy Near Failure</div>
-              <div class="stat-s">Both grow muscle equally; heavy sets still lead peak 1RM strength</div>
-            </div>
-            <div class="stat-row" id="s10-r3">
-              <span class="stat-k">Weekly Frequency · 25 Studies</span>
-              <div class="stat-v">1 to 3+ Days per Week</div>
-              <div class="stat-s">Equal growth when total weekly hard sets stay matched</div>
-            </div>
-          </div>
-        </div>
-        <div class="bottom-left-foot" id="s10-foot">
-          <span class="ev-pill ev-strong">Strong Evidence</span>
-          <span class="foot-note">Schoenfeld 2017 (volume &amp; load) · Schoenfeld 2019 (frequency)</span>
-        </div>
-      </div>
-
-      <!-- s11: Takeaway & Hook Callback (caption_lane upper) -->
-      <div id="sc11" class="scene" data-scene="s11">
-        <div class="left-col under-upper" style="width:520px;gap:14px">
-          <span class="kicker" id="s11-kicker">CHEST TRAINING CHECKLIST</span>
-          <div id="s11-endcard"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px" id="s11-badges">
-            <span class="ev-pill ev-strong">Strong: Volume · Load · Freq</span>
-            <span class="ev-pill ev-moderate">Moderate: Fly ≈ Press</span>
-          </div>
-          <p class="sub-lead" style="font-size:19.5px;margin-top:4px" id="s11-cb">
-            Keep inclines moderate (~30°) before front shoulders take over.
-          </p>
-        </div>
-        <div class="bottom-left-foot" id="s11-foot" style="max-width:780px">
-          <span class="foot-note">OpenStax · Rodríguez-Ridao · Chaves · Dell'Avanzi · Schoenfeld · Not medical
-            advice</span>
-        </div>
-        <div id="s11-logo" style="position:absolute;right:64px;top:146px;opacity:0"></div>
-      </div>
-    </div>
-
-    <svg id="ov" aria-hidden="true"></svg>
-    <svg id="ui" aria-hidden="true"></svg>
+  <div id="root" data-composition-id="root" data-format="landscape" data-theme="dark" data-width="1280"
+    data-height="720" data-fps="30" data-duration="152.0">
+    <div id="gl"></div>
   </div>
-
   <script src="_studio/studio-core.js"></script>
   <script src="_studio/studio-draw.js"></script>
   <script src="_studio/studio-type.js"></script>
   <script src="_studio/studio-motion.js"></script>
   <script src="_studio/studio-compositions.js"></script>
-  <script src="_studio/studio-film.js"></script>
-  <script src="_studio/studio-explain.js"></script>
   <script src="_studio/studio-rig.js"></script>
   <script src="_studio/kits/fitness/brand.js"></script>
-  <script src="_studio/kits/fitness/library.js"></script>
+  <script src="_studio/kits/fitness/sculpt-data.js"></script>
   <script src="_studio/kits/fitness/graphics.js"></script>
-  <script src="_studio/vendor/three.min.js"></script>
   <script src="_studio/kits/fitness/tibi3d.js"></script>
   <script src="_studio/kits/fitness/anatomy3d.js"></script>
   <script src="_studio/kits/fitness/exercises3d.js"></script>
   <script src="_studio/kits/fitness/film3d.js"></script>
-  <script src="chest-rigs.js"></script>
-  <script src="captions.js"></script>
   <script src="cues.js"></script>
+  <script src="captions.js"></script>
   <script>
+    /*
+     * How Chest Workouts Actually Work — Gym 101 Dark 3D Obsidian Edition (1280x720).
+     * Four authentic 3D stations along one obsidian corridor (1 Flat Press · 2 30° Incline · 3 DB Fly · 4 Push-up).
+     * Zero boxes, zero outlines, zero fills, zero formal notations, giant ghosted wall numerals 1..4,
+     * glowing pec-fan lines, lever-arm fly vector, live wide closing orbit (zero freezes), bare #FFB224 captions.
+     */
     Studio.build(function (tl, f, S) {
-      'use strict';
-      var K = S.kit.fitness, T3 = K.t3d, FX = T3.film, G = K.graphics;
-      var W = f.width, H = f.height, D = f.duration;
-      var D2R = Math.PI / 180;
-
-      ['ov', 'ui'].forEach(function (id) {
-        document.getElementById(id).setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var C = window.CUES, END = C.speech_end, D = C.duration;
+      var root = document.getElementById('root');
+      var K = S.kit.fitness, G = K.graphics, T3 = K.t3d, FX = T3.film, EQ = T3.equipment;
+      var W = 1280, H = 720;
+      var stage = T3.stage(document.getElementById('gl'), {
+        width: W, height: H, grid: false, dark: true, bg: '#0C1019', far: 24000, fog: [3200, 14500]
       });
-
-      // Measured speech cues
-      var cue = window.buildChestCues(Studio);
-      var T1 = 0, T2 = cue('s2'), T3s = cue('s3'), T4 = cue('s4'), T5 = cue('s5');
-      var T6 = cue('s6'), T7 = cue('s7'), T8 = cue('s8'), T9 = cue('s9'), T10 = cue('s10'), T11 = cue('s11');
-
-      // Burned-in captions (scheduled on tl: auto upper in s3..s11, lower in s1..s2 from captions.js)
-      Studio.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []).schedule(tl);
-
-      // Scene elements
-      var sc = {};
-      for (var si = 1; si <= 11; si++) sc[si] = document.getElementById('sc' + si);
-      gsap.set([sc[2], sc[3], sc[4], sc[5], sc[6], sc[7], sc[8], sc[9], sc[10], sc[11]], { autoAlpha: 0 });
-      gsap.set(sc[1], { autoAlpha: 1 });
-
-      // Helpers
-      function reveal(target, at, dur, dx, dy, ease) {
-        var d = dur || 0.45;
-        tl.fromTo(target, { autoAlpha: 0, x: dx || 0, y: dy === undefined ? 12 : dy }, {
-          autoAlpha: 1, x: 0, y: 0, duration: d, ease: ease || 'power2.out', immediateRender: true
-        }, at);
-      }
-      function pulseEl(target, at, dx) {
-        tl.fromTo(target, { x: 0 }, { x: dx || 8, duration: 0.45, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, at);
-      }
-      function camShift(c, rightPx) {
-        // Move camera target left in screen space so the 3D subject sits on the right side of the frame
-        var a = (c.az || 0) * D2R;
-        return Object.assign({}, c, {
-          tx: (c.tx || 0) - Math.cos(a) * rightPx,
-          tz: (c.tz || 0) + Math.sin(a) * rightPx
-        });
-      }
-      function repPhase(t, start, period) {
-        var ph = ((t - start) / period) % 1;
-        if (ph < 0) ph += 1;
-        // 0 -> 1 -> 0 smooth rep (0 = bottom stretch, 1 = top lockout)
-        return 0.5 - 0.5 * Math.cos(ph * 2 * Math.PI);
-      }
-      function win(t, a, b, fadeIn, fadeOut) {
-        var fi = fadeIn || 0.25, fo = fadeOut || 0.25;
-        if (t < a || t >= b) return 0;
-        return Math.min(1, (t - a) / fi, (b - t) / fo);
-      }
-
-      // ------------------------------------------------------------------ 3D Stage & Figures
-      var stage = T3.stage(document.getElementById('stage-wrap'), { width: W, height: H, grid: true });
-      ChestRigs.addStationFloors(stage, [2400, 4800, 7200, 9600, 12000, 14400, 14820, 16800, 19200]);
       var m = T3.motion();
+      var Z = [0, -1450, -2900, -4350];
+      var INK = '#F4F6FB', INK2 = '#9BA8C6', BLUE = '#5A82FF', CORAL = '#FF6248', GOLD = '#FFB224', EMERALD = '#1FD18D';
 
-      // Base camera & shot tracks (one stage)
-      var cS1 = camShift({ az: 34, el: 18, dist: 1620, fov: 30, tx: -35, ty: 345, tz: 0 }, 165);
-      var cS2 = camShift({ az: 24, el: 8, dist: 1120, fov: 28, tx: 0, ty: 492, tz: 2400 }, 145);
-      var cS3 = camShift({ az: 38, el: 16, dist: 1580, fov: 30, tx: -25, ty: 265, tz: 0 }, 175);
-      var cS4 = camShift({ az: 32, el: 14, dist: 1520, fov: 30, tx: -40, ty: 345, tz: 4800 }, 225);
-      var cS7 = camShift({ az: 18, el: 56, dist: 1680, fov: 28, tx: -55, ty: 230, tz: 12000 }, 225);
-      var cS9 = camShift({ az: 28, el: 2, dist: 1460, fov: 28, tx: 0, ty: 108, tz: 16800 }, 195);
-      var cS11 = camShift({ az: 42, el: 16, dist: 1740, fov: 30, tx: -35, ty: 340, tz: 19200 }, 230);
-
-      FX.camera(m, cS1);
-      // Subtle purposeful 3D camera push-in / orbit across every active scene
-      FX.shot(m, 0.2, 8.2, camShift({ az: 42, el: 16, dist: 1420, fov: 30, tx: -45, ty: 350, tz: 0 }, 165), 'sine.inOut');
-
-      FX.shot(m, T2 - 0.02, 0.001, cS2, 'none');
-      FX.shot(m, T2 + 0.2, 17.5, camShift({ az: -12, el: 10, dist: 1060, fov: 28, tx: 0, ty: 495, tz: 2400 }, 140), 'sine.inOut');
-
-      FX.shot(m, T3s - 0.02, 0.001, cS3, 'none');
-      FX.shot(m, T3s + 0.3, 14.5, camShift({ az: 52, el: 18, dist: 1540, fov: 30, tx: -20, ty: 270, tz: 0 }, 175), 'sine.inOut');
-
-      FX.shot(m, T4 - 0.02, 0.001, cS4, 'none');
-      FX.shot(m, T4 + 0.3, 16.5, camShift({ az: 46, el: 16, dist: 1430, fov: 30, tx: -45, ty: 350, tz: 4800 }, 220), 'sine.inOut');
-
-      FX.shot(m, T7 - 0.02, 0.001, cS7, 'none');
-      FX.shot(m, T7 + 0.3, 15.2, camShift({ az: 38, el: 44, dist: 1580, fov: 28, tx: -55, ty: 222, tz: 12000 }, 220), 'sine.inOut');
-
-      FX.shot(m, T9 - 0.02, 0.001, cS9, 'none');
-      FX.shot(m, T9 + 0.3, 13.8, camShift({ az: 42, el: 4, dist: 1380, fov: 28, tx: 0, ty: 114, tz: 16800 }, 190), 'sine.inOut');
-
-      FX.shot(m, T11 - 0.04, 0.001, cS11, 'none');
-      FX.shot(m, T11 + 0.3, 14.8, camShift({ az: 50, el: 15, dist: 1620, fov: 30, tx: -40, ty: 345, tz: 19200 }, 225), 'sine.inOut');
-
-      // Construct all 3D Tibi figures (zero 2D sculpt Tibi!)
-      var rInc1 = ChestRigs.inclineBench(stage, m, { figId: 'r1', gender: 'm', z: 0, initialAngle: 12 });
-      var rCut2 = ChestRigs.cutawayPec(stage, m, { figId: 'r2', gender: 'm', z: 2400, yaw: 10 });
-      var scBar3 = T3.scene(stage, 'barbell-bench-press', { figId: 'r3b', gender: 'm', motion: m, at: T3s + 0.2, reps: 4, period: 2.8 });
-      var scDb3 = T3.scene(stage, 'press', { figId: 'r3d', gender: 'm', motion: m, at: cue('s3_db', -0.2), reps: 3, period: 2.6 });
-      var rInc4 = ChestRigs.inclineBench(stage, m, { figId: 'r4', gender: 'f', z: 4800, initialAngle: 30 });
-      var rSmith5 = ChestRigs.inclineBench(stage, m, { figId: 'r5', gender: 'm', z: 7200, initialAngle: 44, smith: true });
-      var scBench6 = T3.scene(stage, 'barbell-bench-press', { figId: 'r6b', gender: 'm', motion: m, at: T6 + 0.2, reps: 5, period: 3.1 });
-      var rFly6 = ChestRigs.dumbbellFly(stage, m, { figId: 'r6f', gender: 'f', z: 9600 });
-      var rFly7 = ChestRigs.dumbbellFly(stage, m, { figId: 'r7', gender: 'f', z: 12000 });
-      var scPuClean8 = T3.scene(stage, 'push-up', { figId: 'r8c', gender: 'm', motion: m, x: 0, z: 14400, at: T8 + 0.2, reps: 5, period: 2.9 });
-      var scPuSag8 = T3.scene(stage, 'push-up-sag', { figId: 'r8s', gender: 'm', motion: m, x: 0, z: 14820, at: T8 + 0.2, reps: 5, period: 2.9 });
-      var scPuMyth9 = T3.scene(stage, 'push-up', { figId: 'r9', gender: 'f', motion: m, x: 0, z: 16800, at: T9 - 0.1, reps: 5, period: 2.8 });
-      var rEnd11 = ChestRigs.inclineBench(stage, m, { figId: 'r11', gender: 'm', z: 19200, initialAngle: 30 });
-
-      // Custom keyframed angles & anatomy tracks
-      m.to(0.1, 2.2, { 'r1.ang': 30 }, 'power2.inOut');
-      m.to(2.4, 3.0, { 'r1.ang': 60 }, 'power2.inOut');
-
-      m.to(T2, 0.45, { 'r2.cut.chest': 1, 'r2.hi.pec': 1, 'r2.act.pec': 0.92 }, 'power2.out');
-      m.to(cue('s2_clav'), 0.6, { 'r2.act.pec': 1.0 }, 'sine.inOut');
-      m.to(cue('s2_helpers'), 0.45, { 'r2.act.delt-front': 0.85 }, 'power2.out');
-      m.to(cue('s2_triceps'), 0.4, { 'r2.act.triceps': 0.85 }, 'power2.out');
-      m.to(cue('s2_serratus'), 0.4, { 'r2.act.serratus': 0.88 }, 'power2.out');
-
-      m.base({ 'r4.cut.chest': 0.72, 'r4.hi.pec': 0.72, 'r4.ang': 30 });
-      m.to(cue('s4_45', -0.2), 1.4, { 'r4.ang': 58 }, 'power2.inOut');
-      m.to(cue('s4_rehook', 0.2), 1.6, { 'r4.ang': 30 }, 'power2.inOut');
-
-      m.base({ 'r11.cut.chest': 0.65, 'r11.hi.pec': 0.65, 'r11.ang': 30 });
-
-      // Override push-up stance width & chest highlight cleanly inside r9 keys via m.to
-      m.base({ 'r9.cut.chest': 0.55, 'r9.hi.pec': 0.55 });
-      m.to(cue('s9_fan'), 0.6, { 'r9.cut.chest': 0.95, 'r9.hi.pec': 0.95 }, 'power2.out');
-
-      // Split views (world rects); always keep stage.views an array so tibi3d.js:1031 never sees null
-      var vFull = { rect: [0, 0, W, H], cam: stage.cam, figs: stage.figures };
-      stage.views = [vFull];
-      var vSmith5 = { rect: [48, 142, 536, 515], cam: { az: 24, el: 16, dist: 1960, fov: 30, tx: -35, ty: 420, tz: 7200 }, figs: [rSmith5.fig] };
-      var vBench6 = { rect: [48, 224, 572, 425], cam: { az: 36, el: 18, dist: 1520, fov: 30, tx: -10, ty: 265, tz: 0 }, figs: [scBench6.fig] };
-      var vFly6 = { rect: [660, 224, 572, 425], cam: { az: 36, el: 18, dist: 1520, fov: 30, tx: -10, ty: 265, tz: 9600 }, figs: [rFly6.fig] };
-      var vClean8 = { rect: [48, 250, 572, 385], cam: { az: 90, el: 3, dist: 1700, fov: 27, tx: 0, ty: 120, tz: 14280 }, figs: [scPuClean8.fig] };
-      var vSag8 = { rect: [660, 250, 572, 385], cam: { az: 90, el: 3, dist: 1700, fov: 27, tx: 0, ty: 120, tz: 14700 }, figs: [scPuSag8.fig] };
-
-      // ------------------------------------------------------------------ Device & Typography Scenes
-      // s1: Frame-0 hero headline + accent line2 cue + Studio.space.shot
-      gsap.set(['#s1-kicker', '#s1-l1'], { autoAlpha: 1, x: 0, y: 0, scale: 1 });
-      reveal('#s1-l2', cue('s1_shoulders', -0.25), 0.36, 0, 12, 'expo.out');
-      reveal('#s1-sub', cue('s1_past30', -0.15), 0.45, -12, 0, 'power3.out');
-      reveal('#s1-c1', cue('s1_past30', 0.35), 0.26, 0, 10, 'sine.out');
-      reveal('#s1-c2', cue('s1_shoulders', 0.1), 0.26, 0, 10, 'power2.out');
-      reveal('#s1-foot', cue('s1_inside', -0.2), 0.45, 0, 6, 'back.out(1.2)');
-      Studio.space.shot(tl, sc[1], 'push-in', 0.2, { duration: 7.8, intensity: 0.25 });
-
-      // Transition s1 -> s2 (clean cut synchronized with camera switch)
-      Studio.transition(tl, sc[1], sc[2], T2 - 0.02, { type: 'cut' });
-
-      // s2: Studio.type.highlight + anatomical bullets
-      reveal('#s2-kicker', T2, 0.22, 0, 6, 'expo.out');
-      reveal('#s2-head h2', T2 + 0.04, 0.75, 0, 12, 'sine.out');
-      Studio.type.highlight(tl, '#s2-term', cue('s2_pec', -0.1), { color: 'var(--c-highlight)', duration: 0.55 });
-      reveal('#s2-c1', cue('s2_clav', -0.15), 0.45, -10, 0, 'power2.out');
-      reveal('#s2-c2', cue('s2_stern', -0.1), 0.45, -10, 0, 'power3.out');
-      reveal('#s2-c3', cue('s2_arm', -0.1), 0.45, -10, 0, 'expo.out');
-      reveal('#s2-c4', cue('s2_helpers', -0.2), 0.85, 0, 10, 'sine.out');
-      reveal('#s2-foot', cue('s2_serratus', -0.1), 0.45, 0, 6, 'back.out(1.2)');
-      pulseEl('#s2-c4', cue('s2_serratus', 0.4), 6);
-      Studio.space.shot(tl, sc[2], 'orbit', T2 + 0.4, { duration: 14, arc: 4, intensity: 0.2 });
-
-      Studio.transition(tl, sc[2], sc[3], T3s - 0.02, { type: 'cut' });
-
-      // s3: Studio.comp.stations (Barbell Bench -> Dumbbell Press)
-      var st3 = Studio.comp.stations('#s3-stations', [
-        {
-          id: 'barbell', start: T3s + 0.04, end: cue('s3_db', -0.15),
-          build: function (layer) {
-            layer.innerHTML =
-              '<div class="cue-item"><span class="cue-dot" style="background:var(--c-muscle)"></span><span>Middle &amp; lower chest drive horizontal push</span></div>' +
-              '<div class="cue-item"><span class="cue-dot" style="background:var(--c-cobalt)"></span><span>Chest + triceps primary across 14 studies</span></div>' +
-              '<div class="cue-item"><span class="cue-dot" style="background:var(--c-ink-2)"></span><span>Forearms stacked over mid-low chest</span></div>';
-          }
-        },
-        {
-          id: 'dumbbell', start: cue('s3_db', -0.15), end: T4 - 0.1,
-          build: function (layer) {
-            layer.innerHTML =
-              '<div class="cue-item"><span class="cue-dot" style="background:var(--c-cobalt)"></span><span>Dumbbells trim peak load vs barbell</span></div>' +
-              '<div class="cue-item"><span class="cue-dot" style="background:var(--c-accent-3)"></span><span>Biceps work harder to steady each hand</span></div>' +
-              '<div class="cue-item"><span class="cue-dot" style="background:var(--c-positive)"></span><span>Comfortable grip beats extreme widths</span></div>';
-          }
-        }
-      ], { fade: 0.35, hold: false });
-      st3.schedule(tl);
-      reveal('#s3-kicker', T3s, 0.22, 0, 6, 'expo.out');
-      reveal('#sc3 h2', T3s + 0.04, 0.72, -14, 0, 'sine.out');
-      reveal('#s3-foot', cue('s3_studies', 0), 0.45, 0, 8, 'back.out(1.2)');
-      pulseEl('#s3-stations', cue('s3_biceps', 0.5), 6);
-      Studio.space.shot(tl, sc[3], 'parallax', T3s + 0.4, { duration: 12, intensity: 0.22 });
-
-      Studio.transition(tl, sc[3], sc[4], T4 - 0.02, { type: 'cut' });
-
-      // s4: Studio.comp.progression (30° clavicular alignment -> peak -> 45°–60° shift)
-      var prog4 = Studio.comp.progression('#s4-prog-ui', {
-        items: ['#s4-p0', '#s4-p1', '#s4-p2'],
-        steps: [
-          { focus: 0, caption: '30° aligns upper collarbone fibres inline' },
-          { focus: 1, caption: 'Peak upper-chest EMG measured at 30°' },
-          { focus: 2, caption: 'Past 45°–60° front deltoid dominates load' }
-        ]
-      }, { dim: 0.34, scale: 1.03 });
-      reveal('#s4-kicker', T4, 0.22, 0, 6, 'expo.out');
-      reveal('#sc4 h2', T4 + 0.04, 0.75, 0, 12, 'sine.out');
-      prog4.enter(tl, cue('s4_30', -0.1));
-      prog4.to(tl, 1, cue('s4_peak', -0.55), { duration: 0.45 });
-      prog4.to(tl, 2, cue('s4_45', -0.15), { duration: 0.45 });
-      reveal('#s4-foot', cue('s4_rehook', -0.2), 0.45, 0, 8, 'back.out(1.2)');
-      pulseEl('#s4-p1', cue('s4_rehook', 1.1), 6);
-      Studio.space.shot(tl, sc[4], 'pan', T4 + 0.5, { duration: 12, intensity: 0.2 });
-
-      Studio.transition(tl, sc[4], sc[5], T5 - 0.02, { type: 'cut' });
-
-      // s5: Studio.comp.splitStage (left: 44° Smith pane, right: 8-week ultrasound result)
-      var split5 = Studio.comp.splitStage('#s5-split', { badge: '8-WK RCT' });
-      split5.paneA.innerHTML =
-        '<div style="position:absolute;left:10px;top:4px"><span class="kicker cobalt">44° SMITH MACHINE · 1x/WK</span></div>';
-      split5.paneB.innerHTML =
-        '<span class="kicker amber">CHAVES 2020 · n=30 ULTRASOUND</span>' +
-        '<h2 class="h-mid">8-Wk Smith RCT (44°)<br><span class="amber">vs Free Weight 30°</span></h2>' +
-        '<div class="cue-list">' +
-        '<div class="cue-item" id="s5-c1"><span class="cue-dot" style="background:var(--c-muscle)"></span><span>Upper site: 44° led flat +0.62 cm (p=0.003)</span></div>' +
-        '<div class="cue-item" id="s5-c2"><span class="cue-dot" style="background:var(--c-positive)"></span><span>Mid &amp; lower matched across all 3 groups</span></div>' +
-        '<div class="cue-item" id="s5-c3"><span class="cue-dot" style="background:#b86c00"></span><span>Caveat: 44° Smith rail ≠ free weights</span></div>' +
-        '</div>' +
-        '<div id="s5-chart-slot" style="margin-top:8px;display:flex;flex-direction:column;gap:8px">' +
-        '<div style="display:flex;align-items:center;gap:10px" id="s5-b1-row">' +
-        '<span style="width:150px;font-size:19px;font-weight:700">Upper site</span>' +
-        '<div style="flex:1;height:12px;background:var(--c-paper-2);border-radius:999px;overflow:hidden"><div id="s5-b1" style="width:100%;height:100%;background:var(--c-muscle);transform-origin:left center;transform:scaleX(0)"></div></div>' +
-        '<span style="font-family:var(--font-mono);font-size:19px;font-weight:700;color:var(--c-muscle)">+0.62 cm</span>' +
-        '</div>' +
-        '<div style="display:flex;align-items:center;gap:10px" id="s5-b2-row">' +
-        '<span style="width:150px;font-size:19px;font-weight:700">Mid/lower</span>' +
-        '<div style="flex:1;height:12px;background:var(--c-paper-2);border-radius:999px;overflow:hidden"><div id="s5-b2" style="width:100%;height:100%;background:var(--c-positive);transform-origin:left center;transform:scaleX(0)"></div></div>' +
-        '<span style="font-family:var(--font-mono);font-size:19px;font-weight:700;color:var(--c-positive)">Matched</span>' +
-        '</div>' +
-        '</div>';
-      split5.enter(tl, T5, { duration: 0.25 });
-      reveal('#s5-c1', cue('s5_upper', -0.2), 0.45, -12, 0, 'expo.out');
-      tl.fromTo('#s5-b1', { scaleX: 0 }, { scaleX: 0.85, duration: 0.55, ease: 'power2.out', immediateRender: true }, cue('s5_upper', 0.1));
-      pulseEl('#s5-b1-row', cue('s5_upper', 1.4), 5);
-      reveal('#s5-c2', cue('s5_mid', -0.15), 0.45, -12, 0, 'power3.out');
-      tl.fromTo('#s5-b2', { scaleX: 0 }, { scaleX: 0.72, duration: 0.55, ease: 'power2.out', immediateRender: true }, cue('s5_mid', 0.1));
-      reveal('#s5-c3', cue('s5_diff', -0.25), 0.88, 0, 10, 'sine.out');
-      pulseEl('#s5-b2-row', cue('s5_mid', 1.6), 5);
-      pulseEl('#s5-split .st-split-badge', cue('s5_44', -1.8), 4);
-      reveal('#s5-foot', cue('s5_mid', 0.2), 0.26, 0, 6, 'back.out(1.2)');
-      Studio.space.hold(tl, sc[5], T5 + 0.2, { until: T6, why: 'Steady split comparison aligns 44° Smith bars against 8-week ultrasound results' });
-
-      Studio.transition(tl, sc[5], sc[6], T6 - 0.02, { type: 'cut' });
-
-      // s6: Studio.comp.headline pair + synchronized Barbell vs Dumbbell Fly viewports
-      var hl6 = Studio.comp.headline('#s6-hl', { line1: 'WHOLE-REP CHEST sEMG:', line2: 'STRETCHED BOTTOM MATCHES' }, {
-        preset: 'pair', color: 'var(--c-muscle)', line2At: cue('s6_stretch', -0.25)
-      });
-      hl6.enter(tl, T6 + 0.02, { stagger: 0.06 });
-      reveal('#s6-capL', T6 + 0.15, 0.35, -12, 0, 'expo.out');
-      reveal('#s6-capR', T6 + 0.22, 0.45, 12, 0, 'sine.out');
-      reveal('#s6-foot', cue('s6_biceps', -0.2), 0.45, 0, 6, 'back.out(1.2)');
-      Studio.space.shot(tl, sc[6], 'push-in', T6 + 0.5, { duration: 12, intensity: 0.18 });
-
-      Studio.transition(tl, sc[6], sc[7], T7 - 0.02, { type: 'cut' });
-
-      // s7: Overhead dumbbell fly r_perp torque + 10-week regional growth equality bars
-      reveal('#s7-kicker', T7, 0.22, 0, 6, 'expo.out');
-      reveal('#sc7 h2', T7 + 0.04, 0.75, 0, 12, 'sine.out');
-      Studio.type.highlight(tl, '#s7-term', cue('s7_lever', -0.1), { color: 'var(--c-highlight)', duration: 0.55 });
-      reveal('#s7-c1', cue('s7_equal', -0.15), 0.45, -10, 0, 'power3.out');
-      reveal('#s7-c2', cue('s7_lever', -0.25), 0.88, 0, 10, 'sine.out');
-      // Three clean equal-growth regional rows built directly on paper (MGL-012)
-      var regHost = document.getElementById('s7-reg-rows');
-      ['Inner site', 'Middle belly', 'Outer site'].forEach(function (nm, idx) {
-        var row = document.createElement('div');
-        row.style.cssText = 'display:flex;align-items:center;gap:12px;margin:4px 0;opacity:0';
-        row.id = 's7-row-' + idx;
-        row.innerHTML =
-          '<span style="width:140px;font-size:19px;font-weight:700">' + nm + '</span>' +
-          '<div style="flex:1;height:12px;background:var(--c-paper-2);border-radius:999px;overflow:hidden;position:relative">' +
-          '<div id="s7-bar-' + idx + '" style="width:100%;height:100%;background:var(--c-positive);transform-origin:left center;transform:scaleX(0)"></div>' +
-          '</div>' +
-          '<span style="font-family:var(--font-mono);font-size:19px;font-weight:700;color:var(--c-positive)">Fly ≈ Bench</span>';
-        regHost.appendChild(row);
-        var tRow = cue('s7_sites') + idx * 0.45;
-        reveal(row, tRow - 0.1, 0.35, 0, 8, idx === 0 ? 'expo.out' : (idx === 1 ? 'power3.out' : 'sine.out'));
-        tl.fromTo('#s7-bar-' + idx, { scaleX: 0 }, { scaleX: 0.88, duration: 0.55, ease: 'power2.out', immediateRender: true }, tRow + 0.05);
-      });
-      reveal('#s7-foot', cue('s7_sites', 0.5), 0.45, 0, 6, 'back.out(1.2)');
-      Studio.space.shot(tl, sc[7], 'orbit', T7 + 0.4, { duration: 14, arc: 5, intensity: 0.22 });
-
-      Studio.transition(tl, sc[7], sc[8], T8 - 0.02, { type: 'cut' });
-
-      // s8: Studio.comp.splitStage (clean push-up vs hip-sag mistake)
-      var split8 = Studio.comp.splitStage('#s8-split', { badge: 'VS' });
-      split8.paneA.innerHTML =
-        '<div style="display:flex;flex-direction:column;gap:2px;padding:0 8px">' +
-        '<span class="h-mid emerald" style="font-size:26px">Braced Push-Up ≈ Bench</span>' +
-        '<span class="foot-note emerald">Straight head-to-heel line</span>' +
-        '</div>';
-      split8.paneB.innerHTML =
-        '<div style="display:flex;flex-direction:column;gap:2px;padding:0 8px">' +
-        '<span class="h-mid amber" style="font-size:26px">Avoid Lower-Back Sag</span>' +
-        '<span class="foot-note amber">Hips drop off chain</span>' +
-        '</div>';
-      split8.enter(tl, T8, { duration: 0.25 });
-      reveal('#s8-foot', cue('s8_home', 0.2), 0.26, 0, 6, 'back.out(1.2)');
-      Studio.space.shot(tl, sc[8], 'pan', T8 + 0.5, { duration: 12, intensity: 0.15 });
-
-      Studio.transition(tl, sc[8], sc[9], T9 - 0.02, { type: 'cut' });
-
-      // s9: Studio.type.strikeCorrect + focus-shift across data-depth groups (immediate entry at T9!)
-      reveal('#s9-kicker', T9, 0.22, 0, 6, 'expo.out');
-      Studio.type.strikeCorrect(tl, '#s9-myth-claim', '#s9-myth-fix', T9 + 0.02, {
-        cps: 38, read: 2.2, lift: 1.5, scale: 0.65, dim: 0.42
-      });
-      reveal('#s9-c1', cue('s9_narrow', -0.15), 0.45, -10, 0, 'power3.out');
-      pulseEl('#s9-myth-fix', cue('s9_narrow', -1.6), 5);
-      reveal('#s9-c2', cue('s9_fan', -0.15), 0.85, 0, 12, 'sine.out');
-      pulseEl('#s9-c1', cue('s9_tri', 1.4), 6);
-      reveal('#s9-foot', cue('s9_tri', 0.1), 0.45, 0, 6, 'back.out(1.2)');
-      Studio.space.shot(tl, sc[9], 'focus-shift', cue('s9_narrow', 0.2), {
-        focus: '#s9-myth-wrap', layers: '[data-depth]', blur: 0, dim: 0.72, duration: 0.6
-      });
-      Studio.space.shot(tl, sc[9], 'focus-shift', cue('s9_fan', 0.4), {
-        focus: '#s9-myth-wrap', layers: '[data-depth]', blur: 0, release: true, duration: 0.5
-      });
-
-      Studio.transition(tl, sc[9], sc[10], T10 - 0.02, { type: 'cut' });
-
-      // s10: Borderless Studio.draw.chart.line (continuous dose-response progression + volume/frequency visualizers, zero dead freeze)
-      (function buildChart10() {
-        var host = document.getElementById('s10-svg-host');
-        var cw = 640, ch = 380;
-        var svg = Studio.svg('svg', { viewBox: '0 0 ' + cw + ' ' + ch, width: '100%', height: '100%' }, host);
-        // Subtle dashed horizontal gridlines inside plot
-        [110, 180, 250].forEach(function (gy) {
-          Studio.svg('line', { x1: 62, y1: gy, x2: 604, y2: gy, stroke: '#E0D9CC', 'stroke-width': 1.2, 'stroke-dasharray': '5 5' }, svg);
-        });
-        // Axes
-        Studio.svg('line', { x1: 62, y1: 318, x2: 604, y2: 318, stroke: '#1B1D29', 'stroke-width': 2.5 }, svg);
-        Studio.svg('line', { x1: 62, y1: 42, x2: 62, y2: 318, stroke: '#1B1D29', 'stroke-width': 2.5 }, svg);
-        // Graded slope uncertainty band (illustrative representation of 15-study meta-regression)
-        var bandPts = 'M68,284 C190,262 340,210 584,78 L584,132 C340,248 190,286 68,298 Z';
-        var band = Studio.svg('path', { d: bandPts, fill: 'rgba(11, 122, 80, 0.14)', opacity: 0 }, svg);
-        var curvePts = [{ x: 68, y: 291 }, { x: 185, y: 268 }, { x: 310, y: 228 }, { x: 445, y: 174 }, { x: 584, y: 105 }];
-        var curveD = Studio.draw.chart.line(curvePts);
-        var curve = Studio.svg('path', {
-          d: curveD, fill: 'none', stroke: '#0b7a50', 'stroke-width': 5.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-        }, svg);
-        Studio.draw.prepare(curve);
-        function stxt(x, y, str, sz, col, anc) {
-          var el = Studio.svg('text', {
-            x: x, y: y, 'text-anchor': anc || 'start',
-            'font-family': "'JetBrains Mono', monospace", 'font-size': sz || 13, 'font-weight': 700, fill: col || '#4A4E60'
-          }, svg);
-          el.textContent = str;
-          return el;
-        }
-        stxt(62, 348, 'FEWER SETS/WK', 19, '#4A4E60', 'start');
-        stxt(600, 348, 'MORE SETS (NO CUTOFF)', 19, '#0b7a50', 'end');
-        stxt(24, 38, 'HYPERTROPHY', 19, '#4A4E60', 'start');
-        stxt(350, 74, 'Slope p = 0.002', 19, '#0b7a50', 'middle');
-
-        // Moving meta-regression dose-response sweep starts immediately at scene cut T10
-        var dotRing = Studio.svg('circle', { cx: 68, cy: 291, r: 12, fill: 'rgba(11, 122, 80, 0.18)', stroke: '#0b7a50', 'stroke-width': 2 }, svg);
-        var dotCore = Studio.svg('circle', { cx: 68, cy: 291, r: 5.5, fill: '#0b7a50' }, svg);
-        var guideV = Studio.svg('line', { x1: 68, y1: 291, x2: 68, y2: 318, stroke: '#0b7a50', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', opacity: 0.7 }, svg);
-
-        // Matched-volume 1d vs 2d vs 3d frequency equality pills: sit cleanly clear of slope (<574px < guideV 584px) & complete by 149.25s
-        var fqGroup = Studio.svg('g', { opacity: 0 }, svg);
-        fqGroup.appendChild(stxt(392, 234, 'WORK MATCHED:', 18, '#4A4E60', 'start'));
-        var fqBars = [];
-        [
-          { y: 246, w: 120, lbl: '1d/wk', col: '#2F56E0' },
-          { y: 270, w: 120, lbl: '2d/wk', col: '#0b7a50' },
-          { y: 294, w: 120, lbl: '3d/wk', col: '#0b7a50' }
-        ].forEach(function (fb, idx) {
-          var lb = stxt(392, fb.y + 13, fb.lbl, 18, '#1B1D29', 'start');
-          fqGroup.appendChild(lb);
-          Studio.svg('rect', { x: 454, y: fb.y, width: fb.w, height: 14, rx: 7, fill: '#EAE3D5' }, fqGroup);
-          var bar = Studio.svg('rect', { x: 454, y: fb.y, width: fb.w, height: 14, rx: 7, fill: fb.col }, fqGroup);
-          fqGroup.appendChild(bar);
-          fqBars.push({ el: bar, idx: idx, w: fb.w });
-        });
-
-        tl.fromTo(band, { opacity: 0 }, { opacity: 1, duration: 2.4, ease: 'power1.inOut', immediateRender: true }, T10 + 0.05);
-        Studio.draw.stroke(tl, curve, T10 + 0.05, { duration: 4.8, ease: 'none' });
-        for (var pi = 1; pi < curvePts.length; pi++) {
-          var segAt = T10 + 0.05 + (pi - 1) * 1.2;
-          tl.to([dotCore, dotRing], { attr: { cx: curvePts[pi].x, cy: curvePts[pi].y }, duration: 1.2, ease: 'none' }, segAt);
-          tl.to(guideV, { attr: { x1: curvePts[pi].x, x2: curvePts[pi].x, y1: curvePts[pi].y }, duration: 1.2, ease: 'none' }, segAt);
-        }
-        tl.to(dotRing, { attr: { r: 19 }, strokeWidth: 3.2, duration: 1.4, yoyo: true, repeat: 1, ease: 'sine.inOut' }, T10 + 5.0);
-        tl.fromTo(fqGroup, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: true }, cue('s10_freq', -1.2));
-        fqBars.forEach(function (item) {
-          tl.fromTo(item.el, { attr: { width: 0 } }, {
-            attr: { width: item.w },
-            duration: 0.68,
-            ease: 'power2.out',
-            immediateRender: true
-          }, cue('s10_freq', -1.05 + item.idx * 0.42));
-        });
-        // Smooth tail breathing highlight right through T11 so ending never stagnates
-        tl.to(dotRing, { attr: { r: 22 }, strokeWidth: 3.5, duration: 1.15, yoyo: true, repeat: 1, ease: 'sine.inOut' }, T11 - 2.35);
-      })();
-      reveal('#s10-r1', cue('s10_sets', -0.1), 0.85, 16, 0, 'expo.out');
-      reveal('#s10-r2', cue('s10_load', -0.15), 0.85, 16, 0, 'sine.out');
-      reveal('#s10-r3', cue('s10_freq', -0.15), 0.85, 16, 0, 'power3.out');
-      reveal('#s10-foot', cue('s10_nocut', -0.1), 0.26, 0, 6, 'back.out(1.2)');
-      Studio.space.shot(tl, sc[10], 'dolly', T10 + 0.05, { duration: 14.8, intensity: 0.22 });
-
-      Studio.transition(tl, sc[10], sc[11], T11 - 0.02, { type: 'cut' });
-
-      // s11: Studio.comp.endCard + Sinew logo mark + live 3D Tibi callback to end frame 166.9 s
-      var ec11 = Studio.comp.endCard(document.getElementById('s11-endcard'), {
-        title: 'Build the Whole Chest Fan',
-        lines: [
-          '1. Flat Press + Moderate 30° Incline',
-          '2. Dumbbell Fly or Braced Push-Up',
-          '3. Weekly Hard Sets Close to Failure'
-        ]
-      });
-      reveal('#s11-kicker', T11, 0.22, 0, 6, 'expo.out');
-      ec11.enter(tl, T11 + 0.02);
-      reveal('#s11-badges', cue('s11_fail', -0.15), 0.45, 0, 8, 'back.out(1.2)');
-      reveal('#s11-cb', cue('s11_cb', -0.15), 0.95, 0, 12, 'sine.out');
-      reveal('#s11-foot', cue('s11_endcue', -0.5), 0.5, -10, 0, 'power3.out');
-      (function () {
-        var host = document.getElementById('s11-logo');
-        host.innerHTML = '';
-        var svgLogo = Studio.svg('svg', { width: 240, height: 68, viewBox: '0 0 240 68' }, host);
-        G.logo(svgLogo, { variant: 'lockup', size: 28, x: 4, y: 48 });
-        reveal(host, cue('s11_endcue', 0.1), 0.5, 0, 0, 'expo.out');
-      })();
-      Studio.space.shot(tl, sc[11], 'pull-back', T11 + 0.5, { duration: 14.2, intensity: 0.2 });
-
-      // ------------------------------------------------------------------ SVG Overlays (FX.sensor, FX.line, FX.angle, FX.pin)
-      var ov = document.getElementById('ov');
-      var s1PecSens = FX.sensor(ov, { title: 'Upper chest', color: '#F2553D', dx: -182, dy: -102, cardW: 136, cardH: 60, label: 'sEMG illustrative' });
-      var s1DeltSens = FX.sensor(ov, { title: 'Front delt', color: '#FFB224', dx: 52, dy: -84, cardW: 132, cardH: 60, label: 'sEMG illustrative' });
-      var s1AngBadge = FX.pin(ov, { text: 'Bench 30°', color: '#2F56E0', dx: 54, dy: -46, size: 20 });
-
-      var s2ClavLine = FX.line(ov, { color: '#F2553D', width: 4, dash: '6 5', dots: true, text: 'Clavicular line', size: 17, lx: 16, ly: -18 });
-      var s2SternLine = FX.line(ov, { color: '#F2553D', width: 4, dash: '6 5', dots: true, text: 'Sternocostal line', size: 17, lx: 16, ly: 20 });
-      var s2DeltPin = FX.pin(ov, { text: 'Anterior delt', color: '#E08A00', dx: -44, dy: -52, size: 18 });
-      var s2TriPin = FX.pin(ov, { text: 'Triceps', color: '#E08A00', dx: 44, dy: 26, size: 18 });
-      var s2SerrPin = FX.pin(ov, { text: 'Rib serratus', color: '#E08A00', dx: -44, dy: 44, size: 18 });
-
-      var s3ForeLine = FX.line(ov, { color: '#2F56E0', width: 3.5, dash: '5 5', dots: true, text: 'Forearm stack (illustrative)', size: 16, lx: -172, ly: 22 });
-      var s3BicPin = FX.pin(ov, { text: 'Biceps steadying', color: '#E08A00', dx: -168, dy: -36, size: 18 });
-
-      var s4ClavRay = FX.line(ov, { color: '#F2553D', width: 4.5, dots: true, text: 'Upper fibre pull', size: 17, lx: 10, ly: -12 });
-      var s4UpSens = FX.sensor(ov, { title: 'Upper chest', color: '#F2553D', dx: -182, dy: -102, cardW: 136, cardH: 60, label: 'illustrative' });
-      var s4DtSens = FX.sensor(ov, { title: 'Front delt', color: '#FFB224', dx: 52, dy: -84, cardW: 132, cardH: 60, label: 'illustrative' });
-      var s4AngleArc = FX.angle(ov, { color: '#2F56E0', radius: 46, size: 24 });
-
-      var s6BenchSens = FX.sensor(ov, { title: 'Bench chest', color: '#2F56E0', dx: 46, dy: -78, cardW: 136, cardH: 60, label: 'sEMG illustrative' });
-      var s6FlySens = FX.sensor(ov, { title: 'Fly chest', color: '#F2553D', dx: 46, dy: -78, cardW: 136, cardH: 60, label: 'sEMG illustrative' });
-      var s6BicSens = FX.sensor(ov, { title: 'Fly biceps', color: '#E08A00', dx: -170, dy: 28, cardW: 128, cardH: 58, label: 'stabiliser' });
-
-      var s7LeverLine = FX.line(ov, { color: '#F2553D', width: 5, dots: true, text: 'r⊥ lever arm (illustrative)', size: 17, lx: -135, ly: 20 });
-      var s8CleanLine = FX.line(ov, { color: '#0b7a50', width: 4.5, dots: true, text: 'Aligned head → heels', size: 16, lx: -40, ly: -22 });
-      var s8SagLine = FX.line(ov, { color: '#E08A00', width: 4.5, dots: true, text: 'Hips sag below line', size: 16, lx: -40, ly: -28 });
-
-      var s9ChSens = FX.sensor(ov, { title: 'Chest sEMG', color: '#F2553D', dx: 54, dy: 34, cardW: 132, cardH: 60, label: 'illustrative' });
-      var s9TrSens = FX.sensor(ov, { title: 'Triceps sEMG', color: '#2F56E0', dx: 64, dy: -98, cardW: 132, cardH: 60, label: 'illustrative' });
-
-      var pr = function (vec, viewIdx) { return stage.project(vec, viewIdx); };
-      function prepView(vw) {
-        if (!vw.camera) vw.camera = new THREE.PerspectiveCamera();
-        var c = vw.cam, r = vw.rect, e = c.el * D2R, a = c.az * D2R;
-        vw.camera.fov = c.fov; vw.camera.aspect = r[2] / Math.max(1, r[3]);
-        vw.camera.near = 10; vw.camera.far = 20000;
-        vw.camera.updateProjectionMatrix();
-        vw.camera.position.set(c.tx + c.dist * Math.sin(a) * Math.cos(e), c.ty + c.dist * Math.sin(e), c.tz + c.dist * Math.cos(a) * Math.cos(e));
-        vw.camera.up.set(0, 1, 0); vw.camera.lookAt(c.tx, c.ty, c.tz);
-        vw.camera.updateMatrixWorld(true);
+      function plain(col) { return new THREE.MeshLambertMaterial({ color: col }); }
+      function box(w, h, d, col) { return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plain(col)); }
+      function pref(p, o) { var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+      function lerp(a, b, s) { return a + (b - a) * s; }
+      function canvasTex(w, h, draw) {
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        draw(c.getContext('2d'), w, h);
+        var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
       }
-      [vFull, vSmith5, vBench6, vFly6, vClean8, vSag8].forEach(prepView);
 
-      // ------------------------------------------------------------------ Unified Seek-Safe Bind
-      T3.bind(tl, stage, m, D, function (v, t) {
-        // 1. Visibility & split viewport routing (no two z=0 benches visible together)
-        var inS1 = FX.show(rInc1.fig, t, [[0, T2]]);
-        var inS2 = FX.show(rCut2.fig, t, [[T2 - 0.02, T3s]]);
-        var splitDb = cue('s3_db', -0.15);
-        var inS3b = FX.show(scBar3.fig, t, [[T3s - 0.02, splitDb]]);
-        var inS3d = FX.show(scDb3.fig, t, [[splitDb, T4]]);
-        var inS4 = FX.show(rInc4.fig, t, [[T4 - 0.02, T5]]);
-        var inS5 = FX.show(rSmith5.fig, t, [[T5 - 0.02, T6]]);
-        var inS6 = t >= T6 && t < T7;
-        FX.show(scBench6.fig, t, [[T6 - 0.02, T7]]);
-        FX.show(rFly6.fig, t, [[T6 - 0.02, T7]]);
-        var inS7 = FX.show(rFly7.fig, t, [[T7 - 0.02, T8]]);
-        var inS8 = t >= T8 && t < T9;
-        FX.show(scPuClean8.fig, t, [[T8 - 0.02, T9]]);
-        FX.show(scPuSag8.fig, t, [[T8 - 0.02, T9]]);
-        var inS9 = FX.show(scPuMyth9.fig, t, [[T9 - 0.02, T10]]);
-        var inS11 = FX.show(rEnd11.fig, t, [[T11 - 0.02, D + 0.1]]);
-
-        stage.views.length = 0;
-        if (inS5) {
-          stage.views.push(vSmith5);
-        } else if (inS6) {
-          stage.views.push(vBench6, vFly6);
-        } else if (inS8) {
-          stage.views.push(vClean8, vSag8);
-        } else {
-          vFull.cam = stage.cam;
-          prepView(vFull);
-          stage.views.push(vFull);
+      var floorTex = canvasTex(512, 512, function (x, w, h) {
+        x.strokeStyle = 'rgba(130,165,255,0.16)'; x.lineWidth = 2;
+        for (var i = 0; i <= 10; i++) {
+          var q = i * w / 10;
+          x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+          x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
         }
-
-        // 2. Live pose evaluation for procedural ChestRigs (frame 0 already moving!)
-        var pOut = Object.assign({}, v);
-
-        if (inS1) {
-          var p1 = rInc1.pose(v['r1.ang'] || 0, repPhase(t, 0.0, 2.5));
-          Object.assign(pOut, p1);
-        }
-        if (inS2) {
-          var cyc2 = 0.5 - 0.5 * Math.cos((t - T2) * Math.PI * 2 / 3.8);
-          var p2 = rCut2.pose(cyc2);
-          // Preserve motion-track anatomy activation cues
-          p2['r2.cut.chest'] = v['r2.cut.chest'];
-          p2['r2.hi.pec'] = v['r2.hi.pec'];
-          p2['r2.act.pec'] = Math.max(0.55, v['r2.act.pec'] || 0.9);
-          p2['r2.act.delt-front'] = v['r2.act.delt-front'] || 0;
-          p2['r2.act.triceps'] = v['r2.act.triceps'] || 0;
-          p2['r2.act.serratus'] = v['r2.act.serratus'] || 0;
-          Object.assign(pOut, p2);
-        }
-        if (inS4) {
-          var p4 = rInc4.pose(v['r4.ang'] || 30, repPhase(t, T4 - 0.3, 2.6));
-          p4['r4.cut.chest'] = v['r4.cut.chest'];
-          p4['r4.hi.pec'] = v['r4.hi.pec'];
-          Object.assign(pOut, p4);
-        }
-        if (inS5) {
-          Object.assign(pOut, rSmith5.pose(44, repPhase(t, T5 - 0.25, 2.8)));
-        }
-        if (inS6) {
-          // Matched rep clock so Barbell Bench and Dumbbell Fly reach bottom stretch simultaneously at cue('s6_stretch')
-          var tSt = cue('s6_stretch');
-          var per6 = 3.2;
-          var flyPh = 0.5 + 0.5 * Math.cos((t - tSt) * Math.PI * 2 / per6); // equals 0 at t === tSt!
-          // Pause briefly in stretch right as voice says "stretched bottom"
-          if (t >= tSt - 0.35 && t <= cue('s6_biceps', -0.4)) flyPh = 0.04;
-          var p6f = rFly6.pose(flyPh);
-          Object.assign(pOut, p6f);
-        }
-        if (inS7) {
-          var tLev = cue('s7_lever');
-          var per7 = 3.8;
-          var fly7 = 0.5 + 0.5 * Math.cos((t - tLev) * Math.PI * 2 / per7);
-          if (t >= tLev - 0.5 && t <= tLev + 2.2) fly7 = 0.04;
-          Object.assign(pOut, rFly7.pose(fly7));
-        }
-        if (inS9) {
-          // Smoothly step hand placement from WIDE (+42px outside) -> shoulder-width at cue('s9_narrow')
-          var narT = cue('s9_narrow', -0.2);
-          var wideMix = t < narT ? 1 : Math.max(0, 1 - (t - narT) / 0.65);
-          wideMix = wideMix * wideMix * (3 - 2 * wideMix);
-          if (pOut['r9.hxL'] !== undefined) pOut['r9.hxL'] += 42 * wideMix;
-          if (pOut['r9.hxR'] !== undefined) pOut['r9.hxR'] -= 42 * wideMix;
-          if (pOut['r9.pxL'] !== undefined) pOut['r9.pxL'] += 0.25 * wideMix;
-          if (pOut['r9.pxR'] !== undefined) pOut['r9.pxR'] -= 0.25 * wideMix;
-          pOut['r9.act.pec'] = Math.max(pOut['r9.act.pec'] || 0.3, wideMix > 0.5 ? 0.45 : 0.92);
-          pOut['r9.act.triceps'] = Math.max(pOut['r9.act.triceps'] || 0.3, wideMix > 0.5 ? 0.38 : 0.88);
-        }
-        if (inS11) {
-          var p11 = rEnd11.pose(30, repPhase(t, T11 - 0.25, 2.7));
-          p11['r11.cut.chest'] = v['r11.cut.chest'];
-          p11['r11.hi.pec'] = v['r11.hi.pec'];
-          Object.assign(pOut, p11);
-        }
-
-        // Apply all rig updates & custom bench/bar transforms BEFORE stage.project
-        stage.figures.forEach(function (fg) { fg.apply(pOut); });
-        if (inS1) rInc1.sync(pOut);
-        if (inS4) rInc4.sync(pOut);
-        if (inS5) rSmith5.sync(pOut);
-        if (inS11) rEnd11.sync(pOut);
-
-        // 3. Synchronized SVG telemetry & geometric callout projections
-        // s1 overlay (visible immediately at Frame 0!)
-        var a1 = t < T2 - 0.2 ? (t < 0 ? 0 : Math.min(1, (T2 - 0.2 - t) / 0.25)) : 0;
-        if (a1 > 0) {
-          var ang1 = Math.round(v['r1.ang'] || 0);
-          var ch1 = rInc1.fig.world('chest'), sh1 = rInc1.fig.world('shL');
-          s1AngBadge.text('Bench ' + ang1 + '°');
-          s1AngBadge.set(pr(ch1), a1, -14, 42);
-          var steep1 = Math.max(0, Math.min(1, (ang1 - 30) / 30));
-          s1PecSens.set(pr(ch1), a1, t, 0.88 - 0.45 * steep1);
-          s1DeltSens.set(pr(sh1), a1, t, 0.38 + 0.58 * steep1);
-        } else {
-          s1PecSens.set({ x: 0, y: 0 }, 0, t, 0);
-          s1DeltSens.set({ x: 0, y: 0 }, 0, t, 0);
-          s1AngBadge.set({ x: 0, y: 0 }, 0);
-        }
-
-        // s2 cutaway guides & helper pins
-        if (inS2) {
-          var ch2 = rCut2.fig.world('chest'), hu2 = rCut2.fig.world('elL');
-          var clavPt = new THREE.Vector3(ch2.x + 28, ch2.y + 42, ch2.z + 18);
-          var sternPt = new THREE.Vector3(ch2.x + 8, ch2.y - 6, ch2.z + 18);
-          var humIns = new THREE.Vector3(ch2.x + 84, ch2.y + 18, ch2.z + 18);
-          s2ClavLine.set([pr(clavPt), pr(humIns)], win(t, cue('s2_clav', -0.2), T3s - 0.2));
-          s2SternLine.set([pr(sternPt), pr(humIns)], win(t, cue('s2_stern', -0.2), T3s - 0.2));
-          s2DeltPin.set(pr(rCut2.fig.world('shR')), win(t, cue('s2_helpers', -0.2), T3s - 0.2), -54, -46);
-          s2TriPin.set(pr(rCut2.fig.world('elR')), win(t, cue('s2_triceps', -0.2), T3s - 0.2), -56, 26);
-          s2SerrPin.set(pr(new THREE.Vector3(ch2.x - 42, ch2.y - 36, ch2.z + 16)), win(t, cue('s2_serratus', -0.2), T3s - 0.2), -52, 42);
-        } else {
-          s2ClavLine.set([], 0); s2SternLine.set([], 0);
-          s2DeltPin.set({ x: 0, y: 0 }, 0); s2TriPin.set({ x: 0, y: 0 }, 0); s2SerrPin.set({ x: 0, y: 0 }, 0);
-        }
-
-        // s3 near-side forearm vertical stack & dumbbell biceps stabiliser pin
-        var active3 = inS3b ? scBar3.fig : (inS3d ? scDb3.fig : null);
-        if (active3) {
-          var e3 = active3.world('elL'), h3 = active3.world('handL');
-          s3ForeLine.set([pr(e3), pr(h3)], win(t, cue('s3_studies', -0.2), T4 - 0.15));
-          s3BicPin.set(pr(e3.clone().lerp(active3.world('shL'), 0.45)), win(t, cue('s3_biceps', -0.3), T4 - 0.15), -168, -36);
-        } else {
-          s3ForeLine.set([], 0); s3BicPin.set({ x: 0, y: 0 }, 0);
-        }
-
-        // s4 30° line of pull + FX.angle + FX.sensor duel
-        if (inS4) {
-          var a4 = win(t, T4 + 0.1, T5 - 0.15);
-          var ch4 = rInc4.fig.world('chest'), sh4 = rInc4.fig.world('shL'), h4 = rInc4.fig.world('handL');
-          var ang4 = Math.round(v['r4.ang'] || 30);
-          var steep4 = Math.max(0, Math.min(1, (ang4 - 30) / 28));
-          s4ClavRay.set([pr(ch4), pr(h4)], win(t, cue('s4_align', -0.2), cue('s4_45', 0.2)));
-          s4UpSens.set(pr(ch4), a4, t, 0.92 - 0.50 * steep4);
-          s4DtSens.set(pr(sh4), a4, t, 0.40 + 0.58 * steep4);
-          var hip4 = rInc4.fig.world('hips');
-          var horiz4 = new THREE.Vector3(hip4.x - 120, hip4.y, hip4.z);
-          s4AngleArc.set(pr(hip4), pr(horiz4), pr(ch4), a4, ang4, '');
-        } else {
-          s4ClavRay.set([], 0); s4UpSens.set({ x: 0, y: 0 }, 0, t, 0);
-          s4DtSens.set({ x: 0, y: 0 }, 0, t, 0); s4AngleArc.set({ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, 0, 0);
-        }
-
-        // Wait: project view-indexed bones AFTER stage.render() creates view.camera!
-        // Render is done by T3.bind right after onFrame, OR wait: pre-update views once OR project in T3.bind:
-        // Notice stage.views[i].camera is initialized on first stage.render(); ensure view cameras exist on first call!
-        if (inS6 && vBench6.camera && vFly6.camera) {
-          var a6 = win(t, T6 + 0.2, T7 - 0.15);
-          var stretchWin = win(t, cue('s6_stretch', -0.4), T7 - 0.15);
-          var benchAmp = 0.85 - 0.15 * stretchWin;
-          var flyAmp = 0.44 + 0.41 * stretchWin;
-          s6BenchSens.set(pr(scBench6.fig.world('chest'), 0), a6, t, benchAmp);
-          s6FlySens.set(pr(rFly6.fig.world('chest'), 1), a6, t, flyAmp);
-          var bic6 = rFly6.fig.world('shR').clone().lerp(rFly6.fig.world('elR'), 0.45);
-          s6BicSens.set(pr(bic6, 1), win(t, cue('s6_biceps', -0.4), T7 - 0.15), t, 0.72);
-        } else {
-          s6BenchSens.set({ x: 0, y: 0 }, 0, t, 0);
-          s6FlySens.set({ x: 0, y: 0 }, 0, t, 0);
-          s6BicSens.set({ x: 0, y: 0 }, 0, t, 0);
-        }
-
-        // s7 horizontal lever arm r_perp (visible across stretched-fly growth proof through T8)
-        if (inS7) {
-          var sh7 = rFly7.fig.world('shL'), hd7 = rFly7.fig.world('handL');
-          var projSh7 = new THREE.Vector3(sh7.x, sh7.y, hd7.z); // horizontal segment perpendicular to gravity
-          s7LeverLine.set([pr(sh7), pr(projSh7)], win(t, cue('s7_equal', 0.2), T8 - 0.15));
-        } else {
-          s7LeverLine.set([], 0);
-        }
-
-        // s8 head-shoulder-hip-ankle alignment comparison
-        if (inS8 && vClean8.camera && vSag8.camera) {
-          var a8 = win(t, T8 + 0.3, T9 - 0.15);
-          var cPts = ['head', 'chest', 'hips', 'anR'].map(function (k) { return pr(scPuClean8.fig.world(k), 0); });
-          var sPts = ['head', 'chest', 'hips', 'anR'].map(function (k) { return pr(scPuSag8.fig.world(k), 1); });
-          s8CleanLine.set(cPts, a8);
-          s8SagLine.set(sPts, a8);
-        } else {
-          s8CleanLine.set([], 0); s8SagLine.set([], 0);
-        }
-
-        // s9 wide vs narrower push-up sensor pair (anchored anteriorly under chest & near-side triceps)
-        if (inS9) {
-          var narA = win(t, T9 + 0.1, T10 - 0.15);
-          var postN = t >= cue('s9_narrow', -0.1) ? 0.90 : 0.48;
-          s9ChSens.set(pr(scPuMyth9.fig.world('pec@L')), narA, t, postN);
-          s9TrSens.set(pr(scPuMyth9.fig.world('triceps@L')), narA, t, postN * 0.92);
-        } else {
-          s9ChSens.set({ x: 0, y: 0 }, 0, t, 0);
-          s9TrSens.set({ x: 0, y: 0 }, 0, t, 0);
-        }
+        x.globalCompositeOperation = 'destination-in';
+        var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+        rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.72)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = rg; x.fillRect(0, 0, w, h);
       });
+      var wall = new THREE.Mesh(new THREE.PlaneGeometry(16000, 5600), new THREE.MeshBasicMaterial({ color: 0x111726 }));
+      wall.rotation.y = Math.PI / 2; wall.position.set(-880, 2000, -2175); stage.world.add(wall);
+      var base = box(12, 40, 16000, 0x1E2842); base.position.set(-874, 20, -2175); stage.world.add(base);
+      var floorPlane = new THREE.Mesh(new THREE.PlaneGeometry(8000, 18000), new THREE.MeshBasicMaterial({ color: 0x0A0E17 }));
+      floorPlane.rotation.x = -Math.PI / 2; floorPlane.position.set(0, -1, -2175); stage.world.add(floorPlane);
+
+      var NUMCOL = [BLUE, CORAL, GOLD, EMERALD];
+      var blobs = [];
+      Z.forEach(function (z, i) {
+        var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+        fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+        var tex = canvasTex(512, 512, function (x, w, h) {
+          x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.26;
+          x.font = '800 440px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillText(String(i + 1), w / 2, h / 2 + 12);
+        });
+        var num = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+        num.rotation.y = Math.PI / 2; num.position.set(-862, 500, z); stage.world.add(num);
+        blobs.push(stage.blob(540, 340, 0, z, 0));
+      });
+
+      // ---- Station 1: Flat Press (kit dumbbell bench press — clean reach, zero G3 overextension!)
+      var st0 = T3.scene(stage, 'press', { figId: 'c0', gender: 'm', motion: m, z: Z[0], at: 0.0, reps: 55, period: 3.3 });
+
+      // ---- Station 2: 30° Incline Dumbbell Press
+      var f1 = stage.tibi({ gender: 'm', id: 'c1' }); f1.roles({ pec: 3, 'delt-front': 2, triceps: 2 });
+      var incG = new THREE.Group(); incG.position.set(0, 0, Z[1]);
+      var iRail = box(40, 18, 380, 0x3A4666); iRail.position.set(0, 9, 0); incG.add(iRail);
+      var iSeat = box(136, 22, 130, 0x262E44); iSeat.position.set(0, 186, 110); incG.add(iSeat);
+      var iBack = box(128, 22, 310, 0x262E44); iBack.position.set(0, 278, -68); iBack.rotation.x = 0.56; incG.add(iBack);
+      var iP1 = box(24, 186, 24, 0x3A4666); iP1.position.set(0, 93, 110); incG.add(iP1);
+      var iP2 = box(24, 240, 24, 0x3A4666); iP2.position.set(0, 120, -100); incG.add(iP2);
+      stage.world.add(incG); f1.props.push(incG);
+      f1.hold('L', EQ.dumbbell(0.95)); f1.hold('R', EQ.dumbbell(0.95));
+      function poseInc(s) {
+        return pref('c1.', {
+          x: 0, y: 215, z: Z[1] + 45, fxL: 62, fzL: Z[1] + 220, fxR: -62, fzR: Z[1] + 220, pitch: -54, lean: -6, neckF: 36,
+          shL: lerp(42, 124, s), shR: lerp(42, 124, s), plL: lerp(15, 78, s), plR: lerp(15, 78, s), elL: lerp(96, 12, s), elR: lerp(96, 12, s), prL: 80, prR: 80
+        });
+      }
+      m.base(poseInc(0));
+      T3.reps(m, 0.2, 3.2, 55, poseInc, { down: [0.08, 0.48], up: [0.56, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' });
+      T3.envelope(m, 'c1.', { pec: 1.0, 'delt-front': 0.8, triceps: 0.65 }, 0.2, 3.2, 40);
+
+      // ---- Station 3: Dumbbell Chest Fly (wide arc -> long-length stretch!)
+      var f2 = stage.tibi({ gender: 'm', id: 'c2' }); f2.roles({ pec: 3, 'delt-front': 2, biceps: 1 });
+      var fb = EQ.bench({ x: 0, z: Z[2], y: 185, w: 135, l: 490, yaw: 0 }); stage.world.add(fb); f2.props.push(fb);
+      f2.hold('L', EQ.dumbbell(0.8)); f2.hold('R', EQ.dumbbell(0.8));
+      function poseFly(s) {
+        return pref('c2.', {
+          x: 0, y: 215, z: Z[2] - 40, pitch: -90,
+          fxL: 58, fyL: 0, fzL: Z[2] + 240, fxR: -58, fyR: 0, fzR: Z[2] + 240,
+          shL: lerp(92, 92, s), shR: lerp(92, 92, s), plL: lerp(-12, 82, s), plR: lerp(-12, 82, s), elL: 24, elR: 24, prL: 0, prR: 0
+        });
+      }
+      m.base(poseFly(0));
+      T3.reps(m, 0.4, 3.3, 55, poseFly, { down: [0.08, 0.48], up: [0.56, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' });
+      T3.envelope(m, 'c2.', { pec: 1.0, 'delt-front': 0.55, biceps: 0.3 }, 0.4, 3.3, 40);
+
+      // ---- Station 4: Braced Push-Up
+      var st3 = T3.scene(stage, 'push-up', { figId: 'c3', gender: 'f', motion: m, z: Z[3], at: 0.3, reps: 55, period: 3.1 });
+
+      var figs = [st0.fig, f1, f2, st3.fig];
+      figs.forEach(function (fg, i) { if (blobs[i]) fg.props.push(blobs[i]); });
+
+      // Dynamic 3D camera across all 11 scenes
+      function camSt(k, o) {
+        var baseTy = [290, 340, 290, 210][k], baseDist = [2150, 2250, 2350, 2150][k];
+        return Object.assign({ az: 48, el: 18, dist: baseDist, tx: 0, ty: baseTy, tz: Z[k] + 150, fov: 26 }, o || {});
+      }
+      function glide(tzFrom, k, at, dur, o) {
+        var to = camSt(k, o);
+        FX.shot(m, at, dur * 0.5, { az: to.az + 10, el: to.el + 2, dist: to.dist + 800, tz: (tzFrom + to.tz) / 2 }, 'power2.in');
+        FX.shot(m, at + dur * 0.5, dur * 0.5, to, 'power2.out');
+      }
+      FX.camera(m, camSt(1, { az: 38, el: 16, dist: 2700, ty: 215 }));
+      FX.shot(m, 0.15, Math.max(0.8, C.s2 - 0.3), camSt(1, { az: 64, el: 22, dist: 2900, ty: 215 }), 'sine.inOut');
+      // s2 anatomy push-in on pec fan
+      FX.shot(m, C.s2, Math.max(1.0, C.s3 - C.s2 - 0.25), camSt(1, { az: 16, el: 22, dist: 2450, ty: 220, tz: Z[1] + 90 }), 'power2.inOut');
+      // s3 flat press
+      glide(Z[1] + 90, 0, C.s3 - 0.1, 0.9, { az: 42, el: 20 });
+      // s4-s5 30° incline
+      glide(Z[0] + 150, 1, C.s4 - 0.1, 0.9, { az: 64, el: 16 });
+      FX.shot(m, C.s5, Math.max(1.0, C.s6 - C.s5 - 0.2), camSt(1, { az: 28, el: 22, dist: 2250 }), 'sine.inOut');
+      // s6-s7 overhead dumbbell fly (shows wide lever arm!)
+      glide(Z[1] + 150, 2, C.s6 - 0.1, 0.95, { az: 26, el: 48, dist: 2750, ty: 200 });
+      FX.shot(m, C.s7, Math.max(1.0, C.s8 - C.s7 - 0.2), camSt(2, { az: 10, el: 58, dist: 2650, ty: 200 }), 'sine.inOut');
+      // s8-s9 push-up low side -> front 3/4
+      glide(Z[2] + 150, 3, C.s8 - 0.1, 0.95, { az: 84, el: 6, dist: 2050, ty: 190 });
+      FX.shot(m, C.s9, Math.max(1.0, C.s10 - C.s9 - 0.2), camSt(3, { az: 38, el: 14, dist: 1950, ty: 200 }), 'sine.inOut');
+      // s10-s11 sweeping wide corridor pullback + live orbit (zero freezes!)
+      FX.shot(m, C.s10 - 0.1, 2.3, { az: 68, el: 16, dist: 7200, tx: 0, ty: 410, tz: -2175, fov: 26 }, 'power2.inOut');
+      FX.shot(m, C.s10 + 2.2, Math.max(2.0, D - (C.s10 + 2.2)), { az: 48, el: 22, dist: 8300, tx: 0, ty: 440, tz: -2175, fov: 26 }, 'sine.inOut');
+
+      // ------------------------------------------------------------------ ZERO-BOX BARE TYPOGRAPHY OVERLAY (MGL-012)
+      var ov = FX.overlay(root, { width: W, height: H });
+      var ui = S.svg('g', {}, ov);
+      function text(parent, x, y, str, o) {
+        o = o || {};
+        var e = S.svg('text', {
+          x: x, y: y, 'text-anchor': o.anchor || 'start',
+          'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+          'font-weight': o.weight || 700, 'font-size': o.size || 24,
+          fill: o.fill || INK, 'letter-spacing': o.ls || 0
+        }, parent);
+        e.textContent = str; return e;
+      }
+      function inout(g, a, b, d) {
+        tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: d || 0.34, ease: 'power2.out', immediateRender: true }, a);
+        tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.22, ease: 'power2.in', immediateRender: false }, b);
+      }
+
+      var ITEMS = [
+        [C.s1, C.s2, 'Past 30° incline?', 'front shoulders spike', GOLD],
+        [C.s2, C.s3, '2-head fan', 'collarbone + breastbone', CORAL],
+        [C.s3, C.s4, 'Flat press', 'barbell ≈ dumbbell · 14 studies', BLUE],
+        [C.s4, C.s5, '30° incline', 'upper fibers line up', CORAL],
+        [C.s5, C.s6, '8-week study', '44° machine > flat upper chest', EMERALD],
+        [C.s6, C.s7, 'Press vs fly', 'stretched bottom matches', GOLD],
+        [C.s7, C.s8, '10-week growth', 'same inner · mid · outer', CORAL],
+        [C.s8, C.s9, 'Push-up', 'matched bench · brace straight', EMERALD],
+        [C.s9, C.s10, 'Hands narrower', 'stronger chest + arm sensors', BLUE],
+        [C.s10, C.s11, 'Hard sets / week', '1–3 days · close to failure', GOLD]
+      ];
+      ITEMS.forEach(function (it) {
+        var g = S.svg('g', { opacity: 0 }, ui);
+        text(g, 68, 124, it[2], { size: 50, weight: 800, fill: INK });
+        text(g, 70, 160, it[3], { font: "'Inter', sans-serif", size: 22, weight: 600, fill: it[4] });
+        inout(g, it[0], it[1] - 0.16, 0.3);
+      });
+
+      var endG = S.svg('g', { opacity: 0 }, ui);
+      text(endG, 640, 102, 'Flat. 30° incline. Fly. Push-up.', { anchor: 'middle', size: 42, weight: 800, fill: INK });
+      text(endG, 640, 138, 'Rodriguez-Ridao 2020 · Stastny 2017 · Chaves 2020', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 500, fill: INK2 });
+      G.logo(endG, { variant: 'wordmark', size: 26, x: 590, y: 572, ink: INK });
+      tl.fromTo(endG, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, C.s11);
+
+      var streaks = S.svg('g', { opacity: 0 }, ui), ST = [];
+      for (var sk = 0; sk < 14; sk++) {
+        var yy = 45 + sk * 46 + (sk % 3) * 8;
+        ST.push({ e: S.svg('rect', { x: 0, y: yy, width: 220 + (sk * 53) % 240, height: 2 + sk % 2, rx: 1, fill: 'rgba(255,98,72,0.38)' }, streaks), w: 220 + (sk * 53) % 240, sp: 1.2 + (sk % 5) * 0.35 });
+      }
+
+      // Glowing lever-arm vector on dumbbell fly (r_perp)
+      var leverLine = FX.line(ov, { color: GOLD, width: 5, dots: true, dotR: 6 });
+      var leverPin = FX.pin(ov, { bare: true, text: 'long lever arm', color: GOLD, ink: GOLD, dx: 24, dy: -28, size: 22 });
+
+      var pr = function (v) { return stage.project(v); };
+      T3.bind(tl, stage, m, D, function (v, t) {
+        var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+        figs.forEach(function (fg, k) { fg.setVisible(wide || Math.abs(tz - (Z[k] + 150)) < 1300); });
+        var inFly = t >= C.s6 && t < C.s8 - 0.15;
+        var pSh = pr(f2.world('shL')), pHand = pr(f2.world('handL'));
+        leverLine.set([pSh, pHand], inFly ? FX.win(t, C.s7 - 0.2, C.s8 - 0.15, 0.25, 0.25) : 0);
+        leverPin.set(pHand, inFly ? FX.win(t, C.s7, C.s8 - 0.2, 0.25, 0.25) : 0);
+        var vz = Math.abs(tz - m.at(Math.max(0, t - 0.05))['cam.tz']) / 0.05, sa = Math.max(0, Math.min(1, (vz - 750) / 2200));
+        streaks.setAttribute('opacity', (sa * 0.85).toFixed(2));
+        if (sa > 0) ST.forEach(function (s, i) { s.e.setAttribute('x', (((1280 + s.w) - ((t * 900 * s.sp + i * 97) % (1280 + s.w))) - s.w).toFixed(1)); });
+      });
+
+      S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
     });
   </script>
 </body>

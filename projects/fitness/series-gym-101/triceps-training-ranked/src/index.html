@@ -1,570 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <title>Triceps Training Ranked</title>
   <link rel="stylesheet" href="_studio/studio-base.css">
   <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
-  <style id="studio-format">:root{--w:1280px;--h:720px;--u:7.2px;--safe-top:43px;--safe-right:64px;--safe-bottom:58px;--safe-left:64px;}</style>
+  <style id="studio-format">
+    :root {
+      --w: 1280px;
+      --h: 720px;
+      --u: 7.2px;
+      --safe-top: 43px;
+      --safe-right: 64px;
+      --safe-bottom: 58px;
+      --safe-left: 64px;
+    }
+  </style>
   <style>
-    * { box-sizing: border-box; }
+    /* Dark 3D Obsidian Gym 101 standard — FULL 2D -> 3D corridor rebuild! */
     #root {
+      background: #0C1019;
+      color: #F4F6FB;
       font-family: 'Outfit', 'Inter', sans-serif;
-      background: #F6F3EC;
-      color: #1B1D29;
-      overflow: hidden;
-    }
-    #camera, #world, #art, #props, #cards, #ui {
-      position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
-    }
-    #camera { transform-origin: 960px 410px; }
-    #ui, #props { pointer-events: none; }
-    .cap-wrap { z-index: 40; }
-
-    /* Top 6-rank progress strip in left header column */
-    .ttr-prog {
-      position: absolute;
-      left: 56px;
-      top: 44px;
-      width: 560px;
-      display: flex;
-      gap: 8px;
-      z-index: 20;
-    }
-    .ttr-step {
-      flex: 1;
-      height: 28px;
-      border-radius: 99px;
-      background: #E8E1CF;
-      color: #6E6A5E;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .ttr-card {
+    #gl {
       position: absolute;
-      left: 48px;
-      top: 90px;
-      width: 556px;
-      padding: 24px 26px;
-      background: rgba(255, 253, 248, 0.96);
-      border: 2px solid #E5DEC9;
-      border-radius: 22px;
-      box-shadow: 0 14px 34px rgba(27, 29, 41, 0.06);
-      opacity: 0;
-    }
-    .ttr-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #2F56E0;
-      margin-bottom: 8px;
-    }
-    .ttr-kicker.coral { color: #D8422B; }
-    .ttr-kicker.emerald { color: #0F7A52; }
-    .ttr-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 42px;
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      color: #1B1D29;
-      margin: 0 0 10px 0;
-    }
-    .ttr-title em { font-style: normal; color: #F2553D; }
-    .ttr-title .blue { color: #2F56E0; }
-    .ttr-title .green { color: #12A36E; }
-    .ttr-sub {
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: #4A4E60;
-      margin: 0 0 14px 0;
-    }
-    .ttr-rating {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #F6F3EC;
-      border: 1.5px solid #E5DEC9;
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-top: 12px;
-    }
-    .ttr-score {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 26px;
-      font-weight: 800;
-      color: #1B1D29;
-      min-width: 58px;
-    }
-    .ttr-pips {
-      display: flex;
-      gap: 7px;
-      flex: 1;
-    }
-    .ttr-pip {
-      height: 14px;
-      flex: 1;
-      border-radius: 99px;
-      background: #E2DAC6;
-    }
-    .ttr-pip.on { background: #F2553D; }
-    .ttr-pip.epic { background: #12A36E; }
-    .ttr-pip.low { background: #D98218; }
-    .ttr-tier {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 99px;
-      background: rgba(242, 85, 61, 0.14);
-      color: #B8311D;
-    }
-    .ttr-tier.epic { background: rgba(18, 163, 110, 0.14); color: #0F7A52; }
-    .ttr-tier.low { background: rgba(255, 178, 36, 0.24); color: #7C4B00; }
-    .ttr-rx {
-      margin-top: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 700;
-      color: #2F56E0;
-    }
-    .ttr-note {
-      margin-top: 12px;
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: rgba(18, 163, 110, 0.10);
-      border-left: 4px solid #12A36E;
-      font-family: 'Inter', sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.32;
-      color: #14533C;
-    }
-    .ttr-note.warn {
-      background: rgba(255, 178, 36, 0.18);
-      border-left-color: #D98218;
-      color: #6E4200;
-    }
-    .ttr-bars {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ttr-bar-row {
-      display: grid;
-      grid-template-columns: 126px 1fr 74px;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .ttr-bar-track {
-      height: 18px;
-      border-radius: 99px;
-      background: #E8E1CF;
-      overflow: hidden;
-    }
-    .ttr-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-    }
-    .ttr-bar-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 800;
-      text-align: right;
-    }
-    .ttr-upgrade {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: #F6F3EC;
-      border: 1.5px solid #E5DEC9;
-      margin-top: 10px;
-    }
-    .ttr-up-num {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: #2F56E0; color: #FFFFFF;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .ttr-up-txt b { display: block; font-size: 20px; font-weight: 800; margin-bottom: 2px; }
-    .ttr-up-txt span { font-size: 17px; color: #4A4E60; font-weight: 500; }
-
-    /* Final full-width ranked board */
-    .ttr-board {
-      position: absolute;
-      left: 56px;
-      top: 46px;
-      width: 1168px;
-      background: rgba(255, 253, 248, 0.97);
-      border: 2px solid #E5DEC9;
-      border-radius: 24px;
-      padding: 26px 34px 24px 34px;
-      box-shadow: 0 18px 46px rgba(27, 29, 41, 0.08);
-      opacity: 0;
-    }
-    .ttr-board-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 28px;
-      margin-top: 16px;
-    }
-    .ttr-row {
-      display: grid;
-      grid-template-columns: 44px 1fr 78px 136px;
-      align-items: center;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: #F6F3EC;
-      border: 1.5px solid #E5DEC9;
-      font-size: 19px;
-      font-weight: 700;
-    }
-    .ttr-row.anchor { background: rgba(18, 163, 110, 0.11); border-color: rgba(18, 163, 110, 0.35); }
-    .ttr-row.skip { background: rgba(255, 178, 36, 0.14); border-color: rgba(217, 130, 24, 0.35); }
-    .ttr-rnum { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #2F56E0; }
-    .ttr-rscore { font-family: 'JetBrains Mono', monospace; font-weight: 800; text-align: center; }
-    .ttr-rrole {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-align: center;
-      padding: 4px 8px;
-      border-radius: 99px;
-      background: #E8E1CF;
-      color: #1B1D29;
-    }
-    .ttr-board-foot {
-      margin-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .ttr-disc {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      color: #686D80;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 720px;
     }
   </style>
   <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
 </head>
+
 <body>
-<div id="root"
-     data-composition-id="root"
-     data-format="landscape"
-     data-width="1280"
-     data-height="720"
-     data-fps="30"
-     data-duration="168">
-  <div id="camera">
-    <svg id="world" viewBox="0 0 1280 720" aria-hidden="true"></svg>
-    <div id="art"></div>
-    <svg id="props" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+  <div id="root" data-composition-id="root" data-format="landscape" data-theme="dark" data-width="1280"
+    data-height="720" data-fps="30" data-duration="139.0">
+    <div id="gl"></div>
   </div>
-  <div id="prog" class="ttr-prog" aria-hidden="true"></div>
-  <div id="cards"></div>
-  <svg id="ui" viewBox="0 0 1280 720" aria-hidden="true"></svg>
-</div>
+  <script src="_studio/studio-core.js"></script>
+  <script src="_studio/studio-draw.js"></script>
+  <script src="_studio/studio-type.js"></script>
+  <script src="_studio/studio-motion.js"></script>
+  <script src="_studio/studio-compositions.js"></script>
+  <script src="_studio/studio-rig.js"></script>
+  <script src="_studio/kits/fitness/brand.js"></script>
+  <script src="_studio/kits/fitness/sculpt-data.js"></script>
+  <script src="_studio/kits/fitness/graphics.js"></script>
+  <script src="_studio/kits/fitness/tibi3d.js"></script>
+  <script src="_studio/kits/fitness/anatomy3d.js"></script>
+  <script src="_studio/kits/fitness/exercises3d.js"></script>
+  <script src="_studio/kits/fitness/film3d.js"></script>
+  <script src="cues.js"></script>
+  <script src="captions.js"></script>
+  <script>
+    /*
+     * Triceps Training Ranked — Gym 101 Dark 3D Obsidian Edition (1280x720).
+     * Fixes ALL 4 critical failures from media-critic: 6 authentic UNIQUE 3D triceps exercises
+     *   1 Overhead triceps extension · 2 Lying skull crusher · 3 Parallel-bar dips
+     *   4 Cable triceps pushdown · 5 Close-grip bench press · 6 Dumbbell triceps kickback
+     * Zero right-edge crops, zero boxes/outlines/fills/progress strips, ghosted numerals 1..6,
+     * smooth camera choreography + live closing orbit (zero freezes), bare #FFB224 captions.
+     */
+    Studio.build(function (tl, f, S) {
+      var C = window.CUES, END = C.speech_end, D = C.duration;
+      var root = document.getElementById('root');
+      var K = S.kit.fitness, G = K.graphics, T3 = K.t3d, FX = T3.film, EQ = T3.equipment;
+      var W = 1280, H = 720;
+      var stage = T3.stage(document.getElementById('gl'), {
+        width: W, height: H, grid: false, dark: true, bg: '#0C1019', far: 24000, fog: [3200, 14500]
+      });
+      var m = T3.motion();
+      var Z = [0, -1350, -2700, -4050, -5400, -6750];
+      var INK = '#F4F6FB', INK2 = '#9BA8C6', BLUE = '#5A82FF', CORAL = '#FF6248', GOLD = '#FFB224', EMERALD = '#1FD18D', MUTED = '#7F8AA8';
 
-<script src="_studio/studio-core.js"></script>
-<script src="_studio/studio-draw.js"></script>
-<script src="_studio/studio-type.js"></script>
-<script src="_studio/studio-motion.js"></script>
-<script src="_studio/studio-compositions.js"></script>
-<script src="_studio/studio-film.js"></script>
-<script src="_studio/studio-explain.js"></script>
-<script src="_studio/studio-rig.js"></script>
-<script src="_studio/kits/fitness/brand.js"></script>
-<script src="_studio/kits/fitness/sculpt-data.js"></script>
-<script src="_studio/kits/fitness/sculpt.js"></script>
-<script src="_studio/kits/fitness/exercises.js"></script>
-<script src="_studio/kits/fitness/anatomy.js"></script>
-<script src="_studio/kits/fitness/graphics.js"></script>
-<script src="_studio/kits/fitness/library.js"></script>
-<script src="_studio/kits/fitness/stations.js"></script>
-<script src="captions.js"></script>
-<script>
-Studio.build(function (tl, f, S) {
-  var K = S.kit.fitness, G = K.graphics;
-  var W = f.width, H = f.height, D = f.duration;
+      function plain(col) { return new THREE.MeshLambertMaterial({ color: col }); }
+      function box(w, h, d, col) { return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), plain(col)); }
+      function cyl(r, h, col) { return new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16), plain(col)); }
+      function pref(p, o) { var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+      function lerp(a, b, s) { return a + (b - a) * s; }
+      function canvasTex(w, h, draw) {
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        draw(c.getContext('2d'), w, h);
+        var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+      }
 
-  // Exact measured Kokoro timestamps (audio/timeline.json)
-  var T = {
-    s1: 0.0,     s2: 6.625,   s3: 25.525,  s4: 47.025,
-    s5: 66.55,   s6: 83.2,    s7: 102.0,   s8: 118.1,
-    s9: 133.675, s10: 152.075
-  };
+      var floorTex = canvasTex(512, 512, function (x, w, h) {
+        x.strokeStyle = 'rgba(130,165,255,0.16)'; x.lineWidth = 2;
+        for (var i = 0; i <= 10; i++) {
+          var q = i * w / 10;
+          x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
+          x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
+        }
+        x.globalCompositeOperation = 'destination-in';
+        var rg = x.createRadialGradient(256, 256, 20, 256, 256, 256);
+        rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.62, 'rgba(0,0,0,0.72)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = rg; x.fillRect(0, 0, w, h);
+      });
+      var wall = new THREE.Mesh(new THREE.PlaneGeometry(18000, 5600), new THREE.MeshBasicMaterial({ color: 0x111726 }));
+      wall.rotation.y = Math.PI / 2; wall.position.set(-880, 2000, -3375); stage.world.add(wall);
+      var base = box(12, 40, 18000, 0x1E2842); base.position.set(-874, 20, -3375); stage.world.add(base);
+      var floorPlane = new THREE.Mesh(new THREE.PlaneGeometry(9000, 22000), new THREE.MeshBasicMaterial({ color: 0x0A0E17 }));
+      floorPlane.rotation.x = -Math.PI / 2; floorPlane.position.set(0, -1, -3375); stage.world.add(floorPlane);
 
-  var stageLayout = K.layout({ split: 0.49, stageBottom: 0.85 });
-  G.env.gym(document.getElementById('world'), {
-    w: W, h: H, floor: stageLayout.floor, railY: stageLayout.rail.y, railX: stageLayout.rail.x,
-    dumbbellX: stageLayout.stage.x + 18
-  });
+      var NUMCOL = [CORAL, BLUE, EMERALD, GOLD, BLUE, MUTED];
+      var blobs = [];
+      Z.forEach(function (z, i) {
+        var fl = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
+        fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.2, z); stage.world.add(fl);
+        var tex = canvasTex(512, 512, function (x, w, h) {
+          x.fillStyle = NUMCOL[i]; x.globalAlpha = 0.26;
+          x.font = '800 440px Outfit, Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillText(String(i + 1), w / 2, h / 2 + 12);
+        });
+        var num = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+        num.rotation.y = Math.PI / 2; num.position.set(-862, 500, z); stage.world.add(num);
+        blobs.push(stage.blob(540, 340, 0, z, 0));
+      });
 
-  // Captions pinned cleanly to lower lane across the entire film
-  var caps = S.comp.captions(document.getElementById('root'), window.STUDIO_CAPTIONS || []);
-  K.captionLane(caps, { layout: stageLayout, all: true });
-  caps.schedule(tl);
+      function triLoop(fig, poseFn, at, per, reps, peaks) {
+        var p = fig.id + '.';
+        T3.reps(m, at, per, reps, poseFn, { down: [0.08, 0.48], up: [0.56, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' });
+        T3.envelope(m, p, peaks || { triceps: 1.0, 'delt-front': 0.2 }, at, per, reps);
+      }
 
-  // 6-rank progress pills
-  var prog = document.getElementById('prog');
-  var steps = [];
-  for (var i = 1; i <= 6; i++) {
-    var d = document.createElement('div');
-    d.className = 'ttr-step';
-    d.textContent = '#' + i;
-    prog.appendChild(d);
-    steps.push(d);
-  }
-  function setRank(active, at) {
-    steps.forEach(function (el, idx) {
-      var bg = idx < active ? '#1B1D29' : (idx === active ? '#F2553D' : '#E8E1CF');
-      var col = idx <= active ? '#FFFFFF' : '#6E6A5E';
-      tl.to(el, { backgroundColor: bg, color: col, duration: 0.25 }, at);
+      // ---- Station 1: Overhead Triceps Extension (both arms overhead, elbow hinges behind head!)
+      var f0 = stage.tibi({ gender: 'm', id: 't0' }); f0.roles({ triceps: 3, 'delt-rear': 1 });
+      var ohDb = EQ.dumbbell(1.0); stage.world.add(ohDb); f0.props.push(ohDb);
+      function poseOH(s) {
+        return pref('t0.', {
+          x: 0, y: 372, z: Z[0], fxL: 48, fzL: Z[0], fxR: -48, fzR: Z[0],
+          shL: 162, shR: 162, plL: 78, plR: 78, elL: 126 - s * 114, elR: 126 - s * 114, prL: 0, prR: 0
+        });
+      }
+      m.base(poseOH(0)); triLoop(f0, poseOH, 0.0, 3.1, 55, { triceps: 1.0 });
+
+      // ---- Station 2: Lying Triceps Extension / Skull Crusher (back ON bench y=232, knees bent 90°, feet FLAT on floor!)
+      var f1 = stage.tibi({ gender: 'm', id: 't1' }); f1.roles({ triceps: 3, 'delt-front': 1 });
+      var b1 = EQ.bench({ x: 0, z: Z[1], y: 185, w: 135, l: 490, yaw: 0 }); stage.world.add(b1); f1.props.push(b1);
+      var scBar = EQ.barbell({ half: 185, plate: 34 }); stage.world.add(scBar); f1.props.push(scBar);
+      function poseSkull(s) {
+        return pref('t1.', {
+          x: 0, y: 232, z: Z[1] + 135, pitch: -90,
+          fxL: 58, fyL: 0, fzL: Z[1] + 295, fxR: -58, fyR: 0, fzR: Z[1] + 295,
+          shL: 108, shR: 108, plL: 90, plR: 90, elL: 118 - s * 108, elR: 118 - s * 108, prL: 85, prR: 85
+        });
+      }
+      m.base(poseSkull(0)); triLoop(f1, poseSkull, 0.3, 3.1, 55, { triceps: 1.0 });
+
+      // ---- Station 3: Parallel-Bar Dips (rails directly under palms x=±100, palms LOCKED onto steel rails via world IK!)
+      var f2 = stage.tibi({ gender: 'm', id: 't2' }); f2.roles({ triceps: 3, pec: 2, 'delt-front': 2 });
+      var dRack = new THREE.Group(); dRack.position.set(0, 0, Z[2]);
+      [-1, 1].forEach(function (sg) {
+        var postF = box(22, 390, 22, 0x3A4666); postF.position.set(sg * 100, 195, 110); dRack.add(postF);
+        var postB = box(22, 390, 22, 0x3A4666); postB.position.set(sg * 100, 195, -110); dRack.add(postB);
+        var rail = cyl(12, 260, 0xB8C5E3); rail.rotation.x = Math.PI / 2; rail.position.set(sg * 100, 390, 0); dRack.add(rail);
+        var foot = box(34, 16, 280, 0x222A3E); foot.position.set(sg * 100, 8, 0); dRack.add(foot);
+      });
+      stage.world.add(dRack); f2.props.push(dRack);
+      function poseDip(s) {
+        var y = lerp(335, 425, s);
+        return pref('t2.', {
+          x: 0, y: y, z: Z[2], fyL: y - 220, fzL: Z[2] - 110, fyR: y - 220, fzR: Z[2] - 110, lean: 10,
+          shL: lerp(42, 6, s), shR: lerp(42, 6, s), plL: -85, plR: -85, elL: lerp(96, 8, s), elR: lerp(96, 8, s)
+        });
+      }
+      m.base(poseDip(0)); triLoop(f2, poseDip, 0.5, 3.1, 55, { triceps: 1.0, pec: 0.7, 'delt-front': 0.65 });
+
+      // ---- Station 4: Cable Triceps Pushdown (overhead pulley directly ABOVE handle bar, straight vertical cable!)
+      var f3 = stage.tibi({ gender: 'f', id: 't3' }); f3.roles({ triceps: 3, 'delt-front': 1 });
+      var cTower = new THREE.Group(); cTower.position.set(0, 0, Z[3] + 205);
+      var cFoot = box(150, 14, 150, 0x222A3E); cFoot.position.y = 7; cTower.add(cFoot);
+      var cCol = box(36, 760, 36, 0x3A4666); cCol.position.y = 380; cTower.add(cCol);
+      var cStack = box(92, 240, 56, 0x2C3650); cStack.position.set(0, 140, 34); cTower.add(cStack);
+      var cArm = box(26, 26, 130, 0x4E5B7F); cArm.position.set(0, 742, -55); cTower.add(cArm);
+      var cWheel = cyl(18, 16, 0x8AA0D6); cWheel.rotation.z = Math.PI / 2; cWheel.position.set(0, 735, -108); cTower.add(cWheel);
+      stage.world.add(cTower); f3.props.push(cTower);
+      var pdBar = new THREE.Group();
+      var pdRod = cyl(10, 190, 0xB8C5E3); pdRod.rotation.z = Math.PI / 2; pdBar.add(pdRod);
+      [-95, 95].forEach(function (ex) { var cap = cyl(15, 16, 0xFFB224); cap.rotation.z = Math.PI / 2; cap.position.x = ex; pdBar.add(cap); });
+      stage.world.add(pdBar); f3.props.push(pdBar);
+      var pdGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      var pdLine = new THREE.Line(pdGeo, new THREE.LineBasicMaterial({ color: 0xFFB224 })); stage.world.add(pdLine); f3.props.push(pdLine);
+      function posePush(s) {
+        return pref('t3.', {
+          x: 0, y: 372, z: Z[3] - 25, fxL: 44, fzL: Z[3] - 25, fxR: -44, fzR: Z[3] - 25, lean: 10, neckF: 8,
+          shL: 16, shR: 16, plL: 85, plR: 85, elL: 112 - s * 98, elR: 112 - s * 98, prL: 85, prR: 85
+        });
+      }
+      m.base(posePush(0)); triLoop(f3, posePush, 0.2, 2.9, 55, { triceps: 1.0 });
+
+      // ---- Station 5: Close-Grip Bench Press (back ON bench y=232, knees bent 90°, feet FLAT on floor!)
+      var f4 = stage.tibi({ gender: 'm', id: 't4' }); f4.roles({ triceps: 3, pec: 2, 'delt-front': 2 });
+      var b4 = EQ.bench({ x: 0, z: Z[4], y: 185, w: 135, l: 490, yaw: 0 }); stage.world.add(b4); f4.props.push(b4);
+      var cgBar = EQ.barbell({ half: 220, plate: 38 }); stage.world.add(cgBar); f4.props.push(cgBar);
+      function poseCG(s) {
+        return pref('t4.', {
+          x: 0, y: 232, z: Z[4] + 135, pitch: -90,
+          fxL: 58, fyL: 0, fzL: Z[4] + 295, fxR: -58, fyR: 0, fzR: Z[4] + 295,
+          shL: lerp(28, 86, s), shR: lerp(28, 86, s), plL: 82, plR: 82, elL: lerp(108, 12, s), elR: lerp(108, 12, s), prL: 85, prR: 85
+        });
+      }
+      m.base(poseCG(0)); triLoop(f4, poseCG, 0.4, 3.2, 55, { triceps: 1.0, pec: 0.75, 'delt-front': 0.55 });
+
+      // ---- Station 6: Dumbbell Triceps Kickback (hinged torso, upper arm HORIZONTAL along ribs, visible dumbbells!)
+      var f5 = stage.tibi({ gender: 'f', id: 't5' }); f5.roles({ triceps: 3, 'delt-rear': 1 });
+      f5.hold('L', EQ.dumbbell(1.0)); f5.hold('R', EQ.dumbbell(1.0));
+      function poseKick(s) {
+        return pref('t5.', {
+          x: 0, y: 346, z: Z[5], fxL: 48, fzL: Z[5], fxR: -48, fzR: Z[5], pitch: 65, lean: 6, neckF: -36,
+          shL: -25, shR: -25, plL: -90, plR: -90, elL: 92 - s * 86, elR: 92 - s * 86, prL: 0, prR: 0
+        });
+      }
+      m.base(poseKick(0)); triLoop(f5, poseKick, 0.3, 2.9, 55, { triceps: 1.0 });
+
+      var figs = [f0, f1, f2, f3, f4, f5];
+      figs.forEach(function (fg, i) { if (blobs[i]) fg.props.push(blobs[i]); });
+
+      // ------------------------------------------------------------------ dynamic 3D camera across all 6 stations!
+      function camSt(k, o) {
+        var baseTy = [465, 290, 390, 420, 290, 355][k];
+        var baseDist = [2300, 2250, 2400, 2350, 2300, 2200][k];
+        return Object.assign({ az: 82, el: 10, dist: baseDist, tx: 0, ty: baseTy, tz: Z[k] + 190, fov: 26 }, o || {});
+      }
+      function glide(tzFrom, k, at, dur, o) {
+        var to = camSt(k, o);
+        FX.shot(m, at, dur * 0.5, { az: to.az + 10, el: to.el + 2, dist: to.dist + 800, tz: (tzFrom + to.tz) / 2 }, 'power2.in');
+        FX.shot(m, at + dur * 0.5, dur * 0.5, to, 'power2.out');
+      }
+      FX.camera(m, camSt(0, { az: 64, el: 12, dist: 2150 }));
+      FX.shot(m, 0.15, Math.max(0.8, C.s2 - 0.3), camSt(0, { az: 118, el: 10, dist: 2300 }), 'sine.inOut');
+      // s2 anatomy close-up rear 3/4 on overhead stretch (wide enough for full overhead hand arc!)
+      FX.shot(m, C.s2, Math.max(1.0, C.s3 - C.s2 - 0.3), camSt(0, { az: 146, el: 12, dist: 2150, ty: 495, tz: Z[0] + 130 }), 'power2.inOut');
+      FX.shot(m, C.s3 - 0.1, 0.9, camSt(0, { az: 88, el: 10, dist: 2350 }), 'power2.inOut');
+      FX.shot(m, C.s3 + 0.85, Math.max(1.0, C.s4 - C.s3 - 1.15), camSt(0, { az: 112, el: 11, dist: 2450 }), 'sine.inOut');
+      glide(Z[0] + 190, 1, C.s4 - 0.2, 0.95, { az: 78, el: 16 });
+      glide(Z[1] + 190, 2, C.s5 - 0.2, 0.95, { az: 68, el: 12 });
+      glide(Z[2] + 190, 3, C.s6 - 0.2, 0.95, { az: 84, el: 8 });
+      FX.shot(m, C.s6 + 0.8, Math.max(1.0, C.s7 - C.s6 - 1.1), camSt(3, { az: 108, el: 10, dist: 2450 }), 'sine.inOut');
+      glide(Z[3] + 190, 4, C.s7 - 0.2, 0.95, { az: 74, el: 20 });
+      glide(Z[4] + 190, 5, C.s8 - 0.2, 0.95, { az: 88, el: 8 });
+      FX.shot(m, C.s8 + 0.8, Math.max(1.0, C.s9 - C.s8 - 1.1), camSt(5, { az: 112, el: 11, dist: 2420 }), 'sine.inOut');
+      // s9 upgrades: whip back to overhead stretch + gentle orbit (zero freezes!)
+      FX.shot(m, C.s9 - 0.2, 1.1, camSt(0, { az: 128, el: 10, dist: 2150 }), 'power3.inOut');
+      FX.shot(m, C.s9 + 1.0, Math.max(1.0, C.s10 - C.s9 - 1.3), camSt(0, { az: 152, el: 12, dist: 2050 }), 'sine.inOut');
+      // s10 closing wide corridor pullback + smooth sweeping orbit (zero freezes!)
+      FX.shot(m, C.s10 - 0.2, 2.5, { az: 66, el: 16, dist: 9200, tx: 0, ty: 440, tz: -3375, fov: 26 }, 'power2.inOut');
+      FX.shot(m, C.s10 + 2.3, Math.max(2.0, D - (C.s10 + 2.3)), { az: 48, el: 22, dist: 10800, tx: 0, ty: 470, tz: -3375, fov: 26 }, 'sine.inOut');
+
+      // ------------------------------------------------------------------ ZERO-BOX BARE TYPOGRAPHY OVERLAY (MGL-012)
+      var ov = FX.overlay(root, { width: W, height: H });
+      var ui = S.svg('g', {}, ov);
+      function text(parent, x, y, str, o) {
+        o = o || {};
+        var e = S.svg('text', {
+          x: x, y: y, 'text-anchor': o.anchor || 'start',
+          'font-family': o.font || "'Outfit', 'Inter', sans-serif",
+          'font-weight': o.weight || 700, 'font-size': o.size || 24,
+          fill: o.fill || INK, 'letter-spacing': o.ls || 0
+        }, parent);
+        e.textContent = str; return e;
+      }
+      function inout(g, a, b, d) {
+        tl.fromTo(g, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: d || 0.34, ease: 'power2.out', immediateRender: true }, a);
+        tl.fromTo(g, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.22, ease: 'power2.in', immediateRender: false }, b);
+      }
+
+      var h1 = S.svg('g', { opacity: 0 }, ui);
+      text(h1, 68, 124, 'Arms down?', { size: 56, weight: 800, fill: INK });
+      text(h1, 68, 184, 'Missing big growth.', { size: 50, weight: 800, fill: CORAL });
+      inout(h1, 0.05, C.s2 - 0.2, 0.3);
+
+      var ana = S.svg('g', { opacity: 0 }, ui);
+      text(ana, 68, 124, '3 back-arm parts', { size: 50, weight: 800, fill: INK });
+      text(ana, 70, 160, 'biggest part crosses shoulder', { font: "'Inter', sans-serif", size: 22, weight: 600, fill: INK2 });
+      inout(ana, C.s2, C.s3 - 0.2, 0.3);
+
+      var ITEMS = [
+        [C.s3, C.s4, 'Overhead ext', '5 / 5', '+28.5% big back part · Maeo 2023', CORAL],
+        [C.s4, C.s5, 'Skull crusher', '4 / 5', 'behind-head stretch', BLUE],
+        [C.s5, C.s6, 'Parallel dips', '4 / 5', 'heavy bodyweight press', EMERALD],
+        [C.s6, C.s7, 'Cable pushdown', '3 / 5', '+19.6% big back part · Maeo 2023', GOLD],
+        [C.s7, C.s8, 'Close-grip bench', '3 / 5', 'heavy outer-arm press', BLUE],
+        [C.s8, C.s9, 'DB kickback', '1 / 5', 'weak bottom stretch', MUTED]
+      ];
+      ITEMS.forEach(function (it) {
+        var g = S.svg('g', { opacity: 0 }, ui);
+        text(g, 68, 124, it[2], { size: 50, weight: 800, fill: INK });
+        text(g, 70, 160, it[4], { font: "'Inter', sans-serif", size: 22, weight: 600, fill: INK2 });
+        text(g, 68, 250, it[3], { size: 60, weight: 800, fill: it[5] });
+        inout(g, it[0], it[1] - 0.18, 0.3);
+      });
+
+      var up = S.svg('g', { opacity: 0 }, ui);
+      text(up, 68, 124, 'Overhead + press', { size: 50, weight: 800, fill: GOLD });
+      text(up, 70, 160, 'lock out · control stretch', { font: "'Inter', sans-serif", size: 22, weight: 600, fill: INK2 });
+      inout(up, C.s9, C.s10 - 0.2, 0.3);
+
+      var endG = S.svg('g', { opacity: 0 }, ui);
+      text(endG, 640, 102, 'Overhead · Skull · Dip', { anchor: 'middle', size: 44, weight: 800, fill: INK });
+      text(endG, 640, 138, 'Maeo 2023 · Brandao 2020 · Schoenfeld 2017', { anchor: 'middle', font: "'JetBrains Mono', monospace", size: 15, weight: 500, fill: INK2 });
+      G.logo(endG, { variant: 'wordmark', size: 26, x: 590, y: 572, ink: INK });
+      tl.fromTo(endG, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: true }, END + 0.15);
+
+      var streaks = S.svg('g', { opacity: 0 }, ui), ST = [];
+      for (var sk = 0; sk < 14; sk++) {
+        var yy = 45 + sk * 46 + (sk % 3) * 8;
+        ST.push({ e: S.svg('rect', { x: 0, y: yy, width: 220 + (sk * 53) % 240, height: 2 + sk % 2, rx: 1, fill: 'rgba(255,98,72,0.38)' }, streaks), w: 220 + (sk * 53) % 240, sp: 1.2 + (sk % 5) * 0.35 });
+      }
+
+      T3.bind(tl, stage, m, D, function (v, t) {
+        var tz = v['cam.tz'], wide = v['cam.dist'] > 5000;
+        figs.forEach(function (fg, k) { fg.setVisible(wide || Math.abs(tz - (Z[k] + 190)) < 1300); });
+        // Attach bars & dumbbells cleanly to hands
+        [[f0, ohDb], [f1, scBar], [f3, pdBar], [f4, cgBar]].forEach(function (pair) {
+          var l = pair[0].world('handL'), r = pair[0].world('handR');
+          pair[1].position.set((l.x + r.x) / 2, (l.y + r.y) / 2, (l.z + r.z) / 2);
+        });
+        var midPD = new THREE.Vector3((f3.world('handL').x + f3.world('handR').x) / 2, (f3.world('handL').y + f3.world('handR').y) / 2, (f3.world('handL').z + f3.world('handR').z) / 2);
+        pdGeo.setFromPoints([new THREE.Vector3(0, 735, Z[3] + 97), midPD]);
+
+        var vz = Math.abs(tz - m.at(Math.max(0, t - 0.05))['cam.tz']) / 0.05, sa = Math.max(0, Math.min(1, (vz - 750) / 2200));
+        streaks.setAttribute('opacity', (sa * 0.85).toFixed(2));
+        if (sa > 0) ST.forEach(function (s, i) { s.e.setAttribute('x', (((1280 + s.w) - ((t * 900 * s.sp + i * 97) % (1280 + s.w))) - s.w).toFixed(1)); });
+      });
+
+      S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
     });
-  }
-
-  // Native 2D Cobalt Sculpt Tibi stations (continuous live motion from frame 0!)
-  var st = K.stations(['#art', '#cards'], [
-    { exercise: 'overhead-triceps-extension', start: 0,     end: T.s4,  card: false },
-    { exercise: 'barbell-bench-press',        start: T.s4,  end: T.s5,  card: false },
-    { exercise: 'dip',                        start: T.s5,  end: T.s6,  card: false },
-    { exercise: 'overhead-press',             start: T.s6,  end: T.s7,  card: false },
-    { exercise: 'push-up',                    start: T.s7,  end: T.s9,  card: false },
-    { exercise: 'overhead-triceps-extension', start: T.s9,  end: D,     card: false }
-  ], { layout: stageLayout, fade: 0.35 });
-  st.schedule(tl);
-
-  // Gentle camera drift per scene (never static while narration speaks)
-  var cam = document.getElementById('camera');
-  tl.fromTo(cam, { scale: 1.0, y: 0 }, { scale: 1.03, y: -5, duration: T.s2, ease: 'sine.inOut' }, 0);
-  tl.to(cam, { scale: 1.05, y: 3, duration: T.s3 - T.s2, ease: 'sine.inOut' }, T.s2);
-  tl.to(cam, { scale: 1.01, y: -4, duration: T.s4 - T.s3, ease: 'sine.inOut' }, T.s3);
-  tl.to(cam, { scale: 1.04, y: 3, duration: T.s5 - T.s4, ease: 'sine.inOut' }, T.s4);
-  tl.to(cam, { scale: 1.02, y: -5, duration: T.s6 - T.s5, ease: 'sine.inOut' }, T.s5);
-  tl.to(cam, { scale: 1.04, y: 2, duration: T.s7 - T.s6, ease: 'sine.inOut' }, T.s6);
-  tl.to(cam, { scale: 1.01, y: -4, duration: T.s8 - T.s7, ease: 'sine.inOut' }, T.s7);
-  tl.to(cam, { scale: 1.04, y: 3, duration: T.s9 - T.s8, ease: 'sine.inOut' }, T.s8);
-  tl.to(cam, { scale: 1.0, y: 0, duration: D - T.s9, ease: 'sine.inOut' }, T.s9);
-
-  // Stage prop callouts (SVG annotations on the right stage)
-  var propsSvg = document.getElementById('props');
-  function badgeProp(text, x, y, bg, fg, start, end) {
-    var g = S.svg('g', { opacity: 0 }, propsSvg);
-    var w = Math.max(160, text.length * 10.5 + 32);
-    S.svg('rect', { x: x, y: y, width: w, height: 38, rx: 12, fill: bg }, g);
-    var t = S.svg('text', { x: x + w / 2, y: y + 24, 'text-anchor': 'middle', fill: fg, 'font-family': 'JetBrains Mono, monospace', 'font-size': 15, 'font-weight': 700 }, g);
-    t.textContent = text;
-    tl.fromTo(g, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: true }, start);
-    if (end != null) tl.to(g, { opacity: 0, duration: 0.25 }, end - 0.25);
-  }
-  badgeProp('LONG HEAD STRETCHED', 840, 42, '#12A36E', '#FFFFFF', T.s2 + 12, T.s3);
-  badgeProp('+28.5% LONG HEAD', 860, 42, '#12A36E', '#FFFFFF', T.s3 + 5, T.s4);
-  badgeProp('BEHIND-HEAD ANGLE', 855, 42, '#2F56E0', '#FFFFFF', T.s4 + 4, T.s5);
-  badgeProp('BODYWEIGHT COMPOUND', 842, 42, '#2F56E0', '#FFFFFF', T.s5 + 4, T.s6);
-  badgeProp('HIGH STABILITY · +13.9%', 810, 42, '#F2553D', '#FFFFFF', T.s6 + 4, T.s7);
-  badgeProp('LATERAL HEAD EMPHASIS', 822, 42, '#2F56E0', '#FFFFFF', T.s7 + 4, T.s8);
-  badgeProp('ZERO BOTTOM TENSION', 835, 42, '#D98218', '#FFFFFF', T.s8 + 3, T.s9);
-
-  // HTML cards
-  var cardsRoot = document.getElementById('cards');
-  function makeCard(opts) {
-    var c = document.createElement('div');
-    c.className = 'ttr-card';
-    var h = '<div class="ttr-kicker ' + (opts.kcls || '') + '">' + opts.kicker + '</div>';
-    h += '<h2 class="ttr-title">' + opts.title + '</h2>';
-    if (opts.sub) h += '<p class="ttr-sub">' + opts.sub + '</p>';
-    if (opts.bars) {
-      h += '<div class="ttr-bars">';
-      opts.bars.forEach(function (b) {
-        h += '<div class="ttr-bar-row"><span>' + b.lbl + '</span><div class="ttr-bar-track"><div class="ttr-bar-fill" style="width:' + b.pct + '%;background:' + b.col + ';"></div></div><span class="ttr-bar-val" style="color:' + b.col + ';">' + b.val + '</span></div>';
-      });
-      h += '</div>';
-    }
-    if (opts.score != null) {
-      var pcls = opts.tierCls === 'epic' ? 'epic' : (opts.tierCls === 'low' ? 'low' : 'on');
-      h += '<div class="ttr-rating"><span class="ttr-score">' + opts.score + '/5</span><div class="ttr-pips">';
-      for (var p = 1; p <= 5; p++) h += '<div class="ttr-pip' + (p <= opts.score ? ' ' + pcls : '') + '"></div>';
-      h += '</div><span class="ttr-tier ' + (opts.tierCls || '') + '">' + opts.tier + '</span></div>';
-    }
-    if (opts.rx) h += '<div class="ttr-rx">' + opts.rx + '</div>';
-    if (opts.note) h += '<div class="ttr-note ' + (opts.ncls || '') + '">' + opts.note + '</div>';
-    if (opts.upgrades) {
-      opts.upgrades.forEach(function (u, idx) {
-        h += '<div class="ttr-upgrade"><div class="ttr-up-num">' + (idx + 1) + '</div><div class="ttr-up-txt"><b>' + u[0] + '</b><span>' + u[1] + '</span></div></div>';
-      });
-    }
-    c.innerHTML = h;
-    cardsRoot.appendChild(c);
-    return c;
-  }
-
-  function showCard(el, start, end) {
-    tl.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: 'power3.out', immediateRender: true }, start);
-    var pips = el.querySelectorAll('.ttr-pip.on, .ttr-pip.epic, .ttr-pip.low');
-    if (pips.length) {
-      tl.fromTo(pips, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.25, stagger: 0.08, ease: 'power2.out', immediateRender: true }, start + 0.45);
-    }
-    var fills = el.querySelectorAll('.ttr-bar-fill');
-    if (fills.length) {
-      tl.fromTo(fills, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.65, stagger: 0.14, ease: 'power2.out', immediateRender: true }, start + 0.55);
-    }
-    var ups = el.querySelectorAll('.ttr-upgrade');
-    if (ups.length) {
-      tl.fromTo(ups, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, stagger: 4.5, ease: 'power2.out', immediateRender: true }, start + 0.8);
-    }
-    if (end != null) tl.to(el, { opacity: 0, y: -12, duration: 0.26, ease: 'power2.in' }, end - 0.26);
-  }
-
-  // s1 Hook
-  showCard(makeCard({
-    kicker: 'SINEW · TRICEPS RANKED',
-    kcls: 'coral',
-    title: 'Leaving <em>half your growth</em> on the table?',
-    sub: 'Six popular triceps exercises ranked 1–5 by stretch, load, and real-world trial evidence.',
-    note: 'Editorial 1–5 ratings — grounded in peer-reviewed hypertrophy trials.',
-    ncls: 'warn'
-  }), 0.0, T.s2);
-
-  // s2 Anatomy
-  showCard(makeCard({
-    kicker: 'THREE TRICEPS HEADS',
-    title: 'One head crosses <span class="blue">the shoulder</span>',
-    sub: 'Lateral and medial heads sit along your upper arm. The big long head attaches to your scapula — arm overhead stretches it tight.',
-    note: 'Arms down at your sides = incomplete long-head stretch.'
-  }), T.s2, T.s3);
-
-  // s3 Rank #1 Overhead triceps extension
-  showCard(makeCard({
-    kicker: 'RANK #1 · LONG-HEAD STRETCH',
-    kcls: 'emerald',
-    title: 'Overhead <span class="green">triceps extension</span>',
-    sub: '12-week trial (Maeo 2023, n=21) · lighter weights still won.',
-    bars: [
-      { lbl: 'Overhead', pct: 95, col: '#12A36E', val: '+28.5%' },
-      { lbl: 'Pushdown', pct: 65, col: '#2F56E0', val: '+19.6%' }
-    ],
-    score: 5, tier: 'Epic', tierCls: 'epic',
-    rx: '3–4 sets × 8–12 reps · 2× / week'
-  }), T.s3, T.s4);
-  setRank(0, T.s3);
-
-  // s4 Rank #2 Lying triceps extension
-  showCard(makeCard({
-    kicker: 'RANK #2 · HEAVY STRETCH',
-    title: 'Lying triceps extension',
-    sub: 'Skull crushers angled slightly behind your head load the long head heavily through a deep stretch.',
-    score: 4, tier: 'Strength-max',
-    rx: '3 sets × 8–12 reps · 2× / week',
-    note: 'Beat bench press for long-head growth in a 10-week study (Brandao 2020, n=43).'
-  }), T.s4, T.s5);
-  setRank(1, T.s4);
-
-  // s5 Rank #3 Parallel-bar dips
-  showCard(makeCard({
-    kicker: 'RANK #3 · HEAVY COMPOUND',
-    title: 'Parallel-bar dips',
-    sub: 'Stay upright to shift heavy bodyweight load across all three heads with less extreme shoulder extension.',
-    score: 4, tier: 'Strength-max',
-    rx: '3 sets × 8–12 reps · 2× / week',
-    note: 'Higher peak triceps activity than bench dips in lab testing (McKenzie 2022).'
-  }), T.s5, T.s6);
-  setRank(2, T.s5);
-
-  // s6 Rank #4 Cable triceps pushdown
-  showCard(makeCard({
-    kicker: 'RANK #4 · HIGH STABILITY',
-    title: 'Cable triceps pushdown',
-    sub: 'Rock-solid stability and smooth tension. Arms at your sides just cap the long-head stretch.',
-    score: 3, tier: 'Great',
-    rx: '3 sets × 10–15 reps · 2× / week',
-    note: 'Still grew whole triceps +13.9% in the 12-week Maeo 2023 trial.'
-  }), T.s6, T.s7);
-  setRank(3, T.s6);
-
-  // s7 Rank #5 Close-grip bench press
-  showCard(makeCard({
-    kicker: 'RANK #5 · OUTER HEADS',
-    title: 'Close-grip press & diamond push-ups',
-    sub: 'Heavy pressing builds the lateral head fast — pair with an overhead move for full three-head growth.',
-    score: 3, tier: 'Great',
-    rx: '3 sets × 6–10 reps · 2× / week'
-  }), T.s7, T.s8);
-  setRank(4, T.s7);
-
-  // s8 Rank #6 Dumbbell kickback
-  showCard(makeCard({
-    kicker: 'RANK #6 · GRAVITY DEAD-ZONE',
-    kcls: 'coral',
-    title: 'Dumbbell triceps kickback',
-    sub: 'Gravity pulls straight down — the stretched bottom half has almost zero tension and heavy weight breaks form.',
-    score: 1, tier: 'Okay-ish', tierCls: 'low',
-    note: 'Keep as a light burnout, or swap for cables (Serbest 2025).',
-    ncls: 'warn'
-  }), T.s8, T.s9);
-  setRank(5, T.s8);
-
-  // s9 Three quick upgrades
-  showCard(makeCard({
-    kicker: 'IMMEDIATE UPGRADES',
-    kcls: 'emerald',
-    title: 'Three quick <span class="blue">form upgrades</span>',
-    upgrades: [
-      ['Lock upper arms in place', 'Keep shoulders quiet so triceps own the rep.'],
-      ['Pair overhead + press/pushdown', 'Combining angles maximizes all three heads.'],
-      ['Train 1–2 reps from failure', 'Moderate or higher loads both grow well near failure.']
-    ]
-  }), T.s9, T.s10);
-
-  // s10 Full ranked weekly plan board + Sinew lockup
-  var board = document.createElement('div');
-  board.className = 'ttr-board';
-  var rows = [
-    ['#1', 'Overhead extension', '5 / 5', 'ANCHOR · EPIC', 'anchor'],
-    ['#2', 'Lying extension',    '4 / 5', 'HEAVY STRETCH', 'anchor'],
-    ['#3', 'Parallel-bar dips',  '4 / 5', 'COMPOUND', ''],
-    ['#4', 'Cable pushdown',     '3 / 5', 'OUTER HEADS', ''],
-    ['#5', 'Close-grip press',   '3 / 5', 'LATERAL HEAD', ''],
-    ['#6', 'Dumbbell kickback',  '1 / 5', 'LIGHT / SKIP', 'skip']
-  ];
-  var bh = '<div class="ttr-kicker emerald">YOUR WEEKLY TRICEPS PLAN</div>';
-  bh += '<h2 class="ttr-title" style="font-size:38px;">Anchor overhead. Pair outer heads. <span class="blue">Ditch heavy kickbacks.</span></h2>';
-  bh += '<div class="ttr-board-grid">';
-  rows.forEach(function (r) {
-    bh += '<div class="ttr-row ' + r[4] + '"><span class="ttr-rnum">' + r[0] + '</span><span>' + r[1] + '</span><span class="ttr-rscore">' + r[2] + '</span><span class="ttr-rrole">' + r[3] + '</span></div>';
-  });
-  bh += '</div>';
-  bh += '<div class="ttr-board-foot"><div class="ttr-disc">Maeo 2023 · Brandao 2020 · McKenzie 2022 · Serbest 2025 · Schoenfeld 2017/2019 · General education, not medical advice.</div><svg id="end-logo" width="210" height="58" viewBox="0 0 210 58" style="overflow:visible;flex-shrink:0;" aria-hidden="true"></svg></div>';
-  board.innerHTML = bh;
-  cardsRoot.appendChild(board);
-  G.logo(board.querySelector('#end-logo'), { variant: 'lockup', size: 28, x: 24, y: 14 });
-  tl.to(prog, { opacity: 0, duration: 0.3 }, T.s10);
-  tl.to('#art', { opacity: 0.14, duration: 0.4 }, T.s10);
-  tl.fromTo(board, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', immediateRender: true }, T.s10);
-  tl.fromTo(board.querySelectorAll('.ttr-row'), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: 'power2.out', immediateRender: true }, T.s10 + 0.35);
-  tl.fromTo(board, { y: 0 }, { y: -6, duration: Math.max(0.2, D - T.s10 - 0.6), ease: 'none', immediateRender: false }, T.s10 + 0.5);
-});
-</script>
+  </script>
 </body>
+
 </html>

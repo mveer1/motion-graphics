@@ -130,21 +130,22 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 <!-- MGL-END MGL-005 -->
 
 <!-- MGL-BEGIN MGL-012 -->
-### MGL-012 — Present overlay text directly in the scene without slide-like boxes
+### MGL-012 — Use bare, minimal overlay text and captions with no boxes, outlines, fills, or formal slide notations
 
-- **Type:** Refrain
-- **Rule:** Avoid enclosing titles, callouts, annotations, and takeaway lines in bordered rectangles, card frames, or pill boxes. Place borderless typography directly on the scene canvas—anchored by typographic hierarchy, alignment, colour contrast, and proximity or leader lines to the subject—so the film reads as unified motion graphics rather than a PowerPoint slide deck. Use a subtle fill or container only when busy background detail would break legibility or when portraying a genuine UI/data panel (or dedicated caption band).
-- **Applies when:** Designing 2D/3D overlays, callouts, labels, and summary frames across motion graphics compositions.
-- **Reason:** Wrapping every text group in a stroked box or pill flattens visual depth and creates a slide-deck aesthetic. Borderless text feels native to the scene while keeping frames airy and focused on the moving subject.
+- **Type:** Always
+- **Rule:** For ALL videos and ALL text (overlay titles, callouts, pins, data labels, and burned-in captions): **no boxes, no outlines, no fills, no borders, no pills — pure text only.** Omit formal slide notations (`"EXERCISE 03 / 04"`, `"01 / 04"`, `"UPGRADE 1 · TIP"`), section tags, and boilerplate titles; keep on-screen text minimal so visuals carry the explanation. Use typographic scale, alignment, high-contrast ink, and subtle **ghosted background numbering** (such as the oversized translucent `"4"` on the 3D wall at `1:02` in `calf-training-ranked`) to orient viewers cleanly. For captions, highlight the currently spoken word in a **complementary color to the film's accent** (e.g., marigold `#FFB224` against cobalt `#2F56E0`), placed in empty backdrop space (bottom by default, or upper/open space when the lower band holds key visuals).
+- **Applies when:** Designing ANY 2D/3D overlay text, pin, annotation, comparison chart, end card, or burned-in caption across all Motion Lab compositions.
+- **Reason:** Boxes, outlines, fills, formal exercise counters, and tag pills flatten depth and produce a PowerPoint slideshow look. Bare minimal typography keeps frames cinematic and lets 3D anatomy and motion carry the story.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 1 report / 1 project
+- **Evidence count:** 2 reports / 8 projects
 - **First observed:** 2026-12-04
-- **Last reinforced:** 2026-12-04
-- **Related docs:** [`docs/style-templates.md`](style-templates.md), [`docs/caption-design.md`](caption-design.md), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
+- **Last reinforced:** 2026-12-20
+- **Related docs:** [`docs/style-templates.md`](style-templates.md), [`docs/caption-design.md`](caption-design.md), [`specs/caption-presets.json`](../specs/caption-presets.json), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
 - **Evidence:**
-  - Owner ruling on `projects/fitness/calf-training-ranked` (target `projects/fitness/calf-training-ranked/src/index.html`): reviewer directed removing enclosing boxes around on-screen text so typography sits unboxed in space rather than looking like a PowerPoint deck.
+  - Owner ruling on `projects/fitness/calf-training-ranked` (2026-12-04): remove enclosing boxes around on-screen text so typography sits unboxed in space.
+  - Owner global ruling on `projects/fitness/series-gym-101` (2026-12-20): strict global ban on boxes, outlines, fills, formal `"exercise 03/04"` notations, titles, and tags across all text and captions; adopt minimal text, ghosted background numerals like `"4"` at `1:02` in `calf-training-ranked`, and bare captions highlighting the spoken word in a complementary color to the accent.
 
 <!-- MGL-END MGL-012 -->
 
@@ -172,20 +173,40 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ### MGL-011 — Refrain from loud background music under narration
 
 - **Type:** Refrain
-- **Rule:** Keep background music strictly subordinate to spoken narration so it fills silence and supports pacing without competing with the voice. Calibrate the post-mux bed to sit roughly 20–25 dB below speech (for example, ~3 dB / 30% quieter than a 15 dB pre-mux default); use louder music only during intentional non-narrated intros, transitions, or beat drops.
-- **Applies when:** Mixing or calibrating background music (BGM) under spoken narration in any studio or legacy film, especially continuous explainers.
-- **Reason:** A bed near 15 dB pre-mux (~19 dB post-mux) crowds dialogue, fatigues the listener, and distracts from explanations. Lowering the bed by ~30% in amplitude (~3 dB) preserves rhythm and warmth while keeping speech effortless to follow.
+- **Rule:** Keep background music strictly understated and subordinate to spoken narration across all ongoing videos so it gently fills air without competing with the voice. Calibrate the **post-mux bed to sit `24–28 LU` below speech** (roughly `-40` to `-44 LUFS` in a `-16 LUFS` master; `bed_under_voice_db=22.0` pre-mux with `volume=0.6` in mux). Use louder music only during intentional non-narrated intros, transitions, or beat drops.
+- **Applies when:** Mixing or calibrating background music (BGM) under spoken narration in any studio or legacy film, especially continuous explainers and series.
+- **Reason:** Even an 18 dB post-mux bed can still feel prominent and distract beginners during dense spoken instruction. Keeping the bed 24–28 LU below speech preserves subtle warmth and momentum while keeping narration effortless and crystal clear.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 1 report / 1 project
+- **Evidence count:** 2 reports / 8 projects
 - **First observed:** 2026-12-04
-- **Last reinforced:** 2026-12-04
+- **Last reinforced:** 2026-12-21
 - **Related docs:** [`docs/motion-graphics-technical-reference.md`](motion-graphics-technical-reference.md#mgt-006--measure-voice-music-and-effects-in-the-actual-mix), [`docs/reference-playbook.md`](reference-playbook.md), [`.claude/skills/bg-music/SKILL.md`](../.claude/skills/bg-music/SKILL.md)
 - **Evidence:**
-  - Owner ruling on `projects/fitness/calf-training-ranked` (target `projects/fitness/calf-training-ranked/renders/landscape/final.mp4`): `audio/generate_bed_and_sfx.py` set `bed_under_voice_db=15.0` (with `volume=0.6` in `studio.py` mux); reviewer directed refraining from loud BGM and lowering the bed by ~30% (~3 dB) so it sits cleanly beneath narration.
+  - Owner ruling on `projects/fitness/calf-training-ranked` (2026-12-04): lower BGM under narration.
+  - `projects/fitness/series-gym-101/series-learning.md` (2026-12-20): `/media-critic` forensics fixed `sinew_sound.py` `alimiter=limit=-6dB:level=disabled` (+6.0 dB auto-makeup bug) and `studio.py` `amix` 48 kHz stereo `normalize=0` + pure constant linear gain.
+  - Owner ongoing ruling on `projects/fitness/series-gym-101` (2026-12-21): after reviewing the 18.4 LU post-mux mix, directed toning BGM down further across all ongoing videos (`24–28 LU` below speech post-mux, `bed_under_voice_db=22.0` default in `sinew_sound.py`).
 
 <!-- MGL-END MGL-011 -->
+
+<!-- MGL-BEGIN MGL-013 -->
+### MGL-013 — Use plain, personal, beginner-friendly language instead of clinical muscle jargon
+
+- **Type:** Always
+- **Rule:** For beginner and introductory explainers (such as Gym 101), write narration that feels warm, personal (`"you"` / `"your"`), and simple to follow on first listen. Avoid clinical or medical muscle names and lab jargon (`gastrocnemius`, `soleus`, `rectus femoris`, `vasti`, `biarticular`, `pectoralis major`, `serratus anterior`, `rhomboids`, `electromyography`, `lumbar`, `hypertrophy`, `meta-analysis`, `supinated`); if a gym-common term is helpful, downplay it with everyday wording first (e.g., `"the big upper calf muscle"`, `"the deep lower calf"`, `"the middle thigh muscle"`, `"skin sensors"`, `"lower back"`, `"muscle growth"`). Match on-screen callouts/pins to the same simple wording and preserve exact factual accuracy.
+- **Applies when:** Writing or revising narration scripts and labels for beginner, general-audience, or "101" educational videos.
+- **Reason:** Viewers starting out in the gym tune out when narration sounds like an anatomy textbook or journal abstract. Plain, personal language builds confidence while keeping the science honest.
+- **Scope:** Global (beginner / 101 explainers)
+- **Status:** Validated
+- **Confidence:** High
+- **Evidence count:** 1 owner review / 8 projects
+- **First observed:** 2026-12-21
+- **Last reinforced:** 2026-12-21
+- **Evidence:** Owner review of `projects/fitness/series-gym-101` (2026-12-21): narration should feel personal, simple, and free of complex medical muscle terminology; downplay clinical terms with everyday descriptions.
+- **Related docs:** [`.claude/skills/story-writer/SKILL.md`](../.claude/skills/story-writer/SKILL.md), [`.claude/skills/fitness/SKILL.md`](../.claude/skills/fitness/SKILL.md)
+
+<!-- MGL-END MGL-013 -->
 
 ## 6. Review and quality control
 
