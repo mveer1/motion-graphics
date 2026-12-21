@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "topic_id": "lat-pulldown",
+    "title": "Lat Pulldown",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 50,
+      "target": 46.7
+    },
+    "canonical_sources": [
+      {
+        "title": "Effects of grip width on muscle strength and activation in the lat pull-down",
+        "authors": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH",
+        "year": 2014,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/"
+      },
+      {
+        "title": "A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down",
+        "authors": "Signorile JF, Zink AJ, Szwed SP",
+        "year": 2002,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12423182/"
+      },
+      {
+        "title": "Voluntary increase in latissimus dorsi muscle activity during the lat pull-down following expert instruction",
+        "authors": "Snyder BJ, Leech JR",
+        "year": 2009,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19826307/"
+      },
+      {
+        "title": "Kinematic and electromyographic comparisons between chin-ups and lat-pull down exercises",
+        "authors": "Doma K, Deakin GB, Ness KF",
+        "year": 2013,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24245055/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters lean way back turning the pulldown into a sloppy rowing swing, letting momentum yank the bar to the stomach.",
+    "core_thesis": "Hold a slight steady lean with a comfortable 1–1.5× shoulder-width grip, drive elbows straight down toward your pockets, and keep your torso still.",
+    "mental_model": "A vertical cable elevator: your chest stays steady and tilted just enough for the bar to clear your nose cleanly.",
+    "key_takeaway": "Slight steady lean, elbows straight down, bar to your upper chest.",
+    "verified_claims": [
+      "In 15 men at 6RM, narrow (1×) and medium (1.5×) biacromial grips allowed heavier loads (~80 kg) than wide grip (2×, 77.3 kg, p=0.02) with similar overall lat EMG.",
+      "One earlier study (10 men) reported higher lat EMG with wide-anterior grip vs close/behind-neck — showing evidence on grip width has nuances.",
+      "Verbal technique cues raised latissimus EMG in 8 novice women during pulldowns without shutting off the biceps.",
+      "Both pulldowns and chin-ups strongly recruit the sides of the back, with seated pads keeping lower-back demand low."
+    ],
+    "anti_patterns": [
+      "Swinging back past 45 degrees ('lat-pulldown-swing')",
+      "Pulling behind the neck",
+      "Letting shoulders stay shrugged up at the start"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "target_muscles",
+        "symbol_latex": "M_{\\text{target}}",
+        "name": "Sides of your back and arms",
+        "type_or_domain": "primary musculoskeletal group",
+        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+      },
+      {
+        "id": "load_line",
+        "symbol_latex": "\\vec{F}_{\\text{load}}",
+        "name": "Line of resistance",
+        "type_or_domain": "vector (gravity or cable)",
+        "role": "External pull determining torque demand across each joint angle"
+      },
+      {
+        "id": "moment_arm",
+        "symbol_latex": "r_{\\perp}",
+        "name": "Perpendicular lever arm",
+        "type_or_domain": "length (illustrative)",
+        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
+      },
+      {
+        "id": "tempo",
+        "symbol_latex": "T",
+        "name": "Rep tempo (2-1-2)",
+        "type_or_domain": "seconds (eccentric-pause-concentric)",
+        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+      }
+    ],
+    "equations": [
+      {
+        "id": "joint_torque",
+        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
+        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
+        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "setup",
+        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
+        "state_effect": "Stable starting geometry prior to rep initiation"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "eccentric",
+        "mathematical_operation": "Controlled lengthening with active joint tracking",
+        "state_effect": "Stores controlled stretch tension without joint bounce"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "transition",
+        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
+        "state_effect": "Eliminates elastic rebound and confirms depth control"
+      },
+      {
+        "step_number": 4,
+        "phase_name": "concentric",
+        "mathematical_operation": "Drive smoothly along target load path to clean finish",
+        "state_effect": "Completes force transfer through intended prime movers"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "opening_graphic",
+      "abstract_concept": "Line-of-pull / gravity plumb line",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": [
+        "line",
+        "path",
+        "circle",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Crisp hairline vertical vector traces the cable right down to the upper chest. (hairline crimson stroke draw synced deterministically via T3.bind)",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Swinging backward vs Stay still · pull elbows down",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.26,
+    "phonetic_lexicon": [
+      {
+        "term": "EZ-bar",
+        "phonetic_respelling": "E-Z bar",
+        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
+      },
+      {
+        "term": "RDL",
+        "phonetic_respelling": "R-D-L",
+        "rationale": "Reads each letter cleanly"
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Spoken naturally instead of digits/acronym"
+      }
+    ]
+  }
+}

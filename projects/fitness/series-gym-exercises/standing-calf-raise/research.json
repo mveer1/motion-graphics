@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "topic_id": "standing-calf-raise",
+    "title": "Standing Calf Raise",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 50,
+      "target": 46.5
+    },
+    "canonical_sources": [
+      {
+        "title": "Triceps surae muscle hypertrophy is greater after standing <i>versus</i> seated calf-raise training",
+        "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      },
+      {
+        "title": "Greater Gastrocnemius Muscle Hypertrophy After Partial Range of Motion Training Performed at Long Muscle Lengths",
+        "authors": "Kassiano W, Costa B, Kunevaliki G, Soares D, Zacarias G, Manske I, Takaki Y, Ruggiero MF, Stavinski N, Francsuel J, Tricoli I, Carneiro MAS, Cyrino ES",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37015016/"
+      },
+      {
+        "title": "Effect of different ankle- and knee-joint positions on gastrocnemius medialis fascicle length and EMG activity during isometric plantar flexion",
+        "authors": "Arampatzis A, Karamanidis K, Stafilidis S, Morey-Klapsing G, DeMonte G, Brüggemann GP",
+        "year": 2006,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15993886/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters bounce briskly off their Achilles tendon at the bottom, never pausing in the deep stretch where growth happens.",
+    "core_thesis": "Keep your knees straight (not locked violently), drop heels smoothly below step level, pause two full seconds to kill the bounce, then rise tall through your big toe.",
+    "mental_model": "A pogo stick vs a muscle lift: bouncing uses your rubber-band tendon; pausing at the bottom forces your calf muscle to lift.",
+    "key_takeaway": "Straight knees, pause at the bottom, rise tall.",
+    "verified_claims": [
+      "In 14 adults over 12 weeks (MRI), standing calf raise grew lateral gastrocnemius (+12.4% vs +1.7%), medial (+9.2% vs +0.6%), and whole calf (+5.6% vs +2.1%) vastly more than seated; soleus matched (+2.1% vs +2.9%).",
+      "In 42 young women over 8 weeks, bottom stretched-half calf raises (-25° to 0°) grew medial gastrocnemius +15.2% vs +6.7% full ROM vs +3.4% top-half.",
+      "Straight knees preserve tension across the big upper calf muscle compared with sharply bent knees (n=22)."
+    ],
+    "anti_patterns": [
+      "Fast elastic bouncing off the bottom",
+      "Cutting heel drop flat at floor level with zero stretch",
+      "Rolling outward off the big toe"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "target_muscles",
+        "symbol_latex": "M_{\\text{target}}",
+        "name": "Big upper calf and lower calf",
+        "type_or_domain": "primary musculoskeletal group",
+        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+      },
+      {
+        "id": "load_line",
+        "symbol_latex": "\\vec{F}_{\\text{load}}",
+        "name": "Line of resistance",
+        "type_or_domain": "vector (gravity or cable)",
+        "role": "External pull determining torque demand across each joint angle"
+      },
+      {
+        "id": "moment_arm",
+        "symbol_latex": "r_{\\perp}",
+        "name": "Perpendicular lever arm",
+        "type_or_domain": "length (illustrative)",
+        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
+      },
+      {
+        "id": "tempo",
+        "symbol_latex": "T",
+        "name": "Rep tempo (3-2-1)",
+        "type_or_domain": "seconds (eccentric-pause-concentric)",
+        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+      }
+    ],
+    "equations": [
+      {
+        "id": "joint_torque",
+        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
+        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
+        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "setup",
+        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
+        "state_effect": "Stable starting geometry prior to rep initiation"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "eccentric",
+        "mathematical_operation": "Controlled lengthening with active joint tracking",
+        "state_effect": "Stores controlled stretch tension without joint bounce"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "transition",
+        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
+        "state_effect": "Eliminates elastic rebound and confirms depth control"
+      },
+      {
+        "step_number": 4,
+        "phase_name": "concentric",
+        "mathematical_operation": "Drive smoothly along target load path to clean finish",
+        "state_effect": "Completes force transfer through intended prime movers"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "opening_graphic",
+      "abstract_concept": "Hairline tempo bar / rep tick (2 s bottom pause)",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": [
+        "line",
+        "path",
+        "circle",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Crisp hairline bar marks slow 3 s lower, 2 s dead-stop stretch below step, and brisk rise. (hairline crimson stroke draw synced deterministically via T3.bind)",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Bouncing fast at bottom vs Pause 2 s deep below step",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.26,
+    "phonetic_lexicon": [
+      {
+        "term": "EZ-bar",
+        "phonetic_respelling": "E-Z bar",
+        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
+      },
+      {
+        "term": "RDL",
+        "phonetic_respelling": "R-D-L",
+        "rationale": "Reads each letter cleanly"
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Spoken naturally instead of digits/acronym"
+      }
+    ]
+  }
+}

@@ -29,8 +29,8 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 studio = importlib.import_module("studio")
 studio.ensure_schema_python()  # validate needs jsonschema; switch interpreters now, before any test runs
 
-CHAI = studio.project_dir("masala-chai/v1-recipe")
-LEGACY = studio.project_dir("neural-network-learning/v1-baseline")
+CHAI = studio.find_project("masala-chai/v1-recipe") or (studio.PROJECTS_DIR / "science" / "masala-chai" / "v1-recipe")
+LEGACY = studio.find_project("neural-network-learning/v1-baseline") or (studio.PROJECTS_DIR / "technology" / "neural-network-learning" / "v1-baseline")
 QA_SCRIPT = REPO_ROOT / ".claude" / "skills" / "video-assembler" / "scripts" / "run-qa-gates.sh"
 BUILD_SH = REPO_ROOT / "scripts" / "build-project.sh"
 
@@ -434,6 +434,53 @@ class StudioCliTests(unittest.TestCase):
             (studio.PROJECTS_DIR / "fitness" / "orphan-demo" / "project.json").write_text("{}", encoding="utf-8")
             mod_drift = studio.validate_module(studio.load_module("fitness"), "fitness")
             self.assertTrue(any("orphan-demo" in w for w in mod_drift.warnings))
+            shutil.rmtree(studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "rogue-video")
+            shutil.rmtree(studio.PROJECTS_DIR / "fitness" / "orphan-demo")
+
+            # Leftover gitignored-only ghost folders (after bare `git mv`) trigger warnings
+            ghost_mod = studio.PROJECTS_DIR / "fitness" / "chest-guide" / "renders" / "history" / "landscape"
+            ghost_mod.mkdir(parents=True)
+            (ghost_mod / "final.mp4").write_bytes(b"old")
+            mod_rep_ghost = studio.validate_module(studio.load_module("fitness"), "fitness")
+            self.assertTrue(any("leftover folder" in w and "chest-guide" in w for w in mod_rep_ghost.warnings))
+            shutil.rmtree(studio.PROJECTS_DIR / "fitness" / "chest-guide")
+
+            ghost_ser = studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "stale-dir" / "src" / ".hyperframes"
+            ghost_ser.mkdir(parents=True)
+            (ghost_ser / "video-state.json").write_text("{}", encoding="utf-8")
+            ser_rep_ghost = studio.validate_series(studio.load_series("gym-101", module="fitness"), "series-gym-101", series_path=ser_path)
+            self.assertTrue(any("leftover non-project folder" in w and "stale-dir" in w for w in ser_rep_ghost.warnings))
+            shutil.rmtree(studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "stale-dir")
+
+            # `series move` relocates tracked + ignored files together and updates manifests
+            for rel in (
+                "renders/history/portrait/20261101T000000Z/final.mp4",
+                "audio/history/20261101T000000Z/s1.wav",
+                "src/.hyperframes/video-state.json",
+                "qa/snapshots/f0.png",
+            ):
+                fp = demo_dir / rel
+                fp.parent.mkdir(parents=True, exist_ok=True)
+                fp.write_bytes(b"keep")
+            rc = studio.cmd_series_move(argparse.Namespace(
+                series="gym-101", module="fitness", project="lab-demo", part=None, title=None,
+            ))
+            self.assertEqual(rc, 0)
+            self.assertFalse(demo_dir.exists())
+            moved_demo = studio.PROJECTS_DIR / "fitness" / "series-gym-101" / "lab-demo"
+            for rel in (
+                "renders/history/portrait/20261101T000000Z/final.mp4",
+                "audio/history/20261101T000000Z/s1.wav",
+                "src/.hyperframes/video-state.json",
+                "qa/snapshots/f0.png",
+            ):
+                self.assertTrue((moved_demo / rel).is_file(), f"missing moved file: {rel}")
+            mod_after = studio.validate_module(studio.load_module("fitness"), "fitness")
+            ser_after = studio.validate_series(studio.load_series("gym-101", module="fitness"), "series-gym-101", series_path=ser_path)
+            self.assertEqual(mod_after.errors, [])
+            self.assertEqual(mod_after.warnings, [])
+            self.assertEqual(ser_after.errors, [])
+            self.assertEqual(ser_after.warnings, [])
         finally:
             studio.PROJECTS_DIR, studio.SERIES_DIR, studio.OUT_DIR = orig_p, orig_s, orig_o
 
@@ -643,6 +690,7 @@ class PosterAndCatalogueTests(unittest.TestCase):
             (proj / "brief.json").write_text(json.dumps({"title": "Demo Tech", "categories": ["technology"]}))
             leg = root / "science" / "demo-legacy" / "v1"
             (leg / "src").mkdir(parents=True)
+            (leg / "src" / "index.html").write_text("<html></html>", encoding="utf-8")
             (leg / "renders").mkdir()
             (leg / "renders" / "final.mp4").write_bytes(b"mp4")
 

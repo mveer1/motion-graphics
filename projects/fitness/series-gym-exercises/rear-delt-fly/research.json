@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "topic_id": "rear-delt-fly",
+    "title": "Rear Delt Fly",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 50,
+      "target": 46.2
+    },
+    "canonical_sources": [
+      {
+        "title": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise",
+        "authors": "Schoenfeld B, Sonmez RG, Kolber MJ, Contreras B, Harris R, Ozen S",
+        "year": 2013,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/"
+      },
+      {
+        "title": "Biomechanical evaluation of posterior deltoid exercises and kinematic trajectory modeling",
+        "authors": "Zhu Q, Chen Z, Feng L",
+        "year": 2025,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41964926/"
+      },
+      {
+        "title": "Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises",
+        "authors": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR",
+        "year": 2004,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters squeeze heavy dumbbells up like a row, letting upper-back muscles and momentum take over from the back of the shoulders.",
+    "core_thesis": "Support your chest on an incline pad, hold a neutral grip (palms facing each other), and sweep your arms out wide like opening wings — stopping right as your arms line up with your torso.",
+    "mental_model": "Push the dumbbells outward away from your spine, not upward toward the ceiling.",
+    "key_takeaway": "Neutral grip, sweep wide, stop at torso level.",
+    "verified_claims": [
+      "In 19 trained men on the reverse-fly machine, neutral grip elicited higher posterior deltoid (p=0.046) and infraspinatus (p=0.002) EMG than pronated grip.",
+      "OpenSim modeling (n=10 men) found bent-over rear-delt raises matched face pulls and exceeded bent-over rows for estimated posterior deltoid force.",
+      "Horizontal abduction with controlled arm rotation also engages deeper shoulder stabilizers."
+    ],
+    "anti_patterns": [
+      "Pinching elbows sharply inward into a row",
+      "Jerking torso off the chest pad",
+      "Using heavy momentum swinging dumbbells high"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "target_muscles",
+        "symbol_latex": "M_{\\text{target}}",
+        "name": "Back of your shoulders",
+        "type_or_domain": "primary musculoskeletal group",
+        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+      },
+      {
+        "id": "load_line",
+        "symbol_latex": "\\vec{F}_{\\text{load}}",
+        "name": "Line of resistance",
+        "type_or_domain": "vector (gravity or cable)",
+        "role": "External pull determining torque demand across each joint angle"
+      },
+      {
+        "id": "moment_arm",
+        "symbol_latex": "r_{\\perp}",
+        "name": "Perpendicular lever arm",
+        "type_or_domain": "length (illustrative)",
+        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
+      },
+      {
+        "id": "tempo",
+        "symbol_latex": "T",
+        "name": "Rep tempo (1-1-2)",
+        "type_or_domain": "seconds (eccentric-pause-concentric)",
+        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+      }
+    ],
+    "equations": [
+      {
+        "id": "joint_torque",
+        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
+        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
+        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "setup",
+        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
+        "state_effect": "Stable starting geometry prior to rep initiation"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "eccentric",
+        "mathematical_operation": "Controlled lengthening with active joint tracking",
+        "state_effect": "Stores controlled stretch tension without joint bounce"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "transition",
+        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
+        "state_effect": "Eliminates elastic rebound and confirms depth control"
+      },
+      {
+        "step_number": 4,
+        "phase_name": "concentric",
+        "mathematical_operation": "Drive smoothly along target load path to clean finish",
+        "state_effect": "Completes force transfer through intended prime movers"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "opening_graphic",
+      "abstract_concept": "Kinetic split-mask title reveal",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": [
+        "line",
+        "path",
+        "circle",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Clean thin title wipes up as subtle dotted sweep trails expand outward from Tibi's shoulder blades. (hairline crimson stroke draw synced deterministically via T3.bind)",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Pulling like a row vs Sweep wide · keep chest down",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.26,
+    "phonetic_lexicon": [
+      {
+        "term": "EZ-bar",
+        "phonetic_respelling": "E-Z bar",
+        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
+      },
+      {
+        "term": "RDL",
+        "phonetic_respelling": "R-D-L",
+        "rationale": "Reads each letter cleanly"
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Spoken naturally instead of digits/acronym"
+      }
+    ]
+  }
+}

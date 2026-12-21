@@ -22,7 +22,7 @@ Subcommands:
   review <slug> [--init]         creative-review rubric (qa/creative-review.json): create or summarise
   status <slug>                  which lifecycle artefacts exist and what comes next
   module new|add-series|add-video|show|list|validate   modules of series and standalone videos (projects/<module>/module.json)
-  series new|add|show|list|validate   groups of projects: sequential parts or a themed collection (projects/<module>/<series>/series.json or legacy series/<slug>/series.json)
+  series new|add|move|show|list|validate   groups of projects: sequential parts or a themed collection (projects/<module>/<series>/series.json or legacy series/<slug>/series.json)
   style list|show|recommend|adopt|check   style templates: pick one per video, check a video against it, see which videos are behind
 
 Projects without project.json are legacy technical explainers: `build` prints/runs the original
@@ -2509,6 +2509,10 @@ def validate_module(mod: Dict[str, Any], folder: str) -> Report:
                         rep.note(f"pending move: projects/{folder}/{child.name} belongs to a series in this module.")
                     else:
                         rep.warn(f"unregistered standalone project on disk: projects/{folder}/{child.name} (add to module.json videos or a series).")
+            elif child.name in claimed_member_refs:
+                rep.warn(f"leftover folder on disk (no project.json/src/index.html; likely gitignored remnants from moving into a series): projects/{folder}/{child.name} (move or remove it).")
+            else:
+                rep.warn(f"leftover non-project folder on disk (no project.json/src/index.html/series.json; likely gitignored remnants from a move or rename): projects/{folder}/{child.name} (move or remove it).")
     return rep
 
 
@@ -2587,8 +2591,11 @@ def validate_series(ser: Dict[str, Any], folder: str, series_path: Optional[Path
         for child in sorted(series_path.parent.iterdir()):
             if not child.is_dir() or child.name.startswith((".", "_")) or child.name == "archive":
                 continue
-            if pr.is_project_dir(child) and child.resolve() not in resolved_members and child.name not in member_names:
-                rep.warn(f"unregistered project on disk: {loc_label}/{child.name} (add to series.json).")
+            if pr.is_project_dir(child):
+                if child.resolve() not in resolved_members and child.name not in member_names:
+                    rep.warn(f"unregistered project on disk: {loc_label}/{child.name} (add to series.json).")
+            else:
+                rep.warn(f"leftover non-project folder on disk (no project.json/src/index.html; likely gitignored remnants from a move or rename): {loc_label}/{child.name} (move or remove it).")
     return rep
 
 
@@ -2832,6 +2839,74 @@ def cmd_series_add(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_series_move(args: argparse.Namespace) -> int:
+    """Move an entire project directory (including gitignored history/caches) into a module-owned series folder."""
+    module = getattr(args, "module", None)
+    spath = find_series_path(args.series, module=module)
+    if spath is None:
+        raise SystemExit(f"Error: series '{args.series}' not found.")
+    owning_mod = _series_owning_module(spath)
+    if not owning_mod:
+        raise SystemExit(f"Error: series '{args.series}' is a legacy series without an owning module folder; create or move it under projects/<module>/series-<slug>/ first.")
+    pdir = find_project(args.project)
+    if pdir is None:
+        raise SystemExit(f"Error: project '{args.project}' not found under projects/.")
+    dest = spath.parent / pdir.name
+    if pdir.resolve() == dest.resolve():
+        print(f"Already in place: {rel_path(dest)}")
+        return 0
+    if dest.exists():
+        raise SystemExit(f"Error: destination already exists: {rel_path(dest)} (refusing to overwrite).")
+
+    ser = load_json(spath)
+    part = getattr(args, "part", None)
+    if part is not None and ser["kind"] != "sequential":
+        raise SystemExit("Error: --part only applies to a sequential series.")
+
+    pr = pipeline_module("projects")
+    old_rel = rel_path(pdir)
+    old_mod = pr.project_module(pdir, PROJECTS_DIR)
+    other_series = [
+        s["slug"] for s in series_containing(pdir)
+        if s.get("slug") != ser.get("slug") or s.get("module") != owning_mod
+    ]
+
+    shutil.move(str(pdir), str(dest))
+    new_rel = rel_path(dest)
+
+    # Ensure target series.json lists the project
+    if not any(Path(m["project"]).name == dest.name for m in ser["members"]):
+        member: Dict[str, Any] = {"project": dest.name}
+        if ser["kind"] == "sequential":
+            used = {m["part"] for m in ser["members"] if "part" in m}
+            chosen = part or max(used, default=0) + 1
+            if chosen in used:
+                raise SystemExit(f"Error: part {chosen} is already taken in '{args.series}'.")
+            member["part"] = chosen
+        if getattr(args, "title", None):
+            member["title"] = args.title
+        ser["members"].append(member)
+        ser["members"] = sorted_members(ser) if ser["kind"] == "sequential" else ser["members"]
+        write_json(spath, ser)
+
+    # Remove standalone listing from old module.json when moving out of module root
+    if old_mod:
+        old_mpath = module_dir(old_mod) / "module.json"
+        if old_mpath.is_file():
+            mod_data = load_json(old_mpath)
+            filtered = [v for v in mod_data.get("videos", []) if Path(v["project"]).name != dest.name]
+            if len(filtered) != len(mod_data.get("videos", [])):
+                mod_data["videos"] = filtered
+                write_json(old_mpath, mod_data)
+                print(f"Removed standalone entry '{dest.name}' from {rel_path(old_mpath)}.")
+
+    print(f"Moved {old_rel} -> {new_rel} (including gitignored history/caches).")
+    if other_series:
+        print(f"Note: still listed in other series ({', '.join(other_series)}); update their series.json if needed.")
+    print(f"Next (if git-tracked): git add -A -- \"{old_rel}\" \"{new_rel}\" \"{rel_path(spath)}\"")
+    return 0
+
+
 def cmd_series_show(args: argparse.Namespace) -> int:
     ser = load_series(args.slug, module=getattr(args, "module", None))
     mod_tag = f"  module: {ser['module']}" if ser.get("module") else ""
@@ -2882,7 +2957,7 @@ def cmd_series_validate(args: argparse.Namespace) -> int:
 
 
 SERIES_HANDLERS = {
-    "new": cmd_series_new, "add": cmd_series_add, "show": cmd_series_show,
+    "new": cmd_series_new, "add": cmd_series_add, "move": cmd_series_move, "show": cmd_series_show,
     "list": cmd_series_list, "validate": cmd_series_validate,
 }
 
@@ -3269,6 +3344,12 @@ def main() -> int:
     sp.add_argument("--title", help="Part title if different from the project's")
     sp.add_argument("--planned", action="store_true", help="Project folder does not exist yet")
     sp.add_argument("--type", dest="video_type", choices=list(load_video_types()) + list(video_type_aliases()), help="Planned video type, for a member with no project yet")
+    sp = ssub.add_parser("move", help="Move a whole project folder (including gitignored history/caches) into a module-owned series folder")
+    sp.add_argument("series", help="Series slug (or <module>/<series>)")
+    sp.add_argument("project", help="Project slug, folder name or projects/-relative path")
+    sp.add_argument("--module", help="Owning module slug (if series name is ambiguous)")
+    sp.add_argument("--part", type=int, help="Part number when registering into a sequential series")
+    sp.add_argument("--title", help="Part title when adding an unregistered project")
     sp = ssub.add_parser("show", help="Print one series and its members")
     sp.add_argument("slug")
     sp.add_argument("--module", help="Owning module slug")

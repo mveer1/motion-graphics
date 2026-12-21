@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "topic_id": "one-arm-dumbbell-row",
+    "title": "One-Arm Dumbbell Row",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 50,
+      "target": 44.9
+    },
+    "canonical_sources": [
+      {
+        "title": "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness",
+        "authors": "Fenwick CM, Brown SH, McGill SM",
+        "year": 2009,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19620925/"
+      },
+      {
+        "title": "Impact of different ranges of motion in the prone barbell row on muscle excitation",
+        "authors": "Fischer J, Burger C, Seguel JM, Rodoplu C, Paternoster FK, Tilp M, Konrad A",
+        "year": 2025,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40513198/"
+      },
+      {
+        "title": "Optimizing Resistance Training Technique to Maximize Muscle Hypertrophy: A Narrative Review",
+        "authors": "Androulakis Korakakis P, Wolf M, Coleman M, Burke R, Piñero A, Nippard J, Schoenfeld BJ",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38249086/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters yank the dumbbell straight up toward their shoulder while twisting their ribs open to heave extra weight.",
+    "core_thesis": "Support your opposite hand solidly on the bench, keep your shoulders square to the floor, and sweep the dumbbell smoothly back toward your hip.",
+    "mental_model": "A pendulum sweeping to your pocket: square hips and shoulders hold the level table while your elbow swings back past your waist.",
+    "key_takeaway": "Square chest, sweep to your hip, full stretch down.",
+    "verified_claims": [
+      "In 7 men, single-arm rowing strongly challenged torso anti-rotation muscles compared with bilateral rowing.",
+      "Upper-half and full row ranges recruit upper-back and lat musculature broadly when tempo stays controlled.",
+      "Controlled full range of motion emphasizes muscle lengthening across each rep."
+    ],
+    "anti_patterns": [
+      "Twisting chest open on every rep ('one-arm-row-twist')",
+      "Pulling straight up into a bicep curl toward the armpit",
+      "Dropping the weight without controlling the stretch"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "target_muscles",
+        "symbol_latex": "M_{\\text{target}}",
+        "name": "Sides of your back, upper back, and arms",
+        "type_or_domain": "primary musculoskeletal group",
+        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+      },
+      {
+        "id": "load_line",
+        "symbol_latex": "\\vec{F}_{\\text{load}}",
+        "name": "Line of resistance",
+        "type_or_domain": "vector (gravity or cable)",
+        "role": "External pull determining torque demand across each joint angle"
+      },
+      {
+        "id": "moment_arm",
+        "symbol_latex": "r_{\\perp}",
+        "name": "Perpendicular lever arm",
+        "type_or_domain": "length (illustrative)",
+        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
+      },
+      {
+        "id": "tempo",
+        "symbol_latex": "T",
+        "name": "Rep tempo (1-1-2)",
+        "type_or_domain": "seconds (eccentric-pause-concentric)",
+        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+      }
+    ],
+    "equations": [
+      {
+        "id": "joint_torque",
+        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
+        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
+        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "setup",
+        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
+        "state_effect": "Stable starting geometry prior to rep initiation"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "eccentric",
+        "mathematical_operation": "Controlled lengthening with active joint tracking",
+        "state_effect": "Stores controlled stretch tension without joint bounce"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "transition",
+        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
+        "state_effect": "Eliminates elastic rebound and confirms depth control"
+      },
+      {
+        "step_number": 4,
+        "phase_name": "concentric",
+        "mathematical_operation": "Drive smoothly along target load path to clean finish",
+        "state_effect": "Completes force transfer through intended prime movers"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "opening_graphic",
+      "abstract_concept": "Ghosted start-to-end silhouette trail",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": [
+        "line",
+        "path",
+        "circle",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Curved hairline arrow sweeps back in an arc toward the hip instead of vertical toward the shoulder. (hairline crimson stroke draw synced deterministically via T3.bind)",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Twisting torso open vs Keep shoulders square to floor",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.26,
+    "phonetic_lexicon": [
+      {
+        "term": "EZ-bar",
+        "phonetic_respelling": "E-Z bar",
+        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
+      },
+      {
+        "term": "RDL",
+        "phonetic_respelling": "R-D-L",
+        "rationale": "Reads each letter cleanly"
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Spoken naturally instead of digits/acronym"
+      }
+    ]
+  }
+}

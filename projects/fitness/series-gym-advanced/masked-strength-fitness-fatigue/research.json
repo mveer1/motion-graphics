@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "topic_id": "masked-strength-fitness-fatigue",
+    "title": "Too Tired to Show Your Strength",
+    "domain": "health_life_sciences",
+    "difficulty": "intermediate",
+    "target_duration_sec": {
+      "min": 145,
+      "max": 178,
+      "target": 164
+    },
+    "canonical_sources": [
+      {
+        "title": "Morton RH, Fitz-Clarke JR, Banister EW. Modeling human performance in running. J Appl Physiol 1990;69(3):1171-1177.",
+        "authors": "Morton RH, Fitz-Clarke JR, Banister EW",
+        "year": 1990,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2246166/"
+      },
+      {
+        "title": "Busso T. Variable dose-response relationship between exercise training and performance. Med Sci Sports Exerc 2003;35(7):1188-1195.",
+        "authors": "Busso T",
+        "year": 2003,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12840641/"
+      },
+      {
+        "title": "Meeusen R, Duclos M, Foster C, et al. Prevention, diagnosis, and treatment of the overtraining syndrome: joint consensus statement of the ECSS and ACSM. Med Sci Sports Exerc 2013;45(1):186-205.",
+        "authors": "Meeusen R, Duclos M, Foster C, et al",
+        "year": 2013,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23247672/"
+      },
+      {
+        "title": "Bell L, Ruddock A, Boriel J, et al. Effects of a 5-Day Back Squat Overreaching Protocol on Strength Performance, Perceived Recovery and Wellness Responses: A Pilot Trial. J Funct Morphol Kinesiol 2025;10(2):227.",
+        "authors": "Bell L, Ruddock A, Boriel J, et al",
+        "year": 2025,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40566477/"
+      },
+      {
+        "title": "Bell L, Ruddock A, Maden-Wilkinson T, Rogerson D. High-Performance Strength Coaches' Perceptions of Planned Overreaching. Front Sports Act Living 2022;4:893581.",
+        "authors": "Bell L, Ruddock A, Maden-Wilkinson T, Rogerson D",
+        "year": 2022,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35585963/"
+      },
+      {
+        "title": "Bosquet L, Montpetit J, Arvisais D, Mujika I. Effects of tapering on performance: a meta-analysis. Med Sci Sports Exerc 2007;39(8):1358-1365.",
+        "authors": "Bosquet L, Montpetit J, Arvisais D, Mujika I",
+        "year": 2007,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17762369/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters stall during week 6 of hard training, assume their program broke, and randomly switch plans right before their real PR arrives.",
+    "core_thesis": "Accumulated fatigue sits on top of real fitness gains like a heavy coat; easing volume peels fatigue off faster than fitness decays, unmasking strength already built.",
+    "mental_model": "Preparedness = Fitness \u2212 Fatigue (two overlapping exponential curves; coaching model, not a blood test).",
+    "key_takeaway": "Before abandoning a solid program after a flat week, peel off fatigue for 5-10 days and re-test.",
+    "verified_claims": [
+      "Every hard training block creates two overlapping responses: slower-decaying fitness and larger, faster-decaying fatigue; displayed performance reflects fitness minus fatigue.",
+      "Cutting volume allows fatigue to drop faster than fitness, unmasking higher strength performance without adding new muscle during the taper.",
+      "Functional overreaching dips briefly then rebounds higher, whereas non-functional overreaching lingers without rebound and overtraining involves prolonged maladaptation."
+    ],
+    "anti_patterns": [
+      "Presenting Banister formula as an exact biological meter",
+      "Calling a bad gym week 'overtraining syndrome'",
+      "Ignoring calories/sleep/illness when plateaued"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "F_t",
+        "symbol_latex": "F(t)",
+        "name": "Fitness",
+        "type_or_domain": "model",
+        "role": "Slow-decaying adaptation curve"
+      },
+      {
+        "id": "f_t",
+        "symbol_latex": "f(t)",
+        "name": "Fatigue",
+        "type_or_domain": "model",
+        "role": "Larger, fast-decaying mask"
+      },
+      {
+        "id": "P_t",
+        "symbol_latex": "P(t) = p_0 + k_1 F(t) - k_2 f(t)",
+        "name": "Preparedness / Performance",
+        "type_or_domain": "model",
+        "role": "Visible strength on the bar"
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq_banister",
+        "latex": "P(t) = F(t) - f(t)",
+        "spoken_form": "what you can lift today equals fitness you built minus fatigue masking it",
+        "context": "Simplified Banister impulse-response coaching model (Morton et al. 1990)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Accumulate",
+        "mathematical_operation": "F rises; f spikes faster",
+        "state_effect": "Bar feels heavier despite getting stronger."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Masking",
+        "mathematical_operation": "k2*f > k1*F temporarily",
+        "state_effect": "Performance dips \u2014 fake plateau."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Peel Off",
+        "mathematical_operation": "reduce volume -> f decays fast, F holds",
+        "state_effect": "Visible strength jumps above baseline."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "three_curves",
+      "abstract_concept": "Fitness minus fatigue equals preparedness",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": [
+        "path",
+        "line",
+        "circle"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "three synchronized curves subtracting live",
+      "color_token": "accent_secondary_teal"
+    },
+    {
+      "concept_id": "weighted_coat",
+      "abstract_concept": "Fatigue hiding strength",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "rect"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "heavy orange layer fades off Tibi's bar",
+      "color_token": "warning_amber"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.35,
+    "phonetic_lexicon": [
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Natural wording."
+      },
+      {
+        "term": "PR",
+        "phonetic_respelling": "P-R",
+        "rationale": "Letters cleanly pronounced."
+      }
+    ]
+  }
+}

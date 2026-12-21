@@ -74,6 +74,74 @@
       "performance"
      ]
     },
+    "barbell-bent-over-row": {
+     "camera": "side view for flat back and quiet torso angle; rear three-quarter for back muscles",
+     "category": "gym",
+     "errors": [
+      "torso-bobs",
+      "shrug-pull"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "latissimus-dorsi",
+       "trapezius",
+       "rhomboids"
+      ],
+      "secondary": [
+       "deltoid",
+       "biceps-brachii",
+       "erector-spinae",
+       "hamstrings"
+      ],
+      "stabilizer": [
+       "gluteus-maximus",
+       "forearm-flexors",
+       "rectus-abdominis"
+      ]
+     },
+     "name": "Barbell bent-over row",
+     "phases": [
+      "pull",
+      "lower"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "performance"
+     ]
+    },
+    "barbell-ez-bar-curl": {
+     "camera": "front three-quarter view showing both hands on the bar and quiet torso",
+     "category": "gym",
+     "errors": [
+      "torso-swing",
+      "short-bottom"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "biceps-brachii",
+       "brachialis"
+      ],
+      "secondary": [
+       "brachioradialis",
+       "forearm-flexors"
+      ],
+      "stabilizer": [
+       "deltoid",
+       "rectus-abdominis",
+       "erector-spinae"
+      ]
+     },
+     "name": "Barbell / E-Z bar curl",
+     "phases": [
+      "curl",
+      "lower"
+     ],
+     "pillar": [
+      "gym-bodybuilding"
+     ]
+    },
     "bodyweight-squat": {
      "camera": "Side view.",
      "category": "bodyweight",
@@ -101,6 +169,69 @@
       "gym-bodybuilding"
      ]
     },
+    "bulgarian-split-squat": {
+     "camera": "three-quarter front view for knee alignment and rear bench elevation",
+     "category": "gym",
+     "errors": [
+      "knee-caves",
+      "tightrope-stance"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "quadriceps",
+       "gluteus-maximus"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "stabilizer": [
+       "gluteus-medius",
+       "adductors",
+       "erector-spinae",
+       "forearm-flexors"
+      ]
+     },
+     "name": "Bulgarian split squat",
+     "phases": [
+      "descend",
+      "drive"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "strength-for-running"
+     ]
+    },
+    "cable-triceps-pushdown": {
+     "camera": "side view showing straight vertical cable and pinned elbows",
+     "category": "gym",
+     "errors": [
+      "elbow-drift",
+      "leaning-over"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "triceps-brachii"
+      ],
+      "secondary": [
+       "deltoid",
+       "forearm-flexors"
+      ],
+      "stabilizer": [
+       "rectus-abdominis",
+       "erector-spinae"
+      ]
+     },
+     "name": "Cable triceps pushdown",
+     "phases": [
+      "pushdown",
+      "return"
+     ],
+     "pillar": [
+      "gym-bodybuilding"
+     ]
+    },
     "calf-raise": {
      "camera": "Side view.",
      "category": "bodyweight",
@@ -125,6 +256,38 @@
      ],
      "pillar": [
       "strength-for-running"
+     ]
+    },
+    "dead-bug": {
+     "camera": "side three-quarter showing lower back flat against mat during alternating extension",
+     "category": "gym",
+     "errors": [
+      "back-arches",
+      "rushed-flailing"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "rectus-abdominis",
+       "external-oblique"
+      ],
+      "secondary": [
+       "transversus-abdominis",
+       "iliopsoas",
+       "quadriceps"
+      ],
+      "stabilizer": [
+       "deltoid"
+      ]
+     },
+     "name": "Dead bug",
+     "phases": [
+      "reach",
+      "return"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "performance"
      ]
     },
     "deadlift": {
@@ -284,6 +447,40 @@
       "gym-bodybuilding"
      ]
     },
+    "face-pull": {
+     "camera": "top three-quarter or side view showing hands finishing behind elbows",
+     "category": "gym",
+     "errors": [
+      "elbows-lead-hands",
+      "rib-flare"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "deltoid",
+       "trapezius",
+       "rhomboids"
+      ],
+      "secondary": [
+       "infraspinatus",
+       "rotator-cuff"
+      ],
+      "stabilizer": [
+       "rectus-abdominis",
+       "erector-spinae",
+       "forearm-flexors"
+      ]
+     },
+     "name": "Cable face pull",
+     "phases": [
+      "pull",
+      "return"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "performance"
+     ]
+    },
     "forward-lunge": {
      "camera": "side view for the step length and both knee angles; front for front-knee tracking",
      "category": "gym",
@@ -317,6 +514,103 @@
      "pillar": [
       "strength-for-running",
       "gym-bodybuilding"
+     ]
+    },
+    "goblet-squat": {
+     "camera": "three-quarter front view showing upright torso, flat feet, and elbows inside knees",
+     "category": "gym",
+     "errors": [
+      "weight-drifts",
+      "heels-lift"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "quadriceps",
+       "gluteus-maximus"
+      ],
+      "secondary": [
+       "adductors",
+       "erector-spinae"
+      ],
+      "stabilizer": [
+       "rectus-abdominis",
+       "soleus",
+       "gastrocnemius",
+       "biceps-brachii"
+      ]
+     },
+     "name": "Goblet squat",
+     "phases": [
+      "descend",
+      "stand"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "performance"
+     ]
+    },
+    "hammer-curl": {
+     "camera": "side three-quarter showing neutral handshake wrist and quiet elbows",
+     "category": "gym",
+     "errors": [
+      "shoulder-swing",
+      "wrist-twist"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "biceps-brachii",
+       "brachialis"
+      ],
+      "secondary": [
+       "brachioradialis",
+       "forearm-flexors"
+      ],
+      "stabilizer": [
+       "deltoid",
+       "rectus-abdominis"
+      ]
+     },
+     "name": "Hammer curl",
+     "phases": [
+      "curl",
+      "lower"
+     ],
+     "pillar": [
+      "gym-bodybuilding"
+     ]
+    },
+    "hanging-leg-raise": {
+     "camera": "side view showing quiet torso and visible upward pelvis curl",
+     "category": "gym",
+     "errors": [
+      "hip-swing",
+      "straight-hang-stop"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "rectus-abdominis",
+       "external-oblique"
+      ],
+      "secondary": [
+       "iliopsoas",
+       "forearm-flexors"
+      ],
+      "stabilizer": [
+       "latissimus-dorsi",
+       "quadriceps"
+      ]
+     },
+     "name": "Hanging leg raise",
+     "phases": [
+      "raise",
+      "lower"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "performance"
      ]
     },
     "hip-thrust": {
@@ -373,6 +667,37 @@
      "phases": [
       "curling",
       "lowering"
+     ],
+     "pillar": [
+      "gym-bodybuilding"
+     ]
+    },
+    "incline-dumbbell-press": {
+     "camera": "three-quarter front view showing bench angle, elbow path, and upper-chest work",
+     "category": "gym",
+     "errors": [
+      "bench-too-steep",
+      "elbow-flare"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "pectoralis-major",
+       "deltoid",
+       "triceps-brachii"
+      ],
+      "secondary": [
+       "serratus-anterior"
+      ],
+      "stabilizer": [
+       "rectus-abdominis",
+       "rotator-cuff"
+      ]
+     },
+     "name": "Incline dumbbell press",
+     "phases": [
+      "lower",
+      "press"
      ],
      "pillar": [
       "gym-bodybuilding"
@@ -918,6 +1243,35 @@
       "performance"
      ]
     },
+    "skull-crusher": {
+     "camera": "side view showing slight backward upper-arm tilt and flat floor feet",
+     "category": "gym",
+     "errors": [
+      "vertical-rest",
+      "elbow-flare"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "triceps-brachii"
+      ],
+      "secondary": [
+       "deltoid",
+       "forearm-flexors"
+      ],
+      "stabilizer": [
+       "rectus-abdominis"
+      ]
+     },
+     "name": "Skull crusher (lying triceps extension)",
+     "phases": [
+      "lower",
+      "extend"
+     ],
+     "pillar": [
+      "gym-bodybuilding"
+     ]
+    },
     "split-squat": {
      "camera": "side view for the stance length and the front shin; front for knee tracking",
      "category": "gym",
@@ -1019,6 +1373,39 @@
      "pillar": [
       "strength-for-running",
       "performance"
+     ]
+    },
+    "walking-lunge": {
+     "camera": "side lateral tracking view showing forward translation and hovering back knee",
+     "category": "gym",
+     "errors": [
+      "tightrope-step",
+      "knee-slam"
+     ],
+     "kinematics": "conceptual",
+     "muscles": {
+      "primary": [
+       "quadriceps",
+       "gluteus-maximus"
+      ],
+      "secondary": [
+       "hamstrings"
+      ],
+      "stabilizer": [
+       "gluteus-medius",
+       "adductors",
+       "erector-spinae",
+       "forearm-flexors"
+      ]
+     },
+     "name": "Walking lunge",
+     "phases": [
+      "step-lower",
+      "drive-through"
+     ],
+     "pillar": [
+      "gym-bodybuilding",
+      "strength-for-running"
      ]
     }
    },

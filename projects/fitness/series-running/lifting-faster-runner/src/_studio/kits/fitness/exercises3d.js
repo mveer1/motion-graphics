@@ -272,9 +272,10 @@
     build: function (stage, fig, m, o) {
       o = o || {};
       var p = fig.id ? fig.id + '.' : '', at = o.at || 0, reps = o.reps || 3, per = o.period || 3.4;
+      var x0 = o.x || 0, z0 = o.z || 0;
       var dbs = [EQ.dumbbell(0.8), EQ.dumbbell(0.8)]; fig.hold('L', dbs[0]); fig.hold('R', dbs[1]);
       fig.roles(X3.raise.acts);
-      var stance = { fxL: 48, fzL: 0, fyawL: 6, fxR: -48, fzR: 0, fyawR: -6, x: 0, y: 370, z: 0, lean: 0, gazL: 1, gazR: 1 };
+      var stance = { fxL: x0 + 48, fzL: z0, fyawL: 6, fxR: x0 - 48, fzR: z0, fyawR: -6, x: x0, y: 370, z: z0, lean: 0, gazL: 1, gazR: 1 };
       var low = sym({ sh: 5, pl: 22, el: 14, wr: 0 }), high = sym({ sh: 88, pl: 14, el: 16, wr: -6 });
       m.base(pref(p, merge(stance, low)));
       var end = m.cycle(at, per, reps, [
@@ -2315,6 +2316,20 @@
       var ux = cfg.touch / UA, uy = hB / UA, uo = Math.sqrt(Math.max(0.01, 1 - ux * ux - uy * uy));
       c = UA * uo; xB = cfg.touch; rB = Math.hypot(xB, hB + FA, c);      // the wrist straight above the elbow at the bottom
     }
+    // Tibi 0.8.0 moves shL/shR slightly away from the hand at lockout (girdle), which pushed the wrist target 0.2-0.3
+    // units past the 239-unit IK reach cap. Pull rT safely inside the moved joint's reach (both genders, after c is solved).
+    if (fig.girdleOn !== false) {
+      for (var gp = 0; gp < 4; gp++) {
+        fig.apply(pref(p, merge(lie, arm(0))));
+        var shW = new V3m().setFromMatrixPosition(fig.bone.shL.matrixWorld);
+        var rGH = new V3m(fig.spec.shx, fig.spec.shy - 150, -2).applyMatrix4(fig.bone.chest.matrixWorld);
+        var wy0 = Math.sqrt(Math.max(0, rT * rT - x0 * x0 - c * c));
+        var tgtW = rGH.clone().add(new V3m(x0, wy0, -c));
+        var over = tgtW.distanceTo(shW) - 237.8;
+        if (over > 0.01) rT = Math.max(180, rT - over);
+        else break;
+      }
+    }
     m.base(pref(p, merge(lie, arm(0))));
     function keys(s) { return pref(p, arm(s)); }
     var end = reps(m, at, per, n, keys, def.rhythm);
@@ -3293,6 +3308,1011 @@
     build: function (stage, fig, m, o) { return buildOneArmRow(X3['one-arm-row-twist'], stage, fig, m, o, merge(ROW1, { garR: 0, twist: 22 })); },
     camera: X3['one-arm-row'].camera,
     checks: function (fig, v, t, out) { oneArmRowChecks(fig, v, t, out, { roll: null, twist: 12 }); }
+  };
+
+  // ================================================================ GYM EXERCISES SERIES EXPANSION (2026-12-21)
+  // 10 stations ported from series-gym-101 (converted to T3.colors.* neutral steel/pad palette),
+  // 2 adaptations of split/lunge rigs, and 5 new rigs (bent-over row, face pull, goblet squat,
+  // hanging leg raise, dead bug). All motion keys prefixed with fig.id; illustrative kinematics.
+
+  // ---------------------------------------------------------------- helper: link a rigid bar to both fists
+  function linkBar(fig, bar, extraFn) {
+    afterApply(fig, function (pose) {
+      var FL = fistPoint(fig, 'L'), FR = fistPoint(fig, 'R');
+      var mid = FL.clone().add(FR).multiplyScalar(0.5);
+      var dir = FR.clone().sub(FL);
+      if (dir.lengthSq() > 1e-4) {
+        dir.normalize();
+        bar.position.copy(mid);
+        bar.quaternion.setFromUnitVectors(new V3m(1, 0, 0), dir);
+        bar.updateMatrixWorld(true);
+      }
+      if (extraFn) extraFn(mid, FL, FR, pose);
+    });
+  }
+
+  // ---------------------------------------------------------------- 4A.1 incline-dumbbell-press (30 deg bench)
+  function buildInclineDBPress(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, S = armSpec(fig);
+    fig.roles(def.acts);
+    var dbs = [EQ.dumbbell(0.95), EQ.dumbbell(0.95)]; fig.hold('L', dbs[0]); fig.hold('R', dbs[1]);
+    var held = fig.supports ? fig.supports.splice(0) : [];
+    var pitch = -60, lean = -4, ca = pitch + lean, hipY = 232, hipZ = z0 + 18;
+    // Elbow sweeps from modest flare just below chest to stacked high press; forearms stay vertical in world space.
+    var uB = norm3([0.78, -0.18, 0.59]), uT = norm3([0.24, 0.96, 0.14]);
+    function keys(s) {
+      var u = slerp3(uB, uT, s), f = worldToChest(new V3m(0, 1, 0), ca);
+      var k = { x: x0, y: hipY, z: hipZ, pitch: pitch, lean: lean, neckF: 28, headF: 18, gaxL: 1, gaxR: 1, garL: 60, garR: -60, wrL: 0, wrR: 0 };
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? 1 : -1;
+        var uc = worldToChest(new V3m(sg * u[0], u[1], u[2]), ca);
+        merge2(k, chestArm(S, sd, elbowDriven(S, sd, uc, f), uc));
+        k['fx' + sd] = x0 + sg * 60; k['fz' + sd] = z0 + 195; k['fyaw' + sd] = sg * 8; k['kw' + sd] = 1; k['ikLeg' + sd] = 1;
+      });
+      return pref(p, k);
+    }
+    fig.apply(keys(0));
+    var K = fig.world('knL'), seat = seatFromSkin(fig, pitch, function (z) { return z < K.z - 28; });
+    var bp = backFromSkin(fig, pitch, seat.top + 80);
+    var mach = new THREE.Group(), steelS = T3.colors.steelShade;
+    var seatLen = Math.max(95, K.z - 28 - (seat.zBack - 24));
+    var sp = box(142, 26, seatLen, T3.colors.pad); sp.position.set(x0, seat.top - 13, K.z - 28 - seatLen / 2); mach.add(sp);
+    var sc = box(128, 6, seatLen - 12, T3.colors.padTop); sc.position.set(x0, seat.top - 2, sp.position.z); mach.add(sc);
+    var padLen = 300, padMidY = seat.top + Math.sin(30 * D2R) * (padLen * 0.5) + 46;
+    var backPad = padOnPlane(bp, padMidY, padLen, 134); backPad.position.x = x0; mach.add(backPad);
+    var rail = box(40, 16, 400, steelS); rail.position.set(x0, 8, z0 - 20); mach.add(rail);
+    var pF = box(28, seat.top - 26, 28, steelS); pF.position.set(x0, (seat.top - 26) / 2, sp.position.z); mach.add(pF);
+    var pB = box(28, seat.top + 100, 28, steelS); pB.position.set(x0, (seat.top + 100) / 2, z0 - 155); mach.add(pB);
+    addProp(stage, fig, mach);
+    if (fig.supports) {
+      Array.prototype.push.apply(fig.supports, held);
+      mach.updateWorldMatrix(true, true);
+      fig.supports.push(new THREE.Box3().setFromObject(backPad));
+    }
+    fig.apply({});
+    m.base(keys(1));
+    var end = reps(m, at, per, n, function (s) { return keys(1 - s); }, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = function (s) { return keys(1 - s); };
+    fig.incPress = { def: def, clock: { at: at, period: per, reps: n }, seatTop: seat.top, back: bp };
+    return end;
+  }
+  X3['incline-dumbbell-press'] = {
+    id: 'incline-dumbbell-press', name: 'Incline dumbbell press (30°)', knowledge: 'incline-dumbbell-press', period: 3.4,
+    phaseMap: [{ id: 'lockout', kind: 'hold', label: 'Lockout', a: 0, b: 0.05, cue: 'Wrists stacked over shoulders' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.05, b: 0.48, cue: 'Forearms stay vertical' },
+      { id: 'end-range', kind: 'hold', label: 'Bottom', a: 0.48, b: 0.54, cue: 'Elbows slightly tucked' }, { id: 'concentric', kind: 'up', label: 'Press', a: 0.54, b: 0.92, cue: 'Press up smoothly' },
+      { id: 'lockout2', kind: 'hold', label: 'Lockout', a: 0.92, b: 1.0, cue: 'Back on the angled pad' }],
+    rhythm: { down: [0.05, 0.48], up: [0.54, 0.92], downEase: 'sine.inOut', upEase: 'power2.inOut' },
+    acts: { pec: 3, 'delt-front': 3, triceps: 3, serratus: 2, abs: 1 },
+    peaks: { pec: 1.0, 'delt-front': 0.8, triceps: 0.7, serratus: 0.45, abs: 0.3 },
+    shots: { three: { az: 42, el: 18 }, side: { az: 84, el: 10 }, front: { az: 14, el: 22 }, above: { az: 24, el: 58 } },
+    build: function (stage, fig, m, o) { return buildInclineDBPress(X3['incline-dumbbell-press'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 330, tz: 20 }, dist: 2350, fov: 26 },
+    checks: function (fig, v, t, out) {
+      ['L', 'R'].forEach(function (sd) {
+        var e = fig.world('el' + sd), h = wristW(fig, sd);
+        var tilt = Math.acos(Math.max(-1, Math.min(1, (h.y - e.y) / (h.distanceTo(e) || 1)))) / D2R;
+        out.forearmTilt = Math.max(out.forearmTilt || 0, tilt);
+        if (tilt > 15) flagOnce(out, 'incline press: forearm leans ' + tilt.toFixed(1) + ' deg off vertical (max 15)');
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.2 dumbbell-chest-fly (flat bench wide hug)
+  function buildDumbbellFly(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.5;
+    var x0 = o.x || 0, z0 = o.z || 0, benchTop = 175;
+    var bench = EQ.bench({ x: x0 - 190, z: z0, y: benchTop, w: 135, l: 560, yaw: 90 }); addProp(stage, fig, bench); restsOn(fig, bench);
+    var dbs = [EQ.dumbbell(0.8), EQ.dumbbell(0.8)]; fig.hold('L', dbs[0]); fig.hold('R', dbs[1]);
+    fig.roles(def.acts);
+    // Lying supine, head to -x, feet to +x (exact same orientation as X3.press so benchRest/arch apply cleanly!).
+    var lie = { x: x0, y: benchTop + 47, z: z0, pitch: -90, yaw: 90, lean: 0,
+      fxL: x0 + 150, fzL: z0 - 62, fyawL: 90, fxR: x0 + 150, fzR: z0 + 62, fyawR: 90, kfL: 14, kfR: 14,
+      ikL: 1, ikR: 1, gazL: 1, gazR: 1, wrL: 0, wrR: 0 };
+    // Wide arc in the vertical YZ plane across the chest with fixed soft elbow bend (~24 deg).
+    var UA = 134, FA = 106, bend = 24 * D2R, R = Math.sqrt(UA * UA + FA * FA + 2 * UA * FA * Math.cos(bend));
+    // Elbow angle from straight up (+y = 0) outward to wide horizontal stretch (78 deg).
+    function arm(s) { // s: 0 = top hug, 1 = wide stretch
+      var th = lerp(12, 80, s) * D2R, r = {};
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? -1 : 1; // left is world -z
+        var hy = R * Math.cos(th), hz = sg * R * Math.sin(th);
+        var ey = UA * Math.cos(th) + 12, ez = sg * (UA * Math.sin(th) - 6);
+        r['hx' + sd] = 8; r['hy' + sd] = hy; r['hz' + sd] = hz;
+        r['px' + sd] = 0.08; r['py' + sd] = ey / UA; r['pz' + sd] = ez / UA;
+      });
+      return r;
+    }
+    merge2(lie, solveArch(fig, p, merge(lie, arm(0)), benchTop, 20));
+    m.base(pref(p, merge(lie, arm(0))));
+    var end = reps(m, at, per, n, function (s) { return pref(p, arm(s)); }, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = function (s) { return pref(p, arm(s)); };
+    return end;
+  }
+  X3['dumbbell-chest-fly'] = {
+    id: 'dumbbell-chest-fly', name: 'Dumbbell chest fly', knowledge: 'dumbbell-fly', period: 3.5,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Top hug', a: 0, b: 0.05, cue: 'Soft elbows, palms in' }, { id: 'eccentric', kind: 'down', label: 'Open wide', a: 0.05, b: 0.48, cue: 'Wide arc, gentle chest stretch' },
+      { id: 'end-range', kind: 'hold', label: 'Stretch', a: 0.48, b: 0.55, cue: 'Do not drop too deep' }, { id: 'concentric', kind: 'up', label: 'Hug up', a: 0.55, b: 0.92, cue: 'Squeeze arms smoothly together' },
+      { id: 'lockout', kind: 'hold', label: 'Top hug', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.48], up: [0.55, 0.92], downEase: 'sine.inOut', upEase: 'power2.inOut' },
+    acts: { pec: 3, 'delt-front': 2, biceps: 1, serratus: 1 },
+    peaks: { pec: 1.0, 'delt-front': 0.55, biceps: 0.3, serratus: 0.35 },
+    shots: { three: { az: 38, el: 28 }, headEnd: { az: 270, el: 22 }, foot: { az: 90, el: 20 }, above: { az: 16, el: 66 } },
+    build: function (stage, fig, m, o) { return buildDumbbellFly(X3['dumbbell-chest-fly'], stage, fig, m, o); },
+    camera: { target: { tx: -120, ty: 265, tz: 0 }, dist: 2150, fov: 28 },
+    checks: function (fig, v, t, out) {
+      benchRest(fig, out);
+      ['L', 'R'].forEach(function (sd) {
+        var el = 180 - T3.jointAngle(fig, 'sh' + sd, 'el' + sd, 'hand' + sd);
+        range(out, 'elbowBend', el);
+        if (el < 8 || el > 48) flagOnce(out, 'chest fly: elbow bend ' + el.toFixed(1) + ' deg outside soft-bend range (8-48)');
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.3 rear-delt-fly (chest-supported V2 from shoulder-training-guide)
+  function buildRearDeltFly(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0;
+    fig.hold('L', EQ.dumbbell(0.72)); fig.hold('R', EQ.dumbbell(0.72));
+    fig.roles(def.acts);
+    // Neutral studio pad & steel palette (converted from series-gym-101 dark #2A3248/#4E5B7F).
+    var benchGroup = new THREE.Group(); benchGroup.position.set(x0, 0, z0);
+    var pad = box(92, 22, 225, T3.colors.pad); pad.position.set(0, 342, 118); pad.rotation.x = -0.66; benchGroup.add(pad);
+    var cap = box(80, 6, 210, T3.colors.padTop); cap.position.set(0, 350, 112); cap.rotation.x = -0.66; benchGroup.add(cap);
+    var post1 = box(26, 355, 26, T3.colors.steelShade); post1.position.set(0, 177, 176); benchGroup.add(post1);
+    var post2 = box(26, 228, 26, T3.colors.steelShade); post2.position.set(0, 114, 62); benchGroup.add(post2);
+    var rail = box(140, 16, 220, T3.colors.steelShade); rail.position.set(0, 8, 120); benchGroup.add(rail);
+    addProp(stage, fig, benchGroup);
+    // Calibrate feet to floor while torso leans cleanly against the chest pad.
+    var stance = { fxL: x0 + 54, fzL: z0 - 95, fyawL: 8, fxR: x0 - 54, fzR: z0 - 95, fyawR: -8, x: x0, y: 344, z: z0 - 15, lean: 48, neckF: -18, headF: -10, gazL: 1, gazR: 1 };
+    var low = sym({ sh: 40, pl: 56, el: 20, wr: 0 }), high = sym({ sh: 86, pl: -18, el: 22, wr: 0 });
+    function keys(s) {
+      var k = merge(stance, {
+        shL: lerp(40, 86, s), shR: lerp(40, 86, s),
+        plL: lerp(56, -18, s), plR: lerp(56, -18, s),
+        elL: lerp(20, 22, s), elR: lerp(20, 22, s), wrL: 0, wrR: 0
+      });
+      return pref(p, k);
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys;
+    return end;
+  }
+  X3['rear-delt-fly'] = {
+    id: 'rear-delt-fly', name: 'Chest-supported rear-delt fly', knowledge: 'rear-delt-fly', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Hang', a: 0, b: 0.05, cue: 'Chest resting on the pad' }, { id: 'concentric', kind: 'up', label: 'Sweep out', a: 0.05, b: 0.42, cue: 'Lead wide with elbows soft' },
+      { id: 'end-range', kind: 'hold', label: 'Top', a: 0.42, b: 0.50, cue: 'Squeeze rear shoulders' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.50, b: 0.94, cue: 'Control back down' },
+      { id: 'reset', kind: 'hold', label: 'Hang', a: 0.94, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.42], up: [0.50, 0.94], downEase: 'power1.inOut', upEase: 'sine.inOut' },
+    acts: { 'delt-rear': 3, trap: 3, erector: 1 },
+    peaks: { 'delt-rear': 1.0, trap: 0.7, erector: 0.35 },
+    shots: { backThree: { az: 140, el: 22 }, back: { az: 178, el: 18 }, side: { az: 86, el: 12 }, above: { az: 150, el: 56 } },
+    build: function (stage, fig, m, o) { return buildRearDeltFly(X3['rear-delt-fly'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 380, tz: 30 }, dist: 2300, fov: 26 },
+    checks: function (fig, v, t, out) {
+      ['L', 'R'].forEach(function (sd) {
+        var el = 180 - T3.jointAngle(fig, 'sh' + sd, 'el' + sd, 'hand' + sd);
+        range(out, 'elbowBend', el);
+        if (el < 8 || el > 40) flagOnce(out, 'rear-delt fly: elbow bend ' + el.toFixed(1) + ' deg outside soft arc (8-40)');
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.4 barbell-ez-bar-curl (standing rigid bar linked to both fists)
+  function buildEZBarCurl(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0;
+    fig.roles(def.acts);
+    // Subtle angled EZ-bar silhouette (neutral steel/plates).
+    var bar = EQ.barbell({ half: 225, plate: 38 }); addProp(stage, fig, bar);
+    var stance = { fxL: x0 + 48, fzL: z0, fyawL: 8, fxR: x0 - 48, fzR: z0, fyawR: -8, x: x0, y: 370, z: z0, kwL: 1, kwR: 1 };
+    function keys(s) {
+      return pref(p, merge(stance, {
+        shL: 4 + s * 10, shR: 4 + s * 10,
+        plL: 88, plR: 88,
+        elL: 10 + s * 118, elR: 10 + s * 118,
+        prL: -78, prR: -78,
+        lean: -s * 3, neckF: 3, wrL: 0, wrR: 0
+      }));
+    }
+    linkBar(fig, bar);
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.bar = bar;
+    return end;
+  }
+  X3['barbell-ez-bar-curl'] = {
+    id: 'barbell-ez-bar-curl', name: 'Barbell / E-Z bar curl', knowledge: 'barbell-ez-bar-curl', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Start', a: 0, b: 0.05, cue: 'Elbows quiet by ribs' }, { id: 'concentric', kind: 'up', label: 'Curl up', a: 0.05, b: 0.38, cue: 'Only forearms move' },
+      { id: 'end-range', kind: 'hold', label: 'Top', a: 0.38, b: 0.46, cue: 'Wrists straight' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.46, b: 0.92, cue: 'Slow full extension' },
+      { id: 'reset', kind: 'hold', label: 'Straight arms', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.38], up: [0.46, 0.92], downEase: 'power1.inOut', upEase: 'sine.inOut' },
+    acts: { biceps: 3, brach: 3, flexor: 2, 'delt-front': 1, abs: 1, erector: 1 },
+    peaks: { biceps: 1.0, brach: 0.85, flexor: 0.55, 'delt-front': 0.3, abs: 0.3, erector: 0.25 },
+    shots: { three: { az: 38, el: 10 }, front: { az: 12, el: 8 }, side: { az: 88, el: 6 } },
+    build: function (stage, fig, m, o) { return buildEZBarCurl(X3['barbell-ez-bar-curl'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 420, tz: 0 }, dist: 2150, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var FL = fistPoint(fig, 'L'), FR = fistPoint(fig, 'R');
+      var lvl = Math.abs(FL.y - FR.y);
+      out.barTilt = Math.max(out.barTilt || 0, lvl);
+      if (lvl > 2) flagOnce(out, 'ez curl: bar tilts ' + lvl.toFixed(1) + ' units between hands');
+      var ta = Math.abs(trunkAngle(fig));
+      out.trunkMax = Math.max(out.trunkMax || 0, ta);
+      if (ta > 8) flagOnce(out, 'ez curl: trunk swings ' + ta.toFixed(1) + ' deg (max 8)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.5 hammer-curl (neutral handshake grip pr=0)
+  function buildHammerCurl(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.2;
+    var x0 = o.x || 0, z0 = o.z || 0;
+    fig.roles(def.acts);
+    fig.hold('L', EQ.dumbbell(0.95)); fig.hold('R', EQ.dumbbell(0.95));
+    var stance = { fxL: x0 + 46, fzL: z0, fyawL: 8, fxR: x0 - 46, fzR: z0, fyawR: -8, x: x0, y: 370, z: z0, kwL: 1, kwR: 1 };
+    function keys(s) {
+      return pref(p, merge(stance, {
+        shL: 6 + s * 8, shR: 6 + s * 8,
+        plL: 85, plR: 85,
+        elL: 10 + s * 120, elR: 10 + s * 120,
+        prL: 0, prR: 0, lean: -s * 2, wrL: 0, wrR: 0
+      }));
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys;
+    return end;
+  }
+  X3['hammer-curl'] = {
+    id: 'hammer-curl', name: 'Hammer curl', knowledge: 'hammer-curl', period: 3.2,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Start', a: 0, b: 0.05, cue: 'Palms face inward' }, { id: 'concentric', kind: 'up', label: 'Curl up', a: 0.05, b: 0.38, cue: 'Thumbs lead upward' },
+      { id: 'end-range', kind: 'hold', label: 'Top', a: 0.38, b: 0.46, cue: 'Elbows quiet by ribs' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.46, b: 0.92, cue: 'Control all the way down' },
+      { id: 'reset', kind: 'hold', label: 'Straight arms', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.38], up: [0.46, 0.92], downEase: 'power1.inOut', upEase: 'sine.inOut' },
+    acts: { biceps: 3, brach: 3, flexor: 2, 'delt-front': 1, abs: 1 },
+    peaks: { biceps: 0.85, brach: 0.95, flexor: 0.85, 'delt-front': 0.25, abs: 0.25 },
+    shots: { three: { az: 44, el: 10 }, side: { az: 88, el: 6 }, front: { az: 14, el: 8 } },
+    build: function (stage, fig, m, o) { return buildHammerCurl(X3['hammer-curl'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 420, tz: 0 }, dist: 2150, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var ta = Math.abs(trunkAngle(fig));
+      out.trunkMax = Math.max(out.trunkMax || 0, ta);
+      if (ta > 6) flagOnce(out, 'hammer curl: trunk leans ' + ta.toFixed(1) + ' deg (max 6)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.6 incline-dumbbell-curl (45 deg bench, arms trail behind torso)
+  function buildInclineDBCurl(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0;
+    fig.roles(def.acts);
+    fig.hold('L', EQ.dumbbell(0.9)); fig.hold('R', EQ.dumbbell(0.9));
+    var held = fig.supports ? fig.supports.splice(0) : [];
+    var pitch = -42, lean = -6, hipY = 230, hipZ = z0 + 24;
+    var S = armSpec(fig);
+    function keys(s) {
+      var k = {
+        x: x0, y: hipY, z: hipZ, pitch: pitch, lean: lean, neckF: 28, headF: 12,
+        fxL: x0 + 56, fzL: z0 + 200, fyawL: 8, fxR: x0 - 56, fzR: z0 + 200, fyawR: -8, kwL: 1, kwR: 1, ikLegL: 1, ikLegR: 1,
+        gaxL: 1, gaxR: 1, garL: -60, garR: 60, wrL: 0, wrR: 0
+      };
+      // World-space vertical hanging upper arm behind torso; forearm hangs down at s=0 and curls forward/up cleanly!
+      var elAng = lerp(12, 134, s) * D2R;
+      var hz = 104 * Math.sin(elAng), hy = -130 - 104 * Math.cos(elAng);
+      // Keep wrist comfortably inside 238 reach from shoulder
+      var d = Math.hypot(16, hy, hz); if (d > 234) { hy *= 234 / d; hz *= 234 / d; }
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? 1 : -1;
+        k['ik' + sd] = 1; k['ikc' + sd] = 0;
+        k['hx' + sd] = sg * 16; k['hy' + sd] = hy; k['hz' + sd] = hz;
+        k['px' + sd] = sg * 0.14; k['py' + sd] = -1; k['pz' + sd] = -0.18;
+      });
+      return pref(p, k);
+    }
+    fig.apply(keys(0));
+    var K = fig.world('knL'), seat = seatFromSkin(fig, pitch, function (z) { return z < K.z - 26; });
+    var bp = backFromSkin(fig, pitch, seat.top + 80);
+    var mach = new THREE.Group(), steelS = T3.colors.steelShade;
+    var seatLen = Math.max(95, K.z - 26 - (seat.zBack - 24));
+    var sp = box(136, 24, seatLen, T3.colors.pad); sp.position.set(x0, seat.top - 12, K.z - 26 - seatLen / 2); mach.add(sp);
+    var sc = box(122, 6, seatLen - 12, T3.colors.padTop); sc.position.set(x0, seat.top - 2, sp.position.z); mach.add(sc);
+    var backPad = padOnPlane(bp, seat.top + 150, 290, 114); backPad.position.x = x0; mach.add(backPad);
+    var rail = box(40, 16, 380, steelS); rail.position.set(x0, 8, z0 - 30); mach.add(rail);
+    var pF = box(26, seat.top - 24, 26, steelS); pF.position.set(x0, (seat.top - 24) / 2, sp.position.z); mach.add(pF);
+    var pB = box(26, seat.top + 120, 26, steelS); pB.position.set(x0, (seat.top + 120) / 2, z0 - 155); mach.add(pB);
+    addProp(stage, fig, mach);
+    if (fig.supports) {
+      Array.prototype.push.apply(fig.supports, held);
+      mach.updateWorldMatrix(true, true);
+      fig.supports.push(new THREE.Box3().setFromObject(backPad));
+    }
+    fig.apply({});
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys;
+    return end;
+  }
+  X3['incline-dumbbell-curl'] = {
+    id: 'incline-dumbbell-curl', name: 'Incline dumbbell curl', knowledge: 'incline-curl', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Stretch', a: 0, b: 0.05, cue: 'Arms hang straight behind torso' }, { id: 'concentric', kind: 'up', label: 'Curl up', a: 0.05, b: 0.38, cue: 'Keep elbows back' },
+      { id: 'end-range', kind: 'hold', label: 'Top', a: 0.38, b: 0.46, cue: 'Squeeze gently' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.46, b: 0.92, cue: 'Slow back into stretch' },
+      { id: 'reset', kind: 'hold', label: 'Stretch', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.38], up: [0.46, 0.92], downEase: 'power1.inOut', upEase: 'sine.inOut' },
+    acts: { biceps: 3, brach: 3, flexor: 2 },
+    peaks: { biceps: 1.0, brach: 0.85, flexor: 0.45 },
+    shots: { side: { az: 84, el: 10 }, three: { az: 52, el: 12 }, front: { az: 16, el: 12 } },
+    build: function (stage, fig, m, o) { return buildInclineDBCurl(X3['incline-dumbbell-curl'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 330, tz: 10 }, dist: 2350, fov: 26 },
+    checks: function (fig, v, t, out) {
+      ['L', 'R'].forEach(function (sd) {
+        var el = fig.world('el' + sd), sh = fig.world('sh' + sd);
+        if (el.z - sh.z > 60) flagOnce(out, 'incline curl: elbow drifts far forward (' + (el.z - sh.z).toFixed(0) + ')');
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.7 overhead-triceps-extension (standing overhead hinge)
+  function buildOverheadTriExt(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0;
+    fig.roles(def.acts);
+    var dbs = [EQ.dumbbell(0.75), EQ.dumbbell(0.75)]; fig.hold('L', dbs[0]); fig.hold('R', dbs[1]);
+    var stance = { fxL: x0 + 50, fzL: z0, fyawL: 8, fxR: x0 - 50, fzR: z0, fyawR: -8, x: x0, y: 370, z: z0, kwL: 1, kwR: 1 };
+    function keys(s) {
+      // s: 0 = deep stretched bend behind head, 1 = tall lockout overhead (kept <= 165 sh to stay within 175 limit).
+      return pref(p, merge(stance, {
+        shL: 158, shR: 158, plL: 74, plR: 74,
+        elL: lerp(124, 14, s), elR: lerp(124, 14, s),
+        prL: 0, prR: 0, lean: 2, neckF: 2, headF: 0, wrL: 0, wrR: 0
+      }));
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys;
+    return end;
+  }
+  X3['overhead-triceps-extension'] = {
+    id: 'overhead-triceps-extension', name: 'Overhead triceps extension', knowledge: 'overhead-triceps-extension', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Stretch', a: 0, b: 0.05, cue: 'Elbows high, ribs down' }, { id: 'concentric', kind: 'up', label: 'Extend', a: 0.05, b: 0.40, cue: 'Straighten forearms overhead' },
+      { id: 'end-range', kind: 'hold', label: 'Top', a: 0.40, b: 0.48, cue: 'Do not arch lower back' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.48, b: 0.94, cue: 'Deep stretch behind head' },
+      { id: 'reset', kind: 'hold', label: 'Stretch', a: 0.94, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.40], up: [0.48, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' },
+    acts: { triceps: 3, 'delt-rear': 1, abs: 1, erector: 1 },
+    peaks: { triceps: 1.0, 'delt-rear': 0.25, abs: 0.35, erector: 0.25 },
+    shots: { three: { az: 48, el: 10 }, side: { az: 88, el: 8 }, back: { az: 168, el: 12 } },
+    build: function (stage, fig, m, o) { return buildOverheadTriExt(X3['overhead-triceps-extension'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 495, tz: 0 }, dist: 2450, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var ta = Math.abs(trunkAngle(fig));
+      out.trunkMax = Math.max(out.trunkMax || 0, ta);
+      if (ta > 8) flagOnce(out, 'overhead triceps: trunk arches ' + ta.toFixed(1) + ' deg (max 8)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.8 skull-crusher (flat bench, slight backward arm tilt)
+  function buildSkullCrusher(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, benchTop = 175;
+    var bench = EQ.bench({ x: x0 - 190, z: z0, y: benchTop, w: 135, l: 560, yaw: 90 }); addProp(stage, fig, bench); restsOn(fig, bench);
+    var bar = EQ.barbell({ half: 195, plate: 34 }); addProp(stage, fig, bar);
+    fig.roles(def.acts);
+    // Lying supine, head to -x, feet flat on floor (+x).
+    var lie = { x: x0, y: benchTop + 47, z: z0, pitch: -90, yaw: 90, lean: 0,
+      fxL: x0 + 150, fzL: z0 - 62, fyawL: 90, fxR: x0 + 150, fzR: z0 + 62, fyawR: 90, kfL: 14, kfR: 14,
+      ikL: 1, ikR: 1, gazL: 1, gazR: 1, wrL: 0, wrR: 0 };
+    // Upper arms hold steady ~14 deg tilt backward toward the head (-x) so triceps keep tension at the top!
+    var UA = 134, FA = 106, tilt = 14 * D2R, c = 66;
+    var ex = -UA * Math.sin(tilt), ey = UA * Math.cos(tilt);
+    function arm(s) { // s: 0 = angled top extension, 1 = forehead/behind-head flexion
+      var bend = lerp(16, 118, s) * D2R; // forearm rotates backward around fixed elbow
+      var faAng = tilt + bend;
+      var wx = ex - FA * Math.sin(faAng), wy = ey + FA * Math.cos(faAng);
+      // Keep inside reach safely
+      var dist = Math.hypot(wx, wy, c);
+      if (dist > 236) { var sc = 236 / dist; wx *= sc; wy *= sc; }
+      var r = {};
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? -1 : 1;
+        r['hx' + sd] = wx; r['hy' + sd] = wy; r['hz' + sd] = sg * c;
+        r['px' + sd] = ex / UA; r['py' + sd] = ey / UA; r['pz' + sd] = sg * 0.25;
+      });
+      return r;
+    }
+    merge2(lie, solveArch(fig, p, merge(lie, arm(0)), benchTop, 18));
+    linkBar(fig, bar);
+    m.base(pref(p, merge(lie, arm(0))));
+    var end = reps(m, at, per, n, function (s) { return pref(p, arm(s)); }, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = function (s) { return pref(p, arm(s)); }; fig.bar = bar;
+    return end;
+  }
+  X3['skull-crusher'] = {
+    id: 'skull-crusher', name: 'Skull crusher', knowledge: 'skull-crusher', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Angled top', a: 0, b: 0.05, cue: 'Upper arms tilted slightly back' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.05, b: 0.48, cue: 'Bar tracks past forehead' },
+      { id: 'end-range', kind: 'hold', label: 'Stretch', a: 0.48, b: 0.55, cue: 'Feel the triceps stretch' }, { id: 'concentric', kind: 'up', label: 'Extend', a: 0.55, b: 0.92, cue: 'Stop at the slight tilt' },
+      { id: 'lockout', kind: 'hold', label: 'Angled top', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.48], up: [0.55, 0.92], downEase: 'sine.inOut', upEase: 'power2.inOut' },
+    acts: { triceps: 3, 'delt-front': 1, flexor: 1, abs: 1 },
+    peaks: { triceps: 1.0, 'delt-front': 0.25, flexor: 0.3, abs: 0.25 },
+    shots: { side: { az: 2, el: 18 }, three: { az: 38, el: 22 }, headEnd: { az: 272, el: 20 } },
+    build: function (stage, fig, m, o) { return buildSkullCrusher(X3['skull-crusher'], stage, fig, m, o); },
+    camera: { target: { tx: -160, ty: 265, tz: 0 }, dist: 2150, fov: 28 },
+    checks: function (fig, v, t, out) {
+      benchRest(fig, out);
+      ['L', 'R'].forEach(function (sd) {
+        var sh = fig.world('sh' + sd), el = fig.world('el' + sd);
+        var backTilt = Math.atan2(sh.x - el.x, el.y - sh.y) / D2R;
+        range(out, 'upperArmTilt', backTilt);
+        if (backTilt < 4) flagOnce(out, 'skull crusher: upper arm rests vertical (' + backTilt.toFixed(1) + ' deg; needs >= 4 backward tilt)');
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.9 chest-dip (parallel rails directly under palms x=±100, y=390, gentle forward lean)
+  function buildChestDip(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, railY = 445, railX = 104;
+    fig.roles(def.acts);
+    var dRack = new THREE.Group(); dRack.position.set(x0, 0, z0);
+    [-1, 1].forEach(function (sg) {
+      var postF = box(22, railY, 22, T3.colors.steelShade); postF.position.set(sg * railX, railY / 2, 118); dRack.add(postF);
+      var postB = box(22, railY, 22, T3.colors.steelShade); postB.position.set(sg * railX, railY / 2, -118); dRack.add(postB);
+      var rail = rod(11, T3.colors.steel); setRod(rail, new V3m(sg * railX, railY, -130), new V3m(sg * railX, railY, 130)); dRack.add(rail);
+      var foot = box(34, 14, 280, T3.colors.steelShade); foot.position.set(sg * railX, 7, 0); dRack.add(foot);
+    });
+    addProp(stage, fig, dRack);
+    var legs = { ikLegL: 0, ikLegR: 0, hpL: 24, hpR: 24, haL: 2, haR: 2, knL: 78, knR: 78, anL: 22, anR: 22 };
+    // Hands locked onto parallel bars via world-space IK offsets from the moving shoulders!
+    var baseX = railX - fig.spec.shx, railTarget = { L: new V3m(x0 + railX, railY + 18, z0), R: new V3m(x0 - railX, railY + 18, z0) };
+    function keys(s) { // s: 0 = top support, 1 = chest-dip bottom
+      var pitch = lerp(10, 22, s), lean = lerp(4, 10, s);
+      var y = lerp(522, 418, s), z = lerp(z0 - 12, z0 + 22, s);
+      // Estimate world shoulder to place hand targets squarely on rails
+      var pr = (pitch + 0.5 * lean) * D2R;
+      var sy = y + 150 * Math.cos(pr), sz = z + 150 * Math.sin(pr);
+      var k = merge(legs, {
+        x: x0, y: y, z: z, pitch: pitch, lean: lean, neckF: -12, headF: -6,
+        ikL: 1, ikR: 1, gaxL: 0, gaxR: 0, wrL: 0, wrR: 0,
+        hxL: baseX, hyL: Math.max(-232, Math.min(-40, railTarget.L.y - sy)), hzL: railTarget.L.z - sz,
+        hxR: -baseX, hyR: Math.max(-232, Math.min(-40, railTarget.R.y - sy)), hzR: railTarget.R.z - sz,
+        pxL: 0.35, pyL: -0.25, pzL: -1, pxR: -0.35, pyR: -0.25, pzR: -1
+      });
+      return pref(p, k);
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.dip = { railY: railY, railX: railX };
+    return end;
+  }
+  X3['chest-dip'] = {
+    id: 'chest-dip', name: 'Chest dip (forward lean)', knowledge: 'dip', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Support', a: 0, b: 0.05, cue: 'Tall support, gentle lean' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.05, b: 0.48, cue: 'Controlled chest lean down' },
+      { id: 'end-range', kind: 'hold', label: 'Bottom', a: 0.48, b: 0.55, cue: 'Stop at comfortable depth' }, { id: 'concentric', kind: 'up', label: 'Press', a: 0.55, b: 0.92, cue: 'Press through rails smoothly' },
+      { id: 'lockout', kind: 'hold', label: 'Support', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.48], up: [0.55, 0.92], downEase: 'sine.inOut', upEase: 'power2.inOut' },
+    acts: { triceps: 3, pec: 3, 'delt-front': 3, serratus: 1, trap: 1 },
+    peaks: { triceps: 0.9, pec: 1.0, 'delt-front': 0.7, serratus: 0.35, trap: 0.3 },
+    shots: { three: { az: 42, el: 14 }, side: { az: 84, el: 10 }, front: { az: 16, el: 14 } },
+    build: function (stage, fig, m, o) { return buildChestDip(X3['chest-dip'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 380, tz: 0 }, dist: 2400, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var cc = T3.contacts(fig), low = Math.min(cc.soleL, cc.soleR);
+      out.feetAboveFloor = Math.min(out.feetAboveFloor === undefined ? Infinity : out.feetAboveFloor, low);
+      if (low < 15) flagOnce(out, 'chest dip: feet come within ' + low.toFixed(1) + ' units of floor (min 15)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4A.10 cable-triceps-pushdown (tower Z+205, vertical cable to handle)
+  function buildCablePushdown(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.2;
+    var x0 = o.x || 0, z0 = o.z || 0;
+    fig.roles(def.acts);
+    var mach = new THREE.Group(), steelS = T3.colors.steelShade;
+    var cZ = z0 + 195;
+    var cFoot = box(150, 14, 150, steelS); cFoot.position.set(x0, 7, cZ); mach.add(cFoot);
+    var cCol = box(36, 760, 36, steelS); cCol.position.set(x0, 380, cZ); mach.add(cCol);
+    var stack = EQ.stack({ x: x0, z: cZ + 38, n: 10, moving: 4, frameH: 760 }); mach.add(stack);
+    var cArm = box(26, 24, 128, steelS); cArm.position.set(x0, 742, cZ - 54); mach.add(cArm);
+    var wheelPos = new V3m(x0, 735, cZ - 106);
+    var cWheel = disc(16, 14, T3.colors.steel); cWheel.position.copy(wheelPos); mach.add(cWheel);
+    var pdBar = new THREE.Group();
+    var pdRod = rod(8, T3.colors.steel); setRod(pdRod, new V3m(-92, 0, 0), new V3m(92, 0, 0)); pdBar.add(pdRod);
+    [-92, 92].forEach(function (ex) { var cap = disc(12, 12, T3.colors.pad); cap.position.x = ex; pdBar.add(cap); });
+    addProp(stage, fig, mach); addProp(stage, fig, pdBar);
+    var cableRod = rod(1.8, steelS); addProp(stage, fig, cableRod);
+    var stance = { fxL: x0 + 46, fzL: z0 - 20, fyawL: 8, fxR: x0 - 46, fzR: z0 - 20, fyawR: -8, x: x0, y: 370, z: z0 - 20, lean: 10, neckF: 8, kwL: 1, kwR: 1 };
+    function keys(s) { // s: 0 = flexed top, 1 = locked bottom extension
+      return pref(p, merge(stance, {
+        shL: 12, shR: 12, plL: 84, plR: 84,
+        elL: lerp(114, 16, s), elR: lerp(114, 16, s),
+        prL: 80, prR: 80, wrL: 0, wrR: 0
+      }));
+    }
+    var topY = null;
+    linkBar(fig, pdBar, function (mid) {
+      if (topY === null) topY = mid.y;
+      setRod(cableRod, wheelPos, mid);
+      var rise = Math.max(0, topY - mid.y);
+      stack.userData.stack.set(Math.min(180, rise));
+    });
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.bar = pdBar;
+    return end;
+  }
+  X3['cable-triceps-pushdown'] = {
+    id: 'cable-triceps-pushdown', name: 'Cable triceps pushdown', knowledge: 'cable-triceps-pushdown', period: 3.2,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Start', a: 0, b: 0.05, cue: 'Elbows pinned beside ribs' }, { id: 'concentric', kind: 'up', label: 'Press down', a: 0.05, b: 0.38, cue: 'Only forearms move' },
+      { id: 'end-range', kind: 'hold', label: 'Lockout', a: 0.38, b: 0.46, cue: 'Squeeze back of arms' }, { id: 'eccentric', kind: 'down', label: 'Return', a: 0.46, b: 0.92, cue: 'Control back past 90°' },
+      { id: 'reset', kind: 'hold', label: 'Start', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.38], up: [0.46, 0.92], downEase: 'power2.inOut', upEase: 'sine.inOut' },
+    acts: { triceps: 3, 'delt-front': 1, flexor: 1, abs: 1, erector: 1 },
+    peaks: { triceps: 1.0, 'delt-front': 0.25, flexor: 0.35, abs: 0.3, erector: 0.25 },
+    shots: { side: { az: 84, el: 10 }, three: { az: 52, el: 12 }, front: { az: 16, el: 12 } },
+    build: function (stage, fig, m, o) { return buildCablePushdown(X3['cable-triceps-pushdown'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 410, tz: 50 }, dist: 2450, fov: 26 },
+    checks: function (fig, v, t, out) {
+      ['L', 'R'].forEach(function (sd) {
+        var el = fig.world('el' + sd);
+        if (!out._el0) Object.defineProperty(out, '_el0', { value: {} });
+        if (!out._el0[sd]) out._el0[sd] = el.clone();
+        var drift = el.distanceTo(out._el0[sd]);
+        out.elbowDrift = Math.max(out.elbowDrift || 0, drift);
+        if (drift > 25) flagOnce(out, 'pushdown: elbow drifts ' + drift.toFixed(1) + ' units (cue: pinned beside ribs)');
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- 4B.1 bulgarian-split-squat (+ optional -valgus fault rig)
+  function buildBulgarianSplit(def, stage, fig, m, o, cfg) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, benchTop = 128;
+    fig.roles(def.acts);
+    var arms = sideDumbbells(fig);
+    var benchZ = z0 - 205;
+    var bench = EQ.bench({ x: x0, z: benchZ, y: benchTop, w: 125, l: 150, yaw: 0 }); addProp(stage, fig, bench);
+    var fx = 50, zF = z0 + 148, zB = benchZ + 22, yaw = 4;
+    // Front foot flat on floor (fyL=0); rear foot elevated cleanly onto low rear bench (fyR=benchTop).
+    function keys(s) {
+      var y = lerp(332, 208, s), z = lerp(z0 + 18, z0 + 8, s);
+      var k = merge(arms, {
+        x: x0, y: y, z: z, pitch: lerp(6, 12, s), lean: 2, neckF: -10, headF: 0,
+        fxL: x0 + fx, fzL: zF, fyL: 0, fyawL: yaw, hlL: 0, kwL: 1, ikLegL: 1, kvL: (cfg.kv || 0) * smooth(s),
+        fxR: x0 - fx, fzR: zB, fyR: benchTop, fyawR: -yaw, hlR: lerp(38, 62, s), kwR: 1, ikLegR: 1
+      });
+      return pref(p, k);
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.bss = { def: def, clock: { at: at, period: per, reps: n }, benchTop: benchTop, kv: cfg.kv || 0 };
+    return end;
+  }
+  var BSS_PHASES = [{ id: 'start', kind: 'hold', label: 'Top', a: 0, b: 0.05, cue: 'Back foot on bench, train-track stance' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.05, b: 0.48, cue: 'Hips down and slightly back' },
+    { id: 'end-range', kind: 'hold', label: 'Bottom', a: 0.48, b: 0.55, cue: 'Front foot flat' }, { id: 'concentric', kind: 'up', label: 'Drive up', a: 0.55, b: 0.92, cue: 'Push through front foot' },
+    { id: 'lockout', kind: 'hold', label: 'Top', a: 0.92, b: 1.0, cue: '' }];
+  X3['bulgarian-split-squat'] = {
+    id: 'bulgarian-split-squat', name: 'Bulgarian split squat', knowledge: 'bulgarian-split-squat', period: 3.4,
+    phaseMap: BSS_PHASES, rhythm: { down: [0.05, 0.48], up: [0.55, 0.92], downEase: 'sine.inOut', upEase: 'power2.inOut' },
+    acts: { quad: 3, glute: 3, hams: 2, glutemed: 1, adductor: 1, erector: 1, flexor: 1 },
+    peaks: { quad: 1.0, glute: 0.9, hams: 0.5, glutemed: 0.45, adductor: 0.35, erector: 0.35, flexor: 0.3 },
+    shots: { three: { az: 44, el: 12 }, side: { az: 88, el: 8 }, front: { az: 12, el: 10 }, backThree: { az: 140, el: 14 } },
+    build: function (stage, fig, m, o) { return buildBulgarianSplit(X3['bulgarian-split-squat'], stage, fig, m, o, {}); },
+    camera: { target: { tx: 0, ty: 320, tz: 0 }, dist: 2550, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var kn = fig.world('knL'), an = fig.world('anL');
+      var lat = Math.abs(kn.x - an.x);
+      out.frontKneeLat = Math.max(out.frontKneeLat || 0, lat);
+      if (lat > 20) flagOnce(out, 'bulgarian split squat: front knee drifts ' + lat.toFixed(1) + ' units off foot line');
+      var c = T3.contacts(fig);
+      out.rearFootY = c.soleR;
+      if (Math.abs(c.soleR - fig.bss.benchTop) > 2.5) flagOnce(out, 'bulgarian split squat: rear sole ' + c.soleR.toFixed(1) + ' vs bench ' + fig.bss.benchTop);
+    }
+  };
+  X3['bulgarian-split-squat-valgus'] = {
+    id: 'bulgarian-split-squat-valgus', name: 'Bulgarian split squat, knee caving (mistake)', knowledge: 'bulgarian-split-squat', mistake: 'knee-caves', period: 3.4,
+    phaseMap: BSS_PHASES, rhythm: X3['bulgarian-split-squat'].rhythm, acts: X3['bulgarian-split-squat'].acts, peaks: X3['bulgarian-split-squat'].peaks,
+    shots: X3['bulgarian-split-squat'].shots,
+    build: function (stage, fig, m, o) { return buildBulgarianSplit(X3['bulgarian-split-squat-valgus'], stage, fig, m, o, { kv: 14 }); },
+    camera: X3['bulgarian-split-squat'].camera,
+    checks: function (fig, v, t, out) {
+      var ph = T3.phaseAt(fig.bss.def, fig.bss.clock, t);
+      if (ph.id === 'end-range') {
+        var kn = fig.world('knL'), an = fig.world('anL');
+        out.kneeInward = Math.max(out.kneeInward || 0, an.x - kn.x);
+      }
+    }
+  };
+
+  // ---------------------------------------------------------------- 4B.2 walking-lunge (continuous forward stepping translation)
+  function buildWalkingLunge(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.8;
+    var x0 = o.x || 0, z0 = o.z || 0, fx = 50, yaw = 4, stride = 250;
+    fig.roles(def.acts);
+    var arms = sideDumbbells(fig);
+    function lungeAt(zStart, s, sideFront) {
+      // Smooth forward translation: front foot planted ahead at zStart + stride, back foot at zStart.
+      var sL = sideFront === 'L', zBack = zStart, zFront = zStart + stride;
+      var y = lerp(334, 198, s), hipZ = lerp(zStart + stride * 0.42, zStart + stride * 0.50, s);
+      var k = merge(arms, {
+        x: x0, y: y, z: hipZ, pitch: lerp(2, 8, s), lean: 2, neckF: -6, headF: 0,
+        fyawL: yaw, fyawR: -yaw, kwL: 1, kwR: 1, ikLegL: 1, ikLegR: 1
+      });
+      if (sL) {
+        k.fxL = x0 + fx; k.fzL = zFront; k.fyL = 0; k.hlL = 0;
+        k.fxR = x0 - fx; k.fzR = zBack; k.fyR = 0; k.hlR = lerp(18, 56, s);
+      } else {
+        k.fxR = x0 - fx; k.fzR = zFront; k.fyR = 0; k.hlR = 0;
+        k.fxL = x0 + fx; k.fzL = zBack; k.fyL = 0; k.hlL = lerp(18, 56, s);
+      }
+      return k;
+    }
+    function standAt(zPos) {
+      return merge(arms, {
+        x: x0, y: 366, z: zPos, pitch: 0, lean: 0, neckF: 0, headF: 0,
+        fxL: x0 + fx, fzL: zPos, fyL: 0, fyawL: yaw, hlL: 0, kwL: 1, ikLegL: 1,
+        fxR: x0 - fx, fzR: zPos, fyR: 0, fyawR: -yaw, hlR: 0, kwR: 1, ikLegR: 1
+      });
+    }
+    // Each rep steps truly forward: zEnd(r) === zStart(r+1) so zero teleport spikes occur between reps!
+    function repStep(rIdx, s, isOut) {
+      var side = rIdx % 2 === 0 ? 'L' : 'R';
+      var zStart = z0 + rIdx * stride - stride * 0.5, zEnd = zStart + stride;
+      var st = standAt(zStart), top = lungeAt(zStart, 0, side);
+      if (isOut) {
+        if (s < 0.45) {
+          var q = smooth(s / 0.45);
+          var b = {}; for (var k in top) b[k] = lerp(st[k], top[k], q);
+          var lead = side === 'L' ? 'L' : 'R', trail = side === 'L' ? 'R' : 'L';
+          b['fz' + lead] = lerp(st['fz' + lead], top['fz' + lead], q);
+          b['fy' + lead] = 26 * Math.sin(Math.PI * q);
+          b['hl' + lead] = 0;
+          b['hl' + trail] = lerp(0, top['hl' + trail], q);
+          return pref(p, b);
+        }
+        return pref(p, lungeAt(zStart, (s - 0.45) / 0.55, side));
+      }
+      var stNext = standAt(zEnd);
+      if (s < 0.48) {
+        return pref(p, lungeAt(zStart, 1 - s / 0.48, side));
+      }
+      var r = smooth((s - 0.48) / 0.52);
+      var b2 = {}; for (var k2 in stNext) b2[k2] = lerp(top[k2], stNext[k2], r);
+      var lead2 = side === 'L' ? 'L' : 'R', trail2 = side === 'L' ? 'R' : 'L';
+      b2['fz' + trail2] = lerp(top['fz' + trail2], stNext['fz' + trail2], r);
+      b2['fy' + trail2] = 24 * Math.sin(Math.PI * r);
+      b2['hl' + trail2] = lerp(top['hl' + trail2], 0, r);
+      b2['hl' + lead2] = 0;
+      return pref(p, b2);
+    }
+    m.base(pref(p, standAt(z0 - stride * 0.5)));
+    for (var r0 = 0; r0 < n; r0++) {
+      (function (ri) {
+        var t0 = at + ri * per;
+        m.path(t0 + 0.04 * per, 0.46 * per, function (e) { return repStep(ri, e, true); }, 'sine.inOut');
+        m.path(t0 + 0.56 * per, 0.38 * per, function (e) { return repStep(ri, e, false); }, 'power2.inOut');
+      })(r0);
+    }
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = function (s) { return pref(p, lungeAt(z0 - stride * 0.5, s, 'L')); };
+    return at + n * per;
+  }
+  X3['walking-lunge'] = {
+    id: 'walking-lunge', name: 'Walking lunge', knowledge: 'walking-lunge', period: 3.8,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Stand', a: 0, b: 0.04, cue: 'Hip-width railroad tracks' }, { id: 'eccentric', kind: 'down', label: 'Step & lower', a: 0.04, b: 0.50, cue: 'Soft hovering back knee' },
+      { id: 'end-range', kind: 'hold', label: 'Bottom', a: 0.50, b: 0.56, cue: 'Front foot flat' }, { id: 'concentric', kind: 'up', label: 'Step through', a: 0.56, b: 0.94, cue: 'Drive through front foot' },
+      { id: 'reset', kind: 'hold', label: 'Stand', a: 0.94, b: 1.0, cue: '' }],
+    acts: { quad: 3, glute: 3, hams: 2, glutemed: 1, adductor: 1, erector: 1, flexor: 1 },
+    peaks: { quad: 1.0, glute: 0.9, hams: 0.5, glutemed: 0.45, adductor: 0.35, erector: 0.35, flexor: 0.3 },
+    shots: { side: { az: 86, el: 8 }, three: { az: 48, el: 12 }, front: { az: 14, el: 10 } },
+    build: function (stage, fig, m, o) { return buildWalkingLunge(X3['walking-lunge'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 330, tz: 40 }, dist: 2700, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var c = T3.contacts(fig), width = Math.abs(c.ankleL[0] - c.ankleR[0]);
+      out.footWidth = Math.min(out.footWidth === undefined ? Infinity : out.footWidth, width);
+      if (width < 78) flagOnce(out, 'walking lunge: ankles too narrow (' + width.toFixed(0) + '; min 78)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4C.1 barbell-bent-over-row (+ optional -bob fault rig)
+  function buildBentOverRow(def, stage, fig, m, o, cfg) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, fx = 50, yaw = 8, S = armSpec(fig), grip = S.shx + 22;
+    fig.roles(def.acts);
+    var bar = EQ.barbell({ half: 320, plate: 82 }); addProp(stage, fig, bar);
+    var bob = cfg.bob || 0;
+    // Steady hinged torso ~45 deg forward with soft bent knees (feet planted flat).
+    function keys(s) {
+      var pAng = 34 - bob * smooth(s), lAng = 14 - bob * 0.4 * smooth(s);
+      var ca = pAng + lAng;
+      var k = {
+        x: x0, y: 312, z: z0 - 60, pitch: pAng, lean: lAng, neckF: -0.35 * ca, headF: 0,
+        fxL: x0 + fx, fzL: z0, fyL: 0, fyawL: yaw, kwL: 1, ikLegL: 1,
+        fxR: x0 - fx, fzR: z0, fyR: 0, fyawR: -yaw, kwR: 1, ikLegR: 1,
+        gaxL: 1, gaxR: 1, wrL: 0, wrR: 0
+      };
+      // Bar pulls straight up in world Y from hanging below shoulders (s=0) toward lower ribs (s=1).
+      var poleL = worldToChest(new V3m(0.28, -0.3, -1).normalize(), ca);
+      var poleR = worldToChest(new V3m(-0.28, -0.3, -1).normalize(), ca);
+      var dHang = new V3m(0, -1, 0), dPull = new V3m(0, -0.35, -0.94).normalize();
+      var wl = reachFromJoint(S, 'L', worldToChest(new V3m(0.08, -1, 0).normalize(), ca), 232, poleL, 0, 0);
+      var wr = reachFromJoint(S, 'R', worldToChest(new V3m(-0.08, -1, 0).normalize(), ca), 232, poleR, 0, 0);
+      // Pull target: chest-frame offset near lower ribs (y = -80, z = +18) keeping grip wide!
+      var wLTop = new V3m(grip, -40, 26), wRTop = new V3m(-grip, -40, 26);
+      var wL = wl.clone().lerp(wLTop, s), wR = wr.clone().lerp(wRTop, s);
+      merge2(k, chestArm(S, 'L', wL, poleL, lerp(4, -14, s), 0));
+      merge2(k, chestArm(S, 'R', wR, poleR, lerp(4, -14, s), 0));
+      return pref(p, k);
+    }
+    linkBar(fig, bar);
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.bar = bar;
+    return end;
+  }
+  var BBROW_PHASES = [{ id: 'start', kind: 'hold', label: 'Hang', a: 0, b: 0.05, cue: 'Hinge flat, arms long' }, { id: 'concentric', kind: 'up', label: 'Row', a: 0.05, b: 0.40, cue: 'Elbows past ribs' },
+    { id: 'end-range', kind: 'hold', label: 'Top', a: 0.40, b: 0.48, cue: 'Bar to lower ribs' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.48, b: 0.94, cue: 'Lower with quiet back' },
+    { id: 'reset', kind: 'hold', label: 'Hang', a: 0.94, b: 1.0, cue: '' }];
+  X3['barbell-bent-over-row'] = {
+    id: 'barbell-bent-over-row', name: 'Barbell bent-over row', knowledge: 'barbell-bent-over-row', period: 3.4,
+    phaseMap: BBROW_PHASES, rhythm: { down: [0.05, 0.40], up: [0.48, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' },
+    acts: { lat: 3, trap: 3, 'delt-rear': 2, biceps: 2, erector: 2, hams: 2, glute: 1, flexor: 1, abs: 1 },
+    peaks: { lat: 1.0, trap: 0.85, 'delt-rear': 0.55, biceps: 0.55, erector: 0.7, hams: 0.55, glute: 0.4, flexor: 0.45, abs: 0.35 },
+    shots: { side: { az: 72, el: 8 }, three: { az: 42, el: 14 }, backThree: { az: 138, el: 16 } },
+    build: function (stage, fig, m, o) { return buildBentOverRow(X3['barbell-bent-over-row'], stage, fig, m, o, {}); },
+    camera: { target: { tx: 0, ty: 330, tz: 0 }, dist: 2550, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var ta = trunkAngle(fig);
+      range(out, 'trunkAngle', ta);
+      out.trunkMove = out.trunkAngle[1] - out.trunkAngle[0];
+      if (out.trunkMove > 6) flagOnce(out, 'bent-over row: torso bobs ' + out.trunkMove.toFixed(1) + ' deg (max 6)');
+    }
+  };
+  X3['barbell-bent-over-row-bob'] = {
+    id: 'barbell-bent-over-row-bob', name: 'Barbell row, torso bobbing (mistake)', knowledge: 'barbell-bent-over-row', mistake: 'torso-bobs', period: 3.4,
+    phaseMap: BBROW_PHASES, rhythm: X3['barbell-bent-over-row'].rhythm, acts: X3['barbell-bent-over-row'].acts, peaks: X3['barbell-bent-over-row'].peaks,
+    shots: X3['barbell-bent-over-row'].shots,
+    build: function (stage, fig, m, o) { return buildBentOverRow(X3['barbell-bent-over-row-bob'], stage, fig, m, o, { bob: 20 }); },
+    camera: X3['barbell-bent-over-row'].camera,
+    checks: function (fig, v, t, out) {
+      var ta = trunkAngle(fig); range(out, 'trunkAngle', ta); out.trunkMove = out.trunkAngle[1] - out.trunkAngle[0];
+    }
+  };
+
+  // ---------------------------------------------------------------- 4C.2 face-pull (standing forehead-height cable pulley + rope external rotation)
+  function buildFacePull(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, S = armSpec(fig);
+    fig.roles(def.acts);
+    var mach = new THREE.Group(), steelS = T3.colors.steelShade, cZ = z0 + 235;
+    var foot = box(150, 14, 150, steelS); foot.position.set(x0, 7, cZ); mach.add(foot);
+    var col = box(36, 720, 36, steelS); col.position.set(x0, 360, cZ); mach.add(col);
+    var stack = EQ.stack({ x: x0, z: cZ + 38, n: 10, moving: 3, frameH: 720 }); mach.add(stack);
+    var wheelPos = new V3m(x0, 625, cZ - 34);
+    var wheel = disc(16, 14, T3.colors.steel); wheel.position.copy(wheelPos); mach.add(wheel);
+    addProp(stage, fig, mach);
+    var ropeL = rod(4.5, T3.colors.pad), ropeR = rod(4.5, T3.colors.pad), cableRod = rod(1.8, steelS);
+    addProp(stage, fig, ropeL); addProp(stage, fig, ropeR); addProp(stage, fig, cableRod);
+    var stance = { fxL: x0 + 52, fzL: z0 - 15, fyawL: 10, fxR: x0 - 52, fzR: z0 - 15, fyawR: -10, x: x0, y: 370, z: z0 - 15, lean: -2, neckF: 2, kwL: 1, kwR: 1, wrL: 0, wrR: 0 };
+    function keys(s) {
+      var k = merge(stance, {});
+      // s=0: straight arms forward toward pulley; s=1: rope split beside ears, hands BEHIND elbows (external rotation!).
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? 1 : -1;
+        var w0 = new V3m(sg * 42, 42, 224), w1 = new V3m(sg * 136, 118, 22);
+        var p0 = new V3m(sg * 0.4, -0.8, 0).normalize(), p1 = new V3m(sg * 1, -0.25, 0.45).normalize();
+        var W = w0.lerp(w1, s), pl = p0.lerp(p1, s).normalize();
+        merge2(k, chestArm(S, sd, W, pl, lerp(6, -12, s), 0));
+      });
+      return pref(p, k);
+    }
+    afterApply(fig, function () {
+      var FL = fistPoint(fig, 'L'), FR = fistPoint(fig, 'R');
+      var apex = FL.clone().add(FR).multiplyScalar(0.5).add(new V3m(0, 0, 58));
+      setRod(ropeL, apex, FL); setRod(ropeR, apex, FR);
+      setRod(cableRod, wheelPos, apex);
+      var rise = Math.max(0, 210 - apex.z);
+      stack.userData.stack.set(Math.min(180, rise));
+    });
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys;
+    return end;
+  }
+  X3['face-pull'] = {
+    id: 'face-pull', name: 'Cable face pull', knowledge: 'face-pull', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Reach', a: 0, b: 0.05, cue: 'Ribs stacked, thumbs back' }, { id: 'concentric', kind: 'up', label: 'Pull apart', a: 0.05, b: 0.40, cue: 'Split rope past ears' },
+      { id: 'end-range', kind: 'hold', label: 'Squeeze', a: 0.40, b: 0.50, cue: 'Hands behind elbows' }, { id: 'eccentric', kind: 'down', label: 'Return', a: 0.50, b: 0.94, cue: 'Smooth return' },
+      { id: 'reset', kind: 'hold', label: 'Reach', a: 0.94, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.40], up: [0.50, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' },
+    acts: { 'delt-rear': 3, trap: 3, abs: 1, erector: 1, flexor: 1 },
+    peaks: { 'delt-rear': 1.0, trap: 0.85, abs: 0.3, erector: 0.3, flexor: 0.3 },
+    shots: { three: { az: 48, el: 18 }, above: { az: 16, el: 58 }, side: { az: 86, el: 12 }, backThree: { az: 140, el: 18 } },
+    build: function (stage, fig, m, o) { return buildFacePull(X3['face-pull'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 440, tz: 40 }, dist: 2450, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var ta = Math.abs(trunkAngle(fig));
+      out.trunkMax = Math.max(out.trunkMax || 0, ta);
+      if (ta > 8) flagOnce(out, 'face pull: trunk leans ' + ta.toFixed(1) + ' deg (max 8)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4C.3 goblet-squat (vertical dumbbell held at sternum)
+  function buildGobletSquat(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.4;
+    var x0 = o.x || 0, z0 = o.z || 0, S = armSpec(fig), fx = 64, yaw = 16;
+    fig.roles(def.acts);
+    // Vertical dumbbell cupped tightly in front of the sternum.
+    var db = EQ.dumbbell(1.1); db.rotation.z = Math.PI / 2; db.position.set(0, 32, 92); fig.bone.chest.add(db);
+    var solve = squatSolver({ fx: fx, yaw: yaw, shin: 42, thigh: 88, barZ: -6 });
+    function keys(s) {
+      var g = solve(s), k = {
+        x: x0, y: g.y, z: z0 + g.z, pitch: g.pitch, lean: g.lean * 0.45, neckF: -0.4 * (g.pitch + g.lean * 0.45), headF: 0,
+        fxL: x0 + fx, fzL: z0, fyL: 0, fyawL: yaw, kwL: 1, ikLegL: 1,
+        fxR: x0 - fx, fzR: z0, fyR: 0, fyawR: -yaw, kwR: 1, ikLegR: 1, wrL: 0, wrR: 0
+      };
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? 1 : -1;
+        merge2(k, chestArm(S, sd, new V3m(sg * 26, 48, 86), new V3m(sg * 0.42, -1, 0.35).normalize(), 0, 0));
+      });
+      return pref(p, k);
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.goblet = db;
+    return end;
+  }
+  X3['goblet-squat'] = {
+    id: 'goblet-squat', name: 'Goblet squat', knowledge: 'goblet-squat', period: 3.4,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Stand tall', a: 0, b: 0.05, cue: 'Cup dumbbell tight to chest' }, { id: 'eccentric', kind: 'down', label: 'Descend', a: 0.05, b: 0.48, cue: 'Elbows inside knees' },
+      { id: 'end-range', kind: 'hold', label: 'Bottom', a: 0.48, b: 0.55, cue: 'Heels flat, chest tall' }, { id: 'concentric', kind: 'up', label: 'Stand up', a: 0.55, b: 0.92, cue: 'Drive feet through floor' },
+      { id: 'lockout', kind: 'hold', label: 'Stand tall', a: 0.92, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.48], up: [0.55, 0.92], downEase: 'sine.inOut', upEase: 'power2.inOut' },
+    acts: { quad: 3, glute: 3, adductor: 2, erector: 2, abs: 1, soleus: 1, calf: 1, biceps: 1 },
+    peaks: { quad: 1.0, glute: 0.9, adductor: 0.7, erector: 0.45, abs: 0.45, soleus: 0.35, calf: 0.3, biceps: 0.3 },
+    shots: { three: { az: 40, el: 12 }, side: { az: 86, el: 8 }, front: { az: 12, el: 10 } },
+    build: function (stage, fig, m, o) { return buildGobletSquat(X3['goblet-squat'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 380, tz: 0 }, dist: 2450, fov: 26 },
+    checks: function (fig, v, t, out) { kneeTrack(fig, v, out); }
+  };
+
+  // ---------------------------------------------------------------- 4C.4 hanging-leg-raise (overhead pull-up bar hang + pelvic curl)
+  function buildHangingLegRaise(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 3.6;
+    var x0 = o.x || 0, z0 = o.z || 0, barY = 920, S = armSpec(fig), half = S.shx + 135;
+    fig.roles(def.acts);
+    var frame = new THREE.Group(), steelS = T3.colors.steelShade, bar = rod(6, T3.colors.steel);
+    setRod(bar, new V3m(x0 - half, barY, z0), new V3m(x0 + half, barY, z0)); frame.add(bar);
+    [-1, 1].forEach(function (sg) {
+      var post = box(22, barY + 40, 22, steelS); post.position.set(x0 + sg * (half + 11), (barY + 40) / 2, z0); frame.add(post);
+      var foot = box(30, 12, 290, steelS); foot.position.set(x0 + sg * (half + 11), 6, z0); frame.add(foot);
+    });
+    addProp(stage, fig, frame);
+    // Overhead bar grip stays anchored (hands near barY) while pelvis curls forward/upward and legs lift!
+    function keys(s) {
+      var pitch = lerp(0, -34, s), lean = lerp(0, 28, s);
+      var ca = pitch + lean, yHip = barY - 388 + lerp(0, 18, s), zHip = z0 + lerp(0, 26, s);
+      var k = {
+        x: x0, y: yHip, z: zHip, pitch: pitch, lean: lean, neckF: -0.3 * ca, headF: 0,
+        ikLegL: 0, ikLegR: 0, hpL: lerp(4, 102, s), hpR: lerp(4, 102, s),
+        haL: 2, haR: 2, knL: lerp(8, 22, s), knR: lerp(8, 22, s), anL: 8, anR: 8,
+        gaxL: 1, gaxR: 1, garL: 60, garR: -60, wrL: 0, wrR: 0
+      };
+      var wDir = worldToChest(new V3m(0, 1, 0), ca);
+      ['L', 'R'].forEach(function (sd) {
+        var sg = sd === 'L' ? 1 : -1;
+        var W = reachFromJoint(S, sd, wDir, 232, new V3m(sg * 0.2, 0, -1).normalize(), 0, -4);
+        merge2(k, chestArm(S, sd, W, new V3m(sg * 0.2, 0, -1).normalize(), 0, -4));
+      });
+      return pref(p, k);
+    }
+    m.base(keys(0));
+    var end = reps(m, at, per, n, keys, def.rhythm);
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = keys; fig.hlr = { barY: barY };
+    return end;
+  }
+  X3['hanging-leg-raise'] = {
+    id: 'hanging-leg-raise', name: 'Hanging leg raise', knowledge: 'hanging-leg-raise', period: 3.6,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Hang', a: 0, b: 0.05, cue: 'Still dead hang' }, { id: 'concentric', kind: 'up', label: 'Curl up', a: 0.05, b: 0.42, cue: 'Curl pelvis toward ribs' },
+      { id: 'end-range', kind: 'hold', label: 'Top', a: 0.42, b: 0.50, cue: 'Pause at peak tuck' }, { id: 'eccentric', kind: 'down', label: 'Lower', a: 0.50, b: 0.94, cue: 'Lower slow without swing' },
+      { id: 'reset', kind: 'hold', label: 'Hang', a: 0.94, b: 1.0, cue: '' }],
+    rhythm: { down: [0.05, 0.42], up: [0.50, 0.94], downEase: 'power2.inOut', upEase: 'sine.inOut' },
+    acts: { abs: 3, oblique: 3, flexor: 2, lat: 1, quad: 1 },
+    peaks: { abs: 1.0, oblique: 0.85, flexor: 0.55, lat: 0.45, quad: 0.4 },
+    shots: { side: { az: 72, el: 6 }, three: { az: 40, el: 12 }, front: { az: 14, el: 10 } },
+    build: function (stage, fig, m, o) { return buildHangingLegRaise(X3['hanging-leg-raise'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 560, tz: 40 }, dist: 2700, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var cc = T3.contacts(fig), low = Math.min(cc.soleL, cc.soleR);
+      out.feetAboveFloor = Math.min(out.feetAboveFloor === undefined ? Infinity : out.feetAboveFloor, low);
+      if (low < 20) flagOnce(out, 'hanging leg raise: feet come within ' + low.toFixed(1) + ' units of floor (min 20)');
+    }
+  };
+
+  // ---------------------------------------------------------------- 4C.5 dead-bug (supine floor mat, flat lower back, alternating opposite arm & leg)
+  function buildDeadBug(def, stage, fig, m, o) {
+    o = o || {};
+    var p = fig.id ? fig.id + '.' : '', at = o.at || 0, n = o.reps || 3, per = o.period || def.period || 4.0;
+    var x0 = o.x || 0, z0 = o.z || 0, matTop = 4;
+    fig.roles(def.acts);
+    var mat = EQ.mat({ x: x0, z: z0 + 20, w: 230, l: 680, h: matTop }); addProp(stage, fig, mat);
+    if (fig.supports) { mat.updateWorldMatrix(true, true); fig.supports.push(new THREE.Box3().setFromObject(mat)); }
+    // Lying supine on floor mat, head toward -z, feet toward +z, hips pressed gently on mat (y=52).
+    var baseLie = { x: x0, y: matTop + 48, z: z0 - 60, pitch: -90, yaw: 0, lean: 2, neckF: 8, headF: 0, ikLegL: 0, ikLegR: 0, haL: 2, haR: 2, anL: 0, anR: 0, wrL: 0, wrR: 0 };
+    function keys(s, sideIdx) { // sideIdx 0 = L arm + R leg reach; 1 = R arm + L leg reach
+      var e = smooth(s);
+      var k = merge(baseLie, {
+        shL: 90, plL: 86, elL: 8, prL: 0,
+        shR: 90, plR: 86, elR: 8, prR: 0,
+        hpL: 90, knL: 90, hpR: 90, knR: 90
+      });
+      if (sideIdx === 0) {
+        k.shL = lerp(90, 166, e); k.elL = lerp(8, 12, e);
+        k.hpR = lerp(90, 16, e); k.knR = lerp(90, 16, e);
+      } else {
+        k.shR = lerp(90, 166, e); k.elR = lerp(8, 12, e);
+        k.hpL = lerp(90, 16, e); k.knL = lerp(90, 16, e);
+      }
+      return pref(p, k);
+    }
+    m.base(keys(0, 0));
+    for (var r0 = 0; r0 < n; r0++) {
+      (function (ri) {
+        var si = ri % 2, t0 = at + ri * per;
+        m.path(t0 + 0.05 * per, 0.42 * per, function (e) { return keys(e, si); }, 'sine.inOut');
+        m.path(t0 + 0.55 * per, 0.38 * per, function (e) { return keys(1 - e, si); }, 'power2.inOut');
+      })(r0);
+    }
+    envelope(m, p, o.peaks || def.peaks, at, per, n);
+    fig.pose = function (s) { return keys(s, 0); };
+    return at + n * per;
+  }
+  X3['dead-bug'] = {
+    id: 'dead-bug', name: 'Dead bug', knowledge: 'dead-bug', period: 4.0,
+    phaseMap: [{ id: 'start', kind: 'hold', label: 'Tabletop', a: 0, b: 0.05, cue: 'Lower back flat on mat' }, { id: 'eccentric', kind: 'down', label: 'Reach out', a: 0.05, b: 0.47, cue: 'Opposite arm & leg extend' },
+      { id: 'end-range', kind: 'hold', label: 'Reach', a: 0.47, b: 0.55, cue: 'Keep ribs down' }, { id: 'concentric', kind: 'up', label: 'Return', a: 0.55, b: 0.93, cue: 'Back to 90° tabletop' },
+      { id: 'reset', kind: 'hold', label: 'Switch', a: 0.93, b: 1.0, cue: '' }],
+    acts: { abs: 3, oblique: 3, quad: 1, 'delt-front': 1 },
+    peaks: { abs: 1.0, oblique: 0.85, quad: 0.35, 'delt-front': 0.3 },
+    shots: { side: { az: 86, el: 16 }, three: { az: 50, el: 28 }, above: { az: 14, el: 64 } },
+    build: function (stage, fig, m, o) { return buildDeadBug(X3['dead-bug'], stage, fig, m, o); },
+    camera: { target: { tx: 0, ty: 140, tz: 0 }, dist: 2450, fov: 26 },
+    checks: function (fig, v, t, out) {
+      var low = T3.skinLow(fig, ['spine']).y;
+      range(out, 'lumbarY', low);
+      if (low > 42) flagOnce(out, 'dead bug: lower back arches high off mat (' + low.toFixed(1) + ')');
+    }
   };
 
   /** Build one exercise on a stage: returns {fig, motion, end, def}. cam: optional shot name from def.shots; fit: true or stage.fit options. */

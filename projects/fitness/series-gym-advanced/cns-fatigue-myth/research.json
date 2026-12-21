@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "topic_id": "cns-fatigue-myth",
+    "title": "Your 'Fried CNS' Isn't Your Nervous System",
+    "domain": "health_life_sciences",
+    "difficulty": "intermediate",
+    "target_duration_sec": {
+      "min": 135,
+      "max": 168,
+      "target": 152
+    },
+    "canonical_sources": [
+      {
+        "title": "Carroll TJ, Taylor JL, Gandevia SC. Recovery of central and peripheral neuromuscular fatigue after exercise. J Appl Physiol 2017;122(5):1068-1076.",
+        "authors": "Carroll TJ, Taylor JL, Gandevia SC",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27932676/"
+      },
+      {
+        "title": "Gandevia SC. Spinal and supraspinal factors in human muscle fatigue. Physiol Rev 2001;81(4):1725-1789.",
+        "authors": "Gandevia SC",
+        "year": 2001,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11581501/"
+      },
+      {
+        "title": "Taylor JL, Amann M, Duchateau J, Meeusen R, Rice CL. Neural Contributions to Muscle Fatigue: From the Brain to the Muscle and Back Again. Med Sci Sports Exerc 2016;48(11):2294-2306.",
+        "authors": "Taylor JL, Amann M, Duchateau J, Meeusen R, Rice CL",
+        "year": 2016,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27003703/"
+      },
+      {
+        "title": "Barnes MJ, Miller A, Reeve D, Stewart RJC. Acute Neuromuscular and Endocrine Responses to Two Different Compound Exercises: Squat vs. Deadlift. J Strength Cond Res 2019;33(9):2381-2387.",
+        "authors": "Barnes MJ, Miller A, Reeve D, Stewart RJC",
+        "year": 2019,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28704311/"
+      },
+      {
+        "title": "Latella C, Hendy A, Vanderwesthuizen D, Teo WP. The modulation of corticospinal excitability and inhibition following acute resistance exercise in males and females. Eur J Sport Sci 2018;18(7):984-993.",
+        "authors": "Latella C, Hendy A, Vanderwesthuizen D, Teo WP",
+        "year": 2018,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29746792/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters blame week-long sluggishness after heavy deadlifts on a 'fried CNS', misunderstanding what actually takes days to recover.",
+    "core_thesis": "Central motor-drive loss recovers quickly (minutes to hours) after brief heavy sets; multi-day fatigue stems mainly from local muscle/energy recovery, tissue strain, sensory feedback, and sleep debt.",
+    "mental_model": "Three recovery clocks: nerve signal (fast reboot), muscle fuel/repair (1-3 days), connective tissue/systemic stress (slowest).",
+    "key_takeaway": "Judge readiness by bar speed, joint soreness, sleep, and repeat performance \u2014 not a myth about deadlifts uniquely frying your brain.",
+    "verified_claims": [
+      "After brief high-intensity efforts, central neural fatigue typically recovers within minutes (~2 min in single-task reviews), whereas prolonged exercise can delay recovery.",
+      "Heavy squats and deadlifts at 8x2 @ 95% 1RM showed no difference in central fatigue in 10 trained men; squats caused more acute peripheral fatigue.",
+      "Muscle fiber damage, calcium-handling slowdown, and sensory pain/discomfort signals last much longer than initial nerve drop-off.",
+      "Corticospinal excitability shifts show acute modulation over the hours post-session rather than a permanent 'fried' state."
+    ],
+    "anti_patterns": [
+      "Claiming central fatigue can NEVER last past a few hours (extreme endurance/eccentrics exception)",
+      "Treating n=10 30-min deadlift data as multi-day proof",
+      "Using 'CNS' as a catch-all excuse to skip sleep or add 'light pump' junk sets"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "F_central",
+        "symbol_latex": "VA",
+        "name": "Voluntary activation (central drive)",
+        "type_or_domain": "neurophysiology",
+        "role": "Brain/spinal drive reaching motor units"
+      },
+      {
+        "id": "F_periph",
+        "symbol_latex": "F_{twitch}",
+        "name": "Peripheral contractile fatigue",
+        "type_or_domain": "muscle_physiology",
+        "role": "Force drop inside muscle fiber/fuel/calcium machinery"
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq_force_drop",
+        "latex": "\\Delta F_{total} = \\Delta F_{central} + \\Delta F_{peripheral}",
+        "spoken_form": "total fatigue equals central nerve drop plus local muscle drop",
+        "context": "Conceptual decomposition from Gandevia 2001 & Carroll 2017."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Acute Nerve Dip",
+        "mathematical_operation": "VA dips -> recovers ~min to hrs",
+        "state_effect": "Brief loss of neural drive clears fast."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Fuel & Calcium Lag",
+        "mathematical_operation": "Ca2+ release/glycogen lag hrs-days",
+        "state_effect": "Muscles feel heavy and slow."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Tissue & Afferent Feedback",
+        "mathematical_operation": "damage + group III/IV signals persist",
+        "state_effect": "Brain senses strain and dials output down for days."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "three_clocks",
+      "abstract_concept": "Multi-timescale recovery",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": [
+        "circle",
+        "line",
+        "path"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "three concentric or stacked clocks running at different speeds",
+      "color_token": "accent_secondary_teal"
+    },
+    {
+      "concept_id": "sq_vs_dl_fatigue",
+      "abstract_concept": "Deadlift vs squat fatigue",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "rect",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "matched central bar, taller squat peripheral bar",
+      "color_token": "warning_amber"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.35,
+    "phonetic_lexicon": [
+      {
+        "term": "CNS",
+        "phonetic_respelling": "C-N-S",
+        "rationale": "Spell acronym letters clearly."
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Natural coaching phrasing."
+      }
+    ]
+  }
+}

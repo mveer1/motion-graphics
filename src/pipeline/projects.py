@@ -55,9 +55,17 @@ def load_category_ids(spec_path: Path = CATEGORIES_SPEC) -> Set[str]:
         return set()
 
 
+def _has_real_src(d: Path) -> bool:
+    """True when `d/src` contains project files beyond caches/vendored runtime (e.g. `.hyperframes`, `_studio`)."""
+    src = d / "src"
+    if not src.is_dir():
+        return False
+    return any(c.name not in SKIP_PARTS and not c.name.startswith(".") for c in src.iterdir())
+
+
 def is_project_dir(d: Path) -> bool:
     """True when `d` looks like a concrete project or version folder."""
-    return d.is_dir() and (any((d / m).exists() for m in PROJECT_MARKERS) or (d / "src").is_dir())
+    return d.is_dir() and (any((d / m).exists() for m in PROJECT_MARKERS) or _has_real_src(d))
 
 
 def is_module_dir(d: Path, projects_dir: Path = DEFAULT_PROJECTS_DIR) -> bool:

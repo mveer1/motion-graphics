@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "topic_id": "forearm-plank",
+    "title": "Forearm Plank",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 50,
+      "target": 44.9
+    },
+    "canonical_sources": [
+      {
+        "title": "An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise",
+        "authors": "Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, Willardson JM, Fontana F",
+        "year": 2014,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25325773/"
+      },
+      {
+        "title": "Electromyographical comparison of plank variations performed with and without instability devices",
+        "authors": "Snarr RL, Esco MR",
+        "year": 2014,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25264667/"
+      },
+      {
+        "title": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+        "authors": "Oliva-Lozano JM, Muyor JM",
+        "year": 2020,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32560185/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "People proudly chase multi-minute plank timers while sagging their lower back or hiking their hips up in a pyramid.",
+    "core_thesis": "Tuck your hips gently under, squeeze your glutes, pull elbows subtly toward your toes without moving them, and hold razor-sharp tension for shorter, cleaner sets.",
+    "mental_model": "Shorten the front of your torso like sliding your ribs toward your belt buckle — turning a passive hang into an active ab brace.",
+    "key_takeaway": "Tuck hips, squeeze glutes, pull elbows toward toes.",
+    "verified_claims": [
+      "In 19 adults doing 30 s holds, adding posterior pelvic tilt (hip tuck) and a slightly longer lever (elbows forward) significantly increased upper abs, lower abs, and oblique EMG (p<0.001).",
+      "In 12 adults, unstable plank surfaces raised superficial ab EMG along with lower-back erector spinae activity.",
+      "Systematic review notes free-weight lifts also strongly challenge the core alongside targeted stability holds."
+    ],
+    "anti_patterns": [
+      "Sagging hips hanging on the lower back",
+      "Piking hips high up into a tent",
+      "Chasing 3-minute sloppy holds"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "target_muscles",
+        "symbol_latex": "M_{\\text{target}}",
+        "name": "Abs and sides of your core",
+        "type_or_domain": "primary musculoskeletal group",
+        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+      },
+      {
+        "id": "load_line",
+        "symbol_latex": "\\vec{F}_{\\text{load}}",
+        "name": "Line of resistance",
+        "type_or_domain": "vector (gravity or cable)",
+        "role": "External pull determining torque demand across each joint angle"
+      },
+      {
+        "id": "moment_arm",
+        "symbol_latex": "r_{\\perp}",
+        "name": "Perpendicular lever arm",
+        "type_or_domain": "length (illustrative)",
+        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
+      },
+      {
+        "id": "tempo",
+        "symbol_latex": "T",
+        "name": "Rep tempo (hold)",
+        "type_or_domain": "seconds (eccentric-pause-concentric)",
+        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+      }
+    ],
+    "equations": [
+      {
+        "id": "joint_torque",
+        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
+        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
+        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "setup",
+        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
+        "state_effect": "Stable starting geometry prior to rep initiation"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "eccentric",
+        "mathematical_operation": "Controlled lengthening with active joint tracking",
+        "state_effect": "Stores controlled stretch tension without joint bounce"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "transition",
+        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
+        "state_effect": "Eliminates elastic rebound and confirms depth control"
+      },
+      {
+        "step_number": 4,
+        "phase_name": "concentric",
+        "mathematical_operation": "Drive smoothly along target load path to clean finish",
+        "state_effect": "Completes force transfer through intended prime movers"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "opening_graphic",
+      "abstract_concept": "Bar / load-path stroke draw (pelvic-tilt tuck arrow)",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": [
+        "line",
+        "path",
+        "circle",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Crisp hairline arrow tucks tailbone subtly under while straight datum locks from shoulders through hips to heels. (hairline crimson stroke draw synced deterministically via T3.bind)",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Sagging or piking hips vs Tuck hips · squeeze glutes",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.26,
+    "phonetic_lexicon": [
+      {
+        "term": "EZ-bar",
+        "phonetic_respelling": "E-Z bar",
+        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
+      },
+      {
+        "term": "RDL",
+        "phonetic_respelling": "R-D-L",
+        "rationale": "Reads each letter cleanly"
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Spoken naturally instead of digits/acronym"
+      }
+    ]
+  }
+}

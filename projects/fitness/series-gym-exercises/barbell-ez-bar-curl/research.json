@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "topic_id": "barbell-ez-bar-curl",
+    "title": "Barbell / EZ-Bar Curl",
+    "domain": "health_life_sciences",
+    "difficulty": "introductory",
+    "target_duration_sec": {
+      "min": 30,
+      "max": 50,
+      "target": 47.1
+    },
+    "canonical_sources": [
+      {
+        "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl",
+        "authors": "Marcolin G, Panizzolo FA, Petrone N, Moro T, Grigoletto D, Piccolo D, Paoli A",
+        "year": 2018,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/"
+      },
+      {
+        "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy",
+        "authors": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+      },
+      {
+        "title": "Effect of repetition duration during resistance training on muscle hypertrophy: a systematic review and meta-analysis",
+        "authors": "Schoenfeld BJ, Ogborn DI, Krieger JW",
+        "year": 2015,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25601394/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters force painful straight-bar wrist angles thinking it builds dramatically bigger arms, or swing their torso to bounce heavy bars.",
+    "core_thesis": "Straight bars and E-Z bars train the front of your upper arm almost identically — pick the bar that keeps your wrists happy, lock your elbows at your sides, and control every lowering rep.",
+    "mental_model": "Same engine, friendlier steering wheel: the slight bend matches natural wrist angle with virtually identical arm work.",
+    "key_takeaway": "Pick the comfortable bar, elbows quiet, slow lower.",
+    "verified_claims": [
+      "In 12 adults at 65% 1RM, EZ-bar and straight barbell curls produced very similar biceps and brachioradialis EMG — with EZ slightly higher than dumbbells across the full rep and lowering phase.",
+      "Supinated wrist angle favors biceps excitation compared with neutral or pronated grips.",
+      "Controlled rep tempo (2-8 s) builds muscle consistently across loads taken near effort."
+    ],
+    "anti_patterns": [
+      "Forcing straight-bar wrist pain for myth gains",
+      "Cocking hips forward and leaning back aggressively",
+      "Dropping elbows straight down rapidly"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "target_muscles",
+        "symbol_latex": "M_{\\text{target}}",
+        "name": "Front of your upper arms and forearms",
+        "type_or_domain": "primary musculoskeletal group",
+        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+      },
+      {
+        "id": "load_line",
+        "symbol_latex": "\\vec{F}_{\\text{load}}",
+        "name": "Line of resistance",
+        "type_or_domain": "vector (gravity or cable)",
+        "role": "External pull determining torque demand across each joint angle"
+      },
+      {
+        "id": "moment_arm",
+        "symbol_latex": "r_{\\perp}",
+        "name": "Perpendicular lever arm",
+        "type_or_domain": "length (illustrative)",
+        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
+      },
+      {
+        "id": "tempo",
+        "symbol_latex": "T",
+        "name": "Rep tempo (1-1-2)",
+        "type_or_domain": "seconds (eccentric-pause-concentric)",
+        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+      }
+    ],
+    "equations": [
+      {
+        "id": "joint_torque",
+        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
+        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
+        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "setup",
+        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
+        "state_effect": "Stable starting geometry prior to rep initiation"
+      },
+      {
+        "step_number": 2,
+        "phase_name": "eccentric",
+        "mathematical_operation": "Controlled lengthening with active joint tracking",
+        "state_effect": "Stores controlled stretch tension without joint bounce"
+      },
+      {
+        "step_number": 3,
+        "phase_name": "transition",
+        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
+        "state_effect": "Eliminates elastic rebound and confirms depth control"
+      },
+      {
+        "step_number": 4,
+        "phase_name": "concentric",
+        "mathematical_operation": "Drive smoothly along target load path to clean finish",
+        "state_effect": "Completes force transfer through intended prime movers"
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "opening_graphic",
+      "abstract_concept": "Equipment assembly / axis snap (wrist angle compare)",
+      "visual_archetype": "vector_pulse_flow",
+      "svg_primitives": [
+        "line",
+        "path",
+        "circle",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Hairline wrist-angle diagram toggles straight bar vs gentle E-Z bar contour directly above the hands. (hairline crimson stroke draw synced deterministically via T3.bind)",
+      "color_token": "gradient_error_coral"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Bouncing bar with hips vs Stand tall · quiet elbows",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "path",
+        "line",
+        "text"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "color_token": "state_active_emerald"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.26,
+    "phonetic_lexicon": [
+      {
+        "term": "EZ-bar",
+        "phonetic_respelling": "E-Z bar",
+        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
+      },
+      {
+        "term": "RDL",
+        "phonetic_respelling": "R-D-L",
+        "rationale": "Reads each letter cleanly"
+      },
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Spoken naturally instead of digits/acronym"
+      }
+    ]
+  }
+}

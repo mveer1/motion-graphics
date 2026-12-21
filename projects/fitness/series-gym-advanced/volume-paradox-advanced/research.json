@@ -1,0 +1,191 @@
+{
+  "metadata": {
+    "topic_id": "volume-paradox-advanced",
+    "title": "Why Getting Stronger Forces Less Volume",
+    "domain": "health_life_sciences",
+    "difficulty": "intermediate",
+    "target_duration_sec": {
+      "min": 150,
+      "max": 180,
+      "target": 166
+    },
+    "canonical_sources": [
+      {
+        "title": "Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis. J Sports Sci 2017;35(11):1073-1082.",
+        "authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/"
+      },
+      {
+        "title": "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC. The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains. Sports Med 2026;56(2):481-505.",
+        "authors": "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC",
+        "year": 2026,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/"
+      },
+      {
+        "title": "Baz-Valle E, Balsalobre-Fernandez C, Alix-Fages C, Santos-Concejero J. A Systematic Review of The Effects of Different Resistance Training Volumes on Muscle Hypertrophy. J Hum Kinet 2022;81:199-210.",
+        "authors": "Baz-Valle E, Balsalobre-Fernandez C, Alix-Fages C, Santos-Concejero J",
+        "year": 2022,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35291645/"
+      },
+      {
+        "title": "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC. Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy. Sports Med 2024;54(9):2209-2231.",
+        "authors": "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC",
+        "year": 2024,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/"
+      },
+      {
+        "title": "Camargo JBB, Bittencourt D, Michel JM, et al. Large increases in resistance training volume do not impair muscle hypertrophy or anabolic-catabolic molecular signaling in trained individuals. J Appl Physiol 2026;141(2):477-493.",
+        "authors": "Camargo JBB, Bittencourt D, Michel JM, et al",
+        "year": 2026,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42461790/"
+      },
+      {
+        "title": "Refalo MC, Helms ER, Hamilton DL, Fyfe JJ. The Effect of Proximity-To-Failure on Perceptual Responses to Resistance Training. Eur J Sport Sci 2025;25(3):e12266.",
+        "authors": "Refalo MC, Helms ER, Hamilton DL, Fyfe JJ",
+        "year": 2025,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39960821/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Intermediate lifters hear 'more sets equals more muscle' and keep stacking volume as they get stronger, until joints ache, sleep dips, and lifts stall.",
+    "core_thesis": "As strength climbs, diminishing returns flatten weekly volume gains (especially for strength) while each heavy hard set demands a larger recovery bill \u2014 forcing smart lifters to trade raw set count for recoverable quality.",
+    "mental_model": "Two racing curves: muscle growth bends into a gentle ramp, while recovery cost climbs steeper with every plate added to the bar.",
+    "key_takeaway": "Keep weekly sets in a sustainable sweet spot, count overlapping helper work, and trim extra sets before chasing grindy failure volume when heavy lifts stall.",
+    "verified_claims": [
+      "Higher weekly set volume increases muscle growth with diminishing returns, and diminishes even faster for strength.",
+      "In young trained men, 12-20 weekly sets showed similar quad and biceps growth to >20 sets, while triceps favored higher volume.",
+      "Jumping weekly volume by +120% gave no extra growth over +20% in a single-leg 8-week trial, without blocking growth.",
+      "Fractional set counting (direct = 1, indirect = 0.5) predicts dose-response better than ignoring overlap.",
+      "Training closer to failure raises growth stimulus slightly, while raising perceived exertion and discomfort substantially.",
+      "Stronger absolute loads increase total mechanical work and connective-tissue/systemic stress per hard set, explaining why practical coaches often drop sets slightly as loads climb."
+    ],
+    "anti_patterns": [
+      "Treating MEV/MAV/MRV as rigid lab constants",
+      "Citing Pelland 2026 as still an unreviewed SportRxiv preprint",
+      "Claiming high volume never works for anyone (triceps/Camargo nuances)"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "W_sets",
+        "symbol_latex": "V_{frac}",
+        "name": "Fractional weekly sets",
+        "type_or_domain": "training_volume",
+        "role": "Direct sets (1.0) plus overlapping helper sets (0.5) per week"
+      },
+      {
+        "id": "L_abs",
+        "symbol_latex": "W = F \\cdot d",
+        "name": "Mechanical work per set",
+        "type_or_domain": "physics",
+        "role": "Total weight moved times distance across 10 hard reps"
+      },
+      {
+        "id": "R_cost",
+        "symbol_latex": "C_{sys}",
+        "name": "Systemic recovery cost",
+        "type_or_domain": "physiology",
+        "role": "Combined joint, muscle, and nervous-system fatigue bill"
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq_work",
+        "latex": "W_{set} = m \\cdot g \\cdot d \\cdot N",
+        "spoken_form": "work per set equals weight lifted times travel distance times reps",
+        "context": "Illustrates why 140 kg x 10 moves over double the mechanical load of 60 kg x 10 at matched effort."
+      },
+      {
+        "id": "eq_frac",
+        "latex": "V_{frac} = S_{direct} + 0.5 \\cdot S_{indirect}",
+        "spoken_form": "fractional volume equals direct sets plus half of indirect helper sets",
+        "context": "Pelland 2026 Sports Medicine heuristic scoring convention."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Load Climb",
+        "mathematical_operation": "m_2 > m_1 => W_2 > W_1",
+        "state_effect": "Each hard set of squats/deadlifts carries heavier external load and recovery demand."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Diminishing Growth Slope",
+        "mathematical_operation": "dG/dV decreases with V",
+        "state_effect": "Early weekly sets deliver big returns; sets past ~12-20 add progressively smaller increments."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Overlap Accounting",
+        "mathematical_operation": "V_frac = S_dir + 0.5 S_ind",
+        "state_effect": "Hidden helper sets inflate weekly cost on compounds."
+      },
+      {
+        "step_number": 4,
+        "phase_name": "Rebalance",
+        "mathematical_operation": "Adjust V down when C_sys > recovery",
+        "state_effect": "Performance rebounds while keeping effective tension high."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "diminishing_volume",
+      "abstract_concept": "Diminishing returns vs climbing load cost",
+      "visual_archetype": "curved_landscape_descent",
+      "svg_primitives": [
+        "path",
+        "line",
+        "circle"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "synchronized dual-curve stroke draw left to right",
+      "color_token": "accent_secondary_teal"
+    },
+    {
+      "concept_id": "load_bill",
+      "abstract_concept": "60 kg vs 140 kg recovery bill for '10 reps'",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "line",
+        "rect",
+        "text"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "counter roll comparing total kg moved",
+      "color_token": "warning_amber"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.35,
+    "phonetic_lexicon": [
+      {
+        "term": "RIR",
+        "phonetic_respelling": "R-I-R",
+        "rationale": "Spell acronym clearly as letters on first reference after plain explanation."
+      },
+      {
+        "term": "MEV",
+        "phonetic_respelling": "M-E-V",
+        "rationale": "Letter-by-letter pronunciation."
+      },
+      {
+        "term": "MRV",
+        "phonetic_respelling": "M-R-V",
+        "rationale": "Letter-by-letter pronunciation."
+      }
+    ]
+  }
+}

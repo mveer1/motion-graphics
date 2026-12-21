@@ -1,8 +1,10 @@
 # ==============================================================================
 # Motion Lab Pipeline - .gitignore
 # This repository is the tool: runtime, scripts, specs, catalogue of reusable components,
-# templates, skills and tests. Anything a user produces WITH it (their projects, series,
-# renders, logs, asset library, progress notes) is personal and stays out of git.
+# templates, skills and tests. Per current policy, active projects/, out/, and assets/audio/
+# are tracked; ephemeral caches and superseded history/archive dirs stay out of git.
+# Note: `git mv` only moves tracked files — moving a project into series-<slug>/ must move
+# the whole folder (e.g. `python scripts/studio.py series move <series> <project>`).
 # ==============================================================================
 
 # --- Python Environment & Bytecode ---
@@ -69,6 +71,7 @@ snapshots/
 out/storytelling/
 out/**/archive/
 projects/**/renders/history/
+projects/**/audio/history/
 tests/_work/
 tests/sfx_test/
 tests/*.wav

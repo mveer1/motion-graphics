@@ -1,0 +1,163 @@
+{
+  "metadata": {
+    "topic_id": "junk-volume-explained",
+    "title": "Where Hard Work Turns Into Junk Volume",
+    "domain": "health_life_sciences",
+    "difficulty": "intermediate",
+    "target_duration_sec": {
+      "min": 130,
+      "max": 162,
+      "target": 148
+    },
+    "canonical_sources": [
+      {
+        "title": "Remmert JF, Pelland JC, Robinson ZP, Hinson SR, Zourdos MC. Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review. Sports Med 2026.",
+        "authors": "Remmert JF, Pelland JC, Robinson ZP, Hinson SR, Zourdos MC",
+        "year": 2026,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43155272/"
+      },
+      {
+        "title": "Schoenfeld BJ, Grgic J, Krieger J. How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis. J Sports Sci 2019;37(11):1286-1295.",
+        "authors": "Schoenfeld BJ, Grgic J, Krieger J",
+        "year": 2019,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/"
+      },
+      {
+        "title": "Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass. J Sports Sci 2017;35(11):1073-1082.",
+        "authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/"
+      },
+      {
+        "title": "Brigatto FA, Lima LEM, Germano MD, Aoki MS, Braz TV, Lopes CR. High Resistance-Training Volume Enhances Muscle Thickness in Resistance-Trained Men. J Strength Cond Res 2022;36(1):22-30.",
+        "authors": "Brigatto FA, Lima LEM, Germano MD, Aoki MS, Braz TV, Lopes CR",
+        "year": 2022,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31868813/"
+      },
+      {
+        "title": "Dankel SJ, Mattocks KT, Jessee MB, et al. Frequency: The Overlooked Resistance Training Variable for Inducing Muscle Hypertrophy? Sports Med 2017;47(5):799-805.",
+        "authors": "Dankel SJ, Mattocks KT, Jessee MB, et al",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27752983/"
+      },
+      {
+        "title": "Ralston GW, Kilgore L, Wyatt FB, Baker JS. The Effect of Weekly Set Volume on Strength Gain: A Meta-Analysis. Sports Med 2017;47(12):2585-2601.",
+        "authors": "Ralston GW, Kilgore L, Wyatt FB, Baker JS",
+        "year": 2017,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28755103/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters throw around 'junk volume' as a slur for anything past 10 sets a week, confusing per-session output decay with weekly recovery limits.",
+    "core_thesis": "Diminishing returns show up inside a single session (~11 fractional sets for growth, ~2 direct for strength in Remmert 2026) AND across unrecovered weeks \u2014 splitting sets keeps quality high without mocking high-volume training.",
+    "mental_model": "Set 1 to Set 12 in one day: output bars taper down while fatigue cost steps up.",
+    "key_takeaway": "Split marathon days into fresher 2-day chunks, and spot junk sets by plummeting reps, failing helpers, or lingering joint pain.",
+    "verified_claims": [
+      "Per-session volume exhibits diminishing returns \u2014 detectable superiority plateaued around ~2 direct sets for strength and ~11 fractional sets for hypertrophy (Remmert 2026).",
+      "Frequency itself shows little magic when total weekly volume is matched (Schoenfeld 2019, 25 studies), so splitting 12 sets across 2 days simply keeps each set fresher.",
+      "Do NOT confuse well-recovered high-volume work with 'junk volume' \u2014 Brigatto 2022 saw gains up to 32 weekly sets in an 8-week push."
+    ],
+    "anti_patterns": [
+      "Citing retracted Barbalho 2019 (PMID:30779716)!",
+      "Claiming any set past 10/wk builds ZERO muscle",
+      "Presenting ~6-10 per-session sets as a rigid biological wall"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "V_sess",
+        "symbol_latex": "S_{session}",
+        "name": "Per-session set count",
+        "type_or_domain": "programming",
+        "role": "Direct/fractional sets within one workout"
+      },
+      {
+        "id": "PUOS",
+        "symbol_latex": "PUOS",
+        "name": "Point of undetectable outcome superiority",
+        "type_or_domain": "meta_regression",
+        "role": "Where extra sets drop below >50% probability of meaningful gain"
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq_split",
+        "latex": "12\\text{ sets} \\times 1\\text{ day} \\neq 6\\text{ sets} \\times 2\\text{ days (fatigue)}",
+        "spoken_form": "twelve sets in one marathon workout drains more than two fresher six-set days",
+        "context": "Practical quality difference despite matched weekly volume."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Fresh Sets (1-5)",
+        "mathematical_operation": "high rep output, low drift",
+        "state_effect": "Highest stimulus-to-fatigue efficiency."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Diminishing Zone (~6-11)",
+        "mathematical_operation": "marginal return drops",
+        "state_effect": "Still productive if recovered."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Junk Warning",
+        "mathematical_operation": "output craters + joint/form break",
+        "state_effect": "High recovery bill, poor target tension."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "set_decay",
+      "abstract_concept": "Per-set quality drop vs fatigue climb",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "rect",
+        "path",
+        "line"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "bars 1-12 step down teal while orange cost line rises",
+      "color_token": "warning_amber"
+    },
+    {
+      "concept_id": "split_week",
+      "abstract_concept": "1x12 vs 2x6 weekly distribution",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": [
+        "rect",
+        "line"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "12 tall stack animates cleanly into two fresh 6-stacks",
+      "color_token": "accent_secondary_teal"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.35,
+    "phonetic_lexicon": [
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Natural phrasing."
+      },
+      {
+        "term": "PUOS",
+        "phonetic_respelling": "point of undetectable gain",
+        "rationale": "Plain English instead of obscure acronym."
+      }
+    ]
+  }
+}

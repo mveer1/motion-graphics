@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "topic_id": "deload-vs-week-off",
+    "title": "Deload Week vs. Full Week Off",
+    "domain": "health_life_sciences",
+    "difficulty": "intermediate",
+    "target_duration_sec": {
+      "min": 140,
+      "max": 172,
+      "target": 156
+    },
+    "canonical_sources": [
+      {
+        "title": "Coleman M, Burke R, Augustin F, et al. Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations. PeerJ 2024;12:e16777.",
+        "authors": "Coleman M, Burke R, Augustin F, et al",
+        "year": 2024,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38274324/"
+      },
+      {
+        "title": "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D. Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach. Sports Med Open 2023;9(1):87.",
+        "authors": "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D",
+        "year": 2023,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37730925/"
+      },
+      {
+        "title": "Ogasawara R, Yasuda T, Ishii N, Abe T. Comparison of muscle hypertrophy following 6-month of continuous and periodic strength training. Eur J Appl Physiol 2013;113(4):975-985.",
+        "authors": "Ogasawara R, Yasuda T, Ishii N, Abe T",
+        "year": 2013,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23053130/"
+      },
+      {
+        "title": "Bosquet L, Montpetit J, Arvisais D, Mujika I. Effects of tapering on performance: a meta-analysis. Med Sci Sports Exerc 2007;39(8):1358-1365.",
+        "authors": "Bosquet L, Montpetit J, Arvisais D, Mujika I",
+        "year": 2007,
+        "source_type": "academic_paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17762369/"
+      }
+    ]
+  },
+  "pedagogy": {
+    "problem_statement": "Lifters panic during a week off thinking muscles are shrinking, and argue endlessly over active deloads vs total rest vs never deloading.",
+    "core_thesis": "Seven days away won't melt real muscle (glycogen/water shifts fool the mirror), yet total rest slightly lags strength momentum compared with continuous training \u2014 so pick active deload vs week off by goal, fatigue, and joints.",
+    "mental_model": "Fuel gauge vs engine block: a week off drains fullness slightly without shrinking the engine.",
+    "key_takeaway": "Take an active half-volume deload to keep strength grooved; take a full week off for travel, burnout, or nagging recovery debt; deload reactively when needed rather than blindly.",
+    "verified_claims": [
+      "A single 1-week break mid-program showed no muscle-size loss vs continuous training, yet slightly lagged in maximal strength gains.",
+      "Even repeated 3-week breaks matched continuous training for overall muscle size and bench strength over 24 weeks in untrained men.",
+      "Active tapering/deloads cut volume substantially (~41-60% in athletic taper data) to drop fatigue while keeping skill and intensity grooved.",
+      "Short-term flat appearance away from lifting reflects intramuscular glycogen and water shifts rather than rapid contractile tissue loss."
+    ],
+    "anti_patterns": [
+      "Claiming Coleman 2024 proved active deloads fail (it tested full cessation!)",
+      "Saying deloads 'resensitize mTOR' as proven human outcome",
+      "Claiming fixed 'Week 5 deload' works for everyone"
+    ]
+  },
+  "ground_truth": {
+    "entities": [
+      {
+        "id": "glyc",
+        "symbol_latex": "G_m",
+        "name": "Muscle fuel & water fullness",
+        "type_or_domain": "physiology",
+        "role": "Shifts quickly during 7 days off"
+      },
+      {
+        "id": "myo",
+        "symbol_latex": "M_f",
+        "name": "Contractile muscle fiber",
+        "type_or_domain": "anatomy",
+        "role": "Preserved over a 1-week break"
+      }
+    ],
+    "equations": [
+      {
+        "id": "eq_taper",
+        "latex": "V_{deload} \\approx (0.4\\text{--}0.6)\\,V_{normal}",
+        "spoken_form": "deload volume drops roughly forty to sixty percent below normal",
+        "context": "Bosquet 2007 athletic taper benchmark (not rigid hypertrophy law)."
+      }
+    ],
+    "algorithmic_steps": [
+      {
+        "step_number": 1,
+        "phase_name": "Day 1-7 Rest",
+        "mathematical_operation": "glycogen/water dip; myofibrils stable",
+        "state_effect": "Muscles look flatter while fatigue drops."
+      },
+      {
+        "step_number": 2,
+        "phase_name": "Active Deload Option",
+        "mathematical_operation": "volume -40..60%, crisp practice",
+        "state_effect": "Fatigue clears while lift skill stays sharp."
+      },
+      {
+        "step_number": 3,
+        "phase_name": "Decision Rule",
+        "mathematical_operation": "goal + fatigue + schedule",
+        "state_effect": "Reactive deloads beat blind spreadsheet weeks."
+      }
+    ]
+  },
+  "visual_metaphors": [
+    {
+      "concept_id": "calendar_split",
+      "abstract_concept": "7 days active deload vs full week off",
+      "visual_archetype": "timeline_sequence",
+      "svg_primitives": [
+        "line",
+        "rect",
+        "text"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "day 1-7 tiles highlight across both tracks",
+      "color_token": "accent_secondary_teal"
+    },
+    {
+      "concept_id": "engine_vs_fuel",
+      "abstract_concept": "Myofibrillar size vs glycogen/water fullness",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "rect",
+        "path"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "fuel bar dips slightly while core bar holds rock steady",
+      "color_token": "warning_amber"
+    }
+  ],
+  "acoustic_guidance": {
+    "recommended_voice": "am_michael",
+    "speech_rate": 1.06,
+    "inter_scene_pause_sec": 0.35,
+    "phonetic_lexicon": [
+      {
+        "term": "1RM",
+        "phonetic_respelling": "one-rep max",
+        "rationale": "Plain phrasing."
+      },
+      {
+        "term": "Delphi",
+        "phonetic_respelling": "DEL-fye",
+        "rationale": "Pronounce expert consensus method clearly."
+      }
+    ]
+  }
+}

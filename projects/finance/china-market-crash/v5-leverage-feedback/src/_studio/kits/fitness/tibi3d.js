@@ -938,25 +938,34 @@
    */
   T3.stage = function (host, opts) {
     var o = opts || {}, W = o.width || 720, H = o.height || 1280;
+    var isDark = !!o.dark;
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(o.fov || 26, W / H, 20, 9000);
+    var camera = new THREE.PerspectiveCamera(o.fov || 26, W / H, 20, o.far || 9000);
     scene.add(camera);
     var renderer = null;
     if (!o.headless) {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'default' });
       renderer.setPixelRatio(1);
       renderer.setSize(W, H, false);
-      renderer.setClearColor(new THREE.Color(o.bg || C.paper), 1);
+      renderer.setClearColor(new THREE.Color(o.bg || (isDark ? '#0C1019' : C.paper)), 1);
       renderer.domElement.style.cssText = 'display:block;width:' + W + 'px;height:' + H + 'px';
       if (host) host.appendChild(renderer.domElement);
     }
+    if (o.fog) scene.fog = new THREE.Fog(o.bg || (isDark ? '#0C1019' : C.paper), o.fog[0], o.fog[1]);
     // light rides the camera so the cobalt light and shade planes read the same from any angle
-    var key = new THREE.DirectionalLight(0xffffff, Math.PI * 0.95);
+    var key = new THREE.DirectionalLight(isDark ? 0xf6f8ff : 0xffffff, Math.PI * (isDark ? 0.92 : 0.95));
     key.position.set(-380, 620, 520); camera.add(key);
     key.target.position.set(0, 0, -1000); camera.add(key.target);
-    scene.add(new THREE.AmbientLight(0xffffff, Math.PI * 0.20));
+    if (isDark) {
+      var rim = new THREE.DirectionalLight(0x88b0ff, Math.PI * 0.44);
+      rim.position.set(420, 520, -480); camera.add(rim);
+      rim.target.position.set(0, 260, 0); camera.add(rim.target);
+      scene.add(new THREE.AmbientLight(0xc8d8ff, Math.PI * 0.25));
+    } else {
+      scene.add(new THREE.AmbientLight(0xffffff, Math.PI * 0.20));
+    }
 
-    var stage = { scene: scene, camera: camera, renderer: renderer, width: W, height: H, host: host, figures: [], world: new THREE.Group() };
+    var stage = { scene: scene, camera: camera, renderer: renderer, width: W, height: H, host: host, figures: [], world: new THREE.Group(), dark: isDark };
     scene.add(stage.world);
     stage.cam = { az: 20, el: 10, dist: 2100, fov: o.fov || 26, tx: 0, ty: 380, tz: 0, roll: 0 };
     function floorTexture() {
@@ -964,7 +973,7 @@
       var c = document.createElement('canvas'); c.width = c.height = 1024;
       var x = c.getContext('2d');
       x.clearRect(0, 0, 1024, 1024);
-      x.strokeStyle = 'rgba(80,70,50,0.16)'; x.lineWidth = 2;
+      x.strokeStyle = isDark ? 'rgba(130,165,255,0.16)' : 'rgba(80,70,50,0.16)'; x.lineWidth = 2;
       for (var i = 0; i <= 20; i++) { var q = i * 1024 / 20; x.beginPath(); x.moveTo(q, 0); x.lineTo(q, 1024); x.stroke(); x.beginPath(); x.moveTo(0, q); x.lineTo(1024, q); x.stroke(); }
       x.globalCompositeOperation = 'destination-in';
       var rg = x.createRadialGradient(512, 512, 40, 512, 512, 512);
@@ -976,7 +985,11 @@
       if (o.headless || typeof document === 'undefined') return null;
       var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d');
       var rg = x.createRadialGradient(128, 128, 4, 128, 128, 126);
-      rg.addColorStop(0, 'rgba(40,40,70,0.34)'); rg.addColorStop(0.6, 'rgba(40,40,70,0.14)'); rg.addColorStop(1, 'rgba(40,40,70,0)');
+      if (isDark) {
+        rg.addColorStop(0, 'rgba(0,0,0,0.62)'); rg.addColorStop(0.6, 'rgba(0,0,0,0.24)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      } else {
+        rg.addColorStop(0, 'rgba(40,40,70,0.34)'); rg.addColorStop(0.6, 'rgba(40,40,70,0.14)'); rg.addColorStop(1, 'rgba(40,40,70,0)');
+      }
       x.fillStyle = rg; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
     }
     if (o.grid !== false) {

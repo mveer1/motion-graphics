@@ -157,7 +157,7 @@ Default target: **`42–45 s`** (trim tighter to `32–38 s` for simple bodyweig
 
 When you start creating videos from `video-list.txt`, follow the standard 4-phase Motion Lab + Sinew workflow:
 
-1. **Scaffold:** `python3 scripts/studio.py new <slug> --template <id> --type short --formats portrait --style sinew-lab --series gym-exercises --module fitness` (or `fitness.py new` then register in `series.json`). Keep all projects inside `projects/fitness/series-gym-exercises/<slug>/` (gitignored per `MGT-013`).
+1. **Scaffold:** `python3 scripts/studio.py new <slug> --template <id> --type short --formats portrait --style sinew-lab --series gym-exercises --module fitness` (or `fitness.py new` then register in `series.json`). Keep all projects inside `projects/fitness/series-gym-exercises/<slug>/` (tracked in git per current .gitignore and MGT-013).
 2. **Verify research & rig:** Confirm the exercise exists in `assets/fitness/data/exercises.json` and `src/studio/kits/fitness/exercises3d.js` (check `rig3d` support and anatomy highlights).
 3. **Story & hook options:** Draft 3 hook directions (`MGL-001`) + short script (`~95–130` words, plain language per `MGL-013`) + planned opening camera move & opening motion graphic. Share summary for review before building (`MGL-009`).
 4. **Audio & captions:** Synthesize via `voice-director` / `build-audio.py` (under `session-guard.py`), generate real `audio/words.json`, run `studio.py captions <slug> --timing words` using the series' sharp-thin preset, prepare `upbeat-loop` trimmed to exact duration at `24–28 LU` below speech (`MGL-011`).

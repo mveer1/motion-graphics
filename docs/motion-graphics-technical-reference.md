@@ -151,12 +151,13 @@ These notes are deliberately separate from creative principles. Paths, commands,
 
 ## 9. Repository and reference-media hygiene
 
-### MGT-013 — Keep generated projects and outputs out of git
+### MGT-013 — Track active projects and media; keep history, caches, and legacy series out of git
 
-- Keep git scoped to the reusable production tool, specifications, skills, and design assets.
-- Do not track `projects/*`, `series/*`, `out/*`, or `prompts/`; do not add fixture exceptions or use `git add -f` inside gitignored project folders.
+- Per the current `.gitignore` policy, active `projects/`, `out/`, and `assets/audio/` **are tracked** in git so projects and outputs sync cleanly across machines (superseding the earlier `2026-11-19` tool-only ruling).
+- Keep superseded and ephemeral paths out of git: `projects/**/renders/history/`, `projects/**/audio/history/`, `out/storytelling/`, `out/**/archive/`, legacy top-level `series/*`, caches (`.hyperframes/`, `.cache/`, `snapshots/`), `.locks/`, `.worktrees/`, `/prompts/`, and secrets.
+- When moving a project into `series-<slug>/`, move the entire folder (e.g., `python scripts/studio.py series move <series> <project>`), since `git mv` only moves tracked files.
 
-**Former entry:** `MGL-022`. **Owner ruling:** `feedback-git-holds-tool-only.md` (2026-11-19).
+**Former entry:** `MGL-022`. **Updated:** 2026-12-21 to match `.gitignore` (supersedes `feedback-git-holds-tool-only.md`, 2026-11-19).
 
 ### MGT-014 — Keep downloaded third-party reference media outside tracked paths
 
