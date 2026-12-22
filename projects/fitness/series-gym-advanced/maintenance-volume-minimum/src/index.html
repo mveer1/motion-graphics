@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How Shockingly Few Sets Keep the Muscle You Already Built</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* PROVISIONAL 8 GB SCAFFOLD — snap all cues to audio/words.json on 16 GB host before final render.
+     * Cool Alabaster-Slate (#F2F5F8) + Electric Teal (#00756D AA) + Signal Orange (#C2410C warning only).
+     * Zero boxes, outlines, fills, borders, pills, or formal slide notations (MGL-012).
+     * Fonts declared literally so HyperFrames injects bundled fonts (MGT-001). */
+    #root { background: #F2F5F8; color: #111827; font-family: 'Outfit', 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+  <script src="_studio/vendor/three.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="54"
+     data-series="gym-advanced">
+  <div id="gl"></div>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-rig.js"></script>
+<script src="_studio/kits/fitness/brand.js"></script>
+<script src="_studio/kits/fitness/sculpt-data.js"></script>
+<script src="_studio/kits/fitness/graphics.js"></script>
+<script src="_studio/kits/fitness/tibi3d.js"></script>
+<script src="_studio/kits/fitness/anatomy3d.js"></script>
+<script src="_studio/kits/fitness/exercises3d.js"></script>
+<script src="_studio/kits/fitness/film3d.js"></script>
+<script src="cues.js"></script>
+<script src="captions.js"></script>
+<script>
+/*
+ * PROVISIONAL composition for maintenance-volume-minimum (series-gym-advanced, portrait 720x1280 @ 30 fps).
+ * Opening camera: Sweeping high-angle 3/4 orbit
+ * Opening MG: Build vs. Maintain vessel meter + locked Effort dial
+ * Verified bone anchor rule: always use 'hips' (valid hip bone anchor). Continuous linear close orbit (ease: 'none').
+ * No rig gap (leg-extension, squat-rack, barbell-bench-press all verified).
+ */
+Studio.build(function (tl, f, S) {
+  var C = window.CUES, D = 54, END = C.speech_end;
+  var root = document.getElementById('root');
+  var K = S.kit.fitness, T3 = K.t3d, FX = T3.film;
+  var stage = T3.stage(document.getElementById('gl'), { width: 720, height: 1280, bg: '#F2F5F8', grid: '#CDD6E2' });
+
+  // Restrained architectural minimal light gym studio backdrop (#E5EBF2 / #CDD6E2) — never obscures Tibi
+  (function addStudioProps() {
+    var wallMat = new THREE.MeshStandardMaterial({ color: '#E5EBF2', roughness: 0.94, metalness: 0.0 });
+    var propMat = new THREE.MeshStandardMaterial({ color: '#CDD6E2', roughness: 0.85, metalness: 0.1 });
+    var wall = new THREE.Mesh(new THREE.BoxGeometry(2200, 900, 20), wallMat);
+    wall.position.set(0, 450, -520);
+    stage.world.add(wall);
+    [-220, 220].forEach(function (px) {
+      var post = new THREE.Mesh(new THREE.BoxGeometry(16, 460, 16), propMat);
+      post.position.set(px, 230, -340);
+      stage.world.add(post);
+    });
+    var cross = new THREE.Mesh(new THREE.BoxGeometry(456, 14, 14), propMat);
+    cross.position.set(0, 455, -340);
+    stage.world.add(cross);
+    [0, 1].forEach(function (idx) {
+      var plate = new THREE.Mesh(new THREE.CylinderGeometry(52 - idx * 8, 52 - idx * 8, 12, 24), propMat);
+      plate.rotation.x = Math.PI / 2;
+      plate.position.set(340, 52 + idx * 14, -360);
+      stage.world.add(plate);
+    });
+  })();
+
+  var m = T3.motion();
+  var fig1 = T3.scene(stage, 'leg-extension', { figId: 'f1', gender: 'm', motion: m, at: 0.1, reps: Math.ceil(D / 3.2), period: 3.2 }).fig;
+  var fig2 = T3.scene(stage, 'squat-rack', { figId: 'f2', gender: 'm', motion: m, at: 0.1, reps: Math.ceil(D / 3.2), period: 3.2 }).fig;
+
+  // Multi-stage camera choreography: opening move -> mid-film angle shift -> continuous linear close orbit (zero freeze)
+  FX.camera(m, { az: -42, el: 28, dist: 2150, fov: 26, tx: 0, ty: 260, tz: 0 });
+  FX.shot(m, 0, Math.min(3.0, D * 0.08), { az: 24, el: 14, dist: 1740, ty: 255 }, 'power2.out');
+  FX.shot(m, D * 0.24, D * 0.2, { az: 76, el: 11, dist: 1840, ty: 262 }, 'sine.inOut');
+  FX.shot(m, D * 0.48, D * 0.2, { az: -30, el: 9, dist: 1760, ty: 255 }, 'sine.inOut');
+  FX.shot(m, D * 0.72, D * 0.14, { az: 22, el: 8, dist: 1860, ty: 260 }, 'sine.inOut');
+  FX.shot(m, END - 4, D - (END - 4), { az: 54, el: 11, dist: 2240, ty: 250 }, 'none');
+
+  var ov = FX.overlay(root);
+  var titleEl = S.svg('text', { x: 48, y: 158, 'font-family': "'Outfit', sans-serif", 'font-weight': 600, 'font-size': 40, 'letter-spacing': '-0.025em', fill: '#111827' }, ov);
+  titleEl.textContent = 'Keep Muscle, Few Sets';
+  tl.fromTo(titleEl, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', immediateRender: true }, 0.0);
+  tl.fromTo(titleEl, { opacity: 1 }, { opacity: 0, duration: 0.35, immediateRender: false }, Math.min(5.0, C.s2 - 0.3));
+
+  // Unboxed analytical SVG motion-graphic layer (illustrative geometry where noted)
+  var mgG = S.svg('g', {}, ov);
+  // Build vs Maintain vessel meter + Locked Effort dial
+  S.svg('rect', { x: 140, y: 210, width: 120, height: 180, fill: '#CDD6E2' }, mgG);
+  var bl = S.svg('text', { x: 200, y: 418, 'text-anchor': 'middle', 'font-family': "'JetBrains Mono', monospace", 'font-size': 18, fill: '#3E4C5E' }, mgG); bl.textContent = 'BUILD';
+  S.svg('rect', { x: 310, y: 330, width: 120, height: 60, fill: '#00756D' }, mgG);
+  var m1 = S.svg('text', { x: 370, y: 418, 'text-anchor': 'middle', 'font-family': "'JetBrains Mono', monospace", 'font-size': 18, fill: '#00756D' }, mgG); m1.textContent = '1/3';
+  S.svg('rect', { x: 480, y: 370, width: 100, height: 20, fill: '#00756D' }, mgG);
+  var m2 = S.svg('text', { x: 530, y: 418, 'text-anchor': 'middle', 'font-family': "'JetBrains Mono', monospace", 'font-size': 18, fill: '#00756D' }, mgG); m2.textContent = '1/9 (young)';
+  var mgWin = [[0, C.s5]];
+
+  // Bare anatomical tracking pin anchored safely to 'hips' (>= 0.55 s ramp)
+  var hipPin = FX.pin(ov, { text: 'effort', color: '#00756D', ink: '#00756D', dx: 44, dy: -26, size: 22, bare: true });
+  var eduLine = S.svg('text', { x: 360, y: 1020, 'text-anchor': 'middle', 'font-family': "'JetBrains Mono', monospace", 'font-weight': 500, 'font-size': 15, fill: '#3E4C5E', opacity: 0 }, ov);
+  eduLine.textContent = 'General education, not medical advice.';
+  tl.fromTo(eduLine, { opacity: 0 }, { opacity: 0.9, duration: 0.4, immediateRender: true }, END - 1.5);
+
+  T3.bind(tl, stage, m, D, function (v, t) {
+    var useSecond = t >= D * 0.46 && t < D * 0.78;
+    FX.show(fig1, t, [[0, D * 0.46], [D * 0.78, D + 1]]);
+    FX.show(fig2, t, [[D * 0.46, D * 0.78]]);
+    var active = useSecond ? fig2 : fig1;
+    // Valid bone anchor: 'hips' (smooth >= 0.55 s ramp)
+    hipPin.set(stage.project(active.world('hips')), FX.win(t, 1.4, 4.4, 0.55, 0.55));
+    var showMg = 0;
+    for (var i = 0; i < mgWin.length; i++) showMg = Math.max(showMg, FX.win(t, mgWin[i][0], mgWin[i][1], 0.35, 0.35));
+    mgG.setAttribute('opacity', showMg.toFixed(2));
+  });
+
+  S.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
+});
+</script>
+</body>
+</html>

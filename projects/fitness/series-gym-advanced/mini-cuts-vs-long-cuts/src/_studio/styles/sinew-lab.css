@@ -1,0 +1,105 @@
+/*
+ * Style system: sinew-lab. The Sinew fitness brand: warm lab paper, charcoal ink, Tibi cobalt as the
+ * brand colour, marigold spark for emphasis, coral muscle red reserved for anatomy, emerald for
+ * evidence. Outfit (display), Inter (text), JetBrains Mono (data, sources). Brand rules:
+ * .claude/skills/fitness/references/brand-guidelines.md; tokens mirror Studio.kit.fitness.palette.
+ */
+:root {
+  --c-paper: #f6f3ec;
+  --c-paper-2: #ece5d8;
+  --c-ink: #1b1d29;
+  --c-ink-2: #4a4e60;
+  --c-rule: #d6cfbf;
+  --c-accent: #2f56e0;
+  --c-accent-2: #f2553d;
+  --c-accent-3: #ffb224;
+  --c-highlight: rgba(255,178,36,0.38);
+  --c-positive: #12a36e;
+  --c-negative: #c2381f;
+  --c-info: #2f56e0;
+  --c-caption-ink: #f6f3ec;
+  --c-caption-bg: rgba(27,29,41,0.86);
+  --c-caption-hl: #ffb224;
+
+  --c-muscle: #f2553d;
+  --c-bone: #f4ead5;
+  --c-spark: #ffb224;
+  --c-cobalt: #2f56e0;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-text: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --fw-display: 800;
+  --fw-heading: 700;
+  --track-display: -0.02em;
+  --track-kicker: 0.12em;
+
+  --ease-out: expo.out;
+  --ease-in: power2.in;
+  --ease-in-out: power2.inOut;
+  --dur-enter: 0.55;
+  --dur-exit: 0.35;
+  --stagger: 0.06;
+
+  --grain-blend: multiply;
+}
+
+.st-shape{background:var(--c-accent)}
+
+/* Dark theme variant (explicitly requested by brief/series, e.g. Gym 101 dark 3D obsidian look).
+ * Complementary highlight to cobalt #2F56E0 is marigold #FFB224. Zero box/fill on bare captions. */
+#root[data-theme="dark"] {
+  --c-paper: #0c1019;
+  --c-paper-2: #141a28;
+  --c-ink: #f4f6fb;
+  --c-ink-2: #a8b3cc;
+  --c-rule: #242d44;
+  --c-accent: #446bf5;
+  --c-accent-2: #ff6248;
+  --c-accent-3: #ffb224;
+  --c-positive: #1fd18d;
+  --c-negative: #ff6248;
+  --c-caption-ink: #f4f6fb;
+  --c-caption-bg: transparent;
+  --c-caption-hl: #ffb224;
+  background: #0c1019;
+  color: #f4f6fb;
+}
+
+/* Cool alabaster-slate variant for series-gym-advanced (leaves default #f6f3ec and dark #0c1019 untouched).
+ * Text-safe accent is Electric Teal #00756D (5.10:1 AA on #F2F5F8); graphic-only fills may use #0D9488 / #14B8A6.
+ * Warning/fatigue contrast bar ONLY: Signal Orange #C2410C (4.73:1 AA). */
+#root[data-series="gym-advanced"],
+#root[data-theme="light-cool"] {
+  --ga-paper: #f2f5f8;
+  --ga-plane: #e5ebf2;
+  --ga-rule: #cdd6e2;
+  --ga-ink: #111827;
+  --ga-ink-2: #3e4c5e;
+  --ga-teal: #00756d;
+  --ga-teal-graphic: #0d9488;
+  --ga-teal-bright: #14b8a6;
+  --ga-signal: #c2410c;
+
+  --c-paper: #f2f5f8;
+  --c-paper-2: #e5ebf2;
+  --c-ink: #111827;
+  --c-ink-2: #3e4c5e;
+  --c-rule: #cdd6e2;
+  --c-accent: #00756d;
+  --c-accent-2: #f2553d;
+  --c-accent-3: #ffb224;
+  --c-highlight: rgba(13,148,136,0.18);
+  --c-positive: #00756d;
+  --c-negative: #c2410c;
+  --c-info: #2a4fd8;
+  --c-caption-ink: #3e4c5e;
+  --c-caption-bg: transparent;
+  --c-caption-hl: #00756d;
+
+  --fw-display: 600;
+  --fw-heading: 500;
+  --track-display: -0.025em;
+  background: #f2f5f8;
+  color: #111827;
+}
