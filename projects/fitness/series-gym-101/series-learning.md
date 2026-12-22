@@ -47,8 +47,8 @@
    - Single-pass `loudnorm` pumps outro music tails up another **+6 to +8 dB** (`back`: `+8.4 dB`, `quads`: `+14.6 dB` surge!).
    - **Fix:** Upmix/resample all `amix` inputs to **48 kHz stereo**, use `amix=inputs=N:duration=longest:dropout_transition=2:normalize=0`, and run **two-pass linear `loudnorm=I=-16:TP=-1.5:LRA=11:linear=true`**.
 3. **BGM level & `calf-training-ranked` baseline:**
-   - `calf-training-ranked` delivered post-mux BGM **~7.8 LU below narration** (pre-`loudnorm` isolated `amix`: `-42.1 LUFS` BGM vs `-34.3 LUFS` narration; `+3.93 dB` SNR in `1–3.4 kHz` speech band — far too loud!).
-   - Owner ruling: **"50% lower than what is there in the calf training video"** → `0.5×` amplitude = **`-6.02 dB` relative to calf's BGM** (`~13.8 LU` below narration minimum), and aligning cleanly with **MGL-011** (`20–25 dB` below speech) puts target post-mux BGM at **`-16` to `-22 LU` below narration**! Setting target **-18 LU below narration** (true post-mux `ebur128`, verified!) is strictly softer than 50% of calf (`-13.8 LU`, actually **~70% lower amplitude / ~3× quieter** — zero chance of masking speech while still keeping warm rhythmic groove). Let's actually use **`-16.0 LU` to `-18.0 LU` below speech** (wait: verify `-13.8` vs `-18` — owner asked "50% lower than calf", `-6 dB` relative to calf's `-7.8 LU` is `-13.8 LU`, and let's test **`-16 LU` to `-18 LU` below narration** so it hits BOTH "at least 50% lower than calf" AND keeps speech crisp!).
+   - `calf-training-ranked` delivered post-mux BGM **~7.8 LU below narration** (pre-`loudnorm` isolated `amix`: `-42.1 LUFS` BGM vs `-34.3 LUFS` narration; `+3.93 dB` SNR in `1–3.4 kHz` speech band — far too loud).
+   - Owner ruling (2026-12-20): **"50% lower than what is there in the calf training video"** (`-6 dB`, i.e. at least `13.8 LU` below narration). The first alignment pass targeted `16–18 LU`; the ongoing rule is now absolute, **`24–28 LU` below speech** (`MGL-011`, Section 6).
 4. **`biceps-curls-rated` 6s BGM dead-air hole (115–121s):** `guitar-synth-beat.wav` fades out internally before looping. Standardizing the series on a clean, verified loop (`menu-playful` with crossfaded seamless gain-matched trim, zero loop dips) fixes this!
 5. **Inconsistent narration speed & voice (8/8 videos):** `calf-training-ranked` runs **`am_liam` at `speed=1.1` (`203.0 WPM`)**, while all 7 others run `am_michael` at `1.05–1.08` (`131–165 WPM`). Owner ruling: **match `calf-training-ranked` fast-paced narration speed (`am_liam`, `speed=1.1` — ~190–205 WPM!) across the entire series!**
 6. **Stacked Kokoro inter-scene gaps (8/8 videos):** Baked clip head/tail silence (~0.38s + ~0.58s) stacks onto `pause.wav` (`0.45–0.55s`), producing `1.2–1.6s` dead pauses. Fix: trim leading/trailing clip silence (keeping 40ms/80ms natural pads) or shrink `pause_sec` to `0.18–0.22s` so actual scene gaps land at a crisp `0.40–0.55s` matching fast `calf-training-ranked` energy!
@@ -71,7 +71,9 @@
 
 ---
 
-## 3. Owner Series-Alignment Directive (2026-12-20) — Canonical Spec
+## 3. Owner Series-Alignment Directive (2026-12-20) — Original Spec
+
+> **Superseded in part — current values:** BGM `24–28 LU` below speech (`MGL-011`, Section 6); voice VoiceStudio `voxcpm2` `demo0001` (Section 7); mux = `studio.py build` constant-gain levelling (`AGENTS.md` section 7). **Pace:** the "fast, uniform `1.1`/`1.15`" ruling below is superseded by `MGL-003` (owner decision 2026-12-22): the next re-render of each film varies speed by scene job (slower on first explanations, mistakes and key numbers; faster only on recaps) instead of one speed throughout. Kept below as the record of the 2026-12-20 directive.
 
 Every one of the **8 videos** in `series-gym-101` must converge on this exact unified standard:
 
@@ -179,6 +181,15 @@ Started the local VoiceStudio backend (`voicestudio voices list`, `v0.6.1`, MPS 
 | `triceps-training-ranked` | `renders/landscape/final.mp4` | 139.0 | 199.0 | 21.9 | `-16.0` / `-3.7 dBTP` / `3.3 LU` | `26.4 LU` | `-42.4 LUFS` | 0 / 0 | `voicestudio:voxcpm2` (`fb=false`) |
 
 *(Note: `biceps-curls-rated` closing orbit easing changed from `sine.inOut` to continuous linear `'none'`, `dist: 12200 → 10200`, clearing the final `2.5s` ease-out freeze at `130.2–132.7s`. Perceptual speaker listening `final_mix_listened` and human fitness accuracy sign-off `qa/fitness-signoff.json` remain open before public upload.)*
+
+---
+
+## 8. Open Follow-Ups (2026-12-22)
+
+1. **Pace (`MGL-003`):** all 8 V3 films run one speed (`1.15`) on every scene (measured `170–233 WPM`). Before the next re-render, set per-scene `speed` in `src/narration.json` by scene job (slower on first explanations, mistake/fix beats and key numbers; normal elsewhere; faster only on recaps), keeping speeds inside the story-writer range (`0.88–1.15`).
+2. **Runtime & renders:** `studio.py upgrade --all` (2026-12-22) synced these projects to `1.20.1`. The V3 `final.mp4` files are not in this git worktree (renders stay on the Mac), so the next `studio.py build` on the render host re-renders; it now levels loudness with one measured constant gain (no dynamic `loudnorm`), matching the manual V3 mux.
+3. **Config fix (done 2026-12-22):** `project.json` `audio.model_id` (not a schema field, so ignored) was renamed to `audio.model: "voxcpm2"`, matching every `audio/timeline.json`, so narration stays current on any host. `"voice": "am_michael"` is left as is: editing voice fields re-triggers TTS.
+4. **Blocking `validate` error on all 8:** `storyboard.json` scene times still reflect the pre-V2 audio (e.g. `calf` 116.5 s vs 132.0 s measured). Re-time each scene's start/end from `audio/timeline.json` without touching signed-off `why`/beats/`caption_lane` (never `beatmap.py storyboard --force`, `MGT-005`) before the next build.
 
 
 

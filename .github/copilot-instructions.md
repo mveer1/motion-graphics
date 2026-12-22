@@ -65,14 +65,15 @@ In this repository, **Claude Code is the primary owner and operator** (entry poi
 
 1. **Voice Synthesis (Kokoro TTS):**
    - Output: 24 kHz mono PCM WAV via `src/pipeline/tts.py`.
-   - Pacing: default 1.15x speed.
-   - Voices: `af_bella` (warm), `am_michael` (documentary), `af_sarah` (academic), or blends in `.claude/skills/voice-director/references/voices.md` (`am_adam` is retired for new films per `docs/motion-graphics-technical-reference.md` `MGT-007`).
+   - Pacing: preset speed (`0.98–1.15x`, `specs/voice-presets.json`), varied per scene by its job (`MGL-003`).
+   - Voices: single voice IDs from `specs/voice-presets.json` such as `af_bella` (warm), `am_michael` (documentary), `af_sarah` (academic); blends and `am_adam` are retired for new films (`docs/motion-graphics-technical-reference.md` `MGT-003`, `MGT-007`).
    - Audio timeline measured with exact sub-millisecond precision via `ffprobe`.
    - Always insert 0.5s pause buffer between scenes.
 2. **3-Track Multiplexing:**
    - Track 1: Voice narration (`volume=1.0`).
    - Track 2: Tactile SFX bed ducked (`volume=0.85`).
-   - Track 3: Continuous dim ambient music bed (`-22` to `-28 dBFS`, ~15–20 dB below voice).
+   - Track 3: Continuous dim ambient music bed, `24–28 LU` below the voice post-mux (`MGL-011`; `volume=0.6` on a bed levelled 22 dB under the voice).
+   - Resample every input to 48 kHz stereo and use `amix ... normalize=0` (see `AGENTS.md` section 7).
    - Prohibit transition whooshes on educational scene cross-dissolves.
 
 ---

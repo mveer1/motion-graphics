@@ -15,7 +15,7 @@ Use this skill whenever the user starts from a broad creative prompt (e.g. `"cre
 ## 0. Mandatory Session Priming (Do First)
 
 Before scaffolding or authoring:
-1. Read [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) (`MGL-001`–`MGL-012`) and [`docs/motion-graphics-technical-reference.md`](../../../docs/motion-graphics-technical-reference.md) (`MGT-001`–`MGT-014`).
+1. Read [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) (every `MGL-*` entry) and [`docs/motion-graphics-technical-reference.md`](../../../docs/motion-graphics-technical-reference.md) (every `MGT-*` entry).
 2. Check host baseline and active locks:
    - `python3 scripts/studio.py doctor` (`apple-silicon-8gb` vs `apple-silicon-16gb`; override via `MOTION_LAB_HOST_PROFILE`).
    - Check `.locks/` (`parallel-session`): authoring may run concurrently across sessions, but heavy jobs (TTS, Whisper captions, HyperFrames renders, Blender plates, frame snapshots) strictly queue under the single host lock.
@@ -34,9 +34,9 @@ Classify the prompt into its domain pack and video form **before** picking a gen
 
 | Prompt Signal | Domain Entry Skill | Planner / Scaffold Command | Default Style & Voice |
 | --- | --- | --- | --- |
-| Fitness, gym, workouts, chest/leg/arm exercises, running, biomechanics, muscles, physiology | **`fitness`** (`specs/fitness-spec.json`) | `python3 scripts/fitness.py plan "<topic>" [--type short\|mid\|long]` -> `python3 scripts/fitness.py new <slug> --topic "<topic>" --type <form>` | `body-lab` / `sinew-lab`, `sinew-coach`, `voice_preset: "fitness"` (`am_michael` @ `1.05`) |
+| Fitness, gym, workouts, chest/leg/arm exercises, running, biomechanics, muscles, physiology | **`fitness`** (`specs/fitness-spec.json`) | `python3 scripts/fitness.py plan "<topic>" [--type short\|mid\|long]` -> `python3 scripts/fitness.py new <slug> --topic "<topic>" --type <form>` | `body-lab` / `sinew-lab`, `sinew-coach`, `voice_preset: "fitness"` (host default per `specs/host-profiles.json`: VoxCPM2 `demo0001` on 16 GB, Kokoro `am_michael` on 8 GB; a series may lock one) |
 | Myths, legends, deities, Hindu epics/Puranas, Jain, Buddhist, Greek, Roman, Norse | **`mythic-tales`** (+ **`mythic-figure-designer`** if hero/weapon/aura missing) | `python3 scripts/myth-sources.py` + style `mythic-tale` | `mythic-paper` / `shadow-lantern` / `painted-folio` / `carved-relief` |
-| Tech, science, explainer, product UI, kinetic typography, documentary | General Studio (`specs/video-types.json`, `specs/categories.json`) | `python3 scripts/motion-catalogue.py list` -> `python3 scripts/studio.py new <slug> --template <id>` | `editorial-light` default (`MGL-002`; dark themes opt-in only) |
+| Tech, science, explainer, product UI, kinetic typography, documentary | General Studio (`specs/video-types.json`, `specs/categories.json`) | `python3 scripts/motion-catalogue.py list` -> `python3 scripts/studio.py new <slug> --template <id>` | `editorial-light` default (light canvas, `AGENTS.md` section 6; dark themes opt-in only) |
 
 Pick the video form playbook cleanly: **`short-form`** (`20–60 s`, `45 s` target, portrait default), **`mid-form`** (`60–180 s`, portrait or landscape), or **`long-form`** (`5–12 min`, landscape, `chapters`, segmented render).
 
@@ -50,10 +50,10 @@ When scaffolding into an organized module (`projects/<module>/module.json`, `spe
 
 ## 2. Four-Phase Lifecycle with Human-in-the-Loop (HITL) Gates
 
-Execute phases **strictly in order**. When a later gate discovers an upstream flaw, route the fix back to the owning phase instead of patching downstream (`MGL-011`, `MGL-012`).
+Execute phases **strictly in order**. When a later gate discovers an upstream flaw, route the fix back to the owning phase instead of patching downstream (`MGL-008`).
 
 - **When `automate = false` (default):** Pause and obtain user input/confirmation at checkpoints (`HITL-1`–`HITL-5`), except `HITL-1` does not wait if the video form (`short` / `mid` / `long`) is already given in the input.
-- **When `automate = true`:** Bypass all HITL pauses (`HITL-1`–`HITL-5`) and make the strongest principle-backed decision at each gate using [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md) (`MGL-001`–`MGL-012`), [`docs/motion-graphics-technical-reference.md`](../../../docs/motion-graphics-technical-reference.md) (`MGT-001`–`MGT-014`), domain rules, and `specs/video-types.json`. When invoking `story-writer` or `creative-director`, explicitly pass `automate=true` so they still generate all required options (3 distinct hooks, distinct bake-off profiles) and record the principle-grounded choice without stalling for user selection. Never skip quality gates or cut depth to go faster.
+- **When `automate = true`:** Bypass all HITL pauses (`HITL-1`–`HITL-5`) under the owner's automate exception in `MGL-001` and `MGL-009`, and make the strongest principle-backed decision at each gate using [`docs/motion-graphics-principles.md`](../../../docs/motion-graphics-principles.md), [`docs/motion-graphics-technical-reference.md`](../../../docs/motion-graphics-technical-reference.md), domain rules, and `specs/video-types.json`. Log every autonomous choice in `qa/production-report.md`. When invoking `story-writer` or `creative-director`, explicitly pass `automate=true` so they still generate all required options (3 distinct hooks, distinct bake-off profiles) and record the principle-grounded choice without stalling for user selection. Never skip quality gates or cut depth to go faster.
 
 ### Phase 1 — Brief & Evidence Dossier
 1. Fill `brief.json` completely (`specs/brief-spec.json`): objective, audience, `deliverables.video_type` + `duration_sec`, requested `formats` (only ask for formats actually desired), `voice.personality` (`specs/personalities.json`), and 1–3 distinct `creative_directions`.
@@ -75,7 +75,7 @@ Execute phases **strictly in order**. When a later gate discovers an upstream fl
 > *If `automate=true`:* Always skip waiting at `HITL-1`. Choose `video_type`, `formats`, and domain pillar from prompt scope vs. `specs/video-types.json` complexity budgets (`MGL-009`: never cram multiple mechanisms/studies into `short`); pick the `selected_direction` in `brief.json` that keeps the hero visual primary without crowding (`MGL-002`, `MGL-005`); and lock `do_not_claim` and scope exclusions directly from verified `research.json` / `research/dossier.json` (`MGL-010`). Log the rationale in `qa/production-report.md`.
 
 ### Phase 2 — Story, Hooks, Direction & Style Bake-Off
-1. **Mandatory Subagent Delegation (`MGL-011`):** Invoke the **`story-writer`** subagent (`.claude/agents/story-writer.md` + `.claude/skills/story-writer/SKILL.md` + form skill + `docs/personality-and-hooks.md` + `docs/shot-grammar.md` + `docs/explanation-devices.md`). Do not author `storyboard.json` or `src/narration.json` solo.
+1. **Mandatory Subagent Delegation (`AGENTS.md` section 1, step 4):** Invoke the **`story-writer`** subagent (`.claude/agents/story-writer.md` + `.claude/skills/story-writer/SKILL.md` + form skill + `docs/personality-and-hooks.md` + `docs/shot-grammar.md` + `docs/explanation-devices.md`). Do not author `storyboard.json` or `src/narration.json` solo.
    - Produce: `beatmap.json`, `storyboard.json` (each scene has `why`, `pace`, `shot` archetype/size/camera/subject/character, `device`, `caption_lane`, `capabilities`), 3 genuinely distinct **hook directions** with concrete `visual_hook` (`MGL-001`), a resonant/magical ending (`MGL-006`), claim-ID links per sentence, and `src/narration.json`.
    - Loop any missing facts back to `technical-researcher` via `research_requests` in `qa/story-review.json`.
 2. **Design Profile & Bake-Off:** Invoke **`creative-director`** (`specs/creative-intelligence-guide.md`) and run `scripts/bakeoff.py` on the anchor beat to validate visual direction and palette hierarchy.
@@ -83,14 +83,14 @@ Execute phases **strictly in order**. When a later gate discovers an upstream fl
 > **HITL-2 — Hook & Direction Selection (`MGL-001`)**
 > Present the **3 hook directions** (spoken line + opening visual event + curiosity mechanism) and anchor bake-off style option so the user chooses the creative hook and look before locking the blueprint.
 >
-> *If `automate=true`:* Do not pause. Still require `story-writer` to author all **3 genuinely distinct hook directions** + `visual_hook` (`MGL-001`) and still run `creative-director` + `scripts/bakeoff.py` (`distinct: true`). Select the strongest hook passing Truth/Pull/Clear (`MGL-001`, `MGL-004`), record all options and `hook.chosen_why` in `qa/story-review.json`, and run `bakeoff.py decide --by creative-director-agent` citing visual inspection of `bakeoff/sheet.png` (`MGL-002`, `MGL-005`, `MGL-012`).
+> *If `automate=true`:* Do not pause. Still require `story-writer` to author all **3 genuinely distinct hook directions** + `visual_hook` (`MGL-001`) and still run `creative-director` + `scripts/bakeoff.py` (`distinct: true`). Select the strongest hook passing Truth/Pull/Clear (`MGL-001`), record all options and `hook.chosen_why` in `qa/story-review.json`, and run `bakeoff.py decide --by creative-director-agent` citing visual inspection of `bakeoff/sheet.png` (`MGL-002`, `MGL-005`, `MGL-012`).
 
 3. Finalize `qa/story-review.json` (`"verdict": "complete"`). Record any deliberate continuity/corridor `MGL-005` `waivers` so `direction.py` leads are tracked transparently.
 
 > **HITL-3 — Pre-Implementation Blueprint Sign-Off (`MGL-009`)**
 > Present a concise visual/narrative blueprint (scope, target length/formats, scene-by-scene beat summary + camera/device plan, personality, cover/packaging framing) and obtain approval **before** running speech synthesis or coding scenes.
 >
-> *If `automate=true`:* Do not pause. Enforce `qa/story-review.json` `"verdict": "complete"`, verify `MGL-008` learnings (`docs/motion-graphics-principles.md` + `story-writer/references/lessons.md`) were applied, verify `studio.py validate/script/style check/direction` pass cleanly, verify `MGL-003` pace map + `MGL-006` ending + `MGL-012` unboxed typography, and record the blueprint summary in `qa/production-report.md` before starting Phase 3.
+> *If `automate=true`:* Do not pause. Enforce `qa/story-review.json` `"verdict": "complete"`, verify `MGL-008` learnings (`docs/motion-graphics-principles.md` + `story-writer/references/lessons.md`) were applied, verify `studio.py validate/script/style check/direction` pass cleanly, verify `MGL-003` pace map + `MGL-006` ending + `MGL-012` unboxed typography + `MGL-013` plain language (beginner films), and record the blueprint summary in `qa/production-report.md` before starting Phase 3.
 
 ### Phase 3 — Serialized Audio, Visual Engineering & Sound
 *(Never parallelize visuals timing against unmeasured audio: run 3a -> 3b/3c -> 3d -> 3e in sequence.)*
@@ -98,7 +98,7 @@ Execute phases **strictly in order**. When a later gate discovers an upstream fl
 #### Step 3a — Voice, Timed Speech & Word Captions (Host Lock)
 1. Use **`voice-director`** (`specs/voice-presets.json`, `specs/host-profiles.json`: `8 GB -> kokoro`, `16 GB -> voxcpm2`), phonetic respellings (`captions.js` display vs spoken), and natural breathing pacing.
 2. Run `scripts/build-audio.py`. It checks the VoiceStudio API (`http://127.0.0.1:3900`) and, if offline, automatically tries starting it with `voicestudio voices list` (waiting for `GET /health` to return `ok`). Local Kokoro TTS fallback should only be used if VoiceStudio fails to start (or errors during synthesis); whenever `fallback_used: true` in `audio/timeline.json`, **explicitly inform the user**.
-3. Run `python3 scripts/studio.py captions <slug> --timing words` (**`caption-designer`**, `docs/caption-design.md`) and `python3 scripts/beatmap.py storyboard <slug>` to re-derive exact timestamps from measured speech.
+3. Run `python3 scripts/studio.py captions <slug> --timing words` (**`caption-designer`**, `docs/caption-design.md`) and `python3 scripts/beatmap.py storyboard <slug>` to re-derive exact timestamps from measured speech (never with `--force` after story sign-off, `MGT-005`).
 
 #### Step 3b — Per-Scene Render Engine Decision (`visual-director`)
 Invoke the **`visual-director`** subagent (`scripts/visual-director.py`, `specs/visual-engines.json`, `docs/visual-engines.md`) to assign each scene its optimal engine:
@@ -118,7 +118,7 @@ Invoke the **`visual-director`** subagent (`scripts/visual-director.py`, `specs/
    - **Require:** paused master GSAP timeline in `Studio.build`, explicit `.fromTo(..., {immediateRender: ...})`, deterministic PRNG, vendored `_studio/` libraries, and **Anti-Laziness Mandate** (zero static holds under speaking narration).
 
 #### Step 3d — Sound Design & Music Bed
-1. Author a zero-vocal themed background music bed via **`bg-music`** (`-22` to `-28 dBFS` integrated loudness, exact duration crossfade-matched).
+1. Author a zero-vocal themed background music bed via **`bg-music`** (levelled to sit `24–28 LU` below speech in the final mix, `MGL-011`; exact duration, crossfade-matched).
 2. Extract animation cue timestamps (`from_hyperframes.py`), author subtle tactile foley & domain sounds via **`real-sfx`** (+ `.claude/skills/fitness/scripts/sinew_sound.py` for Sinew films), avoiding transition whooshes on educational dissolves.
 3. Verify loudness, clipping, spectral headroom, and beat alignment numerically using **`earshot`** / `scripts/sfx-openverse.py`.
 
@@ -164,7 +164,7 @@ Spend heavy reasoning tokens only where LLM judgment creates irreplaceable quali
 
 | Priority | Where to Focus Deep AI Effort | Why / Failure Mode Prevented | Delegate Instead To (Save Context) |
 | --- | --- | --- | --- |
-| **1 (Critical)** | **Visual storytelling & explanation design** (`story-writer`, 3 hooks, `visual_hook`, `device` fit, beat-by-beat visual change) | Slideshows, lecturing narration with decor visuals, weak openings (`MGL-001`, `MGL-005`, `MGL-011`) | `studio.py validate`, `beatmap.py` |
+| **1 (Critical)** | **Visual storytelling & explanation design** (`story-writer`, 3 hooks, `visual_hook`, `device` fit, beat-by-beat visual change) | Slideshows, lecturing narration with decor visuals, weak openings (`MGL-001`, `MGL-002`, `MGL-004`) | `studio.py validate`, `beatmap.py` |
 | **2 (High)** | **Domain science, anatomy & biomechanics** (`technical-researcher`, `fitness-animation`, `fitness-anatomy`, camera framing per exercise) | Fabricated numbers/`%`, wrong joint paths, glued-on muscle overlays, occluding props (`MGL-010`) | `fitness.py dossier`, `rig3d-check`, `anatomy3d-check` |
 | **3 (High)** | **Word-locked motion choreography & spatial framing** (`motion-graphics-designer`, `motion-director`, cross-format `--u` / `--safe-*`) | Safe-zone collisions on 9:16, narration running over idle visuals, non-deterministic tweens | `Studio.cues.fromWords`, `motion-qa.py`, `K.captionLane` |
 | **4 (Medium-High)** | **Inspecting rendered stills & criticizing defects honestly** (`frame-review.py`, `media-critic`, owning-phase triage) | Shipping broken overlaps or audio bleed because automated exit codes were green | `run-qa-gates.sh`, `earshot measure` |

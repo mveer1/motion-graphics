@@ -134,7 +134,7 @@ Studio.build(function (tl, f, S) {
   var datumGeo = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(-420, 0.6, 0), new THREE.Vector3(420, 0.6, 0)
   ]);
-  stage.world.add(new THREE.Line(datumGeo, new THREE.LineBasicMaterial({ color: 0xC2381F, transparent: true, opacity: 0.35 })));
+  stage.world.add(new THREE.Line(datumGeo, new THREE.LineBasicMaterial({ color: RULE, transparent: true, opacity: 1 })));
 
   var shadow = stage.blob(460, 290, 0, 0, 0);
 
@@ -245,7 +245,7 @@ Studio.build(function (tl, f, S) {
   svgEl('line', { x1: 0, y1: 12, x2: 210, y2: 12, stroke: RULE, 'stroke-width': 2.5 }, tempoG);
   var tempoFill = svgEl('line', { x1: 0, y1: 12, x2: 0, y2: 12, stroke: ACCENT, 'stroke-width': 2.5 }, tempoG);
 
-  // 5) Mistake-vs-fix contrast overlay (s5: dashed #C2381F error -> solid #0F766E fix)
+  // 5) Mistake-vs-fix contrast overlay (s5: dashed #4A4E60 slate ghost = mistake -> solid #0F766E fix; crimson stays accent/highlight only)
   var spG = svgEl('g', { opacity: 0 });
   var spCurve = svgEl('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 3.6, 'stroke-linecap': 'round' }, spG);
   var spLabel = svgEl('text', { x: 43, y: TOP_Y + 4, 'font-family': "'Outfit', sans-serif", 'font-size': 27, 'font-weight': 400, fill: ACCENT }, spG);
@@ -375,7 +375,7 @@ Studio.build(function (tl, f, S) {
     spG.setAttribute('opacity', aSp.toFixed(2));
     if (aSp > 0) {
       var pS0 = stage.project(fig.world('hips')), pS1 = stage.project(fig.world('chest'));
-      var isFix = t >= C.w.fix, colSp = isFix ? OK : ACCENT;
+      var isFix = t >= C.w.fix, colSp = isFix ? OK : INK2;
       var vx = pS1.x - pS0.x, vy = pS1.y - pS0.y, len = Math.hypot(vx, vy) || 1;
       var nx = -vy / len, ny = vx / len; if (ny > 0) { nx = -nx; ny = -ny; }
       var off = 46, bulge = isFix ? 0 : 42 * smooth((t - C.s5[0]) / 1.4);

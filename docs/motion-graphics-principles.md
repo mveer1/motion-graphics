@@ -30,16 +30,16 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ### MGL-001 — Present clear, question-led hook options before starting
 
 - **Type:** Always
-- **Rule:** Always make the hook understandable without prior context: resolve every noun, number, unit, and pronoun, and avoid dangling referents. Prefer a concrete question the film will answer; use a declarative hook only when it creates a clearer or stronger opening. Present multiple hook options to the human for selection before starting production.
+- **Rule:** Always make the hook understandable without prior context: resolve every noun, number, unit, and pronoun, and avoid dangling referents. Prefer a concrete question the film will answer; use a declarative hook only when it creates a clearer or stronger opening. Present multiple hook options to the human for selection before starting production. **Automate exception:** when the owner explicitly runs production with `automate=true` (`studio-orchestrator`), the agent still writes every hook option but picks one itself, recording the choice and its reasons in `qa/story-review.json` (`hook.chosen_why`) and `qa/production-report.md`.
 - **Applies when:** Writing or selecting opening hooks across Motion Lab films (especially short, mid, or long explainers and technical films).
 - **Reason:** A question creates a clear curiosity gap; ambiguity does not. Reviewing hook options up front ensures the opening angle is aligned before committing to production.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 2 sources / 2 projects
+- **Evidence count:** 3 sources / 2 projects
 - **First observed:** 2026-11-07
-- **Last reinforced:** 2026-12-04
-- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling rejecting an opening whose “both” and “one year” had no clear referents or units; `feedback-hooks-should-be-questions.md` — owner ruling that hooks should almost always be questions; owner review (2026-12-04) — require presenting hook options before starting.
+- **Last reinforced:** 2026-12-22
+- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling rejecting an opening whose “both” and “one year” had no clear referents or units; `feedback-hooks-should-be-questions.md` — owner ruling that hooks should almost always be questions; owner review (2026-12-04) — require presenting hook options before starting; owner ruling (2026-12-22) — `automate=true` may select the hook itself if the choice is logged.
 - **Related docs:** [`docs/personality-and-hooks.md`](personality-and-hooks.md), [`.claude/skills/story-writer/SKILL.md`](../.claude/skills/story-writer/SKILL.md)
 
 <!-- MGL-END MGL-001 -->
@@ -133,19 +133,20 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ### MGL-012 — Use bare, minimal overlay text and captions with no boxes, outlines, fills, or formal slide notations
 
 - **Type:** Always
-- **Rule:** For ALL videos and ALL text (overlay titles, callouts, pins, data labels, and burned-in captions): **no boxes, no outlines, no fills, no borders, no pills — pure text only.** Omit formal slide notations (`"EXERCISE 03 / 04"`, `"01 / 04"`, `"UPGRADE 1 · TIP"`), section tags, and boilerplate titles; keep on-screen text minimal so visuals carry the explanation. Use typographic scale, alignment, high-contrast ink, and subtle **ghosted background numbering** (such as the oversized translucent `"4"` on the 3D wall at `1:02` in `calf-training-ranked`) to orient viewers cleanly. For captions, highlight the currently spoken word in a **complementary color to the film's accent** (e.g., marigold `#FFB224` against cobalt `#2F56E0`), placed in empty backdrop space (bottom by default, or upper/open space when the lower band holds key visuals).
+- **Rule:** For ALL videos and ALL text (overlay titles, callouts, pins, data labels, and burned-in captions): **no boxes, no outlines, no fills, no borders, no pills — pure text only.** Omit formal slide notations (`"EXERCISE 03 / 04"`, `"01 / 04"`, `"UPGRADE 1 · TIP"`), section tags, and boilerplate titles; keep on-screen text minimal so visuals carry the explanation. Use typographic scale, alignment, high-contrast ink, and subtle **ghosted background numbering** (such as the oversized translucent `"4"` on the 3D wall at `1:02` in `calf-training-ranked`) to orient viewers cleanly. For captions, highlight the currently spoken word in a colour that **contrasts clearly with the base caption ink** (WCAG AA on its backdrop) and **shares no meaning with the film's warning or error colour**; a complement of the accent (e.g., marigold `#FFB224` against cobalt `#2F56E0`) is the default, and a text-safe series accent is also allowed (e.g., `sharp-teal`). Place captions in empty backdrop space (bottom by default, or upper/open space when the lower band holds key visuals).
 - **Applies when:** Designing ANY 2D/3D overlay text, pin, annotation, comparison chart, end card, or burned-in caption across all Motion Lab compositions.
 - **Reason:** Boxes, outlines, fills, formal exercise counters, and tag pills flatten depth and produce a PowerPoint slideshow look. Bare minimal typography keeps frames cinematic and lets 3D anatomy and motion carry the story.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 2 reports / 8 projects
+- **Evidence count:** 3 sources / 3 series
 - **First observed:** 2026-12-04
-- **Last reinforced:** 2026-12-20
+- **Last reinforced:** 2026-12-22
 - **Related docs:** [`docs/style-templates.md`](style-templates.md), [`docs/caption-design.md`](caption-design.md), [`specs/caption-presets.json`](../specs/caption-presets.json), [`.claude/skills/motion-graphics-designer/SKILL.md`](../.claude/skills/motion-graphics-designer/SKILL.md)
 - **Evidence:**
   - Owner ruling on `projects/fitness/calf-training-ranked` (2026-12-04): remove enclosing boxes around on-screen text so typography sits unboxed in space.
   - Owner global ruling on `projects/fitness/series-gym-101` (2026-12-20): strict global ban on boxes, outlines, fills, formal `"exercise 03/04"` notations, titles, and tags across all text and captions; adopt minimal text, ghosted background numerals like `"4"` at `1:02` in `calf-training-ranked`, and bare captions highlighting the spoken word in a complementary color to the accent.
+  - Owner ruling (2026-12-22): the highlight must contrast with the base caption ink and share no meaning with warning/error colours; a text-safe series accent is allowed (`series-gym-advanced` `sharp-teal`), and one colour must not double as highlight and floor/mistake graphics (`series-gym-exercises`).
 
 <!-- MGL-END MGL-012 -->
 
@@ -256,16 +257,16 @@ Each entry contains: **Type**, **Rule**, **Applies when**, **Reason**, **Scope**
 ### MGL-009 — Scope topics properly and share a summary for human review before implementation
 
 - **Type:** Always
-- **Rule:** Do not compress multiple mechanisms or named studies, tournaments, or algorithms into a short reel (60 seconds or less) unless there is enough time to establish what they are, how they work, and why they matter—cut, split into a series, or use a longer format when the setup will not fit. Before starting implementation, give the human a proper summary of the planned video (scope, format, structure, and key beats) to check and approve.
+- **Rule:** Do not compress multiple mechanisms or named studies, tournaments, or algorithms into a short reel (60 seconds or less) unless there is enough time to establish what they are, how they work, and why they matter—cut, split into a series, or use a longer format when the setup will not fit. Before starting implementation, give the human a proper summary of the planned video (scope, format, structure, and key beats) to check and approve. **Automate exception:** under an explicit owner `automate=true` run (`studio-orchestrator`), the agent records that summary in `qa/production-report.md` instead of waiting for approval.
 - **Applies when:** Scoping topics, counting mechanisms or unfamiliar terms for short-form films, and before starting video implementation.
 - **Reason:** A named study or mechanism often needs meaningful setup rather than late name-dropping, and a pre-implementation summary lets the human verify scope and direction before production effort is spent.
 - **Scope:** Global
 - **Status:** Validated
 - **Confidence:** High
-- **Evidence count:** 1 source / 1 project
+- **Evidence count:** 2 sources / 1 project
 - **First observed:** 2026-11-07
-- **Last reinforced:** 2026-12-04
-- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after the Axelrod tournament was compressed into the final 15 seconds of a 45-second reel without enough setup; owner review (2026-12-04) — provide a proper summary for human review before starting video implementation.
+- **Last reinforced:** 2026-12-22
+- **Evidence:** `feedback-clear-hook-scope-info-pace.md` — owner ruling after the Axelrod tournament was compressed into the final 15 seconds of a 45-second reel without enough setup; owner review (2026-12-04) — provide a proper summary for human review before starting video implementation; owner ruling (2026-12-22) — `automate=true` records the summary instead of pausing.
 - **Related docs:** [`docs/video-forms.md`](video-forms.md), [`.claude/skills/short-form/SKILL.md`](../.claude/skills/short-form/SKILL.md)
 
 <!-- MGL-END MGL-009 -->

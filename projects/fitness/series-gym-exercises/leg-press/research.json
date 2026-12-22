@@ -7,140 +7,138 @@
     "target_duration_sec": {
       "min": 30,
       "max": 50,
-      "target": 44.4
+      "target": 40.7
     },
     "canonical_sources": [
+      {
+        "title": "Knee flexion range of motion does not influence muscle hypertrophy of the quadriceps femoris during leg press training in resistance-trained individuals",
+        "authors": "Larsen S, Wolf M, Schoenfeld BJ, et al.",
+        "year": 2025,
+        "source_type": "academic_paper",
+        "url": "https://europepmc.org/article/MED/40113586"
+      },
       {
         "title": "Evaluation of the Lower Limb Muscles' Electromyographic Activity during the Leg Press Exercise and Its Variants: A Systematic Review",
         "authors": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM",
         "year": 2020,
         "source_type": "academic_paper",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/32605065/"
+        "url": "https://europepmc.org/article/MED/32605065"
       },
       {
         "title": "Analysis of muscle activation during different leg press exercises at submaximum effort levels",
         "authors": "Da Silva EM, Brentano MA, Cadore EL, De Almeida AP, Kruel LF",
         "year": 2008,
         "source_type": "academic_paper",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/18545207/"
+        "url": "https://europepmc.org/article/MED/18545207"
       },
       {
-        "title": "Effects of technique variations on knee biomechanics during the squat and leg press",
-        "authors": "Escamilla RF, Fleisig GS, Zheng N, Lander JE, Barrentine SW, Andrews JR, Bergemann BW, Moorman CT",
-        "year": 2001,
-        "source_type": "academic_paper",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/11528346/"
+        "title": "Seated Leg Press (ACE Exercise Library 154)",
+        "authors": "American Council on Exercise",
+        "year": 2026,
+        "source_type": "official_doc",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/"
       }
     ]
   },
   "pedagogy": {
-    "problem_statement": "Lifters drop the sled too far so their tailbone curls up off the pad, or lock their knees violently backward under heavy stacks.",
-    "core_thesis": "Lower smoothly as deep as your knees bend while your hips stay glued flat to the seat pad, then press back up stopping just short of a hard knee snap.",
-    "mental_model": "A pinned spine rail: your tailbone is superglued to the back pad — stop descending the instant it wants to peel up.",
-    "key_takeaway": "Hips glued down, deep smooth bend, no hard knee snap.",
+    "problem_statement": "Many lifters believe the leg press only counts if they sink it all the way down, so they chase the last few inches until their hips curl off the pad.",
+    "core_thesis": "You don't need maximum depth: in one 8-week study, stopping around a right angle at the knee grew the front of the thighs about as much. Lower until just before your hips leave the pad, and stop there.",
+    "mental_model": "A stop line on the sled: the rep ends where your hips would start to curl off the pad.",
+    "key_takeaway": "Hips down, knees track your toes, no snap at the top. You don't need the last few inches.",
     "verified_claims": [
-      "Systematic review confirms leg press produces greatest sEMG in the front thigh muscles (vasti then rectus femoris), rising with deeper knee flexion.",
-      "Low foot placement increased quad EMG while high foot placement favored glutes in 14 women, though the 2020 review notes overall variant evidence remains mixed.",
-      "Leg press lowers spinal loading vs free squats while demanding knee control; knee forces rise with deeper flexion (n=10)."
+      "In 23 trained lifters over 8 weeks, leg pressing to about 100 degrees of knee flexion grew quadriceps thickness about as much as pressing to maximum depth (Larsen 2025; one study).",
+      "The leg press works the quadriceps most, with the glutes also active, more with a higher foot position (Martín-Fuentes 2020 systematic review; Da Silva 2008; acute EMG).",
+      "Professional guidance: keep the back and tailbone on the backrest, avoid lifting the butt off the seat or rounding the low back, and do not lock out the knees (ACE)."
     ],
     "anti_patterns": [
-      "Curling lower back and lifting hips off the seat pad ('leg-press-deep')",
-      "Bouncing rapidly off the bottom stops",
-      "Violently slamming knees backward straight"
+      "Sinking past the hip's range so the pelvis curls and the lower back rounds off the pad (rig 'leg-press-deep')",
+      "Snapping the knees into a hard lock at the top",
+      "Knees caving in; heels lifting off the platform"
     ]
   },
   "ground_truth": {
     "entities": [
       {
-        "id": "target_muscles",
-        "symbol_latex": "M_{\\text{target}}",
-        "name": "Front of your thighs and glutes",
-        "type_or_domain": "primary musculoskeletal group",
-        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+        "id": "front_of_thighs",
+        "symbol_latex": "\\text{quads}",
+        "name": "Front of the thighs",
+        "type_or_domain": "primary muscle group",
+        "role": "Main mover; the growth outcome in the 8-week study"
       },
       {
-        "id": "load_line",
-        "symbol_latex": "\\vec{F}_{\\text{load}}",
-        "name": "Line of resistance",
-        "type_or_domain": "vector (gravity or cable)",
-        "role": "External pull determining torque demand across each joint angle"
+        "id": "glutes",
+        "symbol_latex": "\\text{glutes}",
+        "name": "Glutes",
+        "type_or_domain": "primary muscle group",
+        "role": "Hip extensors; more active with a higher foot position"
       },
       {
-        "id": "moment_arm",
-        "symbol_latex": "r_{\\perp}",
-        "name": "Perpendicular lever arm",
-        "type_or_domain": "length (illustrative)",
-        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
-      },
-      {
-        "id": "tempo",
-        "symbol_latex": "T",
-        "name": "Rep tempo (3-1-1)",
-        "type_or_domain": "seconds (eccentric-pause-concentric)",
-        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+        "id": "stop_line",
+        "symbol_latex": "s_{\\text{stop}}",
+        "name": "Stop line",
+        "type_or_domain": "sled depth (illustrative)",
+        "role": "Deepest point before the pelvis starts to roll off the pad; individual to each lifter and machine setting"
       }
     ],
-    "equations": [
-      {
-        "id": "joint_torque",
-        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
-        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
-        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
-      }
-    ],
+    "equations": [],
     "algorithmic_steps": [
       {
         "step_number": 1,
         "phase_name": "setup",
-        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
-        "state_effect": "Stable starting geometry prior to rep initiation"
+        "mathematical_operation": "Feet mid-platform; hips and back on the pad",
+        "state_effect": "Stable start"
       },
       {
         "step_number": 2,
         "phase_name": "eccentric",
-        "mathematical_operation": "Controlled lengthening with active joint tracking",
-        "state_effect": "Stores controlled stretch tension without joint bounce"
+        "mathematical_operation": "Lower under control, knees in line with the toes, until just before the hips curl",
+        "state_effect": "Rep ends at the stop line"
       },
       {
         "step_number": 3,
-        "phase_name": "transition",
-        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
-        "state_effect": "Eliminates elastic rebound and confirms depth control"
-      },
-      {
-        "step_number": 4,
         "phase_name": "concentric",
-        "mathematical_operation": "Drive smoothly along target load path to clean finish",
-        "state_effect": "Completes force transfer through intended prime movers"
+        "mathematical_operation": "Press through the whole foot to soft (not snapped) knees",
+        "state_effect": "Rep completes without a hard lock"
       }
     ]
   },
   "visual_metaphors": [
     {
-      "concept_id": "opening_graphic",
-      "abstract_concept": "Hairline tempo bar / rep tick",
-      "visual_archetype": "vector_pulse_flow",
+      "concept_id": "depth_track",
+      "abstract_concept": "Stop line on the sled path",
+      "visual_archetype": "depth_descent_layers",
       "svg_primitives": [
         "line",
-        "path",
         "circle",
         "text"
       ],
       "spatial_anchor": "canvas_center",
-      "motion_pattern": "Clean thin diagonal sled-path line tracks lowering depth and flags hip lift off the seat pad. (hairline crimson stroke draw synced deterministically via T3.bind)",
-      "color_token": "gradient_error_coral"
+      "motion_pattern": "Hairline track along the sled travel with a moving dot; emerald tick at the stop line; the last few inches dashed slate and fading in the close",
+      "color_token": "state_active_emerald"
     },
     {
-      "concept_id": "mistake_vs_fix",
-      "abstract_concept": "Hips peeling off pad vs Stop before tailbone curls up",
-      "visual_archetype": "before_after_transformation",
+      "concept_id": "about_the_same",
+      "abstract_concept": "Partial vs full depth grew about the same",
+      "visual_archetype": "counter_comparison",
       "svg_primitives": [
-        "path",
         "line",
         "text"
       ],
+      "spatial_anchor": "top_header_bottom_stage",
+      "motion_pattern": "Two hairlines grow on their words, then to equal length under the statement 'About the same.' (no numbers)",
+      "color_token": "neutral_grid_charcoal"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Hips curl up vs the stop",
+      "visual_archetype": "before_after_transformation",
+      "svg_primitives": [
+        "line",
+        "path",
+        "text"
+      ],
       "spatial_anchor": "canvas_center",
-      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "motion_pattern": "Same side framing: pad line turns slate dashed and a roll arc grows with the real pelvis roll, then the rep returns to the stop line in emerald",
       "color_token": "state_active_emerald"
     }
   ],
@@ -148,22 +146,6 @@
     "recommended_voice": "am_michael",
     "speech_rate": 1.06,
     "inter_scene_pause_sec": 0.26,
-    "phonetic_lexicon": [
-      {
-        "term": "EZ-bar",
-        "phonetic_respelling": "E-Z bar",
-        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
-      },
-      {
-        "term": "RDL",
-        "phonetic_respelling": "R-D-L",
-        "rationale": "Reads each letter cleanly"
-      },
-      {
-        "term": "1RM",
-        "phonetic_respelling": "one-rep max",
-        "rationale": "Spoken naturally instead of digits/acronym"
-      }
-    ]
+    "phonetic_lexicon": []
   }
 }

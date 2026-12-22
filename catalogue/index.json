@@ -7665,7 +7665,7 @@
         "Theme-to-library BGM selection across curated assets/audio/bgm/ categories and Openverse",
         "Zero-words and no-vocals screening gate before track inclusion",
         "FFmpeg trimming, section cutting, and crossfade merging to match exact video duration",
-        "EBU R128 loudness normalization (-22 to -28 dBFS bed) and 48 kHz PCM WAV export"
+        "EBU R128 loudness levelling (bed 24-28 LU below speech post-mux, MGL-011) and 48 kHz PCM WAV export"
       ],
       "location": ".claude/skills/bg-music",
       "version": "1.0.0",
@@ -10063,6 +10063,85 @@
         "hook",
         "storyboard",
         "phase-2"
+      ]
+    },
+    "skill-studio-orchestrator": {
+      "id": "skill-studio-orchestrator",
+      "name": "Studio Orchestrator (Draft Workflow)",
+      "component_type": "skill",
+      "purpose": "End-to-end production router and 4-phase state machine for Motion Lab studio films with explicit Human-in-the-Loop (HITL) gates (or principle-backed autonomous execution via `automate=true`, default `false`), domain/form classification, subagent enforcement, HyperFrames/hardware guardrails, focus-only allocation without phase time limits, and post-build learning loops.",
+      "capabilities": [
+        "Routes initial user prompts to domain packs (fitness, mythic-tales, general studio) and video form playbooks (short-form, mid-form, long-form)",
+        "Orchestrates the 4-phase lifecycle with 5 Human-in-the-Loop checkpoints (scope/research, hook bake-off, blueprint, contact sheets, final audio/accuracy sign-off) plus an `automate` flag (default false) that bypasses HITL pauses using principle-backed decisions without forging human accuracy sign-offs",
+        "Enforces subagent invocation (story-writer, visual-director, technical-researcher, media-critic) and single-lock Apple Silicon scheduling",
+        "Applies HyperFrames adapter guardrails on vendored web animation skills and allocates AI reasoning focus without phase or task execution time limits"
+      ],
+      "location": ".claude/skills/studio-orchestrator",
+      "version": "0.2.0-draft",
+      "installation": {
+        "required": false,
+        "instructions": "Installed in workspace under .claude/skills/studio-orchestrator/; register and verify with scripts/workspace-governance.py."
+      },
+      "dependencies": [
+        "skill-fitness",
+        "skill-mythic-tales",
+        "skill-short-form",
+        "skill-mid-form",
+        "skill-long-form",
+        "skill-technical-researcher",
+        "skill-story-writer",
+        "skill-creative-director",
+        "skill-visual-director",
+        "skill-motion-graphics-designer",
+        "skill-motion-director",
+        "skill-motion-library-guide",
+        "skill-voice-director",
+        "skill-caption-designer",
+        "skill-bg-music",
+        "skill-real-sfx",
+        "skill-earshot",
+        "skill-video-assembler",
+        "skill-media-critic",
+        "skill-motion-graphics-learning",
+        "skill-parallel-session",
+        "skill-session-summary",
+        "skill-workspace-steward"
+      ],
+      "compatibility": {
+        "apple_silicon_tested": true,
+        "runtime": "agent-host",
+        "notes": "Draft orchestration skill tested against workspace governance and schema rules; refine HITL checkpoints across upcoming studio pilots before promoting to approved."
+      },
+      "documentation_urls": [
+        ".claude/skills/studio-orchestrator/SKILL.md",
+        "docs/motion-graphics-principles.md",
+        "docs/motion-graphics-technical-reference.md"
+      ],
+      "licensing": {
+        "spdx_identifier": "MIT",
+        "status": "verified",
+        "commercial_use": true,
+        "notes": "Workspace-authored orchestration skill."
+      },
+      "security": {
+        "requires_filesystem_write": true,
+        "requires_network": false,
+        "requires_execution": true,
+        "sensitive_data_exposure": false,
+        "notes": "Delegates file writes and renders strictly through workspace CLI scripts and phase subagents under .locks/ hardware serialization."
+      },
+      "owner": "motion-graphics",
+      "status": "experimental",
+      "approval_evidence": "Draft orchestrator authored 2026-12-06 from full empirical pipeline trace; pending multi-film pilot sign-off before promotion from experimental.",
+      "architecture_ref": "ARCHITECTURE.md",
+      "last_verified": "2026-12-10",
+      "tags": [
+        "orchestrator",
+        "workflow",
+        "hitl",
+        "automate",
+        "lifecycle",
+        "routing"
       ]
     },
     "skill-technical-researcher": {
@@ -13906,10 +13985,11 @@
         "1.15.0 (anatomy 1.6.0, Tibi 0.8.0, sculpt 2.2.0): shoulder girdle bones, 18 new 3D exercises and mistake variants, stations.js (layout, exercise card, captionLane, audit)",
         "1.15.1: exercise card keeps chips, cues, tip and swaps at or above 2.6% of the short side (--sn-read-floor); a card that still overflows drops trailing chips to 3, then secondary ones only; fitCard measures leaf content (the flex-grown slot made every card shrink); audit kind card-below-floor with a negative control",
         "1.16.0 (Tibi 0.9.0): motion family 3 on the shoulder girdle: seated dumbbell overhead press, lat pulldown, pull-up, seated cable row, one-arm dumbbell row, each with a mistake variant (lower-back arch, swing-back, short range, trunk rock, torso twist); T3.girdleJoint (the joint the girdle will move to, exact), chest-frame arm solvers, a balance-solved hang, garS hand-roll branch key; rig3d-check measures reach from the moved joint and gates hand-orientation snaps",
-        "1.19.1 (Tibi 0.9.0): clean 3D Tibi head (head spark cone removed by default) and continuous single-mesh curved female ponytail"
+        "1.19.1 (Tibi 0.9.0): clean 3D Tibi head (head spark cone removed by default) and continuous single-mesh curved female ponytail",
+        "1.20.0: barbell-bench-press lockout reach fix + 17 new/adapted 3D exercise rigs (+ 2 fault variants) covering all 36 series-gym-exercises lifts; 12 new exercises.json records (44 total)"
       ],
       "location": "src/studio/kits/fitness",
-      "version": "1.19.1",
+      "version": "1.20.0",
       "installation": {
         "required": false,
         "instructions": "Synced into projects with the runtime (studio.py sync/upgrade); load the scripts as the fitness-explainer template does."
@@ -13944,7 +14024,7 @@
       "status": "experimental",
       "approval_evidence": "1.12.0, Windows 2026-11-21: flank/hip steps fall from 10.6 (male) / 9.4 and 8.2 (female) to at most 3.2 units per 5; three actual-checker defect controls fail as intended; 59 tests and 40 temporal cases pass; explicit legacy is byte-identical. 1.11.0, Windows 2026-11-20: 59 tests without skips, 40 temporal passes and actual old-orb/flat-root/old-stance defect controls. Same-pose shoulder correction and new neutral stance are separated in the PNGs. All 80 sampled authored pose/bone/prop states and 20 explicit-legacy images remain identical. Hands remain stylised. No Mac or human G3 approval.",
       "architecture_ref": "ARCHITECTURE.md#runtime",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-21",
       "tags": [
         "fitness",
         "character",
@@ -14415,10 +14495,12 @@
         "1.16.0: Tibi 0.9.0 (garS hand-roll branch), 3D exercise family 3 on the shoulder girdle (overhead press, lat pulldown, pull-up, seated cable row, one-arm row and their mistake variants); anatomy 1.6.0 and sculpt 2.2.0 unchanged",
         "1.17.0: reference-backlog techniques: Studio.fx.flash, Studio.fx.containerTransform, Studio.type.scramble, Studio.type.strike / strikeCorrect, caption lane 'subject' (cue.anchor; storyboard caption_anchor); checks in tests/studio-runtime/backlog-techniques.html, frame review in tests/reference-derived/flash-and-container and scramble-strike-caption; fitness kit unchanged",
         "1.18.0: explanation devices in studio-explain.js, one per narrator job (specs/explanation-devices.json): comp.equation, comp.slider, comp.tracePair, comp.simulation (+ simulationScript), comp.barRace, comp.progression, comp.copySlot, comp.ui widgets, comp.headline pair/build, space.tour, fx.dip; each keeps its state in one seek-safe proxy value; checks in tests/studio-runtime/explain-devices.html, golden scenes with frame review in tests/reference-derived/explain-*; fitness kit unchanged",
-        "1.19.1: Tibi 3D clean head silhouette (head spark cone opt-in via o.spark only) and continuous single-piece lofted female ponytail mesh smoothly deformed along ponyTip.quaternion"
+        "1.19.1: Tibi 3D clean head silhouette (head spark cone opt-in via o.spark only) and continuous single-piece lofted female ponytail mesh smoothly deformed along ponyTip.quaternion",
+        "1.20.0: barbell-bench-press lockout reach fix (girdle-clamped rT); 17 new/adapted 3D exercise rigs + 2 fault variants (barbell-bent-over-row + -bob, bulgarian-split-squat + -valgus, walking-lunge, face-pull, goblet-squat, hanging-leg-raise, dead-bug, incline-dumbbell-press, dumbbell-chest-fly, rear-delt-fly, barbell-ez-bar-curl, hammer-curl, incline-dumbbell-curl, overhead-triceps-extension, skull-crusher, chest-dip, cable-triceps-pushdown)",
+        "1.20.1: sharp-teal bare caption preset (specs/caption-presets.json + studio-base.css: Inter 400, #3E4C5E base, #00756D Electric Teal highlight, zero box/outline/fill/shadow) and cool alabaster-slate #root[data-series=\"gym-advanced\"] / [data-theme=\"light-cool\"] tokens in sinew-lab.css (#F2F5F8 / #E5EBF2 / #CDD6E2 / #111827 / #3E4C5E / #00756D / #C2410C); default warm #F6F3EC and dark #0C1019 untouched"
       ],
       "location": "src/studio",
-      "version": "1.19.1",
+      "version": "1.20.1",
       "installation": {
         "required": false,
         "instructions": "python3 scripts/studio.py sync <slug> copies it into projects/<slug>/src/_studio/ with studio.lock.json."
@@ -14451,7 +14533,7 @@
       "status": "experimental",
       "approval_evidence": "1.12.0, Windows 2026-11-21: 59 anatomy/rig/fitness tests and 40 temporal cases pass; the new flank/hip gate rejects the old serratus slab, glute-medius shelf and flat leg top in the actual checker; all 81 explicit-legacy seek images are byte-identical to the 1.11 run. 1.11.0, Windows 2026-11-20: 59 tests, 40 temporal cases and both locality cases pass. All 20 legacy images match 1.10, whose legacy references match 1.9.2. Eighty authored exercise/phase pose, bone and prop states remain exact. Current neutral stance intentionally changes; authored tracks, timing and 2D art do not. Mac/human approval pending.",
       "architecture_ref": "ARCHITECTURE.md#runtime",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-21",
       "tags": [
         "runtime",
         "gsap",

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""PROVISIONAL BGM bed (MGL-011: 24-28 LU below speech post-mux) and tactile micro-SFX template for barbell-ez-bar-curl.
-Re-snap event timestamps to measured VoxCPM2 audio/words.json on the 16 GB render host before running.
+"""BGM bed (MGL-011: 24-28 LU below speech post-mux) and tactile micro-SFX for barbell-ez-bar-curl.
+
+Event times are read from the word anchors in src/cues.js (w.*), so once the 16 GB Mac snaps cues.js to the measured
+audio/words.json, the SFX follow automatically. Run only after that (the provisional cues.js is an estimate).
 """
 from pathlib import Path
 import importlib.util
 import json
+import re
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -16,19 +19,28 @@ spec.loader.exec_module(ss)
 
 proj = json.loads((PROJECT / 'project.json').read_text(encoding='utf-8'))
 DUR = float(proj['duration_sec'])
+cues = (PROJECT / 'src' / 'cues.js').read_text(encoding='utf-8')
+if 'PROVISIONAL' in cues:
+    print('WARNING: src/cues.js is still PROVISIONAL (estimated); snap it to audio/words.json first.')
+w = {k: float(v) for k, v in re.findall(r'\b(\w+):\s*([\d.]+)', cues.split('w: {', 1)[1])}
 
-# TODO: snap every timestamp below to measured audio/words.json on 16 GB host (zero whooshes on transitions).
+# Tactile accents on the visual events (zero whooshes on transitions).
 events = [
-    (0.18, 'tick'),   # Opening hook motion graphic
-    (8.65, 'pop'),    # Working muscle 1 highlight
-    (11.27, 'pop'),    # Working muscle 2 / setup pin
-    (17.89, 'tick'),   # Slow core-mechanics initiation
-    (21.37, 'tick'),   # Mid-range alignment check
-    (26.42, 'rep'),    # Drive / finish initiation
-    (30.5, 'tick'),   # Clean finish / lockout
-    (33.71, 'stamp'),  # Mistake contrast cue
-    (37.32, 'pop'),    # Fix snap cue
-    (45.7, 'spark'), # Closing Sinew spark chime
+    (0.18, 'tick'),                     # 'Straight' tag snaps in
+    (w['ez'] + 0.1, 'tick'),            # 'E-Z' tag snaps in
+    (w['tie'], 'pop'),                  # "Tie." statement
+    (w['sensors'], 'tick'),             # sensor dots on both biceps
+    (w['wrists'] + 0.1, 'tick'),        # wrist-turn arc at the E-Z grip
+    (w['pick'], 'pop'),                 # "Your call."
+    (w['front'], 'pop'),                # front of the upper arms light up
+    (w['pinned'], 'tick'),              # elbow ring: "Elbows pinned."
+    (w['swing'] + 0.5, 'stamp'),        # hips swing the bar up (mistake)
+    (w['drop'] + 0.2, 'pop'),           # plates shrink (fix)
+    (w['cue_elbows'], 'tick'),          # closing cues
+    (w['cue_body'], 'tick'),
+    (w['cue_lower'], 'tick'),
+    (w['vote'], 'tick'),                # tags return: 'Straight' / 'E-Z'
+    (DUR - 2.3, 'spark'),               # Sinew mark
 ]
 
 res = ss.build(

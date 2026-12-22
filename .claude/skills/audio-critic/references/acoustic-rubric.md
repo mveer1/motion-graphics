@@ -153,7 +153,7 @@ Inspect:
 - whether music starts/ends cleanly;
 - whether the bed competes with important SFX.
 
-Motion Lab guidance describes a dimmed themed bed around −22 to −28 dBFS (roughly 15–20 dB below voice) as a starting convention, not a universal pass/fail threshold. Use project settings and listening. Do not treat this approximate value as a substitute for measured final mix loudness or perceived balance.
+Motion Lab guidance (`MGL-011`) places the themed bed `24–28 LU` below speech in the final mix (about `-40` to `-44 LUFS` in a `-16 LUFS` master) as the house target, not a universal pass/fail threshold. Use project settings and listening. Do not treat this value as a substitute for measured final mix loudness or perceived balance.
 
 ## A9 — SFX quality, placement and restraint (9)
 

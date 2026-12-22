@@ -34,7 +34,7 @@ All fonts are bundled with HyperFrames, so they render offline. Sizes are in `--
 Why these choices:
 - A sans-serif with a clear bold (Inter, Montserrat, Nunito) is the dependable default for captions over moving picture; thin or light weights vanish on busy backgrounds. Serifs and monospace are used only where the film's tone is the point, and run at a different size to hold the same apparent size.
 - Match the caption tone to the content. A hype style on a calm explainer fights the film.
-- The spoken word turns `--c-caption-hl` (chosen complementary to `--c-accent`, e.g., `#FFB224` marigold amber against cobalt `#2F56E0`). A number or amount keeps that colour for the whole cue. Nothing else is highlighted: a highlight on every word is no highlight.
+- The spoken word turns `--c-caption-hl`: AA contrast against the backdrop, clearly distinct from the base caption ink, and never the film's warning/error colour (`MGL-012`). Default is the complement of `--c-accent` (e.g., `#FFB224` marigold amber against cobalt `#2F56E0`); a text-safe series accent is allowed (`sharp-teal`). A number or amount keeps that colour for the whole cue. Nothing else is highlighted: a highlight on every word is no highlight.
 - For `bare-text` (required globally under MGL-012 for all borderless films), **never** add a box, plate, outline, fill, or text-shadow; ensure readability purely through strong contrast against clean empty backdrop space (default bottom, or upper/open space when the lower band holds key visuals). Legacy presets keep their historical plates/outlines.
 
 ## 2. Lanes: where the plate sits

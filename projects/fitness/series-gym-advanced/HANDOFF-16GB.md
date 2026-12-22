@@ -1,4 +1,4 @@
-# 16 GB Mac Handoff — `series-gym-advanced` (`GA-01` – `GA-10`)
+# 16 GB Mac Handoff — `series-gym-advanced` (`GA-01` – `GA-20`)
 
 > **Completed on:** `apple-silicon-8gb` (2026-12-21)  
 > **Ready for:** `apple-silicon-16gb` (VoiceStudio `voxcpm2`, Whisper `words.json`, BGM/SFX mix, renders, QA, human sign-off)  
@@ -19,6 +19,8 @@
   - Authored complete `project.json`, `brief.json`, `fitness.json`, `research.json`, `research.md`, `research/dossier.json`, `beatmap.json`, `storyboard.json`, `src/narration.json`, `qa/story-review.json` (`"verdict": "in-progress"`, 3 distinct hook directions per film, real SHA-256 `signed` hashes), plus provisional `src/cues.js`, `src/captions.js`, `src/index.html` (`studio.py formats` applied), and `audio/generate_bed_and_sfx.py` (`ROOT = HERE.parents[4]`, `pinecone-ambient`, `bed_under_voice_db=22.0`).
   - Verified all **14** 3D exercise rigs with `node scripts/rig3d-check.js` (exit `0`).
   - Synced `_studio/` (`1.20.1`, 43 files each) across all 10 new projects and registered them in `series.json` (`14` total members).
+- **Prompts 03 & 04 (`GA-11` – `GA-20` Deep Pre-Production):** same deliverables as Prompt 02 for the next 10 films; `series.json` now has **24 members** (4 legacy + 20 new, all new ones `planned`).
+- **2026-12-22:** `studio.py upgrade --all` brought every project (including `gym-101` and `gym-exercises`) to runtime `1.20.1`; `studio.py build` now levels the mix with one measured constant gain instead of a dynamic `loudnorm` (`MGL-011`). The executed one-off prompts (`prompt-01` to `prompt-04`) were removed; they remain in git history (commit `d462c6f`).
 
 ---
 
@@ -28,14 +30,13 @@
 - Running `audio/generate_bed_and_sfx.py` to generate `audio/bgm.wav` & `audio/sfx-track.wav`
 - `frame-review.py` contact sheets, `motion-qa.py composition`, `studio.py build` MP4 renders
 - `fitness-qa.py`, `fitness-gates.py`, `media-critic`, human listening, `qa/fitness-signoff.json`
-- Upgrading older unrelated vendored `_studio/` copies (`studio.py upgrade --all` — hold until ready to archive old renders across `gym-101` / `finance`)
 
 ---
 
 ## 3. Ready-to-Paste Prompt for 16 GB Mac Session
 
 ```text
-You are on the 16 GB Apple Silicon Mac (`apple-silicon-16gb`). Resume `projects/fitness/series-gym-advanced/` for `GA-01` through `GA-10`:
+You are on the 16 GB Apple Silicon Mac (`apple-silicon-16gb`). Resume `projects/fitness/series-gym-advanced/` for `GA-01` through `GA-20`:
 
 1. Read first:
    - `projects/fitness/series-gym-advanced/SERIES-INSTRUCTIONS.md`
@@ -44,17 +45,20 @@ You are on the 16 GB Apple Silicon Mac (`apple-silicon-16gb`). Resume `projects/
    - `docs/motion-graphics-principles.md` (MGL-001..MGL-013) & `docs/motion-graphics-technical-reference.md`
 
 2. Pre-synthesis owner gates (DO NOT skip or fabricate):
-   - Confirm owner HITL-2 choices on the 3 hook directions in each `qa/story-review.json` (currently `verdict: "in-progress"`).
+   - Confirm owner HITL-2 (hook) and HITL-3 (blueprint summary, MGL-009) on each `qa/story-review.json` (currently `verdict: "in-progress"`).
    - Confirm owner decision on the 4 legacy folders (`hip-thrust-vs-squat`, `knees-past-toes`, `standing-vs-seated-calf`, and `upper-body-workout` at 316.2 s).
    - Run Earshot check + human listen on `assets/audio/bgm/electronic/pinecone-ambient.wav` (`109.97 s`, CC0 1.0) confirming zero vocals/speech tags and clean `qsin` crossfade loop seam for 120–180 s films.
    - Start VoiceStudio (`voicestudio voices list`) and confirm `mlx-audio/voxcpm2` (`demo0001`, `podcast`, `--no-fallback`).
 
-3. Execute sequentially (one heavy job at a time via `session-guard.py`, starting with GA-01 pilot before batching GA-02..GA-10):
-   Slugs:
+3. Execute sequentially (one heavy job at a time via `session-guard.py`, starting with GA-01 pilot before batching GA-02..GA-20):
+   Slugs (GA-01 .. GA-20):
      volume-paradox-advanced, rir-reps-short-of-failure, cns-fatigue-myth,
      deload-vs-week-off, masked-strength-fitness-fatigue, lengthened-partials-vs-full-rom,
      stimulus-to-fatigue-ratio, junk-volume-explained, lifting-straps-vs-raw-grip,
-     sixty-second-rest-intervals
+     sixty-second-rest-intervals, intensity-techniques-time-trade, long-femurs-squat-lean,
+     flat-shoes-vs-lifting-heels, belt-valsalva-mechanics, bench-press-sticking-points,
+     paused-reps-elastic-recoil, specialization-blocks-budget, maintenance-volume-minimum,
+     mini-cuts-vs-long-cuts, diet-breaks-reverse-dieting
 
    For each `<slug>`:
    a) Synthesize narration via VoiceStudio voxcpm2 (`--no-fallback`):
@@ -71,7 +75,7 @@ You are on the 16 GB Apple Silicon Mac (`apple-silicon-16gb`). Resume `projects/
       python3.12 scripts/studio.py validate <slug>
       python3.12 scripts/frame-review.py <slug> --fonts google   (inspect EVERY sheet by eye, MGL-007!)
       python3.12 scripts/motion-qa.py composition <slug>
-   f) Render sequentially (48 kHz stereo mux, constant linear gain, `alimiter=limit=-1.6dB:level=disabled`, `< /dev/null`):
+   f) Render sequentially (`studio.py build` mixes at 48 kHz stereo with `normalize=0`, then applies one measured constant gain to `-16 LUFS` with a peak-only `alimiter`; `< /dev/null`):
       python3.12 scripts/studio.py build <slug>
    g) Review:
       python3.12 scripts/fitness-qa.py projects/fitness/series-gym-advanced/<slug>/renders/portrait/final.mp4 --expect-audio
@@ -83,8 +87,7 @@ You are on the 16 GB Apple Silicon Mac (`apple-silicon-16gb`). Resume `projects/
 ---
 
 ## 4. Open Owner Decisions Before Rendering
-1. **`HITL-2` hook selection** for `GA-01`–`GA-10` (recommended option marked `"chosen": true` in each `qa/story-review.json`).
+1. **`HITL-2` hook selection** and **`HITL-3` blueprint approval** for `GA-01`–`GA-20` (recommended option marked `"chosen": true` in each `qa/story-review.json`; it is a suggestion, not an owner choice).
 2. **Legacy 4 folders:** restyle the 3 `short` films (`hip-thrust-vs-squat`, `knees-past-toes`, `standing-vs-seated-calf`) or leave grandfathered; archive or split `upper-body-workout` (`316.2 s`).
 3. **`pinecone-ambient.wav` human listen** confirming analytical electronic feel & zero vocals.
-4. **Light gym studio prop density sign-off** on `GA-01` pilot contact sheets before rendering `GA-02`–`GA-10`.
-5. **Repo-wide `studio.py upgrade --all`:** intentionally held on 8 GB so existing dirty worktrees (`series-gym-101`, `finance/*`) weren't disturbed; run only when ready.
+4. **Light gym studio prop density sign-off** on `GA-01` pilot contact sheets before rendering `GA-02`–`GA-20`.

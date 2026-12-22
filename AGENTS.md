@@ -108,7 +108,7 @@ Specialized skills are available under `.claude/skills/`:
 ## 3. Sound Effects & Audio Sourcing Engine
 - **Openverse Asset Sourcing:** Use `scripts/sfx-openverse.py "<query>" --limit <N> --download --out-dir assets/audio/sfx` to search and retrieve free, Creative Commons CC0 / CC BY sound assets (whooshes, UI clicks, risers, impacts, ambient music loops) with zero API keys.
   - *CRITICAL:* Never attempt downloading Freesound `apiv2` URLs which require authentication. Always use the public preview CDN URL in `item["url"]`.
-- **Dim Themed Background Music / Ambient Bed:** Every explainer video incorporates a continuous, dim background music bed matching the project theme (e.g. minimalist techno pulse for finance/crises, modular synth drone for AI/systems, warm acoustic/marimba for lifestyle/recipes) at `-22` to `-28 dBFS` integrated loudness (~15 to 20 dB below voice). This eliminates dead air, hooks viewer attention, and sustains engagement.
+- **Dim Themed Background Music / Ambient Bed:** Every explainer video incorporates a continuous, dim background music bed matching the project theme (e.g. minimalist techno pulse for finance/crises, modular synth drone for AI/systems, warm acoustic/marimba for lifestyle/recipes) sitting `24–28 LU` below the narration in the final mix (about `-40` to `-44 LUFS` in a `-16 LUFS` master; `docs/motion-graphics-principles.md` `MGL-011`). This eliminates dead air, hooks viewer attention, and sustains engagement.
 - **Prohibit Transition Whooshes in Educational Explainers:** Do NOT use whoosh sounds on scene cross-dissolves in educational explainers. Scene transitions should be visually seamless and sonically transparent.
 - **Tactile Micro-Sound Foley:** Punctuate data changes, counter rolls, chart draws, and badge reveals with subtle tactile micro-sounds (soft thuds, switch clicks, typewriter runs at `-12` to `-18 dB` below voice).
 - **Procedural Sound FX:** Use `.venv/bin/earshot sfx render <id> -o <path.wav>` for instant, zero-latency code-synthesized micro-sounds (pops, thocks, clicks, chime runs).
@@ -179,25 +179,15 @@ Specialized skills are available under `.claude/skills/`:
 ## 7. Multi-Track Audio-Video Assembly & External Footage
 - Render video track without audio using HyperFrames with stdin redirected (`renders/visuals.mp4 < /dev/null`).
 - External video clips (Veo / stock / 3D) must be ingested via `./scripts/ingest-asset.sh <file> [slug]`, which normalizes them to 1280×720 @ 30fps silent H.264 into `assets/generated/`.
-- Multi-track mux audio with FFmpeg `amix` (preserving narration intelligibility with ducked SFX and dim themed background music bed):
+- Multi-track mux audio with FFmpeg `amix`. `studio.py build` does this itself (`scripts/studio.py`, `mux:<format>` stage), then its `level:<format>` stage (`studio.py level-mux`) measures the mix and moves it to `loudness_target_lufs` with one constant gain plus a peak-only `alimiter` (never a single-pass `loudnorm`, which lifts the bed once narration stops). For a manual mux use the same chain. Every input is resampled to 48 kHz stereo first (otherwise the 24 kHz mono narration drags the mix down to 24 kHz mono), and `normalize=0` keeps the gains constant (the default `normalize=1` pumps the music up once narration ends). The `0.6` music gain assumes `bgm.wav` was levelled to sit 22 dB under the voice pre-mux (`bed_under_voice_db=22.0`, giving the `MGL-011` 24–28 LU post-mux gap); re-measure if it was not. With no background music, drop the `bgm.wav` input and its chain and use `amix=inputs=2`.
   ```bash
-  # 3-Track Multiplexing (Narration + SFX + Dim Themed Background Music Bed)
+  # 3-track mux: narration + SFX + dim background music bed (end fade times follow the film length)
   ffmpeg -y \
     -i visuals.mp4 \
     -i narration-full.wav \
     -i sfx-track.wav \
     -i bgm.wav \
-    -filter_complex "[1:a]volume=1.0[a_voice];[2:a]volume=0.85[a_sfx];[3:a]volume=0.25,afade=t=in:st=0:d=0.5,afade=t=out:st=28.5:d=1.5[a_bgm];[a_voice][a_sfx][a_bgm]amix=inputs=3:duration=first:dropout_transition=2[aout]" \
-    -map 0:v -map "[aout]" \
-    -c:v copy -c:a aac -b:a 192k -shortest final.mp4
-  ```
-- Fallback to 2-track mix if no background music is available:
-  ```bash
-  ffmpeg -y \
-    -i visuals.mp4 \
-    -i narration-full.wav \
-    -i sfx-track.wav \
-    -filter_complex "[1:a]volume=1.0[a_voice];[2:a]volume=0.85[a_sfx];[a_voice][a_sfx]amix=inputs=2:duration=first:dropout_transition=2[aout]" \
+    -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[a_voice];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[a_sfx];[3:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.6,afade=t=out:st=28.5:d=1.5[a_bgm];[a_voice][a_sfx][a_bgm]amix=inputs=3:duration=longest:dropout_transition=2:normalize=0[aout]" \
     -map 0:v -map "[aout]" \
     -c:v copy -c:a aac -b:a 192k -shortest final.mp4
   ```

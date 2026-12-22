@@ -1720,13 +1720,21 @@ def build_plan(pdir: Path, quality: Optional[str], only: Optional[List[str]]) ->
         if labels:
             mix = ";".join(filters) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:duration=longest:dropout_transition=2:normalize=0"
             if target is not None:
-                mix += f",loudnorm=I={target:g}:TP=-1.5:LRA=11,aresample=48000[aout]"  # loudnorm upsamples to 192 kHz; deliver 48 kHz
+                # MGL-011: a single-pass (dynamic) loudnorm lifts the bed once narration stops, so the mix is written at
+                # fixed gains, measured, and moved to the target by one constant gain in the `level` step.
+                mix_wav = f"renders/{fid}/mix.wav"
+                cmd = ["ffmpeg", "-y"] + inputs + ["-filter_complex", mix + "[aout]", "-map", "[aout]",
+                                                   "-c:a", "pcm_s24le", "-t", f"{project['duration_sec']:g}", mix_wav]
+                steps.append({"stage": f"mux:{fid}", "cmd": cmd, "cwd": rel(pdir)})
+                cmd = [sys.executable, "scripts/studio.py", "level-mux", "--video", rel(pdir / "renders" / fid / "visuals.mp4"),
+                       "--mix", rel(pdir / mix_wav), "--target", f"{target:g}", "--out", rel(pdir / final)]
+                steps.append({"stage": f"level:{fid}", "cmd": cmd, "cwd": "."})
             else:
-                mix += "[aout]"
-            cmd = ["ffmpeg", "-y"] + inputs + ["-filter_complex", mix, "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{project['duration_sec']:g}", final]
+                cmd = ["ffmpeg", "-y"] + inputs + ["-filter_complex", mix + "[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{project['duration_sec']:g}", final]
+                steps.append({"stage": f"mux:{fid}", "cmd": cmd, "cwd": rel(pdir)})
         else:
             cmd = ["ffmpeg", "-y", "-i", f"renders/{fid}/visuals.mp4", "-c", "copy", final]
-        steps.append({"stage": f"mux:{fid}", "cmd": cmd, "cwd": rel(pdir)})
+            steps.append({"stage": f"mux:{fid}", "cmd": cmd, "cwd": rel(pdir)})
         qa = ["bash", rel(QA_SCRIPT), rel(pdir / "renders" / fid / "final.mp4"),
               "--expect-width", str(entry["width"]), "--expect-height", str(entry["height"]),
               "--expect-fps", str(project["fps"]), "--expect-duration", f"{project['duration_sec']:g}"]
@@ -1746,6 +1754,35 @@ def build_plan(pdir: Path, quality: Optional[str], only: Optional[List[str]]) ->
         # poster.jpg = last non-black frame of the primary format's film; the catalogue shows it on the project's tile
         steps.append({"stage": "poster", "cmd": [sys.executable, "scripts/poster.py", rel(pdir), "--force"], "cwd": "."})
     return steps
+
+
+def integrated_lufs(stderr: str) -> Optional[float]:
+    """Integrated loudness from FFmpeg's ebur128 summary (None when there is no summary)."""
+    tail = stderr[stderr.rfind("Summary:"):] if "Summary:" in stderr else ""
+    m = re.search(r"I:\s+(-?[\d.]+) LUFS", tail)
+    return float(m.group(1)) if m else None
+
+
+def level_mux_cmd(video: str, mix: str, gain_db: float, out: str) -> List[str]:
+    """Constant gain (no dynamic loudness processing) plus a peak-only limiter (level=disabled: no make-up gain)."""
+    return ["ffmpeg", "-y", "-i", video, "-i", mix,
+            "-filter_complex", f"[1:a]volume={gain_db:.2f}dB,alimiter=limit=-1.5dB:level=disabled,aresample=48000[aout]",
+            "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out]
+
+
+def cmd_level_mux(args: argparse.Namespace) -> int:
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", args.mix, "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    measured = integrated_lufs(r.stderr)
+    if r.returncode != 0 or measured is None or measured < -69:
+        print(f"Error: could not measure the loudness of {args.mix} (silent or unreadable).")
+        return 1
+    gain = args.target - measured
+    print(f"[level-mux] mix {measured:.1f} LUFS -> target {args.target:g} LUFS: constant gain {gain:+.2f} dB")
+    res = subprocess.run(level_mux_cmd(args.video, args.mix, gain, args.out), stdin=subprocess.DEVNULL)
+    if res.returncode == 0:
+        Path(args.mix).unlink(missing_ok=True)
+    return res.returncode
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -3239,6 +3276,12 @@ def main() -> int:
     p.add_argument("--allow-narration-shift", action="store_true",
                    help="Keep going when re-synthesised narration moves scene timing (the composition must not hard-code cue times)")
 
+    p = sub.add_parser("level-mux", help="Build step: move a fixed-gain mix to a loudness target with one constant gain, then mux it with the picture")
+    p.add_argument("--video", required=True)
+    p.add_argument("--mix", required=True)
+    p.add_argument("--target", type=float, required=True, help="Integrated loudness target in LUFS")
+    p.add_argument("--out", required=True)
+
     p = sub.add_parser("renders", help="Per-format render state (current, stale, unstamped, missing); --archive moves stale renders to renders/history/")
     p.add_argument("slugs", nargs="*", help="Projects (default: every studio project)")
     p.add_argument("--archive", action="store_true", help="Move stale renders (and their out/ copies) to history so the next build renders them again")
@@ -3383,7 +3426,7 @@ def main() -> int:
         "module": cmd_module, "series": cmd_series, "style": cmd_style, "script": cmd_script, "direction": cmd_direction, "hook": cmd_hook, "words": cmd_words,
         "new": cmd_new, "sync": cmd_sync, "formats": cmd_formats, "validate": cmd_validate,
         "renders": cmd_renders, "upgrade": cmd_upgrade,
-        "build": cmd_build, "captions": cmd_captions, "review": cmd_review, "status": cmd_status, "poster": cmd_poster,
+        "build": cmd_build, "level-mux": cmd_level_mux, "captions": cmd_captions, "review": cmd_review, "status": cmd_status, "poster": cmd_poster,
         "doctor": cmd_doctor,
     }
     if args.command not in handlers:

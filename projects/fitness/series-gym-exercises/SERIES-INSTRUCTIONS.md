@@ -3,7 +3,7 @@
 > Series path: `projects/fitness/series-gym-exercises/`  
 > Module: `fitness` · Brand: **Sinew** (mascot **Tibi**) · Style system: **`sinew-lab` (light)**  
 > Scope: Crisp, single-exercise portrait explainers (**30–50 seconds** each) covering every major gym exercise.  
-> Status: **Series initialized — no videos started yet.** Review `video-list.txt` and open pre-production items (Section 7) before scaffolding Video #1.
+> Status: **Pre-production done for all 36 films** (35 new + gold-standard `romanian-deadlift`, all registered in `series.json`): research, story, provisional compositions and 3D rigs (`Studio.version` `1.20.1`). Hook selection (`HITL-2`/`HITL-3`), narration, renders and review wait for the 16 GB host — see `HANDOFF-16GB.md`.
 
 ---
 
@@ -47,6 +47,7 @@ Every video in this series MUST share these standards:
   - Effort colors *on Tibi's skin only*: Coral prime mover `#F2553D` · Marigold helper `#FFB224` · Pale cobalt stabiliser `#8CAEFA`
   - **Never use `#FFB224` marigold as text on `#F6F3EC`** — contrast is only `1.63:1` (fails AA).
   - Emerald `#17A673` / `#12A36E` only for graphic cues/indicators (for text on `#F6F3EC`, darken to `#0F766E` at `4.94:1` AA).
+  - **Crimson `#C2381F` = series accent + spoken-word caption highlight only** (title rule, pins, arcs, tempo line). The floor datum line uses the neutral hairline rule grey, and the mistake-vs-fix overlay draws the mistake as a **dashed slate `#4A4E60` ghost path** and the fix as solid emerald `#0F766E` — so the highlight colour never means "wrong" (`MGL-012`, owner ruling 2026-12-22).
 
 ### C. Text & Overlay Rules (`MGL-012` — Strict Global Standard)
 - **Zero boxes, zero outlines, zero fills, zero borders, zero pills** on ALL text (titles, labels, muscle callouts, pins, cues, disclaimers, captions). Pure floating text directly on the clean off-white canvas.
@@ -63,11 +64,11 @@ Every video in this series MUST share these standards:
 - **Sharp & thin feel:** Thin/light crisp sans weight — **`Inter` weight `300` or `400`** (clean upright letterforms, crisp tracking `-0.01em`, sentence case, **no** all-caps `bold-pop`). Size around **`6.2u–6.4u` (`45–46 px` on `720×1280`)** so thin strokes stay razor-legible on phones without breaking up.
 - **Spoken-word highlight:**
   - Inactive caption words: `#4A4E60` (`7.43:1` vs `#F6F3EC`, sharp muted charcoal) or `#1B1D29` (`15.11:1`).
-  - **Currently spoken word (and numbers):** **`#C2381F`** (existing `sinew-lab` `--c-negative` token — warm crimson-coral **complementary to cobalt `#2F56E0`**, **`4.88:1` WCAG AA** on `#F6F3EC`!). Alternate if a softer rust is preferred: `#C2410C` (`4.67:1` AA).
+  - **Currently spoken word (and numbers):** **`#C2381F`** (existing `sinew-lab` `--c-negative` token — warm crimson-coral **complementary to cobalt `#2F56E0`**, **`4.88:1` WCAG AA** on `#F6F3EC`).
   - Pure crisp color switch (at or up to ~15 ms before word onset, never after) — no bounce/pop/glow/underline boxes.
 - **Grouping & timing:** Word-timed from `audio/words.json` (`studio.py captions <slug> --timing words`), short-form **phrase cues (1–3 words, ≤ 18 chars per cue)**, max 2 lines.
 - **Lanes:** Default `mid` in hook (`0–3 s`), `lower` in body (`y ≤ 76.6%` bottom edge, inside safe area). Switch to `upper` or `subject` (`caption_anchor`) whenever shoes, benches, bars, or floor-level joints occupy the lower third. At most two lanes per film.
-- **Implementation note:** See Section 7 — add a dedicated shared preset (e.g., `sharp-thin`) to `specs/caption-presets.json` + `src/studio/studio-base.css` (and bump `Studio.version`) before producing Video #1 rather than writing per-video CSS overrides.
+- **Preset:** shared `sharp-thin` (`specs/caption-presets.json` + `src/studio/studio-base.css`); never per-video caption CSS overrides.
 
 ### E. Series Background Music (BGM) — Distinct From Gym 101
 - **Locked track:** **`upbeat-loop`**
@@ -78,14 +79,11 @@ Every video in this series MUST share these standards:
   - *Distinct from `series-gym-101`*, which used `menu-playful` (Sunsai, CC BY 4.0) and earlier `guitar-synth-beat`.
   - *Verification caveat:* Automated Whisper lyric transcription was not installed on this host; confirm by human listen before releasing Video #1.
   - *Fallback alternate (if owner prefers a colder/minimal electronic feel after listening):* `electro-pop-01` (`assets/audio/bgm/electronic/electro-pop-01.wav`, CC0 1.0, `22.54 s`, `112.3 BPM`, `LRA 0 LU`, requires seamless crossfade loop; Earshot `p_real 0.75`).
-- **Mixing & loudness (`MGL-011`, 2026-12-21 ruling):**
-  - **Post-mux BGM sits `24–28 LU` below speech** (`~ -40 to -44 LUFS` in a `-16 LUFS` master; `bed_under_voice_db=22.0` pre-mux with `volume=0.6` in mux).
-  - Always trim from `0 s` (or a clean bar onset) to exact measured video length with smooth `0.5–0.8 s` fade-in and `1.5–2.0 s` fade-out landing with the final visual beat (`MGL-006`).
-  - Mux at **`48 kHz` stereo** with `amix=inputs=N:duration=longest:dropout_transition=2:normalize=0`, pure constant linear gain, and `alimiter=limit=-1.6dB:level=disabled` (prevents `24 kHz` mono collapse, `+6 dB` auto-makeup, and outro loudness pumping).
+- **Mixing & loudness (`MGL-011`):** post-mux BGM sits **`24–28 LU` below speech** using the shared defaults (`sinew_sound.py` `bed_under_voice_db=22.0`; `studio.py build` mux in `AGENTS.md` section 7). Trim from `0 s` (or a clean bar onset) to the exact measured video length with a `0.5–0.8 s` fade-in and a `1.5–2.0 s` fade-out landing with the final visual beat (`MGL-006`).
 - **Micro-SFX:** Subtle tactile accents only — soft tick at rep start, low soft thud at end-range/lockout, optional subtle spark chime at closing brand beat. **No whooshes** on educational dissolves.
 
 ### F. Voice, Language & Scientific Integrity
-- **Voice delivery (`voice-director`):** Conversational, crisp, encouraging coaching tone (`fitness` preset — **never** retired `am_adam`). Lock the exact voice/speed before Video #1 (e.g., `am_michael` at `1.05` per `specs/voice-presets.json` or `am_liam` at `1.08–1.10` to match Gym 101 energy). Word budget: **~95–130 words** for `30–50 s`, deliberate micro-pauses on cues and mistakes (`MGL-003`), clean `tts_text` for hyphens/abbreviations (`"R-D-L"`, `"E-Z bar"`, `"three-one-one"`).
+- **Voice delivery (`voice-director`):** Conversational, crisp, encouraging coaching tone, locked for the whole series to VoiceStudio `voxcpm2` (`profile_id="demo0001"`, `effect_preset="podcast"`, `voice_preset="fitness"`, `allow_fallback: false`, 16 GB host). Vary speed by scene job (`MGL-003`): slower on the first execution cue and the mistake-vs-fix beat, normal elsewhere, slightly faster only on a recap. Word budget: **~95–130 words** for `30–50 s`, deliberate micro-pauses on cues and mistakes, clean `tts_text` for hyphens/abbreviations (`"R-D-L"`, `"E-Z bar"`, `"three-one-one"`).
 - **Plain, personal language (`MGL-013`):** Talk directly to the viewer (`"you"` / `"your"`). Zero clinical muscle jargon or journal speak — say `"chest"`, `"upper back"`, `"front of your thigh"`, `"lower back"`, `"muscle growth"`, not `pectoralis major`, `rectus femoris`, `hypertrophy`, `electromyography`, or `lumbar`. Keep on-screen labels equally plain.
 - **Evidence & anatomy rules:**
   - Every lit-up muscle matches its role in `assets/fitness/data/exercises.json` (`fitness.py check`).
@@ -96,7 +94,7 @@ Every video in this series MUST share these standards:
 
 ## 3. Variable Elements (MUST Be Present in Each Video, Varied Across Videos)
 
-Every video MUST include **both** an opening camera movement and (when fitting the lift's object/mechanism) an opening motion-graphic object animation — **varied deliberately from clip to clip** so the series feels cohesive yet never mechanical.
+Every video MUST include **both** an opening camera movement and (when fitting the lift's object/mechanism) an opening motion-graphic object animation, chosen for what the lift needs to show. The series should feel cohesive; repeating a move across clips is fine when it fits the lift (`MGL-005`).
 
 ### A. Opening Camera Movement (`0–3 s`, REQUIRED in every video — vary across clips)
 Choose the camera move that best answers the lift's geometry (`Studio.space.shot` / 3D camera):
@@ -111,9 +109,9 @@ Choose the camera move that best answers the lift's geometry (`Studio.space.shot
 | **Top-down dive tilt → 3/4** | Bench press, push-up, rear delt fly, dumbbell fly | Elbow flare, grip width, symmetry |
 | **Subtle whip-pan snap → settle** | High-energy hooks, split squat, dead bug, plank | Instant kinetic entry into the key mistake vs fix |
 
-*Rule:* One deliberate opening move settling cleanly by `~2.5–3.0 s` — never stack conflicting orbits and cuts on the same cue. Vary adjacent releases so two consecutive clips don't open identically.
+*Rule:* One deliberate opening move settling cleanly by `~2.5–3.0 s` — never stack conflicting orbits and cuts on the same cue. Pick the move the lift needs; two consecutive clips opening the same way is a lead to check, not a failure (`MGL-005`).
 
-### B. Opening Motion-Graphic Technique for Object Animation (REQUIRED where appropriate — vary across clips)
+### B. Opening Motion-Graphic Technique for Object Animation (REQUIRED where appropriate — pick by what the lift needs)
 Crisp, thin, **unboxed** vector/geometric animations anchored to the real 3D equipment or body:
 
 | Motion-Graphic Technique | Appropriate When | Visual Execution (Off-White & Sharp) |
@@ -148,38 +146,41 @@ Default target: **`42–45 s`** (trim tighter to `32–38 s` for simple bodyweig
 | `0–3 s` | **Hook** | Frame 0 live rep + **opening camera move** + **opening motion-graphic object animation** + bare exercise name (mid-lane caption) | Concrete question or sharpest single insight (`MGL-001`). No greeting. |
 | `3–12 s` | **Target & Setup** | Clean camera angle showing unoccluded working muscles lit on Tibi + 2–3 key setup alignments | Plain names for what it trains + exact start posture (`"your feet..."`, `"your grip..."`). |
 | `12–28 s` | **How to Execute** | Clear rep mechanics in real time + slow highlight moment: bar/load path, joint angle, or tempo line | Step-by-step feel cue during lowering, pause, and driving back up. |
-| `28–38 s` | **Mistake & Fix** | Show the #1 common error briefly (coral warning cue on wrong alignment or dashed trail), then snap/morph to the clean rep | One clear `"Don't do X — do Y instead"` contrast. |
+| `28–38 s` | **Mistake & Fix** | Show the #1 common error briefly (dashed slate ghost path on the wrong alignment), then snap/morph to the clean rep (solid emerald) | One clear `"Don't do X — do Y instead"` contrast. |
 | `38–45 s` *(max 50 s)* | **Takeaway & Close** | Clean wide/3/4 pullback with gentle live orbit (zero freeze ≥2 s!), subtle Sinew mark + general-education line, BGM lands naturally (`MGL-006`) | One memorable cue you can use on your very next set. |
 
 ---
 
 ## 5. Production Lifecycle & Quality Gates (Per Video)
 
-When you start creating videos from `video-list.txt`, follow the standard 4-phase Motion Lab + Sinew workflow:
+For a new exercise added to the series, follow the standard 4-phase Motion Lab + Sinew workflow (checkpoint numbers follow `.claude/skills/studio-orchestrator/SKILL.md`; per-film status of the existing 36 lives in `HANDOFF-16GB.md`):
 
 1. **Scaffold:** `python3 scripts/studio.py new <slug> --template <id> --type short --formats portrait --style sinew-lab --series gym-exercises --module fitness` (or `fitness.py new` then register in `series.json`). Keep all projects inside `projects/fitness/series-gym-exercises/<slug>/` (tracked in git per current .gitignore and MGT-013).
 2. **Verify research & rig:** Confirm the exercise exists in `assets/fitness/data/exercises.json` and `src/studio/kits/fitness/exercises3d.js` (check `rig3d` support and anatomy highlights).
-3. **Story & hook options:** Draft 3 hook directions (`MGL-001`) + short script (`~95–130` words, plain language per `MGL-013`) + planned opening camera move & opening motion graphic. Share summary for review before building (`MGL-009`).
-4. **Audio & captions:** Synthesize via `voice-director` / `build-audio.py` (under `session-guard.py`), generate real `audio/words.json`, run `studio.py captions <slug> --timing words` using the series' sharp-thin preset, prepare `upbeat-loop` trimmed to exact duration at `24–28 LU` below speech (`MGL-011`).
-5. **Visuals & pre-render gate:** Run `studio.py validate <slug>`, `fitness.py check`, `node scripts/rig3d-check.js <id>`, `frame-review.py` / `hyperframes snapshot` contact sheets. Inspect EVERY sheet by eye (`MGL-007`): verify crispness, off-white contrast, zero boxes/outlines, readable thin captions, zero occlusion/clipping, zero orphan shadows, and zero freezes ≥2 s.
-6. **Render & review:** `studio.py build <slug>` (`--low-memory-mode` on 8 GB hosts, `< /dev/null`, sequential under `hostlock`), `fitness-qa.py`, `fitness-gates.py`, poster generation. Human review required for audio listening and accuracy sign-off (`MGL-010`).
+3. **Story & hook options (`HITL-2`, `HITL-3`):** Draft 3 hook directions (`MGL-001`) + short script (`~95–130` words, plain language per `MGL-013`) + planned opening camera move & opening motion graphic. Get the owner's hook pick and summary approval before building (`MGL-009`).
+4. **Audio & captions:** Synthesize via `voice-director` / `build-audio.py` (under `session-guard.py`), generate real `audio/words.json`, run `studio.py captions <slug> --timing words` using the series' `sharp-thin` preset, prepare `upbeat-loop` trimmed to exact duration at `24–28 LU` below speech (`MGL-011`).
+5. **Visuals & pre-render gate (`HITL-4`):** Run `studio.py validate <slug>`, `fitness.py check`, `node scripts/rig3d-check.js <id>`, `frame-review.py` / `hyperframes snapshot` contact sheets. Inspect EVERY sheet by eye (`MGL-007`): verify crispness, off-white contrast, zero boxes/outlines, readable thin captions, zero occlusion/clipping, zero orphan shadows, and zero freezes ≥2 s.
+6. **Render & review (`HITL-5`):** `studio.py build <slug>` (`--low-memory-mode` on 8 GB hosts, `< /dev/null`, sequential under `hostlock`), `fitness-qa.py`, `fitness-gates.py`, poster generation. Human review required for audio listening and accuracy sign-off (`MGL-010`).
 
 ---
 
 ## 6. File Map in This Series Folder
 
-- `series.json` — Series metadata registered under `projects/fitness/module.json` (`slug: gym-exercises`, `kind: collection`, `style: sinew-lab`).
+- `series.json` — Series metadata and the member list with status (registered under `projects/fitness/module.json`, `slug: gym-exercises`, `kind: collection`, `style: sinew-lab`).
 - `SERIES-INSTRUCTIONS.md` — This file (canonical style, common rules, variable rules, BGM, caption spec, format blueprint).
-- `video-list.txt` — Simple master list of planned exercise video titles (edit freely before kicking off production).
+- `RESEARCH-SUMMARY.md` — Evidence and 3D rig status across the series.
+- `HANDOFF-16GB.md` — What is done and the exact 16 GB host checklist.
+- `video-list.txt` — The 36 titles grouped by muscle group (reading aid only; `series.json` is the source of truth for membership and status).
 - *(Later, once videos ship)* `series-learning.md` — Consolidated `/media-critic` learnings across completed clips.
 
 ---
 
-## 7. Open Pre-Production Items (Complete Before Video #1)
+## 7. Open Items Before the First Render
 
-1. **Add `sharp-thin` caption preset (shared runtime):** Current `bare-text` in `specs/caption-presets.json` and `src/studio/studio-base.css` uses `Inter 700` and `#FFB224` (optimized for dark obsidian Gym 101). Before rendering Video #1, add a shared light-canvas thin preset (e.g., `sharp-thin`: `Inter 300`/`400`, no plate/outline/fill/shadow, `#4A4E60`/`#1B1D29` base, `#C2381F` highlight), bump `Studio.version`, and run `studio.py upgrade --all` per `kit-release`.
-2. **Confirm narration voice & speed:** Pick exact locked voice (`am_michael` `1.05` vs `am_liam` `1.08–1.10`) so all 30+ clips share one recognizable host voice.
-3. **Human listen check on `upbeat-loop`:** Confirm the `57.64 s` CC0 track (`assets/audio/bgm/playful/upbeat-loop.wav`) feels right for sharp off-white gym clips and contains zero vocals/tags (since Whisper was unavailable on this host).
-4. **Approve & sync `video-list.txt`:** Edit/trim/reorder `video-list.txt` as desired; once approved, add entries as `"status": "planned"` in `series.json` as batches enter production.
-5. **Audit 3D exercise kit coverage:** Before scheduling a batch, check which titles already have `rig3d` support in `src/studio/kits/fitness/exercises3d.js` (e.g. squat, RDL, deadlift, hip thrust, split squat, forward lunge, leg press/curl/extension, lat pulldown, seated cable row, one-arm row, pull-up, overhead press, lateral raise, dumbbell press, curl, calf raise, seated calf raise, push-up, plank) and note upstream bugs (e.g., `barbell-bench-press` lockout reach noted in `series-gym-101/series-learning.md`) vs exercises needing new 3D rigs (e.g., incline DB press, dumbbell fly, chest dip, face pull, rear delt fly, incline/hammer curl, skull crusher, cable triceps pushdown, overhead triceps extension, goblet squat, hanging leg raise, dead bug).
+Done on 2026-12-21/22: `sharp-thin` caption preset, voice lock (VoxCPM2 `demo0001`), all 36 members registered, 3D rig coverage (every member has a rig; see `RESEARCH-SUMMARY.md`), runtime `1.20.1` synced.
+
+1. **Human listen check on `upbeat-loop`:** Confirm the `57.64 s` CC0 track (`assets/audio/bgm/playful/upbeat-loop.wav`) feels right for sharp off-white gym clips and contains zero vocals/tags (Whisper was unavailable when it was screened).
+2. **Owner `HITL-2`/`HITL-3`** on every `qa/story-review.json` (hook pick + summary approval).
+3. **Per-scene speeds (`MGL-003`):** the drafted scripts sit at `1.05–1.07` throughout; slow the first execution cue and the mistake-vs-fix scene before synthesis.
+4. **`romanian-deadlift`** (the gold standard) still fails `studio.py validate` on pre-existing brief/storyboard schema content; fix before re-rendering it.
 

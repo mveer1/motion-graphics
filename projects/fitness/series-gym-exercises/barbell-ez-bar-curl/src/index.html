@@ -7,48 +7,14 @@
   <link rel="stylesheet" href="_studio/styles/sinew-lab.css">
   <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
   <style>
-    /* Off-white sharp minimal standard for series-gym-exercises (modeled on romanian-deadlift).
-     * PROVISIONAL scaffold authored on 8 GB host; re-time cues.js + frame-review on 16 GB host!
-     * Zero boxes, outlines, fills, pills, or formal slide notations (MGL-012). */
-    #root {
-      background: #F6F3EC;
-      color: #1B1D29;
-      font-family: 'Inter', sans-serif;
-    }
-    #gl {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 720px;
-      height: 1280px;
-    }
-    .ex-title-wrap {
-      position: absolute;
-      left: var(--safe-left);
-      right: var(--safe-right);
-      top: 132px;
-      z-index: 30;
-      pointer-events: none;
-    }
-    .ex-title-mask {
-      overflow: hidden;
-      padding-bottom: 4px;
-    }
-    .ex-title {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 300;
-      font-size: 46px;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      color: #1B1D29;
-    }
-    .ex-rule {
-      width: 148px;
-      height: 2px;
-      margin-top: 8px;
-      background: #C2381F;
-      transform-origin: 0% 50%;
-    }
+    /* series-gym-exercises look (SERIES-INSTRUCTIONS.md): #F6F3EC paper, thin bare type, no boxes (MGL-012).
+     * Craft rules: CRAFT-PLAYBOOK.md (answer early, Tibi is the hero, one focal point, statement words, say-show). */
+    #root { background: #F6F3EC; color: #1B1D29; font-family: 'Inter', sans-serif; }
+    #gl { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+    .ex-title-wrap { position: absolute; left: var(--safe-left); right: var(--safe-right); top: 132px; z-index: 30; pointer-events: none; }
+    .ex-title-mask { overflow: hidden; padding-bottom: 14px; }
+    .ex-title { font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 46px; line-height: 1.1; letter-spacing: -0.025em; color: #1B1D29; }
+    .ex-rule { width: 148px; height: 2px; margin-top: -4px; background: #C2381F; transform-origin: 0% 50%; }
   </style>
   <script src="_studio/vendor/gsap.min.js"></script>
   <script src="_studio/vendor/three.min.js"></script>
@@ -60,7 +26,7 @@
      data-width="720"
      data-height="1280"
      data-fps="30"
-     data-duration="47.1">
+     data-duration="41.9">
   <div id="gl"></div>
 </div>
 <script src="_studio/studio-core.js"></script>
@@ -80,327 +46,304 @@
 <script src="captions.js"></script>
 <script>
 /*
- * Barbell / EZ-Bar Curl — series-gym-exercises (portrait 720x1280 @ 30 fps).
- * Rig: 'barbell-ez-bar-curl'. No paired fault rig; s5 uses geometric error->fix overlay on single Tibi.
- * Opening camera: Top-down dive tilt -> 3/4
- * Opening MG: Equipment assembly / axis snap (wrist angle compare) (kind: axis)
- * Caption lane: lower (sharp-thin bare preset).
+ * Barbell / EZ-Bar Curl — series-gym-exercises (portrait 720x1280 @ 30 fps). Rewritten 2026-12-22 on the Windows authoring host.
+ * One idea: straight bar or E-Z bar is basically a tie for your biceps, so pick the one your wrists like; then elbows pinned, body still.
+ * Two figures on the 'barbell-ez-bar-curl' rig: 'a' (centre) carries an E-Z bar built in the page (cambered shaft, wrists turned in a
+ * little), 'b' (left) keeps the straight bar. Both curl in sync for the verdict; 'b' leaves for the technique and returns for the close.
+ * Opening camera: top-down dive (the bars' shapes read from above) -> front. Opening motion graphic: equipment axis snap (bar labels).
+ * Every visual event hangs off a w.* word anchor in cues.js (PROVISIONAL until the 16 GB Mac snaps them to words.json).
  */
 Studio.build(function (tl, f, S) {
-  var C = window.CUES, D = C.duration || 47.1, W = 720, H = 1280, D2R = Math.PI / 180;
+  var C = window.CUES, w = C.w, D = C.duration || 40.3, W = 720, H = 1280;
   var root = document.getElementById('root');
-  var K = S.kit.fitness, T3 = K.t3d, FX = T3.film, X3 = T3.exercises;
+  var K = S.kit.fitness, T3 = K.t3d, FX = T3.film;
 
-  var PAPER = '#F6F3EC', INK = '#1B1D29', INK2 = '#4A4E60', RULE = '#CFC7B7';
-  var ACCENT = '#C2381F', OK = '#0F766E', COBALT = '#2A4FD8';
-  var TOP_Y = 146;
+  var PAPER = '#F6F3EC', INK = '#1B1D29', INK2 = '#4A4E60';
+  var ACCENT = '#C2381F', OK = '#0F766E', SLATE = '#4A4E60';
 
   function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   function lerp(a, b, u) { return a + (b - a) * u; }
   function pref(p, o) { var r = {}; for (var k in o) r[p + k] = o[k]; return r; }
+  function merge() { var r = {}; for (var i = 0; i < arguments.length; i++) for (var k in arguments[i]) r[k] = arguments[i][k]; return r; }
 
-  // ------------------------------------------------------------------ Light #F6F3EC 3D stage + sharp radial grid
-  var stage = T3.stage(document.getElementById('gl'), {
-    width: W, height: H, grid: false, dark: false, bg: PAPER, far: 16000, fog: [2900, 9200]
-  });
-  function canvasTex(w, h, draw) {
-    var c = document.createElement('canvas'); c.width = w; c.height = h;
-    draw(c.getContext('2d'), w, h);
+  // ------------------------------------------------------------------ paper stage + hairline floor grid
+  var stage = T3.stage(document.getElementById('gl'), { width: W, height: H, grid: false, dark: false, bg: PAPER, far: 16000, fog: [3000, 9500] });
+  function canvasTex(cw, ch, draw) {
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch; draw(c.getContext('2d'), cw, ch);
     var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
   }
-  var gridTex = canvasTex(512, 512, function (x, w, h) {
-    x.strokeStyle = 'rgba(27,29,41,0.14)';
-    x.lineWidth = 1.5;
-    for (var i = 0; i <= 8; i++) {
-      var q = i * w / 8;
-      x.beginPath(); x.moveTo(q, 0); x.lineTo(q, h); x.stroke();
-      x.beginPath(); x.moveTo(0, q); x.lineTo(w, q); x.stroke();
-    }
+  var gridTex = canvasTex(512, 512, function (x, cw, ch) {
+    x.strokeStyle = 'rgba(27,29,41,0.14)'; x.lineWidth = 1.5;
+    for (var i = 0; i <= 8; i++) { var q = i * cw / 8; x.beginPath(); x.moveTo(q, 0); x.lineTo(q, ch); x.stroke(); x.beginPath(); x.moveTo(0, q); x.lineTo(cw, q); x.stroke(); }
     x.globalCompositeOperation = 'destination-in';
     var rg = x.createRadialGradient(256, 256, 30, 256, 256, 256);
-    rg.addColorStop(0, 'rgba(0,0,0,1)');
-    rg.addColorStop(0.58, 'rgba(0,0,0,0.65)');
-    rg.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = rg; x.fillRect(0, 0, w, h);
+    rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.58, 'rgba(0,0,0,0.65)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, cw, ch);
   });
-  var gridMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(1700, 1700),
-    new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, depthWrite: false })
-  );
-  gridMesh.rotation.x = -Math.PI / 2;
-  gridMesh.position.set(0, 0.2, 0);
-  stage.world.add(gridMesh);
+  var gridMesh = new THREE.Mesh(new THREE.PlaneGeometry(1900, 1900), new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, depthWrite: false }));
+  gridMesh.rotation.x = -Math.PI / 2; gridMesh.position.set(-135, 0.2, 0); stage.world.add(gridMesh);
 
-  var datumGeo = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-420, 0.6, 0), new THREE.Vector3(420, 0.6, 0)
-  ]);
-  stage.world.add(new THREE.Line(datumGeo, new THREE.LineBasicMaterial({ color: 0xC2381F, transparent: true, opacity: 0.35 })));
-
-  var shadow = stage.blob(460, 290, 0, 0, 0);
-
-  // ------------------------------------------------------------------ Single continuous 3D Tibi (gender 'm': unoccluded anatomy)
-  var def = X3["barbell-ez-bar-curl"];
-  var per = def.period || 3.4;
+  // ------------------------------------------------------------------ two figures: 'a' (E-Z, centre) and 'b' (straight, left)
   var m = T3.motion();
-  // Frame 0 starts mid-rep (at: -1.15) with continuous live reps across the entire film!
-  var nReps = Math.ceil((D + 4.0) / per);
-  var sc = T3.scene(stage, "barbell-ez-bar-curl", { figId: 'a', gender: 'm', motion: m, at: -1.15, reps: nReps, period: per });
-  var fig = sc.fig;
-  fig.props.push(shadow);
+  var XB = -270;
+  var scA = T3.scene(stage, 'barbell-ez-bar-curl', { figId: 'a', gender: 'm', motion: m, at: 0, reps: 0, period: 3.4 });
+  var scB = T3.scene(stage, 'barbell-ez-bar-curl', { figId: 'b', gender: 'm', motion: m, at: 0, reps: 0, period: 3.4, x: XB });
+  var A = scA.fig, B = scB.fig;
+  m.paths = [];
+  A.props.push(stage.blob(300, 200, 0, 0, 0)); B.props.push(stage.blob(300, 200, XB, 0, 0));
 
-  // Smooth muscle effort ramps (>= 0.55 s -> zero colour popping!) layered cleanly on primary acts
-  var actKeys = Object.keys(def.acts || {});
-  var primKeys = actKeys.filter(function (k) { return def.acts[k] >= 3; });
-  function rampMuscles(t0, dur, vals) {
-    var out = {};
-    for (var k in vals) out['act.' + k] = vals[k];
-    m.to(t0, Math.max(0.55, dur), pref('a.', out), 'sine.inOut');
+  // the E-Z bar on figure a: hide the straight shaft, add a cambered shaft between the sleeves (bar local x runs fist to fist)
+  var shaft = A.bar.children[0];
+  shaft.visible = false;
+  A.apply(A.pose(0));
+  var gHalf = A.world('handL').distanceTo(A.world('handR')) / 2;
+  var V = THREE.Vector3;
+  var cam = [[-225, 0], [-(gHalf + 46), 0], [-(gHalf + 16), 15], [-(gHalf - 16), -15], [-(gHalf - 46), 0], [gHalf - 46, 0], [gHalf - 16, -15], [gHalf + 16, 15], [gHalf + 46, 0], [225, 0]];
+  var ezGroup = new THREE.Group();
+  for (var ci = 0; ci < cam.length - 1; ci++) {
+    var p0 = new V(cam[ci][0], 0, cam[ci][1]), p1 = new V(cam[ci + 1][0], 0, cam[ci + 1][1]);
+    var len = p0.distanceTo(p1), seg = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, len + 1.5, 14), shaft.material);
+    seg.position.copy(p0).add(p1).multiplyScalar(0.5);
+    seg.quaternion.setFromUnitVectors(new V(0, 1, 0), p1.clone().sub(p0).normalize());
+    ezGroup.add(seg);
   }
-  var targetOn = {}, targetMid = {}, targetCalm = {};
-  primKeys.forEach(function (k) { targetOn[k] = 1.0; targetMid[k] = 0.72; targetCalm[k] = 0.42; });
-  rampMuscles(C.s2[0] + 0.3, 0.90, targetOn);
-  rampMuscles(C.s3[0] + 0.2, 0.85, targetOn);
-  rampMuscles(C.s5[0] + 0.2, 0.75, targetMid);
-  rampMuscles(C.w.fix, 0.75, targetOn);
-  rampMuscles(C.s6[0] + 0.4, 0.90, targetCalm);
+  A.bar.add(ezGroup);
+  // plates on figure a (for "drop the weight a little"): cylinders rotated about z, radius in local x/z
+  var platesA = [];
+  A.bar.children.forEach(function (c) { if (c.isMesh && c.geometry && c.geometry.parameters && c.geometry.parameters.radiusTop > 20) platesA.push(c); });
 
-  // ------------------------------------------------------------------ Camera Choreography (portrait 720x1280)
-  var BASE = {"az": 38, "el": 10, "dist": 2580, "tx": 0, "ty": 410, "tz": 0};
-  var OPEN = {"az": 20, "el": 58, "dist": 2700, "tx": 0, "ty": 400, "tz": 0};
-  m.base({
-    'cam.az': OPEN.az, 'cam.el': OPEN.el, 'cam.dist': OPEN.dist,
-    'cam.tx': OPEN.tx, 'cam.ty': OPEN.ty, 'cam.tz': OPEN.tz, 'cam.fov': 26, 'cam.roll': 0
-  });
-  // s1 Opening variable camera move: settles cleanly by ~2.9 s
-  FX.shot(m, 0.00, Math.min(3.1, C.s1[1] - 0.3), { az: BASE.az, el: BASE.el, dist: BASE.dist, tx: BASE.tx, ty: BASE.ty, tz: BASE.tz }, 'power2.inOut');
-  // s2 Target highlight & setup orbit
-  FX.shot(m, C.s2[0], 1.50, { az: BASE.az + 24, el: BASE.el + 3, dist: BASE.dist - 120, tx: BASE.tx, ty: BASE.ty, tz: BASE.tz }, 'power2.inOut');
-  FX.shot(m, C.s2[0] + 1.50, Math.max(0.8, C.s2[1] - C.s2[0] - 1.50), { az: BASE.az + 6, el: BASE.el + 1, dist: BASE.dist, tx: BASE.tx, ty: BASE.ty, tz: BASE.tz }, 'sine.inOut');
-  // s3 Slow mechanics push-in
-  FX.shot(m, C.s3[0], 1.30, { az: BASE.az + 16, el: Math.max(4, BASE.el - 3), dist: BASE.dist - 140, tx: BASE.tx, ty: BASE.ty + 10, tz: BASE.tz }, 'power2.inOut');
-  FX.shot(m, C.s3[0] + 1.30, Math.max(0.8, C.s3[1] - C.s3[0] - 1.30), { az: BASE.az + 20, el: Math.max(4, BASE.el - 2), dist: BASE.dist - 90, tx: BASE.tx, ty: BASE.ty + 12, tz: BASE.tz }, 'sine.inOut');
-  // s4 Finish & control glide
-  FX.shot(m, C.s4[0], Math.max(0.8, C.s4[1] - C.s4[0]), { az: BASE.az - 8, el: BASE.el + 2, dist: BASE.dist + 40, tx: BASE.tx, ty: BASE.ty, tz: BASE.tz }, 'sine.inOut');
-  // s5 Mistake vs fix locked angle with gentle micro-drift (zero freeze!)
-  FX.shot(m, C.s5[0], 0.80, { az: BASE.az + 12, el: Math.max(5, BASE.el - 2), dist: BASE.dist - 80, tx: BASE.tx, ty: BASE.ty + 10, tz: BASE.tz }, 'power2.inOut');
-  FX.shot(m, C.s5[0] + 0.80, Math.max(0.8, C.s5[1] - C.s5[0] - 0.80), { az: BASE.az + 18, el: Math.max(5, BASE.el - 1), dist: BASE.dist - 50, tx: BASE.tx, ty: BASE.ty + 12, tz: BASE.tz }, 'sine.inOut');
-  // s6 Wide pullback + continuous LINEAR slow orbit through final frame (zero freeze >= 2 s!)
-  FX.shot(m, C.s6[0], Math.max(1.2, D - C.s6[0]), { az: BASE.az - 34, el: BASE.el + 5, dist: BASE.dist + 280, tx: BASE.tx, ty: BASE.ty + 25, tz: BASE.tz }, 'none');
+  // poses: s 0 = arms long, 1 = top of the curl; sw = hip swing (0 clean ... 1 full cheat)
+  var PR_EZ = -56;   // forearms turned in a little on the E-Z grip (straight bar keeps the rig's -78)
+  function PA(s, sw) {
+    var k = A.pose(s); sw = sw || 0;
+    k['a.prL'] = PR_EZ; k['a.prR'] = PR_EZ;
+    if (sw > 0) {
+      k['a.lean'] = (k['a.lean'] || 0) - 15 * sw;
+      k['a.z'] = (k['a.z'] || 0) + 16 * sw;
+      k['a.shL'] = k['a.shL'] + 24 * sw * s; k['a.shR'] = k['a.shR'] + 24 * sw * s;
+    }
+    return k;
+  }
+  function PB(s) { return B.pose(s); }
+  var cur = { s: 0.55, sw: 0 }, lastT = 0;
+  m.base(merge(PA(cur.s, 0), PB(cur.s)));
+  function to(tEnd, s, sw, ease) {
+    var a = { s: cur.s, sw: cur.sw }, b = { s: s, sw: sw === undefined ? cur.sw : sw }, t0 = lastT, d = Math.max(0.05, tEnd - t0);
+    m.path(t0, d, function (u) { var ss = lerp(a.s, b.s, u), sww = lerp(a.sw, b.sw, u); return merge(PA(ss, sww), PB(ss)); }, ease || 'sine.inOut');
+    cur = b; lastT = t0 + d;
+  }
+  // s1 verdict: both curl in sync from frame 0
+  to(1.1, 1.0, 0, 'power2.out'); to(1.4, 0.97); to(3.2, 0.0); to(4.4, 1.0, 0, 'power2.out'); to(4.7, 0.97); to(6.5, 0.0);
+  // s2 answer: a rep, then a slow partial rep while the grip close-up explains the bends
+  to(7.6, 1.0, 0, 'power2.out'); to(7.9, 0.97); to(9.4, 0.12); to(w.wrists + 1.0, 0.6); to(w.pick, 0.9); to(C.s3[0] - 0.4, 0.0);
+  // s3 setup: one gentle half rep as the front of the upper arms light up, then stand tall with a breathing hold
+  to(w.front + 1.1, 0.7); to(w.stand + 0.2, 0.02); to(w.elbows_sides + 0.6, 0.06); to(C.s4[0], 0.0);
+  // s4 the rep: curl by bending only at the elbows, hold, lower slowly almost to straight arms
+  to(w.curl + 1.4, 1.0, 0, 'power2.out'); to(w.pinned + 0.6, 0.97); to(w.straight_arms + 0.45, 0.03); to(C.s5[0] + 0.1, 0.0);
+  // s5 mistake: the hips swing the heavy bar up; fix: lighter plates, still body, clean rep
+  to(w.swing - 0.2, 0.12, 0.25); to(w.swing + 0.85, 1.0, 1.0, 'power2.out'); to(w.drop - 0.1, 0.05, 0.35); to(w.drop + 0.4, 0.0, 0.0);
+  to(w.still - 0.2, 1.0, 0, 'power2.out'); to(w.still + 0.3, 0.97); to(C.s6[0] + 0.6, 0.0);
+  // s6 close: both figures again, in sync; ends rising toward the frame-0 pose (loop)
+  to(w.cue_body + 0.2, 1.0, 0, 'power2.out'); to(w.vote + 1.2, 0.0); to(D - 1.0, 0.9, 0, 'power2.out'); to(D, 0.6);
 
-  // ------------------------------------------------------------------ Unboxed Kinetic Title (frame 0 already 90% settled!)
+  // effort colour: front of the upper arm on both figures (equal), ramped on the words
+  var baseAct = { 'act.biceps': 0.55, 'act.brach': 0.5, 'act.flexor': 0.35, 'act.delt-front': 0.15, 'act.abs': 0.15, 'act.erector': 0.15 };
+  m.base(merge(pref('a.', baseAct), pref('b.', baseAct)));
+  function ramp(t0, dur, vals) { var o = {}; for (var k in vals) o['act.' + k] = vals[k]; m.to(t0, Math.max(0.55, dur), merge(pref('a.', o), pref('b.', o)), 'sine.inOut'); }
+  ramp(w.tie - 0.1, 0.6, { biceps: 1.0, brach: 0.85 });
+  ramp(w.front - 0.1, 0.6, { biceps: 1.0, brach: 0.95, flexor: 0.5 });
+  ramp(C.s6[0] + 0.2, 0.8, { biceps: 0.85, brach: 0.75 });
+
+  // ------------------------------------------------------------------ camera
+  // framing (2026-12-22 sheets): full-body pair between y~300 and ~920 so captions sit on paper below the feet and statement
+  // words sit on paper above the heads; technique views are knee-up medium shots so the arms are big
+  m.base({ 'cam.az': 8, 'cam.el': 40, 'cam.dist': 3350, 'cam.tx': -135, 'cam.ty': 330, 'cam.tz': 0, 'cam.fov': 26, 'cam.roll': 0 });
+  // s1 opening: top-down (the straight and cambered bars read as shapes) diving to the front pair
+  FX.shot(m, 0.00, 2.6, { az: 6, el: 7, dist: 3500, tx: -135, ty: 320, tz: 0 }, 'power2.inOut');
+  FX.shot(m, 2.6, C.s2[0] + 2.0 - 2.6, { az: 2, el: 7, dist: 3450, tx: -135, ty: 320, tz: 0 }, 'sine.inOut');
+  // s2: rise to a high front view over the pair as the bends are explained (the grips and the camber read from above)
+  FX.shot(m, w.bends - 0.7, 1.2, { az: 10, el: 40, dist: 3150, tx: -110, ty: 250, tz: 0 }, 'power2.inOut');
+  FX.shot(m, w.bends + 0.5, w.pick - w.bends - 1.45, { az: 14, el: 38, dist: 3050, tx: -100, ty: 250, tz: 0 }, 'sine.inOut');
+  FX.shot(m, w.pick - 0.95, 1.15, { az: 6, el: 7, dist: 3450, tx: -135, ty: 320, tz: 0 }, 'power2.inOut');
+  // s3: the straight-bar figure leaves; front three-quarter, full body, on figure a
+  FX.shot(m, C.s3[0], 1.2, { az: 30, el: 8, dist: 3200, tx: 0, ty: 320, tz: 0 }, 'power2.inOut');
+  FX.shot(m, C.s3[0] + 1.2, C.s3[1] - C.s3[0] - 1.2, { az: 36, el: 9, dist: 3100, tx: 0, ty: 320, tz: 0 }, 'sine.inOut');
+  // s4: three-quarter side, full body, so the elbow anchor, the arc and the bar all read
+  FX.shot(m, C.s4[0], 1.0, { az: 70, el: 7, dist: 3050, tx: 0, ty: 320, tz: 0 }, 'power2.inOut');
+  FX.shot(m, C.s4[0] + 1.0, C.s4[1] - C.s4[0] - 1.0, { az: 74, el: 7, dist: 2980, tx: 0, ty: 320, tz: 0 }, 'sine.inOut');
+  // s5: same side framing (only the fault changes)
+  FX.shot(m, C.s5[0], C.s5[1] - C.s5[0], { az: 72, el: 7, dist: 3000, tx: 0, ty: 320, tz: 0 }, 'sine.inOut');
+  // s6: the pair again, wide front, continuous linear orbit to the end (loops toward the opening view)
+  FX.shot(m, C.s6[0], 1.2, { az: 10, el: 8, dist: 3450, tx: -135, ty: 320, tz: 0 }, 'power2.inOut');
+  FX.shot(m, C.s6[0] + 1.2, D - C.s6[0] - 1.2, { az: -8, el: 13, dist: 3550, tx: -135, ty: 315, tz: 0 }, 'none');
+
+  // ------------------------------------------------------------------ title (frame 0 already settling)
   var titleWrap = document.createElement('div');
   titleWrap.className = 'ex-title-wrap';
-  titleWrap.innerHTML =
-    '<div class="ex-title-mask"><div class="ex-title" id="ex-title">Barbell / EZ-Bar Curl</div></div>' +
-    '<div class="ex-rule" id="ex-rule"></div>';
+  titleWrap.innerHTML = '<div class="ex-title-mask"><div class="ex-title" id="ex-title">Barbell Curl</div></div><div class="ex-rule" id="ex-rule"></div>';
   root.appendChild(titleWrap);
   tl.fromTo('#ex-title', { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.0);
   tl.fromTo('#ex-rule', { scaleX: 0.35 }, { scaleX: 1, duration: 0.58, ease: 'power2.out' }, 0.0);
-  tl.fromTo(titleWrap, { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.38, ease: 'power2.in', immediateRender: false }, 2.75);
+  tl.to(titleWrap, { opacity: 0, y: -12, duration: 0.38, ease: 'power2.in' }, w.tie - 0.45);
 
-  // ------------------------------------------------------------------ Sharp Unboxed SVG Overlay Layer
+  // ------------------------------------------------------------------ SVG overlay (below captions)
   var ov = FX.overlay(root, { width: W, height: H });
   var NS = 'http://www.w3.org/2000/svg';
-  function svgEl(tag, attrs, parent) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    (parent || ov).appendChild(e);
-    return e;
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || ov).appendChild(e); return e; }
+  function txt(parent, s, attrs) { var e = el('text', attrs, parent); e.textContent = s; return e; }
+  function fx(v) { return v.toFixed(1); }
+  function line(e, a, b) { e.setAttribute('x1', fx(a.x)); e.setAttribute('y1', fx(a.y)); e.setAttribute('x2', fx(b.x)); e.setAttribute('y2', fx(b.y)); }
+  function proj(v) { return stage.project(v); }
+
+  function statement(s, color, y, size) {
+    var g = el('g', { opacity: 0 });
+    txt(g, s, { x: 43, y: y, 'font-family': "'Outfit', sans-serif", 'font-size': size || 58, 'font-weight': 300, 'letter-spacing': '-0.025em', fill: color });
+    return g;
+  }
+  function showStatement(g, t, a, b) {
+    var on = FX.win(t, a, b, 0.0, 0.35), u = smooth((t - a) / 0.38);
+    g.setAttribute('opacity', (on * u).toFixed(2));
+    g.setAttribute('transform', 'translate(0 ' + fx((1 - u) * 16) + ')');
   }
 
-  // 1) Opening motion-graphic object animation (axis: EQUIPMENT ASSEMBLY)
-  var mgG = svgEl('g', { opacity: 0 });
-  var mgMain = svgEl('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 2.2, 'stroke-linecap': 'butt' }, mgG);
-  var mgAux = svgEl('line', { stroke: ACCENT, 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }, mgG);
-  var mgDot = svgEl('circle', { r: 6, fill: 'none', stroke: ACCENT, 'stroke-width': 2.1 }, mgG);
-  var mgTxt = svgEl('text', {
-    'font-family': "'JetBrains Mono', monospace", 'font-size': 14, 'font-weight': 500,
-    'letter-spacing': '0.08em', fill: ACCENT
-  }, mgG);
-  mgTxt.textContent = "EQUIPMENT ASSEMBLY";
+  // 1) opening axis snap: a hairline along each bar + its name, snapped on the spoken word
+  function barTag(label) {
+    var g = el('g', { opacity: 0 });
+    var tx = txt(g, label, { 'font-family': "'Inter', sans-serif", 'font-size': 28, 'font-weight': 500, fill: INK, 'text-anchor': 'middle' });
+    var ul = el('line', { stroke: ACCENT, 'stroke-width': 2 }, g);
+    return { set: function (fig, a, draw) {
+      g.setAttribute('opacity', a.toFixed(2)); if (a <= 0) return;
+      var h = proj(fig.world('head')), x = h.x, y = h.y - 92;
+      tx.setAttribute('x', fx(x)); tx.setAttribute('y', fx(y));
+      var half = label.length * 8 * Math.max(0.05, draw);
+      line(ul, { x: x - half, y: y + 12 }, { x: x + half, y: y + 12 });
+    } };
+  }
+  var tagB = barTag('Straight'), tagA = barTag('E-Z');
+  var tieSt = statement('Tie.', INK, 236, 72);
+  var callSt = statement('Your call.', INK, 236, 58);
 
-  // 2) Bare target & setup pins (MGL-012/013: zero boxes, pills, or outlines)
-  var pin1 = FX.pin(ov, { text: "Front of arms · Forearms", color: ACCENT, ink: INK, bare: true, size: 23, dx: -52, dy: -46 });
-  var pin2 = FX.pin(ov, { text: "Pick comfy wrists", color: COBALT, ink: INK, bare: true, size: 22, dx: 62, dy: 24 });
+  // 2) wrist turn (s2 close-up): a short arc arrow around the E-Z grip
+  var wristG = el('g', { opacity: 0 });
+  var wArc = el('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 3 }, wristG);
+  var wHead = el('path', { fill: ACCENT }, wristG);
 
-  // 3) Live joint-angle arc sweep (s3: valid rig bone anchors!)
-  var arcG = svgEl('g', { opacity: 0 });
-  var arcR1 = svgEl('line', { stroke: INK2, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, arcG);
-  var arcR2 = svgEl('line', { stroke: ACCENT, 'stroke-width': 1.8 }, arcG);
-  var arcP = svgEl('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 2.3 }, arcG);
-  var arcDeg = svgEl('text', { 'font-family': "'Outfit', sans-serif", 'font-size': 26, 'font-weight': 400, fill: ACCENT }, arcG);
-  var arcNote = svgEl('text', {
-    x: 43, y: TOP_Y + 42, 'font-family': "'JetBrains Mono', monospace", 'font-size': 12.5,
-    'font-weight': 500, 'letter-spacing': '0.06em', fill: INK2
-  }, arcG);
-  arcNote.textContent = 'JOINT ANGLE · ILLUSTRATIVE';
+  // 3) pin (s3): label fixed in open paper, hairline leader to the skin
+  // 2b) sensors (s2 "put sensors on the biceps"): a measurement drawn as a measurement, an electrode pair on each biceps
+  var sensG = el('g', { opacity: 0 });
+  var sensDots = [0, 1, 2, 3].map(function () { return el('circle', { r: 4.5, fill: INK }, sensG); });
+  var pinG = el('g', { opacity: 0 });
+  var pinLd = el('line', { stroke: ACCENT, 'stroke-width': 1.6, opacity: 0.85 }, pinG);
+  var pinDot = el('circle', { r: 6, fill: ACCENT }, pinG);
+  txt(pinG, 'Front of upper arms', { x: 43, y: 300, 'font-family': "'Inter', sans-serif", 'font-size': 28, 'font-weight': 500, fill: INK });
 
-  // 4) Minimal hairline tempo bar (s3 - s4, zero pill / zero box!)
-  var tempoG = svgEl('g', { opacity: 0, transform: 'translate(43 ' + TOP_Y + ')' });
-  var tempoLabel = svgEl('text', {
-    x: 0, y: 0, 'font-family': "'JetBrains Mono', monospace", 'font-size': 14.5,
-    'font-weight': 500, 'letter-spacing': '0.08em', fill: INK2
-  }, tempoG);
-  tempoLabel.textContent = "WRISTS FIRM";
-  svgEl('line', { x1: 0, y1: 12, x2: 210, y2: 12, stroke: RULE, 'stroke-width': 2.5 }, tempoG);
-  var tempoFill = svgEl('line', { x1: 0, y1: 12, x2: 0, y2: 12, stroke: ACCENT, 'stroke-width': 2.5 }, tempoG);
+  // 4) elbows by your sides (s3): emerald hairlines shoulder -> elbow on both arms
+  var sideG = el('g', { opacity: 0 });
+  var sideL = el('line', { stroke: OK, 'stroke-width': 3, 'stroke-linecap': 'round' }, sideG), sideR = el('line', { stroke: OK, 'stroke-width': 3, 'stroke-linecap': 'round' }, sideG);
 
-  // 5) Mistake-vs-fix contrast overlay (s5: dashed #C2381F error -> solid #0F766E fix)
-  var spG = svgEl('g', { opacity: 0 });
-  var spCurve = svgEl('path', { fill: 'none', stroke: ACCENT, 'stroke-width': 3.6, 'stroke-linecap': 'round' }, spG);
-  var spLabel = svgEl('text', { x: 43, y: TOP_Y + 4, 'font-family': "'Outfit', sans-serif", 'font-size': 27, 'font-weight': 400, fill: ACCENT }, spG);
-  var spSub = svgEl('text', { x: 43, y: TOP_Y + 28, 'font-family': "'JetBrains Mono', monospace", 'font-size': 13.5, 'font-weight': 500, 'letter-spacing': '0.06em', fill: INK2 }, spG);
+  // 5) elbow anchor + fist arc (s4-s5): the elbow stays on its ring; the fist travels the arc
+  var arcPts = [];
+  for (var si = 0; si <= 16; si++) { A.apply(PA(si / 16, 0)); arcPts.push(A.world('handL').clone()); }
+  A.apply(PA(0, 0));
+  var elbow0 = A.world('elL').clone();
+  A.apply(PA(cur.s, 0));
+  var anchorG = el('g', { opacity: 0 });
+  var trail = el('path', { fill: 'none', stroke: '#2A4FD8', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.85 }, anchorG);
+  var drift = el('line', { stroke: SLATE, 'stroke-width': 2.4, 'stroke-dasharray': '7 6' }, anchorG);
+  var ring = el('circle', { r: 17, fill: 'none', stroke: OK, 'stroke-width': 3 }, anchorG);
+  var elbDot = el('circle', { r: 6, fill: OK }, anchorG);
+  var pinnedSt = statement('Elbows pinned.', INK, 236);
+  var swingSt = statement('Hips swing it up.', SLATE, 236);
+  var stillSt = statement('Lighter. Still.', OK, 236);
 
-  // 6) Three-cue bare takeaway list (s6)
-  var cueG = svgEl('g', { opacity: 0, transform: 'translate(43 ' + (TOP_Y + 6) + ')' });
-  var cueDefs = [
-    { t: C.w.cue_1, label: "Comfy bar" },
-    { t: C.w.cue_2, label: "Elbows quiet" },
-    { t: C.w.cue_3, label: "Slow lower" }
-  ];
-  var cueRows = cueDefs.map(function (cd, i) {
-    var rg = svgEl('g', { opacity: 0, transform: 'translate(0 ' + (i * 44) + ')' }, cueG);
-    svgEl('line', { x1: 0, y1: -9, x2: 18, y2: -9, stroke: ACCENT, 'stroke-width': 2.2 }, rg);
-    var tx = svgEl('text', {
-      x: 28, y: 0, 'font-family': "'Outfit', sans-serif", 'font-size': 29, 'font-weight': 300,
-      'letter-spacing': '-0.015em', fill: INK
-    }, rg);
-    tx.textContent = cd.label;
-    return { g: rg, t: cd.t };
+  // 6) closing cues + brand
+  var cueG = el('g', { opacity: 0, transform: 'translate(43 196)' });
+  var cueRows = [[w.cue_elbows, 'Elbows pinned'], [w.cue_body, 'Body still'], [w.cue_lower, 'Lower slow']].map(function (cd, i) {
+    var g = el('g', { opacity: 0, transform: 'translate(0 ' + (i * 46) + ')' }, cueG);
+    el('line', { x1: 0, y1: -10, x2: 18, y2: -10, stroke: ACCENT, 'stroke-width': 2.2 }, g);
+    txt(g, cd[1], { x: 30, y: 0, 'font-family': "'Outfit', sans-serif", 'font-size': 34, 'font-weight': 300, 'letter-spacing': '-0.015em', fill: INK });
+    return { g: g, t: cd[0] };
   });
+  var endG = el('g', { opacity: 0 });
+  txt(endG, 'Sinew', { x: 43, y: 176, 'font-family': "'Outfit', sans-serif", 'font-size': 42, 'font-weight': 300, 'letter-spacing': '-0.025em', fill: INK });
+  el('circle', { cx: 164, cy: 153, r: 4.5, fill: ACCENT }, endG);
+  txt(endG, 'See what your body is doing.', { x: 43, y: 204, 'font-family': "'Inter', sans-serif", 'font-size': 17, 'font-weight': 400, fill: INK2 });
+  txt(endG, 'General education, not medical advice.', { x: 43, y: 228, 'font-family': "'JetBrains Mono', monospace", 'font-size': 13, 'font-weight': 500, fill: INK2, opacity: 0.85 });
 
-  // 7) Subtle unboxed Sinew closing mark + general-education line
-  var endG = svgEl('g', { opacity: 0 });
-  var endMark = svgEl('text', {
-    x: 43, y: TOP_Y + 8, 'font-family': "'Outfit', sans-serif", 'font-size': 42, 'font-weight': 300,
-    'letter-spacing': '-0.025em', fill: INK
-  }, endG);
-  endMark.textContent = 'Sinew';
-  svgEl('circle', { cx: 164, cy: TOP_Y - 15, r: 4.5, fill: ACCENT }, endG);
-  var endLine = svgEl('text', {
-    x: 43, y: TOP_Y + 35, 'font-family': "'Inter', sans-serif", 'font-size': 16, 'font-weight': 400, fill: INK2
-  }, endG);
-  endLine.textContent = 'See what your body is doing.';
-  var disc = svgEl('text', {
-    x: 43, y: TOP_Y + 57, 'font-family': "'JetBrains Mono', monospace", 'font-size': 12.5, 'font-weight': 500, fill: INK2, opacity: 0.85
-  }, endG);
-  disc.textContent = 'General education, not medical advice.';
-
-  // ------------------------------------------------------------------ Deterministic per-frame overlay update
-  var MG_KIND = "axis";
-  var PB = "elL", P2 = "handL";
-  var AA = "shL", AB = "elL", AC = "handL";
-  var barW = new THREE.Vector3();
-
+  // ------------------------------------------------------------------ per-frame (pure function of t)
+  var END_BRAND = D - 2.3;
+  var showB = [[0, C.s3[0]], [C.s6[0] - 0.05, D + 1]];
   T3.bind(tl, stage, m, D, function (v, t) {
-    // 1) Opening MG (s1 + brief echo during s3)
-    var aMg = Math.max(FX.win(t, 0.0, C.s1[1] - 0.15, 0.0, 0.35), FX.win(t, C.s3[0] + 0.3, C.s3[1] - 0.3, 0.35, 0.35));
-    mgG.setAttribute('opacity', aMg.toFixed(2));
-    if (aMg > 0) {
-      var pA = stage.project(fig.world(AA));
-      var pB = stage.project(fig.world(AB));
-      var pC = stage.project(fig.world(AC));
-      var pTrack = fig.bar ? (fig.bar.getWorldPosition(barW), stage.project(barW)) : pC;
-      var drawU = t < 1.2 ? Math.min(1, 0.42 + 0.58 * smooth(t / 0.85)) : 1;
-      if (MG_KIND === 'datum') {
-        var pHead = stage.project(fig.world('head')), pAnk = stage.project(fig.world('anL'));
-        mgMain.setAttribute('d', 'M ' + pHead.x.toFixed(1) + ' ' + pHead.y.toFixed(1) + ' L ' + lerp(pHead.x, pAnk.x, drawU).toFixed(1) + ' ' + lerp(pHead.y, pAnk.y, drawU).toFixed(1));
-        mgMain.setAttribute('stroke-dasharray', 'none');
-        mgAux.setAttribute('opacity', '0');
-      } else if (MG_KIND === 'vector') {
-        var vx = pB.x, vy = pB.y + 18;
-        mgMain.setAttribute('d', 'M ' + vx.toFixed(1) + ' ' + (vy - 110 * drawU).toFixed(1) + ' L ' + vx.toFixed(1) + ' ' + (vy + 65 * drawU).toFixed(1));
-        mgMain.setAttribute('stroke-dasharray', '7 5');
-        mgAux.setAttribute('x1', (vx - 18).toFixed(1)); mgAux.setAttribute('x2', (vx + 18).toFixed(1));
-        mgAux.setAttribute('y1', (vy + 65 * drawU).toFixed(1)); mgAux.setAttribute('y2', (vy + 65 * drawU).toFixed(1));
-        mgAux.setAttribute('opacity', '1');
-      } else if (MG_KIND === 'trail') {
-        var cpx = (pA.x + pTrack.x) * 0.5 + 48, cpy = (pA.y + pTrack.y) * 0.5 - 32;
-        mgMain.setAttribute('d', 'M ' + pA.x.toFixed(1) + ' ' + pA.y.toFixed(1) + ' Q ' + cpx.toFixed(1) + ' ' + cpy.toFixed(1) + ' ' + pTrack.x.toFixed(1) + ' ' + pTrack.y.toFixed(1));
-        mgMain.setAttribute('stroke-dasharray', '4 6');
-        mgAux.setAttribute('opacity', '0');
-      } else {
-        var xEnd = pTrack.x, yEnd = pTrack.y + 160 * drawU;
-        mgMain.setAttribute('d', 'M ' + pTrack.x.toFixed(1) + ' ' + pTrack.y.toFixed(1) + ' L ' + xEnd.toFixed(1) + ' ' + yEnd.toFixed(1));
-        mgMain.setAttribute('stroke-dasharray', MG_KIND === 'axis' ? '2 5' : '7 6');
-        mgAux.setAttribute('x1', (xEnd - 20).toFixed(1)); mgAux.setAttribute('x2', (xEnd + 20).toFixed(1));
-        mgAux.setAttribute('y1', yEnd.toFixed(1)); mgAux.setAttribute('y2', yEnd.toFixed(1));
-        mgAux.setAttribute('opacity', drawU > 0.7 ? '1' : '0');
-      }
-      mgDot.setAttribute('cx', pTrack.x.toFixed(1)); mgDot.setAttribute('cy', pTrack.y.toFixed(1));
-      mgTxt.setAttribute('x', Math.min(540, Math.max(43, pTrack.x + 28)).toFixed(1));
-      mgTxt.setAttribute('y', Math.max(TOP_Y + 80, Math.min(820, pTrack.y + 6)).toFixed(1));
+    FX.show(B, t, showB);
+
+    // plates: full until "drop the weight", then about four-fifths size for the rest of the film
+    var pk = 1 - 0.22 * smooth((t - (w.drop + 0.1)) / 0.6);
+    platesA.forEach(function (pl) { pl.scale.set(pk, 1, pk); });
+
+    // 1) bar tags (s1) and the verdict
+    var draw = smooth(t / 0.7) * 0.6 + 0.4;
+    // tags on their words in the hook, and again in the close ("Straight or E-Z") so the ending echoes the opening
+    tagB.set(B, Math.max(FX.win(t, -0.1, w.tie, 0.0, 0.3), FX.win(t, w.vote - 0.05, END_BRAND, 0.25, 0.3)), t < w.straight + 0.6 ? draw : 1);
+    tagA.set(A, Math.max(FX.win(t, w.ez - 0.1, w.tie, 0.2, 0.3), FX.win(t, w.vote_ez - 0.05, END_BRAND, 0.25, 0.3)),
+      t < w.tie ? smooth((t - w.ez + 0.1) / 0.45) : smooth((t - w.vote_ez + 0.05) / 0.45));
+
+    // 2b) sensors on both biceps (s2)
+    var aSens = FX.win(t, w.sensors - 0.05, w.bends - 0.3, 0.25, 0.3);
+    sensG.setAttribute('opacity', aSens.toFixed(2));
+    if (aSens > 0) {
+      var cp0 = stage.camera.position;
+      [A, B].forEach(function (fg, k) {
+        var sd = fg.world('elL').distanceTo(cp0) <= fg.world('elR').distanceTo(cp0) ? 'L' : 'R';
+        var pb0 = proj(fg.world('biceps@' + sd));
+        sensDots[k * 2].setAttribute('cx', fx(pb0.x - 6)); sensDots[k * 2].setAttribute('cy', fx(pb0.y));
+        sensDots[k * 2 + 1].setAttribute('cx', fx(pb0.x + 6)); sensDots[k * 2 + 1].setAttribute('cy', fx(pb0.y));
+      });
+    }
+    showStatement(tieSt, t, w.tie, w.measured + 1.4);
+    showStatement(callSt, t, w.pick, C.s2[1] - 0.1);
+
+    // 2) wrist turn arc on the E-Z grip (s2 close-up)
+    var aW = FX.win(t, w.wrists - 0.1, w.pick - 0.2, 0.3, 0.3);
+    wristG.setAttribute('opacity', aW.toFixed(2));
+    if (aW > 0) {
+      var ph = proj(A.world('handR')), r = 40, st = -0.4, en = st - 1.6 * smooth((t - w.wrists) / 0.7);
+      wArc.setAttribute('d', 'M ' + fx(ph.x + Math.cos(st) * r) + ' ' + fx(ph.y + Math.sin(st) * r) + ' A ' + r + ' ' + r + ' 0 0 0 ' + fx(ph.x + Math.cos(en) * r) + ' ' + fx(ph.y + Math.sin(en) * r));
+      var ex = ph.x + Math.cos(en) * r, ey = ph.y + Math.sin(en) * r, tx2 = Math.sin(en), ty2 = -Math.cos(en);
+      wHead.setAttribute('d', 'M ' + fx(ex + tx2 * 11) + ' ' + fx(ey + ty2 * 11) + ' L ' + fx(ex - ty2 * 6) + ' ' + fx(ey + tx2 * 6) + ' L ' + fx(ex + ty2 * 6) + ' ' + fx(ey - tx2 * 6) + ' Z');
     }
 
-    // 2) Bare target & setup pins (s2)
-    var p1 = stage.project(fig.world(PB)), p2 = stage.project(fig.world(P2));
-    pin1.set(p1, FX.win(t, C.s2[0] + 0.6, C.s2[1] - 0.3, 0.32, 0.32), -68, -72);
-    pin2.set(p2, FX.win(t, C.s2[0] + 2.2, C.s2[1] - 0.1, 0.30, 0.32), 78, 38);
+    // 3) pin (s3)
+    var aPin = FX.win(t, w.front - 0.05, w.stand - 0.05, 0.3, 0.3);
+    pinG.setAttribute('opacity', aPin.toFixed(2));
+    if (aPin > 0) { var pb = proj(A.world('biceps@L')); pinDot.setAttribute('cx', fx(pb.x)); pinDot.setAttribute('cy', fx(pb.y)); line(pinLd, { x: 160, y: 314 }, pb); }
 
-    // 3) Dynamic joint-angle arc (s3)
-    var aArc = FX.win(t, C.s3[0] + 0.3, C.s3[1] - 0.2, 0.35, 0.35);
-    arcG.setAttribute('opacity', aArc.toFixed(2));
-    if (aArc > 0) {
-      var jA = stage.project(fig.world(AA)), jB = stage.project(fig.world(AB)), jC = stage.project(fig.world(AC));
-      var a1 = Math.atan2(jA.y - jB.y, jA.x - jB.x), a2 = Math.atan2(jC.y - jB.y, jC.x - jB.x), rad = 58;
-      arcR1.setAttribute('x1', jB.x.toFixed(1)); arcR1.setAttribute('y1', jB.y.toFixed(1));
-      arcR1.setAttribute('x2', (jB.x + Math.cos(a1) * 98).toFixed(1)); arcR1.setAttribute('y2', (jB.y + Math.sin(a1) * 98).toFixed(1));
-      arcR2.setAttribute('x1', jB.x.toFixed(1)); arcR2.setAttribute('y1', jB.y.toFixed(1));
-      arcR2.setAttribute('x2', (jB.x + Math.cos(a2) * 98).toFixed(1)); arcR2.setAttribute('y2', (jB.y + Math.sin(a2) * 98).toFixed(1));
-      var da = a2 - a1; while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2;
-      var sx = jB.x + Math.cos(a1) * rad, sy = jB.y + Math.sin(a1) * rad;
-      var ex = jB.x + Math.cos(a1 + da) * rad, ey = jB.y + Math.sin(a1 + da) * rad;
-      arcP.setAttribute('d', 'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' A ' + rad + ' ' + rad + ' 0 0 ' + (da >= 0 ? 1 : 0) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
-      arcDeg.setAttribute('x', (jB.x + 68).toFixed(1)); arcDeg.setAttribute('y', (jB.y - 34).toFixed(1));
-      arcDeg.textContent = Math.round(Math.abs(da) * 180 / Math.PI) + '°';
+    // 4) elbows by your sides (s3)
+    var aSide = FX.win(t, w.elbows_sides - 0.05, C.s3[1] + 0.2, 0.3, 0.3);
+    sideG.setAttribute('opacity', aSide.toFixed(2));
+    if (aSide > 0) { line(sideL, proj(A.world('shL')), proj(A.world('elL'))); line(sideR, proj(A.world('shR')), proj(A.world('elR'))); }
+
+    // 5) elbow anchor + fist arc (s4-s5)
+    var aAnc = FX.win(t, w.curl - 0.1, C.s5[1] - 0.2, 0.3, 0.4);
+    anchorG.setAttribute('opacity', aAnc.toFixed(2));
+    if (aAnc > 0) {
+      trail.setAttribute('d', arcPts.map(function (q, i) { var pp = proj(q); return (i ? 'L' : 'M') + fx(pp.x) + ' ' + fx(pp.y); }).join(' '));
+      trail.setAttribute('opacity', FX.win(t, w.curl - 0.1, w.pinned + 0.2, 0.3, 0.4).toFixed(2));
+      var pa = proj(elbow0), pe = proj(A.world('elL'));
+      var off = Math.hypot(pe.x - pa.x, pe.y - pa.y), drifting = off > 10;
+      ring.setAttribute('cx', fx(pa.x)); ring.setAttribute('cy', fx(pa.y)); ring.setAttribute('stroke', drifting ? SLATE : OK);
+      elbDot.setAttribute('cx', fx(pe.x)); elbDot.setAttribute('cy', fx(pe.y)); elbDot.setAttribute('fill', drifting ? SLATE : OK);
+      line(drift, pa, pe); drift.setAttribute('opacity', drifting ? '1' : '0');
     }
+    showStatement(pinnedSt, t, w.pinned, C.s4[1] - 0.15);
+    showStatement(swingSt, t, w.swing, w.drop - 0.05);
+    showStatement(stillSt, t, w.drop, C.s5[1] - 0.05);
 
-    // 4) Minimal hairline tempo bar (s3 - s4)
-    var aTempo = FX.win(t, C.s3[0] + 0.1, C.s4[1] - 0.15, 0.35, 0.35);
-    tempoG.setAttribute('opacity', aTempo.toFixed(2));
-    if (aTempo > 0) {
-      if (t < C.s4[0]) {
-        tempoLabel.textContent = "WRISTS FIRM";
-        tempoFill.setAttribute('x2', (210 * smooth((t - C.s3[0]) / Math.max(0.5, C.s3[1] - C.s3[0]))).toFixed(1));
-        tempoFill.setAttribute('stroke', ACCENT);
-      } else {
-        tempoLabel.textContent = 'FINISH · CONTROL';
-        tempoFill.setAttribute('x2', (210 * (1 - smooth((t - C.s4[0]) / Math.max(0.5, C.s4[1] - C.s4[0])))).toFixed(1));
-        tempoFill.setAttribute('stroke', COBALT);
-      }
-    }
-
-    // 5) Mistake-vs-fix contrast (s5)
-    var aSp = FX.win(t, C.s5[0] + 0.15, C.s5[1] - 0.1, 0.30, 0.35);
-    spG.setAttribute('opacity', aSp.toFixed(2));
-    if (aSp > 0) {
-      var pS0 = stage.project(fig.world('hips')), pS1 = stage.project(fig.world('chest'));
-      var isFix = t >= C.w.fix, colSp = isFix ? OK : ACCENT;
-      var vx = pS1.x - pS0.x, vy = pS1.y - pS0.y, len = Math.hypot(vx, vy) || 1;
-      var nx = -vy / len, ny = vx / len; if (ny > 0) { nx = -nx; ny = -ny; }
-      var off = 46, bulge = isFix ? 0 : 42 * smooth((t - C.s5[0]) / 1.4);
-      var bx0 = pS0.x + nx * off, by0 = pS0.y + ny * off, bx1 = pS1.x + nx * off, by1 = pS1.y + ny * off;
-      var cpx = (pS0.x + pS1.x) * 0.5 + nx * (off + bulge), cpy = (pS0.y + pS1.y) * 0.5 + ny * (off + bulge);
-      spCurve.setAttribute('d', 'M ' + bx0.toFixed(1) + ' ' + by0.toFixed(1) + ' Q ' + cpx.toFixed(1) + ' ' + cpy.toFixed(1) + ' ' + bx1.toFixed(1) + ' ' + by1.toFixed(1));
-      spCurve.setAttribute('stroke', colSp);
-      spCurve.setAttribute('stroke-dasharray', isFix ? 'none' : '9 7');
-      spLabel.setAttribute('fill', colSp);
-      spLabel.textContent = isFix ? "Still torso · lighter" : "Leaning back · swing";
-      spSub.textContent = isFix ? 'CLEAN ALIGNMENT' : 'COMMON MISTAKE';
-    }
-
-    // 6) Three-cue bare takeaway list (s6)
-    var aCues = FX.win(t, C.s6[0] - 0.1, C.w.brand_end, 0.25, 0.35);
-    cueG.setAttribute('opacity', aCues.toFixed(2));
-    cueRows.forEach(function (cr) {
-      cr.g.setAttribute('opacity', smooth((t - (cr.t - 0.08)) / 0.30).toFixed(2));
-    });
-
-    // 7) Closing Sinew mark
-    endG.setAttribute('opacity', FX.win(t, C.w.brand_end, D + 0.1, 0.45, 0.0).toFixed(2));
+    // 6) closing cues, then brand
+    cueG.setAttribute('opacity', FX.win(t, C.s6[0] - 0.05, w.vote - 0.1, 0.2, 0.35).toFixed(2));
+    cueRows.forEach(function (cr) { cr.g.setAttribute('opacity', smooth((t - (cr.t - 0.08)) / 0.3).toFixed(2)); });
+    endG.setAttribute('opacity', FX.win(t, END_BRAND, D + 0.1, 0.45, 0.0).toFixed(2));
   });
 
-  // ------------------------------------------------------------------ Sharp-Thin Bare Captions (chained .schedule(tl)!)
   Studio.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl);
 });
 </script>

@@ -821,15 +821,30 @@ class BuildBookkeepingTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_loudnorm_mix_is_resampled_to_48k(self):
-        pdir = copy_project(CHAI, self.tmpdir)
-        project = json.loads((pdir / "project.json").read_text(encoding="utf-8"))
-        project["audio"].update(narration=True, loudness_target_lufs=-16)
-        (pdir / "project.json").write_text(json.dumps(project), encoding="utf-8")
+    def test_loudness_target_uses_one_constant_gain_not_dynamic_loudnorm(self):
+        pdir = studio.find_project("face-pull")  # narration + music + sfx, loudness_target_lufs -16; build_plan only reads
         plan = studio.build_plan(pdir, None, ["portrait"])
+        stages = [s["stage"] for s in plan]
+        self.assertLess(stages.index("mux:portrait"), stages.index("level:portrait"))
         mux = next(s for s in plan if s["stage"] == "mux:portrait")
         graph = mux["cmd"][mux["cmd"].index("-filter_complex") + 1]
-        self.assertRegex(graph, r"loudnorm=[^\[]*,aresample=48000\[aout\]")
+        self.assertNotIn("loudnorm", graph)
+        self.assertIn("normalize=0", graph)
+        self.assertIn("aformat=sample_rates=48000:channel_layouts=stereo", graph)
+        self.assertTrue(mux["cmd"][-1].endswith("mix.wav"))
+        level = next(s for s in plan if s["stage"] == "level:portrait")
+        self.assertEqual(level["cmd"][level["cmd"].index("--target") + 1], "-16")
+        cmd = studio.level_mux_cmd("v.mp4", "mix.wav", -3.25, "final.mp4")
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertTrue(graph.startswith("[1:a]volume=-3.25dB,alimiter="))
+        self.assertIn("level=disabled", graph)
+        self.assertNotIn("loudnorm", graph)
+
+    def test_integrated_loudness_is_read_from_the_ebur128_summary(self):
+        log = ("[Parsed_ebur128_0] t: 1.0 M: -30.0 S: -30.0 I: -29.0 LUFS\n"
+               "[Parsed_ebur128_0 @ 0x0] Summary:\n\n  Integrated loudness:\n    I:         -19.4 LUFS\n")
+        self.assertEqual(studio.integrated_lufs(log), -19.4)
+        self.assertIsNone(studio.integrated_lufs("no summary here"))
 
     def _first_render(self, pdir):
         project = json.loads((pdir / "project.json").read_text(encoding="utf-8"))

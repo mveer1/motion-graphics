@@ -166,7 +166,7 @@ if [[ -f "$AUDIO_FULL" ]] && [[ -n "$SFX_TRACK" ]] && [[ -n "$BGM_TRACK" ]]; the
     -i "$AUDIO_FULL" \
     -i "$SFX_TRACK" \
     -i "$BGM_TRACK" \
-    -filter_complex "[1:a]volume=1.0[a_voice];[2:a]volume=0.85[a_sfx];[3:a]volume=0.25[a_bgm];[a_voice][a_sfx][a_bgm]amix=inputs=3:duration=first:dropout_transition=2[aout]" \
+    -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[a_voice];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[a_sfx];[3:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.25[a_bgm];[a_voice][a_sfx][a_bgm]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,volume=0.333333[aout]" \
     -map 0:v -map "[aout]" \
     -c:v copy \
     -c:a aac -b:a 192k \
@@ -179,7 +179,7 @@ elif [[ -f "$AUDIO_FULL" ]] && [[ -n "$SFX_TRACK" ]]; then
     -i "$PROJECT_DIR/renders/visuals.mp4" \
     -i "$AUDIO_FULL" \
     -i "$SFX_TRACK" \
-    -filter_complex "[1:a]volume=1.0[a_voice];[2:a]volume=0.85[a_sfx];[a_voice][a_sfx]amix=inputs=2:duration=first:dropout_transition=2[aout]" \
+    -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[a_voice];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[a_sfx];[a_voice][a_sfx]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,volume=0.500000[aout]" \
     -map 0:v -map "[aout]" \
     -c:v copy \
     -c:a aac -b:a 192k \
@@ -192,7 +192,7 @@ elif [[ -f "$AUDIO_FULL" ]] && [[ -n "$BGM_TRACK" ]]; then
     -i "$PROJECT_DIR/renders/visuals.mp4" \
     -i "$AUDIO_FULL" \
     -i "$BGM_TRACK" \
-    -filter_complex "[1:a]volume=1.0[a_voice];[2:a]volume=0.25[a_bgm];[a_voice][a_bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]" \
+    -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[a_voice];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.25[a_bgm];[a_voice][a_bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,volume=0.500000[aout]" \
     -map 0:v -map "[aout]" \
     -c:v copy \
     -c:a aac -b:a 192k \

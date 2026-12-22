@@ -3,7 +3,8 @@
 > **From:** 8 GB Apple Silicon M2 sessions (`2026-12-21`) — **Phase 1, Phase 2, 3D rig engineering (`Studio.version = 1.20.0`), `exercises.json` completion (44 records), `studio.py upgrade --all` (79/79), and provisional Phase 3 composition/SFX templates (35/35) complete!**  
 > **To:** 16 GB Apple Silicon M2 session — **VoiceStudio `voxcpm2` narration, Whisper `small.en` `words.json`, `studio.py captions`, snap `src/cues.js` & `audio/generate_bed_and_sfx.py`, visual `rig3d-stills.py` + `frame-review.py` contact sheets, final `studio.py build` renders, `media-critic`, `fitness-qa`, and human `G1`/`G3` sign-off.**  
 > **Gold Standard:** `projects/fitness/series-gym-exercises/romanian-deadlift/` (portrait `720×1280 @ 30 fps`, `38.6 s`, off-white `#F6F3EC`, sharp unboxed typography, `sharp-thin` bare captions with `#C2381F` highlight, `upbeat-loop` CC0 BGM 24–28 LU below speech, VoiceStudio `voxcpm2` `demo0001` `podcast`).  
-> **Canonical rules:** `projects/fitness/series-gym-exercises/SERIES-INSTRUCTIONS.md` · `projects/fitness/series-gym-exercises/RESEARCH-SUMMARY.md` · `docs/motion-graphics-principles.md` · `docs/motion-graphics-technical-reference.md` · `.claude/skills/studio-orchestrator/SKILL.md` · `.claude/skills/fitness/SKILL.md`.
+> **Canonical rules:** `projects/fitness/series-gym-exercises/SERIES-INSTRUCTIONS.md` · `projects/fitness/series-gym-exercises/RESEARCH-SUMMARY.md` · `docs/motion-graphics-principles.md` · `docs/motion-graphics-technical-reference.md` · `.claude/skills/studio-orchestrator/SKILL.md` · `.claude/skills/fitness/SKILL.md`.  
+> **2026-12-22 update:** runtime is now `1.20.1` in every project (`studio.py upgrade --all`); in all 36 templates the floor datum moved to the neutral `RULE` grey and the `s5` mistake path to dashed slate `#4A4E60` (crimson is accent/highlight only, `MGL-012`); `studio.py build` now levels the mix with one measured constant gain instead of a dynamic `loudnorm` (`MGL-011`). The one-off `temp-prompt-21-12-2026.md` was removed (its work is summarised below).
 
 ---
 
@@ -33,7 +34,7 @@
 Every one of the 35 newly initiated projects now has:
 - `fitness.json` updated with verified `rig3d`, `"rig3d_status": "ready"`, dedicated `exercise_id` (`bulgarian-split-squat`, `walking-lunge`), and `fault_rig3d` where a paired fault rig exists.
 - `src/cues.js` — tagged `PROVISIONAL`, populated from `storyboard.json` (`duration`, `s1..s6`, symbolic `w.*` cue anchors).
-- `src/index.html` — `#F6F3EC` off-white sharp minimal `sinew-lab`, portrait `720×1280 @ 30 fps`, exact `#studio-format` + synced `_studio/` scripts, radial hairline grid + `#C2381F` floor datum, single continuous 3D Tibi (`gender: 'm'`, frame 0 mid-rep via `at: -1.15`), unique `opening_camera` (7 types) + unique `opening_motion_graphic` (8 vector modes), unboxed `Outfit 300` title wipe (`opacity: 0.9` on frame 0), zero boxes/outlines/pills/slide notations (`MGL-012`), valid rig bone anchors (`'hips'`, never `'pelvis'`), `>= 0.55 s` muscle effort ramps, `s5` dashed `#C2381F` -> solid `#0F766E` overlay, `s6` wide pullback with **continuous linear slow orbit (`'none'`)**, unboxed `Sinew •` + `"General education, not medical advice."`, `Studio.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl)` honoring `caption_lane` (`upper` shifts `s3/s5/s6` text clear down to `y = 264`).
+- `src/index.html` — `#F6F3EC` off-white sharp minimal `sinew-lab`, portrait `720×1280 @ 30 fps`, exact `#studio-format` + synced `_studio/` scripts, radial hairline grid + neutral rule-grey floor datum, single continuous 3D Tibi (`gender: 'm'`, frame 0 mid-rep via `at: -1.15`), unique `opening_camera` (7 types) + unique `opening_motion_graphic` (8 vector modes), unboxed `Outfit 300` title wipe (`opacity: 0.9` on frame 0), zero boxes/outlines/pills/slide notations (`MGL-012`), valid rig bone anchors (`'hips'`, never `'pelvis'`), `>= 0.55 s` muscle effort ramps, `s5` dashed slate `#4A4E60` ghost (mistake) -> solid `#0F766E` (fix) overlay, `s6` wide pullback with **continuous linear slow orbit (`'none'`)**, unboxed `Sinew •` + `"General education, not medical advice."`, `Studio.comp.captions(root, window.STUDIO_CAPTIONS || []).schedule(tl)` honoring `caption_lane` (`upper` shifts `s3/s5/s6` text clear down to `y = 264`).
 - `audio/generate_bed_and_sfx.py` — template matching `romanian-deadlift` (`ROOT = HERE.parents[4]`, `mood='playful'`, `bgm_track='upbeat-loop'`, `bed_under_voice_db=22.0`, `sfx_peak=0.16`, `fade_out=1.6`, zero whooshes, symbolic event timestamps ready to snap to Whisper `audio/words.json`).
 
 ### Verified Scoreboard (`2026-12-21`, 8 GB Host)
@@ -70,12 +71,12 @@ Every one of the 35 newly initiated projects now has:
 1. **Pre-flight & owner confirmations (one-time):**
    - Run `python3.12 scripts/studio.py doctor` and confirm VoiceStudio (`voicestudio voices list`, `GET http://127.0.0.1:3900/health` ok, `voxcpm2` loaded).
    - Human listen check on `assets/audio/bgm/playful/upbeat-loop.wav` (CC0 1.0, `57.64 s`, confirm zero vocals/tags).
-   - Confirm HITL-2 hook picks inside each `qa/story-review.json` (`hook.directions`, `recommended_index` pre-marked `"chosen": true`). Flip `"verdict": "complete"` only after owner confirmation (`MGL-010`).
+   - Confirm HITL-2 hook picks and HITL-3 summary approval inside each `qa/story-review.json` (`hook.directions`; the recommended option is pre-marked `"chosen": true` as a suggestion only). Flip `"verdict": "complete"` only after owner confirmation (`MGL-010`).
+   - Vary per-scene `speed` in `src/narration.json` before synthesis (`MGL-003`): drafts sit at `1.05–1.07` throughout; slow the first execution cue and the mistake-vs-fix scene.
    - Run full regression checks once if desired: `python3.12 scripts/session-guard.py run render -- node scripts/rig3d-check.js`, `--gender f`, `node scripts/anatomy3d-check.js`, `python3.12 tests/test-rig3d.py`.
    - Visually inspect **newly ported/adapted/built 3D rigs** via `python3.12 scripts/fitness.py rig3d stills <rig_id>` (especially `incline-dumbbell-press`, `dumbbell-chest-fly`, `rear-delt-fly`, `barbell-ez-bar-curl`, `incline-dumbbell-curl`, `overhead-triceps-extension`, `skull-crusher`, `chest-dip`, `cable-triceps-pushdown`, `bulgarian-split-squat`, `walking-lunge`, `barbell-bent-over-row`, `face-pull`, `goblet-squat`, `hanging-leg-raise`, `dead-bug`, and `barbell-bench-press` lockout)! Check grips, cables, bench/pad clearances, and framing before batch rendering.
    - Note: `src/index.html` currently uses one continuous `T3.scene` Tibi for all 35 templates; optionally swap in `fault_rig3d` poses on `s5` where listed in `fitness.json` (e.g., `push-up-sag`, `pull-up-short`, `lat-pulldown-swing`, `barbell-bent-over-row-bob`, `seated-cable-row-rock`, `one-arm-row-twist`, `overhead-press-arch`, `squat-blocked`, `leg-press-deep`, `bulgarian-split-squat-valgus`, `leg-extension-misaligned`, `deadlift-rounded`, `leg-curl-short`).
    - Note: `barbell-hip-thrust` — verify exact CI typography against 2026 correction notice `PMID:43017308` if ever adding numeric CIs on screen.
-   - Confirm with owner whether to delete `projects/fitness/series-gym-exercises/temp-prompt-21-12-2026.md`.
 2. **Per-video Phase 3–4 loop (sequential under `heavy_lock`):**
    - `python3.12 scripts/build-audio.py <slug> --provider voicestudio --model voxcpm2 --profile-id demo0001 --effect-preset podcast --no-fallback` (verify `"fallback_used": false`).
    - Whisper `small.en` -> `audio/words.json` (verify spelling against `src/narration.json`, `MGT-003`).
@@ -83,7 +84,7 @@ Every one of the 35 newly initiated projects now has:
    - Update `storyboard.json` scene times, `project.json` `duration_sec`, `src/index.html` `data-duration`, `src/cues.js` exact `w.*` word timings, and `audio/generate_bed_and_sfx.py` exact word-snapped events (**never** run `beatmap.py storyboard --force` per `MGT-005`).
    - Run `python3.12 audio/generate_bed_and_sfx.py` (`upbeat-loop` -> `24–28 LU` below speech post-mux, `MGL-011`).
    - `python3.12 scripts/studio.py formats <slug>` + `python3.12 scripts/studio.py validate <slug>` + `python3.12 scripts/frame-review.py <slug> --fonts google` — inspect **every** contact sheet by eye (`MGL-007`)!
-   - `python3.12 scripts/studio.py build <slug>` (`< /dev/null`, 48 kHz stereo `amix normalize=0`, pure constant linear gain, `alimiter=limit=-1.6dB:level=disabled`, poster + cover export).
+   - `python3.12 scripts/studio.py build <slug>` (`< /dev/null`; mux = 48 kHz stereo `amix normalize=0`, then one measured constant gain to `-16 LUFS` with a peak-only `alimiter`, via the `level:<format>` step; poster + cover export).
    - `python3.12 scripts/fitness-qa.py <final.mp4> --expect-audio` + `python3.12 scripts/fitness-gates.py <slug>` + `media-critic` + `series.json` status update (`"shipped"`) + `python3.12 scripts/build-catalogue.py`.
    - **Mandatory Human Gate (`MGL-010`):** live human audio listen + named human `qa/fitness-signoff.json` (`G1` & `G3`) before publishing.
    - *(Note: the 10 pre-existing films archived into `renders/history/` during `upgrade --all` — including `series-gym-101` and `romanian-deadlift` — only need re-rendering when updating published deliverables.)*
@@ -112,6 +113,6 @@ Already done & verified on 8 GB host (Studio.version 1.20.0):
 
 Your job:
 1. Run studio.py doctor + confirm VoiceStudio (voxcpm2, demo0001, podcast, --no-fallback) + run rig3d-stills visual checks on the 17 new/ported/fixed 3D rigs before batch rendering.
-2. Ask me to confirm upbeat-loop human listen check, HITL-2 hooks, and batch order (also whether to delete temp-prompt-21-12-2026.md).
+2. Ask me to confirm upbeat-loop human listen check, HITL-2 hooks + HITL-3 summaries, and batch order.
 3. Execute HANDOFF-16GB.md §3 step 2 sequentially under heavy_lock (voxcpm2 -> Whisper words.json -> sharp-thin captions -> snap cues.js & generate_bed_and_sfx.py -> frame-review contact sheets -> studio.py build -> fitness-qa/gates + media-critic -> human G1/G3 sign-off).
 ```

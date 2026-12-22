@@ -14,7 +14,7 @@ Selects and prepares a **100% instrumental**, length-matched, mix-ready backgrou
 1. **Zero Words / Zero Vocals (Hard Gate):** Never place music containing lyrics, singing, spoken-word samples, vocal chops, ad-libs, or producer tags under narration. Any candidate with detected speech or vocals must be rejected—or have only its verified instrumental segments cut and merged.
 2. **Exact Length Match:** `audio/bgm.wav` must match the measured video/timeline duration (`target_dur`, derived from `storyboard.json`, `audio/words.json`, or `ffprobe` on `renders/visuals.mp4`), with clean fade-in (`0.5–1.5 s`) and fade-out (`1.5–3.0 s`).
 3. **Standard Output Format:** Always write `projects/<slug>/audio/bgm.wav` as **48 kHz (or 44.1 kHz) stereo 16-bit PCM WAV (`pcm_s16le`)**. Both `studio.py build` and legacy `build-project.sh` / `render.sh` prioritize `audio/bgm.wav` over `.mp3` and do not auto-detect `.m4a`.
-4. **Dim Bed Loudness:** Target **`-22` to `-28 dBFS` integrated loudness** (~15–20 dB below voice) so the bed eliminates dead air and sustains momentum without masking narration or foley. (Check whether the target muxer applies additional attenuation—e.g., `build-project.sh` / `render.sh` applies `volume=0.25` in `amix`—and adjust gain staging accordingly.)
+4. **Dim Bed Loudness (`MGL-011`):** In the final mix the bed sits **`24–28 LU` below the narration** (about `-40` to `-44 LUFS` in a `-16 LUFS` master). Level `bgm.wav` relative to the *measured* narration loudness, not to a fixed dBFS value, and account for the muxer's gain: `studio.py build` applies `volume=0.6` (`-4.4 dB`), so level the bed `22 dB` under the voice pre-mux (`bed_under_voice_db=22.0`, the `sinew_sound.py` default); legacy `build-project.sh` / `render.sh` apply `volume=0.25` (`-12 dB`), so level it about `14 dB` under the voice there.
 
 ---
 
@@ -133,11 +133,11 @@ For longer videos (`mid` or `long` form) where 3+ loops are needed, chain `acros
    ```bash
    .venv/bin/earshot measure "projects/<slug>/audio/bgm.wav"
    ```
-2. **Normalize to target bed level (`-24 dBFS` integrated, `-12 dBTP` max true peak)** if the muxer does not already attenuate BGM, or keep at `-14` to `-16 LUFS` if the muxer applies `volume=0.25` (`-12 dB`):
+2. **Level the bed against the narration (Rule 4):** measure `audio/narration-full.wav` integrated loudness (`V`), then normalize the bed to `V - 22` LUFS for `studio.py build` (or `V - 14` LUFS for legacy `build-project.sh` / `render.sh`), true peak `-12 dBTP` max. Sinew films get this from `sinew_sound.py` (`bed_under_voice_db=22.0`). Manual example with `V = -20`:
    ```bash
    ffmpeg -y -hide_banner -loglevel warning \
      -i "projects/<slug>/audio/bgm.wav" \
-     -af "loudnorm=I=-24:TP=-12:LRA=7" \
+     -af "loudnorm=I=-42:TP=-12:LRA=7" \
      -ar 48000 -ac 2 -c:a pcm_s16le \
      "projects/<slug>/audio/bgm.norm.wav" && \
    mv "projects/<slug>/audio/bgm.norm.wav" "projects/<slug>/audio/bgm.wav"
@@ -145,4 +145,4 @@ For longer videos (`mid` or `long` form) where 3+ loops are needed, chain `acros
 3. **Final Verification:**
    - Confirm exact duration matches `target_dur` via `ffprobe`.
    - Confirm zero clipping and target loudness via `.venv/bin/earshot measure`.
-   - After final muxing, run `scripts/run-qa-gates.sh` to verify all 5 QA gates pass.
+   - After final muxing, run `scripts/run-qa-gates.sh` to verify all 5 QA gates pass, and confirm the bed sits `24–28 LU` below speech in the actual mix (`MGT-006`).

@@ -1,10 +1,10 @@
 {
   "rulebook_version": "1.7.0",
-  "at": "2026-12-21T19:00:00+05:30",
-  "iteration": 1,
+  "at": "2026-12-22T19:30:00+05:30",
+  "iteration": 2,
   "verdict": "in-progress",
-  "verdict_note": "Pre-production initiated on 8 GB host. Pending HITL-2 human hook selection & HITL-3 pre-implementation sign-off on the 16 GB host before VoiceStudio synthesis and Phase 3 rendering (MGL-001, MGL-009).",
-  "core_message": "Lower the sled deeply while keeping your hips glued flat to the pad, and stop the instant your tailbone starts curling up.",
+  "verdict_note": "Rewritten 2026-12-22 on the Windows authoring host (projects/windows-plan.md, CRAFT-PLAYBOOK.md). Awaiting owner hook pick (HITL-2) and project approval (HITL-3). Timings in src/cues.js are PROVISIONAL estimates.",
+  "core_message": "No need to sink the leg press all the way down: stop while your hips stay on the pad.",
   "arc": "reel-loop",
   "personality": {
     "id": "sinew-coach",
@@ -14,44 +14,46 @@
   "scope": {
     "type": "short",
     "mechanisms": [
-      "Leg Press primary load-path & alignment mechanics"
+      "Where the leg press rep should stop (hips stay on the pad)"
     ],
     "new_terms": [
-      "Leg Press",
-      "Deep bend"
+      "stop line"
     ],
     "within_budget": true,
-    "cut_or_split": []
+    "cut_or_split": [
+      "Foot-position emphasis (mixed evidence) cut",
+      "Knee forces cut"
+    ]
   },
   "goal": {
     "aim": "saves",
     "platform": "instagram-reels",
-    "share_reason": "A gym buddy learning Leg Press sends this to a training partner before their next workout as a quick 40-second form check.",
-    "trigger": "practical value",
-    "emotion": "clarity"
+    "share_reason": "Sent to a training partner who buries every leg press rep.",
+    "trigger": "myth correction with a simple check",
+    "emotion": "relief"
   },
   "hook": {
     "recommended_index": 0,
-    "chosen": "How do you know you've lowered the leg press sled too far?",
-    "formula": "impossible-question",
-    "card": "WATCH YOUR HIPS",
+    "chosen": "No need to sink the leg press all the way down.",
+    "formula": "myth-flip",
+    "card": "Stop earlier",
     "gates": {
       "truth": "pass",
       "pull": "pass",
       "clear": "pass"
     },
-    "chosen_why": "Showcases the built-in `leg-press-deep` fault rig directly with a clear visual stop cue.",
+    "chosen_why": "Suggestion only (owner picks): the strongest true surprise, answered by ~12 s, and the picture on frame 0 shows exactly what the line names.",
     "directions": [
       {
-        "mechanism": "provocative-question",
-        "formula": "impossible-question",
-        "line": "How do you know you've lowered the leg press sled too far?",
-        "card": "WATCH YOUR HIPS",
-        "visual_event": "Paired leg-press-deep rig peels tailbone up off seat pad with crimson warning gap before snapping flat.",
-        "sound": "low thud on hip peel",
-        "curiosity_gap": "Direct practical question every lifter needs answered.",
-        "promise": "Uses exact paired fault rig to define individual safe depth.",
-        "personality_moment": "Crisp side-view precision.",
+        "mechanism": "counterintuitive-claim",
+        "formula": "myth-flip",
+        "line": "No need to sink the leg press all the way down.",
+        "card": "Stop earlier",
+        "visual_event": "Frame 0 sled sinking toward the viewer; knees reach the chest on 'all the way'.",
+        "sound": "soft low tick at the bottom",
+        "curiosity_gap": "Most lifters think deeper is always better.",
+        "promise": "Answered by ~12 s with one 8-week study (about the same growth).",
+        "personality_moment": "Calm coach busting a gym myth.",
         "gates": {
           "truth": "pass",
           "pull": "pass",
@@ -61,165 +63,144 @@
         "status": "recommended-pending-hitl-2"
       },
       {
-        "mechanism": "surprising-demonstration",
-        "formula": "before-after",
-        "line": "Stop slamming your knees locked straight on leg press — keep control right before lockout.",
-        "card": "SOFT LOCKOUT",
-        "visual_event": "Diagonal sled track ticks cleanly to near-straight stop without knee hyperextension.",
-        "sound": "soft tick on stop",
-        "curiosity_gap": "Instant safety cue without fearmongering.",
-        "promise": "Focuses back on deep controlled descent with glued hips.",
-        "personality_moment": "Clear visual line.",
+        "mechanism": "relatable-situation",
+        "formula": "the-rule",
+        "line": "Feel the leg press in your lower back? Watch your hips at the bottom.",
+        "card": "Watch your hips",
+        "visual_event": "Side view: the pelvis curls off the pad, slate dashed line along the pad.",
+        "sound": "low thud on the curl",
+        "curiosity_gap": "Names a common feeling and a simple check.",
+        "promise": "Shows the stop line where the hips stay down.",
+        "personality_moment": "Coach pointing at one thing to watch.",
         "gates": {
-          "truth": "pass",
+          "truth": "borderline",
           "pull": "pass",
           "clear": "pass"
         },
         "chosen": false,
-        "status": "option"
+        "status": "option",
+        "note": "Story-writer review 2026-12-22: 13 words (cap 12); implies a cause for the lower-back feeling that c4 does not measure; paid off only at s4-s5 unless s2 is rewritten."
       },
       {
-        "mechanism": "counterintuitive-claim",
-        "formula": "myth-flip",
-        "line": "Does moving your feet super high on the leg press completely transform which muscle grows?",
-        "card": "COMFORT FIRST",
-        "visual_event": "Foot silhouettes shift subtly across the plate while note cites mixed evidence honestly.",
-        "sound": "crisp tick on shift",
-        "curiosity_gap": "Pushes back honestly on social-media hype using Martín-Fuentes 2020.",
-        "promise": "Keeps focus on depth + hip stability.",
-        "personality_moment": "Evidence-first brand voice.",
+        "mechanism": "surprising-demonstration",
+        "formula": "before-after",
+        "line": "See his hips curl off the pad? That rep went too deep.",
+        "card": "Too deep",
+        "visual_event": "Cold open on the fault (side view), then a cut to the same rep stopping at the stop line.",
+        "sound": "low thud, then a soft tick at the stop",
+        "curiosity_gap": "Spot-the-mistake opener.",
+        "promise": "Shows exactly where the rep should end.",
+        "personality_moment": "Wry spot-the-error.",
         "gates": {
           "truth": "pass",
           "pull": "pass",
           "clear": "pass"
         },
         "chosen": false,
-        "status": "option"
+        "status": "option",
+        "note": "Story-writer review 2026-12-22: passes; would need the study beat moved or cut to pay off by ~12 s."
       }
     ],
     "alternatives": [
-      "How do you know you've lowered the leg press sled too far?",
-      "Stop slamming your knees locked straight on leg press — keep control right before lockout.",
-      "Does moving your feet super high on the leg press completely transform which muscle grows?"
+      "No need to sink the leg press all the way down.",
+      "Feel the leg press in your lower back? Watch your hips at the bottom.",
+      "See his hips curl off the pad? That rep went too deep."
     ]
   },
   "pace_map": [
     {
       "scene": "s1",
       "pace": "normal",
-      "speed": 1.07,
+      "speed": 1.05,
       "role": "Hook"
     },
     {
       "scene": "s2",
-      "pace": "normal",
-      "speed": 1.06,
-      "role": "Target & setup"
+      "pace": "slow",
+      "speed": 0.95,
+      "role": "Answer"
     },
     {
       "scene": "s3",
-      "pace": "slow",
+      "pace": "normal",
       "speed": 1.05,
-      "role": "Core mechanics"
+      "role": "Setup"
     },
     {
       "scene": "s4",
-      "pace": "normal",
-      "speed": 1.07,
-      "role": "Finish & control"
+      "pace": "slow",
+      "speed": 0.95,
+      "role": "The rep"
     },
     {
       "scene": "s5",
       "pace": "slow",
-      "speed": 1.05,
-      "role": "Mistake & fix"
+      "speed": 0.95,
+      "role": "Mistake and fix"
     },
     {
       "scene": "s6",
       "pace": "fast",
-      "speed": 1.06,
-      "role": "Takeaway & close"
+      "speed": 1.1,
+      "role": "Close"
     }
   ],
   "named_things": [
     {
-      "thing": "Front of your thighs and glutes",
-      "named_in": "s2 narration + bare pins",
-      "explained_by": "coral skin highlight + plain-word pins pointing straight to body area"
+      "thing": "Front of your thighs",
+      "named_in": "s3 narration + pin",
+      "explained_by": "front of both thighs ramp to full on the word; pin in open paper"
     },
     {
-      "thing": "Hairline tempo bar / rep tick",
-      "named_in": "s1 & s3 visual",
-      "explained_by": "hairline overlay anchored live to 3D rig (marked illustrative where angle/degree appears)"
+      "thing": "Glutes",
+      "named_in": "s3 narration + pin",
+      "explained_by": "pin to the glutes on the word"
     },
     {
-      "thing": "Hips peeling off pad",
-      "named_in": "s5 narration + crimson label",
-      "explained_by": "visual error pose contrasted immediately against solid emerald fix pose"
+      "thing": "One eight-week study",
+      "named_in": "s2 narration",
+      "explained_by": "two hairlines (stopped at a right angle / went all the way down) growing to equal length; 'About the same.'"
+    },
+    {
+      "thing": "Stop line",
+      "named_in": "s5 narration + track label",
+      "explained_by": "emerald tick on the depth track where the hips would start to curl"
     }
   ],
   "ending": {
-    "takeaway": "Hips glued down, deep smooth bend, no hard knee snap.",
-    "callback": "Resolves opening hook question with crisp 3-cue recap (Hips glued, Deep bend, Soft lockout)",
-    "audio_visual_landing": "Continuous slow linear pullback orbit + upbeat-loop fades smoothly over last 1.6 s + soft spark chime on Sinew mark",
-    "credits_and_disclosure": "Unboxed 'General education, not medical advice.' + AI synthetic narration disclosure in platform caption",
-    "end_card": "Unboxed Sinew + crimson dot mark + 'See what your body is doing.'"
+    "takeaway": "Hips down. Knees track your toes. Push through your whole foot.",
+    "callback": "'You don't need the last few inches' answers the opening 'No need to sink the leg press all the way down'; the dashed last inches fade off the depth track.",
+    "audio_visual_landing": "Continuous linear orbit back toward the opening view; spark on the Sinew mark; bed fades with the last frame.",
+    "credits_and_disclosure": "'General education, not medical advice.' on screen; synthetic narration disclosed in the post caption.",
+    "end_card": "Sinew + crimson dot + 'See what your body is doing.'"
   },
   "packaging": {
-    "title": "Leg Press: Fix This Common Mistake",
+    "title": "Leg Press: You Don't Need to Go All the Way Down",
     "cover": {
       "scene": "s5",
-      "at_sec": 34.64,
-      "text": "WATCH YOUR HIPS"
+      "at_sec": 30.69,
+      "text": "Stop earlier"
     },
-    "search_phrase": "leg press form",
-    "caption_first_line": "Leg Press form check: Hips glued down, deep smooth bend, no hard knee snap.",
+    "search_phrase": "leg press depth",
+    "caption_first_line": "You don't need to bury your knees on the leg press. Stop where your hips stay down.",
     "chapters": [],
     "disclosure": [
-      "Synthetic narration (VoiceStudio VoxCPM2)",
+      "Synthetic narration",
       "General education, not medical advice"
     ],
     "next_film": "bulgarian-split-squat"
   },
-  "checklist": {
-    "1": "pass",
-    "2": "pass",
-    "3": "pass",
-    "4": "pass",
-    "5": "pass",
-    "6": "pass",
-    "7": "pass",
-    "8": "pass",
-    "9": "pass",
-    "10": "pass",
-    "11": "pass",
-    "13": "pass",
-    "14": "pass",
-    "15": "pass",
-    "16": "pass",
-    "17": "pass",
-    "18": "pass",
-    "19": "pass",
-    "20": "pass",
-    "21": "pass",
-    "23": "pass",
-    "24": "pass",
-    "26": "pass",
-    "27": "pass",
-    "28": "pass",
-    "29": "pass",
-    "30": "pass",
-    "32": "pass",
-    "33": "pending-hitl-2",
-    "34": "pass",
-    "35": "pass",
-    "36": "pending-hitl-3"
-  },
+  "checklist": {},
   "waivers": [
     {
       "rule": "31",
       "scene": "all",
-      "reason": "3D Tibi scene films use FX.* / T3.* kit choreography directly (gold-standard romanian-deadlift pattern), not DOM explanation-device cards."
+      "reason": "3D Tibi film: explanation is carried by FX/T3 overlays on the moving body (gold-standard pattern), not DOM explanation-device cards."
+    },
+    {
+      "rule": "direction-character-share",
+      "scene": "all",
+      "reason": "Single-exercise demo: the moving body IS the explanation in every scene (series format, SERIES-INSTRUCTIONS.md section 2-4)."
     }
   ],
   "research_requests": [],
@@ -232,10 +213,8 @@
       "profile_id": "demo0001",
       "effect_preset": "podcast",
       "allow_fallback": false,
-      "respell": [
-        "E-Z bar",
-        "R-D-L"
-      ]
+      "respell": [],
+      "note": "No respellings needed in this script. Voice/model chosen on the Mac."
     },
     "creative_director": {
       "anchor_beat": "b3",
@@ -243,27 +222,48 @@
       "gold_standard": "projects/fitness/series-gym-exercises/romanian-deadlift/"
     },
     "render_host_16gb": {
-      "rig3d_status": "ready",
-      "rig3d": "leg-press",
-      "rig_note": "READY: exercises3d.js has both 'leg-press' and paired fault rig 'leg-press-deep'! Note V2 camera tip: az=88..102.",
-      "opening_camera": "Top-down dive tilt -> 3/4",
-      "opening_motion_graphic": "Hairline tempo bar / rep tick",
+      "rig3d": "leg-press-deep (used as one figure; correct reps stop before the pelvis rolls)",
+      "opening_camera": "High dive -> over-the-head rear view",
+      "opening_motion_graphic": "Hairline depth track / rep tick along the sled path",
       "caption_lane_body": "lower",
       "next_steps": [
-        "Confirm hook direction (HITL-2) and sign off story-review.json -> 'complete'",
-        "Run build-audio.py via VoiceStudio voxcpm2 (demo0001, podcast, --no-fallback)",
-        "Run whisper word timing + studio.py captions <slug> --timing words (preset: sharp-thin)",
-        "Run beatmap.py storyboard <slug> carefully (preserve why/beats/caption_lane — MGT-005!) or update timestamps to measured audio",
-        "Build src/index.html modeled on romanian-deadlift (rig ready in exercises3d.js!)",
-        "Generate audio/bgm.wav (upbeat-loop, bed_under_voice_db=22.0) + subtle micro-SFX",
-        "Run rig3d-check, studio.py validate, frame-review.py (inspect contact sheet by eye), studio.py build <slug>, fitness-qa.py, fitness-gates.py",
-        "Complete human audio listen + qa/fitness-signoff.json G1/G3 (MGL-010)"
+        "Owner picks the hook (HITL-2) and approves the project (HITL-3)",
+        "build-audio.py (voice/model chosen on the Mac)",
+        "Whisper words.json -> studio.py captions --timing words",
+        "Snap src/cues.js scene times + w.* anchors and the SFX events to measured words (never beatmap.py storyboard --force)",
+        "Run audio/generate_bed_and_sfx.py",
+        "frame-review.py with real timing, studio.py build, fitness-qa, media-critic",
+        "Owner listen + G1/G3 sign-off"
       ]
     }
   },
-  "signed": {
-    "beatmap.json": "b196955e6947c99232ad93d06f62ba50feb08d6d0d9296f10ff39e5d2e4e263b",
-    "storyboard.json": "3d8afe760196999a40617e37d8a5e74b97969c950580dad0278bf0d6abd63cec",
-    "src/narration.json": "db4cb094ba5c844012e0a75786ab7bc0461561fc19787c80c2c629fc7644c7b0"
+  "signed": {},
+  "story_writer_review": {
+    "at": "2026-12-22",
+    "by": "story-writer subagent (review mode, read-only)",
+    "result": "needs-work (small fixes)",
+    "applied": [
+      "single emphasis ('same')",
+      "'hips and back flat on the pad'",
+      "'Stop before your hips lift'",
+      "fault line in ACE wording",
+      "close cue 'Push through your whole foot' replaces untaught 'No snap at the top'",
+      "s2 simplified to knee arc + statement",
+      "open-side view for the glutes",
+      "foot-plate line on 'Feet mid-platform' and 'whole foot'",
+      "speeds aligned to rulebook bands (slow 0.95, fast 1.10)",
+      "hook cards sentence case",
+      "respell handoff and callback fixed"
+    ],
+    "not_applied": [
+      {
+        "item": "one leg stops, the other goes deep (unilateral picture)",
+        "why": "the bilateral sled cannot show it honestly; both legs move together and the deep rep is drawn in the same ink, not as a fault"
+      },
+      {
+        "item": "hook caption lane 'mid' (SERIES-INSTRUCTIONS 2D) vs 'lower' (gold standard)",
+        "why": "owner decision"
+      }
+    ]
   }
 }

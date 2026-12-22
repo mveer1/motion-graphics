@@ -3,7 +3,7 @@
 > Series path: `projects/fitness/series-gym-advanced/`  
 > Module: `fitness` · Brand: **Sinew** (mascot **Tibi**) · Style system: **`sinew-lab` (`data-series="gym-advanced"` / `data-theme="light-cool"`)**  
 > Scope: Portrait **`30 s – 3 min`** (`short` `20–60 s` or `mid` `60–180 s`) intermediate-to-advanced training mechanics, fatigue management, biomechanics, and evidence-graded debates.  
-> Status: **Restyled & locked (`Studio.version` `1.20.1`, `sharp-teal` preset added).** Four legacy films remain preserved in place (Section 6); `GA-01`–`GA-10` enter 8 GB pre-production next.
+> Status: **Restyled & locked (`Studio.version` `1.20.1`, `sharp-teal` preset).** `GA-01`–`GA-20` pre-production is done on the 8 GB host (see `HANDOFF-16GB.md`); hook selection (`HITL-2`) and everything from narration onward wait for the 16 GB host. Four legacy films remain preserved in place (Section 6).
 
 ---
 
@@ -62,7 +62,7 @@
 - **Captions (`caption_preset: "sharp-teal"` in `specs/caption-presets.json` + `src/studio/studio-base.css`):**
   - `Inter 400`, sentence case, `size_u`: `portrait 6.2` (`44.6 px`), `landscape 4.3`, `square 4.8`.
   - `plate: "none"`, `outline: false`, zero fill/border/text-shadow.
-  - Inactive words `#3E4C5E` (`8.00:1` AAA); **currently spoken word (and numbers) `#00756D` Electric Teal (`5.10:1` AA)** via pure color switch (`enter: "fade"`, `pop: 0`).
+  - Inactive words `#3E4C5E` (`8.00:1` AAA); **currently spoken word (and numbers) `#00756D` Electric Teal (`5.10:1` AA)** via pure color switch (`enter: "fade"`, `pop: 0`). Using the text-safe series accent as the highlight is allowed by `MGL-012` (2026-12-22 wording): it contrasts with the slate base ink and shares no meaning with the Signal Orange warning colour.
   - Word-timed from `audio/words.json` (`studio.py captions <slug> --timing words`), `1–3` words (`short`) / `2–4` words (`mid`), max 2 lines.
   - Lanes: `mid` optional in hook (`0–3 s`), `lower` default in body (`y ≤ 76.6%`), `upper` whenever floor/props/lower charts occupy the bottom third (`caption_lane: "upper"` in `storyboard.json`). At most 2 lanes per film.
 
@@ -78,7 +78,7 @@
 
 ### E. Audio, BGM (`pinecone-ambient`) & Voice
 - **BGM track:** **`pinecone-ambient`** (`assets/audio/bgm/electronic/pinecone-ambient.wav`, `evanjones4`, **CC0 1.0**, `109.97 s`, `48 kHz` stereo, `pcm_s16le`). Cerebral, analytical electronic ambient bed distinct from `menu-playful` (`gym-101`) and `upbeat-loop` (`gym-exercises`). For `120–180 s` films, extend with a seamless `qsin` crossfade.
-- **Loudness & mixing (`MGL-011`):** Post-mux BGM sits **`24–28 LU` below speech** (`bed_under_voice_db=22.0` pre-mux + `volume=0.6` in mux, `48 kHz` stereo, `amix=inputs=N:duration=longest:dropout_transition=2:normalize=0`, pure constant linear gain, `alimiter=limit=-1.6dB:level=disabled`, `fade_out=1.8 s` landing with the final visual beat per `MGL-006`).
+- **Loudness & mixing (`MGL-011`):** Post-mux BGM sits **`24–28 LU` below speech** using the shared defaults (`sinew_sound.py` `bed_under_voice_db=22.0`; `studio.py build` mux in `AGENTS.md` section 7), with `fade_out=1.8 s` landing with the final visual beat (`MGL-006`).
 - **SFX:** Tactile micro-sounds only (`sfx_peak=0.16`, soft ticks/clicks/low thuds snapped to real word/beat timestamps; **zero transition whooshes**).
 - **Voice (`voice-director`):** VoiceStudio `mlx-audio/voxcpm2`, `profile_id="demo0001"`, `effect_preset="podcast"`, `voice_preset="fitness"`, **`allow_fallback: false`** (hard 16 GB Mac requirement; never use retired `am_adam`!). Speed `1.04–1.10` normally, `0.93–0.96` (`slow`) on dense charts/mechanisms, deliberate micro-pauses (`MGL-003`), clean `tts_text` for abbreviations (`R-I-R`, `S-F-R`, `C-N-S`, `P-C-r`, `M-E-V`, `M-R-V`, `R-D-L`, `R-O-M`).
 
@@ -93,7 +93,7 @@
 ## 3. Variable Elements — Camera Choreography & Motion-Graphic Toolkit
 
 ### A. Faster, Longer Multi-Stage Camera Moves (No Static Holds `>= 2 s`)
-Rotate across consecutive videos so **zero adjacent releases** open on the same move:
+Pick the opening move the topic's geometry or data calls for. Repeating a move across releases is fine when it serves the idea (`MGL-005`); treat an identical opening on consecutive releases as a lead to check, not a failure:
 
 | Opening / Transition Move | Kinetic Purpose |
 |---|---|
@@ -106,7 +106,7 @@ Rotate across consecutive videos so **zero adjacent releases** open on the same 
 | **Top-down dive tilt -> 3/4** | Shows bilateral symmetry, bar path, or floor stance geometry |
 | **Continuous linear close orbit (end)** | Ending always uses linear easing (`ease: 'none'`), never `sine.inOut` freeze |
 
-### B. Unboxed Analytical Motion-Graphic Devices (Rotate Across Consecutive Releases)
+### B. Unboxed Analytical Motion-Graphic Devices (Pick by Concept Fit)
 All rendered razor-sharp (`1.5–2.5 px` strokes, `#00756D` / `#0D9488` teal vs `#C2410C` signal orange vs `#3E4C5E` slate on `#F2F5F8`, **ZERO boxes/pills**):
 
 | Device | Best Concept Fit | Execution |
@@ -155,14 +155,16 @@ All rendered razor-sharp (`1.5–2.5 px` strokes, `#00756D` / `#0D9488` teal vs 
 
 ## 5. Production Lifecycle, `HITL` Gates & `8 GB` vs `16 GB` Split
 
-1. **HITL-1 (Series style & backlog scope):** `SERIES-INSTRUCTIONS.md` + `sharp-teal` + `#F2F5F8` / `#00756D` + `30 s – 3 min` ceiling.
-2. **Phase 1 (8 GB safe):** Europe PMC REST API (`resultType=core`, verbatim abstracts) -> `research.json` + `research.md` + `research/dossier.json` (`validate-research.py`, `fitness.py dossier`).
-3. **Phase 2 (8 GB safe):** `project.json`, `brief.json`, `fitness.json`, `beatmap.json`, `storyboard.json`, draft `src/narration.json`, `qa/story-review.json` (`"verdict": "in-progress"` until owner confirms hooks!).
-4. **HITL-2 (Owner hook & scope check):** Confirm chosen hook option (1 of 3 per film) and `mid`/`short` scope before TTS.
+Checkpoint numbers follow `.claude/skills/studio-orchestrator/SKILL.md`.
+
+1. **Series style & backlog scope (done):** `SERIES-INSTRUCTIONS.md` + `sharp-teal` + `#F2F5F8` / `#00756D` + `30 s – 3 min` ceiling.
+2. **Phase 1 (8 GB safe):** Europe PMC REST API (`resultType=core`, verbatim abstracts) -> `research.json` + `research.md` + `research/dossier.json` (`validate-research.py`, `fitness.py dossier`). `HITL-1` (scope) is skipped because the form is fixed per film.
+3. **Phase 2 (8 GB safe):** `project.json`, `brief.json`, `fitness.json`, `beatmap.json`, `storyboard.json`, draft `src/narration.json`, `qa/story-review.json` (`"verdict": "in-progress"` until the owner confirms).
+4. **`HITL-2` (hook) and `HITL-3` (blueprint summary, `MGL-009`):** owner picks 1 of 3 hooks per film and approves the scope/beat summary before TTS.
 5. **Phase 3 prep (8 GB safe):** `node scripts/rig3d-check.js`, `studio.py sync`, provisional `src/cues.js`, `src/index.html`, `audio/generate_bed_and_sfx.py`, full `studio.py validate` / `script` / `direction` sweep.
 6. **Phase 3 audio & alignment (16 GB ONLY):** VoiceStudio `voxcpm2` (`demo0001`, `podcast`, `--no-fallback`) -> Whisper `small.en` `audio/words.json` -> `studio.py captions <slug> --timing words` (`sharp-teal`) -> trim/crossfade `pinecone-ambient` & snap SFX -> `src/cues.js` re-timing.
-7. **HITL-3 / Pre-render gate (16 GB):** `frame-review.py --fonts google` contact-sheet eye inspection (`MGL-007`), `motion-qa.py composition`.
-8. **Phase 4 render & QA (16 GB ONLY):** `studio.py build <slug>` -> `fitness-qa.py` + `fitness-gates.py` + `media-critic` -> **HITL-4** human audio listen (`final_mix_listened`) + **HITL-5** human accuracy sign-off (`qa/fitness-signoff.json`, `G1`/`G3`).
+7. **`HITL-4` (pre-render gate, 16 GB):** `frame-review.py --fonts google` contact-sheet eye inspection (`MGL-007`), `motion-qa.py composition`.
+8. **Phase 4 render & QA (16 GB ONLY):** `studio.py build <slug>` -> `fitness-qa.py` + `fitness-gates.py` + `media-critic` -> **`HITL-5`**: human audio listen (`final_mix_listened`) + human accuracy sign-off (`qa/fitness-signoff.json`, `G1`/`G3`).
 
 ---
 
@@ -183,6 +185,6 @@ Four pre-existing projects live inside `projects/fitness/series-gym-advanced/` a
 
 1. **Human listen + Earshot audit on `pinecone-ambient.wav`** (`assets/audio/bgm/electronic/pinecone-ambient.wav`, `109.97 s`, CC0 1.0): confirm zero vocals/speech tags, non-fatiguing timbre, and clean `qsin` crossfade loop seam for `120–180 s` films on the 16 GB host before publishing Video #1.
 2. **Owner visual sign-off on light gym studio prop density:** confirm cool alabaster-slate `#F2F5F8` / `#E5EBF2` / `#CDD6E2` wall panels + restrained matte rack/bench/cable silhouettes balance depth without crowding Tibi on `720×1280` phones.
-3. **`Studio.version` `1.20.1` + `sharp-teal` preset confirmation:** verified locally via `tests/test-short-form.py` and `workspace-governance.py`; propagate via `studio.py upgrade --all` only after checking all open project worktrees/renders.
+3. **`Studio.version` `1.20.1` + `sharp-teal` preset:** verified via `tests/test-short-form.py` and `workspace-governance.py`; propagated to every project with `studio.py upgrade --all` (2026-12-22).
 4. **Owner selection on 4 legacy films (Section 6):** keep grandfathered vs restyle the 3 `short` films vs split/re-home `upper-body-workout`.
-5. **Re-check `GA-01`–`GA-10` preprints & `HITL-2` hook selections** in `HANDOFF-16GB.md` before running `voxcpm2` synthesis.
+5. **Re-check `GA-01`–`GA-20` preprints & `HITL-2` hook selections** in `HANDOFF-16GB.md` before running `voxcpm2` synthesis.

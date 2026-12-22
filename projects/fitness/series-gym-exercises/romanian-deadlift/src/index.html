@@ -143,7 +143,7 @@ Studio.build(function (tl, f, S) {
   var datumGeo = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(-420, 0.6, 0), new THREE.Vector3(420, 0.6, 0)
   ]);
-  var datumLine = new THREE.Line(datumGeo, new THREE.LineBasicMaterial({ color: 0xC2381F, transparent: true, opacity: 0.35 }));
+  var datumLine = new THREE.Line(datumGeo, new THREE.LineBasicMaterial({ color: RULE, transparent: true, opacity: 1 }));
   stage.world.add(datumLine);
 
   // Soft ground shadow tied cleanly to figure
@@ -475,7 +475,7 @@ Studio.build(function (tl, f, S) {
       var pS0 = stage.project(fig.world('hips'));
       var pS1 = stage.project(fig.world('chest'));
       var isFix = t >= 26.85;
-      var colSp = isFix ? OK : ACCENT;
+      var colSp = isFix ? OK : INK2;
       var vx = pS1.x - pS0.x, vy = pS1.y - pS0.y, len = Math.hypot(vx, vy) || 1;
       var nx = -vy / len, ny = vx / len;
       if (ny > 0) { nx = -nx; ny = -ny; }

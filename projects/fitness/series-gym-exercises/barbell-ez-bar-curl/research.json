@@ -7,140 +7,116 @@
     "target_duration_sec": {
       "min": 30,
       "max": 50,
-      "target": 47.1
+      "target": 41.9
     },
     "canonical_sources": [
       {
         "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl",
-        "authors": "Marcolin G, Panizzolo FA, Petrone N, Moro T, Grigoletto D, Piccolo D, Paoli A",
+        "authors": "Marcolin G, Panizzolo FA, Petrone N, et al.",
         "year": 2018,
         "source_type": "academic_paper",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/"
+        "url": "https://europepmc.org/article/MED/30013836"
       },
       {
-        "title": "Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy",
-        "authors": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E",
-        "year": 2023,
-        "source_type": "academic_paper",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
-      },
-      {
-        "title": "Effect of repetition duration during resistance training on muscle hypertrophy: a systematic review and meta-analysis",
-        "authors": "Schoenfeld BJ, Ogborn DI, Krieger JW",
-        "year": 2015,
-        "source_type": "academic_paper",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/25601394/"
+        "title": "Bicep Curl (ACE Exercise Library 70)",
+        "authors": "American Council on Exercise",
+        "year": 2026,
+        "source_type": "official_doc",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/70/bicep-curl/"
       }
     ]
   },
   "pedagogy": {
-    "problem_statement": "Lifters force painful straight-bar wrist angles thinking it builds dramatically bigger arms, or swing their torso to bounce heavy bars.",
-    "core_thesis": "Straight bars and E-Z bars train the front of your upper arm almost identically — pick the bar that keeps your wrists happy, lock your elbows at your sides, and control every lowering rep.",
-    "mental_model": "Same engine, friendlier steering wheel: the slight bend matches natural wrist angle with virtually identical arm work.",
-    "key_takeaway": "Pick the comfortable bar, elbows quiet, slow lower.",
+    "problem_statement": "Lifters argue about straight bar vs E-Z bar, then swing whichever bar they pick with their hips.",
+    "core_thesis": "For your biceps it's basically a tie (small difference in measured muscle signal), so pick the bar your wrists like; then keep your elbows pinned and your body still.",
+    "mental_model": "Your elbows are hinges pinned to your sides; only the forearms move.",
+    "key_takeaway": "Any bar. Elbows pinned. Body still.",
     "verified_claims": [
-      "In 12 adults at 65% 1RM, EZ-bar and straight barbell curls produced very similar biceps and brachioradialis EMG — with EZ slightly higher than dumbbells across the full rep and lowering phase.",
-      "Supinated wrist angle favors biceps excitation compared with neutral or pronated grips.",
-      "Controlled rep tempo (2-8 s) builds muscle consistently across loads taken near effort."
+      "Straight vs E-Z bar: small difference in biceps EMG; choice is a matter of comfort (Marcolin 2018, n=12, acute).",
+      "Professional guidance: elbows by the body, lower slowly, keep the chest still (ACE)."
     ],
     "anti_patterns": [
-      "Forcing straight-bar wrist pain for myth gains",
-      "Cocking hips forward and leaning back aggressively",
-      "Dropping elbows straight down rapidly"
+      "Hips swinging the bar up (torso-swing)",
+      "Elbows drifting forward",
+      "Cutting the lowering short"
     ]
   },
   "ground_truth": {
     "entities": [
       {
-        "id": "target_muscles",
-        "symbol_latex": "M_{\\text{target}}",
-        "name": "Front of your upper arms and forearms",
-        "type_or_domain": "primary musculoskeletal group",
-        "role": "Main force generators emphasized cleanly across the controlled range of motion"
+        "id": "front_upper_arm",
+        "symbol_latex": "\\text{biceps}",
+        "name": "Front of the upper arm",
+        "type_or_domain": "primary muscle group",
+        "role": "Elbow flexors doing the curl"
       },
       {
-        "id": "load_line",
-        "symbol_latex": "\\vec{F}_{\\text{load}}",
-        "name": "Line of resistance",
-        "type_or_domain": "vector (gravity or cable)",
-        "role": "External pull determining torque demand across each joint angle"
-      },
-      {
-        "id": "moment_arm",
-        "symbol_latex": "r_{\\perp}",
-        "name": "Perpendicular lever arm",
-        "type_or_domain": "length (illustrative)",
-        "role": "Horizontal distance from the working joint to the load vector — sets torque difficulty"
-      },
-      {
-        "id": "tempo",
-        "symbol_latex": "T",
-        "name": "Rep tempo (1-1-2)",
-        "type_or_domain": "seconds (eccentric-pause-concentric)",
-        "role": "Controls momentum, stretch pause, and joint stability across the lift"
+        "id": "elbow_anchor",
+        "symbol_latex": "e_0",
+        "name": "Elbow anchor",
+        "type_or_domain": "joint position (illustrative)",
+        "role": "Where the elbow stays while only the forearm moves"
       }
     ],
-    "equations": [
-      {
-        "id": "joint_torque",
-        "latex": "\\tau = F_{\\text{load}} \\cdot r_{\\perp}",
-        "spoken_form": "Joint torque equals the external load multiplied by the perpendicular lever arm from the joint.",
-        "context": "Conceptual biomechanics explaining why small posture, bench-angle, or grip shifts noticeably change where a lift feels hardest (marked illustrative on screen)."
-      }
-    ],
+    "equations": [],
     "algorithmic_steps": [
       {
         "step_number": 1,
         "phase_name": "setup",
-        "mathematical_operation": "Minimize unintended torque drift via base alignment and neutral brace",
-        "state_effect": "Stable starting geometry prior to rep initiation"
+        "mathematical_operation": "Stand tall, hands about shoulder width, elbows by the sides",
+        "state_effect": "Stable start"
       },
       {
         "step_number": 2,
-        "phase_name": "eccentric",
-        "mathematical_operation": "Controlled lengthening with active joint tracking",
-        "state_effect": "Stores controlled stretch tension without joint bounce"
+        "phase_name": "concentric",
+        "mathematical_operation": "Bend only at the elbows; elbows stay pinned",
+        "state_effect": "Arms do the work"
       },
       {
         "step_number": 3,
-        "phase_name": "transition",
-        "mathematical_operation": "Brief isometric pause at end range (where appropriate)",
-        "state_effect": "Eliminates elastic rebound and confirms depth control"
-      },
-      {
-        "step_number": 4,
-        "phase_name": "concentric",
-        "mathematical_operation": "Drive smoothly along target load path to clean finish",
-        "state_effect": "Completes force transfer through intended prime movers"
+        "phase_name": "eccentric",
+        "mathematical_operation": "Lower slowly almost to straight arms",
+        "state_effect": "Full, controlled range"
       }
     ]
   },
   "visual_metaphors": [
     {
-      "concept_id": "opening_graphic",
-      "abstract_concept": "Equipment assembly / axis snap (wrist angle compare)",
-      "visual_archetype": "vector_pulse_flow",
+      "concept_id": "tie",
+      "abstract_concept": "Straight vs E-Z: basically a tie",
+      "visual_archetype": "counter_comparison",
+      "svg_primitives": [
+        "text",
+        "line"
+      ],
+      "spatial_anchor": "split_left_right",
+      "motion_pattern": "Two Tibis curl in sync (straight bar left, E-Z right) with equal biceps glow; tags snap on their words; statement 'Tie.'",
+      "color_token": "neutral_grid_charcoal"
+    },
+    {
+      "concept_id": "elbow_anchor",
+      "abstract_concept": "Elbows pinned",
+      "visual_archetype": "geometric_gauge_meter",
+      "svg_primitives": [
+        "circle",
+        "line",
+        "path"
+      ],
+      "spatial_anchor": "canvas_center",
+      "motion_pattern": "Emerald ring at the elbow's start position; the elbow dot stays in it; a dashed fist arc shows only the forearm moving",
+      "color_token": "state_active_emerald"
+    },
+    {
+      "concept_id": "mistake_vs_fix",
+      "abstract_concept": "Hips swing it up vs lighter and still",
+      "visual_archetype": "before_after_transformation",
       "svg_primitives": [
         "line",
-        "path",
         "circle",
         "text"
       ],
       "spatial_anchor": "canvas_center",
-      "motion_pattern": "Hairline wrist-angle diagram toggles straight bar vs gentle E-Z bar contour directly above the hands. (hairline crimson stroke draw synced deterministically via T3.bind)",
-      "color_token": "gradient_error_coral"
-    },
-    {
-      "concept_id": "mistake_vs_fix",
-      "abstract_concept": "Bouncing bar with hips vs Stand tall · quiet elbows",
-      "visual_archetype": "before_after_transformation",
-      "svg_primitives": [
-        "path",
-        "line",
-        "text"
-      ],
-      "spatial_anchor": "canvas_center",
-      "motion_pattern": "Dashed #C2381F error arc snaps cleanly to straight/solid #0F766E alignment line on the fix beat",
+      "motion_pattern": "Same framing: the swing drags the elbow off its ring (slate dashed drift line), then the plates shrink and a clean rep keeps the elbow in the ring",
       "color_token": "state_active_emerald"
     }
   ],
@@ -150,19 +126,9 @@
     "inter_scene_pause_sec": 0.26,
     "phonetic_lexicon": [
       {
-        "term": "EZ-bar",
-        "phonetic_respelling": "E-Z bar",
-        "rationale": "Avoids TTS mispronouncing 'EZ' as 'Ez' or a single syllable"
-      },
-      {
-        "term": "RDL",
-        "phonetic_respelling": "R-D-L",
-        "rationale": "Reads each letter cleanly"
-      },
-      {
-        "term": "1RM",
-        "phonetic_respelling": "one-rep max",
-        "rationale": "Spoken naturally instead of digits/acronym"
+        "term": "E-Z bar",
+        "phonetic_respelling": "easy bar",
+        "rationale": "Gyms say 'easy bar'; tts_text uses [[E-Z|easy]] while captions keep the spelling E-Z"
       }
     ]
   }
