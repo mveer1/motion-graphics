@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hanuman's Leap - painted-folio style sample</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/painted-folio.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    #world { z-index: 1; }
+    .st-scene { z-index: 5; }
+    .mx-font-display { font-family: 'Playfair Display', serif; }
+    .mx-font-text { font-family: 'EB Garamond', serif; }
+    .mx-font-mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="22">
+  <div class="st-layer" id="world"></div>
+  <section class="st-scene" id="s1"></section>
+  <section class="st-scene" id="s2"></section>
+  <section class="st-scene" id="s3"></section>
+  <section class="st-scene" id="s4"></section>
+  <section class="st-scene" id="s5"></section>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/kits/mythic/mythic.js"></script>
+<script src="_studio/kits/mythic/figures.js"></script>
+<script>
+// Style sample (silent, 22 s): Hanuman's leap, Valmiki Ramayana. Look: painted-folio. A Pattachitra
+// border and three registers read top-down (Mount Mahendra, the sea, Lanka); Hanuman painted flat
+// with an ink contour in each register. No camera moves inside a folio: the reading order moves.
+Studio.build(function (tl, f, S) {
+  var M = S.kit.mythic, W = f.width, H = f.height, D = f.duration;
+  var cue = S.cues({ s1: 0, s2: 4, s3: 8.5, s4: 12.5, s5: 18, end: D });
+  var root = document.getElementById('root'), world = document.getElementById('world');
+  var sc = function (id) { return document.getElementById(id); };
+  var flat = function (o) { o.deckle = 0; o.shadow = false; o.fibre = false; o.stroke = '--c-ink'; o.strokeWidth = 0.3; return o; };
+
+  M.stage(world);
+  var lamp = M.lamp(world, { x: 0.5, y: 0.36, radius: 0.7, vignette: 0.22 });
+  var border = M.border(root, { tradition: 'indian', motif: 'pattachitra', band: 2.8 });
+  var regs = M.registers(world, { x: S.u(6), y: H * 0.2, w: W - S.u(12), h: H * 0.56, rows: 3, gap: 1.2, order: 'top-down' });
+  var r0 = regs.rows[0], r1 = regs.rows[1], r2 = regs.rows[2];
+  r0.el.style.background = 'var(--c-sky)';
+  r2.el.style.background = 'var(--c-folio-red)';
+
+  // Register 1: Mount Mahendra.
+  var sun = M.sheet(r0.el, flat({ shape: 'disc', x: r0.w * 0.74, y: r0.h * 0.14, w: r0.h * 0.32, h: r0.h * 0.32, fill: '--c-gold' }));
+  var peak = M.sheet(r0.el, flat({ shape: 'peaks', peaks: 1, x: -r0.w * 0.04, y: r0.h * 0.5, w: r0.w * 0.62, h: r0.h * 0.56, fill: '--c-leaf-green', seed: 8 }));
+  var h1 = r0.h * 0.5;
+  var hero1 = M.puppet(r0.el, { figure: 'hanuman', look: 'painted', h: h1, x: r0.w * 0.27 - h1 * 0.27, y: r0.h * 0.56 - h1, seed: 9 });
+
+  // Register 2: the sea, crossed.
+  var sea = M.sheet(r1.el, flat({ shape: 'waves', crests: 6, x: -r1.w * 0.05, y: r1.h * 0.52, w: r1.w * 1.1, h: r1.h * 0.56, fill: '--c-accent-2', seed: 17 }));
+  var h2 = r1.h * 0.55;
+  var hero2 = M.puppet(r1.el, { figure: 'hanuman', look: 'painted', h: h2, x: -h2 * 0.5, y: r1.h * 0.02, seed: 10 });
+
+  // Register 3: Lanka, the golden city.
+  var isle = M.sheet(r2.el, flat({ shape: 'hills', level: 0.3, x: r2.w * 0.2, y: r2.h * 0.52, w: r2.w * 0.9, h: r2.h * 0.5, fill: '--c-gold', seed: 12 }));
+  var towers = [0, 1, 2, 3].map(function (i) {
+    return M.sheet(r2.el, flat({ shape: 'niche', x: r2.w * (0.36 + i * 0.13), y: r2.h * (0.2 + (i % 2) * 0.08), w: r2.w * 0.08, h: r2.h * 0.42, fill: '--c-gold', seed: 20 + i }));
+  });
+  var sea3 = M.sheet(r2.el, flat({ shape: 'waves', crests: 7, x: -r2.w * 0.05, y: r2.h * 0.8, w: r2.w * 1.1, h: r2.h * 0.3, fill: '--c-accent-2', seed: 23 }));
+  var h3 = r2.h * 0.5;
+  var hero3 = M.puppet(r2.el, { figure: 'hanuman', look: 'painted', h: h3, x: r2.w * 0.2, y: r2.h * 0.62 - h3, seed: 11 });
+
+  var cart1 = M.cartouche(sc('s1'), { kicker: 'As told in', title: 'the Valmiki Ramayana', plate: true });
+  var title = M.title(sc('s1'), { kicker: 'A tale retold', title: "Hanuman's Leap", top: H * 0.34, plate: true });
+  var cart2 = M.cartouche(sc('s2'), { kicker: 'Mount Mahendra', title: 'Hanuman, son of the wind', plate: true });
+  var cart3 = M.cartouche(sc('s3'), { kicker: 'He grows to the sky', title: 'A hundred yojanas of sea', plate: true });
+  var cart5 = M.cartouche(sc('s5'), { kicker: 'Lanka, the golden city', title: 'Sundara Kanda', plate: true });
+  var dim = S.el('div', 'mx-lamp', null, world);
+  dim.style.background = 'var(--c-ink)';
+  dim.style.zIndex = '41';
+  gsap.set(hero1.el, { transformOrigin: '50% 100%' });
+
+  M.flicker(tl, lamp, 0, D, { fps: 5, amount: 0.12, seed: 6 });
+
+  S.show(tl, '#s1', cue('s1'));
+  M.borderIn(tl, border, 0.3);
+  M.cartoucheIn(tl, cart1, 0.4);
+  M.titleIn(tl, title, 1.2);
+  M.panelsIn(tl, [r0, r1, r2], 2.4, { duration: 0.8, stagger: 0.3, from: 'top' });
+  M.place(tl, [sun, peak], 3.4, { stagger: 0.2, lift: 1.5 });
+  M.lift(tl, [title.el, cart1.el], 3.6, { duration: 0.4 });
+
+  S.cut(tl, '#s1', '#s2', cue('s2'));
+  M.sway(tl, sun, 4.2, D, { degrees: 4, period: 4, origin: '50% 50%' });
+  M.rise(tl, hero1, 5.4, { duration: 1.2 });
+  M.cartoucheIn(tl, cart2, 6.0);
+  M.pose(tl, hero1, 7.8, { 'arm-front': -40, head: -4 }, { duration: 0.6, steps: true });
+  M.lift(tl, cart2.el, 8.1, { duration: 0.4 });
+
+  S.cut(tl, '#s2', '#s3', cue('s3'));
+  M.place(tl, sea, 8.7, { lift: 1.2 });
+  M.sway(tl, sea, 9.4, D, { degrees: 0.8, period: 3 });
+  tl.fromTo(hero1.el, { scale: 1 }, { scale: 1.18, duration: 1.4, ease: M.stepped('power2.inOut', 1.4, 12), immediateRender: false }, 9.8);
+  M.cartoucheIn(tl, cart3, 10.2);
+  M.lampTo(tl, lamp, 12.1, { x: 0.5, y: 0.45, duration: 0.8 });
+  M.lift(tl, cart3.el, 12.1, { duration: 0.4 });
+
+  S.cut(tl, '#s3', '#s4', cue('s4'));
+  M.pose(tl, hero1, 12.7, { torso: 16, 'arm-front': 30, 'arm-back': -20, head: -6 }, { duration: 0.5, steps: true });
+  tl.fromTo(hero1.el, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -r0.h * 0.6, duration: 0.6, ease: 'power2.in', immediateRender: false }, 13.4);
+  M.pose(tl, hero2, 12.0, { 'arm-front': -165, 'arm-back': -150, 'leg-front': -14, 'leg-back': 22, head: -10 }, { duration: 0.1 });
+  gsap.set(hero2.el, { rotation: 78, transformOrigin: '50% 50%' });
+  tl.fromTo(hero2.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'none', immediateRender: true }, 13.6);
+  tl.fromTo(hero2.el, { x: 0 }, { x: r1.w + h2 * 0.2, duration: 4.0, ease: 'sine.inOut', immediateRender: false }, 13.6);
+  tl.fromTo(hero2.el, { y: 0 }, { y: -r1.h * 0.08, duration: 2.0, ease: 'sine.out', yoyo: true, repeat: 1, immediateRender: false }, 13.6);
+  M.shower(tl, world, 13.6, 17.8, { count: 22, x0: 0.06, x1: 0.5, colors: ['--c-lotus', '--c-gold', '--c-folio-red'], seed: 71 });
+  M.lampTo(tl, lamp, 15.0, { x: 0.6, y: 0.5, duration: 1.4 });
+  M.place(tl, [isle, sea3].concat(towers), 16.3, { stagger: 0.08, lift: 1.2 });
+  tl.fromTo(hero2.el, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'none', immediateRender: false }, 17.5);
+
+  S.cut(tl, '#s4', '#s5', cue('s5'));
+  M.rise(tl, hero3, 18.2, { duration: 1.0 });
+  M.lampTo(tl, lamp, 19.0, { x: 0.5, y: 0.66, duration: 1.0 });
+  M.cartoucheIn(tl, cart5, 19.6);
+  M.breathe(tl, hero3, 19.3, D);
+  tl.fromTo(dim, { autoAlpha: 0 }, { autoAlpha: 0.16, duration: 0.6, ease: 'power1.inOut', immediateRender: true }, 21.4);
+});
+</script>
+</body>
+</html>

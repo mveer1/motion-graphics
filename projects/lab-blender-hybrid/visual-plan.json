@@ -1,0 +1,89 @@
+{
+  "spec_version": "1.0.0",
+  "slug": "lab-blender-hybrid",
+  "decided_by": "director",
+  "scenes": [
+    {
+      "scene": "s1",
+      "engine": "blender",
+      "mode": "plate-under",
+      "signals": [
+        "photoreal",
+        "depth of field"
+      ],
+      "plates": [
+        "s1-plate"
+      ],
+      "reason": "the hook needs real refraction and depth of field on a glass object; SVG and toon WebGL cannot carry light transport",
+      "overlay": "titles, labels and numbers stay in HyperFrames above the plate"
+    },
+    {
+      "scene": "s2",
+      "engine": "blender",
+      "mode": "plate-over",
+      "signals": [
+        "diagram",
+        "counter"
+      ],
+      "reason": "a real lit object sits over the ray diagram; the diagram and labels stay in HyperFrames",
+      "plates": [
+        "s2-object"
+      ],
+      "overlay": "step header and labels above the object"
+    },
+    {
+      "scene": "s3",
+      "engine": "hyperframes",
+      "mode": "native",
+      "signals": [
+        "chart"
+      ],
+      "reason": "2D, type, diagram or chart work: the compositor draws it"
+    },
+    {
+      "scene": "s4",
+      "engine": "hyperframes",
+      "mode": "native",
+      "signals": [],
+      "reason": "no 3D signal: HyperFrames is the default"
+    }
+  ],
+  "plates": [
+    {
+      "id": "s1-plate",
+      "script": "blender/s1-plate.py",
+      "template": "hero-orbit",
+      "scene": "s1",
+      "start_sec": 0.0,
+      "duration_sec": 4.4,
+      "alpha": false,
+      "engine": "eevee",
+      "samples": 16,
+      "params": {
+        "shape": "torus",
+        "material": "glass",
+        "arc_deg": 30
+      },
+      "cues": {
+        "settle": 1.0
+      }
+    },
+    {
+      "id": "s2-object",
+      "script": "blender/s2-object.py",
+      "template": "hero-orbit",
+      "start_sec": 5.0,
+      "duration_sec": 1.5,
+      "alpha": true,
+      "engine": "eevee",
+      "scene": "s2",
+      "samples": 16,
+      "params": {
+        "shape": "ico",
+        "material": "satin",
+        "color": "accent-2",
+        "subject_y": 0.25
+      }
+    }
+  ]
+}

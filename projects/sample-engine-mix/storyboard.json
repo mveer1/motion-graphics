@@ -1,0 +1,177 @@
+{
+  "spec_version": 1,
+  "slug": "sample-engine-mix",
+  "direction": "direction-a",
+  "timing_source": "fixed",
+  "duration_sec": 24,
+  "styleframes": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Hook: a beam in the haze",
+      "start_sec": 0,
+      "end_sec": 5,
+      "purpose": "Open on light itself.",
+      "why": "Makes the viewer look at light before we explain it.",
+      "on_screen_text": [
+        "OPTICS IN 24 SECONDS",
+        "Why does light bend?"
+      ],
+      "visual": "Photoreal volumetric light shafts cut through haze in a dark room and fall on a single pillar, with cinematic lighting and a slow camera push; the title sits above the plate.",
+      "capabilities": [
+        "text-mask-rise"
+      ],
+      "beats": [
+        {
+          "at_sec": 0.3,
+          "action": "kicker tracks in"
+        },
+        {
+          "at_sec": 0.8,
+          "action": "title rises word by word"
+        },
+        {
+          "at_sec": 1.5,
+          "action": "beam reaches full strength"
+        },
+        {
+          "at_sec": 3.2,
+          "action": "subtitle: it slows down"
+        }
+      ],
+      "transition_out": {
+        "type": "crossfade",
+        "capability": "crossfade-dissolve",
+        "duration_sec": 0.6
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Snell's law",
+      "start_sec": 5,
+      "end_sec": 11,
+      "purpose": "Show the mechanism.",
+      "why": "The bend is caused by slowing; the diagram makes that visible.",
+      "on_screen_text": [
+        "Entering water, light slows",
+        "AIR  n = 1.00",
+        "WATER  n = 1.33",
+        "n1 sin ?1 = n2 sin ?2"
+      ],
+      "visual": "A 2D ray diagram: the air/water boundary, a dashed normal, the incoming ray draws on, a photon dot slows at the boundary, the refracted ray bends toward the normal, angle arcs and labels appear, a counter rolls n from 1.00 to 1.33 and the equation is written in.",
+      "capabilities": [
+        "stroke-draw",
+        "counter-roll",
+        "text-mask-rise",
+        "marker-highlight"
+      ],
+      "beats": [
+        {
+          "at_sec": 5.4,
+          "action": "boundary and labels"
+        },
+        {
+          "at_sec": 6.2,
+          "action": "incoming ray draws, photon rides it"
+        },
+        {
+          "at_sec": 7.3,
+          "action": "photon slows, refracted ray bends"
+        },
+        {
+          "at_sec": 8.4,
+          "action": "angle arcs and the n counter"
+        },
+        {
+          "at_sec": 9.4,
+          "action": "equation written in"
+        }
+      ],
+      "transition_out": {
+        "type": "crossfade",
+        "capability": "crossfade-dissolve",
+        "duration_sec": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "title": "A prism",
+      "start_sec": 11,
+      "end_sec": 17,
+      "purpose": "Extend: each colour slows differently.",
+      "why": "Turns the rule into something the viewer has seen: a rainbow.",
+      "on_screen_text": [
+        "A prism bends each colour differently",
+        "white light",
+        "prism",
+        "violet bends most"
+      ],
+      "visual": "A low-poly 3d model of a glass prism on a slow turntable orbit; a white beam enters, crosses it and fans into a spectrum; labels track the 3d object as the camera orbits the model.",
+      "capabilities": [
+        "text-mask-rise"
+      ],
+      "beats": [
+        {
+          "at_sec": 11.4,
+          "action": "prism appears"
+        },
+        {
+          "at_sec": 12.2,
+          "action": "white beam enters"
+        },
+        {
+          "at_sec": 13.4,
+          "action": "spectrum fans out"
+        },
+        {
+          "at_sec": 15.0,
+          "action": "violet bends most callout"
+        }
+      ],
+      "transition_out": {
+        "type": "crossfade",
+        "capability": "crossfade-dissolve",
+        "duration_sec": 0.6
+      }
+    },
+    {
+      "id": "s4",
+      "title": "Payoff: slower light",
+      "start_sec": 17,
+      "end_sec": 24,
+      "purpose": "Land the number and the takeaway.",
+      "why": "Gives the share-able fact and the one-line takeaway.",
+      "on_screen_text": [
+        "Light in glass",
+        "299,792 ? 199,862 km/s",
+        "Bending = slowing down at an angle."
+      ],
+      "visual": "A photoreal glass sphere lens on a warm studio set with depth of field; coloured bars behind it refract through the glass as the camera orbits; a large counter rolls the speed of light down underneath.",
+      "capabilities": [
+        "counter-roll",
+        "text-mask-rise"
+      ],
+      "beats": [
+        {
+          "at_sec": 17.4,
+          "action": "lens settles"
+        },
+        {
+          "at_sec": 18.2,
+          "action": "label and counter roll down"
+        },
+        {
+          "at_sec": 20.6,
+          "action": "takeaway line"
+        },
+        {
+          "at_sec": 22.0,
+          "action": "hold"
+        }
+      ],
+      "transition_out": {
+        "type": "hold-end"
+      }
+    }
+  ]
+}

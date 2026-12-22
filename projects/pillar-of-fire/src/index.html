@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Race to the End of a Pillar of Fire</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/mythic-paper.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    /* Project styles. Sizes use --u (1% of the short side); per-format rules use #root[data-format]. */
+    #world { z-index: 1; }
+    .st-scene { z-index: 5; }
+    #lampobj { z-index: 6; pointer-events: none; }
+    .rig { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 0%; }
+    .trail { position: absolute; width: calc(var(--u) * 0.5); background-image: radial-gradient(circle, var(--c-gold) 40%, rgba(0,0,0,0) 45%); background-size: 100% calc(var(--u) * 2.2); background-repeat: repeat-y; opacity: 0.85; }
+    .mx-cartouche.lab .mx-t { font-size: calc(var(--u) * 4.6); }
+    .mx-cartouche.lab .mx-k { font-size: calc(var(--u) * 2.6); }
+    .plate-credit { position: absolute; font-family: 'EB Garamond', serif; font-size: calc(var(--u) * 2.7); color: var(--c-ink-2); letter-spacing: 0.02em; z-index: 47; }
+    /* HyperFrames injects a bundled family only when a declaration names it in the page itself. */
+    .mx-font-display { font-family: 'Playfair Display', serif; }
+    .mx-font-text { font-family: 'EB Garamond', serif; }
+    .mx-font-mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="45">
+
+  <!-- Persistent diorama: one paper world that the story changes (continuity across scenes). -->
+  <div class="st-layer" id="world"></div>
+  <div class="st-layer" id="lampobj"></div>
+
+  <!-- Per-scene text and devices. -->
+  <section class="st-scene" id="s1"></section>
+  <section class="st-scene" id="s2"></section>
+  <section class="st-scene" id="s3"></section>
+  <section class="st-scene" id="s4"></section>
+  <section class="st-scene" id="s5"></section>
+  <section class="st-scene" id="s6"></section>
+</div>
+
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/studio-film.js"></script>
+<script src="_studio/kits/mythic/mythic.js"></script>
+<script src="_studio/kits/mythic/figures.js"></script>
+<script src="_studio/kits/mythic/figures-human.js"></script>
+<script src="_studio/kits/mythic/armoury.js"></script>
+<script src="cast.js"></script>
+<script src="captions.js"></script>
+<script>
+// The race to the end of a pillar of fire. As told in the Shiva Purana, Vidyeshvara Samhita 6-9.
+// Every beat is snapped to the word it illustrates (Studio.cues.fromWords over the measured words in
+// captions.js); the fallbacks are the storyboard's times. Shiva stays high in the frame; nothing sacred
+// is dropped, wiped or bounced; the boar's descent is the Lingodbhava's own composition (Met 62.81).
+Studio.build(function (tl, f, S) {
+  var M = S.kit.mythic, C = window.PILLAR_CAST, W = f.width, H = f.height, D = f.duration, P = S.pick;
+  var root = document.getElementById('root'), world = document.getElementById('world');
+  var sc = function (id) { return document.getElementById(id); };
+  var caps = S.comp.captions(root, window.STUDIO_CAPTIONS || []);
+
+  // ------------------------------------------------------------------ cues (measured words; storyboard fallbacks)
+  var cue = S.cues.fromWords({
+    hook: 0,
+    border: 1.2,
+    purana: { say: 'Shiva Purana', fallback: 2.8 },
+    ketaki1: { say: 'ketaki', fallback: 5.0 },
+    lied: { say: 'lied', edge: 'end', fallback: 6.0 },
+    s2w: { say: 'Brahma and Vishnu', fallback: 7.2 },
+    vishnu1: { say: 'Vishnu', after: 's2w', fallback: 8.2 },
+    claimed: { say: 'each claimed', fallback: 9.4 },
+    lord: { say: 'lord', edge: 'end', fallback: 10.4 },
+    between: { say: 'Between them', fallback: 10.9 },
+    fire: { say: 'pillar of fire', edge: 'end', fallback: 12.8 },
+    s3w: { say: 'Who could find', fallback: 14.2 },
+    upflew: { say: 'Up flew', fallback: 15.6 },
+    swan: { say: 'swan', edge: 'end', fallback: 16.8 },
+    downdug: { say: 'Down dug', fallback: 17.9 },
+    boar: { say: 'boar', edge: 'end', fallback: 19.2 },
+    neither: { say: 'Neither found', fallback: 21.6 },
+    only: { say: 'Only Vishnu', fallback: 23.0 },
+    claimtop: { say: 'Brahma claimed', fallback: 24.4 },
+    falling: { say: 'falling', fallback: 25.6 },
+    swore: { say: 'swore', fallback: 26.6 },
+    s4end: { say: 'swore to it', edge: 'end', fallback: 27.2 },
+    then: { say: 'Then Shiva', fallback: 28.2 },
+    stepped: { say: 'stepped out', fallback: 28.8 },
+    pillar5: { say: 'of the pillar', edge: 'end', fallback: 30.4 },
+    honoured: { say: 'honoured', fallback: 31.0 },
+    tookaway: { say: 'took away', fallback: 32.8 },
+    worship: { say: 'own worship', edge: 'end', fallback: 34.6 },
+    tradition: { say: 'The tradition', fallback: 35.6 },
+    truth: { say: 'truth over winning', fallback: 36.8 },
+    soshiva: { say: 'So Shiva', fallback: 38.2 },
+    fragrant: { say: 'fragrant flower', after: 'soshiva', fallback: 39.4 },
+    last: { say: 'fragrant flower', after: 'soshiva', edge: 'end', fallback: 40.4 },
+    end: D
+  });
+  var t = function (n, o) { return cue(n, o); };
+  var s2 = t('s2w') - 0.5, s3 = t('s3w') - 0.4, s4 = t('neither') - 0.4, s5 = t('then') - 0.9, s6 = t('tradition') - 0.4;
+
+  // ------------------------------------------------------------------ helpers
+  // A label card that enters on a word and lifts after `hold` seconds.
+  function card(parent, kicker, title, x, y, w, at, hold) {
+    var c = M.cartouche(parent, { kicker: kicker, title: title, plate: true, x: x, y: y, w: w });
+    c.el.classList.add('lab');
+    if (!kicker) c.kicker.style.display = 'none';
+    M.cartoucheIn(tl, c, at);
+    if (hold) M.lift(tl, c.el, at + hold, { duration: 0.45 });
+    return c;
+  }
+  // An armoury emblem sized to its own drawing: centre (cx, cy), height h.
+  function emblem(parent, id, h, cx, cy) {
+    var big = [400, 800];
+    var p = M.puppet(parent, { figure: { viewBox: big, parts: M.weapons.place(M.weapons[id](), { id: id, at: [200, 600] }) }, look: 'illustrated', h: h, x: 0, y: 0 });
+    var bb = p.body.getBBox(), pad = 6;
+    var vx = bb.x - pad, vy = bb.y - pad, vw = bb.width + pad * 2, vh = bb.height + pad * 2, w = h * vw / vh;
+    p.art.setAttribute('viewBox', vx + ' ' + vy + ' ' + vw + ' ' + vh);
+    p.el.style.width = w + 'px';
+    p.el.style.left = (cx - w / 2) + 'px';
+    p.el.style.top = (cy - h / 2) + 'px';
+    p.w = w;
+    return p;
+  }
+  // Explicit-state mover: each call tweens from the last values it set (seek-safe, no fighting tweens).
+  function mover(el, init) {
+    var st = {}, k;
+    for (k in init) st[k] = init[k];
+    gsap.set(el, st);
+    return function (at, to, dur, ease) {
+      var from = {}, end = { duration: dur, ease: ease || 'sine.inOut', immediateRender: false };
+      for (var j in to) { from[j] = st[j]; end[j] = to[j]; st[j] = to[j]; }
+      tl.fromTo(el, from, end, at);
+      return at + dur;
+    };
+  }
+  // Rig camera: screen = (W/2 + (wx - W/2) * s + x, y + wy * s); place a piece's centre on a screen point.
+  function worldOf(R, sx, sy) { return [W / 2 + (sx - W / 2 - R.x) / R.s, (sy - R.y) / R.s]; }
+  // Wing beats and digging on twos: finite yoyo repeats about each part's pivot.
+  function cycle(p, part, a, b, from, to, period) {
+    var pv = p.pivots[part], org = pv[0] + ' ' + pv[1], half = period / 2;
+    var reps = Math.max(1, Math.floor((to - from) / half));
+    tl.fromTo(p.groups[part], { rotation: a, svgOrigin: org }, { rotation: b, svgOrigin: org, duration: half, ease: 'steps(3)', repeat: reps - 1, yoyo: true, immediateRender: false }, from);
+  }
+
+  // ------------------------------------------------------------------ the paper world
+  var stage = M.stage(world);
+  var lamp = M.lamp(world, { x: 0.5, y: 0.42, radius: 0.6 });
+  var border = M.border(root, { tradition: 'indian', band: 2.6 });
+  var rigEl = S.el('div', 'rig', null, stage.layer(2));
+  var R0 = { x: 0, y: 0, s: 1 }, Rup = { x: 0, y: H * 1.0, s: 1 }, Rdown = { x: 0, y: -H * 1.15, s: 1 };
+  var Rsplit = { x: 0, y: H * 0.30, s: 0.4 }, Rshiva = { x: 0, y: H * 0.145, s: 0.85 };
+  var rig = mover(rigEl, { x: 0, y: 0, scale: 1, transformOrigin: '50% 0%' });
+
+  // Far to near, inside the rig: the sky above the frame, the cosmic waters, earth strata below.
+  var sunGold = M.gold(S.u(22));
+  var sun = M.sheet(rigEl, { shape: 'disc', x: W * 0.68, y: H * 0.07, w: S.u(22), h: S.u(22), fill: sunGold, seed: 3 });
+  var cloudA = M.sheet(rigEl, { shape: 'clouds', x: W * 0.04, y: H * 0.15, w: W * 0.46, h: H * 0.07, fill: '#FBF6EA', seed: 5 });
+  var cloudsUp = [
+    M.sheet(rigEl, { shape: 'clouds', x: W * 0.5, y: -H * 0.25, w: W * 0.5, h: H * 0.08, fill: '#FBF6EA', fibre: false, seed: 51 }),
+    M.sheet(rigEl, { shape: 'clouds', x: -W * 0.05, y: -H * 0.55, w: W * 0.55, h: H * 0.09, fill: '#FBF6EA', fibre: false, seed: 52 }),
+    M.sheet(rigEl, { shape: 'clouds', x: W * 0.45, y: -H * 0.9, w: W * 0.6, h: H * 0.08, fill: '#FBF6EA', fibre: false, seed: 53 }),
+    M.sheet(rigEl, { shape: 'clouds', x: W * 0.0, y: -H * 1.25, w: W * 0.5, h: H * 0.08, fill: '#FBF6EA', fibre: false, seed: 54 })
+  ];
+  var peaks = M.sheet(rigEl, { shape: 'peaks', peaks: 5, x: -W * 0.1, y: H * 0.42, w: W * 1.2, h: H * 0.2, fill: '--c-sky', fibre: false, seed: 8 });
+  var strataCols = ['#C9A06E', '#B0814F', '#94673D', '#7A5232', '#5F3F27', '#4B3020'];
+  var strata = strataCols.map(function (col, i) {
+    return M.sheet(rigEl, { shape: 'hills', x: -W * 0.15, y: H * (0.7 + i * 0.3), w: W * 1.3, h: H * 0.62, fill: col, fibre: false, seed: 70 + i });
+  });
+  var waters = M.sheet(rigEl, { shape: 'waves', crests: 6, x: -W * 0.1, y: H * 0.56, w: W * 1.2, h: H * 0.2, fill: '--c-accent-2', fibre: false, seed: 17 });
+
+  // The pillar of fire: two flame outlines alternate on twos over a hot core; it runs off both ends of the frame.
+  var pw = W * 0.42, pTop = -H * 1.15, ph = H * 3.4, px = W / 2 - pw / 2;
+  var pillarEl = S.el('div', 'mx-piece', null, rigEl);
+  pillarEl.style.left = '0px'; pillarEl.style.top = pTop + 'px'; pillarEl.style.width = W + 'px'; pillarEl.style.height = ph + 'px';
+  var pillarA = M.sheet(pillarEl, { d: C.pillarPath(pw, ph, 3, 0), x: px, y: 0, w: pw, h: ph, fill: M.fillOf({ linear: [[0, '--c-accent'], [0.5, '--c-saffron'], [1, '--c-accent']], x1: 0, y1: 0, x2: pw, y2: 0 }), deckle: 0, fibre: false, seed: 90 });
+  var pillarB = M.sheet(pillarEl, { d: C.pillarPath(pw, ph, 7, 0.5), x: px, y: 0, w: pw, h: ph, fill: M.fillOf({ linear: [[0, '--c-accent'], [0.5, '--c-saffron'], [1, '--c-accent']], x1: 0, y1: 0, x2: pw, y2: 0 }), deckle: 0, fibre: false, seed: 91 });
+  var core = M.sheet(pillarEl, { shape: 'rect', x: W / 2 - pw * 0.24, y: 0, w: pw * 0.48, h: ph, fill: M.fillOf({ linear: [[0, '#FFF1C4', 0], [0.5, '#FFF1C4', 1], [1, '#FFF1C4', 0]], x1: 0, y1: 0, x2: pw * 0.48, y2: 0 }), deckle: 0, shadow: false, fibre: false, edge: false, seed: 92 });
+
+  // Emblems of the two claimants, in the rig so they travel with the world.
+  var lotus = emblem(rigEl, 'padma', S.u(22), W * 0.16, H * 0.42);
+  var chakra = emblem(rigEl, 'chakra', S.u(15), W * 0.84, H * 0.36);
+  var conch = emblem(rigEl, 'shankha', S.u(11), W * 0.84, H * 0.47);
+
+  // Arrows on the pillar for the search.
+  var arrowUp = M.sheet(rigEl, { d: 'M30 0 L60 40 L42 40 L42 90 L18 90 L18 40 L0 40 Z', x: W / 2 - S.u(4), y: H * 0.24, w: S.u(8), h: S.u(12), fill: '--c-ink', deckle: 0.1, seed: 95 });
+  var arrowDn = M.sheet(rigEl, { d: 'M30 90 L60 50 L42 50 L42 0 L18 0 L18 50 L0 50 Z', x: W / 2 - S.u(4), y: H * 0.52, w: S.u(8), h: S.u(12), fill: '--c-ink', deckle: 0.1, seed: 96 });
+
+  // Brahma as the swan and Vishnu as the boar: positioned by their centres, driven by movers.
+  var swanH = S.u(22), swanW = swanH * 300 / 240, boarH = S.u(20), boarW = boarH * 320 / 200;
+  var swan = M.puppet(rigEl, { figure: C.hamsa(), look: 'illustrated', h: swanH, x: -swanW / 2, y: -swanH / 2 });
+  var boar = M.puppet(rigEl, { figure: C.varaha(), look: 'illustrated', h: boarH, x: -boarW / 2, y: -boarH / 2 });
+  var swanAt = [W * 0.16, H * 0.42], boarAt = [W * 0.84, H * 0.42];
+  var swanMv = mover(swan.el, { x: swanAt[0], y: swanAt[1], rotation: 0, scale: 1 });
+  var boarMv = mover(boar.el, { x: boarAt[0], y: boarAt[1], rotation: 0, scale: 1 });
+
+  // Overlays above the rig (screen space): the falling ketaki in s4, the niche and Shiva in s5, the plate in s6.
+  var ov = stage.layer(4);
+  var trail = S.el('div', 'trail', null, ov);
+  var k2H = S.u(16), k2W = k2H * 120 / 300;
+  var ket2 = M.puppet(ov, { figure: C.ketaki(), look: 'illustrated', h: k2H, x: -k2W / 2, y: -k2H / 2 });
+  var ket2Mv = mover(ket2.el, { x: W * 0.47, y: -H * 0.12, rotation: -8, autoAlpha: 0 });
+  var nicheC = [W / 2, H * 0.40], nW = S.u(34), nH = S.u(62);
+  var nicheGlow = M.sheet(stage.layer(3), { shape: 'disc', x: nicheC[0] - nW / 2, y: nicheC[1] - nH / 2, w: nW, h: nH, fill: M.fillOf({ radial: [[0, '#FFF6DA'], [0.7, '--c-gold-light'], [1, '--c-gold']], cx: nW / 2, cy: nH / 2, r: nH / 2 }), deckle: 0.2, seed: 101 });
+  var leafL = M.sheet(stage.layer(3), { d: 'M100 0 C40 0 0 90 0 200 C0 310 40 400 100 400 Z', x: nicheC[0] - nW / 2, y: nicheC[1] - nH / 2, w: nW / 2, h: nH, fill: '--c-saffron', deckle: 0.2, seed: 102 });
+  var leafR = M.sheet(stage.layer(3), { d: 'M0 0 C60 0 100 90 100 200 C100 310 60 400 0 400 Z', x: nicheC[0], y: nicheC[1] - nH / 2, w: nW / 2, h: nH, fill: '--c-saffron', deckle: 0.2, seed: 103 });
+  leafL.art.setAttribute('viewBox', '0 0 100 400'); leafL.art.setAttribute('preserveAspectRatio', 'none');
+  leafR.art.setAttribute('viewBox', '0 0 100 400'); leafR.art.setAttribute('preserveAspectRatio', 'none');
+  var shH = nH * 0.96, shW = shH * 400 / 820;
+  var shiva = M.puppet(stage.layer(5), { figure: 'shiva-human', look: 'illustrated', h: shH, x: nicheC[0] - shW / 2, y: nicheC[1] + nH / 2 - shH - S.u(0.5) });
+  var gLotus = emblem(stage.layer(5), 'padma', S.u(11), W * 0.15, H * 0.19);
+  gLotus.el.style.filter = 'grayscale(1) sepia(0.25) brightness(1.08)';
+  var gChakra = emblem(stage.layer(5), 'chakra', S.u(9), W * 0.79, H * 0.47);
+  var gConch = emblem(stage.layer(5), 'shankha', S.u(7), W * 0.91, H * 0.47);
+
+  // The Met's Chola granite, the tradition's own image of this moment.
+  var plW = S.u(50), plH = S.u(74), plX = W / 2 - plW / 2, plY = H * 0.155;
+  var plate = M.plate(sc('s6'), { src: 'assets/ast-b80cbf909d64.jpg', frame: 'niche', x: plX, y: plY, w: plW, h: plH, duotone: ['--c-ink', '--c-paper'], border: 1.4, seed: 110 });
+  var credit6 = S.el('div', 'plate-credit', 'The Met 62.81 \u00b7 Chola granite \u00b7 CC0', sc('s6'));
+  credit6.style.left = plX + 'px'; credit6.style.top = (plY + plH + S.u(1.2)) + 'px';
+
+  // The storyteller's lamp (a clay diya) and the opening ketaki.
+  var lampLayer = document.getElementById('lampobj');
+  var diya = M.sheet(lampLayer, { d: 'M0 18 C26 74 134 74 160 18 C150 26 130 30 104 31 L100 24 L60 24 L56 31 C30 30 10 26 0 18 Z', x: W / 2 - S.u(11), y: H * 0.47, w: S.u(22), h: S.u(9.6), fill: '#B5552E', stroke: '--c-ink', strokeWidth: 0.25, seed: 120 });
+  diya.art.setAttribute('viewBox', '0 0 160 70');
+  var flameW = S.u(4.6), flameH = S.u(9.5);
+  var flame = M.sheet(lampLayer, { d: 'M17 0 C24 22 34 38 34 50 C34 62 26 70 17 70 C8 70 0 62 0 50 C0 38 10 22 17 0 Z', x: W / 2 - flameW / 2, y: H * 0.47 - flameH + S.u(0.6), w: flameW, h: flameH, fill: M.fillOf({ linear: [[0, '--c-accent'], [0.45, '--c-saffron'], [1, '#FFF1C4']], x1: 0, y1: 0, x2: 0, y2: 70 }), deckle: 0, shadow: false, edge: false, fibre: false, seed: 121 });
+  flame.art.setAttribute('viewBox', '0 0 34 70');
+  flame.el.style.filter = 'drop-shadow(0 0 ' + S.u(1.6) + 'px rgba(255,190,90,0.9))';
+  var k1H = S.u(24), k1W = k1H * 120 / 300;
+  var ket1 = M.puppet(sc('s1'), { figure: C.ketaki(), look: 'illustrated', h: k1H, x: -k1W / 2, y: -k1H / 2 });
+  ket1.el.style.zIndex = '47';
+  var k3H = S.u(15), k3W = k3H * 120 / 300;
+  var ket3 = M.puppet(lampLayer, { figure: C.ketaki(), look: 'illustrated', h: k3H, x: -k3W / 2, y: -k3H / 2 });
+
+  // Text.
+  var hook = M.title(sc('s1'), { title: 'Why Shiva refuses this flower', top: H * 0.17 });
+  var cart1 = M.cartouche(sc('s1'), { kicker: 'As told in', title: 'the Shiva Purana' });
+  var doors = M.doors(sc('s1'), { x: W * 0.14, y: H * 0.33, w: W * 0.72, h: H * 0.36 });
+  var dim = S.el('div', 'mx-lamp', null, world);
+  dim.style.background = 'var(--c-ink)';
+  dim.style.zIndex = '41';
+
+  // ------------------------------------------------------------------ continuous life (whole film)
+  M.flicker(tl, lamp, 0, D, { fps: 6, amount: 0.16, seed: 2 });
+  tl.fromTo(flame.art, { scaleY: 1, scaleX: 1, transformOrigin: '50% 100%' }, { scaleY: 1.12, scaleX: 0.92, transformOrigin: '50% 100%', duration: 0.25, ease: 'steps(2)', repeat: Math.floor(D / 0.25) - 1, yoyo: true, immediateRender: false }, 0);
+
+  // ------------------------------------------------------------------ s1 invocation: the hook
+  S.show(tl, '#s1', 0);
+  var k1 = mover(ket1.el, { x: W * 0.72, y: -H * 0.04, rotation: -14 });
+  k1(0, { y: H * 0.5, rotation: 22 }, s2 + 0.2, 'none');
+  M.sway(tl, ket1, 0, s2, { degrees: 8, period: 2.4, origin: '50% 10%', seed: 4 });
+  M.titleIn(tl, hook, 0);
+  M.borderIn(tl, border, t('border'));
+  M.cartoucheIn(tl, cart1, t('purana') - 0.1);
+  M.lift(tl, hook.el, t('ketaki1') - 0.3, { duration: 0.5 });
+  var lab1 = card(sc('s1'), 'Ketaki', 'The flower that lied', W * 0.08, H * 0.5, W * 0.5, t('purana') + 0.9, null);
+  M.open(tl, doors, t('lied') + 0.1, { duration: 1.3 });
+  M.lift(tl, [cart1.el, lab1.el], s2 - 0.45, { duration: 0.45 });
+
+  // ------------------------------------------------------------------ s2 world: two claims, one pillar
+  S.crossfade(tl, '#s1', '#s2', s2, 0.6);
+  tl.fromTo(lampLayer, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, ease: 'power1.inOut', immediateRender: false }, s2 - 0.2);
+  M.place(tl, [sun, cloudA], s2 + 0.1, { stagger: 0.25 });
+  M.place(tl, peaks, s2 + 0.5);
+  M.place(tl, [waters].concat(strata), s2 + 0.8, { stagger: 0.08, lift: 2 });
+  M.sway(tl, cloudA, s2 + 1.2, D, { degrees: 1.2, period: 5, origin: '50% 50%' });
+  M.sway(tl, waters, s2 + 1.6, D, { degrees: 0.8, period: 3.4 });
+  M.place(tl, lotus, t('s2w'), { lift: 4 });
+  var labB = card(sc('s2'), 'Brahma', 'the lotus', S.format.safe.left, H * 0.5, W * 0.34, t('s2w') + 0.1, Math.max(1.6, t('between') - t('s2w') - 0.2));
+  M.place(tl, [chakra, conch], t('vishnu1'), { lift: 4, stagger: 0.2 });
+  var labV = card(sc('s2'), 'Vishnu', 'chakra and conch', W * 0.46, H * 0.56, W * 0.42, t('vishnu1') + 0.1, Math.max(1.6, t('between') - t('vishnu1') + 0.2));
+  // The quarrel: the emblems lean in and flare; embers rise.
+  var lotusLean = mover(lotus.el, { x: 0, rotation: 0 }), chakraLean = mover([chakra.el, conch.el], { x: 0, rotation: 0 });
+  lotusLean(t('claimed'), { x: S.u(5), rotation: 8 }, 0.6, 'power2.out');
+  chakraLean(t('claimed') + 0.1, { x: -S.u(5), rotation: -8 }, 0.6, 'power2.out');
+  var flareOn = mover([lotus.art, chakra.art, conch.art], { filter: 'drop-shadow(0px 0px 0px rgba(176,48,29,0))' });
+  flareOn(t('claimed'), { filter: 'drop-shadow(0px 0px 14px rgba(176,48,29,0.95))' }, 0.5);
+  M.shower(tl, world, t('claimed'), t('fire') + 0.6, { kind: 'ember', count: 18, seed: 61, x0: 0.1, x1: 0.9 });
+  var labClaim = card(sc('s2'), null, 'Each claimed to be lord', W * 0.2, H * 0.13, W * 0.6, t('claimed') + 0.2, Math.max(1.6, t('fire') - t('claimed') - 0.4));
+  // The pillar tears up between them, from below the frame to beyond its top.
+  tl.fromTo(pillarEl, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: Math.max(1.0, t('fire') - t('between')), ease: 'power2.in', immediateRender: true }, t('between'));
+  tl.fromTo(pillarB.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'steps(1)', repeat: Math.floor((D - t('between')) / 0.25) - 1, yoyo: true, immediateRender: false }, t('between'));
+  tl.fromTo(core.el, { opacity: 0.55 }, { opacity: 0.9, duration: 1.1, ease: 'sine.inOut', repeat: Math.floor((D - t('between')) / 1.1) - 1, yoyo: true, immediateRender: false }, t('between'));
+  lotusLean(t('fire') - 0.3, { x: 0, rotation: 0 }, 0.8);
+  chakraLean(t('fire') - 0.2, { x: 0, rotation: 0 }, 0.8);
+  flareOn(t('fire') - 0.3, { filter: 'drop-shadow(0px 0px 0px rgba(176,48,29,0))' }, 0.8);
+  var labP = card(sc('s2'), 'Shiva', 'as a pillar of fire', W * 0.3, H * 0.66, W * 0.4, t('fire') - 0.2, Math.max(1.5, s3 + 0.3 - t('fire')));
+  M.lampTo(tl, lamp, t('between'), { x: 0.5, y: 0.4, duration: 1.2 });
+
+  // ------------------------------------------------------------------ s3 the search: swan up, boar down
+  S.crossfade(tl, '#s2', '#s3', s3, 0.5);
+  M.place(tl, [arrowUp, arrowDn], t('s3w'), { lift: 2, stagger: 0.25 });
+  var labSearch = card(sc('s3'), null, 'Find the top. Find the bottom.', W * 0.12, H * 0.13, W * 0.76, t('s3w') + 0.1, Math.max(1.6, t('upflew') - t('s3w') + 0.6));
+  // The lotus folds into the swan; the camera rides the pillar up with it.
+  tl.fromTo(lotus.art, { scale: 1, autoAlpha: 1, transformOrigin: '50% 50%' }, { scale: 0.2, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'power2.in', immediateRender: false }, t('upflew'));
+  tl.fromTo(swan.art, { scale: 0.3, autoAlpha: 0, transformOrigin: '50% 50%' }, { scale: 1, autoAlpha: 1, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.out', immediateRender: true }, t('upflew') + 0.3);
+  M.lift(tl, [arrowUp, arrowDn], t('upflew') + 0.5, { duration: 0.4 });
+  var labSwan = card(sc('s3'), 'Brahma', 'as a swan', S.format.safe.left, H * 0.5, W * 0.34, t('upflew') + 0.4, Math.max(1.6, t('downdug') - t('upflew') - 0.2));
+  cycle(swan, 'wing-front', -40, 26, t('upflew') + 0.4, t('neither') + 2, 0.5);
+  cycle(swan, 'wing-back', -34, 22, t('upflew') + 0.45, t('neither') + 2, 0.5);
+  var up = worldOf(Rup, W * 0.3, H * 0.36);
+  rig(t('swan') - 0.4, { y: Rup.y }, Math.max(1.4, t('downdug') - t('swan') + 0.2), 'power2.inOut');
+  swanMv(t('upflew') + 0.6, { x: up[0], y: up[1], rotation: -28 }, Math.max(1.6, t('downdug') - t('upflew') - 0.2), 'power1.inOut');
+  // The chakra and conch fold into the boar; the camera drops with it through the strata.
+  tl.fromTo([chakra.art, conch.art], { scale: 1, autoAlpha: 1, transformOrigin: '50% 50%' }, { scale: 0.2, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'power2.in', immediateRender: false }, t('downdug') - 0.2);
+  tl.fromTo(boar.art, { scale: 0.3, autoAlpha: 0, transformOrigin: '50% 50%' }, { scale: 1, autoAlpha: 1, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.out', immediateRender: true }, t('downdug') + 0.1);
+  var labBoar = card(sc('s3'), 'Vishnu', 'as a boar', W * 0.5, H * 0.5, W * 0.36, t('downdug') + 0.2, Math.max(1.6, s4 - t('downdug') - 0.1));
+  var dn = worldOf(Rdown, W * 0.7, H * 0.44);
+  rig(t('boar') - 0.3, { y: Rdown.y }, Math.max(1.8, s4 - t('boar') + 0.1), 'power2.inOut');
+  boarMv(t('downdug') + 0.5, { x: dn[0], y: dn[1], rotation: 62 }, Math.max(2.0, s4 - t('downdug') - 0.3), 'power1.inOut');
+  cycle(boar, 'leg-front', -30, 18, t('downdug') + 0.5, s4 + 0.6, 0.42);
+  cycle(boar, 'leg-back', 22, -16, t('downdug') + 0.55, s4 + 0.6, 0.42);
+  cycle(boar, 'head', 6, 14, t('downdug') + 0.5, s4 + 0.6, 0.84);
+  strata.forEach(function (st2, i) {
+    tl.fromTo(st2.art, { y: 0 }, { y: S.u(0.8), duration: 0.17, ease: 'steps(1)', repeat: 5, yoyo: true, immediateRender: false }, t('boar') - 0.2 + i * 0.22);
+  });
+  M.lampTo(tl, lamp, t('swan') - 0.4, { x: 0.36, y: 0.34, duration: 1.2 });
+  M.lampTo(tl, lamp, t('boar') - 0.3, { x: 0.66, y: 0.46, duration: 1.2 });
+
+  // ------------------------------------------------------------------ s4 the lie
+  S.crossfade(tl, '#s3', '#s4', s4, 0.5);
+  var zoom = Math.max(1.6, t('only') - t('neither') + 0.2);
+  rig(t('neither') - 0.2, { x: Rsplit.x, y: Rsplit.y, scale: Rsplit.s }, zoom, 'power2.inOut');
+  var sw1 = worldOf(Rsplit, W * 0.26, H * 0.13), bo1 = worldOf(Rsplit, W * 0.76, H * 0.70);
+  swanMv(t('neither') - 0.2, { x: sw1[0], y: sw1[1], rotation: -6, scale: 2.2 }, zoom, 'power2.inOut');
+  boarMv(t('neither') - 0.2, { x: bo1[0], y: bo1[1], rotation: 0, scale: 2.2 }, zoom, 'power2.inOut');
+  var labNeither = card(sc('s4'), null, 'Neither found an end', W * 0.2, H * 0.4, W * 0.6, t('neither') + 0.2, Math.max(1.5, t('only') - t('neither') + 0.1));
+  var bo2 = worldOf(Rsplit, W * 0.74, H * 0.5);
+  boarMv(t('only'), { x: bo2[0], y: bo2[1] }, 1.0, 'power2.out');
+  M.pose(tl, boar, t('only') + 0.8, { head: 16, 'leg-front': 0, 'leg-back': 0 }, { duration: 0.6 });
+  var labAdmit = card(sc('s4'), 'Vishnu admits', 'No bottom', W * 0.5, H * 0.52, W * 0.44, t('only') + 0.3, Math.max(1.6, t('claimtop') - t('only') + 0.5));
+  var sw2 = worldOf(Rsplit, W * 0.25, H * 0.38);
+  swanMv(t('claimtop'), { x: sw2[0], y: sw2[1], rotation: 6 }, 1.1, 'power2.inOut');
+  var swanGlow = mover(swan.art, { filter: 'drop-shadow(0px 0px 0px rgba(200,150,30,0))' });
+  swanGlow(t('claimtop') + 0.4, { filter: 'drop-shadow(0px 0px 12px rgba(200,150,30,0.95))' }, 0.6);
+  var labClaimTop = card(sc('s4'), 'Brahma', 'claims the top', S.format.safe.left, H * 0.13, W * 0.4, t('claimtop') + 0.2, Math.max(1.6, t('swore') - t('claimtop') + 0.4));
+  // The ketaki drifts down the pillar from far above, a dotted trail behind it out of the frame.
+  var kRest = [W * 0.46, H * 0.3], kFall = Math.max(1.4, t('swore') - t('claimtop') - 0.2);
+  ket2Mv(t('claimtop') + 0.1, { autoAlpha: 1 }, 0.3, 'none');
+  ket2Mv(t('claimtop') + 0.1, { y: kRest[1], rotation: 10 }, kFall, 'sine.out');
+  tl.fromTo(trail, { left: kRest[0] - S.u(0.25), top: -S.u(2), height: 0, autoAlpha: 1 }, { left: kRest[0] - S.u(0.25), top: -S.u(2), height: kRest[1] - k2H * 0.4, duration: kFall, ease: 'sine.out', immediateRender: true }, t('claimtop') + 0.1);
+  var labKet = card(sc('s4'), 'Ketaki', 'Falling for many years', W * 0.5, H * 0.13, W * 0.44, t('falling'), Math.max(1.6, t('swore') - t('falling') + 0.6));
+  ket2Mv(t('swore'), { rotation: 34 }, 0.6, 'power2.out');
+  var tintAt = t('swore');
+  M.tint(tl, world, tintAt, s5 + 0.5, { color: '--c-accent', amount: 0.5 });
+  var labFalse = card(sc('s4'), null, 'False witness', W * 0.28, H * 0.45, W * 0.44, t('swore') + 0.2, Math.max(1.5, s5 - t('swore') + 0.1));
+
+  // ------------------------------------------------------------------ s5 the turn: Shiva steps out of the pillar
+  S.crossfade(tl, '#s4', '#s5', s5, 0.5);
+  tl.fromTo(trail, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, ease: 'power1.in', immediateRender: false }, s5);
+  ket2Mv(s5 + 0.1, { x: W * 0.11, y: H * 0.62, rotation: 60 }, 1.6, 'sine.inOut');
+  swanGlow(s5, { filter: 'drop-shadow(0px 0px 0px rgba(200,150,30,0))' }, 0.6);
+  var zoom5 = Math.max(1.6, t('stepped') - s5 + 0.6);
+  rig(s5 + 0.2, { x: Rshiva.x, y: Rshiva.y, scale: Rshiva.s }, zoom5, 'power2.inOut');
+  var sw3 = worldOf(Rshiva, W * 0.16, H * 0.3), bo3 = worldOf(Rshiva, W * 0.84, H * 0.6);
+  swanMv(s5 + 0.2, { x: sw3[0], y: sw3[1], rotation: -4, scale: 1.15 }, zoom5, 'power2.inOut');
+  boarMv(s5 + 0.2, { x: bo3[0], y: bo3[1], scale: 1.1 }, zoom5, 'power2.inOut');
+  M.pose(tl, boar, t('stepped'), { head: 22 }, { duration: 0.8 });
+  // The pillar parts at its middle: an oval of light opens, its paper leaves curl back.
+  tl.fromTo(nicheGlow.art, { scaleY: 0.05, scaleX: 0.3, autoAlpha: 0, transformOrigin: '50% 50%' }, { scaleY: 1, scaleX: 1, autoAlpha: 1, transformOrigin: '50% 50%', duration: 1.1, ease: 'power2.out', immediateRender: true }, t('stepped') - 0.2);
+  tl.fromTo(leafL.art, { scaleX: 1, autoAlpha: 0, transformOrigin: '100% 50%' }, { scaleX: 1, autoAlpha: 1, transformOrigin: '100% 50%', duration: 0.2, ease: 'none', immediateRender: true }, t('stepped') - 0.25);
+  tl.fromTo(leafR.art, { scaleX: 1, autoAlpha: 0, transformOrigin: '0% 50%' }, { scaleX: 1, autoAlpha: 1, transformOrigin: '0% 50%', duration: 0.2, ease: 'none', immediateRender: true }, t('stepped') - 0.25);
+  tl.fromTo(leafL.art, { scaleX: 1, transformOrigin: '0% 50%' }, { scaleX: 0.12, transformOrigin: '0% 50%', duration: 1.1, ease: 'power2.inOut', immediateRender: false }, t('stepped'));
+  tl.fromTo(leafR.art, { scaleX: 1, transformOrigin: '100% 50%' }, { scaleX: 0.12, transformOrigin: '100% 50%', duration: 1.1, ease: 'power2.inOut', immediateRender: false }, t('stepped') + 0.05);
+  M.rise(tl, shiva, t('stepped') + 0.5, { duration: 1.8, distance: 5 });
+  var aura = shiva.part('aura');
+  if (aura) tl.fromTo(aura, { scale: 0.55, autoAlpha: 0, transformOrigin: '50% 50%' }, { scale: 1, autoAlpha: 1, transformOrigin: '50% 50%', duration: 1.4, ease: 'power2.out', immediateRender: true }, t('pillar5'));
+  var rays = shiva.part('aura-rays');
+  if (rays) M.turn(tl, rays, t('pillar5'), D, { degrees: 24 });
+  M.breathe(tl, shiva, t('pillar5') + 1.0, D);
+  M.lampTo(tl, lamp, s5 + 0.2, { x: 0.5, y: 0.38, duration: 1.4 });
+  var labShiva = card(sc('s5'), 'Shiva', 'crescent and serpent', W * 0.48, H * 0.1, W * 0.4, t('pillar5') + 0.2, Math.max(1.8, t('tookaway') - t('pillar5') + 0.4));
+  M.place(tl, [gChakra, gConch], t('honoured'), { lift: 3, stagger: 0.15 });
+  var labHon = card(sc('s5'), 'Vishnu', 'honoured for the truth', W * 0.42, H * 0.535, W * 0.46, t('honoured') + 0.1, Math.max(1.8, s6 - t('honoured') - 0.2));
+  M.place(tl, gLotus, t('tookaway'), { lift: 3 });
+  var labLoss = card(sc('s5'), 'Brahma', 'loses his own worship', S.format.safe.left, H * 0.6, W * 0.46, t('tookaway') + 0.2, Math.max(1.6, s6 - t('tookaway') - 0.3));
+  if (aura) tl.fromTo(aura, { filter: 'brightness(1)' }, { filter: 'brightness(1.35)', duration: 0.7, ease: 'sine.inOut', repeat: 1, yoyo: true, immediateRender: false }, t('worship') + 0.2);
+
+  // ------------------------------------------------------------------ s6 evidence, teaching, closing
+  S.crossfade(tl, '#s5', '#s6', s6, 0.5);
+  // Match cut: the drawn niche grows into the oval of the Chola granite.
+  tl.fromTo(plate.el, { scale: nH / plH * 1.05, y: nicheC[1] - (plY + plH / 2), transformOrigin: '50% 50%' }, { scale: 1, y: 0, transformOrigin: '50% 50%', duration: 1.0, ease: 'power3.inOut', immediateRender: true }, s6);
+  var hideAt = s6 + 0.6;
+  [rigEl, nicheGlow.el, leafL.el, leafR.el, shiva.el, gLotus.el, gChakra.el, gConch.el, ket2.el].forEach(function (el) {
+    tl.fromTo(el, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, ease: 'power1.in', immediateRender: false }, hideAt);
+  });
+  // Camera climbs the granite from the boar at its base to the swan at its top.
+  var climb = Math.max(1.6, t('soshiva') - s6 - 1.3);
+  tl.fromTo(plate.image, { scale: 1.6, y: -plH * 0.3, transformOrigin: '50% 50%' }, { scale: 1.6, y: plH * 0.3, transformOrigin: '50% 50%', duration: climb, ease: 'sine.inOut', immediateRender: true }, s6 + 0.9);
+  tl.fromTo(plate.image, { scale: 1.6, y: plH * 0.3 }, { scale: 1, y: 0, duration: 0.9, ease: 'power2.inOut', immediateRender: false }, s6 + 0.9 + climb);
+  var labLingo = card(sc('s6'), 'Lingodbhava', 'carved on temple walls', S.format.safe.left, S.format.safe.top, W * 0.6, s6 + 0.4, null);
+  tl.fromTo(credit6, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.out', immediateRender: true }, s6 + 0.8);
+  var labTeach = card(sc('s6'), 'The tradition', 'truth over winning', W * 0.18, H * 0.615, W * 0.64, t('truth') - 0.2, Math.max(1.6, t('soshiva') - t('truth') + 0.3));
+  // The plate lifts away; the opening lamp returns; the ketaki rests outside its light.
+  var liftAt = t('soshiva') - 0.1;
+  M.lift(tl, [plate, credit6, labLingo.el], liftAt, { duration: 0.6, lift: 6 });
+  tl.fromTo(lampLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'power1.inOut', immediateRender: false }, liftAt + 0.2);
+  M.lampTo(tl, lamp, liftAt, { x: 0.5, y: 0.42, duration: 1.0 });
+  var k3 = mover(ket3.el, { x: W * 0.58, y: -H * 0.1, rotation: -20, autoAlpha: 1 });
+  k3(liftAt + 0.2, { x: W * 0.8, y: H * 0.6, rotation: 74 }, Math.max(1.6, t('last') - liftAt + 0.4), 'sine.out');
+  M.sway(tl, ket3, liftAt + 0.2, t('last') + 0.6, { degrees: 6, period: 2.0, origin: '50% 10%', seed: 9 });
+  var labKept = card(sc('s6'), 'The ketaki', "Kept out of Shiva's worship", W * 0.2, H * 0.58, W * 0.66, t('fragrant'), null);
+  var cartEnd = M.cartouche(sc('s6'), { kicker: 'As told in the Shiva Purana', title: 'Vidyeshvara Samhita 6-9' });
+  var creditEnd = M.credit(sc('s6'), 'Plate: The Met 62.81, Chola granite, CC0 \u00b7 Text: Shastri tr. 1950');
+  M.cartoucheIn(tl, cartEnd, t('last') + 0.5);
+  tl.fromTo(creditEnd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'power1.out', immediateRender: true }, t('last') + 0.8);
+  tl.fromTo(dim, { autoAlpha: 0 }, { autoAlpha: 0.14, duration: 1.4, ease: 'power1.inOut', immediateRender: true }, t('last') + 1.0);
+
+  caps.schedule(tl);
+  window.__cueReport = { source: cue.source, snapped: cue.snapped, missing: cue.missing, s: [0, s2, s3, s4, s5, s6] };
+});
+</script>
+</body>
+</html>

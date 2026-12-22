@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hanuman's Leap - mythic-paper style sample</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/mythic-paper.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    #world { z-index: 1; }
+    .st-scene { z-index: 5; }
+    .mx-font-display { font-family: 'Playfair Display', serif; }
+    .mx-font-text { font-family: 'EB Garamond', serif; }
+    .mx-font-mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="22">
+  <div class="st-layer" id="world"></div>
+  <section class="st-scene" id="s1"></section>
+  <section class="st-scene" id="s2"></section>
+  <section class="st-scene" id="s3"></section>
+  <section class="st-scene" id="s4"></section>
+  <section class="st-scene" id="s5"></section>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/kits/mythic/mythic.js"></script>
+<script src="_studio/kits/mythic/figures.js"></script>
+<script>
+// Style sample (silent, 22 s): Hanuman's leap from Mount Mahendra to Lanka, as told in the Valmiki
+// Ramayana (end of the Kishkindha Kanda into the Sundara Kanda). Look: mythic-paper.
+Studio.build(function (tl, f, S) {
+  var M = S.kit.mythic, W = f.width, H = f.height, D = f.duration;
+  var cue = S.cues({ s1: 0, s2: 4, s3: 8.5, s4: 12.5, s5: 18, end: D });
+  var root = document.getElementById('root'), world = document.getElementById('world');
+  var sc = function (id) { return document.getElementById(id); };
+
+  var stage = M.stage(world);
+  var lamp = M.lamp(world, { x: 0.5, y: 0.4, radius: 0.62 });
+  var border = M.border(root, { tradition: 'indian', band: 2.6 });
+  var sunGold = M.gold(S.u(22)), lankaGold = M.gold(W * 0.6);
+  var sun = M.sheet(stage.layer(0), { shape: 'disc', x: W * 0.62, y: H * 0.14, w: S.u(22), h: S.u(22), fill: sunGold, seed: 3 });
+  var clouds = M.sheet(stage.layer(0), { shape: 'clouds', x: W * 0.08, y: H * 0.22, w: W * 0.46, h: H * 0.07, fill: '--c-paper', seed: 5 });
+  var mahendra = M.sheet(stage.layer(2), { shape: 'peaks', peaks: 1, x: -W * 0.1, y: H * 0.52, w: W * 0.6, h: H * 0.36, fill: '--c-malachite', seed: 8 });
+  var lanka = M.sheet(stage.layer(2), { shape: 'hills', level: 0.3, x: W * 0.5, y: H * 0.62, w: W * 0.62, h: H * 0.22, fill: lankaGold, seed: 12 });
+  var towers = [0, 1, 2].map(function (i) {
+    return M.sheet(stage.layer(2), { shape: 'niche', x: W * (0.6 + i * 0.12), y: H * (0.52 + (i % 2) * 0.04), w: S.u(10), h: H * 0.13, fill: lankaGold, seed: 20 + i, deckle: 0.2 });
+  });
+  var sea1 = M.sheet(stage.layer(3), { shape: 'waves', crests: 5, x: -W * 0.1, y: H * 0.72, w: W * 1.2, h: H * 0.3, fill: '--c-accent-2', seed: 17 });
+  var heroH = S.u(34);
+  var hero = M.cutout(stage.layer(4), { figure: 'hanuman', h: heroH, x: W * 0.2 - heroH * 0.27, y: H * 0.6 - heroH, seed: 9 });
+  var sea2 = M.sheet(stage.layer(5), { shape: 'waves', crests: 4, x: -W * 0.1, y: H * 0.82, w: W * 1.2, h: H * 0.22, fill: '--c-peacock', seed: 19 });
+
+  var cart1 = M.cartouche(sc('s1'), { kicker: 'As told in', title: 'the Valmiki Ramayana', plate: true });
+  var title = M.title(sc('s1'), { kicker: 'A tale retold', title: "Hanuman's Leap", top: H * 0.3, plate: true });
+  var cart2 = M.cartouche(sc('s2'), { kicker: 'Mount Mahendra', title: 'Hanuman, son of the wind', plate: true });
+  var cart3 = M.cartouche(sc('s3'), { kicker: 'He grows to the sky', title: 'A hundred yojanas of sea', plate: true });
+  var cart5 = M.cartouche(sc('s5'), { kicker: 'Lanka, the golden city', title: 'Sundara Kanda', plate: true });
+  var dim = S.el('div', 'mx-lamp', null, world);
+  dim.style.background = 'var(--c-ink)';
+  dim.style.zIndex = '41';
+  gsap.set(hero.el, { transformOrigin: '50% 70%' });
+
+  M.flicker(tl, lamp, 0, D, { fps: 6, amount: 0.16, seed: 2 });
+  M.sway(tl, clouds, 1.4, D, { degrees: 1, period: 5, origin: '50% 50%' });
+
+  // s1 invocation
+  S.show(tl, '#s1', cue('s1'));
+  M.borderIn(tl, border, 0.3);
+  M.cartoucheIn(tl, cart1, 0.4);
+  M.titleIn(tl, title, 1.2);
+  M.place(tl, [sun, clouds], 2.4, { stagger: 0.3 });
+  M.place(tl, [mahendra, lanka].concat(towers), 3.4, { stagger: 0.1 });
+  M.lift(tl, [title.el, cart1.el], 3.6, { duration: 0.4 });
+
+  // s2 revelation
+  S.cut(tl, '#s1', '#s2', cue('s2'));
+  M.place(tl, sea1, 4.2);
+  M.sway(tl, [sea1, sea2], 4.6, D, { degrees: 0.7, period: 3.2 });
+  M.rise(tl, hero, 5.4, { duration: 1.3 });
+  M.cartoucheIn(tl, cart2, 6.0);
+  S.space.camera(tl, stage.el, 7.8, { scale: 1.06, x: -S.u(3), y: -S.u(2), duration: 1.6 });
+  M.lift(tl, cart2.el, 8.1, { duration: 0.4 });
+
+  // s3 trial: he grows
+  S.cut(tl, '#s2', '#s3', cue('s3'));
+  M.place(tl, sea2, 8.7);
+  tl.fromTo(hero.el, { scale: 1 }, { scale: 1.25, duration: 1.6, ease: M.stepped('power2.inOut', 1.6, 12), immediateRender: false }, 9.8);
+  M.cartoucheIn(tl, cart3, 10.2);
+  M.lampTo(tl, lamp, 12.1, { x: 0.3, y: 0.42, duration: 0.8 });
+  M.lift(tl, cart3.el, 12.1, { duration: 0.4 });
+
+  // s4 turn: the leap
+  S.cut(tl, '#s3', '#s4', cue('s4'));
+  M.pose(tl, hero, 12.7, { torso: 16, 'arm-front': 30, 'arm-back': -20, head: -6 }, { duration: 0.5, steps: true });
+  M.pose(tl, hero, 13.6, { torso: 0, 'arm-front': -165, 'arm-back': -150, 'leg-front': -14, 'leg-back': 22, head: -10 }, { duration: 0.5, steps: true });
+  tl.fromTo(hero.el, { rotation: 0 }, { rotation: 68, duration: 0.7, ease: 'power2.out', immediateRender: false }, 13.6);
+  tl.fromTo(hero.el, { x: 0 }, { x: W * 0.52, duration: 3.9, ease: 'sine.inOut', immediateRender: false }, 13.6);
+  tl.fromTo(hero.el, { y: 0 }, { y: -H * 0.24, duration: 1.9, ease: 'power1.out', immediateRender: false }, 13.6);
+  tl.fromTo(hero.el, { y: -H * 0.24 }, { y: H * 0.04, duration: 2.0, ease: 'power1.in', immediateRender: false }, 15.5);
+  tl.fromTo(hero.el, { rotation: 68 }, { rotation: 100, duration: 1.8, ease: 'sine.inOut', immediateRender: false }, 15.5);
+  M.shower(tl, world, 13.6, 17.8, { count: 26, x0: 0.02, x1: 0.5, seed: 71 });
+  S.space.camera(tl, stage.el, 15.0, { scale: 1.04, x: S.u(3), y: -S.u(1), duration: 2.4 });
+  M.glint(tl, lankaGold, 16.3, { duration: 1.4 });
+  tl.fromTo(hero.el, { rotation: 100 }, { rotation: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 17.5);
+  M.pose(tl, hero, 17.5, { 'arm-front': -20, 'arm-back': 0, 'leg-front': 0, 'leg-back': 0, head: 0 }, { duration: 0.5, steps: true });
+
+  // s5 closing: Lanka
+  S.cut(tl, '#s4', '#s5', cue('s5'));
+  M.breathe(tl, hero, 18.2, D);
+  M.lampTo(tl, lamp, 19.0, { x: 0.72, y: 0.5, duration: 1.2 });
+  M.cartoucheIn(tl, cart5, 19.6);
+  tl.fromTo(dim, { autoAlpha: 0 }, { autoAlpha: 0.18, duration: 0.6, ease: 'power1.inOut', immediateRender: true }, 21.4);
+});
+</script>
+</body>
+</html>

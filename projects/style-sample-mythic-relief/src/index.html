@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hanuman's Leap - carved-relief style sample</title>
+  <link rel="stylesheet" href="_studio/studio-base.css">
+  <link rel="stylesheet" href="_studio/styles/carved-relief.css">
+  <style id="studio-format">:root{--w:720px;--h:1280px;--u:7.2px;--safe-top:128px;--safe-right:72px;--safe-bottom:300px;--safe-left:43px;}</style>
+  <style>
+    #world { z-index: 1; }
+    .st-scene { z-index: 5; }
+    .mx-font-text { font-family: 'EB Garamond', serif; }
+    .mx-font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .mx-title .mx-t { text-transform: uppercase; font-size: calc(var(--u) * 7.4); }
+  </style>
+  <script src="_studio/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root"
+     data-composition-id="root"
+     data-format="portrait"
+     data-width="720"
+     data-height="1280"
+     data-fps="30"
+     data-duration="22">
+  <div class="st-layer" id="world"></div>
+  <section class="st-scene" id="s1"></section>
+  <section class="st-scene" id="s2"></section>
+  <section class="st-scene" id="s3"></section>
+  <section class="st-scene" id="s4"></section>
+  <section class="st-scene" id="s5"></section>
+</div>
+<script src="_studio/studio-core.js"></script>
+<script src="_studio/studio-draw.js"></script>
+<script src="_studio/studio-type.js"></script>
+<script src="_studio/studio-motion.js"></script>
+<script src="_studio/studio-compositions.js"></script>
+<script src="_studio/kits/mythic/mythic.js"></script>
+<script src="_studio/kits/mythic/figures.js"></script>
+<script>
+// Style sample (silent, 22 s): Hanuman's leap, Valmiki Ramayana. Look: carved-relief. Two CC0 bronzes
+// from the Cleveland Museum of Art (research/plate-credits.md): a Chola Hanuman (c. 1000) for the
+// revelation and a Cambodian Flying Hanuman (10th century) for the leap, duotoned and mounted in 2.5D
+// over a stone-paper sea, credited on screen while held.
+Studio.build(function (tl, f, S) {
+  var M = S.kit.mythic, W = f.width, H = f.height, D = f.duration;
+  var cue = S.cues({ s1: 0, s2: 4, s3: 8.5, s4: 12.5, s5: 18, end: D });
+  var world = document.getElementById('world');
+  var sc = function (id) { return document.getElementById(id); };
+  var duo = ['--c-basalt', '--c-marble'];
+
+  var stage = M.stage(world);
+  var lamp = M.lamp(world, { x: 0.32, y: 0.26, radius: 0.72, vignette: 0.32 });
+  var mahendra = M.sheet(stage.layer(1), { shape: 'peaks', peaks: 1, x: -W * 0.12, y: H * 0.46, w: W * 0.62, h: H * 0.34, fill: '--c-paper-2', seed: 8 });
+  var lanka = M.sheet(stage.layer(1), { shape: 'hills', level: 0.3, x: W * 0.5, y: H * 0.6, w: W * 0.62, h: H * 0.22, fill: '--c-terracotta', seed: 12 });
+  var towers = [0, 1, 2].map(function (i) {
+    return M.sheet(stage.layer(1), { shape: 'niche', x: W * (0.6 + i * 0.12), y: H * (0.5 + (i % 2) * 0.04), w: S.u(10), h: H * 0.13, fill: '--c-terracotta', seed: 20 + i });
+  });
+  var chola = M.plate(stage.layer(3), { src: 'assets/plates/chola-hanuman.jpg', frame: 'niche', x: W * 0.2, y: H * 0.22, w: W * 0.6, h: H * 0.5, duotone: duo, border: 1.4, seed: 31 });
+  var sea1 = M.sheet(stage.layer(2), { shape: 'waves', crests: 5, x: -W * 0.1, y: H * 0.72, w: W * 1.2, h: H * 0.3, fill: '--c-verdigris', seed: 17 });
+  var flyW = W * 0.44;
+  var flying = M.plate(stage.layer(4), { src: 'assets/plates/flying-hanuman.jpg', frame: 'rect', x: W * 0.02, y: H * 0.3, w: flyW, h: flyW * 1.4, duotone: duo, border: 1.2, seed: 33 });
+  var sea2 = M.sheet(stage.layer(5), { shape: 'waves', crests: 4, x: -W * 0.1, y: H * 0.83, w: W * 1.2, h: H * 0.22, fill: '--c-accent-2', seed: 19 });
+
+  var cart1 = M.cartouche(sc('s1'), { kicker: 'As told in', title: 'the Valmiki Ramayana', plate: true });
+  var title = M.title(sc('s1'), { kicker: 'A tale retold', title: "Hanuman's Leap", top: H * 0.3, plate: true });
+  var cart2 = M.cartouche(sc('s2'), { kicker: 'Mount Mahendra', title: 'Hanuman, son of the wind', plate: true });
+  var cart3 = M.cartouche(sc('s3'), { kicker: 'He grows to the sky', title: 'A hundred yojanas of sea', plate: true });
+  var cart5 = M.cartouche(sc('s5'), { kicker: 'Lanka, the golden city', title: 'Sundara Kanda', plate: true });
+  var credit2 = M.credit(sc('s2'), 'Monkey General Hanuman, Chola, c. 1000. Cleveland Museum of Art, CC0');
+  var credit3 = M.credit(sc('s3'), 'Monkey General Hanuman, Chola, c. 1000. Cleveland Museum of Art, CC0');
+  var credit4 = M.credit(sc('s4'), 'Flying Hanuman, Cambodia, 10th century. Cleveland Museum of Art, CC0');
+  var credit5 = M.credit(sc('s5'), 'Flying Hanuman, Cambodia, 10th century. Cleveland Museum of Art, CC0');
+  var dim = S.el('div', 'mx-lamp', null, world);
+  dim.style.background = 'var(--c-ink)';
+  dim.style.zIndex = '41';
+  gsap.set(flying.el, { transformOrigin: '50% 50%' });
+
+  M.flicker(tl, lamp, 0, D, { fps: 5, amount: 0.1, seed: 8 });
+
+  S.show(tl, '#s1', cue('s1'));
+  M.cartoucheIn(tl, cart1, 0.3);
+  M.titleIn(tl, title, 1.2);
+  M.place(tl, [mahendra], 2.4, { lift: 2 });
+  M.place(tl, [lanka].concat(towers), 3.4, { stagger: 0.1, lift: 2 });
+  M.lift(tl, [title.el, cart1.el], 3.6, { duration: 0.4 });
+
+  S.cut(tl, '#s1', '#s2', cue('s2'));
+  M.place(tl, sea1, 4.2, { lift: 2 });
+  M.sway(tl, [sea1, sea2], 4.6, D, { degrees: 0.6, period: 3.4 });
+  M.rise(tl, chola, 5.4, { duration: 1.4, distance: 4 });
+  M.cartoucheIn(tl, cart2, 6.0);
+  tl.fromTo(credit2, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, immediateRender: true }, 6.0);
+  S.space.camera(tl, stage.el, 7.8, { scale: 1.08, y: -S.u(4), duration: 2.4 });
+  M.lift(tl, cart2.el, 8.1, { duration: 0.4 });
+
+  S.cut(tl, '#s2', '#s3', cue('s3'));
+  M.place(tl, sea2, 8.7, { lift: 2 });
+  S.space.camera(tl, stage.el, 9.8, { scale: 1.2, y: -S.u(9), duration: 2.2 });
+  M.cartoucheIn(tl, cart3, 10.2);
+  M.lampTo(tl, lamp, 12.1, { x: 0.5, y: 0.34, duration: 0.8 });
+  M.lift(tl, cart3.el, 12.1, { duration: 0.4 });
+
+  S.cut(tl, '#s3', '#s4', cue('s4'));
+  S.space.camera(tl, stage.el, 12.6, { scale: 1.0, x: 0, y: 0, duration: 1.4 });
+  M.lift(tl, chola, 12.7, { duration: 0.6 });
+  M.place(tl, flying, 13.0, { lift: 3 });
+  tl.fromTo(credit4, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: true }, 13.2);
+  tl.fromTo(flying.el, { x: 0 }, { x: W * 0.5, duration: 4.2, ease: 'sine.inOut', immediateRender: false }, 13.6);
+  tl.fromTo(flying.el, { y: 0 }, { y: -H * 0.16, duration: 2.0, ease: 'power1.out', immediateRender: false }, 13.6);
+  tl.fromTo(flying.el, { y: -H * 0.16 }, { y: H * 0.02, duration: 2.2, ease: 'power1.in', immediateRender: false }, 15.6);
+  tl.fromTo(flying.el, { rotation: 0 }, { rotation: 8, duration: 2.0, ease: 'sine.inOut', immediateRender: false }, 13.6);
+  tl.fromTo(flying.el, { rotation: 8 }, { rotation: -3, duration: 2.2, ease: 'sine.inOut', immediateRender: false }, 15.6);
+  M.shower(tl, world, 13.6, 17.8, { count: 18, x0: 0.04, x1: 0.45, colors: ['--c-gold-light', '--c-terracotta', '--c-gold'], seed: 71 });
+  S.space.camera(tl, stage.el, 15.0, { scale: 1.04, x: S.u(3), duration: 2.4 });
+  tl.fromTo(towers.map(function (t) { return t.art; }), { y: 0 }, { y: -S.u(2), duration: 1.2, ease: 'power2.out', stagger: 0.1, immediateRender: false }, 16.3);
+  tl.fromTo(flying.el, { scale: 1 }, { scale: 0.92, duration: 0.6, ease: 'power2.out', immediateRender: false }, 17.5);
+
+  S.cut(tl, '#s4', '#s5', cue('s5'));
+  tl.fromTo(credit5, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ease: 'none', immediateRender: true }, 18.0);
+  M.breathe(tl, flying, 18.2, D, { amount: 0.012 });
+  M.lampTo(tl, lamp, 19.0, { x: 0.72, y: 0.44, duration: 1.2 });
+  M.cartoucheIn(tl, cart5, 19.6);
+  tl.fromTo(dim, { autoAlpha: 0 }, { autoAlpha: 0.16, duration: 0.6, ease: 'power1.inOut', immediateRender: true }, 21.4);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+{
+  "tool": "frame-rate",
+  "plan_version": 1,
+  "created_at": "2026-11-25T16:01:47+00:00",
+  "source": {
+    "path": "projects/sample-engine-mix/renders/history/portrait/20261124T174317Z/final.mp4",
+    "sha256": "68fdc784b4127f545ba42ecf5d2f5e2864e9a1689672482eb769167b0119fc61",
+    "bytes": 4247088,
+    "width": 720,
+    "height": 1280,
+    "rate": "30",
+    "vfr": false,
+    "frames": 720,
+    "duration_sec": 24.0,
+    "has_audio": false,
+    "slug": "sample-engine-mix"
+  },
+  "target": {
+    "rate": "60",
+    "frames": 1440
+  },
+  "analysis": {
+    "size": [
+      108,
+      192
+    ],
+    "probe": "leave-one-out mci+blend+copy",
+    "probe_size": [
+      360,
+      640
+    ],
+    "seconds": 29.6,
+    "thresholds": {
+      "HOLD_EPS": 0.02,
+      "CUT_MIN_DIFF": 6.0,
+      "CUT_MAX_CORR": 0.6,
+      "CUT_RATIO": 2.5,
+      "WORST_WEIGHT": 0.25,
+      "MCI_MARGIN": 0.1,
+      "COPY_MARGIN": 0.1,
+      "SMOOTH_PAIRS": 5,
+      "DISSOLVE_RATIO": 0.25,
+      "HARD_RATIO": 0.6
+    }
+  },
+  "probe_error_moving": {
+    "copy": 0.555,
+    "blend": 0.241,
+    "mci": 0.257
+  },
+  "summary": {
+    "source_frames": 720,
+    "output_frames": 1440,
+    "in_between_frames": 720,
+    "output_frames_by_method": {
+      "source": 720,
+      "copy": 116,
+      "blend": 451,
+      "mci": 153
+    },
+    "synthesised_share_of_in_between": 0.839,
+    "seconds_by_label": {
+      "hold": 1.33,
+      "dissolve": 0.63,
+      "motion": 21.97,
+      "hard": 0.03
+    },
+    "seconds_by_method": {
+      "copy": 3.83,
+      "blend": 15.03,
+      "mci": 5.1
+    },
+    "cuts": 0,
+    "moving_share": 0.944,
+    "effective_source_fps": 28.33
+  },
+  "pairs": {
+    "methods": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbmmmmmmmmmmmmmmmmmmmmbbbbbbccccccbbbbbbccccccbbbbbbccccccbbbbbbccccccbbbbbbbbccccccccbbbbccccccbbbbccccccccccccccbbbbbbbbbbbbbbmbbcccbccmmmmmmmbmmmmmmmmmmmbbbbbccmmmmmmmmmmmmmmmmmmmmmmmbbbbbbbbbccbmmmmmmmmmmmmmmmmmmmmmmmmmmmmccccccbbccccccbcccccccccccccccbmmmmmcbccccccbbcccccbbbbbbbbbbbbbbcccbbbbbbbmmmmmbbbbbbmmmmmmmmmmmmmmmmmmmbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmmmmmbbbbbbbmmbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmmmmbbbbbbbbbbbbbbbbbbbmmmmmmmbbbbbbbbbbbbbbbbbccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmbbbbbbbbbbbcccccbbbbbbbbbbcccbbbbbbbbbbbbbbbbbbbbbbbbbbbbmmmmmmbbbbbbbbbbmbbbbbbbmmbbmmmmmmbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "labels": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvkvdddddddddddvvvhhhvvvvvvvvvvvvvvvvvvvvvvvvvvvhhvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvhhhhhhvvhhhhhhvhhhhvhhhhhhhhhhvvvvvvhvhhhhhhvvvvvvvvvvvvvvvvvvvvvvvvvvvvvdvvdvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvhvhvvvvvvddddddvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "legend": {
+      "methods": {
+        "c": "copy",
+        "b": "blend",
+        "m": "mci"
+      },
+      "labels": {
+        "h": "hold",
+        "x": "cut",
+        "s": "stepped",
+        "d": "dissolve",
+        "v": "motion",
+        "k": "hard"
+      }
+    }
+  },
+  "segments": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 0.933,
+      "pairs": 28,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 0.933,
+      "end_sec": 1.6,
+      "pairs": 20,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 1.6,
+      "end_sec": 1.8,
+      "pairs": 6,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 1.8,
+      "end_sec": 2.0,
+      "pairs": 6,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 2.0,
+      "end_sec": 2.2,
+      "pairs": 6,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 2.2,
+      "end_sec": 2.4,
+      "pairs": 6,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 2.4,
+      "end_sec": 2.6,
+      "pairs": 6,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 2.6,
+      "end_sec": 2.8,
+      "pairs": 6,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 2.8,
+      "end_sec": 3.0,
+      "pairs": 6,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 3.0,
+      "end_sec": 3.2,
+      "pairs": 6,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 3.2,
+      "end_sec": 3.467,
+      "pairs": 8,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 3.467,
+      "end_sec": 3.733,
+      "pairs": 8,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 3.733,
+      "end_sec": 3.867,
+      "pairs": 4,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 3.867,
+      "end_sec": 4.067,
+      "pairs": 6,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 4.067,
+      "end_sec": 4.2,
+      "pairs": 4,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 4.2,
+      "end_sec": 4.667,
+      "pairs": 14,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 4.667,
+      "end_sec": 4.7,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 4.7,
+      "end_sec": 4.733,
+      "pairs": 1,
+      "label": "hard",
+      "method": "blend"
+    },
+    {
+      "start_sec": 4.733,
+      "end_sec": 4.767,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 4.767,
+      "end_sec": 5.133,
+      "pairs": 11,
+      "label": "dissolve",
+      "method": "blend"
+    },
+    {
+      "start_sec": 5.133,
+      "end_sec": 5.167,
+      "pairs": 1,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 5.167,
+      "end_sec": 5.233,
+      "pairs": 2,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 5.233,
+      "end_sec": 5.333,
+      "pairs": 3,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 5.333,
+      "end_sec": 5.367,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 5.367,
+      "end_sec": 5.433,
+      "pairs": 2,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 5.433,
+      "end_sec": 5.667,
+      "pairs": 7,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 5.667,
+      "end_sec": 5.7,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 5.7,
+      "end_sec": 6.067,
+      "pairs": 11,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 6.067,
+      "end_sec": 6.233,
+      "pairs": 5,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 6.233,
+      "end_sec": 6.3,
+      "pairs": 2,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 6.3,
+      "end_sec": 7.067,
+      "pairs": 23,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 7.067,
+      "end_sec": 7.367,
+      "pairs": 9,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 7.367,
+      "end_sec": 7.433,
+      "pairs": 2,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 7.433,
+      "end_sec": 7.467,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 7.467,
+      "end_sec": 8.4,
+      "pairs": 28,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 8.4,
+      "end_sec": 8.6,
+      "pairs": 6,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 8.6,
+      "end_sec": 8.667,
+      "pairs": 2,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 8.667,
+      "end_sec": 8.867,
+      "pairs": 6,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 8.867,
+      "end_sec": 8.9,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 8.9,
+      "end_sec": 9.033,
+      "pairs": 4,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 9.033,
+      "end_sec": 9.067,
+      "pairs": 1,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 9.067,
+      "end_sec": 9.4,
+      "pairs": 10,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 9.4,
+      "end_sec": 9.433,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 9.433,
+      "end_sec": 9.6,
+      "pairs": 5,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 9.6,
+      "end_sec": 9.633,
+      "pairs": 1,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 9.633,
+      "end_sec": 9.667,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 9.667,
+      "end_sec": 9.867,
+      "pairs": 6,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 9.867,
+      "end_sec": 9.933,
+      "pairs": 2,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 9.933,
+      "end_sec": 10.1,
+      "pairs": 5,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 10.1,
+      "end_sec": 10.567,
+      "pairs": 14,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 10.567,
+      "end_sec": 10.667,
+      "pairs": 3,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 10.667,
+      "end_sec": 10.833,
+      "pairs": 5,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 10.833,
+      "end_sec": 10.867,
+      "pairs": 1,
+      "label": "dissolve",
+      "method": "blend"
+    },
+    {
+      "start_sec": 10.867,
+      "end_sec": 10.9,
+      "pairs": 1,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 10.9,
+      "end_sec": 10.933,
+      "pairs": 1,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 10.933,
+      "end_sec": 10.967,
+      "pairs": 1,
+      "label": "dissolve",
+      "method": "mci"
+    },
+    {
+      "start_sec": 10.967,
+      "end_sec": 11.067,
+      "pairs": 3,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 11.067,
+      "end_sec": 11.267,
+      "pairs": 6,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 11.267,
+      "end_sec": 11.9,
+      "pairs": 19,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 11.9,
+      "end_sec": 13.567,
+      "pairs": 50,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 13.567,
+      "end_sec": 13.733,
+      "pairs": 5,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 13.733,
+      "end_sec": 13.967,
+      "pairs": 7,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 13.967,
+      "end_sec": 14.033,
+      "pairs": 2,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 14.033,
+      "end_sec": 15.033,
+      "pairs": 30,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 15.033,
+      "end_sec": 15.167,
+      "pairs": 4,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 15.167,
+      "end_sec": 15.8,
+      "pairs": 19,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 15.8,
+      "end_sec": 16.033,
+      "pairs": 7,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 16.033,
+      "end_sec": 16.6,
+      "pairs": 17,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 16.6,
+      "end_sec": 16.633,
+      "pairs": 1,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 16.633,
+      "end_sec": 16.667,
+      "pairs": 1,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 16.667,
+      "end_sec": 16.7,
+      "pairs": 1,
+      "label": "hold",
+      "method": "copy"
+    },
+    {
+      "start_sec": 16.7,
+      "end_sec": 16.733,
+      "pairs": 1,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 16.733,
+      "end_sec": 16.9,
+      "pairs": 5,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 16.9,
+      "end_sec": 17.1,
+      "pairs": 6,
+      "label": "dissolve",
+      "method": "blend"
+    },
+    {
+      "start_sec": 17.1,
+      "end_sec": 18.067,
+      "pairs": 29,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 18.067,
+      "end_sec": 18.1,
+      "pairs": 1,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 18.1,
+      "end_sec": 18.467,
+      "pairs": 11,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 18.467,
+      "end_sec": 18.633,
+      "pairs": 5,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 18.633,
+      "end_sec": 18.967,
+      "pairs": 10,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 18.967,
+      "end_sec": 19.067,
+      "pairs": 3,
+      "label": "motion",
+      "method": "copy"
+    },
+    {
+      "start_sec": 19.067,
+      "end_sec": 20.0,
+      "pairs": 28,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 20.0,
+      "end_sec": 20.2,
+      "pairs": 6,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 20.2,
+      "end_sec": 20.533,
+      "pairs": 10,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 20.533,
+      "end_sec": 20.567,
+      "pairs": 1,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 20.567,
+      "end_sec": 20.8,
+      "pairs": 7,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 20.8,
+      "end_sec": 20.867,
+      "pairs": 2,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 20.867,
+      "end_sec": 20.933,
+      "pairs": 2,
+      "label": "motion",
+      "method": "blend"
+    },
+    {
+      "start_sec": 20.933,
+      "end_sec": 21.133,
+      "pairs": 6,
+      "label": "motion",
+      "method": "mci"
+    },
+    {
+      "start_sec": 21.133,
+      "end_sec": 23.967,
+      "pairs": 85,
+      "label": "motion",
+      "method": "blend"
+    }
+  ],
+  "review": [
+    {
+      "t": 7.934,
+      "why": "motion / mci",
+      "segment": [
+        7.467,
+        8.4
+      ]
+    },
+    {
+      "t": 4.716,
+      "why": "hard / blend",
+      "segment": [
+        4.7,
+        4.733
+      ]
+    },
+    {
+      "t": 22.55,
+      "why": "motion / blend",
+      "segment": [
+        21.133,
+        23.967
+      ]
+    },
+    {
+      "t": 4.95,
+      "why": "dissolve / blend",
+      "segment": [
+        4.767,
+        5.133
+      ]
+    }
+  ],
+  "convert": {
+    "output": "projects/sample-engine-mix/renders/portrait/hfr/final-60fps.mp4",
+    "seconds": 408.8,
+    "frames_written": 1440,
+    "by_method": {
+      "source": 720,
+      "copy": 116,
+      "blend": 451,
+      "mci": 153,
+      "mci_fallback": 0
+    },
+    "encoder": {
+      "codec": "libx264",
+      "crf": 16,
+      "preset": "slow",
+      "audio": "aac"
+    },
+    "method": "auto",
+    "verify": {
+      "film": "projects/sample-engine-mix/renders/portrait/hfr/final-60fps.mp4",
+      "rate": "60",
+      "frames": 1440,
+      "duration_sec": 24.0,
+      "distinct_fps": 52.66,
+      "source_distinct_fps": 28.33,
+      "distinct_gain": 1.86,
+      "checks": [
+        {
+          "check": "frame-count",
+          "ok": true,
+          "detail": "header 1440, decoded 1440",
+          "hard": true
+        },
+        {
+          "check": "frames-for-duration",
+          "ok": true,
+          "detail": "1440 frames, 1440 expected for 720 at 30 fps",
+          "hard": true
+        },
+        {
+          "check": "duration",
+          "ok": true,
+          "detail": "24.0000 s vs source 24.0000 s",
+          "hard": true
+        },
+        {
+          "check": "audio",
+          "ok": true,
+          "detail": "output no audio, source no",
+          "hard": true
+        },
+        {
+          "check": "size",
+          "ok": true,
+          "detail": "720x1280 vs 720x1280",
+          "hard": true
+        },
+        {
+          "check": "smoother",
+          "ok": true,
+          "detail": "52.7 distinct frames/s vs 28.3 in the source (1.86x)",
+          "hard": false
+        }
+      ],
+      "ok": true
+    }
+  }
+}
